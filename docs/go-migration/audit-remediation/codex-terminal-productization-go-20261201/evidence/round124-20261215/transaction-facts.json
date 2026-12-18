@@ -1,0 +1,22 @@
+{
+  "candidate": "r124c",
+  "candidateSha256": "7df9293dc70ac5c4874c9868284430fd18cb2f6645fbc6956f040b88b9e2b13f",
+  "container": "disposable r114-port-pty",
+  "r34AndR55": "not stopped or modified",
+  "updateSource": {
+    "defaultNo": "no channel write",
+    "confirmed": "channel.json saved in disposable --root through update configure; no download, replacement or update apply",
+    "urlEcho": "invalid HTTP and valid HTTPS inputs both absent from raw PTY transcript"
+  },
+  "logsClean": {
+    "truncatedFiles": 2,
+    "freedBytesReportedByMenu": 5751,
+    "failures": 0,
+    "accessLog": {"inodeBefore": 3819471, "inodeAfter": 3819471, "sizeAfter": 0, "mode": "600", "ownerGroup": "xray:xray"},
+    "errorLog": {"inodeBefore": 3819472, "inodeAfter": 3819472, "sizeAfter": 0, "mode": "600", "ownerGroup": "xray:xray"},
+    "xrayActiveAfter": true,
+    "restartPerformedByMenu": false
+  },
+  "serviceLogs": {"unit": "xray", "linesRequested": 100, "pagesObserved": 8, "result": "real journal output displayed with paging and sanitization"},
+  "serviceReload": {"unit": "xray", "systemctlExit": 3, "reason": "Job type reload is not applicable for unit xray.service", "menuResult": "action failed; active state shown; no success claimed", "successfulReloadProven": false}
+}

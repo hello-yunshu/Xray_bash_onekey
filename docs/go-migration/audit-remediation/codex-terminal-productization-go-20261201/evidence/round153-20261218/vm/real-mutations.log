@@ -1,0 +1,44 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+wrapper_ok
+COMMITTED: e24083d9-76eb-4a1d-9d3c-73d0fad2a98e (1797528378506526617-2275)
+user_add_rc=0
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+{
+  "id": "1797528379594276239-2312",
+  "state": "COMMITTED",
+  "target": "/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/usr/local/bin/xray-apply",
+  "oldSha256": "aa69b5248f846815d205e1cbadea3d34530fcd26e3f0f9b3cb897ca0c1b89970",
+  "newSha256": "1969f78aaa4a79157710f307fbf33ba0a0fab65356ac4b378306aaf12a0da8d5",
+  "startedAt": "2026-12-17T17:26:19Z",
+  "updatedAt": "2026-12-17T17:26:20Z"
+}
+port_8443_rc=0
+{
+  "id": "1797528380420476020-2337",
+  "state": "COMMITTED",
+  "target": "/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/usr/local/bin/xray-apply",
+  "oldSha256": "1969f78aaa4a79157710f307fbf33ba0a0fab65356ac4b378306aaf12a0da8d5",
+  "newSha256": "aa69b5248f846815d205e1cbadea3d34530fcd26e3f0f9b3cb897ca0c1b89970",
+  "startedAt": "2026-12-17T17:26:20Z",
+  "updatedAt": "2026-12-17T17:26:20Z"
+}
+port_443_rc=0
+xray.service active=active enabled=enabled
+nginx.service active=inactive enabled=not-found
+idleleo-schedule.timer active=inactive enabled=not-found

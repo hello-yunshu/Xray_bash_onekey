@@ -1,0 +1,1 @@
+Initial integrity invocation ran `sha256sum -c <cert-package>/SHA256SUMS` from repository root. The manifest uses paths relative to its package directory, so this invocation reported missing files. This was an invalid verifier working directory, not evidence of changed file contents. The verifier was rerun from the package directory and its result is recorded separately.

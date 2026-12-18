@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "kind": "round-3 frozen candidate",
+ "branch": "work/go-hardening-parity-20261119",
+ "productCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+ "productTree": "4e6cfbb9cc55ebc6a2d3a2579e0ee0d3344d4be1",
+ "productCommitTime": "2026-12-04 03:34:01 +0800",
+ "previousDeliveredCommit": "a1e0838bdf2521f9e5e628ad9411c2527afae61e",
+ "historicalFrozenSource": "3e45358f4530143769224897a56184275bdef7e4",
+ "productCommits": [
+  {
+   "commit": "0aedde29db0cdbf2aa470fd4bc5ea837df6e5487",
+   "subject": "fix(menu): preview both endpoints, unify result states, localize CLI copy",
+   "time": "2026-12-04 02:00:47 +0800"
+  },
+  {
+   "commit": "b27c44389fb28eb9aa0e1d28fb08096285bfee71",
+   "subject": "fix(menu): use the catalog separator in the remaining label pairs",
+   "time": "2026-12-04 02:06:03 +0800"
+  },
+  {
+   "commit": "5b870cfc854427156696ff6ccd9b4ff765440a11",
+   "subject": "fix(menu): keep option rows aligned and fix the add-user page hierarchy",
+   "time": "2026-12-04 02:17:54 +0800"
+  },
+  {
+   "commit": "f55f060e70b918016c0104fdb875288ac730c58a",
+   "subject": "fix(menu): render the preview links against a real address",
+   "time": "2026-12-04 02:28:35 +0800"
+  },
+  {
+   "commit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+   "subject": "chore(i18n): register the public-port link host prompt keys",
+   "time": "2026-12-04 02:40:27 +0800"
+  },
+  {
+   "commit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+   "subject": "fix(menu): keep one action bar after a cancelled confirm",
+   "time": "2026-12-04 02:54:49 +0800"
+  },
+  {
+   "commit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+   "subject": "fix(menu): hold the cancel page until the operator returns",
+   "time": "2026-12-04 03:03:00 +0800"
+  },
+  {
+   "commit": "32d49ede0ff124f608d5a41ded8bc3cac5525e00",
+   "subject": "docs(acceptance): deliver round-3 evidence against 47032bdc5",
+   "time": "2026-12-04 03:13:03 +0800"
+  },
+  {
+   "commit": "78f2b3ff4e74005ff3a7d613481a6439444ef150",
+   "subject": "docs(acceptance): keep host paths out of the round-3 evidence",
+   "time": "2026-12-04 03:15:19 +0800"
+  },
+  {
+   "commit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+   "subject": "fix(i18n): keep the stderr tokens the parity suite pins",
+   "time": "2026-12-04 03:22:41 +0800"
+  },
+  {
+   "commit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+   "subject": "fix(i18n): keep the update-channel stderr token English too",
+   "time": "2026-12-04 03:34:01 +0800"
+  }
+ ],
+ "binaries": {
+  "idleleo": {
+   "sha256": "5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a",
+   "bytes": 18064426
+  },
+  "idleleo-recover": {
+   "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
+   "bytes": 8535910
+  }
+ },
+ "build": {
+  "goVersion": "go1.27.4 linux/amd64",
+  "builderImage": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "command": "CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -o out/<binary> ./cmd/<binary>",
+  "vcsStamp": "disabled (source exported with git archive, no .git inside the build context)",
+  "independentBuilds": 1,
+  "independentBuildsIdentical": true,
+  "buildDirs": [
+   "~/r3-freeze7/out (git archive 3acfc6206)",
+   "~/r3-freeze6/out (git archive 4dfb018e6, superseded)"
+  ],
+  "note": "The build starts from a clean `git archive 3acfc6206` export, not from the working tree. Four earlier commits in this round were built the same way and produced b2fdff85..., ccf4154c..., 0539f315... and 5d2f27ce...; every run came from a clean export."
+ },
+ "superseded": [
+  {
+   "productCommit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+   "idleleo": "b2fdff858910d1a662386a328b5f89fe6e5ac469d31002fb1dac0861c0c3a824",
+   "reason": "Independent QA found a duplicated action bar on the remove-user cancel screen and a link frame that did not show the links."
+  },
+  {
+   "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+   "idleleo": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
+   "reason": "The go-parity suite went red on 12 assertions: localizing six stats/flag/metadata/qrencode messages changed the English stderr tokens the suite pins. Those six are back to English."
+  },
+  {
+   "productCommit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+   "idleleo": "6eaffcca0f7a33308948b802c4fcf9af8945da1c25fb274b01bf39e656a1c490",
+   "reason": "Built and captured, then superseded within the same QA pass by 47032bdc5: the cancel notice still let the parent page draw a second action bar.",
+   "bytes": 18064418
+  },
+  {
+   "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+   "idleleo": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
+   "reason": "The go-parity suite still went red on F14: the update-channel message was localized too. 3acfc6206 restores that token and `invalid --timeout`, both of which the suite asserts verbatim."
+  }
+ ],
+ "runtime": {
+  "host": "ubuntu@192.168.3.223",
+  "containerImage": "idleleo-r3-base:20261204",
+  "containerName": "idleleo-r3e",
+  "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
+  "mounts": [
+   "~/r3-freeze7/out/idleleo:/opt/candidate/idleleo:ro"
+  ],
+  "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
+ },
+ "i18n": {
+  "catalogKeys": 624,
+  "catalogKeysAtPhase2": 549,
+  "checkerFindingsAtPhase2": 411,
+  "checkerFindingsNow": 0,
+  "gapsReplaced": 43,
+  "gapsKeptEnglish": 40,
+  "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English (4 restored in 4dfb018e6, 2 in 3acfc6206)"
+ },
+ "frames": {
+  "contractScreens": 18,
+  "renderedFrames": 36,
+  "transcripts": 47,
+  "beforeAfterSheets": 6,
+  "references": 5
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "working tree based on 7f08541c; Go i18n validator changes uncommitted at capture",
+  "toolchain": "golang:1.27.4-bookworm; Python in container",
+  "runs": [
+    {
+      "name": "go-test-all",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm go test -count=1 ./...",
+      "rc": 0,
+      "outputLog": "go-test-all.log",
+      "rcFile": "go-test-all.rc"
+    },
+    {
+      "name": "go-vet",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm go vet ./...",
+      "rc": 0,
+      "outputLog": "go-vet.log",
+      "rcFile": "go-vet.rc"
+    },
+    {
+      "name": "python-i18n",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm python3 -m unittest discover -s i18n/tests -p test_*.py",
+      "rc": 0,
+      "outputLog": "python-i18n.log",
+      "rcFile": "python-i18n.rc"
+    },
+    {
+      "name": "catalog-check",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm python3 i18n/tools/translate_go.py --check",
+      "rc": 0,
+      "outputLog": "catalog-check.log",
+      "rcFile": "catalog-check.rc"
+    },
+    {
+      "name": "candidate-catalog-check",
+      "command": "docker run --rm -v <workspace>:/src -v <candidate>:/candidate -w /src golang:1.27.4-bookworm python3 i18n/tools/translate_go.py --check --catalog /candidate/internal/i18n/catalog.json",
+      "rc": 0,
+      "outputLog": "candidate-catalog-check.log",
+      "rcFile": "candidate-catalog-check.rc"
+    }
+  ]
+}

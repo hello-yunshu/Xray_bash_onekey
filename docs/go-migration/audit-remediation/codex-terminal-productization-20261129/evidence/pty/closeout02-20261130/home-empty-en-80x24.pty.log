@@ -1,0 +1,22 @@
+[2J[H[1;36mGet started[0m
+
+[48;5;238;33m  ○ No managed proxy service is installed                    [0m
+[48;5;238;37m  No managed installation yet. Check the environment first.  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m I [0m  [36mInstall proxy node[0m
+[48;5;238;36m R [0m  [36mInstall relay node[0m
+[48;5;238;36m M [0m  [36mCheck previous install[0m
+[48;5;238;36m D [0m  [36mCheck system[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m

@@ -1,0 +1,24 @@
+  Nodes and sharing / Port
+
+  Node: raw
+  Current port: 8443
+  New port: 18445
+  Update the client connection port.
+  Moves the direct Xray port; no
+  separate Nginx front.
+  Checks port and config before apply;
+  failures use transaction recovery.
+
+  S  Links
+  1  Confirm change
+  0  Cancel (default)
+  Confirm ›
+
+
+
+
+
+
+
+
+

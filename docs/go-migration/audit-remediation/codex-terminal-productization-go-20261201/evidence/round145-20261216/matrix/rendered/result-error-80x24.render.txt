@@ -1,0 +1,24 @@
+  Nodes and sharing / Change public entry port
+
+  Current port: 443
+  Node: reality + raw
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Enter the new public port (1–65535). Enter 0 to cancel. ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,5 @@
+go version go1.27.4 linux/amd64
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	1.289s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	1.098s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	41.904s
+c3ee3259da81a4a309e6d7ac7ecf709c91db3e286e42e7d882acdbc534820aaf  /out/idleleo

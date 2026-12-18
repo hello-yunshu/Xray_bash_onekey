@@ -39,20 +39,11 @@ func TestCompareVersionsTable(t *testing.T) {
 }
 
 func TestLoadManifestRejectsBadRecords(t *testing.T) {
-	dir := t.TempDir()
-	body := func(m map[string]any) string {
-		b, _ := json.Marshal(m)
-		p := filepath.Join(dir, "m.json")
-		if err := os.WriteFile(p, b, 0o644); err != nil {
-			t.Fatal(err)
-		}
-		return p
-	}
 	good := map[string]any{
 		"schemaVersion": 1, "component": "xray", "version": "1.8.24",
 		"sha256": strings.Repeat("a", 64), "sizeBytes": 12, "url": "/tmp/xray",
 	}
-	if _, err := LoadManifest(context.Background(), body(good)); err != nil {
+	if _, err := LoadManifest(context.Background(), bodyWithSignature(t, good)); err != nil {
 		t.Fatalf("good manifest: %v", err)
 	}
 	for name, mutate := range map[string]func(map[string]any){
@@ -69,9 +60,50 @@ func TestLoadManifestRejectsBadRecords(t *testing.T) {
 			m[k] = v
 		}
 		mutate(m)
-		if _, err := LoadManifest(context.Background(), body(m)); !errors.Is(err, ErrManifest) {
+		signed := bodyWithSignature(t, m)
+		if _, err := LoadManifest(context.Background(), signed); !errors.Is(err, ErrManifest) {
 			t.Fatalf("%s: expected ErrManifest, got %v", name, err)
 		}
+	}
+}
+
+func bodyWithSignature(t *testing.T, m map[string]any) string {
+	t.Helper()
+	p := filepath.Join(t.TempDir(), "manifest.json")
+	if err := os.WriteFile(p, signedManifestBytes(t, m), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+func TestLoadManifestRequiresValidSignature(t *testing.T) {
+	dir := t.TempDir()
+	asset := filepath.Join(dir, "xray")
+	if err := os.WriteFile(asset, []byte("candidate"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256([]byte("candidate"))
+	record := map[string]any{"schemaVersion": 1, "component": "xray", "version": "1.8.24",
+		"sha256": hex.EncodeToString(sum[:]), "sizeBytes": 9, "url": asset}
+	unsigned, _ := json.Marshal(record)
+	unsignedPath := filepath.Join(dir, "unsigned.json")
+	if err := os.WriteFile(unsignedPath, unsigned, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadManifest(context.Background(), unsignedPath); !errors.Is(err, ErrManifest) {
+		t.Fatalf("unsigned manifest accepted: %v", err)
+	}
+	signedPath := bodyWithSignature(t, record)
+	data, err := os.ReadFile(signedPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data = []byte(strings.Replace(string(data), "1.8.24", "1.8.25", 1))
+	if err := os.WriteFile(signedPath, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadManifest(context.Background(), signedPath); !errors.Is(err, ErrManifest) {
+		t.Fatalf("tampered manifest accepted: %v", err)
 	}
 }
 

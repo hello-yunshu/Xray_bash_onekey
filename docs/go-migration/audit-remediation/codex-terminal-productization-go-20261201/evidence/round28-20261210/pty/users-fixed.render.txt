@@ -1,0 +1,24 @@
+Users
+
+  Credentials and connection links are hidden in this list.
+  Users: 2
+
+  1  <primary-user> · Primary
+  2  <added-user>
+
+─────────────────────────────────────────────────────────
+A  Add a user…
+S  Show selected user's connection info
+C  Show QR code for selected user
+U  Change selected user's credentials (UUID)
+R  Remove a user…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+

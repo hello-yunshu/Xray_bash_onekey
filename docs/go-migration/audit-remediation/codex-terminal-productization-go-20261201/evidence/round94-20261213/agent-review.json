@@ -1,0 +1,28 @@
+{
+  "round": 94,
+  "reviewerType": "general_purpose_task",
+  "mode": "Independent read-only static review",
+  "reviewedCommit": "16254ea3e6c1450aecc92ad8513ead87455df769",
+  "scope": [
+    "Commit diff 16254ea3e6c1450aecc92ad8513ead87455df769 in internal/cli/menu.go and internal/cli/menu_test.go",
+    "menuActions and IA-derived menu reachability for change-port, change set-inbound-port and public-port",
+    "Whether the deletion removed reachable user functionality or crossed the retained advanced CLI path"
+  ],
+  "verdict": "NONE",
+  "findings": [],
+  "conclusion": "Within the commit-diff and menu-reachability scope, no unintended removal of reachable menu functionality was found. The deleted change-port dispatch branch and menuChangePort function were not registered in menuActions or IA-derived routes; public-port remains registered, and the advanced change set-inbound-port CLI remains available.",
+  "verification": {
+    "staticReviewOnly": true,
+    "build": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "pty": "NOT_RUN"
+  },
+  "workspaceNotes": [
+    "Untracked workspace copies internal/cli/menu 2.go and internal/cli/menu 3.go are ignored backup-like files outside commit 16254ea3e and are not included in the Go build. Their retained legacy code is not identified as a defect of this Round94 change."
+  ],
+  "boundaries": [
+    "No dynamic verification was performed by this reviewer; main-agent Go gates and PTY evidence are separate.",
+    "cleanPTYExit remains NOT_PROVEN after the collector timeout, and full cancellation E2E is not claimed.",
+    "No real add/UUID/remove/share transaction, whole-Goal approval, release approval or owner visual signoff is claimed."
+  ]
+}

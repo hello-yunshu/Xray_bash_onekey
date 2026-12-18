@@ -1,0 +1,3 @@
+python_i18n_rc=0
+catalog_rc=0
+go_i18n_rc=0

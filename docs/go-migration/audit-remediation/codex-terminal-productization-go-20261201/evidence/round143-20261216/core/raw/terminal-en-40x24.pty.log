@@ -1,0 +1,23 @@
+[2J[H[1;36m  Terminal and compatibility /[0m
+[1;36m  Settings[0m
+
+[2m  Current display capabilities[0m
+[2m  detected for this menu session.[0m
+[2m  These settings are read-only here;[0m
+[2m  restart with the documented[0m
+[2m  environment options to change them.[0m
+[0m  Detected size: 40 columns × 24 rows[0m
+[0m  Session mode: interactive TTY[0m
+[2m  Color: Enabled[0m
+[2m  Screen redraw controls: Enabled[0m
+[2m  ASCII compatibility mode: Disabled[0m
+[2m  NO_COLOR disables color; TERM=dumb[0m
+[2m  disables screen control;[0m
+[2m  IDLELEO_ASCII=1 uses English[0m
+[2m  ASCII-compatible labels. COLUMNS and[0m
+[2m  LINES are fallbacks for non-PTY[0m
+[2m  output.[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

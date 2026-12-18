@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "round": 34,
+  "screens": {
+    "home-zh-40x24": "checked",
+    "home-en-40x24": "checked",
+    "home-fr-40x24": "checked",
+    "home-fa-40x24": "checked",
+    "home-ru-40x24": "checked",
+    "home-ko-40x24": "checked",
+    "users-list-zh-40x24": "checked",
+    "users-list-en-80x24": "checked",
+    "users-list-fr-40x24": "checked",
+    "users-list-fa-40x24": "checked",
+    "users-list-ru-40x24": "checked",
+    "users-list-ko-40x24": "checked",
+    "doctor-index-zh-40x24": "checked",
+    "doctor-index-en-40x24": "checked",
+    "doctor-index-zh-80x24": "checked",
+    "doctor-index-en-80x24": "checked"
+  },
+  "failures": [],
+  "result": "PASS",
+  "note": "Persian comparisons normalize ZWNJ/ZWJ/ZWB exactly as the existing pyte renderer does; this is not native RTL shaping verification."
+}

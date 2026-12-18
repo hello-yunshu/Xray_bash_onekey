@@ -1,0 +1,308 @@
+{
+  "home-healthy": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "read-only",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-healthy.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-healthy.session.pty.log",
+    "rawSha256": "0ca155ea0baae7f34f860fb396b05c0d2ebfef0130a42271e3bebdad472c397e",
+    "rawBytes": 506,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:22.710873+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "language": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "read-only; no language selected",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/language.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/language.session.pty.log",
+    "rawSha256": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578",
+    "rawBytes": 264,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:24.821339+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-narrow": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "read-only",
+    "size": [
+      40,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-narrow.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-narrow.session.pty.log",
+    "rawSha256": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53",
+    "rawBytes": 477,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:27.599065+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-en": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "read-only",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-en.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-en.session.pty.log",
+    "rawSha256": "e060838585b7eb4cbcb630259b269e0ed0803cbf196cac2381106611a7f460b1",
+    "rawBytes": 507,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:29.043600+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-ascii": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "read-only; ASCII/NO_COLOR",
+    "size": [
+      40,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-ascii.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-ascii.session.pty.log",
+    "rawSha256": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
+    "rawBytes": 339,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:31.188671+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "maintenance": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "read-only; no task selected",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/maintenance.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/maintenance.session.pty.log",
+    "rawSha256": "dffd19a7d99b09f111ade15d9a8404ffc98b3f09150720631a71ca80d6ebdca2",
+    "rawBytes": 356,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:33.966995+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-new": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r55-nginx root=/tmp/r81-empty-root",
+    "realTransaction": "synthetic empty/legacy root fixture; no config mutation",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-new.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-new.session.pty.log",
+    "rawSha256": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b",
+    "rawBytes": 375,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:35.565267+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-legacy": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r55-nginx root=/tmp/r81-legacy",
+    "realTransaction": "synthetic empty/legacy root fixture; no config mutation",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-legacy.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-legacy.session.pty.log",
+    "rawSha256": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b",
+    "rawBytes": 379,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:37.008246+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-fault": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "temporary real xray stop/start",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-fault.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-fault.session.pty.log",
+    "rawSha256": "c74d16391d3b91519898ec8508b25e8dd5425ce3a949c819f6458018183afc43",
+    "rawBytes": 569,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:41.284040+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "home-relay": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r55-nginx",
+    "realTransaction": "temporary metadata role=relay and unreferenced fragment",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/home-relay.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/home-relay.session.pty.log",
+    "rawSha256": "0b7dace4174cf76e67c3d379a6d58d3f57e5637008bf9380b3c81df15307ed35",
+    "rawBytes": 625,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:00:44.421944+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "add-user": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real add-user input page for r81u02; captured before name submission",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/add-user.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/add-user.session.pty.log",
+    "rawSha256": "6b6ec82e4cc62c9f11200e06af8d7ba5436b3f97cfdafa8049aebd7f6c3ea2f0",
+    "rawBytes": 265,
+    "promptCountFinalFrame": 0,
+    "capturedAt": "2026-12-13T23:00:49.839250+00:00",
+    "captureStatus": "CAPTURED",
+    "reason": ""
+  },
+  "users": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real users page after adding r81u02/r81u03",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/users.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/users.session.pty.log",
+    "rawSha256": "21950d3d177f9ee682c74398a27e9d453b72b522631782b8b4291f9a50a51bde",
+    "rawBytes": 375,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:01:01.076274+00:00",
+    "captureStatus": "PASS",
+    "reason": "multi-user object page; layout acceptance not asserted"
+  },
+  "remove-preview": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real remove confirmation for r81u02",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/remove-preview.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/remove-preview.session.pty.log",
+    "rawSha256": "fef3ac0447f53d13f2aa6f0f38a7e1132c68150a9920b0b7104e5dcb9c235564",
+    "rawBytes": 522,
+    "promptCountFinalFrame": 0,
+    "capturedAt": "2026-12-13T23:01:05.127286+00:00",
+    "captureStatus": "PASS",
+    "reason": "captured before explicit removal confirmation"
+  },
+  "result-cancel": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real add-user name-input cancellation; no confirmation sent",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/result-cancel.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/result-cancel.session.pty.log",
+    "rawSha256": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6",
+    "rawBytes": 147,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:01:18.283063+00:00",
+    "captureStatus": "PASS",
+    "reason": "cancelled before staging a user mutation"
+  },
+  "port-preview": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real preview 8443→18445; subsequently confirmed",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/port-preview.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/port-8443-18445-ok/04-preview.pty.log",
+    "rawSha256": "3b053775a96c62efdbd76c261215fcc818628ffa9bc72b393bcd024776e0bdf4",
+    "rawBytes": 589,
+    "promptCountFinalFrame": 0,
+    "capturedAt": "2026-12-13T23:01:48.429955+00:00",
+    "captureStatus": "PASS",
+    "reason": ""
+  },
+  "result-ok": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real 8443→18445 committed transaction and product client probe",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/result-ok.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/port-8443-18445-ok/05-result.pty.log",
+    "rawSha256": "cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066",
+    "rawBytes": 423,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:01:48.431067+00:00",
+    "captureStatus": "PASS",
+    "reason": "port transaction and product-level new-port probe only; not owner visual acceptance"
+  },
+  "result-error": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "idleleo-r34-visual",
+    "realTransaction": "real 8443→18445 attempt with temporary iptables REJECT and rollback",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/result-error.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/port-8443-18445-reject/05-result.pty.log",
+    "rawSha256": "e6440f77acc66b721086be481e344be3903e8f0565e89722bf07b7a79c59cbca",
+    "rawBytes": 584,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:02:25.102183+00:00",
+    "captureStatus": "PASS",
+    "reason": "expected failure/rollback captured at 80x24 NO_COLOR; fault rule removed in finally"
+  },
+  "result-partial": {
+    "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+    "source": "r106-partial",
+    "realTransaction": "real 18087→18088 committed none/ws transaction; no Reality probe available",
+    "size": [
+      80,
+      24
+    ],
+    "rawRemote": "<sanitized-host-path>/r107b-18screen/raw/result-partial.pty.log",
+    "sessionRemote": "<sanitized-host-path>/r107b-18screen/session/partial-18087-18088/05-result.pty.log",
+    "rawSha256": "740856144dd7f13f042674aac7f81c72e4db990e5ac2a73fd134e7f6410fab68",
+    "rawBytes": 478,
+    "promptCountFinalFrame": 1,
+    "capturedAt": "2026-12-13T23:02:32.630460+00:00",
+    "captureStatus": "PARTIAL",
+    "reason": "configuration/service verification only; no Reality client success claim; final port recorded"
+  }
+}

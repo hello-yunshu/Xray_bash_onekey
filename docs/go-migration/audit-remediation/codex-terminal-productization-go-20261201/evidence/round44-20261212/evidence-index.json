@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "round": 44,
+  "date": "2026-12-12",
+  "candidateCommit": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "report": "../../report-round44-20261212.md",
+  "coverage": "../../menu-coverage-round44.json",
+  "pty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "checksums": "SHA256SUMS",
+  "finalConfigSha256": "202160fcbf4e15949b4c625bac64e913342e405c71f38e2da050511f4aa32eb7",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "Two real sequential commits: en 10086→18086 and zh 18086→18087",
+    "No Reality probe exists for mode=none; no verdict was reported and none was invented",
+    "Committed/config-validated/service-active are distinct from unverified client data plane",
+    "No independent client success is claimed for 18087"
+  ]
+}

@@ -1,0 +1,24 @@
+  0  Annuler
+  Confirmer l’action ›
+  Résultat réseau et sécurité / menu.act
+ion.fail2banUninstall
+
+  ✓ Opération terminée avec succès.
+  Fichiers supprimés : 1 · fichiers tier
+s conservés : 2 · Fail2ban redémarré :
+  false
+  Avertissements : Seules les jails géré
+es par Idleleo ont été supprimées ; le
+  paquet Fail2ban reste installé.
+  Ensuite : revenez à la page précédente
+ et vérifiez le service et l’état
+  actuel de la connexion.
+
+  0  Retour
+
+  Choisissez une action ›
+
+--- PASS: TestR96CaptureFail2banResult (
+0.00s)
+PASS
+

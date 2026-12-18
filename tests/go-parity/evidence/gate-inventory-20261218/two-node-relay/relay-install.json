@@ -1,0 +1,12 @@
+{
+  "role": "relay",
+  "backend": "10.0.2.2:18090",
+  "listen": "0.0.0.0:8443",
+  "configPath": "/etc/idleleo/conf/nginx/relay-stream.conf",
+  "nginxDir": "/etc/idleleo/conf/nginx",
+  "nginxManaged": true,
+  "nginxVerified": true,
+  "warnings": [
+    "nginx version: nginx/1.30.6"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "round": 111,
+  "date": "2026-12-14",
+  "productCommit": "eef73adba5a1b407d09a7244b0dbb81b8c0b9570",
+  "candidate": "r111f",
+  "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
+  "catalogMessages": 1379,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "evidence": "evidence/round111-20261214/",
+  "report": "report-round111-20261214.md",
+  "ci": {
+    "commit": "eef73adba5a1b407d09a7244b0dbb81b8c0b9570",
+    "runs": 8,
+    "allCompletedSuccess": true,
+    "snapshot": "evidence/round111-20261214/ci-eef73adba.json",
+    "note": "CI success does not prove visual acceptance, every six-language state, real client behavior or the full Goal.",
+    "evidenceHead": "553e72be4",
+    "evidenceRuns": 8,
+    "evidenceAllSuccess": true,
+    "finalSnapshot": "evidence/round111-20261214/ci-553e72be4.json"
+  },
+  "newlyVerified": {
+    "homeMatrixR110b": "6 languages x 40/80/120 columns x 24/40 rows = 36 real PTY frames; 36/36 layout checks.",
+    "taskMatrixR110b": "language/users/add-user/remove-preview/port-preview x 6 languages x 6 sizes = 180 real PTY frames; 180/180 content/layout checks on the pre-r111-change candidate.",
+    "usersAndRemovalR111f": "36 user-list and 36 remove-preview frames across six languages and six sizes; 72/72 structural checks after per-page measurement.",
+    "longNamesR111f": "18/18 frames with an 85-rune user name across six languages and three widths; complete name preserved and no overwidth.",
+    "mixedRosterR111f": "25 valid mixed-length roster/selection/removal-preview frames; global user13 and user30 target checks. Extremely long removal preview may explicitly report height overflow while keeping confirmation visible.",
+    "addShareLoopR111f": "Real isolated user add reached COMMITTED, result offered 1 Share, invalid URL retried locally, valid documentation host produced sanitized real share output. No r34 production user mutation.",
+    "backupLoopR111f": "Real isolated backup create then 1 Verify backup verified the same archive without reselection; report showed two entries and verification passed.",
+    "singlePrompt": "Generic menuShowResult initial prompt duplication found in a real backup frame and fixed; r111f create/verify/add/share frames each contain one prompt.",
+    "gates": "r111f full go test ./..., go vet, cli+deploy race, gofmt, catalog 1379 and build PASS in isolated network container.",
+    "recovery": "r34 fork exhaustion cleared by killing only exact temporary PTY candidate paths; Xray stayed active, port 8443 stayed listening, and main config SHA-256 remained 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d."
+  },
+  "reviewFindings": [
+    {
+      "id": "r111-review-1",
+      "status": "CLOSED_BY_TEST",
+      "item": "Committed add-user result lacked direct share action."
+    },
+    {
+      "id": "r111-review-2",
+      "status": "CLOSED_BY_REAL_PTY",
+      "item": "Backup create result lacked direct verification of the created archive."
+    },
+    {
+      "id": "r111-review-3",
+      "status": "CLOSED_BY_TEST",
+      "item": "Share host accepted URL/path/port and overlong DNS label."
+    },
+    {
+      "id": "r111-review-4",
+      "status": "NOT_A_PROVEN_DEFECT_FOR_STANDALONE_RELAY",
+      "item": "Reviewer assumed multiple relay backends; managed standalone relay has one proxy_pass, while multi-backend balance is a different topology. No unsupported home change."
+    },
+    {
+      "id": "r111-review-5",
+      "status": "CLOSED_BY_TEST_AND_PTY",
+      "item": "Long user rows were unwrapped; later pages could exceed terminal height under uniform page sizing."
+    },
+    {
+      "id": "r111-review-6",
+      "status": "CLOSED_BY_REAL_PTY",
+      "item": "Generic result page displayed two initial prompts."
+    }
+  ],
+  "invalidatedEvidence": [
+    "First r110b task batch had 150 failures caused by r34 fork/resource exhaustion; excluded from passing evidence.",
+    "Early r111 add-flow attempts failed on missing sandbox marker and harness wait mistakes; not counted as product passes.",
+    "Early r111c/r111e frames are process evidence, not final r111f candidate evidence.",
+    "Mixed-roster first user30 sequence used the wrong return assumption and entered a cancelled page; those frames were excluded and user30 was recaptured in fresh sessions."
+  ],
+  "notProven": [
+    "Final 18-screen recapture and independent visual/owner acceptance at eef73adba/r111f.",
+    "All six-language result states (ok/error/partial/cancel), long reports, ASCII/NO_COLOR and 40-row variants at the final SHA.",
+    "Native RTL shaping, native Windows amd64 and real mobile SSH.",
+    "TLS public-host derivation, multi-inbound/multi-user share, real client import/QR/data-plane verification.",
+    "Generic long-result all-caller visual acceptance, real ACME/certificate cleanup/reference and transaction-interruption matrices.",
+    "Port reserved/busy/recovery, real uninstall/purge, systemd/Nginx failure and restore/reinstall recovery.",
+    "Controlled update with Xray connectivity, real secondary secure join, all topologies, DNS/public ACME, migration and multi-topology backup restore.",
+    "Old-session disconnect timing across Reality/WS, real Fail2ban/iptables/block/Rill/TCP data plane and BBR/apply/rollback.",
+    "Online Actions translation generation, D2-07, D2-13, formal OPS re-signing and all pre-existing Goal requirements."
+  ]
+}

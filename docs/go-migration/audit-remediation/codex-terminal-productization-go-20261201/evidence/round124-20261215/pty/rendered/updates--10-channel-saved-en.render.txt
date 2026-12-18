@@ -1,0 +1,24 @@
+  Configure update source…
+
+  Signed Go manager update source saved. You can now check for updates.
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

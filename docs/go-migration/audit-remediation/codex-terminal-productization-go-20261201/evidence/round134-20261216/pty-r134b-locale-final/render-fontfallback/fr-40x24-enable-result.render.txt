@@ -1,0 +1,24 @@
+  Configurer la rotation des journaux…
+
+  La configuration de rotation gérée a
+  été écrite et validée.
+  logrotate.timer est actif.
+
+  0  Retour
+
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

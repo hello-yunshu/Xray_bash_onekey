@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "1797449815222901060-6058",
+  "state": "ROLLED_BACK",
+  "root": "/",
+  "archive": "/etc/idleleo/backup/manual-20261216T193445Z.tar.gz",
+  "archiveSha256": "049ce83e3869ed09235c7bd7f2933331838a04cda65b4c6ef5a5a4b3f323478f",
+  "preBackup": "/etc/idleleo/backup/pre-restore-20261216T193655Z.tar.gz",
+  "startedAt": "2026-12-16T19:36:55Z",
+  "updatedAt": "2026-12-16T19:36:55Z",
+  "reason": "service apply failed: systemctl restart xray exited 1: Job for xray.service failed because the control process exited with error code.",
+  "files": [
+    {
+      "path": "etc/idleleo/cert/xray.crt",
+      "hadOld": true,
+      "oldSha256": "75e9365784471d64ff26eb4f6c274cf6e31358043f83d92d3d0abe4002ad4cec",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 996,
+      "newSha256": "75e9365784471d64ff26eb4f6c274cf6e31358043f83d92d3d0abe4002ad4cec",
+      "mode": 416,
+      "snapshot": "000"
+    },
+    {
+      "path": "etc/idleleo/cert/xray.key",
+      "hadOld": true,
+      "oldSha256": "a2fcca60b98f0489bc683141377646444dad3a8810e8c8b9169d09d70ec29507",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 996,
+      "newSha256": "a2fcca60b98f0489bc683141377646444dad3a8810e8c8b9169d09d70ec29507",
+      "mode": 416,
+      "snapshot": "001"
+    },
+    {
+      "path": "etc/idleleo/conf/nginx/00-xray.conf",
+      "hadOld": true,
+      "oldSha256": "22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb",
+      "mode": 416,
+      "snapshot": "002"
+    },
+    {
+      "path": "etc/idleleo/conf/nginx/01-xray-80.conf",
+      "hadOld": true,
+      "oldSha256": "18ce0662e5e6941393ed1693c0ebd9a60c5fa8509bfef2f24aef9fb51f289f10",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "18ce0662e5e6941393ed1693c0ebd9a60c5fa8509bfef2f24aef9fb51f289f10",
+      "mode": 416,
+      "snapshot": "003"
+    },
+    {
+      "path": "etc/idleleo/conf/nginx/02-xray-server.conf",
+      "hadOld": true,
+      "oldSha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+      "mode": 416,
+      "snapshot": "004"
+    },
+    {
+      "path": "etc/idleleo/conf/nginx/127.0.0.1.wsServers",
+      "hadOld": true,
+      "oldSha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+      "mode": 416,
+      "snapshot": "005"
+    },
+    {
+      "path": "etc/idleleo/conf/nginx/nginx.default",
+      "hadOld": true,
+      "oldSha256": "28924d8c868aedb98e996bd4af1e3c4342d532e59f0ed7bd0e406905e0fb2fa0",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "28924d8c868aedb98e996bd4af1e3c4342d532e59f0ed7bd0e406905e0fb2fa0",
+      "mode": 416,
+      "snapshot": "006"
+    },
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "hadOld": true,
+      "oldSha256": "adf1be4cccb3f1599e8c79817e02ca7ffbfcf2c7143f7a1acae47ab74bd5e7c2",
+      "oldMode": 416,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd",
+      "mode": 416,
+      "snapshot": "007"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "hadOld": true,
+      "oldSha256": "0d3658d5a03065c6af82fd5f9e88cdc68686534bb48d7fc2e867e5927aa90453",
+      "oldMode": 420,
+      "oldUid": 0,
+      "oldGid": 0,
+      "newSha256": "2ae737270509772b046ee3d9c68861f870bf25f8b820a37ca92c6f830e285cb7",
+      "mode": 420,
+      "snapshot": "008"
+    },
+    {
+      "path": "etc/idleleo/v1/nginx.json",
+      "hadOld": true,
+      "oldSha256": "f32781ee1b1fea6827b674d513cebf28b8792776e77e80958b57b30083085398",
+      "oldMode": 420,
+      "oldUid": 0,
+      "oldGid": 995,
+      "newSha256": "f32781ee1b1fea6827b674d513cebf28b8792776e77e80958b57b30083085398",
+      "mode": 420,
+      "snapshot": "009"
+    }
+  ]
+}

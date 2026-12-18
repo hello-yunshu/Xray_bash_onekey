@@ -90,7 +90,11 @@ func recoverLocked(ctx context.Context, j Journal) (RecoverReport, error) {
 			return recoveryRequired(rep, j, last, "rollback write failed: "+err.Error())
 		}
 		if last.ServicePath != "" {
-			if err := (runtime.CommandService{Path: last.ServicePath}).Apply(ctx); err != nil {
+			service, serviceErr := runtime.ServiceApplierFromDescription(last.ServicePath)
+			if serviceErr != nil {
+				return recoveryRequired(rep, j, last, "rollback restored but service adapter could not be resolved: "+serviceErr.Error())
+			}
+			if err := service.Apply(ctx); err != nil {
 				return recoveryRequired(rep, j, last, "rollback applied but service restart failed: "+err.Error())
 			}
 		} else {

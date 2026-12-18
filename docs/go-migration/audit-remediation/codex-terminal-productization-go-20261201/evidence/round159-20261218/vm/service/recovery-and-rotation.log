@@ -1,0 +1,81 @@
+# Service lifecycle — recovery after the injected failure and real rotation dry-run
+
+Follow-up to `lifecycle-raw.log` (step 8 failed because systemd's start-rate limit
+was still armed after the injected `ExecStartPre=/bin/false` restart loop).
+
+```
+=== rate-limit observation
+failed
+Dec 18 07:32:46 r159-vm systemd[1]: xray.service: Start request repeated too quickly.
+Dec 18 07:32:46 r159-vm systemd[1]: xray.service: Failed with result 'exit-code'.
+Dec 18 07:32:46 r159-vm systemd[1]: Failed to start xray.service - Xray Service.
+=== reset-failed + start
+start_rc=0
+active
+=== install logrotate (environment prep; the Go manager refuses to run a package manager itself)
+Created symlink '/etc/systemd/system/timers.target.wants/logrotate.timer' → '/usr/lib/systemd/system/logrotate.timer'
+```
+
+```
+=== rotate enable
+{
+  "enabled": true,
+  "configPath": "/etc/logrotate.d/xray_log_cleanup",
+  "dropinPath": "/etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf",
+  "timerActive": true,
+  "timerStateKnown": true,
+  "warnings": []
+}
+rc=0
+=== dry-run (logrotate -d /etc/logrotate.d/xray_log_cleanup)
+Handling 2 logs
+
+rotating pattern: /var/log/xray/*.log weekly empty log files are not rotated, (3 rotations), old logs are removed
+considering log /var/log/xray/access.log
+Creating new state
+  Now: 2026-12-18 07:34
+  Last rotated at 2026-12-18 07:00
+  log does not need rotating (log has already been rotated)
+considering log /var/log/xray/error.log
+  ...
+rotating pattern: /usr/local/nginx/logs/*.log weekly empty log files are not rotated, (3 rotations), old logs are removed
+considering log /usr/local/nginx/logs/access.log
+  ...
+considering log /usr/local/nginx/logs/error.log
+  ...
+not running postrotate script, since no logs were rotated
+=== timer
+Sat 2026-12-19 00:59:42 UTC   17h -   - logrotate.timer   logrotate.service
+=== disable
+{
+  "enabled": false,
+  "timerActive": true,
+  "timerStateKnown": true,
+  "removed": [
+    "/etc/logrotate.d/xray_log_cleanup",
+    "/etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf"
+  ],
+  "warnings": []
+}
+rc=0
+no_managed_left
+=== final
+active
+active
+LISTEN 0 4096 127.0.0.1:10000 0.0.0.0:*
+```
+
+Before logrotate was installed, `xray logs rotate enable` refused with rc=1 and
+wrote nothing:
+
+```
+Operation failed: logrotate is not installed; install it first, then re-run:
+  Debian/Ubuntu: apt-get update && apt-get install -y logrotate
+  ...
+the Go manager never runs the OS package manager (Bash installs it automatically), so nothing was written
+```
+
+Operational note: after the injected failure the unit stayed `failed` with
+"Start request repeated too quickly" until `systemctl reset-failed` cleared the
+rate limit; the product's `service start` correctly surfaced the systemctl
+failure (rc=1) instead of reporting success.

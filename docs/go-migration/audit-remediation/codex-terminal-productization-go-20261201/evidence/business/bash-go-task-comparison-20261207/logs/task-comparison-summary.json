@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-07",
+  "container": "bash-go-baseline-20261207",
+  "image": "idleleo-e2e:24.04",
+  "disposable": true,
+  "candidate": {
+    "commit": "d036074b1c8bb1cbc500ef106c32b3848cf7a140",
+    "idleleoSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+    "recoverSha256": "f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449"
+  },
+  "bashBaseline": {
+    "version": "3.3.6",
+    "sourceCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+    "installBlob": "6b259f326e311a672779596ac454f027c7731924",
+    "installFileSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c"
+  },
+  "runtime": {
+    "xray": "26.11.9",
+    "systemd": true,
+    "initialVlessClients": 1,
+    "finalVlessClients": 3,
+    "finalXrayActive": true,
+    "finalXrayConfigTestExit": 0,
+    "finalConfigSha256": "947fe230bb261b506086064dad61c31d9f954c7f5e9a697a2e902cea114707e2",
+    "finalBridgeState": "RECOVERY_REQUIRED",
+    "recoveryEntrySha256": "f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449"
+  },
+  "tasks": {
+    "bashInstall": {
+      "result": "PASS",
+      "facts": [
+        "Frozen Bash v3.3.6 install ran in disposable Docker/systemd container",
+        "Xray active",
+        "initial sanitized config has one VLESS client"
+      ]
+    },
+    "bashAddUser": {
+      "result": "PASS_WITH_CAPTURE_BOUNDARY",
+      "beforeClients": 2,
+      "afterClients": 3,
+      "facts": [
+        "Menu 2 > 1 > 2",
+        "explicit test email accepted",
+        "UUID generated internally",
+        "service stop/start completed",
+        "Xray config test exit 0",
+        "PTY ends at Bash return-to-menu pause after task"
+      ]
+    },
+    "goAddUser": {
+      "result": "PASS",
+      "beforeClients": 3,
+      "afterClients": 4,
+      "facts": [
+        "Menu 2 > 2",
+        "separate add-user input and explicit confirmation pages",
+        "transaction state COMMITTED",
+        "result page says client not yet verified",
+        "Xray active/config test exit 0",
+        "real local Xray client via SOCKS probe returned HTTP 301 and 167 bytes"
+      ]
+    },
+    "bashRemoveUser": {
+      "result": "PASS_WITH_CAPTURE_BOUNDARY",
+      "beforeClients": 4,
+      "afterClients": 3,
+      "facts": [
+        "Menu 2 > 1 > 3",
+        "selected non-primary user row 3 from four entries",
+        "delete completed and Xray restarted",
+        "Xray active/config test exit 0",
+        "PTY ends at main menu after completed task"
+      ]
+    },
+    "goRemoveUser": {
+      "result": "OPEN_NO_MUTATION",
+      "facts": [
+        "Go menu showed current status unavailable after Bash changed config hash following PREPARED migration",
+        "Go read-only xray user list returned three rows",
+        "no Go removal was performed"
+      ]
+    },
+    "goMigration": {
+      "result": "PARTIAL_FAIL_CLOSED",
+      "facts": [
+        "first prepare rejected missing idleleo-recover without changing service/config",
+        "installed hash-verified recovery helper",
+        "second prepare reached PREPARED convertible with exact candidate hash",
+        "a later Go add and Bash remove changed runtime config after PREPARED",
+        "validation refused activation: runtime config drifted since prepare",
+        "rollback then refused to delete manager metadata changed by subsequent Go transaction and entered RECOVERY_REQUIRED",
+        "Xray remained active; final Xray config test exit 0"
+      ]
+    },
+    "backup": {
+      "result": "PASS",
+      "facts": [
+        "Go backup confirmed only after explicit choice 1",
+        "archive stayed inside disposable container",
+        "4 files, 4190 bytes",
+        "SHA-256 152f4114e49a39f000be31a2db54d0474b646ed752e75391d93154792bef6544"
+      ]
+    }
+  },
+  "limitations": [
+    "This is a focused live comparison, not the complete D2 comparison matrix. Bash-versus-Go comparison remains open for port, service/log workflow, update, and backup/restore. Certificate is not applicable in this Reality/raw fixture.",
+    "Migration was not activated; the drift rejection and recovery-required results are preserved failures, not pass evidence.",
+    "Candidate prepare was not pinned to a trusted candidate manifest; the UI emitted candidate-unpinned warning."
+  ]
+}

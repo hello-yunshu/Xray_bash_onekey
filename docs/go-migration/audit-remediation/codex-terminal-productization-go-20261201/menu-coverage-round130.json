@@ -1,0 +1,72 @@
+{
+  "round": 130,
+  "date": "2026-12-16",
+  "productBaseCommit": "aa8aa7c90",
+  "productCommit": "1082e4fce",
+  "candidate": "r130c",
+  "candidateNote": "r130b passed the complete gate and built e6afb634; one final fail-closed index guard was then added. r130c passed the complete gate and built 489515e07104086df69b0de2e634ca6196b1ccd60d77da4263723c56c0286558.",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1489,
+  "scope": [
+    "Reality selected shortId removal in the ordinary menu",
+    "exact typed shortId confirmation and last-ID warning",
+    "successful-probe-specific result wording",
+    "narrow confirmation layout regression"
+  ],
+  "selectedRemoval": {
+    "status": "IMPLEMENTED_AND_REAL_PTY_VERIFIED",
+    "flow": "Reality node edit -> Manage Reality short IDs -> 3 Remove selected -> numbered object selection -> real dry-run -> type exact selected ID -> shared config edit transaction",
+    "safety": [
+      "object list comes from real short-id-list; share URIs and UUIDs are not rendered",
+      "numeric selection is range validated locally and invalid input can retry without dispatching removal",
+      "dry-run must report a change before confirmation",
+      "apply requires the exact selected short ID, not only y/N",
+      "zero/EOF cancels before apply",
+      "the only accepted ID receives an additional client-migration warning",
+      "core remains the owner of validation, restart, probe, backup and rollback"
+    ],
+    "realEvidence": {
+      "candidateUsedForPTY": "r130b-final/e6afb6344993e37a935cec0823942dcaa1d1b86ca9606573f569f8f27b3b7440",
+      "english": "real menu removal of a temporary second ID; mismatch retry and exact typed confirmation; result count=1 and RealityProbe ok through 127.0.0.1:8443",
+      "locales": "final zh/fr 40x24 dry-run confirmation frames were captured and cancelled; they do not prove localized apply transactions",
+      "restore": "final config SHA256 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d, metadata matched, one original ID, Xray active",
+      "evidence": "evidence/round130-20261216/pty-final/capture-records.json"
+    },
+    "notProven": [
+      "removing the only accepted ID for real: warning/cancel and page model only, deliberately no all-client outage",
+      "selected removal behind Reality+Nginx/balance topologies",
+      "mobile client migration after removal"
+    ]
+  },
+  "privateKeyRotation": {
+    "status": "STILL_CLI_ONLY",
+    "reason": "not included in this behavior slice; requires separate old-link disclosure, typed phrase rotate-reality-key, rollback-probe and real PTY tests",
+    "menuScopeCopy": "says private-key rotation remains a separate high-risk CLI operation"
+  },
+  "resultWording": {
+    "autoAdd": "committed-only keeps the no-connection-proof wording; RealityProbe prefix ok: selects autoDoneWithProbe",
+    "remove": "successful removal plus ok probe selects removeDoneWithProbe; failure never uses success copy",
+    "remainingPolish": "the generic gRPC result still repeats Configuration committed as heading and checked detail; not changed in this Reality-only slice"
+  },
+  "layout": {
+    "test": "six languages x 40/80/120 columns x 24-row budget, including target/impact/exact-input/last-ID rows and short prompt",
+    "result": "PASS for the modeled confirmation page after concise copy and short prompt",
+    "realPTY": "zh/fr 40x24 and en 80x24 final frames inspected; final public transcripts use equal-length synthetic IDs to avoid changing wrapping during sanitization",
+    "harnessHistory": "earlier captures exposed a long unwrapped bottom prompt; they are preserved under pre-prompt-fix, not presented as final passes. Several collector waits used English tokens and caused timeouts; no business failure is inferred.",
+    "notProven": "all six real PTYs, all result/error pages, 120x40, native RTL shaping, physical terminals and owner visual acceptance"
+  },
+  "gates": {
+    "r130aIntermediate": "full go test/vet/race/catalog/build passed before the final prompt copy change; log preserved",
+    "r130b": "full go test ./..., go vet ./..., cli/deploy/xraycfg race, catalog 1489 and build passed; SHA e6afb6344993e37a935cec0823942dcaa1d1b86ca9606573f569f8f27b3b7440",
+    "r130c": "PASS: full go test ./..., go vet ./..., cli/deploy/xraycfg race, catalog 1489 and build; SHA 489515e07104086df69b0de2e634ca6196b1ccd60d77da4263723c56c0286558",
+    "cliI18n": "full internal/cli and internal/i18n tests passed before final one-line guard; focused Reality tests passed after it"
+  },
+  "goalBlockersUnchanged": [
+    "private-key rotation guided flow",
+    "logrotate timer-active and scheduled retention proof",
+    "gRPC Nginx/TLS regeneration and data plane",
+    "final-SHA 18-screen revalidation and full six-language all-state matrix",
+    "owner visual acceptance, public ACME, Windows/mobile/native RTL, secondary/migration/old-session and complete OPS/D2",
+    "overall GOAL acceptance"
+  ]
+}

@@ -1,0 +1,40 @@
+spawn docker run --rm -it -e TERM=xterm -v /private/tmp/xray-go-menu-20261128/bin:/out -v /private/tmp/xray-go-menu-20261128/temporary:/sandbox golang:1.27.4-bookworm /out/idleleo --root /sandbox --lang en
+L
+3
+0
+L
+3
+0
+[1;36mIdleleo · Xray Manager[0m 0.2.0-phase04
+Status: Not installed
+------------------------------------------------------------------------------
+[1m1 Nodes and sharing · Config, connection details, and QR[0m
+[1m2 Users · Inspect and manage user credentials[0m
+[1m3 Network and security · Relay, backends, Guard, firewall[0m
+[1m4 Certificates · Validity and renewal status[0m
+[1m5 Runtime and diagnostics · Traffic, logs, services, health checks[0m
+[1m6 Maintenance and updates · Backup, restore, migration, manual updates[0m
+[1m7 Settings · Language and CLI help[0m
+0  Exit    ?  Help    L  Change language
+Choose an action › 1  简体中文
+2  English
+3  Français
+4  فارسی
+5  Русский
+6  한국어
+0  Cancel
+Choose an action › 
+Utilisée pour cette session ; les paramètres système n’ont pas changé.
+[1;36mIdleleo · Gestionnaire Xray[0m 0.2.0-phase04
+État: Non installé
+------------------------------------------------------------------------------
+[1m1 Nœuds et partage · Configuration, connexion et QR[0m
+[1m2 Utilisateurs · Consulter et gérer les identifiants[0m
+[1m3 Réseau et sécurité · Relais, backends, Guard, pare-feu[0m
+[1m4 Certificats · Validité et état du renouvellement[0m
+[1m5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé[0m
+[1m6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles[0m
+[1m7 Paramètres · Langue et aide CLI[0m
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

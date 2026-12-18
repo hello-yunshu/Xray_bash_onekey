@@ -1,0 +1,24 @@
+  Users / Add a user…
+
+  Node: Reality · 443
+  UUID: generated automatically; advanced UUID options are available on the
+  confirmation page
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Enter the user name ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

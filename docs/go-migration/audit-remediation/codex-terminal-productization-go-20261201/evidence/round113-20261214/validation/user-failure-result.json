@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "scenario": "duplicate add precheck",
+  "configMutationExpected": false
+}

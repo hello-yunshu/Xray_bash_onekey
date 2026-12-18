@@ -91,7 +91,11 @@ jobs:
           # S1: the ONLINE mutation entrypoint must exit at the Go metadata gate
           # before OS validation, logging, network, packages or /etc writes.
           # Runs first because it needs a clean runner without /etc/idleleo.
-          sudo -E bash .github/test/test_install_top_level_refusal.sh
+          docker run --rm --network none \
+            -v "$GITHUB_WORKSPACE:/workspace:ro" \
+            -w /workspace \
+            ubuntu:24.04 \
+            bash .github/test/test_install_top_level_refusal.sh
           bash .github/test/test_redact.sh
           bash .github/test/test_fail2ban.sh
           bash .github/test/test_nginx_tar_security.sh

@@ -1,0 +1,22 @@
+{
+  "round": 61,
+  "date": "2026-12-12",
+  "productCommit": "a740f4000",
+  "candidateSha256": "c0891a71d57c70752bdab5d43740728fa6991443f697ef61e4768654bf2404d1",
+  "report": "../../report-round61-20261212.md",
+  "overall": "COPY_FIXED_20_FRAMES_GEOMETRY_PASS; NO_COLOR_SUPERSEDED_BY_ROUND62; GOAL_NO_GO_OPEN",
+  "finalFrames": 20,
+  "userResultFrames": 11,
+  "portScenariosIncludingRestores": 9,
+  "gates": [
+    "gates/layout-check.json",
+    "gates/user-semantic-check.json",
+    "gates/full-test-vet-race.log",
+    "gates/final-state.txt"
+  ],
+  "superseded": ["all Round61 NO_COLOR final-screen layout claims; see round62"],
+  "configSha256": {
+    "reality": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "ws": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb"
+  }
+}

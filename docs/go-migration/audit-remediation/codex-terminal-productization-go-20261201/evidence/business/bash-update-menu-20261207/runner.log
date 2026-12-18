@@ -1,0 +1,3 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+CAPTURED bash-xray-update-downgrade-guard mode=update decision=refused-downgrade bytes=8742
+runner_exit=0

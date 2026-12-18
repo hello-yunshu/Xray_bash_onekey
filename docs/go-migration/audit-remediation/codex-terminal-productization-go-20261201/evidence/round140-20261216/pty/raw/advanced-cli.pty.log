@@ -1,0 +1,22 @@
+[2J[H[1;36m  Advanced CLI command index /[0m
+[1;36m  Settings[0m
+
+[2m  Use these commands only when a task[0m
+[2m  specifically asks for the advanced[0m
+[2m  CLI. Ordinary setup and common[0m
+[2m  changes do not require validator or[0m
+[2m  service-manager paths.[0m
+[0m  idleleo xray --help[0m
+[0midleleo xray block --help[0m
+[0midleleo backup --help[0m
+[0m  Command groups: xray · xray cert ·[0m
+[0m  net · fail2ban · schedule · backup ·[0m
+[0m  update · doctor[0m
+[2m  Add --help to a command or subgroup[0m
+[2m  to see the help available for that[0m
+[2m  route. The menu does not ask for[0m
+[2m  low-level executable paths.[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

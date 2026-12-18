@@ -1,0 +1,15 @@
+{
+  "round": 93,
+  "reviewerType": "general_purpose_task",
+  "initialVerdict": "CHANGES_REQUESTED",
+  "findings": [
+    {"severity": "MAJOR", "status": "CLOSED_STATIC", "finding": "reserved override could replace ROLLED_BACK/RECOVERY_REQUIRED with ordinary FAILED; fixed by checking EditRollbackStatus attempted before override."},
+    {"severity": "MAJOR", "status": "CLOSED", "finding": "reserved/busy did not take precedence over stage guidance; priority and busyPort-specific text added."},
+    {"severity": "MINOR", "status": "CLOSED", "finding": "verified transaction rollback contradicted unknown-state guidance; partialNext now used."},
+    {"severity": "MINOR", "status": "CLARIFIED_TEST_SCOPE", "finding": "Main-page leak test did not cover Details. Details intentionally retains existing technical backup/probe evidence; test now states this boundary and only asserts main-page omission."},
+    {"severity": "MINOR", "status": "REMAINING_TEST_GAP", "finding": "Retry action label/flow and reserved+recovery combination not dynamically proven."}
+  ],
+  "finalConclusion": "Two MAJOR findings and rollback contradiction CLOSED in focused static re-review; no new BLOCKER/MAJOR in scope. No whole-Goal approval.",
+  "verification": "Reviewer was read-only/static and did not run tests. Main agent ran full Go gates, 137-source scan and seven component PTY flows.",
+  "notClaimed": ["No real network failure injection", "No real reserved/busy+recovery E2E", "No whole-Goal or release approval"]
+}

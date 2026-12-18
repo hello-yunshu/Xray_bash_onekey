@@ -1,0 +1,282 @@
+{
+  "binary": "/tmp/idleleo-r149",
+  "root": "/tmp/r149-fakeroot",
+  "records": [
+    {
+      "name": "home-idle-sigint",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 683,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "home-idle-eof",
+      "exitCode": 0,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 683,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 0,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "users-page-sigint",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 1533,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-name-sigint",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 1828,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-name-ctrlc",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 1830,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-name-eof",
+      "exitCode": 0,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 3070,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 0,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-confirm-sigint",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 2286,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-confirm-zero",
+      "exitCode": -9,
+      "markerFound": true,
+      "resultMarkerFound": true,
+      "timedOut": false,
+      "killedAfterResult": true,
+      "bytes": 2329,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": -9,
+        "markerFound": true,
+        "resultMarkerFound": true
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-uuid-sigint",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 2964,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "add-user-uuid-eof",
+      "exitCode": 0,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 4214,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 0,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "remove-preview-sigint",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 2640,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "remove-preview-ctrlc",
+      "exitCode": 130,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 2642,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 130,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "remove-preview-eof",
+      "exitCode": 0,
+      "markerFound": true,
+      "resultMarkerFound": false,
+      "timedOut": false,
+      "killedAfterResult": false,
+      "bytes": 3793,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": 0,
+        "markerFound": true,
+        "resultMarkerFound": false
+      },
+      "match": true
+    },
+    {
+      "name": "remove-preview-zero",
+      "exitCode": -9,
+      "markerFound": true,
+      "resultMarkerFound": true,
+      "timedOut": false,
+      "killedAfterResult": true,
+      "bytes": 2683,
+      "changedFiles": false,
+      "archived": {
+        "exitCode": -9,
+        "markerFound": true,
+        "resultMarkerFound": true
+      },
+      "match": true
+    },
+    {
+      "mode": "devnull",
+      "exitCode": 2,
+      "stdoutEscapes": 0,
+      "stderrEscapes": 0,
+      "archived": {
+        "exitCode": 2,
+        "stdoutEscapes": 0,
+        "stderrEscapes": 0
+      },
+      "spec": "devnull",
+      "match": true
+    },
+    {
+      "mode": "json",
+      "exitCode": 2,
+      "stdoutEscapes": 0,
+      "stderrEscapes": 0,
+      "archived": {
+        "exitCode": 2,
+        "stdoutEscapes": 0,
+        "stderrEscapes": 0
+      },
+      "spec": "json",
+      "match": true
+    },
+    {
+      "mode": "pipe",
+      "exitCode": 2,
+      "stdoutEscapes": 0,
+      "stderrEscapes": 0,
+      "archived": {
+        "exitCode": 2,
+        "stdoutEscapes": 0,
+        "stderrEscapes": 0
+      },
+      "spec": "pipe",
+      "match": true
+    },
+    {
+      "mode": "redirect",
+      "exitCode": 2,
+      "stdoutEscapes": 0,
+      "stderrEscapes": 0,
+      "archived": {
+        "exitCode": 2,
+        "stdoutEscapes": 0,
+        "stderrEscapes": 0
+      },
+      "spec": "redirect",
+      "match": true
+    }
+  ]
+}

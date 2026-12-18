@@ -1,0 +1,39 @@
+{
+  "round": 123,
+  "date": "2026-12-15",
+  "productCommit": "edde104b6",
+  "candidate": "r123b",
+  "candidateSha256": "21c04e1ed56e1eaee77bcf46429c78d9e63ffbe0a498271c400a330867cdd1e6",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closedPartial": [
+    "isolated TLS/WS Nginx topology recreated without touching r55",
+    "real menu 8443->18446 committed and Nginx listened on 18446",
+    "real menu restore 18446->8443; services active and metadata/Xray config restored"
+  ],
+  "notProven": [
+    "18446 client data plane",
+    "failure rollback for Nginx/TLS port mutation",
+    "public ACME/trusted unexpired certificate",
+    "all TLS/multi-inbound topologies"
+  ],
+  "evidence": "evidence/round123-20261215/tls-nginx-port/summary.json",
+  "catalogMessages": 1414,
+  "resultLocaleFixture": {
+    "cases": 36,
+    "states": [
+      "ok",
+      "partial",
+      "error"
+    ],
+    "languages": 6,
+    "widths": [
+      40,
+      80
+    ],
+    "rows": 24,
+    "status": "36/36 rendered in real PTY; no unresolved catalog keys; independent review 2 findings CLOSED",
+    "boundary": "typed-page display fixture, no dispatch or real transaction; not real business evidence, not full six-language result matrix",
+    "evidence": "evidence/round123-20261215/result-locales-fixture/collection.json"
+  },
+  "gates": "r123b full go test/vet/race/catalog/build passed"
+}

@@ -1,16 +1,32 @@
 package deploy
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
 )
+
+type lockedBuffer struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (b *lockedBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.b.Write(p)
+}
+func (b *lockedBuffer) String() string { b.mu.Lock(); defer b.mu.Unlock(); return b.b.String() }
 
 func stubLogrotate(t *testing.T, bin string, checkErr error) {
 	t.Helper()
@@ -26,6 +42,93 @@ func stubLogrotate(t *testing.T, bin string, checkErr error) {
 	t.Cleanup(func() {
 		lookPathLogrotate, checkLogrotate, nginxLogAccount = oldLook, oldCheck, oldAccount
 	})
+}
+
+func TestShowLogBoundsSnapshotAndFollowsAppends(t *testing.T) {
+	root := sandbox(t)
+	path := writeLog(t, root, "var/log/xray/access.log", "old-1\nold-2\nold-3\n")
+	var snapshot bytes.Buffer
+	if err := ShowLog(context.Background(), root, "access", 2, false, &snapshot); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := snapshot.String(), "old-2\nold-3\n"; got != want {
+		t.Fatalf("snapshot=%q want %q", got, want)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	var followed lockedBuffer
+	done := make(chan error, 1)
+	go func() { done <- ShowLog(ctx, root, "access", 1, true, &followed) }()
+	deadline := time.Now().Add(time.Second)
+	for time.Now().Before(deadline) && !strings.Contains(followed.String(), "old-3") {
+		time.Sleep(10 * time.Millisecond)
+	}
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0)
+	if err != nil {
+		cancel()
+		t.Fatal(err)
+	}
+	_, err = f.WriteString("live-marker\n")
+	_ = f.Close()
+	if err != nil {
+		cancel()
+		t.Fatal(err)
+	}
+	deadline = time.Now().Add(time.Second)
+	for time.Now().Before(deadline) && !strings.Contains(followed.String(), "live-marker") {
+		time.Sleep(10 * time.Millisecond)
+	}
+	cancel()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if got := followed.String(); !strings.Contains(got, "old-3") || !strings.Contains(got, "live-marker") {
+		t.Fatalf("follow missed records: %q", got)
+	}
+}
+
+func TestShowLogSnapshotCancellationStopsLargeRead(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	blocking := &cancelBlockingReader{started: make(chan struct{}), release: make(chan struct{})}
+	done := make(chan error, 1)
+	go func() {
+		done <- writeLastLogLines(ctx, contextLogReader{ctx: ctx, r: blocking}, 20, io.Discard)
+	}()
+	select {
+	case <-blocking.started:
+	case <-time.After(time.Second):
+		cancel()
+		t.Fatal("snapshot did not reach its blocking read")
+	}
+	cancel()
+	close(blocking.release)
+	select {
+	case err := <-done:
+		if !errors.Is(err, context.Canceled) {
+			t.Fatalf("cancelled read returned %v, want context.Canceled", err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("snapshot read did not observe cancellation")
+	}
+}
+
+// cancelBlockingReader returns one valid record and then blocks until its
+// context is already cancelled. The started channel makes the test cancel at a
+// deterministic point instead of racing bufio's read-ahead buffer.
+type cancelBlockingReader struct {
+	started chan struct{}
+	release chan struct{}
+	calls   int
+}
+
+func (r *cancelBlockingReader) Read(p []byte) (int, error) {
+	r.calls++
+	if r.calls == 1 {
+		return copy(p, "first-line\n"), nil
+	}
+	close(r.started)
+	<-r.release
+	return 0, io.EOF
 }
 
 func writeLog(t *testing.T, root, rel, body string) string {
@@ -179,6 +282,100 @@ func TestEnableLogRotationKeepsLiveConfigWhenCheckFails(t *testing.T) {
 		for _, entry := range entries {
 			t.Fatalf("temporary file left behind: %s", entry.Name())
 		}
+	}
+}
+
+func TestRotationTimerStateIsObservedAfterEnableAndDisable(t *testing.T) {
+	root := sandbox(t)
+	stubLogrotate(t, "/usr/sbin/logrotate", nil)
+	oldCmd, oldQuery, oldManaged := serviceCommand, serviceQuery, serviceManaged
+	t.Cleanup(func() {
+		serviceCommand, serviceQuery, serviceManaged = oldCmd, oldQuery, oldManaged
+	})
+	serviceManaged = func(string) bool { return true }
+	serviceCommand = func(context.Context, ...string) error { return nil }
+	state := "active"
+	serviceQuery = func(_ context.Context, args ...string) string {
+		if len(args) >= 2 && args[0] == "is-active" && args[1] == logrotateTimer {
+			return state
+		}
+		return "unknown"
+	}
+	enabled, err := EnableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !enabled.TimerActive || !enabled.TimerStateKnown {
+		t.Fatalf("active enable report = %+v", enabled)
+	}
+	state = "inactive"
+	disabled, err := DisableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if disabled.TimerActive || !disabled.TimerStateKnown {
+		t.Fatalf("inactive disable report = %+v", disabled)
+	}
+	state = "unknown"
+	unknown, err := DisableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if unknown.TimerActive || unknown.TimerStateKnown {
+		t.Fatalf("unknown timer must not be reported as confirmed kept: %+v", unknown)
+	}
+}
+
+func TestEnableRotationFailureKeepsObservedTimerReport(t *testing.T) {
+	root := sandbox(t)
+	stubLogrotate(t, "/usr/sbin/logrotate", errors.New("syntax error"))
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(context.Context, ...string) string { return "active" },
+	)
+
+	report, err := EnableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err == nil {
+		t.Fatal("invalid logrotate config must fail")
+	}
+	if report.Enabled {
+		t.Fatalf("failed enable cannot claim completion: %+v", report)
+	}
+	if !report.TimerStateKnown || !report.TimerActive {
+		t.Fatalf("post-failure timer observation was lost: %+v", report)
+	}
+}
+
+func TestDisableRotationFailureKeepsRemovedFilesAndTimerState(t *testing.T) {
+	root := sandbox(t)
+	stubLogrotate(t, "/usr/sbin/logrotate", nil)
+	enabled, err := EnableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(enabled.DropinPath); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(enabled.DropinPath, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(enabled.DropinPath, "keep"), []byte("keep"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(context.Context, ...string) string { return "inactive" },
+	)
+
+	report, err := DisableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err == nil {
+		t.Fatal("removing a non-empty directory in place of the drop-in must fail")
+	}
+	if !report.Partial || len(report.Removed) != 1 || report.Removed[0] != enabled.ConfigPath {
+		t.Fatalf("partial removal facts were lost: %+v", report)
+	}
+	if !report.TimerStateKnown || report.TimerActive {
+		t.Fatalf("timer observation was lost: %+v", report)
 	}
 }
 

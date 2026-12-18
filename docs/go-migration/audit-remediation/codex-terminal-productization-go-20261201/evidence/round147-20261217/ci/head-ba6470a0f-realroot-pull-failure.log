@@ -1,0 +1,5 @@
+Unable to find image 'golang:1.27.4' locally
+docker: Error response from daemon: Head "https://registry-1.docker.io/v2/library/golang/manifests/1.27.4": toomanyrequests: too many failed login attempts for username or IP address
+
+Run 'docker run --help' for more information
+##[error]Process completed with exit code 125.

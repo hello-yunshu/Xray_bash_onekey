@@ -1,0 +1,7 @@
+started_utc=2026-12-06T20:13:34Z
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	(cached)
+test_exit_code=0
+finished_utc=2026-12-06T20:13:36Z
+candidate_sha256=29c0fffa842ad6600602db9aaeedc834ffb5ce19ebd161ffe6b64df1b6f89410
+version=idleleo 0.2.0-phase04（Go）

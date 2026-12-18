@@ -1,0 +1,12 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "<uuid>",
+  "email": "<email>",
+  "flow": "xtls-rprx-vision",
+  "host": "127.0.0.1",
+  "port": 8443,
+  "shareUri": "vless://<redacted>",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 127.0.0.1\n    port: 8443\n    uuid: <uuid>\n    network: tcp\n    udp: true\n    tls: true\n    servername: staticview.microsoft.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: <redacted>\n      short-id: <redacted>\n",
+  "warnings": []
+}

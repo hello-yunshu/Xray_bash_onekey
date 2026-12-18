@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "round": 42,
+  "date": "2026-12-12",
+  "candidateCommit": "0f6c7a298d95385ce2a81f0f35234ed6d215bab6",
+  "candidateSha256": "dbc88d01b40684f11184b4bfc42a8eac7b5c2263c6938f2e8a909acaf80c1e18",
+  "overall": "REAL_NON_PRIMARY_REMOVAL_COMMITTED; SESSION_DISCONNECT_AND_PORT_RESULT_PARTIAL_OPEN",
+  "routes": [
+    {
+      "task": "remove non-primary user",
+      "route": "2 → 3 → 1(r40-preview) → 1",
+      "status": "REAL_COMMITTED_CLIENT_UNVERIFIED",
+      "evidence": "screenshots/remove-preview-r40-en-80x24.png and remove-result-r40-en-80x24.png",
+      "before": {"users": 2, "nonPrimary": 1},
+      "after": {"users": 1, "nonPrimary": 0},
+      "configSha256Before": "4dbcde6f5bb99ca804f8c02b6f95a39b86446ebdd3499e9c478be7f2f9e6b921",
+      "configSha256After": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+      "gap": "No pre-established r40-preview session and no verified disconnect/new-connection rejection timing."
+    },
+    {
+      "task": "user list after removal",
+      "route": "2 → 1",
+      "status": "REAL_ONLY_PRIMARY_REMAINS",
+      "evidence": "screenshots/users-list-after-remove-en-80x24.png and gates/users-after.json"
+    },
+    {
+      "task": "preserved primary data plane",
+      "route": "doctor --client-probe through 127.0.0.1:8443",
+      "status": "REAL_CLIENT_PASS",
+      "evidence": "gates/client-probe-after-remove.json: HTTP 200/589 bytes; 9 OK/2 WARN/0 FAIL/2 SKIP",
+      "gap": "Uses retained primary user, not deleted r40-preview."
+    }
+  ],
+  "remaining": [
+    "deleted-user live session disconnect and new-connection rejection proof",
+    "six-language and 40/120-column removal result matrix",
+    "contract result-error with verified rollback on port route",
+    "contract result-partial in port context without bypassing probes",
+    "full topology, home states, maintenance and 18-screen owner signoff"
+  ]
+}

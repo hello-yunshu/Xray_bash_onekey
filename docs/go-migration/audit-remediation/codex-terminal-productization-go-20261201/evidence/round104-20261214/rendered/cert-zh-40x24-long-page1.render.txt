@@ -1,0 +1,24 @@
+  清理未使用的受管证书… / 证书管理
+
+  只会删除所有权已确认且没有活动引用的
+  项目证书。所有权不明确或仍被引用的文
+  件会保留。
+  计划变更：删除 30 项，保留 3 项。
+  计划删除：etc/idleleo/cert/very-long
+  -managed-certificate-name-01.crt
+  计划删除：etc/idleleo/cert/very-long
+  -managed-certificate-name-01.key
+  计划删除：etc/idleleo/cert/very-long
+  -managed-certificate-name-02.crt
+  计划删除：etc/idleleo/cert/very-long
+  -managed-certificate-name-02.key
+  计划删除：etc/idleleo/cert/very-long
+  -managed-certificate-name-03.crt
+  第 1/5 页 · N 下页 · P 上页
+
+  0  返回上一级
+  N  下一页（N）
+  P  上一页（P）
+
+  选择操作 ›
+

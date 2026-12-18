@@ -1,0 +1,71 @@
+5
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  Xray Inconnu                            Nginx S/O[0m
+[0m  Reality + raw                           Port public 443[0m
+[0m  Utilisateurs 0                          Cert. S/O[0m
+
+[33m  État du service non détecté. Revérifiez l’état ou lancez un diagnostic.[0m
+  [36mD[0m  Lancer le diagnostic
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m[2J[H[1;36m  Idleleo / Exécution et diagnostic[0m
+
+  [36mS[0m  Services
+[2m   État, démarrage, arrêt, redémarrage, rechargement et journaux récents[0m
+  [36mT[0m  Journaux et trafic
+[2m   Instantanés, suivi, nettoyage et échantillons de trafic limités[0m
+  [36mD[0m  Diagnostic et vitesse
+[2m   Contrôles, aperçu, Rill et test de débit[0m
+  [36mA[0m  Toutes les tâches et raccourcis numériques
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m7
+[2J[H[1;36m  Afficher l’état des services / Exécution et diagnostic[0m
+
+[31m  Impossible de lire l’état du service. Cela ne prouve pas sa santé.[0m
+[2m  Détail : service commands operate on the real system only (--root must be /)[0m
+
+[2m  0  Retour[0m
+
+[1m  Choisissez une action ›[0m
+0
+[2J[H[1;36m  Idleleo / Exécution et diagnostic[0m
+
+  [36mS[0m  Services
+[2m   État, démarrage, arrêt, redémarrage, rechargement et journaux récents[0m
+  [36mT[0m  Journaux et trafic
+[2m   Instantanés, suivi, nettoyage et échantillons de trafic limités[0m
+  [36mD[0m  Diagnostic et vitesse
+[2m   Contrôles, aperçu, Rill et test de débit[0m
+  [36mA[0m  Toutes les tâches et raccourcis numériques
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  Xray Inconnu                            Nginx S/O[0m
+[0m  Reality + raw                           Port public 443[0m
+[0m  Utilisateurs 0                          Cert. S/O[0m
+
+[33m  État du service non détecté. Revérifiez l’état ou lancez un diagnostic.[0m
+  [36mD[0m  Lancer le diagnostic
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0

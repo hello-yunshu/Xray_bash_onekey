@@ -1,0 +1,9 @@
+[2J[H[1;36m  Roll back TCP tuning[0m
+
+[33m  Restore the file and kernel values recorded in the TCP journal. Third-party drift is refused; no[0m
+[33m  journal means no rollback is needed.[0m
+[33m  Default is cancel. Choose 1 to continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m

@@ -1,0 +1,54 @@
+{
+  "columns": 45,
+  "languages": {
+    "en": {
+      "containsFallbackNotice": false,
+      "containsFirstCategory": true,
+      "containsZeroExit": true,
+      "hasAnsi": false,
+      "output": "0\nIdleleo \u00b7 Xray Manager\n0.2.0-phase04\nStatus: Unknown \u00b7 Current status is unavailable; no changes were made.\n1 Nodes and sharing\n2 Users\n3 Network and security\n4 Certificates\n5 Runtime and diagnostics\n6 Maintenance and updates\n7 Settings\n0  Exit\n?  Help\nL  Change language\nChoose an action \u203a ",
+      "rc": 0
+    },
+    "fa": {
+      "containsFallbackNotice": false,
+      "containsFirstCategory": true,
+      "containsZeroExit": true,
+      "hasAnsi": false,
+      "output": "0\nIdleleo \u00b7 \u0645\u062f\u06cc\u0631 Xray\n0.2.0-phase04\n\u0648\u0636\u0639\u06cc\u062a: \u0646\u0627\u0645\u0634\u062e\u0635 \u00b7 \u0648\u0636\u0639\u06cc\u062a \u0641\u0639\u0644\u06cc \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a\u061b \u062a\u063a\u06cc\u06cc\u0631\u06cc \u0627\u0646\u062c\u0627\u0645 \u0646\u0634\u062f.\n1 \u06af\u0631\u0647\u200c\u0647\u0627 \u0648 \u0627\u0634\u062a\u0631\u0627\u06a9\n2 \u06a9\u0627\u0631\u0628\u0631\u0627\u0646\n3 \u0634\u0628\u06a9\u0647 \u0648 \u0627\u0645\u0646\u06cc\u062a\n4 \u06af\u0648\u0627\u0647\u06cc\u200c\u0647\u0627\n5 \u0627\u062c\u0631\u0627 \u0648 \u0639\u06cc\u0628\u200c\u06cc\u0627\u0628\u06cc\n6 \u0646\u06af\u0647\u062f\u0627\u0631\u06cc \u0648 \u0628\u0647\u200c\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06cc\n7 \u062a\u0646\u0638\u06cc\u0645\u0627\u062a\n0  \u062e\u0631\u0648\u062c\n?  \u0631\u0627\u0647\u0646\u0645\u0627\nL  \u062a\u063a\u06cc\u06cc\u0631 \u0632\u0628\u0627\u0646\n\u06cc\u06a9 \u06af\u0632\u06cc\u0646\u0647 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0646\u06cc\u062f \u203a ",
+      "rc": 0
+    },
+    "fr": {
+      "containsFallbackNotice": false,
+      "containsFirstCategory": true,
+      "containsZeroExit": true,
+      "hasAnsi": false,
+      "output": "0\nIdleleo \u00b7 Gestionnaire Xray\n0.2.0-phase04\n\u00c9tat: Inconnu \u00b7 \u00c9tat actuel indisponible ; aucune modification effectu\u00e9e.\n1 N\u0153uds et partage\n2 Utilisateurs\n3 R\u00e9seau et s\u00e9curit\u00e9\n4 Certificats\n5 Ex\u00e9cution et diagnostic\n6 Maintenance et mises \u00e0 jour\n7 Param\u00e8tres\n0  Quitter\n?  Aide\nL  Changer de langue\nChoisissez une action \u203a ",
+      "rc": 0
+    },
+    "ko": {
+      "containsFallbackNotice": false,
+      "containsFirstCategory": true,
+      "containsZeroExit": true,
+      "hasAnsi": false,
+      "output": "0\nIdleleo \u00b7 Xray \uad00\ub9ac\uc790\n0.2.0-phase04\n\uc0c1\ud0dc: \uc54c \uc218 \uc5c6\uc74c \u00b7 \ud604\uc7ac \uc0c1\ud0dc\ub97c \uc77d\uc744 \uc218 \uc5c6\uc5b4 \ubcc0\uacbd\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4.\n1 \ub178\ub4dc \ubc0f \uacf5\uc720\n2 \uc0ac\uc6a9\uc790 \uad00\ub9ac\n3 \ub124\ud2b8\uc6cc\ud06c \ubc0f \ubcf4\uc548\n4 \uc778\uc99d\uc11c \uad00\ub9ac\n5 \uc2e4\ud589 \ubc0f \uc9c4\ub2e8\n6 \uc720\uc9c0 \uad00\ub9ac \ubc0f \uc5c5\ub370\uc774\ud2b8\n7 \uc2dc\uc2a4\ud15c \uc124\uc815\n0  \uc885\ub8cc\n?  \ub3c4\uc6c0\ub9d0\nL  \uc5b8\uc5b4 \ubcc0\uacbd\n\uc791\uc5c5\uc744 \uc120\ud0dd\ud558\uc138\uc694 \u203a ",
+      "rc": 0
+    },
+    "ru": {
+      "containsFallbackNotice": false,
+      "containsFirstCategory": true,
+      "containsZeroExit": true,
+      "hasAnsi": false,
+      "output": "0\nIdleleo \u00b7 \u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 Xray\n0.2.0-phase04\n\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435: \u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e \u00b7 \u0422\u0435\u043a\u0443\u0449\u0435\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e; \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u043d\u0435 \u0432\u044b\u043f\u043e\u043b\u043d\u044f\u043b\u0438\u0441\u044c.\n1 \u0423\u0437\u043b\u044b \u0438 \u0441\u0441\u044b\u043b\u043a\u0438\n2 \u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438\n3 \u0421\u0435\u0442\u044c \u0438 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c\n4 \u0421\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u044b\n5 \u0420\u0430\u0431\u043e\u0442\u0430 \u0438 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0430\n6 \u041e\u0431\u0441\u043b\u0443\u0436\u0438\u0432\u0430\u043d\u0438\u0435 \u0438 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f\n7 \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\n0  \u0412\u044b\u0445\u043e\u0434\n?  \u0421\u043f\u0440\u0430\u0432\u043a\u0430\nL  \u0421\u043c\u0435\u043d\u0438\u0442\u044c \u044f\u0437\u044b\u043a\n\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u203a ",
+      "rc": 0
+    },
+    "zh": {
+      "containsFallbackNotice": false,
+      "containsFirstCategory": true,
+      "containsZeroExit": true,
+      "hasAnsi": false,
+      "output": "0\nIdleleo \u00b7 Xray \u7ba1\u7406\u5668\n0.2.0-phase04\n\u72b6\u6001: \u672a\u77e5 \u00b7 \u5f53\u524d\u72b6\u6001\u4e0d\u53ef\u8bfb\u53d6\uff1b\u672a\u6267\u884c\u4fee\u6539\u3002\n1 \u8282\u70b9\u4e0e\u5206\u4eab\n2 \u7528\u6237\u7ba1\u7406\n3 \u7f51\u7edc\u4e0e\u5b89\u5168\n4 \u8bc1\u4e66\u7ba1\u7406\n5 \u8fd0\u884c\u4e0e\u8bca\u65ad\n6 \u7ef4\u62a4\u4e0e\u66f4\u65b0\n7 \u7cfb\u7edf\u8bbe\u7f6e\n0  \u9000\u51fa\n?  \u5e2e\u52a9\nL  \u5207\u6362\u8bed\u8a00\n\u9009\u62e9\u64cd\u4f5c \u203a ",
+      "rc": 0
+    }
+  },
+  "rows": 40
+}

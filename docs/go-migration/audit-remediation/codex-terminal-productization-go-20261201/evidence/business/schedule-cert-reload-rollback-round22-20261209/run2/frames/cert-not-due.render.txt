@@ -1,0 +1,30 @@
+Menu › Certificates
+
+──────────────────────────────────────────────
+1  View certificate status
+2  Check certificate renewal
+3  Issue or renew certificate
+4  View renewal schedule
+5  Clean unused managed certificates…
+6  Run configured certificate renewal
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

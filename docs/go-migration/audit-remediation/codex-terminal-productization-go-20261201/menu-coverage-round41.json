@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "round": 41,
+  "date": "2026-12-12",
+  "candidateCommitBase": "cc4932f8a473f0e76af71789928639acd225f0e3",
+  "candidateSha256": "dbc88d01b40684f11184b4bfc42a8eac7b5c2263c6938f2e8a909acaf80c1e18",
+  "catalogMessages": 1099,
+  "overall": "REAL_PRECOMMIT_PORT_BUSY_PREFLIGHT_ERROR; CONTRACT_RESULT_ERROR_ROLLBACK_PARTIAL_FULL_TOPOLOGY_AND_18_SIGNOFF_OPEN",
+  "routes": [
+    {
+      "task": "public port occupied new listener",
+      "route": "1 → 4 → 18443",
+      "status": "REAL_PRECOMMIT_REJECTION_PREFLIGHT_ERROR_NOT_CONTRACT_RESULT_ERROR",
+      "evidence": "pty/port-busy-error-* and screenshots/port-busy-error-*; gates/cli-busy.rc=1",
+      "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+      "sizes": ["80x24", "80x40", "40x24"],
+      "state": "No apply/confirmation; config SHA-256 unchanged; Xray active on 8443",
+      "gap": "This is not a post-commit failure or rollback proof."
+    },
+    {
+      "task": "same occupied port before/after",
+      "route": "direct CLI dry-run with --public-port 18443 --port 18443 --json --container",
+      "status": "BEFORE_RC_0_AFTER_RC_1",
+      "evidence": "gates/cli-before-old.json and gates/cli-busy.stderr",
+      "gap": "Old and new candidates were each dry-run only."
+    },
+    {
+      "task": "preserved live port",
+      "route": "explicit current 8443 dry-run",
+      "status": "REAL_NO_CHANGE_WITHOUT_FALSE_BUSY",
+      "evidence": "gates/cli-preserved.json",
+      "gap": "Only direct Reality in the real container; Nginx/TLS/Balance preserved-port cases are unit-tested."
+    },
+    {
+      "task": "existing data plane after refused edit",
+      "route": "doctor --client-probe through 127.0.0.1:8443",
+      "status": "REAL_CLIENT_PASS",
+      "evidence": "gates/client-probe-8443.json: HTTP 200, 589 bytes; summary 9 OK/2 WARN/0 FAIL/2 SKIP",
+      "gap": "Does not verify requested 18443 or any newly committed configuration."
+    }
+  ],
+  "newKnownIssues": [
+    {
+      "severity": "P2",
+      "area": "40-column breadcrumb wrapping",
+      "evidence": "screenshots/port-busy-error-en-40x24.png",
+      "state": "OPEN_NOT_FIXED_IN_ROUND41"
+    }
+  ],
+  "remaining": [
+    "actual non-primary removal and successful delete result",
+    "post-commit failure with verified rollback or recovery-required sample",
+    "committed-but-client-unverified result-partial on the same route",
+    "Nginx/TLS, relay/balance, DNS/domain, other transports and backup-restore final candidate verification",
+    "18-screen six-language, size, ASCII/RTL and owner visual signoff",
+    "online Actions translation and final CI/OPS evidence on the product HEAD"
+  ]
+}

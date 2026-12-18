@@ -1,0 +1,98 @@
+== building phase02 image ==
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 547B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+#4 resolve docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852 0.0s done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apt-get update     && apt-get install -y --no-install-recommends         systemd systemd-sysv dbus ca-certificates curl iproute2 procps python3     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:bf02f74e62ac87878e2840227ddc3073f3f1e41cc96d3e7a626c32619775ab4c done
+#6 exporting config sha256:4fd847fe9d539052749303f6aa1418b4c2abaa2d910b35f04c2a6ac75b0437b1 done
+#6 exporting attestation manifest sha256:48d89adf733f3f212176fb0b8a620c65896c62356c652b928e9ebc689d03d9f9 0.0s done
+#6 exporting manifest list sha256:fd65c80e4a080d3b8ade32f64ab30ef91003cede040349fa5cb0d72aaeec37bf done
+#6 naming to docker.io/library/idleleo-phase02-layered-final-20261129:qa done
+#6 unpacking to docker.io/library/idleleo-phase02-layered-final-20261129:qa done
+#6 DONE 0.1s
+image: idleleo-phase02-layered-final-20261129:qa
+image-id: sha256:fd65c80e4a080d3b8ade32f64ab30ef91003cede040349fa5cb0d72aaeec37bf
+xray-bin: <repo>/tests/go-parity/.cache/xray-linux-arm64/xray arch=arm64 sha256=c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a
+== building linux/arm64 idleleo ==
+== starting local HTTPS/2 GeoData origin ==
+origin: idleleo-phase02-origin-98712 (nginx:1.27) asset=/tmp/idleleo-p02-origin.2EGini/geoip.dat bytes=16676025
+== starting privileged systemd probe ==
+systemd: running
+== running Phase 02 E2E ==
+== Phase 02 container E2E ==
+kernel: 7.2.12-orbstack-00394-gbecdd6130068
+systemd: running
+xray: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+image: Ubuntu 24.04.5 LTS
+--- 1. install fails closed before writing ---
+PASS pre-write rejection leaves no config/unit/binary (exit 2)
+--- 2. fresh install reality ---
+PASS fresh install writes report
+PASS install report fields
+PASS systemctl is-active xray
+PASS systemctl is-enabled xray
+PASS unit keeps User=xray
+PASS xray runs as service account xray
+PASS installed config passes real xray -test
+--- 3. reality data path (server + client + socks + http) ---
+PASS share URI contains usable reality fields
+PASS client fetched HTTP through reality tunnel (bytes=577)
+== interactive menu capture hold (temporary systemd fixture) ==
+--- 4. user add/remove transaction against live service ---
+PASS add user through fixed managed systemd adapter
+PASS service active after managed user add
+PASS managed user config passes xray -test
+PASS remove user through fixed managed systemd adapter
+PASS service active after managed user remove
+PASS managed user removal passes xray -test
+PASS add user via transaction + real service restart
+PASS service active after user change
+PASS config with new user passes xray -test
+PASS write-fail fault leaves config byte-identical (exit 13)
+PASS service-fail rolls config back byte-identically (exit 9)
+PASS journal records rolled_back state
+PASS remove non-primary user
+--- 5. uninstall/reinstall preserves custom DNS ---
+PASS uninstall keeps config
+PASS uninstall removed runtime, kept config
+PASS service inactive after uninstall
+PASS reinstall with --keep-config
+PASS reinstall report preserved=true
+PASS custom DNS preserved byte-for-byte
+PASS custom DNS still present after reinstall
+PASS reinstalled config passes xray -test
+--- 6. config generation matrix (real xray -test) ---
+PASS generate+test reality
+PASS generate+test tls-ws
+PASS generate+test tls-grpc
+PASS generate+test tls-xhttp
+PASS generate+test none-ws
+PASS generate+test reality-nginx
+PASS none mode non-loopback refused without confirmation
+PASS relay nginx fragment generated
+--- 7. purge removes config ---
+PASS uninstall --purge
+PASS purge removed config
+--- 8. Xray native GeoData: two refresh cycles ---
+geodata refresh: cycle1=16676028B cycle2=16676028B (origin=16676025B expected=16676028B)
+PASS two native GeoData refresh cycles restored both corruptions
+== Result: 42 passed, 0 failed ==
+phase02-exit=0

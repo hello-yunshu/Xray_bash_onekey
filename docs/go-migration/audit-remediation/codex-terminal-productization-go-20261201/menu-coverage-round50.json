@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "round": 50,
+  "date": "2026-12-12",
+  "candidateSha256": "2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2",
+  "catalogMessages": 1107,
+  "overall": "USERS_AND_ADD_UUID_IMPROVED; GOAL_NO_GO_OPEN",
+  "thisRound": {
+    "users": "Real two-user list and selection captured at 80x24 zh on r50d",
+    "add-user": "Advanced custom UUID entry, staging, clear-on-blank and final-confirmation transaction verified; no new-user data-plane proof",
+    "remove-preview": "Real target/inbound/consequence preview and committed removal captured; old-session disconnect timing not proven",
+    "configurationRestored": "41a2a97af8313af68da20816955a2d192ea94d9d1dd39d971a766b1d17071c60",
+    "invalidCapture": "One harness misroute created a user named like a UUID; it was removed through the menu and is not valid advanced-UUID evidence"
+  },
+  "screens": [
+    {"id": "home-healthy", "status": "ROUND47_REAL_PTY_NOT_FINAL_SIGNOFF", "gap": "Final candidate recapture/independent and owner acceptance."},
+    {"id": "home-narrow", "status": "ROUND47_REAL_40X24_NOT_FINAL_SIGNOFF", "gap": "Final candidate and full locale/ASCII acceptance."},
+    {"id": "home-new", "status": "ROUND47_EMPTY_ROOT_REAL_ROUTE", "gap": "Not a fresh installation or full first-install flow."},
+    {"id": "home-legacy", "status": "ROUND49_INDEPENDENT_PASS_READ_ONLY_FIXTURE", "gap": "No real legacy service/migration topology implied."},
+    {"id": "home-fault", "status": "ROUND47_REAL_STOPPED_SERVICE_RECOVERED", "gap": "Final candidate recapture and final visual acceptance."},
+    {"id": "home-relay", "status": "ROUND49_INDEPENDENT_PASS_METADATA_FIXTURE", "gap": "No real Nginx/end-to-end relay forwarding implied."},
+    {"id": "users", "status": "ROUND50_REAL_MULTI_USER_80X24_ZH", "gap": "Other languages/sizes and final visual signoff."},
+    {"id": "add-user", "status": "ROUND50_ADVANCED_UUID_REAL_COMMIT_80X24_ZH", "gap": "New-user client probe and remaining locale/size matrix."},
+    {"id": "remove-preview", "status": "ROUND50_REAL_PREVIEW_AND_RESULT_80X24_ZH", "gap": "Old-session disconnect timing and remaining locale/size matrix."},
+    {"id": "port-preview", "status": "ROUND40_DIRECT_REAL_PREVIEW; FINAL_RECAPTURE_OPEN", "gap": "Final SHA and real Nginx/TLS external-versus-internal port topology."},
+    {"id": "result-ok", "status": "ROUND40_DIRECT_REAL_SUCCESS; FINAL_RECAPTURE_OPEN", "gap": "Final candidate config/service/new-port client checks in the contract frame; six-language matrix."},
+    {"id": "result-error", "status": "ROUND49_SIX_LANG_80X24; EN_ZH_FR_40X24", "gap": "fa/ru/ko 40x24, all-language 120 columns, ASCII/RTL and final candidate."},
+    {"id": "result-partial", "status": "ROUND48_SIX_LANG_120X24 PLUS EARLIER_CORE", "gap": "Final candidate size/locale matrix and final visual acceptance."},
+    {"id": "result-cancel", "status": "ROUND47_REAL_CONFIG_UNCHANGED", "gap": "Final candidate and remaining task-specific cancellation paths."},
+    {"id": "maintenance", "status": "ROUND47_REAL_PTY", "gap": "Update/backup/restore full topology and final signoff."},
+    {"id": "language", "status": "ROUND47_TEMPORARY_AND_PERSISTENT_BRANCHES", "gap": "Online Actions translation and final matrix."},
+    {"id": "home-en", "status": "ROUND47_REAL_PTY", "gap": "Final candidate recapture and owner acceptance."},
+    {"id": "home-ascii", "status": "ROUND47_REAL_40X24_ASCII", "gap": "Additional dimensions and final candidate acceptance."}
+  ],
+  "openRequirements": [
+    "Final-SHA recapture and owner acceptance for all 18 contracted screens",
+    "result-ok final real port migration with config, active service and new-port client proof",
+    "Nginx/TLS dual-port topology for port-preview and full topology requalification",
+    "result-error/result-partial remaining locales, widths, heights, ASCII and native RTL",
+    "Deleted-user live-session disconnect and new-connection rejection timing",
+    "Remaining dynamic messages, online Actions translations, Windows/mobile terminals",
+    "Relay/balance, DNS/domain, transports, migration, update, backup/restore and user-flow requalification",
+    "D2-07, D2-13 and formal OPS re-signoff"
+  ]
+}

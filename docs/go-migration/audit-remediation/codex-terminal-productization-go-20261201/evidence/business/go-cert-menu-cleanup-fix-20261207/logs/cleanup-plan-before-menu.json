@@ -1,0 +1,53 @@
+{
+  "dir": "/etc/idleleo/cert",
+  "removed": [],
+  "skipped": [
+    "/etc/idleleo/cert/xray.crt",
+    "/etc/idleleo/cert/xray.key"
+  ],
+  "planned": [
+    {
+      "path": "/etc/idleleo/cert/qa-orphan.crt",
+      "kind": "file",
+      "owner": "project",
+      "inUse": false,
+      "action": "delete"
+    },
+    {
+      "path": "/etc/idleleo/cert/qa-orphan.key",
+      "kind": "file",
+      "owner": "project",
+      "inUse": false,
+      "action": "delete"
+    },
+    {
+      "path": "/etc/idleleo/cert/xray.crt",
+      "kind": "file",
+      "owner": "project",
+      "inUse": true,
+      "referencedBy": [
+        "/etc/idleleo/schedule/jobs.json"
+      ],
+      "action": "keep",
+      "reason": "referenced by an effective configuration"
+    },
+    {
+      "path": "/etc/idleleo/cert/xray.key",
+      "kind": "file",
+      "owner": "project",
+      "inUse": true,
+      "referencedBy": [
+        "/etc/idleleo/schedule/jobs.json"
+      ],
+      "action": "keep",
+      "reason": "referenced by an effective configuration"
+    }
+  ],
+  "missing": false,
+  "dryRun": true,
+  "warnings": [
+    "referenced by an effective configuration: /etc/idleleo/cert/xray.crt",
+    "referenced by an effective configuration: /etc/idleleo/cert/xray.key"
+  ],
+  "planSha256": "368b639cf3d08ca652a13f4ab5fbea18483a40655ec6d9345eb13b352faccd1e"
+}

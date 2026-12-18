@@ -114,6 +114,16 @@ func PatchDirectTLS(raw []byte, req EditRequest) (DirectTLSPatch, error) {
 	}
 	if req.Port != 0 && req.Port != oldPort {
 		changed = append(changed, "port")
+		listen, port := oldListen, oldPort
+		if req.Listen != "" {
+			listen = req.Listen
+		}
+		if req.Port != 0 {
+			port = req.Port
+		}
+		if !PortAvailable(listen, port) {
+			return DirectTLSPatch{}, fmt.Errorf("port %d is already in use on %s; stop the listener or choose another --port", port, probeAddr(listen))
+		}
 	}
 	patched, err := json.MarshalIndent(root, "", "  ")
 	if err != nil {

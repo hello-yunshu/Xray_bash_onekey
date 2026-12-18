@@ -1,0 +1,6 @@
+runner command: docker exec idleleo-bash-restore-active-current env EVID=/evidence/active-r2 bash /final-e2e/restore_active_inside.sh
+exit=0
+CAPTURED backup-create
+CAPTURED backup-restore-active
+CAPTURED service-stop
+CAPTURED service-start-after-restore

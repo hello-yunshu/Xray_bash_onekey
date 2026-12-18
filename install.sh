@@ -397,7 +397,7 @@ xray_installer_verified_at=""
 # signature covers `jq -cS 'del(.metadata_signature)'` byte for byte, with no
 # trailing newline; scripts/sign_json_ed25519.sh is the only supported signer.
 shell_versions_pubkey_pem='-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAUoalfNZ0sm8gFnuKlitv2fJP7Scfae3YHhCE3YMr7lc=
+MCowBQYDK2VwAyEABcpZ36XVT/SC6eNK5boYnnHsck5W7NOLa2NSJLXgusg=
 -----END PUBLIC KEY-----'
 # Unsigned metadata is tolerated only while the running script is older than
 # this release. From 3.6.0 on the signature is mandatory (fail-closed). The
@@ -1487,25 +1487,6 @@ else
                 ;;
         esac
     }
-    rxa_install_bootstrap(){
-        local bootstrap source_dir tmp rc=0
-        source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-        for bootstrap in \
-            "${scripts_dir}/rill_xray_agent_bootstrap.sh" \
-            "${source_dir}/scripts/rill_xray_agent_bootstrap.sh"; do
-            if [[ -f ${bootstrap} ]]; then
-                if [[ -f ${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz ]]; then
-                    RILL_XRAY_AGENT_BUNDLE_FILE="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz" \
-                    RILL_XRAY_AGENT_BUNDLE_SHA256="$(sha256sum "${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz" | awk '{print $1}')" \
-                        bash "${bootstrap}"
-                else
-                    rxa_release_bundle_install "${shell_version}"
-                fi
-                return $?
-            fi
-        done
-        rxa_release_bundle_install "${shell_version}"
-    }
     rxa_install_with_notice(){
         rxa_install_testing_confirm || return 1
         rxa_install_bootstrap
@@ -1565,8 +1546,192 @@ fi
 # Paths honour RILL_XRAY_AGENT_* + DESTDIR (same sandbox semantics as the
 # agent scripts) so confirm tests and _TEST_MODE runs never touch /etc,/var.
 rxa_root() { printf '%s%s' "${DESTDIR:-}" "$1"; }
+
+# R3: a local Rill kit (source checkout or a transferred offline kit) carries
+# Rill sources next to install.sh, while an installed host runs the menu from
+# /usr/local/bin and a standalone downloaded script has no markers at all.
+# A missing local bundle therefore means "broken kit" here, and "online" only
+# when none of these markers exists. Installed trees are deliberately not
+# consulted: a file that happens to sit under /etc is not offline intent.
+rxa_local_rill_kit() {
+    local dir=$1
+    [[ -n "${RILL_XRAY_AGENT_BUNDLE_FILE:-}" ]] && return 0
+    [[ -d "${dir}/repository_files/rill_integration" ]] && return 0
+    [[ -d "${dir}/assets/zig" ]] && return 0
+    [[ -f "${dir}/repository_files/scripts/rill_xray_agent_bootstrap.sh" ]] && return 0
+    [[ -f "${dir}/scripts/rill_xray_agent_bootstrap.sh" ]] && return 0
+    return 1
+}
+
+# True when the installed payload is the native implementation. Used to refuse
+# a silent native -> legacy downgrade: shell_version <= 3.3.6 only has a legacy
+# Release, so "reconciling" it over a native install would replace working
+# native binaries with the retired Python-era payload.
+rxa_installed_native() {
+    local marker
+    marker=$(rxa_root /etc/rill-xray-agent/implementation.json)
+    [[ -f ${marker} ]] && grep -q '"implementation"[[:space:]]*:[[:space:]]*"zig"' "${marker}"
+}
+
+rxa_install_bootstrap(){
+    local bootstrap source_dir tmp="" rc=0 helper="" helper_sha="" triple asset pin="" candidate
+    local bundle expected pinned_asset pinned_sha mode=${1:-}
+    local -a install_args=()
+    source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+    bundle="${RILL_XRAY_AGENT_BUNDLE_FILE:-${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz}"
+
+    # Reinstalling over a running payload must use the transactional upgrade
+    # path: a plain copy over live binaries fails with ETXTBSY and leaves no
+    # rollback point. The caller may still ask for a mode explicitly.
+    if [[ -z ${mode} && -x "$(rxa_root /opt/rill-xray-agent/bin/rill-xray-agent)" ]]; then
+        mode="--upgrade"
+    fi
+    if [[ -n ${mode} ]]; then
+        install_args=("${mode}")
+    fi
+
+    # No local payload (installed deployment): the immutable Release channel
+    # owns both the bundle and the helper of that exact version.
+    if [[ ! -f ${bundle} ]]; then
+        # R3: an identifiable local kit that lost its bundle must never fall
+        # back to the Release channel. Doing so downloaded 3.3.6 (legacy) and
+        # ran the retired installer over a native deployment. Fail closed,
+        # before any network access, and say exactly what is missing.
+        if rxa_local_rill_kit "${source_dir}"; then
+            triple=$(rxa_native_triple 2>/dev/null || printf 'unknown')
+            echo "离线 Rill 套件缺少安装包：${bundle}" >&2
+            echo "目标架构：${triple}。请补齐该文件（或 repository_files 下的同步副本），或显式提供 RILL_XRAY_AGENT_BUNDLE_FILE + RILL_XRAY_AGENT_BUNDLE_SHA256 与 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256。" >&2
+            echo "本地套件缺件时不会转入 Release 在线安装，也不执行旧版安装器。" >&2
+            return 1
+        fi
+        rxa_release_bundle_install "${shell_version}" "${mode}" "" "" \
+            "${RILL_XRAY_AGENT_HELPER_FILE:-}" "${RILL_XRAY_AGENT_HELPER_SHA256:-}"
+        return $?
+    fi
+
+    # Local checkout / offline kit: the checkout carries the pinned bundle
+    # and the Canonical Pin that fixes the expected bundle and helper
+    # digests. Trust never comes from the bundle's own self-reported
+    # digests; it comes from that pin (or an equally external caller pin).
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "本地 Rill 安装需要 jq 读取 Canonical Pin：${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
+        return 1
+    fi
+    for candidate in \
+        "${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json"; do
+        if [[ -f ${candidate} && ! -L ${candidate} ]]; then
+            pin="${candidate}"
+            break
+        fi
+    done
+    if ! triple=$(rxa_native_triple); then
+        echo "不支持的 CPU 架构：$(uname -m)。Rill 原生安装包支持的架构：x86_64、aarch64、armv7" >&2
+        return 1
+    fi
+    asset="rill-xray-agent-install-${triple}"
+
+    expected=${RILL_XRAY_AGENT_BUNDLE_SHA256:-}
+    if [[ -z ${expected} && -n ${pin} ]]; then
+        expected=$(jq -er '.bundleSha256' "${pin}" 2>/dev/null) || expected=""
+    fi
+    if [[ ! ${expected} =~ ^[0-9a-f]{64}$ ]]; then
+        echo "缺少可信的 Rill bundle 摘要：请提供 RILL_XRAY_AGENT_BUNDLE_SHA256，或保留检出目录中的 repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
+        return 1
+    fi
+    if [[ "$(sha256sum "${bundle}" | awk '{print $1}')" != "${expected}" ]]; then
+        echo "本地 Rill bundle 与可信摘要不一致：期望 ${expected}。本地构建请显式提供 RILL_XRAY_AGENT_BUNDLE_SHA256" >&2
+        return 1
+    fi
+
+    if [[ -n "${RILL_XRAY_AGENT_HELPER_FILE:-}" ]]; then
+        helper="${RILL_XRAY_AGENT_HELPER_FILE}"
+        helper_sha="${RILL_XRAY_AGENT_HELPER_SHA256:-}"
+        if [[ ! ${helper_sha} =~ ^[0-9a-f]{64}$ ]]; then
+            echo "RILL_XRAY_AGENT_HELPER_FILE 必须同时提供外部可信的 RILL_XRAY_AGENT_HELPER_SHA256" >&2
+            return 1
+        fi
+        pinned_sha=""
+        [[ -n ${pin} ]] && pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
+        if [[ -n ${pinned_sha} && ${pinned_sha} != "${helper_sha}" ]]; then
+            echo "Rill helper 摘要与 Canonical Pin 冲突：${helper_sha} != ${pinned_sha}" >&2
+            return 1
+        fi
+    elif [[ -n ${pin} ]]; then
+        pinned_asset=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].asset' "${pin}" 2>/dev/null) || pinned_asset=""
+        pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
+        if [[ ${pinned_asset} != "${asset}" || ! ${pinned_sha} =~ ^[0-9a-f]{64}$ ]]; then
+            echo "Canonical Pin 缺少当前架构（${triple}）的 ${asset} 条目：请补齐 Pin v2 的 nativeHelpers，或显式提供 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256" >&2
+            return 1
+        fi
+        tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-helper.XXXXXX") || return 1
+        chmod 700 "${tmp}" 2>/dev/null || true
+        helper="${tmp}/${asset}"
+        # The bundle digest was verified against the pin above, so this
+        # member is transport only; the bytes that will be executed are
+        # still checked against the pin below (never self-reported).
+        if ! tar -xzOf "${bundle}" "assets/zig/${triple}/bin/rill-xray-agent-install" >"${helper}" 2>/dev/null; then
+            rm -rf "${tmp}"
+            echo "已校验的 Rill bundle 不包含 ${triple} 的 helper（assets/zig/${triple}/bin/${asset}）" >&2
+            return 1
+        fi
+        chmod 700 "${helper}" 2>/dev/null || { rm -rf "${tmp}"; return 1; }
+        if [[ "$(sha256sum "${helper}" | awk '{print $1}')" != "${pinned_sha}" ]]; then
+            rm -rf "${tmp}"
+            echo "Rill bundle 内 ${triple} helper 的摘要与 Canonical Pin 不一致" >&2
+            return 1
+        fi
+        helper_sha="${pinned_sha}"
+    else
+        echo "缺少 Rill native helper 的可信来源：需要 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256，或检出目录中的 Canonical Pin v2（repository_files/rill_integration/RILL_CANONICAL_PIN.json）" >&2
+        return 1
+    fi
+    echo "使用已校验的 native helper：${asset} (sha256 ${helper_sha})"
+
+    for bootstrap in \
+        "${scripts_dir}/rill_xray_agent_bootstrap.sh" \
+        "${source_dir}/scripts/rill_xray_agent_bootstrap.sh"; do
+        if [[ -f ${bootstrap} ]]; then
+            RILL_XRAY_AGENT_BUNDLE_FILE="${bundle}" \
+            RILL_XRAY_AGENT_BUNDLE_SHA256="${expected}" \
+            RILL_XRAY_AGENT_HELPER_FILE="${helper}" \
+            RILL_XRAY_AGENT_HELPER_SHA256="${helper_sha}" \
+                bash "${bootstrap}" ${install_args[@]+"${install_args[@]}"}
+            rc=$?
+            [[ -n ${tmp} ]] && rm -rf "${tmp}"
+            return ${rc}
+        fi
+    done
+    # The local bundle is a native-format payload regardless of the still
+    # unbumped shell_version, so the channel is stated explicitly here.
+    rxa_release_bundle_install "${shell_version}" "${mode}" "${bundle}" "${expected}" \
+        "${helper}" "${helper_sha}" native
+    rc=$?
+    [[ -n ${tmp} ]] && rm -rf "${tmp}"
+    return ${rc}
+}
+
 rxa_agent_dir(){ printf '%s%s' "${DESTDIR:-}" "${RILL_XRAY_AGENT_HOME:-/etc/rill-xray-agent}"; }
 rxa_observe_out(){ printf '%s%s' "${DESTDIR:-}" "${RILL_XRAY_AGENT_STATUS:-/var/lib/rill-xray-agent-xray/status/xray-observation.json}"; }
+# D04: the observation entry is the fixed native binary shipped by the current
+# payload.  There is no Python observer fallback for a native install; test
+# harnesses may point RILL_XRAY_AGENT_OBSERVER at a controlled path.
+rxa_observer_bin(){
+    if [[ -n "${RILL_XRAY_AGENT_OBSERVER:-}" ]]; then
+        printf '%s' "${RILL_XRAY_AGENT_OBSERVER}"
+        return 0
+    fi
+    printf '%s%s' "${DESTDIR:-}" '/opt/rill-xray-agent/bin/rill-xray-agent-observer'
+}
+# Best-effort observation refresh.  The observation file is a derived view
+# (the observe path/timer refreshes it too), so a missing binary is not a host
+# transaction failure.  Keep it silent: menu and reconfigure flows must never
+# emit noise for a derived view, and the caller already ignores the status.
+rxa_observe_refresh(){
+    local bin
+    bin=$(rxa_observer_bin)
+    [[ -x "$bin" ]] || return 0
+    RILL_XRAY_AGENT_OUTPUT="$(rxa_observe_out)" "$bin" >/dev/null 2>&1
+}
 rxa_reconfigure_enter() {
     local cfg mode
     cfg=${RILL_XRAY_AGENT_CONFIG:-/etc/rill-xray-agent/config.json}
@@ -1588,14 +1753,12 @@ rxa_reconfigure_leave() {
     rm -f "${cfg}.prior-mode"
     if [[ "$rc" == 0 ]] && rxa_host_healthy; then
         rxa_apply_mode "$mode" >/dev/null 2>&1 || true
-        RILL_XRAY_AGENT_OUTPUT="$(rxa_observe_out)" \
-            bash "$(rxa_agent_dir)/scripts/rill_xray_agent_observe.py" >/dev/null 2>&1 || true
+        rxa_observe_refresh || true
         return 0
     fi
     if [[ "$rc" == 0 ]]; then
         echo 'Rill 检测到 Xray 运行状态异常，已保持 AI 观察模式' >&2
-        RILL_XRAY_AGENT_OUTPUT="$(rxa_observe_out)" \
-            bash "$(rxa_agent_dir)/scripts/rill_xray_agent_observe.py" >/dev/null 2>&1 || true
+        rxa_observe_refresh || true
         return 1
     fi
     return 0
@@ -1699,8 +1862,7 @@ rxa_uninstall_prepare() {
     local home="$(rxa_agent_dir)"
     [[ -f "${home}/config.json" ]] || return 0
     rxa_apply_mode observe-only >/dev/null 2>&1 || return 1
-    RILL_XRAY_AGENT_OUTPUT="$(rxa_observe_out)" \
-        bash "${home}/scripts/rill_xray_agent_observe.py" >/dev/null 2>&1 || true
+    rxa_observe_refresh || true
     rxa_write_uninstall_intent_atomic prepared replace \
         || { echo 'Rill 无法可靠记录卸载准备状态，已中止卸载' >&2; return 1; }
     return 0
@@ -1900,7 +2062,21 @@ download_json_file() {
 
     mkdir -p "$(dirname "${dest_file}")"
     rm -f "${tmp_file}"
-    if ! curl -fsSL --connect-timeout 10 --retry 2 --retry-delay 1 -o "${tmp_file}" "$url"; then
+    # Optional offline release cache (IDLELEO_RELEASE_CACHE): a directory that
+    # mirrors the release raw tree (e.g. config/vless_reality.json). A hit
+    # replaces the download and still passes the JSON validation below, so a
+    # corrupt cache fails closed instead of installing unverified bytes.
+    local cache_root="${IDLELEO_RELEASE_CACHE:-}"
+    if [[ -n "${cache_root}" && -n "${shell_release_raw_base:-}" &&
+          "${url}" == "${shell_release_raw_base}/"* ]]; then
+        local rel="${url#"${shell_release_raw_base}/"}"
+        if [[ "${rel}" != *".."* && -f "${cache_root}/${rel}" ]] &&
+           cp "${cache_root}/${rel}" "${tmp_file}" 2>/dev/null; then
+            log_echo "${Info} ${GreenBG} $(gettext "使用离线缓存"): ${rel} ${Font}"
+        fi
+    fi
+    if [[ ! -s "${tmp_file}" ]] &&
+       ! curl -fsSL --connect-timeout 10 --retry 2 --retry-delay 1 -o "${tmp_file}" "$url"; then
         rm -f "${tmp_file}"
         return 1
     fi
@@ -2310,6 +2486,29 @@ validate_supported_system() {
     return 1
 }
 
+# Offline apt mode (IDLELEO_APT_CACHE): E2E/CI seeds the exact .deb closure so
+# no apt call reaches the network. The cache directory is authoritative: a
+# missing or broken closure fails closed instead of silently downloading.
+apt_offline_mode() {
+    [[ -n "${IDLELEO_APT_CACHE:-}" && -d "${IDLELEO_APT_CACHE}" ]] &&
+        type -P dpkg >/dev/null 2>&1
+}
+
+# Install the seeded .deb closure in one dpkg call: dpkg orders the set itself
+# and skips packages that are already installed at the same version.
+apt_offline_install() {
+    local -a debs=("${IDLELEO_APT_CACHE}"/*.deb)
+    if [[ ! -e "${debs[0]}" ]]; then
+        log_echo "${Error} ${RedBG} $(gettext "离线 apt 缓存为空"): ${IDLELEO_APT_CACHE} ${Font}"
+        return 1
+    fi
+    if ! dpkg -i "${debs[@]}" >/dev/null 2>&1; then
+        log_echo "${Error} ${RedBG} $(gettext "离线 apt 缓存安装失败") ${Font}"
+        return 1
+    fi
+    return 0
+}
+
 check_system() {
     if is_rpm_family && [[ ${VERSION_ID%%.*} -ge 10 ]]; then
         log_echo "${OK} ${GreenBG} $(gettext "当前系统为") ${ID} ${VERSION_ID} ${VERSION} ${Font}"
@@ -2327,7 +2526,11 @@ check_system() {
         if [[ ! -f "${xray_install_config_file}" ]]; then
             wait_for_apt_lock 60 || exit 1
             dpkg --configure -a || exit 1
-            $INS update || exit 1
+            if apt_offline_mode; then
+                log_echo "${Info} ${GreenBG} $(gettext "使用离线 apt 缓存, 跳过软件源更新"): ${IDLELEO_APT_CACHE} ${Font}"
+            else
+                $INS update || exit 1
+            fi
         fi
     elif [[ "${ID}" == "ubuntu" && $(echo "${VERSION_ID}" | cut -d '.' -f1) -ge 24 ]]; then
         log_echo "${OK} ${GreenBG} $(gettext "当前系统为") Ubuntu ${VERSION_ID} ${UBUNTU_CODENAME} ${Font}"
@@ -2342,7 +2545,11 @@ check_system() {
             fi
             # Configure any interrupted packages — safe now that we hold the lock.
             dpkg --configure -a || exit 1
-            $INS update || exit 1
+            if apt_offline_mode; then
+                log_echo "${Info} ${GreenBG} $(gettext "使用离线 apt 缓存, 跳过软件源更新"): ${IDLELEO_APT_CACHE} ${Font}"
+            else
+                $INS update || exit 1
+            fi
         fi
     else
         log_echo "${Error} ${RedBG} $(gettext "当前系统为") ${ID} ${VERSION_ID} $(gettext "不在支持的系统列表内, 安装中断")! ${Font}"
@@ -2729,6 +2936,25 @@ pkg_install() {
     local install_array=(${1//,/ })
     local failed=0
     local need_install=0
+    if apt_offline_mode; then
+        for p in "${install_array[@]}"; do
+            if [[ -z $(pkg_install_judge "${p}") ]]; then
+                need_install=1
+            fi
+        done
+        if [[ ${need_install} -eq 1 ]]; then
+            apt_offline_install || return 1
+            for p in "${install_array[@]}"; do
+                if [[ -z $(pkg_install_judge "${p}") ]]; then
+                    log_echo "${Error} ${RedBG} $(gettext "离线 apt 缓存缺少软件包"): ${p} ${Font}"
+                    return 1
+                fi
+            done
+        fi
+        log_echo "${OK} ${GreenBG} $(gettext "已安装") ${1//,/ } ${Font}"
+        sleep 0.5
+        return 0
+    fi
     for p in "${install_array[@]}"; do
         if [[ -z $(pkg_install_judge "${p}") ]]; then
             need_install=1
@@ -5080,6 +5306,17 @@ verify_nginx_layered_permissions() {
 }
 
 modify_nginx_port() {
+    # Menu actions (e.g. changing the SNI guard policy) can call the config
+    # writers before basic_information has populated `port`. An empty value
+    # would turn "listen 443 reuseport ..." into "listen reuseport ..." and
+    # make nginx refuse to start. The port is unchanged on these paths, so
+    # leave the existing listen lines alone instead of rewriting them blank.
+    if [[ -z "${port:-}" ]]; then
+        if [[ -f "${xray_install_config_file}" ]]; then
+            port=$(jq -r '.port // empty' "${xray_install_config_file}" 2>/dev/null)
+        fi
+        [[ -z "${port:-}" || "${port}" == "null" ]] && return 0
+    fi
     if [[ ${tls_mode} == "Reality" ]] && [[ ${reality_add_nginx} == "on" ]]; then
         sed -i "s/^\( *\)listen.*so_keepalive=on.*/\1listen ${port} reuseport so_keepalive=on backlog=65535;/" "${nginx_conf}"
         judge "Nginx port $(gettext "修改")"
@@ -6961,8 +7198,29 @@ nginx_install() {
     local base_url="https://github.com/hello-yunshu/Xray_bash_onekey_Nginx/releases/download/v${nginx_build_version}"
     local manifest_file="${temp_dir}/release-manifest.json"
 
+    # Optional offline artifact cache (IDLELEO_NGINX_CACHE): a directory holding
+    # versions.json, release-manifest.json and the arch tarball. When both files
+    # are present they replace the two downloads; every manifest, filename,
+    # SHA256 and tar check below still runs, so a corrupt cache fails closed.
+    # A partial cache falls back to the network instead of installing
+    # unverified bytes.
+    local nginx_cache_dir="${IDLELEO_NGINX_CACHE:-}"
+    local nginx_cache_hit=0
+    local nginx_cache_asset=""
+    if [[ -n "${nginx_cache_dir}" ]]; then
+        nginx_cache_asset="${nginx_cache_dir}/${expected_nginx_filename}"
+        if [[ -f "${nginx_cache_dir}/release-manifest.json" && -f "${nginx_cache_asset}" ]] &&
+           cp "${nginx_cache_dir}/release-manifest.json" "${manifest_file}" 2>/dev/null; then
+            nginx_cache_hit=1
+            log_echo "${Info} ${GreenBG} Nginx $(gettext "使用离线缓存"): ${nginx_cache_dir} ${Font}"
+        else
+            log_echo "${Warning} ${YellowBG} Nginx $(gettext "离线缓存不完整, 回退在线下载"): ${nginx_cache_dir} ${Font}"
+        fi
+    fi
+
     # Manifest is mandatory (fail-closed). Missing/invalid manifest = abort.
-    if ! download_json_file "${base_url}/release-manifest.json" "${manifest_file}"; then
+    if [[ ${nginx_cache_hit} -eq 0 ]] &&
+       ! download_json_file "${base_url}/release-manifest.json" "${manifest_file}"; then
         log_echo "${Error} ${RedBG} Nginx $(gettext "release-manifest.json 下载失败或无效, 拒绝安装") ${Font}"
         cd "$current_dir" && rm -rf "$temp_dir"
         return 1
@@ -7009,7 +7267,14 @@ nginx_install() {
 
     local url="${base_url}/${nginx_filename}"
 
-    if ! nginx_download_release_asset "$url" "$nginx_filename"; then
+    if [[ ${nginx_cache_hit} -eq 1 ]]; then
+        if ! cp "${nginx_cache_asset}" "${nginx_filename}" 2>/dev/null; then
+            log_echo "${Error} ${RedBG} Nginx $(gettext "缓存产物复制失败, 拒绝安装") ${Font}"
+            cd "$current_dir" && rm -rf "$temp_dir"
+            return 1
+        fi
+        log_echo "${OK} ${GreenBG} Nginx $(gettext "使用缓存产物") (${nginx_filename}) ${Font}"
+    elif ! nginx_download_release_asset "$url" "$nginx_filename"; then
         log_echo "${Error} ${RedBG} Nginx $(gettext "下载") $(gettext "失败") ${Font}"
         cd "$current_dir" && rm -rf "$temp_dir"
         return 1
@@ -13045,16 +13310,125 @@ rxa_clear_screen() {
     fi
 }
 
+# BEGIN RILL XRAY AGENT RELEASE SURFACE
+# Host-owned release/upgrade contract (D06 v2): the trusted helper selection,
+# bundle/helper download+verification, the trusted extraction path, the legacy
+# release compatibility path and the Rill detection used by the normal update
+# flow.  Large unrelated installer regions are deliberately NOT part of this
+# surface; only these stable markers decide the host identity.
+# BEGIN RILL NATIVE HELPER CONTRACT
+# Reserved host-side contract for the native bootstrap helper (D01/D03).
+# The helper is a static per-arch binary published in the SAME immutable
+# Release as the bundle, so a client never mixes versions or architectures.
+# The minimum version is the first release whose Rill payload requires it;
+# older immutable releases keep the documented legacy extraction path.
+RILL_NATIVE_HELPER_MIN_VERSION="3.3.7"
+
+rxa_native_triple() {
+    case "$(uname -m)" in
+        x86_64|amd64) printf '%s' 'x86_64-linux-musl' ;;
+        aarch64|arm64) printf '%s' 'aarch64-linux-musl' ;;
+        armv7l|armv7|armhf) printf '%s' 'arm-linux-musleabihf' ;;
+        *) return 1 ;;
+    esac
+}
+
+rxa_native_helper_asset() {
+    local triple
+    triple=$(rxa_native_triple) || return 1
+    printf 'rill-xray-agent-install-%s' "${triple}"
+}
+
+# Canonical release version: exactly three dot-separated decimal segments, no
+# leading zeros, no sign/space/suffix and a bounded size.  A leading zero is not
+# only cosmetic: Bash arithmetic reads `08` as octal and fails, which used to
+# send a native package down the legacy path.
+rxa_version_canonical() {
+    local version=${1:-}
+    [[ ${#version} -le 32 ]] || return 1
+    [[ "${version}" =~ ^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})$ ]] || return 1
+    printf '%s' "${version}"
+}
+
+# Strict numeric comparison of two canonical versions: succeeds when $1 < $2.
+# `10#` forces decimal so no segment can ever be read as octal, and each segment
+# is capped at nine digits by rxa_version_canonical (no signed overflow).
+rxa_version_lt() {
+    local -a a b
+    local i
+    IFS=. read -r -a a <<<"${1}"
+    IFS=. read -r -a b <<<"${2}"
+    for i in 0 1 2; do
+        (( 10#${a[i]} < 10#${b[i]} )) && return 0
+        (( 10#${a[i]} > 10#${b[i]} )) && return 1
+    done
+    return 1
+}
+
+# Release channel for one shell version.  Prints `native` or `legacy` and
+# returns 0; an invalid version is an error (return 2), NEVER a silent legacy
+# downgrade.
+rxa_release_channel() {
+    local version
+    version=$(rxa_version_canonical "${1:-}") || return 2
+    if rxa_version_lt "${version}" "${RILL_NATIVE_HELPER_MIN_VERSION}"; then
+        printf 'legacy'
+    else
+        printf 'native'
+    fi
+    return 0
+}
+
+# True only for versions that must use the trusted helper chain.  Return codes:
+# 0 native, 1 legacy, 2 invalid version.  Callers must treat 2 as a hard error
+# before any download or unpack, because a malformed version must never be
+# mistaken for an old release by an if/else.
+rxa_release_requires_native_helper() {
+    local channel
+    channel=$(rxa_release_channel "${1:-}") || return 2
+    [[ "${channel}" == "native" ]]
+}
+
+# A helper supplied by the caller must have an external pin.  The pin can never
+# be recomputed from the bundle we are about to verify.
+rxa_native_helper_pin() {
+    local file=${1:-} sha=${2:-}
+    [[ -n "${file}" && -n "${sha}" ]] || return 1
+    [[ "${sha}" =~ ^[0-9a-f]{64}$ ]] || return 1
+    [[ -f "${file}" && ! -L "${file}" ]] || return 1
+    [[ -x "${file}" ]] || return 1
+    [[ "$(sha256sum "${file}" | awk '{print $1}')" == "${sha}" ]] || return 1
+    return 0
+}
+# END RILL NATIVE HELPER CONTRACT
+
 rxa_release_checksum() {
-    local version=$1 asset=$2 sums
+    local version=$1 asset=$2 sums line digest name count=0 result=""
     sums=$(mktemp "${TMPDIR:-/tmp}/xray-sums.XXXXXX") || return 1
     if ! curl -fsSL --connect-timeout 10 --max-time 30 --retry 2 \
         "$(shell_release_asset_url "${version}" SHA256SUMS)" -o "$sums"; then
         rm -f "$sums"
         return 1
     fi
-    awk -v asset="$asset" '{name=$2; sub(/^\*/, "", name); if (name == asset) {print $1; exit}}' "$sums"
+    # Strict parse: a malformed line, a duplicate entry or a missing entry is a
+    # rejection, never "first match wins".
+    while IFS= read -r line; do
+        line=${line%$'\r'}
+        [[ -z "${line}" ]] && continue
+        if [[ ! "${line}" =~ ^([0-9a-f]{64})[[:space:]]+\*?(.+)$ ]]; then
+            rm -f "$sums"
+            return 1
+        fi
+        digest=${BASH_REMATCH[1]}
+        name=${BASH_REMATCH[2]}
+        if [[ "${name}" == "${asset}" ]]; then
+            count=$((count + 1))
+            result=${digest}
+        fi
+    done <"$sums"
     rm -f "$sums"
+    (( count == 1 )) || return 1
+    printf '%s' "${result}"
 }
 
 rxa_download_release_asset() {
@@ -13079,10 +13453,22 @@ rxa_download_release_asset() {
 
 rxa_release_bundle_install() {
     local version=$1 mode=${2:-} supplied_bundle=${3:-} supplied_expected=${4:-}
-    local tmp tree bundle expected bootstrap installer cleanup=1
+    local supplied_helper=${5:-${RILL_XRAY_AGENT_HELPER_FILE:-}}
+    local supplied_helper_sha=${6:-${RILL_XRAY_AGENT_HELPER_SHA256:-}} forced_channel=${7:-}
+    local tmp tree bundle expected helper helper_sha bootstrap installer asset cleanup=1 channel
     local -a installer_args=()
     if [[ -n "$mode" ]]; then
         installer_args+=("$mode")
+    fi
+    if [[ -n "${forced_channel}" ]]; then
+        # Local checkout installs route by the format they actually carry (a
+        # pinned native bundle), not by the still-unbumped shell_version.
+        channel="${forced_channel}"
+    else
+        channel=$(rxa_release_channel "$version") || {
+            echo "不支持的 Rill 版本号格式：${version}，已停止安装 Rill 组件" >&2
+            return 1
+        }
     fi
     if [[ -n "$supplied_bundle" ]]; then
         bundle="$supplied_bundle"
@@ -13091,7 +13477,6 @@ rxa_release_bundle_install() {
     else
         tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-release.XXXXXX") || return 1
         bundle="${tmp}/rill-xray-agent-xray-bundle.tar.gz"
-        tree="${tmp}/tree"
         expected=$(rxa_release_checksum "$version" "rill-xray-agent-xray-bundle.tar.gz") || { rm -rf "$tmp"; return 1; }
         [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || { rm -rf "$tmp"; return 1; }
         if ! rxa_download_release_asset "$version" "rill-xray-agent-xray-bundle.tar.gz" "$bundle" "$expected"; then
@@ -13103,8 +13488,58 @@ rxa_release_bundle_install() {
     [[ "$(sha256sum "$bundle" | awk '{print $1}')" == "$expected" ]] || { ((cleanup)) && rm -rf "$tmp"; return 1; }
     if (( ! cleanup )); then
         tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-release.XXXXXX") || return 1
-        tree="${tmp}/tree"
     fi
+    chmod 700 "$tmp" 2>/dev/null || true
+    tree="${tmp}/tree"
+
+    if [[ "${channel}" == "native" ]]; then
+        # Trusted native format: independent helper (pinned by the immutable
+        # Release checksum, or by an explicit caller pin for offline bundles)
+        # verifies and extracts the archive.  There is deliberately NO
+        # tar -xzf pre-extraction and no silent downgrade to the legacy path.
+        helper="${supplied_helper}"
+        helper_sha="${supplied_helper_sha}"
+        if [[ -z "$helper" ]]; then
+            asset=$(rxa_native_helper_asset) || {
+                echo "不支持的 CPU 架构：$(uname -m)，已停止安装 Rill 组件" >&2
+                rm -rf "$tmp"
+                return 1
+            }
+            helper_sha=$(rxa_release_checksum "$version" "$asset") || {
+                echo "Rill native helper 缺失或校验清单不可信：${asset}" >&2
+                rm -rf "$tmp"
+                return 1
+            }
+            helper="${tmp}/${asset}"
+            if ! rxa_download_release_asset "$version" "$asset" "$helper" "$helper_sha"; then
+                echo "Rill native helper 下载失败" >&2
+                rm -rf "$tmp"
+                return 1
+            fi
+        fi
+        if ! rxa_native_helper_pin "$helper" "$helper_sha"; then
+            echo "Rill native helper 未通过外部可信 pin 校验" >&2
+            rm -rf "$tmp"
+            return 1
+        fi
+        mkdir -p "$tree"
+        if ! "$helper" bundle --file "$bundle" --sha256 "$expected" --extract "$tree"; then
+            echo "Rill 安装包未通过 native helper 校验" >&2
+            rm -rf "$tmp"
+            return 1
+        fi
+        installer="${tree}/scripts/rill_xray_agent_install.sh"
+        [[ -f "$installer" ]] || { rm -rf "$tmp"; return 1; }
+        bash -n "$installer" || { rm -rf "$tmp"; return 1; }
+        bash "$installer" "${installer_args[@]}"
+        local rc=$?
+        rm -rf "$tmp"
+        return "$rc"
+    fi
+
+    # Documented legacy path for already published releases (<= 3.3.6).  The
+    # outer Release SHA-256 was verified above and the member allowlist below
+    # stays in force; new releases never reach this branch.
     mkdir -p "$tree"
     tar -xzf "$bundle" -C "$tree" --no-same-owner --no-same-permissions || { rm -rf "$tmp"; return 1; }
     bootstrap="${tree}/scripts/rill_xray_agent_bootstrap.sh"
@@ -13112,7 +13547,7 @@ rxa_release_bundle_install() {
     local member
     for member in "$tree"/*; do
         case "$(basename "$member")" in
-            scripts|systemd|rill_payload) ;;
+            scripts|systemd|rill_payload|assets) ;;
             *) rm -rf "$tmp"; return 1 ;;
         esac
     done
@@ -13121,10 +13556,6 @@ rxa_release_bundle_install() {
         RILL_XRAY_AGENT_BUNDLE_SHA256="$expected" \
             bash "$bootstrap" "${installer_args[@]}"
     elif [[ -f "$installer" ]] && bash -n "$installer"; then
-        # Compatibility with older immutable bundles that predate the wrapper.
-        # The outer path has already checked the Release SHA-256 and extracted
-        # the archive safely; the bundled installer still enforces its own
-        # root/installed-component and upgrade-mode checks.
         bash "$installer" "${installer_args[@]}"
     else
         rm -rf "$tmp"
@@ -13213,7 +13644,14 @@ rxa_sync_release_helpers() {
 
 rxa_reconcile_release() {
     local version=$1 installed=0 managed_file="${idleleo_dir}/release-managed.version"
-    local bundle_tmp bundle expected mode
+    local bundle_tmp bundle expected mode helper="" helper_sha="" channel
+    # The channel is decided from the target version BEFORE anything is
+    # downloaded: an unparsable version must fail closed instead of being read
+    # as an old release by an if/else.
+    channel=$(rxa_release_channel "$version") || {
+        echo "不支持的 Rill 版本号格式：${version}，已停止升级 Rill 组件" >&2
+        return 1
+    }
     rxa_update_title
     rxa_stage_begin 2 "检测 Rill Xray AI 运维助手"
     if rxa_rill_installed; then
@@ -13222,9 +13660,31 @@ rxa_reconcile_release() {
     else
         rxa_stage_done 2 "检测 Rill Xray AI 运维助手" "— 未安装"
     fi
+    # R3: never let a shell-version reconciliation downgrade a native install.
+    # shell_version 3.3.6 has only a legacy Release, so continuing here would
+    # download the retired Python-era payload and overwrite the native binaries
+    # the host is already running. The marker is committed so the next startup
+    # does not retry; a later native Release still upgrades normally.
+    if ((installed)) && [[ "${channel}" == "legacy" ]] && rxa_installed_native; then
+        echo "已安装 Rill 原生实现；${version} 的 Release 仅提供旧版载荷，保留当前原生实现、不执行在线降级" >&2
+        rxa_stage_done 3 "下载并校验 Rill 更新包" "— 保留原生实现"
+        # The marker only stops the next startup from repeating this check. It
+        # is best effort: an unwritable /etc must never turn the refusal into a
+        # failure, and the retry re-enters the same zero-download branch.
+        if mkdir -p "$(dirname "${managed_file}")" 2>/dev/null &&
+            printf '%s\n' "${version}" >"${managed_file}.tmp.$$" 2>/dev/null &&
+            mv -f "${managed_file}.tmp.$$" "${managed_file}" 2>/dev/null; then
+            :
+        else
+            rm -f "${managed_file}.tmp.$$" 2>/dev/null || true
+            echo "提示：未能写入 ${managed_file}，下次启动会重新检查（不会下载旧版载荷）" >&2
+        fi
+        return 0
+    fi
     rxa_stage_begin 3 "下载并校验 Rill 更新包"
     if ((installed)); then
         bundle_tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-release.XXXXXX") || return 1
+        chmod 700 "$bundle_tmp" 2>/dev/null || true
         bundle="${bundle_tmp}/rill-xray-agent-xray-bundle.tar.gz"
         expected=$(rxa_release_checksum "$version" "rill-xray-agent-xray-bundle.tar.gz")
         if [[ ! "$expected" =~ ^[0-9a-f]{64}$ ]] ||
@@ -13233,9 +13693,27 @@ rxa_reconcile_release() {
             rxa_stage_done 3 "下载并校验 Rill 更新包" "✗ 失败"
             return 1
         fi
+        if [[ "${channel}" == "native" ]]; then
+            local helper_asset
+            if ! helper_asset=$(rxa_native_helper_asset); then
+                echo "不支持的 CPU 架构：$(uname -m)，已停止升级 Rill 组件" >&2
+                rm -rf "$bundle_tmp"
+                rxa_stage_done 3 "下载并校验 Rill 更新包" "✗ 失败"
+                return 1
+            fi
+            helper_sha=$(rxa_release_checksum "$version" "$helper_asset")
+            helper="${bundle_tmp}/${helper_asset}"
+            if [[ ! "$helper_sha" =~ ^[0-9a-f]{64}$ ]] ||
+                ! rxa_download_release_asset "$version" "$helper_asset" "$helper" "$helper_sha"; then
+                echo "Rill native helper 缺失或下载失败：${helper_asset}" >&2
+                rm -rf "$bundle_tmp"
+                rxa_stage_done 3 "下载并校验 Rill 更新包" "✗ 失败"
+                return 1
+            fi
+        fi
         rxa_stage_done 3 "下载并校验 Rill 更新包" "完成"
         rxa_stage_begin 4 "更新 Rill 核心组件"
-        if ! rxa_release_bundle_install "$version" --upgrade "$bundle" "$expected"; then
+        if ! rxa_release_bundle_install "$version" --upgrade "$bundle" "$expected" "$helper" "$helper_sha"; then
             rm -rf "$bundle_tmp"
             rxa_stage_done 4 "更新 Rill 核心组件" "✗ 失败"
             return 1
@@ -13281,6 +13759,7 @@ rxa_reconcile_release_if_needed() {
     rxa_sync_release_helpers "${shell_version}" || return 1
     rxa_reconcile_release "${shell_version}"
 }
+# END RILL XRAY AGENT RELEASE SURFACE
 
 rxa_download_main_candidate() {
     local candidate=${1:-}
@@ -14982,7 +15461,12 @@ function restore_directories() {
         fi
     fi
 
-    if ! cp -a "${staging}/." "${restore_root}/"; then
+    # Overlay atomically per file. A plain `cp -a` opens the destination with
+    # O_TRUNC, so restoring over a live install fails with ETXTBSY on the
+    # running xray/nginx binaries (the menu does not stop services). Replacing
+    # the destination first keeps the running processes on their old inode and
+    # makes the documented "restore while services run" path actually succeed.
+    if ! cp -a --remove-destination "${staging}/." "${restore_root}/"; then
         rm -rf "${staging}" "${_legacy_geo_source}"
         log_echo "${Error} ${RedBG} $(gettext "恢复") $(gettext "失败") ${Font}"
         return 1
@@ -15039,6 +15523,16 @@ function restore_directories() {
     # A failure rolls the layout and config back; never leave a half-healed tree.
     local _legacy_geo_arg=""
     [[ -n "${_legacy_geo_source}" ]] && _legacy_geo_arg="${_legacy_geo_source}/xray"
+    # A clean restore target has no Xray runtime log directory. The restored
+    # config points its access/error logs at /var/log/xray, and the subsequent
+    # GeoData validation runs the real binary before systemd can create that
+    # path. Reapply the unit-aware ownership/mode policy before validation so
+    # a valid archive is restorable on a fresh host.
+    if [[ "${restore_root}" == "/" ]] && ! xray_privilege_escalation; then
+        rm -rf "${_legacy_geo_source}"
+        log_echo "${Error} ${RedBG} $(gettext "恢复失败: Xray 日志目录权限初始化失败") ${Font}"
+        return 1
+    fi
     if ! restore_geodata_layout_selfheal "${restore_root}" "${_legacy_geo_arg}"; then
         rm -rf "${_legacy_geo_source}"
         log_echo "${Error} ${RedBG} $(gettext "恢复失败: GeoData 资源目录自愈未通过") ${Font}"

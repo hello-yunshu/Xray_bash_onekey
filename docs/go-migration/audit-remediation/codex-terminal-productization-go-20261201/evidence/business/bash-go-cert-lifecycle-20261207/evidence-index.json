@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "runId": "d2-14-cert-lifecycle-r16-20261207",
+  "fileCount": 118,
+  "totalBytes": 1291011,
+  "redactedFiles": [],
+  "redactionViolations": [],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6894,
+      "sha256": "e653672bf8a5516364f7431e7cc7e48d38585515858a9e495024dd76149dd382"
+    },
+    {
+      "path": "frozen-bash-seed.sha256",
+      "bytes": 218,
+      "sha256": "f627e28ab32fe0aea001e3f9e4b0cff4d59f956d72f8024937f56aae185627e7"
+    },
+    {
+      "path": "frozen-bash-seed.tar.gz",
+      "bytes": 823300,
+      "sha256": "e4b02c490fae84914afcb8572226ca0fb013cb7ca468dae48b2b7a0f8b378234"
+    },
+    {
+      "path": "pebble.log",
+      "bytes": 12603,
+      "sha256": "97d01c8512906fc221d72a78af6419b8a937ad11f1f2f838334273c35bea8818"
+    },
+    {
+      "path": "postrenew-runner.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pty_render_cjk.py",
+      "bytes": 5147,
+      "sha256": "f2432c5d06d73e12c70faf08ddf1ee5578a2596e23f4669c340305ce04100813"
+    },
+    {
+      "path": "remote-runner.log",
+      "bytes": 749,
+      "sha256": "552a9433a15b13408775981781b14cca3c6a8d2a9eb3c4151f85ff149324f17e"
+    },
+    {
+      "path": "run_bash_lifecycle_inside.sh",
+      "bytes": 7218,
+      "sha256": "1baeac5f9b230bf0f825c47e12e2213bfd6dcc471a471aed71f40612f3e548ad"
+    },
+    {
+      "path": "run_bash_postrenew_checks_inside.sh",
+      "bytes": 4163,
+      "sha256": "60835d4a34f8e4a258118871322af1cb266f1febc05378102459ddfe80f7a5ce"
+    },
+    {
+      "path": "bash/pty/bash-cert-ca-unreachable.pty.log",
+      "bytes": 16350,
+      "sha256": "90db41be4264e62f608c0b661269a731dbc87ee5d77078ac8daa64c8876d8b69"
+    },
+    {
+      "path": "bash/pty/bash-cert-ca-unreachable.screen.log",
+      "bytes": 16350,
+      "sha256": "90db41be4264e62f608c0b661269a731dbc87ee5d77078ac8daa64c8876d8b69"
+    },
+    {
+      "path": "bash/pty/bash-cert-renew-confirm.pty.log",
+      "bytes": 14114,
+      "sha256": "6e45adc24926a39e2d96ae820178e5dc94e3af565e6eca4400418cc06196ea45"
+    },
+    {
+      "path": "bash/pty/bash-cert-renew-confirm.screen.log",
+      "bytes": 14114,
+      "sha256": "6e45adc24926a39e2d96ae820178e5dc94e3af565e6eca4400418cc06196ea45"
+    },
+    {
+      "path": "bash/pty-rendered/bash-cert-ca-unreachable.png",
+      "bytes": 61836,
+      "sha256": "51becf52e5172642ee4526b1fa9d3baa2151f874cda67889c86b141964783dd7"
+    },
+    {
+      "path": "bash/pty-rendered/bash-cert-ca-unreachable.render.txt",
+      "bytes": 2599,
+      "sha256": "ce6398f912dd1690042cdb625e1331a5fcbb0ef77d5b047f3bcbdda7130be740"
+    },
+    {
+      "path": "bash/pty-rendered/bash-cert-renew-confirm.png",
+      "bytes": 61836,
+      "sha256": "51becf52e5172642ee4526b1fa9d3baa2151f874cda67889c86b141964783dd7"
+    },
+    {
+      "path": "bash/pty-rendered/bash-cert-renew-confirm.render.txt",
+      "bytes": 2599,
+      "sha256": "ce6398f912dd1690042cdb625e1331a5fcbb0ef77d5b047f3bcbdda7130be740"
+    },
+    {
+      "path": "bash/logs/acme-initial-install.log",
+      "bytes": 161,
+      "sha256": "6318c4e16bbbac445aa0551885944e62cd48490092f9718b75c5aa4066e2ce4d"
+    },
+    {
+      "path": "bash/logs/acme-initial-issue.log",
+      "bytes": 2703,
+      "sha256": "04aa6b721cdedf63080181929ae90a66380622142a7cffef458cad659132d676"
+    },
+    {
+      "path": "bash/logs/acme-source-commit.txt",
+      "bytes": 41,
+      "sha256": "089448191bd661d66786ecc8b96b831c7baf837e03f5d619c1007f63ad2a2a11"
+    },
+    {
+      "path": "bash/logs/apt-install.log",
+      "bytes": 450,
+      "sha256": "ef6cc8d5d81c42a4aa6918a31d50785f68ea96f82cf388262e4f6dc8bf0bc797"
+    },
+    {
+      "path": "bash/logs/apt-update.log",
+      "bytes": 273,
+      "sha256": "7a958f7f46ecac01da72790cc011e7c56963c1111a04e5663beb200816bb9ada"
+    },
+    {
+      "path": "bash/logs/bootstrap-cert.log",
+      "bytes": 6,
+      "sha256": "c50a939cb5df0f354df7e34da4deaaa0031cb068f9d9090c306642cd10287cfa"
+    },
+    {
+      "path": "bash/logs/ca-outage-capture.log",
+      "bytes": 46,
+      "sha256": "5bb4f70c59c0db89c7edbc03f4285cf4716d0f5db201cbb03ad28fd6799937a4"
+    },
+    {
+      "path": "bash/logs/ca-outage-cert-hashes.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bash/logs/ca-outage-result.txt",
+      "bytes": 14,
+      "sha256": "cd4dd6433bd44e85d01e0f42c5ac7de80748ff031746e61004986e904d9a0050"
+    },
+    {
+      "path": "bash/logs/cert-after-ca-outage.sha256",
+      "bytes": 186,
+      "sha256": "e4973579c328483e906df9a3f8c2ed7aae89d9fc9b584f11d4931df8ed5c7931"
+    },
+    {
+      "path": "bash/logs/cert-after-ca-outage.txt",
+      "bytes": 139,
+      "sha256": "ddcff255bcba7b6a6f0229d8d713ed5ee0572219db10a7049983e0f4782f4cf2"
+    },
+    {
+      "path": "bash/logs/cert-after.txt",
+      "bytes": 250,
+      "sha256": "d0f26c52882361f0f981d410528f65474d04b8ceaf91d7253735d398152d5307"
+    },
+    {
+      "path": "bash/logs/cert-before-ca-outage.sha256",
+      "bytes": 186,
+      "sha256": "e4973579c328483e906df9a3f8c2ed7aae89d9fc9b584f11d4931df8ed5c7931"
+    },
+    {
+      "path": "bash/logs/cert-before-ca-outage.txt",
+      "bytes": 139,
+      "sha256": "ddcff255bcba7b6a6f0229d8d713ed5ee0572219db10a7049983e0f4782f4cf2"
+    },
+    {
+      "path": "bash/logs/cert-before.txt",
+      "bytes": 250,
+      "sha256": "33511e516f75db6aa8e94c4a3581c10769dc1263b62fbb5724ebf0adf4c9e46b"
+    },
+    {
+      "path": "bash/logs/final-cert-hashes.sha256",
+      "bytes": 297,
+      "sha256": "f3119993d3942186cb4b6ce373a45f4e91dcc96f3f1cb34187d2c7af44fd86fa"
+    },
+    {
+      "path": "bash/logs/http01-webroot.log",
+      "bytes": 864,
+      "sha256": "cb0c8814acb70273f5250fb84007223383f88289486d422ffe3aabdb0efebe40"
+    },
+    {
+      "path": "bash/logs/nginx-config-after-initial-cert.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "bash/logs/nginx-config-after.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "bash/logs/nginx-config-before.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "bash/logs/nginx-config-ws.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "bash/logs/nginx-ws-access-tail.log",
+      "bytes": 2319,
+      "sha256": "668021964e350a99dff97e2aed7ea82a81ca1ffc7ca41daad4d60f89aa6613a6"
+    },
+    {
+      "path": "bash/logs/pair-after.sha256",
+      "bytes": 186,
+      "sha256": "e4973579c328483e906df9a3f8c2ed7aae89d9fc9b584f11d4931df8ed5c7931"
+    },
+    {
+      "path": "bash/logs/pair-before.sha256",
+      "bytes": 186,
+      "sha256": "a20056e02d1a79f6415739bcfe85dbd9ea3d1367bc23fded99d2464998ebf591"
+    },
+    {
+      "path": "bash/logs/pebble-root-subject.txt",
+      "bytes": 35,
+      "sha256": "9fd9b1846d1e9f647eb7b218bbe5ca288b93b7065ffabecfabe92684dbc576e4"
+    },
+    {
+      "path": "bash/logs/renewal-field-before.txt",
+      "bytes": 79,
+      "sha256": "bf571c1bf8977d7d725c5fe1e77b4045d1fc3e4af1f7fed3e09fb232b9e3d233"
+    },
+    {
+      "path": "bash/logs/service-start-times-after-ca-outage.txt",
+      "bytes": 57,
+      "sha256": "ad6ab9d32b2f9d5b3ae114d0fc8e412c316e2e039e248394070daa17e5f7ce85"
+    },
+    {
+      "path": "bash/logs/service-start-times.txt",
+      "bytes": 57,
+      "sha256": "541a5b0972e0e75d6b6cd885891c7865c8c586479228c8c448c85a224d53ce23"
+    },
+    {
+      "path": "bash/logs/services-after-ca-outage.txt",
+      "bytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "bash/logs/services-after.txt",
+      "bytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "bash/logs/services-before.txt",
+      "bytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "bash/logs/tls-after.txt",
+      "bytes": 18,
+      "sha256": "58c1ce75f80402c5c42014f8a15d7ab06ac3b45b23f2b738336c545a4987392b"
+    },
+    {
+      "path": "bash/logs/tls-before.txt",
+      "bytes": 18,
+      "sha256": "58c1ce75f80402c5c42014f8a15d7ab06ac3b45b23f2b738336c545a4987392b"
+    },
+    {
+      "path": "bash/logs/tls-body-after.txt",
+      "bytes": 615,
+      "sha256": "fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de"
+    },
+    {
+      "path": "bash/logs/tls-body-before.txt",
+      "bytes": 615,
+      "sha256": "fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de"
+    },
+    {
+      "path": "bash/logs/trust-store-update.log",
+      "bytes": 125,
+      "sha256": "2c97238f22ee2f62ac22b3efcfed9caa4dc10747c4beabc6ad0de8bf693154cf"
+    },
+    {
+      "path": "bash/logs/upstream-http.log",
+      "bytes": 60,
+      "sha256": "87c069c69f2819d2378f27ac1bcce966356497c06ab20958ff4b98af1dac294a"
+    },
+    {
+      "path": "bash/logs/xray-config-after.log",
+      "bytes": 484,
+      "sha256": "9bbfa41f2ee0fd285c54e3a471e9691a87612c9ddeacd16e72e90d27c995c190"
+    },
+    {
+      "path": "bash/logs/xray-config-before.log",
+      "bytes": 484,
+      "sha256": "9ccef5089c2d1bd77e1ed81be70427c7d624e6ec3d516a6366d79efac86fc77e"
+    },
+    {
+      "path": "bash/logs/xray-config-data-plane-test.log",
+      "bytes": 484,
+      "sha256": "ed6fd7aea8bf8b9e018cf4d175508cbfb9029dbd5cba075fc29e9de83a83718c"
+    },
+    {
+      "path": "bash/logs/xray-ws-body.txt",
+      "bytes": 70,
+      "sha256": "84d9eecb2e966f630807297fd65a86ead56ab5988373c5f447af085afb15da3d"
+    },
+    {
+      "path": "bash/logs/xray-ws-client-config-test.log",
+      "bytes": 731,
+      "sha256": "89854f225b8541c38fb5196c4f6fbf0023638aa9dc13c879d77aee1a735d1625"
+    },
+    {
+      "path": "bash/logs/xray-ws-client-probe.txt",
+      "bytes": 18,
+      "sha256": "754a127099449a966950b1302c1dbe33816ad0f35bd95fe365fb2c34428ec677"
+    },
+    {
+      "path": "bash/logs/xray-ws-client.log",
+      "bytes": 857,
+      "sha256": "ac02eebdf5b0549c80f56c2b56eb28f31dc114a8294e55de100bfd90ab9aec25"
+    },
+    {
+      "path": "go-r16/pty/cert-due-page.pty.log",
+      "bytes": 3426,
+      "sha256": "3e207def9e009300d5888e23c9ba28ebcd5cbc18f1755ed1a2c8ff5c58046609"
+    },
+    {
+      "path": "go-r16/pty/cert-due-page.screen.log",
+      "bytes": 3426,
+      "sha256": "3e207def9e009300d5888e23c9ba28ebcd5cbc18f1755ed1a2c8ff5c58046609"
+    },
+    {
+      "path": "go-r16/pty/cert-not-due.pty.log",
+      "bytes": 3645,
+      "sha256": "8f8d4895a927a19ae131b5f978b3d91e096359764974611a24a0b80eafeab430"
+    },
+    {
+      "path": "go-r16/pty/cert-not-due.screen.log",
+      "bytes": 3645,
+      "sha256": "8f8d4895a927a19ae131b5f978b3d91e096359764974611a24a0b80eafeab430"
+    },
+    {
+      "path": "go-r16/pty/cert-renew-failed.pty.log",
+      "bytes": 3827,
+      "sha256": "14524e9392b5ab87702cf90daa75a875e372392032bb2ef848822d5593746c2c"
+    },
+    {
+      "path": "go-r16/pty/cert-renew-failed.screen.log",
+      "bytes": 3827,
+      "sha256": "14524e9392b5ab87702cf90daa75a875e372392032bb2ef848822d5593746c2c"
+    },
+    {
+      "path": "go-r16/pty/cert-renew.pty.log",
+      "bytes": 4626,
+      "sha256": "45c9b716cfe806f37f6c3ab0df555aa4229e8d03bc8ae6e04d39b029aab68197"
+    },
+    {
+      "path": "go-r16/pty/cert-renew.screen.log",
+      "bytes": 4626,
+      "sha256": "45c9b716cfe806f37f6c3ab0df555aa4229e8d03bc8ae6e04d39b029aab68197"
+    },
+    {
+      "path": "go-r16/pty/install-node.pty.log",
+      "bytes": 2975,
+      "sha256": "07fdfc6d0e8db3bd4385ba6301b5037e807adcdfe4ebf5c72ef03efd6188cfeb"
+    },
+    {
+      "path": "go-r16/pty/install-node.screen.log",
+      "bytes": 2975,
+      "sha256": "07fdfc6d0e8db3bd4385ba6301b5037e807adcdfe4ebf5c72ef03efd6188cfeb"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-due-page.png",
+      "bytes": 29177,
+      "sha256": "26a12a12864f713bdc1dc4306b98aa8ecf63ce644cfaf60fc90bb0a3f479c97e"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-due-page.render.txt",
+      "bytes": 523,
+      "sha256": "2b82b2815a59c623e77dad50721e92c138f767f5d98bcf9a079dfea79613cd12"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-not-due.png",
+      "bytes": 21734,
+      "sha256": "4124ccd8ac26c7988a436d428b0b9980b29d1911b01cf7e400c9a955edb91da0"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-not-due.render.txt",
+      "bytes": 438,
+      "sha256": "ef7d27c6acc0eab4f166897ab306145efbc4d5834344fc858c9ad6a60f5dc754"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-renew-failed.png",
+      "bytes": 21734,
+      "sha256": "4124ccd8ac26c7988a436d428b0b9980b29d1911b01cf7e400c9a955edb91da0"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-renew-failed.render.txt",
+      "bytes": 438,
+      "sha256": "ef7d27c6acc0eab4f166897ab306145efbc4d5834344fc858c9ad6a60f5dc754"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-renew.png",
+      "bytes": 21734,
+      "sha256": "4124ccd8ac26c7988a436d428b0b9980b29d1911b01cf7e400c9a955edb91da0"
+    },
+    {
+      "path": "go-r16/pty-rendered/cert-renew.render.txt",
+      "bytes": 438,
+      "sha256": "ef7d27c6acc0eab4f166897ab306145efbc4d5834344fc858c9ad6a60f5dc754"
+    },
+    {
+      "path": "go-r16/pty-rendered/install-node.png",
+      "bytes": 23840,
+      "sha256": "99b571d32dbd885274ffc333b70386b1440f79d19ad04ee89796f797dae8414d"
+    },
+    {
+      "path": "go-r16/pty-rendered/install-node.render.txt",
+      "bytes": 344,
+      "sha256": "e575d7065044d4ee05a8842ad074ad6e406f8e65c0c631b7662129762570997d"
+    },
+    {
+      "path": "go-r16/logs/cert-renew-dry-run.log",
+      "bytes": 428,
+      "sha256": "d053bc1b214c9bc2f0ba7a30cd7d9a418020db9687195e8adad72c2acc195e65"
+    },
+    {
+      "path": "go-r16/logs/client.log",
+      "bytes": 437,
+      "sha256": "3e78631dd6c6c5256a7368fd1dcc10c40ba634eaf50411d08ba125784fb04068"
+    },
+    {
+      "path": "go-r16/logs/inside.log",
+      "bytes": 2750,
+      "sha256": "737387b08675b9babe62e42e1bdef678c486cf0074f2987127f43d2f3fb38622"
+    },
+    {
+      "path": "go-r16/logs/pebble.log",
+      "bytes": 3572,
+      "sha256": "da78c596090b9c292d14e89692f64a391d849145b49abb7d7469e17105fdab5e"
+    },
+    {
+      "path": "go-r16/logs/runner-host.log",
+      "bytes": 4090,
+      "sha256": "79f489b056d3c0d278738f2adda62aa6a14aa53a831ff1aa0d9111510a12afe5"
+    },
+    {
+      "path": "go-r16/logs/schedule-install-dead.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "go-r16/logs/schedule-install.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "go-r16/logs/summary.json",
+      "bytes": 689,
+      "sha256": "055e177f5a5f0675ac5cfca36b0a4ceb6d82091f607df7827b44ab0335a6ba53"
+    },
+    {
+      "path": "go-r16/logs/tls-client.log",
+      "bytes": 1687,
+      "sha256": "238fce70e92c238c6ba2a7cd10a69cb9c2ca55c8e5a21b88524116fb71d02236"
+    },
+    {
+      "path": "go-r16/logs/tls-inbound.log",
+      "bytes": 290,
+      "sha256": "7b3bcabf3f8740c6e8322d43396bb12dc18658f0651c3b369dddb0b156a64a12"
+    },
+    {
+      "path": "go-r16/build/go-build.log",
+      "bytes": 198,
+      "sha256": "be7f99daaa995e571834fed6a29b0ded3bce3867c5e1a7063316d385a8b90d96"
+    },
+    {
+      "path": "go-r16/build/test-image-id.txt",
+      "bytes": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "go-r16/build/xray-sha256.txt",
+      "bytes": 142,
+      "sha256": "ff4e5aa39fde1cb7eb765c636a6135f4e09f4802ec5b5c3cfbe37b59f59cae22"
+    },
+    {
+      "path": "attempts/xray-client-ca-untrusted/xray-client-probe.txt",
+      "bytes": 17,
+      "sha256": "9bdc5d60b4308e77e7a482f255947844087e382be364b8d4dfd227df84ea7843"
+    },
+    {
+      "path": "attempts/xray-client-ca-untrusted/xray-client.log",
+      "bytes": 1822,
+      "sha256": "1b5f03dcc5ff4a6169f26b993f6e3b964acb3bd4115be33c6243d069dc5b46dd"
+    },
+    {
+      "path": "attempts/second-run-reset/acme-initial-issue.log",
+      "bytes": 567,
+      "sha256": "1a346b8377b5e3366060e09cf9b59d2ac7d3d16529a9f3b8744cbe02e630917a"
+    },
+    {
+      "path": "attempts/second-run-reset/pebble-before-reset.log",
+      "bytes": 3283,
+      "sha256": "e3c821dafeca99b98104125379994fd659f0c45355ed5e3c8d0bb7b0810798d3"
+    },
+    {
+      "path": "attempts/old-script-version/acme-initial-issue.log",
+      "bytes": 2929,
+      "sha256": "2ab5036a4c755b3a325931dfabe9a86c98f7b9ed020c74a3c8da1b4a69131afc"
+    },
+    {
+      "path": "attempts/old-script-version/tls-before.txt",
+      "bytes": 19,
+      "sha256": "d7a54927328ddbeb43f7b3d853c33f65e9da1c0610f373db16cc0a4bfe7d0279"
+    },
+    {
+      "path": "attempts/pre-restart-verification/acme-initial-issue.log",
+      "bytes": 2703,
+      "sha256": "2ef425b914833d8dc61802ba75fbc87e15ce7aedb588cab53524d729eb08483a"
+    },
+    {
+      "path": "attempts/pre-restart-verification/pebble.log",
+      "bytes": 3601,
+      "sha256": "ce2526bceb2c63a60062fc4bc3eb1aa710ddab95dae2a8b5bc153f2cba58f3ac"
+    },
+    {
+      "path": "attempts/pre-restart-verification/tls-before.txt",
+      "bytes": 19,
+      "sha256": "d7a54927328ddbeb43f7b3d853c33f65e9da1c0610f373db16cc0a4bfe7d0279"
+    },
+    {
+      "path": "attempts/xray-client-hostname-resolution/xray-client-probe.txt",
+      "bytes": 17,
+      "sha256": "9bdc5d60b4308e77e7a482f255947844087e382be364b8d4dfd227df84ea7843"
+    },
+    {
+      "path": "attempts/xray-client-hostname-resolution/xray-client.log",
+      "bytes": 857,
+      "sha256": "6022f2abae4b84d16b2370c981996e2b63226e07a6d5f1a14cccffb6276f552d"
+    },
+    {
+      "path": "attempts/observation-window-short/pty/bash-cert-ca-unreachable.pty.log",
+      "bytes": 10066,
+      "sha256": "f5d267c9f08c7ea85e8357936046104e5c3a278f2554ccb6134da5d2db1f2ff5"
+    },
+    {
+      "path": "attempts/observation-window-short/pty/bash-cert-ca-unreachable.screen.log",
+      "bytes": 10066,
+      "sha256": "f5d267c9f08c7ea85e8357936046104e5c3a278f2554ccb6134da5d2db1f2ff5"
+    },
+    {
+      "path": "attempts/observation-window-short/logs/ca-outage-capture.log",
+      "bytes": 46,
+      "sha256": "a7b4a73088f3c9fb46fc97475b0523349eb2db3804f2a9ca90f33ab55b32672d"
+    },
+    {
+      "path": "attempts/account-reset/acme-initial-issue.log",
+      "bytes": 567,
+      "sha256": "1a346b8377b5e3366060e09cf9b59d2ac7d3d16529a9f3b8744cbe02e630917a"
+    },
+    {
+      "path": "attempts/account-reset/pebble-before-restart.log",
+      "bytes": 3283,
+      "sha256": "e3c821dafeca99b98104125379994fd659f0c45355ed5e3c8d0bb7b0810798d3"
+    },
+    {
+      "path": "attempts/xray-restrictive-test-fixture/xray-client-probe.txt",
+      "bytes": 17,
+      "sha256": "9bdc5d60b4308e77e7a482f255947844087e382be364b8d4dfd227df84ea7843"
+    },
+    {
+      "path": "attempts/xray-restrictive-test-fixture/xray-client.log",
+      "bytes": 857,
+      "sha256": "78813c879a7519e63602bd4c642f9a8db832acef2f0e80361cbfebd56e08736e"
+    },
+    {
+      "path": "attempts/pebble-port-mismatch/acme-initial-issue.log",
+      "bytes": 1050,
+      "sha256": "ee0ba81e7c4c93f059a2b33a05694a2cc33ec42bd4f2ed8146cc85b7eb414f7b"
+    },
+    {
+      "path": "attempts/pebble-port-mismatch/pebble.log",
+      "bytes": 3283,
+      "sha256": "e3c821dafeca99b98104125379994fd659f0c45355ed5e3c8d0bb7b0810798d3"
+    },
+    {
+      "path": "attempts/pebble-port-mismatch/runner.log",
+      "bytes": 279,
+      "sha256": "fd6922efa1403e37f0e0494c2a08895d39cac74d7b6b160282f9f70a22ba7a84"
+    },
+    {
+      "path": "attempts/pebble-trust-mismatch/acme-initial-issue.log",
+      "bytes": 2816,
+      "sha256": "9b48a7bd0abdc5bbfed599c4bcf63449df3d7acd11457684bc95a9e91ae9e805"
+    },
+    {
+      "path": "attempts/pebble-trust-mismatch/pebble.log",
+      "bytes": 5936,
+      "sha256": "7734cab6291794b25be6a5e7829d7aa26d4503ed815b6919f8755ce3d1c57a3b"
+    },
+    {
+      "path": "attempts/pebble-trust-mismatch/tls-before.txt",
+      "bytes": 19,
+      "sha256": "d7a54927328ddbeb43f7b3d853c33f65e9da1c0610f373db16cc0a4bfe7d0279"
+    }
+  ],
+  "source": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
+  "go_binary_sha256": "d31c469f2fdef976f7dbbd4c7fc20b2fb238836e063bed2af364fda651a447ac"
+}

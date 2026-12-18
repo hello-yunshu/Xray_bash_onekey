@@ -1,0 +1,30 @@
+{
+  "round": 67,
+  "date": "2026-12-12",
+  "scope": "Independent 18-screen review plus evidence corrections",
+  "initialReview": {
+    "pass": ["home-legacy", "home-relay", "users", "port-preview", "result-error", "result-partial", "result-cancel", "maintenance", "home-en", "home-ascii"],
+    "partial": ["language"],
+    "fail": ["result-ok"],
+    "insufficientDirectVisibility": ["home-healthy", "home-narrow", "home-new", "home-fault", "remove-preview", "add-user"],
+    "requiredCorrections": [
+      "CJK glyphs missing from port-ok-zh-80x40 evidence PNG",
+      "Persian native language name missing glyphs in language-zh-80x24 evidence PNG",
+      "add-user bound to advanced UUID rather than name-input first screen"
+    ]
+  },
+  "corrections": [
+    "Evidence renderer now chooses CJK/Arabic/DejaVu face by character cmap and fails on uncovered glyph; product code unchanged.",
+    "Round59/60/61 PNGs regenerated from unchanged sanitized PTY; checksums recomputed.",
+    "add-user matrix entry now uses the real name-input/default-UUID frame extracted before username echo from the complete Round60 add flow.",
+    "home-relay matrix entry uses real Round66 installed/edit home rather than read-only fixture."
+  ],
+  "notProven": [
+    "Native Persian bidi, shaping and reading order",
+    "Real terminal font coverage on Windows/mobile",
+    "Uniform final-SHA recapture and owner acceptance",
+    "home-new is not fresh install; home-legacy is not migration; relay home probe verdict is not persisted"
+  ],
+  "ownerSignoff": "NOT_GRANTED",
+  "overall": "EVIDENCE_GLYPH_AND_BINDING_CORRECTIONS; FINAL_18_SCREEN_AND_OWNER_ACCEPTANCE_OPEN"
+}

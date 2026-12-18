@@ -1,0 +1,9 @@
+{
+  "container": "r124-tls-verify",
+  "removed": true,
+  "removedAt": "2026-12-15T05:19:29Z",
+  "credentialShareFilesRemoved": true,
+  "privateKeysWrittenToEvidence": false,
+  "hostIptablesMatchingLines": 0,
+  "r55AndR34": "left running; read-only inspection only"
+}

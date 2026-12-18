@@ -1,0 +1,12 @@
+host=ubuntu-lts
+os=Ubuntu 26.04.1 LTS
+arch=x86_64 nproc=6
+mem=3870MB
+disk=52G free
+docker=29.10.1 serverArch=amd64
+git=git version 2.53.0
+python3=Python 3.14.4
+go_image=golang:1.27.4 golang@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+base_image=idleleo-e2e:24.04 sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a
+xray=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64) sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+nginx_build=2026.10.15.7679

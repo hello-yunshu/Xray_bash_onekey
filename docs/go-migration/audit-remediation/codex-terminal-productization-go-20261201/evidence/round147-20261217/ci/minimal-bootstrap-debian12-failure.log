@@ -1,0 +1,14 @@
+##[group]Run set -euo pipefail
+set -euo pipefail
+docker run --rm \
+  -v "$PWD":/repo:ro \
+  -e REPO_DIR=/repo \
+  "debian:12-slim" \
+  bash /repo/.github/test/test_minimal_bootstrap.sh
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Unable to find image 'debian:12-slim' locally
+docker: Error response from daemon: authentication required - incorrect username or password
+
+Run 'docker run --help' for more information
+##[error]Process completed with exit code 125.

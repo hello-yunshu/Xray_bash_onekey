@@ -1,0 +1,24 @@
+  切换语言
+
+  设置可写时，新选择会保存为默认语言；--lang 仅对本次会话生效。
+
+  1  简体中文   ✓ 当前
+  2  English
+  3  Français
+  4  فارسی
+  5  Русский
+  6  한국어
+
+  0  取消
+  选择操作 › 2
+Language preference saved.
+
+0  Back
+  Choose an action ›
+
+
+
+
+
+
+

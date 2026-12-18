@@ -1,0 +1,59 @@
+[2J[H[1;36m  Idleleo / Xray 0.2.0-phase04[0m
+
+[0m  Xray Inconnu · Nginx S/O[0m
+[0m  None[0m
+[0m  Utilisateurs 0 · Cert. S/O[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide[0m
+[2m  L  Changer de langue[0m
+[1m  Choisissez une action › [0m5
+[2J[H[1;36m  Menu › Exécution et diagnostic[0m
+
+  [36mS[0m  Services
+  [36mL[0m  Journaux et trafic
+  [36mD[0m  Diagnostic et vitesse
+  [36mA[0m  Toutes les tâches et raccourcis
+[36m     numériques[0m
+
+[2m  0  Retour   ·   ?  Aide[0m
+[2m  L  Changer de langue[0m
+[1m  Choisissez une action › [0mL
+[2J[H[1;36m  Menu › Exécution et diagnostic ›[0m
+[1;36m  Journaux et trafic[0m
+
+  [36m1[0m  Afficher les statistiques de trafic
+  [36m2[0m  Afficher les journaux Xray
+  [36m3[0m  Suivre les journaux
+  [36m4[0m  Échantillonner le trafic (3
+[36m     relevés)[0m
+
+[2m  0  Retour   ·   ?  Aide[0m
+[2m  L  Changer de langue[0m
+[1m  Choisissez une action › [0m4
+
+Collecte de trois relevés…
+[2J[H[1;36m  Échantillonner le trafic (3 relevés)[0m
+[1;36m  / Journaux et trafic[0m
+
+[2m  Dernier relevé. Les totaux sont[0m
+[2m  cumulés depuis le démarrage de[0m
+[2m  Xray ; les débits couvrent le[0m
+[2m  dernier intervalle. Les requêtes ne[0m
+[2m  remettent pas les compteurs à zéro.[0m
+[1m  Entrant : traffic-test[0m
+[0m  Total montant : 91.3 KiB · Total[0m
+[0m  descendant : 844.7 MiB[0m
+[2m  Débit montant : 0.0 B/s · Débit[0m
+[2m  descendant : 0.0 B/s[0m
+
+[2m  0  Retour[0m
+
+[1m  Choisissez une action ›[0m

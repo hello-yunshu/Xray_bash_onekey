@@ -1,0 +1,82 @@
+spawn docker run --rm -it -e TERM=xterm -e COLUMNS=80 -v /private/tmp/xray-go-menu-20261128/bin:/out -v /private/tmp/xray-go-menu-20261128/root:/sandbox golang:1.27.4-bookworm /out/idleleo --root /sandbox --lang en
+2
+3
+test@example.invalid
+
+0
+0
+L
+2
+0
+2
+3
+test@example.invalid
+
+0
+0
+L
+2
+0
+[1;36mIdleleo · Xray Manager[0m 0.2.0-phase04
+Status: Not installed
+------------------------------------------------------------------------------
+[1m1 Nodes and sharing · Config, connection details, and QR[0m
+[1m2 Users · Inspect and manage user credentials[0m
+[1m3 Network and security · Relay, backends, Guard, firewall[0m
+[1m4 Certificates · Validity and renewal status[0m
+[1m5 Runtime and diagnostics · Traffic, logs, services, health checks[0m
+[1m6 Maintenance and updates · Backup, restore, migration, manual updates[0m
+[1m7 Settings · Language and CLI help[0m
+0  Exit    ?  Help    L  Change language
+Choose an action › [1;36mMenu[0m › Users
+1 [1mList users[0m
+2 [1mAdd a user…[0m
+3 [1mRemove a user…[0m
+0  Back    ?  Help    L  Change language
+Choose an action › User email label:
+› Xray config validator path (blank for default, 0 to cancel)
+[/sandbox/usr/local/bin/xray]:
+› Confirm action · Remove a user…
+Target: test@example.invalid
+This removes the user and applies the config; new connections cannot use these
+credentials.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› Cancelled; no changes were made.
+[1;36mMenu[0m › Users
+1 [1mList users[0m
+2 [1mAdd a user…[0m
+3 [1mRemove a user…[0m
+0  Back    ?  Help    L  Change language
+Choose an action › [1;36mIdleleo · Xray Manager[0m 0.2.0-phase04
+Status: Not installed
+------------------------------------------------------------------------------
+[1m1 Nodes and sharing · Config, connection details, and QR[0m
+[1m2 Users · Inspect and manage user credentials[0m
+[1m3 Network and security · Relay, backends, Guard, firewall[0m
+[1m4 Certificates · Validity and renewal status[0m
+[1m5 Runtime and diagnostics · Traffic, logs, services, health checks[0m
+[1m6 Maintenance and updates · Backup, restore, migration, manual updates[0m
+[1m7 Settings · Language and CLI help[0m
+0  Exit    ?  Help    L  Change language
+Choose an action › 1  简体中文
+2  English
+3  Français
+4  فارسی
+5  Русский
+6  한국어
+0  Cancel
+Choose an action › 
+Used for this session only; system settings were not changed.
+[1;36mIdleleo · Xray Manager[0m 0.2.0-phase04
+Status: Not installed
+------------------------------------------------------------------------------
+[1m1 Nodes and sharing · Config, connection details, and QR[0m
+[1m2 Users · Inspect and manage user credentials[0m
+[1m3 Network and security · Relay, backends, Guard, firewall[0m
+[1m4 Certificates · Validity and renewal status[0m
+[1m5 Runtime and diagnostics · Traffic, logs, services, health checks[0m
+[1m6 Maintenance and updates · Backup, restore, migration, manual updates[0m
+[1m7 Settings · Language and CLI help[0m
+0  Exit    ?  Help    L  Change language
+Choose an action › 

@@ -1,0 +1,85 @@
+[2J[H[1;36mIdleleo · Xray 管理器  0.2.0-phase04[0m
+
+[48;5;238;92m  ● 状态：已安装  [0m
+
+[2m────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray：运行中 │ Reality + raw  ·  对外入口端口：443  [0m
+[48;5;238;37m  Nginx：不适用  │ 用户数：3  ·  证书：不适用           [0m
+
+[2m────────────────────────────────────────────────────[0m
+[36m1[0m  节点与分享
+[36m2[0m  用户管理
+[36m3[0m  网络与安全
+[36m4[0m  证书管理
+[36m5[0m  运行与诊断
+[36m6[0m  维护与更新
+[36m7[0m  系统设置
+
+[48;5;235;37m  0  退出   ·   ?  帮助   ·   L  切换语言  [0m
+[48;5;236;1;97m  选择操作 › [0m4
+[2J[H[1;36m菜单 › 证书管理[0m
+
+[2m─────────────────────────────────────────────[0m
+[36m1[0m  查看证书状态
+[36m2[0m  证书续期检查
+[36m3[0m  签发/续期证书
+[36m4[0m  查看续期计划
+[36m5[0m  清理未使用的受管证书…
+[36m6[0m  运行已配置的证书续期
+
+[48;5;235;37m  0  返回上一级   ·   ?  帮助   ·   L  切换语言  [0m
+[48;5;236;1;97m  选择操作 › [0m1
+[2J[H[1;36m证书状态[0m
+
+[48;5;238;97m  证书状态：缺失；私钥存在：否                                              [0m
+[48;5;238;37m  自动续期：计划任务 否；证书任务 否；定时器 未安装；上次运行 未记录；结果  [0m
+[48;5;238;37m  未记录；告警 否                                                           [0m
+
+[48;5;235;37m  0  返回上一级   ·   ?  帮助   ·   L  切换语言  [0m
+[48;5;236;1;97m  选择操作 › [0m?
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change
+set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats、xray
+logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata
+import|export、repair、recover
+系统设置：language show|set、rill status
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+0  返回上一级
+[48;5;236;1;97m  选择操作 › [0m0
+[2J[H[1;36m证书状态[0m
+
+[48;5;238;97m  证书状态：缺失；私钥存在：否                                              [0m
+[48;5;238;37m  自动续期：计划任务 否；证书任务 否；定时器 未安装；上次运行 未记录；结果  [0m
+[48;5;238;37m  未记录；告警 否                                                           [0m
+
+[48;5;235;37m  0  返回上一级   ·   ?  帮助   ·   L  切换语言  [0m
+[48;5;236;1;97m  选择操作 › [0mx
+无效选项，请输入菜单编号。
+[48;5;236;1;97m  选择操作 › [0mL
+[2J[H[1;36m切换语言[0m
+
+[2m────────────────────────────[0m
+1  简体中文   ✓ 当前
+2  English
+3  Français
+4  فارسی
+5  Русский
+6  한국어
+
+[48;5;235;37m  0  取消  [0m
+[48;5;236;1;97m  选择操作 › [0m2
+Used for this session only; system settings were not changed.
+
+0  Back
+[48;5;236;1;97m  Choose an action › [0m

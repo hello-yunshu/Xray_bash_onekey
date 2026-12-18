@@ -1,0 +1,14 @@
+[2J[H[1;36m  Configure log rotation…[0m
+
+[31m  Log rotation settings were not changed successfully. No success is claimed[0m
+[31m  from a failed or invalid report; review the reason below and the current[0m
+[31m  service state.[0m
+[33m  Some earlier steps may have changed the system. The observations below are[0m
+[33m  partial state only; no rollback or complete success is claimed.[0m
+[2m  logrotate.timer is active.[0m
+[2m  Detail: Operation failed: target is not a regular file:[0m
+[2m  /etc/logrotate.d/xray_log_cleanup[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

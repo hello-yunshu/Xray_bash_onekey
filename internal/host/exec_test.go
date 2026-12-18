@@ -39,3 +39,39 @@ func TestRedactKeepsNginxConfigureArguments(t *testing.T) {
 		t.Fatalf("redaction removed the module marker: %q", out)
 	}
 }
+
+func TestRedactDiagnosticMasksAuthorizationAndCredentialHeaders(t *testing.T) {
+	in := "Authorization: Bearer bearer-secret\n" +
+		"proxy-authorization=Basic basic-secret\n" +
+		`2026-12-11 request "Authorization": "Bearer json-secret",` + "\n" +
+		"api_key=api-secret\n" +
+		"Cookie: session=cookie-secret; other=second-cookie-secret\n" +
+		"Set-Cookie: session=set-cookie-secret; HttpOnly\n" +
+		"client_secret: client-secret-value\n" +
+		"normal=kept\n"
+	out := RedactDiagnostic(in)
+	for _, secret := range []string{"bearer-secret", "basic-secret", "json-secret", "api-secret", "cookie-secret", "second-cookie-secret", "set-cookie-secret", "client-secret-value"} {
+		if strings.Contains(out, secret) {
+			t.Fatalf("credential %q leaked: %q", secret, out)
+		}
+	}
+	if !strings.Contains(out, "normal=kept") || !strings.Contains(out, "[REDACTED]") {
+		t.Fatalf("non-secret field or redaction marker missing: %q", out)
+	}
+}
+
+func TestRedactProtectsSecretFieldsWithoutMaskingMainPID(t *testing.T) {
+	in := "MainPID=1234\nActiveState=active\nclient id=secret-id\n\"privateKey\": \"secret-key\"\nshort_id=abcd\n"
+	out := redact(in)
+	if !strings.Contains(out, "MainPID=1234") {
+		t.Fatalf("redaction masked a non-secret MainPID field: %q", out)
+	}
+	for _, secret := range []string{"id=[REDACTED]", "privateKey=[REDACTED]", "short_id=[REDACTED]"} {
+		if !strings.Contains(out, secret) {
+			t.Errorf("redaction did not mask %q: %q", secret, out)
+		}
+	}
+	if strings.Contains(out, "secret-id") || strings.Contains(out, "secret-key") || strings.Contains(out, "abcd") {
+		t.Fatalf("secret value leaked after redaction: %q", out)
+	}
+}

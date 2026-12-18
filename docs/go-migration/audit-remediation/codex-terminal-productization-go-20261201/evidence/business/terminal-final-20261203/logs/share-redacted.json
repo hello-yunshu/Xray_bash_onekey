@@ -1,0 +1,36 @@
+{
+  "note": "redacted: UUID and public key removed; link shape retained for verification",
+  "scheme": "vless",
+  "hasUuid": true,
+  "host": "127.0.0.1",
+  "port": 443,
+  "params": {
+    "encryption": [
+      "none"
+    ],
+    "security": [
+      "reality"
+    ],
+    "sni": [
+      "www.microsoft.com"
+    ],
+    "fp": [
+      "chrome"
+    ],
+    "sid": [
+      "71de6967"
+    ],
+    "type": [
+      "raw"
+    ]
+  },
+  "paramKeys": [
+    "encryption",
+    "fp",
+    "pbk",
+    "security",
+    "sid",
+    "sni",
+    "type"
+  ]
+}

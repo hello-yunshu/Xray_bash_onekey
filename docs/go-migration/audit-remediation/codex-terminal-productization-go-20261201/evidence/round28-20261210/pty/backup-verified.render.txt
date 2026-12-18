@@ -1,0 +1,24 @@
+Verify backup
+
+  Backup verification passed.
+2 entries · created 2026-12-09T19:42:56Z · GeoData included: no
+  Selected archive: /etc/idleleo/backup/manual-20261209T194256Z.tar.gz
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

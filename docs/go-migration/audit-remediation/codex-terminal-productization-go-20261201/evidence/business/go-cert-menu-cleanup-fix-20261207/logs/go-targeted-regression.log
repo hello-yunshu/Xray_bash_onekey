@@ -1,0 +1,15 @@
+go version go1.27.4 linux/amd64
+=== RUN   TestClearCertificatesKeepsInUseCertificate
+--- PASS: TestClearCertificatesKeepsInUseCertificate (0.00s)
+=== RUN   TestClearCertificatesRemovesOnlyUnusedProjectMaterial
+--- PASS: TestClearCertificatesRemovesOnlyUnusedProjectMaterial (0.03s)
+=== RUN   TestClearCertificatesAllowsMissingOptionalNginxTreesWithoutManagedNginx
+--- PASS: TestClearCertificatesAllowsMissingOptionalNginxTreesWithoutManagedNginx (0.00s)
+=== RUN   TestClearCertificatesFailsClosedWhenManagedNginxLacksConfigTree
+--- PASS: TestClearCertificatesFailsClosedWhenManagedNginxLacksConfigTree (0.00s)
+=== RUN   TestClearCertificatesFollowsExternalInclude
+--- PASS: TestClearCertificatesFollowsExternalInclude (0.00s)
+=== RUN   TestClearCertificatesScansEveryXrayConfig
+--- PASS: TestClearCertificatesScansEveryXrayConfig (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.047s

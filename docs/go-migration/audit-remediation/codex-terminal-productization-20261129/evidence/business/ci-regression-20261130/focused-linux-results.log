@@ -1,0 +1,9 @@
+Date: 2026-11-30
+Environment: Ubuntu 24.04 Docker, non-root `ci-runner` for shell regression tests unless explicitly stated.
+
+- `.github/test/test_relay_node.sh`: 30/30 repeat runs after the pipefail-safe matcher change; last run 112 passed, 0 failed.
+- `.github/test/test_geodata_native.sh`: 214 passed, 0 failed, 1 skipped (real Xray binary not supplied; same class of explicit optional skip as test design).
+- `.github/test/test_reality_min_client_ver.sh`: 12 passed, 0 failed.
+- `.github/test/test_color_output.sh`: 76 passed, 0 failed; scanner inventory production-risk=0, terminal-evidence=2310, terminal-renderer=2.
+
+Exact command output is preserved in the adjacent `test-*-ubuntu.log` files. These focused results do not replace the complete remote workflow.

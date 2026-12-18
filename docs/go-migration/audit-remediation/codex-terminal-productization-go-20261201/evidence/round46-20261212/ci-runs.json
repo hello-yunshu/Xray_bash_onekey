@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "commit": "7709a08d35dd82584777abb1a88428e930be8338",
+  "allSuccess": true,
+  "runs": [
+    {
+      "id": 48888533104,
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888533104"
+    },
+    {
+      "id": 48888532973,
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888532973"
+    },
+    {
+      "id": 48888533047,
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888533047"
+    },
+    {
+      "id": 48888533141,
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888533141"
+    },
+    {
+      "id": 48888533072,
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888533072"
+    },
+    {
+      "id": 48888532957,
+      "name": "Privacy Guard",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888532957"
+    },
+    {
+      "id": 48888533188,
+      "name": "Test Install",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "7709a08d35dd82584777abb1a88428e930be8338",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48888533188"
+    }
+  ]
+}

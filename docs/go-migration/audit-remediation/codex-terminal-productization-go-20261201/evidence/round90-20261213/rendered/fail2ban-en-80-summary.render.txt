@@ -1,0 +1,24 @@
+  View Fail2ban status / Firewall and Fail2ban
+
+  Fail2ban status is available. Query success is not presented as a successful
+  installation or jail change.
+  Jails: 0 · currently banned: 0 · total banned (reported): 0
+  Banned IP addresses are intentionally omitted from this summary. Use the
+  advanced CLI only when object-level review is required.
+
+  2  View per-jail ban counts
+  R  Run again
+  D  Run diagnostics
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

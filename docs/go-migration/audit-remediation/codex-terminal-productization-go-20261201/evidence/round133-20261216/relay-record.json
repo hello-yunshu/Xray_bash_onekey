@@ -1,0 +1,14 @@
+[
+  {
+    "name": "home-relay",
+    "size": [
+      80,
+      24
+    ],
+    "source": "synthetic valid relay metadata/fragment; nginx status unverified",
+    "kind": "controlled relay-state fixture; not a real relay data plane",
+    "candidateSha256": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122",
+    "bytes": 638,
+    "text": "  Idleleo / Relay node 0.2.0-phase04\n\n  Nginx: Unknown\n  Relay · public port 18443 · backend 127.0.0.1:8443\n  Local Xray and user management are not applicable.\n  Forwarding: unverified (needs a real client check)\n\n  D  Run diagnostics\n\n  1  Nodes and sharing\n  2  Users (Not applicable)\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+  }
+]

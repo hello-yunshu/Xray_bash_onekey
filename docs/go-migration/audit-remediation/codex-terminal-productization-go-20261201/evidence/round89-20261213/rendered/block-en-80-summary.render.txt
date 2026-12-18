@@ -1,0 +1,24 @@
+  Show blocking status / Guard and blocking
+
+  No Idleleo blocking policy is configured. This does not claim that all
+  traffic is allowed by other tools.
+  Configured: false · applied: false · drift: false · owned rules: 0
+  Ads: false · private IP blocking: false · BitTorrent blocking: false
+  Custom domains: 0 items · custom IPs: 0 items · warnings: 2
+
+  2  View countries, sniffing and geo asset state
+  R  Run again
+  D  Run diagnostics
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+ › [0m6
+[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[1m1  Check for updates (never installs automatically)[0m
+[1m2  Create backup (includes keys)…[0m
+[1m3  Restore from backup…[0m
+[1m4  Preview directory and permission repair[0m
+[1m5  View legacy migration status[0m
+[1m6  Inspect legacy Bash install (read-only)[0m
+[1m7  Uninstall managed Xray (keep configuration)…[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action

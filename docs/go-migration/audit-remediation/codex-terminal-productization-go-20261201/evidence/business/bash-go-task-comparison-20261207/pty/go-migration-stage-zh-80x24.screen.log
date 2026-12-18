@@ -1,0 +1,77 @@
+Idleleo / 旧版安装
+
+! 检测到 Bash 管理的安装
+现有服务暂不修改；迁移前将检查并备份。
+Bash 3.3.6
+
+───────────────────────────────────────
+M  查看迁移方案
+B  创建迁移前备份
+D  检查现有服务
+
+0  退出   ·   ?  帮助   ·   L  切换语言
+选择操作 › M
+迁移与修复 / 旧版迁移
+
+迁移状态：尚未暂存迁移计划
+1  检查并暂存迁移…
+2  验证暂存候选  [不适用]
+3  激活迁移…  [不适用]
+4  回退到旧版入口…  [不适用]
+5  查看迁移状态
+
+0  返回上一级   ·   ?  帮助   ·   L  切换语言
+
+选择操作
+1
+检查并暂存迁移…
+
+检查旧版安装、写入备份并暂存迁移计划。不会切换入口，也不会重启服务。
+候选管理器：/opt/idleleo-candidate
+默认取消。选择 1 才会继续。
+恢复入口：/opt/idleleo/recovery/idleleo-recover
+
+────────────────────────────────────────────────────────────────────
+1  继续
+0  取消
+操作确认 › 1
+检查并暂存迁移…
+
+迁移计划已暂存
+迁移状态：PREPARED · convertible
+候选 0.2.0-phase04（Go）
+sha256=d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7
+计划：/var/lib/idleleo/bridge/plan.json
+快照：/var/lib/idleleo/bridge/snapshot
+自定义项：0 · 已确认：否
+! candidate-unpinned: no --candidate-manifest given; sha256
+d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7 was
+computed locally and is not compared with a trusted release manifest;
+degraded:auto-update: updates the Go binary through the Go release channel
+only when one is configured; legacy Xray/Nginx auto-update cron is retained
+until a Go equivalent exists (explicit degradation)
+没有切换任何服务，也没有替换任何配置。
+
+0  返回迁移
+选择操作 › 0
+Idleleo · Xray 管理器  0.2.0-phase04
+
+● Xray：运行中
+协议：Reality + raw
+用户数：3 · 证书：不适用
+
+────────────────────────────────────────────────────
+迁移已暂存：管理器与 Bash 入口同时存在（PREPARED）。
+请在“维护 → 迁移与修复”完成或回滚，只保留一个入口。
+
+────────────────────────────────────────────────────
+1  节点与分享
+2  用户管理
+3  网络与安全
+4  证书管理
+5  运行与诊断
+6  维护与更新
+7  系统设置
+
+0  退出   ·   ?  帮助   ·   L  切换语言
+选择操作 › 0

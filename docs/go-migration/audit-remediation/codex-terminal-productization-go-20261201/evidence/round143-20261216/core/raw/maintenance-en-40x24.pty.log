@@ -1,0 +1,15 @@
+[2J[H[1;36m  Maintenance and updates[0m
+
+[33m  Manager update source is not[0m
+[33m  configured. Checking and applying[0m
+[33m  are separate actions.[0m
+
+  [36m1[0m  Updates: status / check /
+[36m     confirmed apply[0m
+  [36m2[0m  Components & GeoData
+  [36m3[0m  Backup & restore
+  [36m4[0m  Migration & repair
+  [36m5[0m  Uninstall
+
+[2m  0  Back  ?  Help  L  Language[0m
+[1m  Choose an action › [0m

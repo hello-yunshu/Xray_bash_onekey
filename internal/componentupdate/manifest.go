@@ -17,6 +17,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
 
 const (
@@ -61,6 +63,7 @@ type Manifest struct {
 	SHA256        string `json:"sha256"`
 	SizeBytes     int64  `json:"sizeBytes"`
 	URL           string `json:"url"`
+	Signature     string `json:"signature"`
 }
 
 // LoadManifest reads and validates a manifest from an http(s) URL or an
@@ -69,6 +72,9 @@ func LoadManifest(ctx context.Context, source string) (Manifest, error) {
 	data, err := readSource(ctx, source, maxManifestSize)
 	if err != nil {
 		return Manifest{}, fmt.Errorf("%w: %v", ErrManifest, err)
+	}
+	if err := release.VerifyManifest(data); err != nil {
+		return Manifest{}, fmt.Errorf("%w: signature verification failed: %v", ErrManifest, err)
 	}
 	var m Manifest
 	if err := json.Unmarshal(data, &m); err != nil {

@@ -1,0 +1,15 @@
+=== step 1: install a relay through the menu ===
+pty: CAPTURED relay-install-for-home bytes=2180
+=== step 2: the home page reports the relay role ===
+pty: CAPTURED home-relay bytes=1023
+PASS home shows the relay role
+PASS home reports forwarding state
+PASS home does not claim a local Xray or user count on a relay
+=== step 3: the relay home at 40x24 ===
+pty: CAPTURED home-relay-40x24 bytes=1033
+PASS the relay home renders in 40 columns
+=== step 4: the relay home in Chinese ===
+pty: CAPTURED home-relay-zh bytes=909
+PASS the relay home is localized
+=== summary ===
+PASS=5 FAIL=0

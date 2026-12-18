@@ -1,0 +1,12 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+pid1=systemd
+system_state=running
+virt=qemu
+xray_active=active
+xray_enabled=enabled
+xray_version=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+listen=LISTEN 0 4096 *:443 *:* 
+sha256sum: /etc/idleleo/conf/xray/config.json: Permission denied
+config_sha=
+unit_sha=f548961693b4e17d4386ed4efad0d2f6c10647cddeadb3d796ec933cf6456ee3

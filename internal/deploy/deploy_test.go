@@ -2,6 +2,7 @@ package deploy
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -402,6 +403,57 @@ func TestManagedNginxFailureReportsResidualInstall(t *testing.T) {
 	}
 }
 
+func TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit(t *testing.T) {
+	root := sandbox(t)
+	mainPath := filepath.Join(root, nginx.InstallDirRel, "conf", "nginx.conf")
+	unitPath := filepath.Join(root, nginx.UnitRel)
+	for path, body := range map[string]string{
+		mainPath: "original main config\n",
+		unitPath: "original nginx unit\n",
+	} {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	failingXray := filepath.Join(t.TempDir(), "xray")
+	if err := os.WriteFile(failingXray, []byte("#!/bin/sh\nfor arg in \"$@\"; do\n  if [ \"$arg\" = \"-test\" ]; then\n    echo synthetic xray validation failure >&2\n    exit 1\n  fi\ndone\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	oldResolve, oldInstall := resolveManagedNginx, installManagedNginx
+	resolveManagedNginx = func(context.Context, nginx.Options) (nginx.Artifact, error) {
+		return nginx.Artifact{Build: "test-build"}, nil
+	}
+	installManagedNginx = func(_ context.Context, spec nginx.InstallSpec) (nginx.InstallReport, error) {
+		if err := os.WriteFile(mainPath, []byte("repaired stream main\n"), 0o644); err != nil {
+			return nginx.InstallReport{}, err
+		}
+		if err := os.WriteFile(unitPath, []byte("repaired nginx unit\n"), 0o644); err != nil {
+			return nginx.InstallReport{}, err
+		}
+		return nginx.InstallReport{ConfDir: filepath.Join(spec.Root, nginx.ConfDirRel), Verified: true}, nil
+	}
+	t.Cleanup(func() {
+		resolveManagedNginx, installManagedNginx = oldResolve, oldInstall
+	})
+
+	_, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: failingXray, Mode: "reality-balance", BalanceRole: "primary",
+		Port: 8443, Domain: "example.com", NoService: true,
+	})
+	if err == nil || !strings.Contains(err.Error(), "installation rolled back") {
+		t.Fatalf("expected Xray validation failure and rollback: %v", err)
+	}
+	if got := readFile(t, mainPath); got != "original main config\n" {
+		t.Fatalf("Nginx main was not restored: %q", got)
+	}
+	if got := readFile(t, unitPath); got != "original nginx unit\n" {
+		t.Fatalf("Nginx unit was not restored: %q", got)
+	}
+}
+
 func TestManagedNginxResolveFailureClaimsNothing(t *testing.T) {
 	root := sandbox(t)
 	stubManagedNginx(t, fmt.Errorf("manifest rejected"), nil)
@@ -448,6 +500,37 @@ func TestFinalizeFailureMentionsManagedNginx(t *testing.T) {
 	})
 	if err == nil || !strings.Contains(err.Error(), "managed Nginx is installed at") {
 		t.Fatalf("finalize failure must mention the managed front: %v", err)
+	}
+}
+
+func TestUninstallReportsIgnoredComponentRemovalFailure(t *testing.T) {
+	root := sandbox(t)
+	stubManagedNginx(t, nil, nil)
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "tls",
+		Port: 8443, Domain: "example.com", NoService: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	binPath := filepath.Join(root, binaryRel)
+	if err := os.Remove(binPath); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(binPath, "nested"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	report, err := Uninstall(context.Background(), UninstallSpec{Root: root, KeepNginxConf: true})
+	if err != nil {
+		t.Fatalf("uninstall returned error: %v", err)
+	}
+	found := false
+	for _, warning := range report.Warnings {
+		if strings.Contains(warning, "component removal was incomplete") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("removal failure hidden from warnings: %+v", report)
 	}
 }
 
@@ -579,18 +662,201 @@ func TestExistingConfigIsAdoptedByDefault(t *testing.T) {
 	if !rep.Preserved {
 		t.Fatal("adopting an existing config must be reported as preserved")
 	}
-	if got := readFile(t, filepath.Join(root, configRel)); got != previous[configRel] {
-		t.Fatalf("adopted install modified the existing config: %q", got)
+	got := readFile(t, filepath.Join(root, configRel))
+	// Adoption still keeps every live value, but the documented 26.11 allow
+	// default is applied: the pre-migration bytes must survive only in the
+	// backup, never as a silently blocked node.
+	if rep.FreedomAllowRule != xraycfg.FreedomRuleAdded {
+		t.Fatalf("freedomAllowRule = %q, want %q", rep.FreedomAllowRule, xraycfg.FreedomRuleAdded)
 	}
+	if got == previous[configRel] {
+		t.Fatal("adopted install did not migrate the freedom outbound")
+	}
+	assertFreedomAllowRule(t, []byte(got), true)
 	found := false
 	for _, w := range rep.Warnings {
-		if strings.Contains(w, "adopted unchanged") {
+		if strings.Contains(w, "migrated") && strings.Contains(w, "--no-freedom-allow-rule") {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Fatalf("adoption must be reported in the warnings: %v", rep.Warnings)
+		t.Fatalf("the migration must be reported in the warnings: %v", rep.Warnings)
+	}
+	if rep.BackupDir == "" {
+		t.Fatal("a preserved-config migration must keep an operator-visible backup")
+	}
+	if backup := readFile(t, filepath.Join(rep.BackupDir, "config.json")); backup != previous[configRel] {
+		t.Fatalf("migration backup does not hold the previous bytes: %q", backup)
+	}
+}
+
+// assertFreedomAllowRule decodes the freedom outbound and asserts the explicit
+// allow default is present (or absent) exactly once.
+func assertFreedomAllowRule(t *testing.T, raw []byte, want bool) {
+	t.Helper()
+	var doc struct {
+		Outbounds []struct {
+			Protocol string         `json:"protocol"`
+			Settings map[string]any `json:"settings"`
+		} `json:"outbounds"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatalf("decode runtime config: %v", err)
+	}
+	for _, outbound := range doc.Outbounds {
+		if outbound.Protocol != "freedom" {
+			continue
+		}
+		rules, _ := outbound.Settings["finalRules"].([]any)
+		if !want {
+			if len(rules) != 0 {
+				t.Fatalf("freedom outbound unexpectedly carries finalRules: %v", rules)
+			}
+			return
+		}
+		if len(rules) != 1 {
+			t.Fatalf("freedom outbound finalRules = %v, want exactly one allow rule", rules)
+		}
+		rule, _ := rules[0].(map[string]any)
+		if rule["action"] != "allow" {
+			t.Fatalf("freedom finalRule = %v, want action=allow", rule)
+		}
+		return
+	}
+	t.Fatal("runtime config has no freedom outbound")
+}
+
+// TestKeepConfigUpgradeAddsFreedomAllowRule is the regression for the original
+// upgrade defect: an existing 26.10 runtime adopted with --keep-config kept its
+// pre-26.11 freedom outbound, so private/reserved targets were blackholed after
+// the engine upgrade.
+func TestKeepConfigUpgradeAddsFreedomAllowRule(t *testing.T) {
+	root := sandbox(t)
+	previous := seedReinstall(t, root)
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(_ context.Context, args ...string) string {
+			if args[0] == "is-active" {
+				return "active"
+			}
+			return "enabled"
+		},
+	)
+	rep, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "none", KeepConfig: true,
+	})
+	if err != nil {
+		t.Fatalf("--keep-config upgrade: %v", err)
+	}
+	if !rep.Preserved || rep.FreedomAllowRule != xraycfg.FreedomRuleAdded {
+		t.Fatalf("report = preserved=%t freedom=%q", rep.Preserved, rep.FreedomAllowRule)
+	}
+	body := readFile(t, filepath.Join(root, configRel))
+	assertFreedomAllowRule(t, []byte(body), true)
+	if body == previous[configRel] {
+		t.Fatal("the upgrade rewrote nothing; the allow rule is missing")
+	}
+	if rep.ConfigSHA256 != store.HashBytes([]byte(body)) {
+		t.Fatalf("report sha256 %s does not describe the written config", rep.ConfigSHA256)
+	}
+	meta, _, err := store.LoadMetadata(host.Paths{Root: root})
+	if err != nil {
+		t.Fatalf("metadata: %v", err)
+	}
+	if meta.RuntimeSHA256 != rep.ConfigSHA256 {
+		t.Fatalf("metadata runtimeSha256 %s != written %s", meta.RuntimeSHA256, rep.ConfigSHA256)
+	}
+	if rep.BackupDir == "" || readFile(t, filepath.Join(rep.BackupDir, "config.json")) != previous[configRel] {
+		t.Fatalf("backup dir %q does not hold the pre-upgrade bytes", rep.BackupDir)
+	}
+
+	// Idempotency: a second upgrade must not add a second rule, rewrite the
+	// config again or leave another backup.
+	rep2, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "none", KeepConfig: true,
+	})
+	if err != nil {
+		t.Fatalf("second --keep-config upgrade: %v", err)
+	}
+	if rep2.FreedomAllowRule != xraycfg.FreedomRulePresent {
+		t.Fatalf("second run freedomAllowRule = %q, want %q", rep2.FreedomAllowRule, xraycfg.FreedomRulePresent)
+	}
+	if rep2.BackupDir != "" {
+		t.Fatalf("an idempotent upgrade wrote a migration backup: %q", rep2.BackupDir)
+	}
+	if again := readFile(t, filepath.Join(root, configRel)); again != body {
+		t.Fatal("an idempotent upgrade rewrote the config")
+	}
+}
+
+// TestKeepConfigNoFreedomAllowRuleOptsOut proves the documented switch keeps
+// the previous bytes, so the default is a policy with an exit, not a silent
+// rewrite.
+func TestKeepConfigNoFreedomAllowRuleOptsOut(t *testing.T) {
+	root := sandbox(t)
+	previous := seedReinstall(t, root)
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(_ context.Context, args ...string) string {
+			if args[0] == "is-active" {
+				return "active"
+			}
+			return "enabled"
+		},
+	)
+	rep, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "none", KeepConfig: true, NoFreedomAllowRule: true,
+	})
+	if err != nil {
+		t.Fatalf("opt-out install: %v", err)
+	}
+	if rep.FreedomAllowRule != "disabled" {
+		t.Fatalf("freedomAllowRule = %q, want disabled", rep.FreedomAllowRule)
+	}
+	if rep.BackupDir != "" {
+		t.Fatalf("opt-out must not write a migration backup: %q", rep.BackupDir)
+	}
+	if body := readFile(t, filepath.Join(root, configRel)); body != previous[configRel] {
+		t.Fatalf("opt-out rewrote the preserved config: %q", body)
+	}
+}
+
+// TestKeepConfigMigrationRollsBackOnServiceFailure proves the migration is part
+// of the install transaction: when the restart fails, the exact pre-migration
+// bytes come back instead of a half-written hybrid.
+func TestKeepConfigMigrationRollsBackOnServiceFailure(t *testing.T) {
+	root := sandbox(t)
+	previous := seedReinstall(t, root)
+	restartFailures := 1
+	stubService(t,
+		func(_ context.Context, args ...string) error {
+			if args[0] == "restart" && restartFailures > 0 {
+				restartFailures--
+				return fmt.Errorf("injected restart failure")
+			}
+			return nil
+		},
+		func(_ context.Context, args ...string) string {
+			if args[0] == "is-active" {
+				return "active"
+			}
+			return "enabled"
+		},
+	)
+	_, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "none", KeepConfig: true,
+	})
+	if err == nil || !strings.Contains(err.Error(), "installation rolled back") {
+		t.Fatalf("install must fail and report the rollback: %v", err)
+	}
+	if body := readFile(t, filepath.Join(root, configRel)); body != previous[configRel] {
+		t.Fatalf("rollback did not restore the pre-migration bytes: %q", body)
+	}
+	// The migration backup describes a rewrite that was rolled back, so it must
+	// not survive as an orphan manifest.
+	if left, _ := filepath.Glob(filepath.Join(root, editBackupRel, "migrate-*")); len(left) != 0 {
+		t.Fatalf("a rolled-back migration left backup directories: %v", left)
 	}
 }
 
@@ -609,6 +875,31 @@ func TestRewriteConfigIsExplicitAndReported(t *testing.T) {
 	}
 	if got := readFile(t, filepath.Join(root, configRel)); strings.Contains(got, `"inbounds":[]`) {
 		t.Fatal("rewrite did not install the requested generation")
+	}
+}
+
+// TestWriteMigrationBackupRemovesPartialDirectory proves a failed config or
+// manifest write does not leave a half-written migrate-<UTC>/ directory behind.
+func TestWriteMigrationBackupRemovesPartialDirectory(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		blocked string
+	}{
+		{"config-write-fails", "config.json"},
+		{"manifest-write-fails", "manifest.json"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := filepath.Join(t.TempDir(), "migrate-20260101T000000")
+			if err := os.MkdirAll(filepath.Join(dir, tc.blocked), 0o700); err != nil {
+				t.Fatal(err)
+			}
+			if err := writeMigrationBackup(dir, "/etc/idleleo/conf/xray/config.json", []byte("{}\n"), []byte("{\"outbounds\":[]}\n")); err == nil {
+				t.Fatalf("a %s write over a directory must fail", tc.blocked)
+			}
+			if _, err := os.Stat(dir); !os.IsNotExist(err) {
+				t.Fatalf("partial migration backup still exists: %v", err)
+			}
+		})
 	}
 }
 
@@ -806,5 +1097,66 @@ func TestAdoptRuntimeSettingsUsesPreservedInbound(t *testing.T) {
 	adoptRuntimeSettings(&explicit, raw)
 	if explicit.WSPort != 20000 {
 		t.Fatalf("explicit ws port was overwritten: %d", explicit.WSPort)
+	}
+}
+
+// TestAdoptFrontPorts guards the Round159 defect: a --keep-config reinstall of
+// a managed front on 8443 regenerated it on the TLS default 443 and recorded
+// metadata.install.port=443. An explicit public port must still win.
+func TestAdoptFrontPorts(t *testing.T) {
+	root := sandbox(t)
+	dir := filepath.Join(root, nginxDirRel)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	body := "stream {\n    server {\n        listen 8443;\n    }\n}\n"
+	if err := os.WriteFile(filepath.Join(dir, nginx.MainConf), []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	spec := InstallSpec{Mode: xraycfg.ModeTLS}
+	adoptFrontPort(&spec, host.Paths{Root: root})
+	if spec.PublicPort != 8443 {
+		t.Fatalf("adopted public port = %d, want 8443", spec.PublicPort)
+	}
+	explicit := InstallSpec{Mode: xraycfg.ModeTLS, PublicPort: 9443}
+	adoptFrontPort(&explicit, host.Paths{Root: root})
+	if explicit.PublicPort != 9443 {
+		t.Fatalf("explicit public port = %d, want 9443", explicit.PublicPort)
+	}
+}
+
+// TestAdoptFrontPortFallsBackToMetadata covers an external Nginx (or a front
+// whose managed main config is gone): the recorded install port is the only
+// evidence of the front already in service, and without it Generate falls back
+// to 443 and a --keep-config reinstall records the wrong public entry.
+func TestAdoptFrontPortFallsBackToMetadata(t *testing.T) {
+	root := sandbox(t)
+	metaPath := filepath.Join(root, "etc/idleleo/v1/metadata.json")
+	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	body := `{"schemaVersion":1,"activeEngine":"xray","provenance":"native","role":"node","tls":"TLS",` +
+		`"transport":"ws","runtimeConfigPath":"etc/idleleo/conf/xray/config.json","install":{"port":8443}}` + "\n"
+	if err := os.WriteFile(metaPath, []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	spec := InstallSpec{Mode: xraycfg.ModeTLS, ExternalNginxManaged: true}
+	adoptFrontPort(&spec, host.Paths{Root: root})
+	if spec.PublicPort != 8443 {
+		t.Fatalf("metadata fallback public port = %d, want 8443", spec.PublicPort)
+	}
+	// The managed main config still wins when it exists: it is live evidence,
+	// while metadata may describe an earlier front.
+	dir := filepath.Join(root, nginxDirRel)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, nginx.MainConf), []byte("stream {\n    server {\n        listen 9443;\n    }\n}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	live := InstallSpec{Mode: xraycfg.ModeTLS}
+	adoptFrontPort(&live, host.Paths{Root: root})
+	if live.PublicPort != 9443 {
+		t.Fatalf("live managed front port = %d, want 9443", live.PublicPort)
 	}
 }

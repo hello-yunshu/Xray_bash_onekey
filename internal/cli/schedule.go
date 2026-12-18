@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"os"
 	"strconv"
 	"strings"
@@ -32,7 +33,7 @@ func scheduleCommand(ctx context.Context, opts Options, cfg config, args []strin
 		if v := flagValue(rest, "--interval"); v != "" {
 			n, err := strconv.Atoi(v)
 			if err != nil || n <= 0 {
-				fmt.Fprint(opts.Err, "invalid --interval\n")
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.schedule.badInterval"))
 				return 2
 			}
 			interval = n
@@ -109,7 +110,7 @@ func scheduleCommand(ctx context.Context, opts Options, cfg config, args []strin
 			fmt.Fprintf(opts.Out, "%s job=%s result=%s %s\n", res.At, res.Job, res.Result, res.Detail)
 		}
 		if rep.LogWarning != "" {
-			fmt.Fprintf(opts.Err, "log warning: %s\n", rep.LogWarning)
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.schedule.logWarning", rep.LogWarning))
 		}
 		return code
 	case "alert":

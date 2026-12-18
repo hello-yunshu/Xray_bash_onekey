@@ -1,0 +1,13 @@
+{
+  "inbounds": [
+    {
+      "realityPublicKeyPresent": false,
+      "realityPublicKeySha256": null,
+      "shortIdsSha256": [],
+      "tag": "VLESS-ws-in",
+      "uuidSha256": [
+        "c7cc0cf79edb95aa19ff8d15b6a4f1efd5b302260dd4ce53b4193d8513095852"
+      ]
+    }
+  ]
+}

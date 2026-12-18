@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "round": 18,
+  "generatedAt": "2026-12-07",
+  "candidate": {
+    "sourceCommit": "6886f2b019e254673637ca69a99db339bba9a69d",
+    "productTreeEquivalentCommit": "1d77766e00ef5a97c2c5acae1e19b4f7c929a7e9",
+    "sha256": "680c4c8da90c745247d1591ad525078b03481550348f5d3b2498a6a72e730a07"
+  },
+  "scope": "D2-14 same-root Bash→Go certificate status and cleanup preview; cleanup dry-run only; no renewal writer handoff",
+  "fileCount": 200,
+  "integrity": {
+    "sha256Manifest": "d315ceb4cf6526fd308fc394617252bf65798a1fde1da8b9e74f40fdbe3b5ec1",
+    "sha256Command": "sha256sum -c SHA256SUMS",
+    "sha256Exit": 0,
+    "indexCommand": "python3 verify_index.py",
+    "indexExit": 0
+  },
+  "artifacts": [
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/README.md",
+      "sha256": "13fbcd6599ebe9116b032d3e906084e997d2ed1dd0f8dc8e58f1d3e54997575e",
+      "bytes": 4487
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/build-provenance.json",
+      "sha256": "d4fa34844f284f5bc651b244c62e836681a6c0fadd0ddd213ff7bb977dde4c38",
+      "bytes": 1421
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/execution-summary.md",
+      "sha256": "5a9b9eef7906190286341d4420ff2634304ca7d42f69c0369874f0e316d60913",
+      "bytes": 1645
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/attempts/chronology.md",
+      "sha256": "1d1fd0955dec7bf5c6497c39b428c3a73357e50c87e08e2d13ed84a097b8cd35",
+      "bytes": 1057
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/runner-exit.txt",
+      "sha256": "0fd196dba0100ef2d457fb1026f16fbbae24d203ec7e4119f288d9656edc8f88",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/bridge-status.json",
+      "sha256": "09efd1e082fc86adf55ec234692b6994d187e747d265296cd085c6538dfb55a2",
+      "bytes": 524
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/go-cert-status.json",
+      "sha256": "92b4bf5a1f3515e989771b267333651991c42b550c76ac9000050278dccda37d",
+      "bytes": 572
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/go-cert-cleanup-plan.json",
+      "sha256": "fde383d101fe9c3ce8b15e5a2d2c83234a7e7a5a8ee5cf4d5861cb0c24b1c44d",
+      "bytes": 2073
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/cert-pair-before.sha256",
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a",
+      "bytes": 186
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/cert-pair-after.sha256",
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a",
+      "bytes": 186
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/cron-before.sha256",
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/cron-after.sha256",
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/tls-client-before.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/tls-client-after.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/xray-tls-client-after.txt",
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "bytes": 35
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/services-after-bridge.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/services-after-menu.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/nginx-access-after.log",
+      "sha256": "d240daceba180ea678a2be1c325f36da659a2865857f608db920c14a63cd45fc",
+      "bytes": 646
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/pty/bash-cert-status.pty.log",
+      "sha256": "c24472ba7fae81d88a8727e226f146085fa8d4450112fda26d8d752ed25bd51f",
+      "bytes": 10698
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/pty/go-cert-status.pty.log",
+      "sha256": "74113d689ddb5e399747435fc4f7065b96e6a63d0327a5e677889d759756f267",
+      "bytes": 3314
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/pty/go-cert-cleanup.pty.log",
+      "sha256": "a988e2bcc26e770578d4bc28665ae316951f74c9201f92e389aa62df261cb0eb",
+      "bytes": 2821
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/SHA256SUMS",
+      "sha256": "d315ceb4cf6526fd308fc394617252bf65798a1fde1da8b9e74f40fdbe3b5ec1",
+      "bytes": 21058
+    },
+    {
+      "path": "evidence/business/bash-go-cert-same-root-round17-20261207/evidence-index.json",
+      "sha256": "0da224cc0465ecdfddce4dbefafdc4cb9527a4d83a350d585a35260538c4a381",
+      "bytes": 34300
+    }
+  ],
+  "verdict": "PARTIAL",
+  "overallGoal": "NO_GO / OPEN"
+}

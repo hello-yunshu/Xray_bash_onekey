@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -242,6 +243,13 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 			continue // ours, rewrite below
 		}
 		delete(files, rel)
+		for i := range rep.Jails {
+			if rep.Jails[i].Written && fail2banJailOwnsFile(rep.Jails[i].Name, rel) {
+				rep.Jails[i].Written = false
+				rep.Jails[i].Reason = "existing unowned file left untouched"
+				rep.Jails[i].LogPath = ""
+			}
+		}
 		rep.Warnings = append(rep.Warnings,
 			fmt.Sprintf("left %s untouched: it exists but was not created by Idleleo", path))
 	}
@@ -307,7 +315,14 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 
 	// Suggest, never apply: a dynamic client address would put a stranger on
 	// the whitelist, so the operator types the command themselves.
-	if sshJail.Written {
+	sshJailWritten := false
+	for _, jail := range rep.Jails {
+		if jail.Name == "sshd" && jail.Written {
+			sshJailWritten = true
+			break
+		}
+	}
+	if sshJailWritten {
 		if ip := sshClientIP(); ip != "" {
 			rep.SSHClientIP = ip
 			rep.TrustHint = "idleleo fail2ban trust add --jail sshd --ip " + ip
@@ -382,6 +397,11 @@ func UninstallFail2ban(ctx context.Context, spec UninstallFail2banSpec) (Uninsta
 		}
 		for _, rel := range knownFail2banArtifacts() {
 			owned[rel] = true
+		}
+		for _, rel := range actual {
+			if !owned[rel] && strings.HasSuffix(rel, ".local") {
+				rep.Preserved = append(rep.Preserved, filepath.Join(paths.Root, rel))
+			}
 		}
 	}
 
@@ -477,6 +497,15 @@ func knownFail2banArtifacts() []string {
 	}
 }
 
+func fail2banJailOwnsFile(jail, rel string) bool {
+	switch jail {
+	case "sshd", "nginx-badbots", "nginx-botsearch", "nginx-no-host", "nginx-tls-error":
+		return rel == fail2banJailDirRel+"/"+jail+".local"
+	default:
+		return false
+	}
+}
+
 func safeFail2banRel(rel string) bool {
 	if rel == fail2banRestartDropinRel {
 		return true
@@ -507,10 +536,21 @@ func Fail2banBanned(ctx context.Context, jail string) (Fail2banStatus, error) {
 		return Fail2banStatus{}, err
 	}
 	status.Raw = out
-	for _, name := range activeJails(out) {
+	names, listOK := parseActiveJails(out)
+	if !listOK {
+		return Fail2banStatus{}, errors.New("fail2ban-client status did not return a jail list")
+	}
+	seen := make(map[string]bool, len(names))
+	for _, name := range names {
+		if seen[name] {
+			return Fail2banStatus{}, fmt.Errorf("fail2ban-client status returned duplicate jail %s", name)
+		}
+		seen[name] = true
 		rt, err := readJailRuntime(ctx, bin, name)
 		if err != nil {
-			continue
+			// A partial list would understate both jail count and ban totals.
+			// Fail the read rather than presenting those totals as complete.
+			return Fail2banStatus{}, err
 		}
 		status.Jails = append(status.Jails, rt)
 	}
@@ -925,12 +965,21 @@ func readJailRuntime(ctx context.Context, bin, jail string) (JailRuntime, error)
 		return JailRuntime{}, fmt.Errorf("fail2ban-client status %s failed (exit %d): %s", jail, res.ExitCode, msg)
 	}
 	rt := JailRuntime{Name: jail, BannedIPs: parseBannedIPs(res.Stdout)}
-	rt.CurrentlyBanned = parseIntField(res.Stdout, "Currently banned")
-	rt.TotalBanned = parseIntField(res.Stdout, "Total banned")
+	var currentOK, totalOK bool
+	rt.CurrentlyBanned, currentOK = parseIntField(res.Stdout, "Currently banned")
+	rt.TotalBanned, totalOK = parseIntField(res.Stdout, "Total banned")
+	if !currentOK || !totalOK {
+		return JailRuntime{}, fmt.Errorf("fail2ban-client status %s returned incomplete ban counters", jail)
+	}
 	return rt, nil
 }
 
 func activeJails(out string) []string {
+	names, _ := parseActiveJails(out)
+	return names
+}
+
+func parseActiveJails(out string) ([]string, bool) {
 	for _, line := range strings.Split(out, "\n") {
 		idx := strings.Index(line, "Jail list:")
 		if idx < 0 {
@@ -943,9 +992,9 @@ func activeJails(out string) []string {
 				names = append(names, name)
 			}
 		}
-		return names
+		return names, true
 	}
-	return nil
+	return nil, false
 }
 
 func parseBannedIPs(out string) []string {
@@ -964,19 +1013,19 @@ func parseBannedIPs(out string) []string {
 	return ips
 }
 
-func parseIntField(out, label string) int {
+func parseIntField(out, label string) (int, bool) {
 	for _, line := range strings.Split(out, "\n") {
 		idx := strings.Index(line, label+":")
 		if idx < 0 {
 			continue
 		}
 		value := strings.TrimSpace(line[idx+len(label)+1:])
-		var n int
-		if _, err := fmt.Sscanf(value, "%d", &n); err == nil {
-			return n
+		n, err := strconv.Atoi(value)
+		if err == nil && n >= 0 {
+			return n, true
 		}
 	}
-	return 0
+	return 0, false
 }
 
 // updateTrustFile rewrites our managed trust file, one section per jail.

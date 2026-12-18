@@ -1,6 +1,7 @@
 package schedule
 
 import (
+	"bytes"
 	"context"
 	"crypto/ecdsa"
 	"crypto/elliptic"
@@ -270,7 +271,13 @@ func TestCertRenewJobRenewsInsideWindow(t *testing.T) {
 		if spec.RenewBefore != CertRenewWindow {
 			t.Errorf("renewBefore=%s", spec.RenewBefore)
 		}
+		if spec.ReloadFunc == nil {
+			t.Fatal("ACME renewal did not receive the service reload callback")
+		}
 		writeCert(t, root, CertDirRel+"/xray.crt", time.Now().Add(60*24*time.Hour))
+		if err := spec.ReloadFunc(ctx); err != nil {
+			return acme.Result{}, err
+		}
 		return acme.Result{Issued: true, Domain: spec.Domain}, nil
 	}
 	reloadServices = func(ctx context.Context, gotRoot string) (string, error) {
@@ -301,6 +308,59 @@ func TestCertRenewJobRenewsInsideWindow(t *testing.T) {
 	}
 	if time.Until(obs.NotAfter) < 40*24*time.Hour {
 		t.Fatalf("certificate was not replaced: notAfter=%s", obs.NotAfter)
+	}
+}
+
+func TestCertRenewJobRestoresOldPairWhenServiceReloadFails(t *testing.T) {
+	root := sandbox(t)
+	certRel := CertDirRel + "/xray.crt"
+	writeCert(t, root, certRel, time.Now().Add(20*24*time.Hour))
+	oldCert, err := os.ReadFile(filepath.Join(root, certRel))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := testCertConfig()
+	restoreCertHooks(t)
+
+	serviceReloads := 0
+	renewCertificate = func(ctx context.Context, spec acme.Config) (acme.Result, error) {
+		writeCert(t, root, certRel, time.Now().Add(80*24*time.Hour))
+		if spec.ReloadFunc == nil {
+			return acme.Result{}, errors.New("ACME renewal did not receive the service reload callback")
+		}
+		if err := spec.ReloadFunc(ctx); err != nil {
+			// Model acme.Renew's existing pairSnapshot rollback on callback error.
+			if restoreErr := os.WriteFile(filepath.Join(root, certRel), oldCert, 0o600); restoreErr != nil {
+				return acme.Result{}, fmt.Errorf("reload failed: %v; restore failed: %w", err, restoreErr)
+			}
+			if rollbackErr := spec.ReloadFunc(ctx); rollbackErr != nil {
+				return acme.Result{}, fmt.Errorf("reload failed; old pair reloaded: %w", rollbackErr)
+			}
+			return acme.Result{}, fmt.Errorf("reload failed; previous pair restored: %w", err)
+		}
+		return acme.Result{Issued: true}, nil
+	}
+	reloadServices = func(context.Context, string) (string, error) {
+		serviceReloads++
+		if serviceReloads == 1 {
+			return "", errors.New("injected service reload failure")
+		}
+		return "xray restarted with restored pair", nil
+	}
+
+	res := certRenewJob(context.Background(), root, cfg, "2026-11-12T00:00:00Z")
+	if res.Result != "failed" {
+		t.Fatalf("result=%+v, want failed after reload rejection", res)
+	}
+	if serviceReloads != 2 {
+		t.Fatalf("service reload calls=%d, want failed new-pair reload plus successful old-pair reload", serviceReloads)
+	}
+	got, err := os.ReadFile(filepath.Join(root, certRel))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, oldCert) {
+		t.Fatal("failed service reload left the replacement certificate installed; old certificate was not restored")
 	}
 }
 

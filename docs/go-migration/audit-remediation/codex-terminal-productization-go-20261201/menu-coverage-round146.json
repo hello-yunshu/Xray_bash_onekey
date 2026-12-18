@@ -1,0 +1,75 @@
+{
+  "round": 146,
+  "date": "2026-12-16",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "candidate": "r145d / 6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "mainMatrix": "65 PASS / 1 old-assertion FAIL / 38 real PTY in fresh r146b container",
+  "canonicalScreens": {
+    "mapped": 18,
+    "gridAnchorsAndCharacterWidthBad": 0,
+    "artifact": "evidence/round146-20261216/canonical-grid-check.json",
+    "actualLanguages": "home-healthy zh; other 17 en; explicit per-screen fields",
+    "sameProcessOrInstalledState": false,
+    "sameCandidate": true,
+    "note": "Main matrix plus focused r145d multi-user, relay and real partial captures. This is not the same as one continuous 18-screen run or owner visual acceptance."
+  },
+  "closedOrNarrowed": [
+    {
+      "item": "final error result",
+      "status": "EVIDENCE_CORRECTED",
+      "evidence": "evidence/round146-20261216/rendered/result-error-80x24.render.txt",
+      "fact": "final VT grid is the occupied-port refusal, not the later retry input; old raw frames retained"
+    },
+    {
+      "item": "non-primary remove preview",
+      "status": "REAL_FINAL_CANDIDATE",
+      "evidence": "evidence/round146-20261216/rendered/remove-preview-80x24.render.txt and remove-nonprimary-preview-80x24.render.txt",
+      "fact": "fresh matrix visual-user and focused r145-user2 are second/non-primary; neither removal was confirmed"
+    },
+    {
+      "item": "same-inbound multi-user selection",
+      "status": "REAL_FINAL_CANDIDATE",
+      "evidence": "evidence/round146-20261216/users-multi-selected-80x24.render.txt",
+      "fact": "selection 2 shows Selected r145-user2 and row arrow; R enabled"
+    },
+    {
+      "item": "partial result",
+      "status": "REAL_FINAL_CANDIDATE",
+      "evidence": "evidence/round146-20261216/result-partial-r145d-80x24.render.txt",
+      "fact": "real 9443 -> 8443 committed with config/service checks and no client probe verdict; no client success claimed"
+    },
+    {
+      "item": "backup restore execution",
+      "status": "REAL_RESTORE_CONFIG_SERVICES_AND_EXTERNAL_CLIENT_PROBE_VERIFIED",
+      "evidence": "evidence/round146-20261216/restore-and-tcp-boundaries.json",
+      "fact": "menu restored 10 files, config SHA returned to backup baseline, marker user disappeared, pre-restore archive verified and Xray/Nginx active; loopback origin probes were blocked by Xray finalrule, then an external real-client request returned HTTP 200/589 and doctor fail=0"
+    }
+  ],
+  "stillOpen": [
+    "owner visual acceptance and independent final PNG/ANSI/native-glyph review",
+    "all real tasks x six languages x sizes; the 18 contract mappings are mostly English, not six-language evidence",
+    "post-restore external data plane is proven for one HTTP request only; loopback finalrule policy, other destinations and all topologies remain unproven",
+    "restore failure injection and automatic rollback/interrupted recovery",
+    "BBR apply/rollback/persistence: host lists bbr but ordinary container lacks net.core.default_qdisc; plan exited unsupported before writes",
+    "migration/secondary, positive signed update, public ACME, broader transports/topologies and old-session behavior",
+    "online Actions translation generation/second no-change run and D2/OPS"
+  ],
+  "ci": {
+    "7b6e056f979fdd3a917efd9f945ce9f5af2c3fff": "8/8 visible completed runs success after archived-log path/IP sanitization",
+    "greenHeadArtifact": "evidence/round146-20261216/ci-7b6e056f9.json",
+    "d13348714dee3b2673f20ca4c53da4990c5f20dd": "7 success / 1 failure across 8 visible runs",
+    "snapshot": "evidence/round146-20261216/ci-d13348714.json",
+    "success": [
+      "Go CLI catalog",
+      "Go parity stage gate",
+      "Go preview qualification",
+      "Go production parity release qualification",
+      "Privacy Guard (2 visible runs)",
+      "Test Install"
+    ],
+    "failure": "Go real-root change acceptance (container): systemd fixture image apt-get update/install exit 100 before repository acceptance; exact apt source error absent in retained log; root cause NOT_PROVEN. Log: evidence/round146-20261216/ci-realroot-failed.log",
+    "note": "Test Install completed success including release-gate. A subsequent CI-ledger documentation commit needs its own HEAD snapshot."
+  },
+  "safety": "Only disposable containers and local test origin used; no host sysctl write, production VPS, main merge, tag or release."
+}

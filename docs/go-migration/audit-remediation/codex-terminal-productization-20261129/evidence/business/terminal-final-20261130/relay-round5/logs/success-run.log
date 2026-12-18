@@ -1,0 +1,28 @@
+== relay5 relay success ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+systemd=running
+PASS metadata role=relay
+PASS manager metadata present
+PASS managed relay-stream.conf present
+PASS relay listens on 9443
+PASS relay forwards to backend:8443
+PASS relay has no local Xray config
+PASS managed nginx active
+PASS 9443 is listening
+doctor-shallow-rc=0
+check layout=ok evidence=ok
+check metadata=ok evidence=ok
+check relay-config=ok evidence=ok
+check service-access=skip evidence=skip
+check nginx=ok evidence=ok
+check services=ok evidence=ok
+check backup=warn evidence=warn
+check disk=ok evidence=ok
+check lock=ok evidence=ok
+check geodata=warn evidence=warn
+PASS doctor reports relay-config
+PROBE tag=relay-success socks=1091 expect=ok got=ok bytes=577
+PASS real Reality client reached origin through relay
+PASS relay home shows active nginx
+PASS relay zh home shows active nginx
+== relay success pass=12 fail=0 ==

@@ -1,0 +1,7 @@
+Workflow: Test Install
+Run: https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47816403025
+Commit: d9a869f57d65d712c01142fd5d237033aa46780f
+Failed job: security-regression / Run Phase 1 regression tests
+The first helper classification now passed. The remaining failure was the archived scanner's own output log, which intentionally prints escaped counterexamples and pseudo-TTY escape sequences:
+- ansi-regression-r02.log lines 6, 47, 53, 62 were classified as production-output-risk.
+Scanner result: 83 passed / 1 failed. The failure is limited to this exact captured test log. It is now classified as test-evidence with a dedicated classification self-test; no suffix-wide .log exclusion was added.

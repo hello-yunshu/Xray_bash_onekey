@@ -1,0 +1,7 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+CAPTURED bash-service-status bytes=11929
+CAPTURED bash-xray-error-log bytes=4542
+CAPTURED bash-port-to-8443 bytes=18956
+CAPTURED bash-port-back-to-443 bytes=18952
+CAPTURED bash-add-user bytes=11441
+CAPTURED bash-remove-user bytes=11085

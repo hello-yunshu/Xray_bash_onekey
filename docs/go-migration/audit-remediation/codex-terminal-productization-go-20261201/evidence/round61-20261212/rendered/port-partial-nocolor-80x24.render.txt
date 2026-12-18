@@ -1,0 +1,24 @@
+  This moves the direct Xray listener; there is no separate Nginx front.
+  Checks for port conflicts and applicable config before the change.
+  Validation and failure recovery run through the existing transaction.
+  Connection links are hidden; press S to show them in this terminal.
+
+  S  Show old/new connection links
+  1  Confirm change
+  0  Cancel (default)
+  Confirm › 1
+  Nodes and sharing / Change public entry port
+
+  Configuration committed; business check incomplete
+  18131 → 18132
+  ✓ Configuration validated
+  ✓ Xray service is running
+  ! Client connection was not verified.
+  Reason: no probe verdict was reported
+  Check the running service and data plane first.
+
+  D  Run diagnostics
+  2  Execution details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›

@@ -1,0 +1,290 @@
+{
+  "round": 141,
+  "date": "2026-12-16",
+  "baseCommit": "46e06d93a611265cce4b03be879c2851f303a7fa",
+  "productCommit": "4a38c3af5",
+  "candidate": "r140b/r141a",
+  "candidateSha256": "70aaafbc48b0fdb29dbf8a336d6d35e326d1361901b5ae77ca4a4e10ef39d6c4",
+  "supersededCandidates": {
+    "r133b": "bd06d50d4d2fd1def893bd3623c3e190f8b1d300552e75c396dcd7f60aecab77; full gates passed before topology-service review; superseded by r133c",
+    "r133a/r133final": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122; Round132 product tree and initial 18-screen capture",
+    "r133c": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd; full gates passed; independent review found duplicate/missing detail-state MINORs, fixed by 94cd08544 and superseded by r133d",
+    "r133d": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65; gates and 8/8 CI passed; final D/update-group review fixes in 5d3393123 superseded it"
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1562,
+  "productChanges": [
+    "Fail2ban object pagination advances by actual visible page capacity and supports exact previous-page offsets.",
+    "Blocking status exposes E for ADS/private-IP/BitTorrent saved switches and O for country/custom-domain/custom-IP object management; A applies only after fresh status and effective-policy validation.",
+    "Object add/remove reuses existing core commands and validation; numbered selection, default-No confirmation, saved-only results, empty-list guards and six-language catalog are included.",
+    "Settings keeps legacy help/version positions and appends real terminal capability and advanced CLI index pages.",
+    "TCP status reaches existing plan/apply/rollback flows; no business logic duplicated."
+  ],
+  "layoutMatrix": {
+    "kind": "Go page/layout model, not PTY screenshots and not transactions",
+    "cases": 144,
+    "bad": 0,
+    "coverage": "6 languages x 40/80/120 columns x 24/40 rows x home/ok/error/partial",
+    "artifact": "evidence/round133-20261216/layout-model-144.json"
+  },
+  "navigationPTY": {
+    "frames": 252,
+    "uniqueIds": 252,
+    "languages": [
+      "zh",
+      "en",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ],
+    "sizes": [
+      "40x24",
+      "80x24",
+      "120x24",
+      "40x40",
+      "80x40",
+      "120x40"
+    ],
+    "pages": [
+      "home",
+      "language",
+      "users",
+      "selected",
+      "remove-preview",
+      "add-user",
+      "cancel"
+    ],
+    "candidate": "r133b",
+    "candidateSha256": "bd06d50d4d2fd1def893bd3623c3e190f8b1d300552e75c396dcd7f60aecab77",
+    "candidateBindingNote": "These navigation pages were not changed between r133b and r133c; result/service changes are separately captured with r133c. Final source commit is 25e78d6a1.",
+    "validation": "evidence/round133-20261216/locale-matrix/nav-validation.json",
+    "index": "evidence/round133-20261216/locale-matrix/index.html",
+    "boundary": "Controlled two-user root; remove dry-run and add-user cancellation do not apply writes. Not every business operation was executed in all locales/sizes."
+  },
+  "resultPTY": {
+    "expectedFrames": 108,
+    "records": 108,
+    "states": [
+      "ok",
+      "error",
+      "partial"
+    ],
+    "candidate": "r133c",
+    "kind": "typed result state injected into the real menuShowPublicPortResult interactive loop; no core transaction, rollback or probe was executed by the fixture",
+    "boundary": "Frames prove rendering, visible return/footer and scripted navigation for the typed states, not real transaction outcomes.",
+    "candidateSha256": "mixed: 107 r133d + en-80x24-ok r133e",
+    "validation": "evidence/round133-20261216/locale-matrix/result-validation.json",
+    "bindingNote": "107 frames rendered by r133d and unchanged in r133e except shared D option only when service unknown; en-80x24-ok recaptured with r133e. Harness RUN/PASS lines trimmed from public raw copies; product screen bytes retained.",
+    "predominantCandidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+    "finalReviewFrame": "en-80x24-result-ok captured with r133e / 7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2"
+  },
+  "eighteenScreens": {
+    "initialCandidate": "r133a/r133final at dcc8dee2d",
+    "initialCaptured": 18,
+    "independentInitialReview": "11 PASS / 6 PARTIAL / 1 FAIL",
+    "reviewFindings": [
+      "ok title overstated success while service was unconfirmed",
+      "result details/return/next actions were incomplete in fixture capture",
+      "users object-action context was weak before/after selection",
+      "some ?/L affordances varied and result 0 return was omitted by the direct-render fixture",
+      "maintenance wording and port-preview density remained design differences"
+    ],
+    "fixes": "Result title/service topology, always-available Details, user guidance; real interactive result capture now includes actual footer and prompt.",
+    "notAccepted": [
+      "Parent maintenance remains a navigation group into separate status/check/apply pages; not re-flattened solely for the sample.",
+      "Port preview retains safety/topology detail and S link action; visual density remains a documented partial difference.",
+      "No owner visual acceptance."
+    ],
+    "binding": "15 r133d + home-relay/maintenance/result-ok r133e; per-screen SHA in design-screen-matrix-round133.json"
+  },
+  "gates": {
+    "r134a": "full test/vet/race/catalog 1502/build passed before independent-review fixes; superseded",
+    "r134b": "go test ./..., go vet ./..., CLI/deploy/xraycfg race, catalog 1503 and build passed",
+    "log": "evidence/round134-20261216/gates/r134b-full-gates.log",
+    "trackedUserMessageScan": "149 tracked product Go sources passed using the same checker with untracked historical * 2.go/* 3.go copies excluded explicitly; clean CI source discovery remains authoritative"
+  },
+  "remainingGoalBlockers": [
+    "owner visual acceptance and final all-18-screen review; new object hub still PARTIAL for long-title/density",
+    "all real task x six-language x size matrix and native RTL/Windows/mobile",
+    "TCP/BBR and secondary balance; broader Fail2ban jail types/active attacks",
+    "real recovery execution/rollback, positive signed update, trusted public ACME and broader topologies",
+    "online Actions translation generation/second no-change run, D2/OPS/release authorization"
+  ],
+  "realClientProbe": "evidence/round133-20261216/core/r133d-real-client-probe.json",
+  "ci": {
+    "productHead": "4a38c3af5",
+    "round139": "3040818af 8/8 success",
+    "docs97a9de20a": "8/8 success",
+    "round140": "pending final snapshot",
+    "note": "No overall CI-only acceptance."
+  },
+  "taskCoverage": [
+    {
+      "area": "初始部署",
+      "task": "环境检查/安装代理/中转/旧版发现",
+      "status": "PARTIAL",
+      "menuRoute": "home-new I/R/M/D；home-legacy M/B/D",
+      "evidence": "round133 home-new/legacy PTY；Round40/68/81 等历史安装证据",
+      "remaining": "本轮仅只读/合成状态；全新 primary 安装、真实迁移执行和 secondary 加入未在 r133d 重验"
+    },
+    {
+      "area": "节点与分享",
+      "task": "节点概览、按用户分享/二维码、公开端口、传输/域名/Reality",
+      "status": "REACHABLE_WITH_REAL_BUSINESS_HISTORY",
+      "menuRoute": "1 节点与分享；2 选择用户后 S/C/U/R",
+      "evidence": "Round122 Reality 端口成功/回滚；Round124 TLS 数据面；Round129 gRPC/shortId；Round130/131/132 Reality 移除/脱敏/私钥轮换；Round135 真实菜单 gRPC serviceName、Nginx location 重建、新旧链接对照与重复真实客户端通过",
+      "remaining": "最终 SHA 未重跑全部拓扑；公网 DNS/公共 CA、多 inbound、relay/balance、mobile 未覆盖"
+    },
+    {
+      "area": "用户",
+      "task": "列表、添加、删除、UUID、shortId、私钥轮换",
+      "status": "REACHABLE_WITH_REAL_BUSINESS_HISTORY",
+      "menuRoute": "2 用户管理；选择编号后 A/S/C/U/R；1→5→3 Reality",
+      "evidence": "Round111 新增/分享/备份；Round122 添加/删除/取消；Round130 selected shortId remove；Round132 key rotation",
+      "remaining": "本轮 252 帧含列表/选中/预览/取消，未在六语全部执行写入；旧会话即时断开未证明"
+    },
+    {
+      "area": "网络与安全",
+      "task": "Guard、block、Fail2ban、TCP、防火墙、balance/relay",
+      "status": "PARTIAL",
+      "menuRoute": "3 网络与安全",
+      "evidence": "Round137 real Fail2ban unban; Round138 real 40x12 A/Z/A pagination+unban and real BT saved-toggle/apply/restart/probe; Round139 real country add/remove, custom domain add/enable, empty-list guard, empty-policy apply refusal and six-language 40x24 object hub; all used existing core dispatch. Round141 TCP status P/A/U reaches existing plan/apply/rollback; real unsupported-kernel plan and rollback confirmation captured without writes.",
+      "remaining": "Real BBR-capable apply/rollback/persistence, active real attack jails/other jail types, secondary balance and broader custom-IP PTY remain open."
+    },
+    {
+      "area": "证书",
+      "task": "状态、签发/续期、计划、清理",
+      "status": "PARTIAL",
+      "menuRoute": "4 证书管理",
+      "evidence": "Round111 备份/证书历史；Round124 固定叶证书 TLS 数据面",
+      "remaining": "公共受信 ACME、真实续期、第三方证书保护和计划变动拒绝未在本轮关闭；r55 测试证书已过期"
+    },
+    {
+      "area": "运行与诊断",
+      "task": "服务启停/reload、日志 watch/clean/rotate、doctor、speedtest",
+      "status": "REACHABLE_WITH_REAL_TIMER_ROTATION_AND_CLIENT_HISTORY",
+      "menuRoute": "5 运行与诊断；S/T/D",
+      "evidence": "Round124 logs/service; Round129 real cleanup/rotation; Round134 real systemd timer active, due copytruncate, rotate-3 retention, disable archive preservation, partial failure and six-language 40x24 rotation PTY; r133d REAL_CLIENT_PASS",
+      "remaining": "自然周触发未等待；Nginx postrotate/ReadWritePaths 已在 Round135 单节点实测，但其他部署/日志权限未覆盖；watch/doctor/speedtest 全矩阵仍开放"
+    },
+    {
+      "area": "维护更新",
+      "task": "更新状态/检查/应用、组件/GeoData、备份恢复、迁移修复、卸载",
+      "status": "PARTIAL",
+      "menuRoute": "6 维护与更新；1–5 子页",
+      "evidence": "Round124 更新源/日志；Round127 stale lock；Round129 lock/rotation；Round111 备份；Round136 真实菜单创建备份并选择同一新归档校验通过（10 files/10 entries）",
+      "remaining": "真实受控 manifest 正向签名更新、恢复执行/回滚、卸载取消零写入、迁移修复全路径仍未在最终候选证明"
+    },
+    {
+      "area": "系统设置",
+      "task": "六语即时切换/持久化、终端、帮助、高级 CLI、关于",
+      "status": "REACHABLE",
+      "menuRoute": "7 系统设置；任意页 L/?",
+      "evidence": "Round140 legacy 1/2/3 positions preserved; 4 terminal capabilities and 5 advanced CLI index; real 40x24 PTY and full gates; catalog 1562.",
+      "remaining": "Persistent display preferences not implemented; six-language PTY for new pages, online Actions incremental/second no-change run, native RTL/Windows/mobile and owner acceptance remain."
+    }
+  ],
+  "targetedDesignReview": {
+    "counts": "15 PASS / 2 PARTIAL / 1 FAIL before final fixes",
+    "passes": "users, error, partial, healthy, port and 15 screens overall",
+    "partial": [
+      "ok lacked direct diagnostics beside Unknown service",
+      "maintenance update scope was not explicit enough"
+    ],
+    "fail": "relay recapture used overwritten incomplete metadata and showed generic unavailable; restored valid fixture and recaptured with role/backend/N/A",
+    "finalFixes": [
+      "D diagnostics on client-ok page when service not confirmed",
+      "maintenance group label Updates: status/check/confirmed apply; routes remain nested"
+    ],
+    "ownerAcceptance": "NOT_GRANTED"
+  },
+  "independentReview": {
+    "round137Initial": "CHANGES_REQUESTED: nested pagination, IPv6 identity, diagnostic redaction, hidden B and test gaps fixed in 46e06d93a.",
+    "round137Recheck": "found fixed-step pagination MAJOR; closed by a340e1061 with actual end offsets and real 40x12 PTY A/Z/A unban.",
+    "round138": "read-only review found no functional MAJOR/MINOR; added three-policy, apply/refresh and real-dispatch persistence tests.",
+    "round139Initial": "MAJOR empty-list enable dead-end and MINOR missing renamed button labels; fixed. Recheck noted last-item removal semantics; menu now warns and blocks totally empty apply while preserving core test contract that clearing items does not auto-disable.",
+    "approval": "No reviewer or owner approved the whole Goal; reviews cover only the listed slices."
+  },
+  "logrotateEvidence": {
+    "status": "REAL_SYSTEMD_DUE_ROTATION_AND_RETENTION_VERIFIED_WITH_BOUNDARIES",
+    "environment": "one disposable privileged Ubuntu 24.04 container running /sbin/init, systemd 255 and copied real logrotate 3.22.0; no production VPS and no Xray traffic change",
+    "enable": "real menu -> shared core wrote and validated managed config/drop-in and enabled logrotate.timer; timer active/enabled; JSON timerActive=true timerStateKnown=true",
+    "dueExecution": "state date for /var/log/xray/access.log was moved eight days back; systemctl restart logrotate.service produced copytruncate, empty active access.log and access.log.1.gz; repeated due runs advanced generations",
+    "retention": "six successful due generations recorded; archive count stayed at three with generations 6/5/4 in .1/.2/.3, proving rotate 3 and compression for the Xray access segment",
+    "disable": "real menu removed two managed files; three archives remained; timer stayed active/enabled and was not stopped/disabled; JSON observed active=true known=true",
+    "partialFailure": "injected directory at managed config path made rename fail; real CLI rc=1 and JSON partial=true timerActive=true timerStateKnown=true; real PTY showed failure+partial+timer. Injection removed and managed paths absent afterward.",
+    "startLimit": "seven rapid manual service restarts hit systemd start-limit-hit after six successful due rotations. reset-failed recovered Result=success/ExecMainStatus=0 and timer remained active/enabled. This was induced by test frequency, not a product config failure.",
+    "notProven": [
+      "waiting for a natural weekly calendar trigger (systemd timer schedule and manual service invocation were observed; due eligibility was simulated by backdating state)",
+      "Nginx segment reopen/postrotate and ReadWritePaths behavior for an actual Nginx TLS deployment",
+      "all six languages beyond the rotation confirmation/result pages at 40x24",
+      "physical terminal/native RTL shaping and owner visual acceptance"
+    ],
+    "evidence": [
+      "evidence/round134-20261216/logrotate/runtime-state.txt",
+      "evidence/round134-20261216/logrotate/retention-exercise.log",
+      "evidence/round134-20261216/pty-r134b/records.json",
+      "evidence/round134-20261216/pty-r134b/partial-record.json"
+    ]
+  },
+  "localePTY": {
+    "finalFrames": 24,
+    "coverage": "6 languages x enable/disable confirmation/result at 40x24",
+    "candidate": "r134b",
+    "validation": "VT grid: 24/24 no row over 40 cells and no unresolved menu key; CJK font fallback PNGs generated from raw frames",
+    "boundary": "not all tasks/results/sizes; first renderer lacked CJK glyph fallback and was superseded by font-fallback PNGs; one navigation attempt stopped on log-view pages and was not counted; raw filename collision was corrected before final capture.",
+    "artifact": "evidence/round134-20261216/pty-r134b-locale-final/validation.json"
+  },
+  "supersedesRound134Ledger": true,
+  "increment": "gRPC+Nginx/TLS real menu/serviceName/data plane and Nginx logrotate postrotate evidence; no product code change after 71a0a2b20",
+  "grpcNginxEvidence": {
+    "status": "VERIFIED_SINGLE_PRIMARY_TLS_NODE_WITH_PINNED_TEST_CERT",
+    "candidate": "r134b / 8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "menu": "1 Nodes and sharing -> 5 Edit transport and domain -> 3 gRPC service name; bad/name rejected locally, team.grpc-v1 preview confirmed and applied",
+    "configuration": "Xray grpcSettings.serviceName=team.grpc-v1; Nginx location /team.grpc-v1 + grpc_pass; nginx -t success; metadata SHA matched; Xray/Nginx active",
+    "client": "default idleleo-grpc one pass; old service link failed twice after replacement; new team.grpc-v1 passed twice HTTP 200/589; after Nginx logrotate another pass",
+    "nginxLogrotate": "real service Result=success/0, access.log.1.gz gzip OK, replacement 0640 idleleo-nginx:idleleo-nginx, postrotate reopen followed by successful request",
+    "control": "r55 MainPID and config/Nginx hashes unchanged",
+    "evidence": "evidence/round135-20261216/summary.json",
+    "boundaries": "single primary inbound, no public CA/DNS/mobile/relay/balance/multi-inbound/all-transport; no fault rollback in this increment"
+  },
+  "supersedesRound135Ledger": true,
+  "testOnlyFollowupCommit": "06c319953",
+  "resultHierarchyFix": {
+    "problem": "config edit success page repeated the standalone Configuration committed title and checklist row; client-ok title then duplicated client check",
+    "finalBehavior": "unverified probe -> partial business title; probe ok -> stable Change completed title; configuration validated, service and client rows remain separate; no duplicate client conclusion",
+    "tests": "six-language outcome semantics, IP-independent stable title and exactly one client-ok row; six languages x probe states fit 40x24 without scrolling and no unresolved keys",
+    "realPTY": "r136a v2 unverified result captured; r136b full gates passed after stable-title adjustment; no claim that every frame is r136b"
+  },
+  "backupEvidence": {
+    "status": "REAL_MENU_CREATE_AND_VERIFY_SAME_ARCHIVE",
+    "candidate": "r136a 94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "created": "10 files / 6064 bytes, manual-20261216T012803Z.tar.gz",
+    "verified": "10 entries, created timestamp matched, newest archive selected in a separate PTY session",
+    "boundary": "no restore executed; first collector token errors preserved in CAPTURE-NOTES and not counted as clean exits",
+    "artifact": "evidence/round136-20261216/backup-pty/"
+  },
+  "supersedesRound136Ledger": true,
+  "fail2banUnban": {
+    "status": "REAL_MENU_UNBAN_VERIFIED_IN_DISPOSABLE_CONTAINER",
+    "flow": "3 Network and security -> Fail2ban status -> B -> numbered ban -> default-No confirmation -> core unban -> live verification",
+    "realSetup": "product fail2ban install enabled nginx-badbots and nginx-botsearch; sshd and unavailable-log jails skipped with reasons; injected TEST-NET 203.0.113.250 into nginx-badbots",
+    "r137b": "real PTY ban list/confirm/result; core unbanned and remainingIPs=0; independent fail2ban-client status confirmed Currently banned=0 and empty Banned IP list",
+    "r137c": "status note updated to direct users to B; after unban recaptured status with zero bans and empty-list page; full gates passed",
+    "safety": "status counters do not expose IPs; only explicit B flow strictly validates complete bannedIPs; no trust/CIDR whitelist mutation; object selected from jail+IP list; default No; result must match jail/IP and target absent from remaining list",
+    "notProven": "real malicious bans, SSH jail, active attack traffic, all jail types, >8 IP pagination in live fail2ban (unit/design only), all six languages in real PTY"
+  },
+  "round138Evidence": {
+    "commits": [
+      "a340e1061",
+      "13085c018"
+    ],
+    "pagination": "real 40x12: 4 objects page 1, next starts at underlying fifth item, Z restores page 1, A selects and unbans; live Fail2ban list verified.",
+    "blockApply": "real PTY BT enable saved only, status refresh, explicit apply, Xray active and one owned rule; off restored config SHA 7375475e...b1003.",
+    "catalog": 1526
+  },
+  "round139Evidence": "evidence/round139-20261216/summary.json",
+  "round140Evidence": "evidence/round140-20261216/summary.json",
+  "round141Evidence": "evidence/round141-20261216/summary.json"
+}

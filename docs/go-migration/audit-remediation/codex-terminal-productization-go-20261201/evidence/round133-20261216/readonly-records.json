@@ -1,0 +1,110 @@
+[
+  {
+    "name": "home-healthy",
+    "size": [
+      80,
+      24
+    ],
+    "source": "r114-port-pty",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 582,
+    "text": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray 运行中                           Nginx 不适用\n  Reality + raw                           端口 8443\n  用户 1                                  证书不适用\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+  },
+  {
+    "name": "home-narrow",
+    "size": [
+      40,
+      24
+    ],
+    "source": "r114-port-pty",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 477,
+    "text": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray 运行中 · Nginx 不适用\n  Reality + raw · 端口 8443\n  用户 1 · 证书不适用\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出  ?  帮助  L  语言\n  选择操作 › "
+  },
+  {
+    "name": "home-en",
+    "size": [
+      80,
+      24
+    ],
+    "source": "r114-port-pty",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 582,
+    "text": "  Idleleo · Xray Manager 0.2.0-phase04\n\n  ● Xray active                           Nginx N/A\n  Reality + raw                           Public port 8443\n  Users 1                                 Cert N/A\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+  },
+  {
+    "name": "home-ascii",
+    "size": [
+      40,
+      24
+    ],
+    "source": "r114-port-pty",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 339,
+    "text": "  Idleleo / Xray 0.2.0-phase04\n\n  [OK] Xray active - Nginx N/A\n  Reality + raw - Public port 8443\n  Users 1 - Cert N/A\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit  ?  Help  L  Language\n  Choose an action > "
+  },
+  {
+    "name": "home-healthy-120x40",
+    "size": [
+      120,
+      40
+    ],
+    "source": "r114-port-pty",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 648,
+    "text": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray：运行中                                              Nginx：不适用\n  协议：Reality + raw                                         端口 8443\n  用户 1                                                      证书不适用\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+  },
+  {
+    "name": "language",
+    "size": [
+      80,
+      24
+    ],
+    "source": "language chooser",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 264,
+    "text": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+  },
+  {
+    "name": "maintenance",
+    "size": [
+      80,
+      24
+    ],
+    "source": "maintenance group",
+    "kind": "real-readonly",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 361,
+    "text": "  维护与更新\n\n  尚未配置管理器更新源。检查与应用是分开的操作。\n\n  1  更新\n  2  组件与 GeoData\n  3  备份与恢复\n  4  迁移与修复\n  5  卸载\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+  },
+  {
+    "name": "home-new",
+    "size": [
+      80,
+      24
+    ],
+    "source": "--root /tmp/r133-empty",
+    "kind": "synthetic empty install-state fixture",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 375,
+    "text": "  Idleleo / 开始使用\n\n  ○ 尚未安装代理服务\n  当前环境尚无托管安装。可先检查环境。\n\n  I  安装代理节点\n  R  安装中转节点\n  M  检查旧版安装\n  D  环境检查\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+  },
+  {
+    "name": "home-legacy",
+    "size": [
+      80,
+      24
+    ],
+    "source": "--root /tmp/r133-legacy",
+    "kind": "synthetic legacy discovery fixture",
+    "candidateSha256": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd",
+    "bytes": 379,
+    "text": "  Idleleo / 旧版安装\n\n  ! 检测到 Bash 管理的安装\n  现有服务暂不修改；迁移前将检查并备份。\n  Bash 3.3.6\n\n  M  查看迁移方案\n  B  创建迁移前备份\n  D  检查现有服务\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+  }
+]

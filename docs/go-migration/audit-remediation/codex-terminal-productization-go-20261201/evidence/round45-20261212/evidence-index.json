@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "round": 45,
+  "date": "2026-12-12",
+  "candidateCommit": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "report": "../../report-round45-20261212.md",
+  "coverage": "../../menu-coverage-round45.json",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "result-partial fr/fa/ru/ko real PTY joins zh/en; six languages now covered at 80x24",
+    "r45 result-error extension failed due to harness bugs and is not evidence",
+    "Two accidental 18444 commits were restored through formal edits to 8443 with real probes",
+    "No fault rule or menu process remains; final Reality config hash and client probe verified"
+  ]
+}

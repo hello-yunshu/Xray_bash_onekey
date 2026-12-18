@@ -1,0 +1,24 @@
+  Nodes and sharing / Change public entr
+y port
+
+  Node: raw
+  Current port: 8443
+  New port: 18446
+  Clients must update the connection
+  port.
+  This moves the direct Xray listener;
+  there is no separate Nginx front.
+  Checks for port conflicts and
+  applicable config before the change.
+  Validation and failure recovery run
+  through the existing transaction.
+  Connection links are hidden; press S
+  to show them in this terminal.
+
+  S  Show old/new connection links
+  1  Confirm change
+  0  Cancel (default)
+  Confirm ›
+
+
+

@@ -7,7 +7,7 @@ User=root
 Group=rill-xray-agent
 UMask=0027
 Environment=RILL_XRAY_HOST_ROOT=/etc/idleleo
-ExecStart=/usr/bin/python3 /etc/rill-xray-agent/scripts/rill_xray_agent_observe.py
+ExecStart=/opt/rill-xray-agent/bin/rill-xray-agent-observer
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict

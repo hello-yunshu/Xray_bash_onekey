@@ -1,0 +1,39 @@
+{
+  "headSha": "3834a40bdeff03e55e71d2dbacacbd6c2dc378bd",
+  "testInstallRunId": 49991819889,
+  "securityRegressionJobId": 154097044657,
+  "testInstallJobs": {
+    "success": 21,
+    "skipped": 1,
+    "failed": 1,
+    "consequentialReleaseGateFailure": 1
+  },
+  "otherWorkflows": {
+    "success": 7,
+    "realRoot": "success",
+    "note": "Privacy Guard has two visible successful runs; catalog, stage, preview and production qualification succeeded."
+  },
+  "failure": {
+    "step": "Run Phase 1 regression tests / ANSI color output regression",
+    "result": "100 passed, 1 failed",
+    "assertion": "no production output path carries a literal ANSI escape (found 3)",
+    "localReproduction": "python3 .github/test/test_color_output.py returned rc=1 with the same three DETAIL paths",
+    "paths": [
+      "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round147-20261217/harness/run_nav_matrix.py:32",
+      "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round147-20261217/harness/validate_vt.py:17",
+      "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round147-20261217/harness/validate_vt.py:52"
+    ],
+    "lines": [
+      "URI_RE = re.compile(rb\"vless://[^\\s\\x1b]+\")",
+      "ANSI_RE = re.compile(r\"\\x1b\\[[0-?]*[ -/]*[@-~]\")",
+      "final = raw.split(\"\\x1b[2J\\x1b[H\")[-1]"
+    ],
+    "classification": "ARCHIVED_EVIDENCE_HARNESS_SCANNER_FAILURE_NOT_RUNTIME_MENU_OUTPUT",
+    "recommendedNextFix": "Construct ESC with chr(27)/bytes([27]) in the harness regex/split or add a narrow, justified input/terminal-tool classification for these exact declarations. Do not exempt the whole evidence directory or weaken the scanner. Re-run test_color_output.py and preserve original failure."
+  },
+  "notClaimed": [
+    "This does not prove the certificate singular-plural product change caused the failure.",
+    "The remaining security tests before the color step passed in this run; later steps did not execute because the workflow uses set -e.",
+    "No fix or rerun was performed during handoff audit."
+  ]
+}

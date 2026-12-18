@@ -1,0 +1,24 @@
+  Advanced CLI command index /
+  Settings
+
+  Use these commands only when a task
+  specifically asks for the advanced
+  CLI. Ordinary setup and common
+  changes do not require validator or
+  service-manager paths.
+  idleleo xray --help
+idleleo xray block --help
+idleleo backup --help
+  Command groups: xray · xray cert ·
+  net · fail2ban · schedule · backup ·
+  update · doctor
+  Add --help to a command or subgroup
+  to see the help available for that
+  route. The menu does not ask for
+  low-level executable paths.
+
+  0  Back
+
+  Choose an action ›
+
+

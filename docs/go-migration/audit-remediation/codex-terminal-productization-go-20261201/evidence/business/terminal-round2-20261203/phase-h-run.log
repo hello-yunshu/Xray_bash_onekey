@@ -1,0 +1,110 @@
+host: candidate=/home/<user>/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+host: image=idleleo-e2e:24.04 id=sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a
+host: systemd=running
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== fixture: one real node installed through the menu ===
+PASS install through the menu
+PASS manager metadata written
+PASS xray active
+probe: port=10808 http=301 bytes=167
+PASS baseline: client carries traffic
+=== the eighteen canonical screens (80x24, English) ===
+PASS capture home-healthy (80x24)
+PASS capture users (80x24)
+PASS capture users-selected (80x24)
+PASS capture add-user (80x24)
+PASS capture add-user-confirm (80x24)
+PASS the user really exists after the confirmed add
+PASS capture remove-preview (80x24)
+PASS capture port-preview (80x24)
+PASS capture maintenance (80x24)
+PASS capture language (80x24)
+PASS capture cert-status (80x24)
+PASS capture cert-renew-confirm (80x24)
+PASS capture result-cancel (80x24)
+PASS capture home-fault (80x24)
+PASS xray is active again after the fault capture
+=== result-error: a real refusal (occupied port) plus its recovery ===
+PASS capture result-error (80x24)
+PASS capture result-error-reserved (80x24)
+PASS the refused change kept the previous port
+probe: port=10808 http=301 bytes=167
+PASS the refused change kept the node serving
+=== result-ok: a real successful port change, verified end to end ===
+PASS capture result-ok (80x24)
+PASS the new port is in the live config
+PASS xray is active on the new port
+probe: port=10809 http=301 bytes=167
+PASS the client carries traffic on the new port (result-ok client-verified)
+=== responsive sweep: 40/80/120 columns x 24/40 rows ===
+PASS capture home-responsive (40x24)
+PASS capture home-responsive (40x40)
+PASS capture home-responsive (80x40)
+PASS capture home-responsive (120x24)
+PASS capture home-responsive (120x40)
+PASS capture home-ascii (40x24)
+PASS capture home-ascii (80x24)
+PASS capture home-nocolor (80x24)
+=== six languages on the home page and on a result page ===
+PASS capture home-zh (80x24)
+PASS capture home-fr (80x24)
+PASS capture home-fa (80x24)
+PASS capture home-ru (80x24)
+PASS capture home-ko (80x24)
+PASS capture result-cancel-zh (80x24)
+PASS capture result-cancel-fr (80x24)
+PASS capture result-cancel-fa (80x24)
+PASS capture result-cancel-ru (80x24)
+PASS capture result-cancel-ko (80x24)
+=== home-new: after a real uninstall ===
+PASS uninstall for home-new
+PASS capture home-new (80x24)
+=== home-legacy: a real legacy Bash install on disk ===
+PASS capture home-legacy (80x24)
+PASS=48 FAIL=0
+host: inside rc=0
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/add-user-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/add-user-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/add-user-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/add-user-confirm-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/add-user-confirm-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/add-user-confirm-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/cert-renew-confirm-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/cert-renew-confirm-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/cert-renew-confirm-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/cert-status-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/cert-status-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/cert-status-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ascii-40x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ascii-40x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ascii-40x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ascii-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ascii-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ascii-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fa-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fa-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fa-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fault-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fault-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fault-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fr-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fr-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-fr-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-healthy-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-healthy-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-healthy-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ko-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ko-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ko-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-legacy-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-legacy-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-legacy-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-new-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-new-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-new-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-nocolor-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-nocolor-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-nocolor-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-120x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-120x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-120x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-120x40.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-120x40.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-120x40.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-40x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-40x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-40x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-40x40.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-40x40.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-40x40.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-80x40.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-80x40.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-responsive-80x40.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ru-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ru-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-ru-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-zh-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-zh-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/home-zh-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/install-node-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/install-node-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/install-node-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/language-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/language-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/language-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/maintenance-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/maintenance-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/maintenance-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/port-preview-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/port-preview-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/port-preview-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/remove-preview-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/remove-preview-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/remove-preview-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-fa-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-fa-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-fa-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-fr-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-fr-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-fr-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-ko-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-ko-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-ko-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-ru-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-ru-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-ru-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-zh-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-zh-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-cancel-zh-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-error-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-error-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-error-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-error-reserved-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-error-reserved-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-error-reserved-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-ok-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-ok-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/result-ok-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/users-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/users-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/users-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-h/pty/users-selected-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-h/pty/users-selected-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-h/pty/users-selected-80x24.png
+bg result-cancel-ru-80x24           cells=3 png=436 painted
+bg result-cancel-zh-80x24           cells=3 png=61 painted
+bg result-error-80x24               cells=5 png=1078 painted
+bg result-error-reserved-80x24      cells=5 png=1089 painted
+bg result-ok-80x24                  cells=6 png=1196 painted
+bg users-80x24                      cells=4 png=921 painted
+bg users-selected-80x24             cells=4 png=940 painted
+captures=37 failures=0

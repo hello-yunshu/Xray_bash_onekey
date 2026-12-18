@@ -1,0 +1,151 @@
+{
+  "commit": "3834a40bdeff03e55e71d2dbacacbd6c2dc378bd",
+  "testInstall": {
+    "runId": 49991819889,
+    "status": "completed",
+    "conclusion": "failure",
+    "success": 21,
+    "failure": 2,
+    "skipped": 1,
+    "jobs": [
+      {
+        "id": 154097044090,
+        "name": "rill-qualification",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044538,
+        "name": "Minimal Bootstrap (quay.io/centos/centos:stream10)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044547,
+        "name": "Minimal Bootstrap (debian:12-slim)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044562,
+        "name": "Install (tls)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044620,
+        "name": "True Fresh Mode (relay)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044621,
+        "name": "True Fresh Install (Ubuntu 24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044625,
+        "name": "Stats Readout (debian:12-slim)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044626,
+        "name": "Relay mixing and legacy-mode guards",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044657,
+        "name": "security-regression",
+        "conclusion": "failure"
+      },
+      {
+        "id": 154097044684,
+        "name": "True Fresh Mode (reality)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044689,
+        "name": "Minimal Bootstrap (ubuntu:26.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044694,
+        "name": "Install (ws_grpc_xhttp)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044700,
+        "name": "Stats Readout (quay.io/centos/centos:stream10)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044724,
+        "name": "Install (reality)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044728,
+        "name": "Install (relay)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044733,
+        "name": "Stats Readout (ubuntu:24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044759,
+        "name": "True Fresh Mode (tls)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044779,
+        "name": "Minimal Bootstrap (ubuntu:24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044821,
+        "name": "Minimal Bootstrap (debian:13-slim)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044829,
+        "name": "True Fresh Mode (ws_grpc_xhttp)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044863,
+        "name": "True Fresh Mode (reality_nginx)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154097044890,
+        "name": "Install (reality_nginx)",
+        "conclusion": "success"
+      },
+      {
+        "id": 154098289302,
+        "name": "release-gate",
+        "conclusion": "failure"
+      },
+      {
+        "id": 154098323641,
+        "name": "release-candidate-gate",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "otherWorkflows": {
+    "success": 7,
+    "failure": 0,
+    "realRoot": "success"
+  },
+  "failure": {
+    "job": "security-regression",
+    "assertion": "no production output path carries a literal ANSI escape (found 3)",
+    "result": "100 passed, 1 failed",
+    "paths": [
+      "evidence/round147-20261217/harness/run_nav_matrix.py:32",
+      "evidence/round147-20261217/harness/validate_vt.py:17",
+      "evidence/round147-20261217/harness/validate_vt.py:52"
+    ],
+    "releaseGate": "consequential failure"
+  },
+  "productVerdict": "CI_RED_NOT_PRODUCT_RUNTIME_FAILURE",
+  "note": "Captured by the cloud agent from GitHub at 2026-12-17; sanitized logs are in this directory."
+}

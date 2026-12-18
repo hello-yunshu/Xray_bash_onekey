@@ -1,0 +1,15 @@
+{
+  "round": 137,
+  "candidate": "r137c",
+  "candidateSha256": "df09988677b998bbcedea0d4c12b64b5fe55b8fdefa7a5f71e2644337b8fb2a3",
+  "realUnbanCandidate": "r137b ecd981c45388e95cd1deb9623573d14b5e844d00d0704138bd915c67ce7a4d9d",
+  "testIP": "203.0.113.250 (TEST-NET-3 documentation address)",
+  "jail": "nginx-badbots",
+  "result": "PASS real menu unban and independent live-list verification",
+  "boundaries": [
+    "not SSH or production",
+    "manually injected ban, not observed attack",
+    "r137c differs only in status guidance and adds translation-order test; r137b captured actual unban",
+    "six-language PTY not run"
+  ]
+}

@@ -1,0 +1,24 @@
+View renewal schedule
+
+  Scheduler not installed; timer state: not-installed
+  Run interval: 3600 seconds
+  Managed jobs: auto-update, cert-renew, geodata-refresh, stats-collect
+  This scheduler does not automatically apply Xray or Nginx component updates.
+  auto-update: updates the Go binary through the Go release channel only when
+  one is configured; legacy Xray/Nginx auto-update cron is retained until a Go
+  equivalent exists (explicit degradation)
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+

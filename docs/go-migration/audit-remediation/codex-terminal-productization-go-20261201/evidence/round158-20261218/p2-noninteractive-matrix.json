@@ -1,0 +1,1867 @@
+{
+  "binary": {
+    "path": "idleleo",
+    "sha256": "00795aa6c39869a7b33c29f0da7be50f7284dfc20e05e6035213bc1dccb1d379"
+  },
+  "cases": [
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "zh"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='选择操作'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='未检测到 TTY：不进入交互菜单'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-devnull-zh",
+      "kind": "devnull",
+      "lang": "zh",
+      "part": "P2",
+      "stderr": "未检测到 TTY：不进入交互菜单\n",
+      "stdin": "devnull",
+      "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "zh"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='选择操作'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='未检测到 TTY：不进入交互菜单'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-pipe-zh",
+      "kind": "pipe",
+      "lang": "zh",
+      "part": "P2",
+      "stderr": "未检测到 TTY：不进入交互菜单\n",
+      "stdin": "pipe",
+      "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "zh"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='选择操作'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='未检测到 TTY：不进入交互菜单'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-redirect-zh",
+      "kind": "redirect",
+      "lang": "zh",
+      "part": "P2",
+      "stderr": "未检测到 TTY：不进入交互菜单\n",
+      "stdin": "file",
+      "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "zh",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-doctor-zh",
+      "kind": "json",
+      "lang": "zh",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "devnull",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:23Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "zh",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-open-stdin-zh",
+      "kind": "json-open-stdin",
+      "lang": "zh",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "open",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:23Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 3,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "zh",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "stats",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 3, got 3",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "stdout=''",
+          "name": "stdout carries no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr='统计不可用：未配置 stats/api.listen\\n\\n'",
+          "name": "localized unavailability on stderr",
+          "ok": true
+        }
+      ],
+      "expectedRc": 3,
+      "id": "p2-json-stats-zh",
+      "kind": "json-stats",
+      "lang": "zh",
+      "part": "P2",
+      "stderr": "统计不可用：未配置 stats/api.listen\n\n",
+      "stdin": "devnull",
+      "stdout": "",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "en"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Choose an action'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='no TTY: interactive menu not entered'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-devnull-en",
+      "kind": "devnull",
+      "lang": "en",
+      "part": "P2",
+      "stderr": "no TTY: interactive menu not entered\n",
+      "stdin": "devnull",
+      "stdout": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "en"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Choose an action'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='no TTY: interactive menu not entered'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-pipe-en",
+      "kind": "pipe",
+      "lang": "en",
+      "part": "P2",
+      "stderr": "no TTY: interactive menu not entered\n",
+      "stdin": "pipe",
+      "stdout": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "en"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Choose an action'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='no TTY: interactive menu not entered'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-redirect-en",
+      "kind": "redirect",
+      "lang": "en",
+      "part": "P2",
+      "stderr": "no TTY: interactive menu not entered\n",
+      "stdin": "file",
+      "stdout": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "en",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-doctor-en",
+      "kind": "json",
+      "lang": "en",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "devnull",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:24Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "en",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-open-stdin-en",
+      "kind": "json-open-stdin",
+      "lang": "en",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "open",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:24Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 3,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "en",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "stats",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 3, got 3",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "stdout=''",
+          "name": "stdout carries no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr='stats unavailable: stats/api.listen is not configured\\n\\n'",
+          "name": "localized unavailability on stderr",
+          "ok": true
+        }
+      ],
+      "expectedRc": 3,
+      "id": "p2-json-stats-en",
+      "kind": "json-stats",
+      "lang": "en",
+      "part": "P2",
+      "stderr": "stats unavailable: stats/api.listen is not configured\n\n",
+      "stdin": "devnull",
+      "stdout": "",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fr"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Choisissez une action'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='aucun TTY : le menu interactif n’est pas ouvert'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-devnull-fr",
+      "kind": "devnull",
+      "lang": "fr",
+      "part": "P2",
+      "stderr": "aucun TTY : le menu interactif n’est pas ouvert\n",
+      "stdin": "devnull",
+      "stdout": "Idleleo · Gestionnaire Xray 0.2.0-phase04\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear, schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nParamètres : language show|set, rill status\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fr"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Choisissez une action'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='aucun TTY : le menu interactif n’est pas ouvert'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-pipe-fr",
+      "kind": "pipe",
+      "lang": "fr",
+      "part": "P2",
+      "stderr": "aucun TTY : le menu interactif n’est pas ouvert\n",
+      "stdin": "pipe",
+      "stdout": "Idleleo · Gestionnaire Xray 0.2.0-phase04\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear, schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nParamètres : language show|set, rill status\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fr"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Choisissez une action'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='aucun TTY : le menu interactif n’est pas ouvert'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-redirect-fr",
+      "kind": "redirect",
+      "lang": "fr",
+      "part": "P2",
+      "stderr": "aucun TTY : le menu interactif n’est pas ouvert\n",
+      "stdin": "file",
+      "stdout": "Idleleo · Gestionnaire Xray 0.2.0-phase04\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear, schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nParamètres : language show|set, rill status\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fr",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-doctor-fr",
+      "kind": "json",
+      "lang": "fr",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "devnull",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:24Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fr",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-open-stdin-fr",
+      "kind": "json-open-stdin",
+      "lang": "fr",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "open",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:24Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 3,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fr",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "stats",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 3, got 3",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "stdout=''",
+          "name": "stdout carries no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=\"statistiques indisponibles : stats/api.listen n'est pas configuré\\n\\n\"",
+          "name": "localized unavailability on stderr",
+          "ok": true
+        }
+      ],
+      "expectedRc": 3,
+      "id": "p2-json-stats-fr",
+      "kind": "json-stats",
+      "lang": "fr",
+      "part": "P2",
+      "stderr": "statistiques indisponibles : stats/api.listen n'est pas configuré\n\n",
+      "stdin": "devnull",
+      "stdout": "",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fa"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='یک گزینه انتخاب کنید'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY در دسترس نیست: منوی تعاملی باز نمی\\u200cشود'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-devnull-fa",
+      "kind": "devnull",
+      "lang": "fa",
+      "part": "P2",
+      "stderr": "TTY در دسترس نیست: منوی تعاملی باز نمی‌شود\n",
+      "stdin": "devnull",
+      "stdout": "Idleleo · مدیر Xray 0.2.0-phase04\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fa"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='یک گزینه انتخاب کنید'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY در دسترس نیست: منوی تعاملی باز نمی\\u200cشود'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-pipe-fa",
+      "kind": "pipe",
+      "lang": "fa",
+      "part": "P2",
+      "stderr": "TTY در دسترس نیست: منوی تعاملی باز نمی‌شود\n",
+      "stdin": "pipe",
+      "stdout": "Idleleo · مدیر Xray 0.2.0-phase04\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fa"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='یک گزینه انتخاب کنید'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY در دسترس نیست: منوی تعاملی باز نمی\\u200cشود'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-redirect-fa",
+      "kind": "redirect",
+      "lang": "fa",
+      "part": "P2",
+      "stderr": "TTY در دسترس نیست: منوی تعاملی باز نمی‌شود\n",
+      "stdin": "file",
+      "stdout": "Idleleo · مدیر Xray 0.2.0-phase04\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fa",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-doctor-fa",
+      "kind": "json",
+      "lang": "fa",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "devnull",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:24Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fa",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-open-stdin-fa",
+      "kind": "json-open-stdin",
+      "lang": "fa",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "open",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:24Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 3,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "fa",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "stats",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 3, got 3",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "stdout=''",
+          "name": "stdout carries no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr='آمار در دسترس نیست: stats/api.listen پیکربندی نشده است\\n\\n'",
+          "name": "localized unavailability on stderr",
+          "ok": true
+        }
+      ],
+      "expectedRc": 3,
+      "id": "p2-json-stats-fa",
+      "kind": "json-stats",
+      "lang": "fa",
+      "part": "P2",
+      "stderr": "آمار در دسترس نیست: stats/api.listen پیکربندی نشده است\n\n",
+      "stdin": "devnull",
+      "stdout": "",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ru"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Выберите действие'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY отсутствует: интерактивное меню не запущено'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-devnull-ru",
+      "kind": "devnull",
+      "lang": "ru",
+      "part": "P2",
+      "stderr": "TTY отсутствует: интерактивное меню не запущено\n",
+      "stdin": "devnull",
+      "stdout": "Idleleo · Менеджер Xray 0.2.0-phase04\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear, schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ru"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Выберите действие'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY отсутствует: интерактивное меню не запущено'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-pipe-ru",
+      "kind": "pipe",
+      "lang": "ru",
+      "part": "P2",
+      "stderr": "TTY отсутствует: интерактивное меню не запущено\n",
+      "stdin": "pipe",
+      "stdout": "Idleleo · Менеджер Xray 0.2.0-phase04\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear, schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ru"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='Выберите действие'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY отсутствует: интерактивное меню не запущено'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-redirect-ru",
+      "kind": "redirect",
+      "lang": "ru",
+      "part": "P2",
+      "stderr": "TTY отсутствует: интерактивное меню не запущено\n",
+      "stdin": "file",
+      "stdout": "Idleleo · Менеджер Xray 0.2.0-phase04\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear, schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ru",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-doctor-ru",
+      "kind": "json",
+      "lang": "ru",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "devnull",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:25Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ru",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-open-stdin-ru",
+      "kind": "json-open-stdin",
+      "lang": "ru",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "open",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:25Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 3,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ru",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "stats",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 3, got 3",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "stdout=''",
+          "name": "stdout carries no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr='статистика недоступна: stats/api.listen не настроен\\n\\n'",
+          "name": "localized unavailability on stderr",
+          "ok": true
+        }
+      ],
+      "expectedRc": 3,
+      "id": "p2-json-stats-ru",
+      "kind": "json-stats",
+      "lang": "ru",
+      "part": "P2",
+      "stderr": "статистика недоступна: stats/api.listen не настроен\n\n",
+      "stdin": "devnull",
+      "stdout": "",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ko"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='작업을 선택하세요'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY가 없어 대화형 메뉴를 열지 않습니다'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-devnull-ko",
+      "kind": "devnull",
+      "lang": "ko",
+      "part": "P2",
+      "stderr": "TTY가 없어 대화형 메뉴를 열지 않습니다\n",
+      "stdin": "devnull",
+      "stdout": "Idleleo · Xray 관리자 0.2.0-phase04\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear, schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats, xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ko"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='작업을 선택하세요'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY가 없어 대화형 메뉴를 열지 않습니다'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-pipe-ko",
+      "kind": "pipe",
+      "lang": "ko",
+      "part": "P2",
+      "stderr": "TTY가 없어 대화형 메뉴를 열지 않습니다\n",
+      "stdin": "pipe",
+      "stdout": "Idleleo · Xray 관리자 0.2.0-phase04\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear, schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats, xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 2,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ko"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 2, got 2",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "prompt='작업을 선택하세요'",
+          "name": "interactive menu never drawn",
+          "ok": true
+        },
+        {
+          "detail": "expected='TTY가 없어 대화형 메뉴를 열지 않습니다'",
+          "name": "non-TTY refusal is localized on stderr",
+          "ok": true
+        },
+        {
+          "detail": "no dispatch from piped bytes",
+          "name": "stdin payload was not treated as a menu",
+          "ok": true
+        }
+      ],
+      "expectedRc": 2,
+      "id": "p2-redirect-ko",
+      "kind": "redirect",
+      "lang": "ko",
+      "part": "P2",
+      "stderr": "TTY가 없어 대화형 메뉴를 열지 않습니다\n",
+      "stdin": "file",
+      "stdout": "Idleleo · Xray 관리자 0.2.0-phase04\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear, schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats, xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ko",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-doctor-ko",
+      "kind": "json",
+      "lang": "ko",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "devnull",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:25Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ko",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "doctor",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "parsed keys=['checks', 'evidenceLevel', 'generatedAt', 'healthy', 'limitations', 'root']",
+          "name": "stdout is one JSON document",
+          "ok": true
+        },
+        {
+          "detail": "no refusal or menu text mixed into stdout",
+          "name": "stdout is pure JSON with no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr=''",
+          "name": "stderr stays empty for a successful JSON read",
+          "ok": true
+        }
+      ],
+      "expectedRc": 0,
+      "id": "p2-json-open-stdin-ko",
+      "kind": "json-open-stdin",
+      "lang": "ko",
+      "part": "P2",
+      "stderr": "",
+      "stdin": "open",
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"root\": \"/tmp/r158-work/roots/ws2-logs\",\n  \"generatedAt\": \"2026-12-18T06:56:25Z\",\n  \"checks\": [\n    {\n      \"id\": \"layout\",\n      \"status\": \"ok\",\n      \"message\": \"managed directories are present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"metadata\",\n      \"status\": \"ok\",\n      \"message\": \"manager metadata is readable\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"validator\",\n      \"status\": \"ok\",\n      \"message\": \"xray accepted the runtime config\",\n      \"method\": \"xray run -test\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"permissions\",\n      \"status\": \"ok\",\n      \"message\": \"config and key permissions are restrictive\",\n      \"method\": \"mode bits\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"service-access\",\n      \"status\": \"skip\",\n      \"message\": \"service account xray is not present\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"certificate\",\n      \"status\": \"skip\",\n      \"message\": \"no managed certificate to check\",\n      \"method\": \"x509 parse\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"nginx\",\n      \"status\": \"skip\",\n      \"message\": \"managed nginx is not installed\",\n      \"method\": \"nginx -t\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"services\",\n      \"status\": \"skip\",\n      \"message\": \"sandbox root: host units are not queried\",\n      \"method\": \"systemctl is-active\",\n      \"evidence\": \"skip\"\n    },\n    {\n      \"id\": \"backup\",\n      \"status\": \"warn\",\n      \"message\": \"no backup is available\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"run idleleo backup create\"\n    },\n    {\n      \"id\": \"disk\",\n      \"status\": \"ok\",\n      \"message\": \"enough free disk space\",\n      \"detail\": \"1371973 MiB\",\n      \"method\": \"statfs\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"lock\",\n      \"status\": \"ok\",\n      \"message\": \"no update lock is held\",\n      \"method\": \"lstat\",\n      \"evidence\": \"ok\"\n    },\n    {\n      \"id\": \"geodata\",\n      \"status\": \"warn\",\n      \"message\": \"geo assets are missing\",\n      \"detail\": \"[geoip.dat geosite.dat]\",\n      \"method\": \"read-only inspection\",\n      \"evidence\": \"warn\",\n      \"suggestion\": \"inspect the detail; this check never writes\"\n    }\n  ],\n  \"summary\": {\n    \"ok\": 6,\n    \"warn\": 2,\n    \"fail\": 0,\n    \"skip\": 4,\n    \"unknown\": 0\n  },\n  \"healthy\": true,\n  \"evidenceLevel\": \"FILE_AND_SERVICE\",\n  \"limitations\": [\n    \"certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted\",\n    \"an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested\",\n    \"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one\",\n    \"a TLS listener probe proves the tunnel, not the public certificate chain\",\n    \"a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session\"\n  ]\n}\n",
+      "timedOut": false,
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 3,
+      "argv": [
+        "<binary>",
+        "--lang",
+        "ko",
+        "--root",
+        "/tmp/r158-work/roots/ws2-logs",
+        "stats",
+        "--json"
+      ],
+      "assertions": [
+        {
+          "detail": "timedOut=False",
+          "name": "process exited before timeout",
+          "ok": true
+        },
+        {
+          "detail": "expected 3, got 3",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "stdoutEscapes=[] stderrEscapes=[]",
+          "name": "no ANSI escape on stdout/stderr",
+          "ok": true
+        },
+        {
+          "detail": "stdout=''",
+          "name": "stdout carries no human prose",
+          "ok": true
+        },
+        {
+          "detail": "stderr='통계를 사용할 수 없습니다: stats/api.listen이 구성되지 않았습니다\\n\\n'",
+          "name": "localized unavailability on stderr",
+          "ok": true
+        }
+      ],
+      "expectedRc": 3,
+      "id": "p2-json-stats-ko",
+      "kind": "json-stats",
+      "lang": "ko",
+      "part": "P2",
+      "stderr": "통계를 사용할 수 없습니다: stats/api.listen이 구성되지 않았습니다\n\n",
+      "stdin": "devnull",
+      "stdout": "",
+      "timedOut": false,
+      "verdict": "PASS"
+    }
+  ],
+  "environment": {
+    "arch": "x86_64",
+    "namespace": "unshare -rm with tmpfs /var/log (the product's validator opens /var/log/xray)",
+    "os": "Linux 6.18.5",
+    "python": "3.13.5",
+    "service": "SERVICE_EMULATED boundary: sandbox root, no systemctl call reached",
+    "terminal": "none: every case is a non-TTY subprocess"
+  },
+  "generatedAt": "2026-12-18T06:56:26Z",
+  "part": "P2",
+  "round": "round158-20261218",
+  "schemaVersion": 1,
+  "summary": {
+    "fail": 0,
+    "pass": 36,
+    "total": 36
+  }
+}

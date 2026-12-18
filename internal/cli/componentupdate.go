@@ -7,13 +7,14 @@ import (
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 // componentUpdateCommand upgrades the managed Xray or Nginx artifact.
 func componentUpdateCommand(ctx context.Context, opts Options, cfg config, component string, rest []string) int {
 	manifest := flagValue(rest, "--manifest")
 	if manifest == "" {
-		fmt.Fprint(opts.Err, "--manifest <path|http(s) URL> is required\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.component.update.manifestRequired"))
 		return 2
 	}
 	report, err := componentupdate.Apply(ctx, componentupdate.Spec{
@@ -29,19 +30,19 @@ func componentUpdateCommand(ctx context.Context, opts Options, cfg config, compo
 		}
 		switch {
 		case errors.Is(err, componentupdate.ErrDowngrade):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 4
 		case errors.Is(err, componentupdate.ErrDigestMismatch):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 5
 		case errors.Is(err, componentupdate.ErrHealth):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 6
 		case errors.Is(err, componentupdate.ErrRollback):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 10
 		case errors.Is(err, componentupdate.ErrManifest), errors.Is(err, componentupdate.ErrComponentMismatch):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 3
 		default:
 			return fail(opts, cfg, err)
@@ -50,6 +51,7 @@ func componentUpdateCommand(ctx context.Context, opts Options, cfg config, compo
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
+	fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.component.update.applied", component))
 	fmt.Fprintf(opts.Out, "component=%s action=%s %s -> %s\n",
 		report.Component, report.Action, report.PreviousVersion, report.NewVersion)
 	fmt.Fprintf(opts.Out, "sha256=%s size=%d verified=%t health=%t restarted=%t rolledBack=%t\n",
@@ -68,7 +70,7 @@ func updatePreflightCommand(ctx context.Context, opts Options, cfg config, rest 
 	component := strings.ToLower(flagValue(rest, "--component"))
 	manifest := flagValue(rest, "--manifest")
 	if (component != componentupdate.KindXray && component != componentupdate.KindNginx) || manifest == "" {
-		fmt.Fprint(opts.Err, "--component xray|nginx and --manifest <path|http(s) URL> are required\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.component.update.preflightRequired"))
 		return 2
 	}
 	report, err := componentupdate.Preflight(ctx, componentupdate.Spec{
@@ -82,16 +84,16 @@ func updatePreflightCommand(ctx context.Context, opts Options, cfg config, rest 
 		}
 		switch {
 		case errors.Is(err, componentupdate.ErrDowngrade):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 4
 		case errors.Is(err, componentupdate.ErrDigestMismatch):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 5
 		case errors.Is(err, componentupdate.ErrArtifact), errors.Is(err, componentupdate.ErrConfig):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 7
 		case errors.Is(err, componentupdate.ErrManifest), errors.Is(err, componentupdate.ErrComponentMismatch):
-			fmt.Fprint(opts.Err, err.Error()+"\n")
+			fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "cli.component.update.errorSummary"), component, err.Error())
 			return 3
 		default:
 			return fail(opts, cfg, err)
@@ -100,8 +102,10 @@ func updatePreflightCommand(ctx context.Context, opts Options, cfg config, rest 
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
-	fmt.Fprintf(opts.Out, "component=%s action=%s %s -> %s compatible=%t\n",
-		report.Component, report.Action, report.PreviousVersion, report.CandidateVersion, report.Compatible)
+	fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.component.update.preflightSummary", component))
+	fmt.Fprintf(opts.Out, "component=%s action=%s %s -> %s compatible=%t readiness=%s\n",
+		report.Component, report.Action, report.PreviousVersion, report.CandidateVersion,
+		report.Compatible, report.Readiness)
 	fmt.Fprintf(opts.Out, "sha256=%s size=%d verified=%t\n",
 		report.SHA256, report.SizeBytes, report.DigestVerified)
 	for _, level := range report.Levels {

@@ -1,0 +1,298 @@
+PASS zh version prints a plain version line: rc=0 out='idleleo 0.2.0-phase04（Go）\n' err=''
+PASS zh version stderr matches the fallback contract: ''
+PASS zh help exits 0 without ANSI escapes: rc=0 err=''
+PASS zh help stderr matches the fallback contract: ''
+PASS en version prints a plain version line: rc=0 out='idleleo 0.2.0-phase04 (Go)\n' err=''
+PASS en version stderr matches the fallback contract: ''
+PASS en help exits 0 without ANSI escapes: rc=0 err=''
+PASS en help stderr matches the fallback contract: ''
+PASS fr version prints a plain version line: rc=0 out='idleleo 0.2.0-phase04 (Go)\n' err=''
+PASS fr version stderr matches the fallback contract: ''
+PASS fr help exits 0 without ANSI escapes: rc=0 err=''
+PASS fr help stderr matches the fallback contract: ''
+PASS fa version prints a plain version line: rc=0 out='idleleo 0.2.0-phase04 (Go)\n' err=''
+PASS fa version stderr matches the fallback contract: ''
+PASS fa help exits 0 without ANSI escapes: rc=0 err=''
+PASS fa help stderr matches the fallback contract: ''
+PASS ru version prints a plain version line: rc=0 out='idleleo 0.2.0-phase04 (Go)\n' err=''
+PASS ru version stderr matches the fallback contract: ''
+PASS ru help exits 0 without ANSI escapes: rc=0 err=''
+PASS ru help stderr matches the fallback contract: ''
+PASS ko version prints a plain version line: rc=0 out='idleleo 0.2.0-phase04 (Go)\n' err=''
+PASS ko version stderr matches the fallback contract: ''
+PASS ko help exits 0 without ANSI escapes: rc=0 err=''
+PASS ko help stderr matches the fallback contract: ''
+PASS zh and en help differ
+PASS zh help uses the Chinese usage label
+PASS en help uses the English usage label
+PASS fr help is localized instead of falling back to English
+PASS fa help is localized instead of falling back to English
+PASS ru help is localized instead of falling back to English
+PASS ko help is localized instead of falling back to English
+PASS zh help lists every top-level command token
+PASS en help lists every top-level command token
+PASS invalid language de is rejected with English help and no notice: rc=2 outMatches=True err=''
+PASS invalid language ZH is rejected with English help and no notice: rc=2 outMatches=True err=''
+PASS invalid language zh_CN is rejected with English help and no notice: rc=2 outMatches=True err=''
+PASS pre-validation --lang de --version exits 0 with English output: rc=0 err=''
+PASS pre-validation --lang de --help exits 0 with English help: rc=0 err=''
+PASS pre-validation --lang fr --version uses the complete French catalog: rc=0 err=''
+PASS help succeeds under a French locale environment: rc=0
+PASS help stays Chinese under a French locale environment: len=601
+PASS help does not announce a fallback for the environment locale: ''
+PASS explicit --lang en help succeeds under a Chinese locale: rc=0
+PASS --lang en wins over the Chinese locale environment: len=876
+PASS --lang en help has an empty stderr under a Chinese locale: ''
+PASS language.conf selects its allowed persistent locale: rc=0 len=967
+PASS complete persistent French locale has no fallback notice: ''
+PASS explicit --lang overrides the persistent preference: rc=0 err=''
+PASS persistent language reads preserve read-only status behavior: rc=3 err='not installed: manager metadata is missing; read-only commands create no files\n'
+PASS language reads leave the sandbox tree unchanged
+PASS language set persists one allowlisted locale in the marked sandbox: rc=0 out='ko\n'
+PASS language show reports the persisted preference: rc=0 out='ko\n'
+PASS default language is Chinese without LANG or LC_ALL: rc=0 err=''
+PASS empty-root status exits 3 with --lang zh: rc=3 err='未安装：缺少管理器 metadata；只读命令不会创建文件\n'
+PASS zh status includes a user-readable error
+PASS empty-root status exits 3 with --lang en: rc=3 err='not installed: manager metadata is missing; read-only commands create no files\n'
+PASS en status includes a user-readable error
+PASS empty-root status exits 3 with --lang fr: rc=3 err='non installé : métadonnées du gestionnaire absentes ; les commandes en lecture seule ne créent aucun fichier\n'
+PASS fr status includes a user-readable error
+PASS empty-root status exits 3 with --lang fa: rc=3 err='نصب نشده است: فرادادهٔ مدیر وجود ندارد؛ فرمان\u200cهای فقط\u200cخواندنی فایلی ایجاد نمی\u200cکنند\n'
+PASS fa status includes a user-readable error
+PASS empty-root status exits 3 with --lang ru: rc=3 err='не установлено: метаданные менеджера отсутствуют; команды чтения не создают файлы\n'
+PASS ru status includes a user-readable error
+PASS empty-root status exits 3 with --lang ko: rc=3 err='설치되지 않음: 관리자 메타데이터가 없습니다. 읽기 전용 명령은 파일을 만들지 않습니다\n'
+PASS ko status includes a user-readable error
+PASS status exit code does not depend on the language
+PASS empty-root config inspect fails with --lang zh: rc=1
+PASS empty-root config inspect fails with --lang en: rc=1
+PASS empty-root config inspect fails with --lang fr: rc=1
+PASS empty-root config inspect fails with --lang fa: rc=1
+PASS empty-root config inspect fails with --lang ru: rc=1
+PASS empty-root config inspect fails with --lang ko: rc=1
+PASS config inspect exit code does not depend on the language: {"en": 1, "fa": 1, "fr": 1, "ko": 1, "ru": 1, "zh": 1}
+PASS unknown subcommand exits 2 with --lang zh: rc=2
+PASS unknown subcommand exits 2 with --lang en: rc=2
+PASS unknown subcommand exits 2 with --lang fr: rc=2
+PASS unknown subcommand exits 2 with --lang fa: rc=2
+PASS unknown subcommand exits 2 with --lang ru: rc=2
+PASS unknown subcommand exits 2 with --lang ko: rc=2
+PASS unknown subcommand zh keeps usage output on stdout: ''
+PASS unknown subcommand en keeps usage output on stdout: ''
+PASS unknown subcommand fr keeps usage output on stdout: ''
+PASS unknown subcommand fa keeps usage output on stdout: ''
+PASS unknown subcommand ru keeps usage output on stdout: ''
+PASS unknown subcommand ko keeps usage output on stdout: ''
+PASS read-only status leaves the prepared root unchanged
+PASS read-only config inspect leaves the prepared root unchanged
+PASS read-only help leaves the prepared root unchanged
+PASS no-TTY zh exits 2: rc=2
+PASS no-TTY zh uses the localized no_tty message: '未检测到 TTY：不进入交互菜单\n'
+PASS no-TTY zh prints the Chinese help on stdout: len=601
+PASS no-TTY fr exits 2: rc=2
+PASS no-TTY fr prints French help on stdout: len=967
+PASS no-TTY fr uses its localized notice without fallback: 'aucun TTY : le menu interactif n’est pas ouvert\n'
+PASS zh menu exits 0 in a 45-column PTY: rc=0
+PASS zh menu shows the localized first category: 0
+Idleleo · Xray 管理器
+0.2.0-phase04
+状态: 未知 · 当前状态不可读取；未执行修改。
+1 节点与分享
+2 用户管理
+3 网络与安全
+4 证书管理
+5 运行与诊断
+6 维护与更新
+7 系统设置
+0  退出
+?  帮助
+L  切换语言
+选择操作 ›
+PASS zh menu shows the localized exit label: 0
+Idleleo · Xray 管理器
+0.2.0-phase04
+状态: 未知 · 当前状态不可读取；未执行修改。
+1 节点与分享
+2 用户管理
+3 网络与安全
+4 证书管理
+5 运行与诊断
+6 维护与更新
+7 系统设置
+0  退出
+?  帮助
+L  切换语言
+选择操作 ›
+PASS zh menu uses the task-based menu instead of the legacy status-first layout
+PASS zh PTY output contains no ANSI escapes
+PASS en menu exits 0 in a 45-column PTY: rc=0
+PASS en menu shows the localized first category: 0
+Idleleo · Xray Manager
+0.2.0-phase04
+Status: Unknown · Current status is unavailable; no changes were made.
+1 Nodes and sharing
+2 Users
+3 Network and security
+4 Certificates
+5 Runtime and diagnostics
+6 Maintenance and 
+PASS en menu shows the localized exit label: 0
+Idleleo · Xray Manager
+0.2.0-phase04
+Status: Unknown · Current status is unavailable; no changes were made.
+1 Nodes and sharing
+2 Users
+3 Network and security
+4 Certificates
+5 Runtime and diagnostics
+6 Maintenance and 
+PASS en menu uses the task-based menu instead of the legacy status-first layout
+PASS en PTY output contains no ANSI escapes
+PASS fr menu exits 0 in a 45-column PTY: rc=0
+PASS fr menu shows the localized first category: 0
+Idleleo · Gestionnaire Xray
+0.2.0-phase04
+État: Inconnu · État actuel indisponible ; aucune modification effectuée.
+1 Nœuds et partage
+2 Utilisateurs
+3 Réseau et sécurité
+4 Certificats
+5 Exécution et diagnostic
+6 Maint
+PASS fr menu shows the localized exit label: 0
+Idleleo · Gestionnaire Xray
+0.2.0-phase04
+État: Inconnu · État actuel indisponible ; aucune modification effectuée.
+1 Nœuds et partage
+2 Utilisateurs
+3 Réseau et sécurité
+4 Certificats
+5 Exécution et diagnostic
+6 Maint
+PASS fr menu uses the task-based menu instead of the legacy status-first layout
+PASS fr PTY output contains no ANSI escapes
+PASS fa menu exits 0 in a 45-column PTY: rc=0
+PASS fa menu shows the localized first category: 0
+Idleleo · مدیر Xray
+0.2.0-phase04
+وضعیت: نامشخص · وضعیت فعلی در دسترس نیست؛ تغییری انجام نشد.
+1 گره‌ها و اشتراک
+2 کاربران
+3 شبکه و امنیت
+4 گواهی‌ها
+5 اجرا و عیب‌یابی
+6 نگهداری و به‌روزرسانی
+7 تنظیمات
+0  خروج
+?  راهنما
+
+PASS fa menu shows the localized exit label: 0
+Idleleo · مدیر Xray
+0.2.0-phase04
+وضعیت: نامشخص · وضعیت فعلی در دسترس نیست؛ تغییری انجام نشد.
+1 گره‌ها و اشتراک
+2 کاربران
+3 شبکه و امنیت
+4 گواهی‌ها
+5 اجرا و عیب‌یابی
+6 نگهداری و به‌روزرسانی
+7 تنظیمات
+0  خروج
+?  راهنما
+
+PASS fa menu uses the task-based menu instead of the legacy status-first layout
+PASS fa PTY output contains no ANSI escapes
+PASS ru menu exits 0 in a 45-column PTY: rc=0
+PASS ru menu shows the localized first category: 0
+Idleleo · Менеджер Xray
+0.2.0-phase04
+Состояние: Неизвестно · Текущее состояние недоступно; изменения не выполнялись.
+1 Узлы и ссылки
+2 Пользователи
+3 Сеть и безопасность
+4 Сертификаты
+5 Работа и диагностика
+6 Обслужив
+PASS ru menu shows the localized exit label: 0
+Idleleo · Менеджер Xray
+0.2.0-phase04
+Состояние: Неизвестно · Текущее состояние недоступно; изменения не выполнялись.
+1 Узлы и ссылки
+2 Пользователи
+3 Сеть и безопасность
+4 Сертификаты
+5 Работа и диагностика
+6 Обслужив
+PASS ru menu uses the task-based menu instead of the legacy status-first layout
+PASS ru PTY output contains no ANSI escapes
+PASS ko menu exits 0 in a 45-column PTY: rc=0
+PASS ko menu shows the localized first category: 0
+Idleleo · Xray 관리자
+0.2.0-phase04
+상태: 알 수 없음 · 현재 상태를 읽을 수 없어 변경하지 않았습니다.
+1 노드 및 공유
+2 사용자 관리
+3 네트워크 및 보안
+4 인증서 관리
+5 실행 및 진단
+6 유지 관리 및 업데이트
+7 시스템 설정
+0  종료
+?  도움말
+L  언어 변경
+작업을 선택하세요 ›
+PASS ko menu shows the localized exit label: 0
+Idleleo · Xray 관리자
+0.2.0-phase04
+상태: 알 수 없음 · 현재 상태를 읽을 수 없어 변경하지 않았습니다.
+1 노드 및 공유
+2 사용자 관리
+3 네트워크 및 보안
+4 인증서 관리
+5 실행 및 진단
+6 유지 관리 및 업데이트
+7 시스템 설정
+0  종료
+?  도움말
+L  언어 변경
+작업을 선택하세요 ›
+PASS ko menu uses the task-based menu instead of the legacy status-first layout
+PASS ko PTY output contains no ANSI escapes
+PASS zh explicit help exits 0 on a PTY: rc=0
+PASS zh explicit help wraps within 45 display columns: max=45
+PASS zh wrapped help keeps the complete change command token
+PASS zh NO_COLOR PTY help has no ANSI
+PASS en explicit help exits 0 on a PTY: rc=0
+PASS en explicit help wraps within 45 display columns: max=45
+PASS en wrapped help keeps the complete change command token
+PASS en NO_COLOR PTY help has no ANSI
+PASS fr explicit help exits 0 on a PTY: rc=0
+PASS fr explicit help wraps within 45 display columns: max=45
+PASS fr wrapped help keeps the complete change command token
+PASS fr NO_COLOR PTY help has no ANSI
+PASS fa explicit help exits 0 on a PTY: rc=0
+PASS fa explicit help wraps within 45 display columns: max=45
+PASS fa wrapped help keeps the complete change command token
+PASS fa NO_COLOR PTY help has no ANSI
+PASS ru explicit help exits 0 on a PTY: rc=0
+PASS ru explicit help wraps within 45 display columns: max=45
+PASS ru wrapped help keeps the complete change command token
+PASS ru NO_COLOR PTY help has no ANSI
+PASS ko explicit help exits 0 on a PTY: rc=0
+PASS ko explicit help wraps within 45 display columns: max=45
+PASS ko wrapped help keeps the complete change command token
+PASS ko NO_COLOR PTY help has no ANSI
+PASS all six Bash locale catalogs are present
+PASS Bash zh_CN translates 总览: '总览'
+PASS Bash zh_CN translates 信息: '信息'
+PASS Bash en translates 总览: 'Overview'
+PASS Bash en translates 信息: 'information'
+PASS Bash fr translates 总览: "Vue d'ensemble"
+PASS Bash fr translates 信息: 'informations'
+PASS Bash ru translates 总览: 'Обзор'
+PASS Bash ru translates 信息: 'информация'
+PASS Bash ko translates 总览: '개요'
+PASS Bash ko translates 信息: '정보'
+PASS Bash fa translates 总览: 'نمای کلی'
+PASS Bash fa translates 信息: 'اطلاعات'
+== F23: 161 passed, 0 failed, 0.32s ==

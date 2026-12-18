@@ -1,0 +1,86 @@
+[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                     [0m
+[48;5;238;32m  Xray: active                          [0m
+[48;5;238;37m  Nginx: Not applicable                 [0m
+[48;5;238;97m  Role: Node  ·  Transport: raw         [0m
+[48;5;238;97m  Public entry port: 8443  ·  Users: 1  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m5
+[2J[H[1;36mMenu › Runtime and diagnostics[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mView runtime status[0m
+[48;5;238;36m 2 [0m  [36mView operations summary[0m
+[48;5;238;36m 3 [0m  [36mRun health checks[0m
+[48;5;238;36m 4 [0m  [36mView traffic statistics[0m
+[48;5;238;36m 5 [0m  [36mView Xray logs[0m
+[48;5;238;36m 6 [0m  [36mView service status[0m
+[48;5;238;36m 7 [0m  [36mView Rill status[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m3
+
+[PASS] layout           managed directories are present
+[PASS] metadata         manager metadata is readable
+[PASS] validator        xray accepted the runtime config
+[PASS] permissions      config and key permissions are restrictive
+[PASS] service-access   service account can read the committed config
+[SKIPPED] certificate      no managed certificate to check
+[SKIPPED] nginx            managed nginx is not installed
+[PASS] services         owned units are active
+[PASS] backup           1 backup entr(ies) found; newest 2026-11-30T11:22:48Z
+[PASS] disk             enough free disk space (253190 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        suggestion: inspect the detail; this check never writes
+summary: pass=9 warn=1 fail=0 unknown=0 skipped=2
+evidence-level: FILE_AND_SERVICE
+
+
+0  Back
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Runtime and diagnostics[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mView runtime status[0m
+[48;5;238;36m 2 [0m  [36mView operations summary[0m
+[48;5;238;36m 3 [0m  [36mRun health checks[0m
+[48;5;238;36m 4 [0m  [36mView traffic statistics[0m
+[48;5;238;36m 5 [0m  [36mView Xray logs[0m
+[48;5;238;36m 6 [0m  [36mView service status[0m
+[48;5;238;36m 7 [0m  [36mView Rill status[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                     [0m
+[48;5;238;32m  Xray: active                          [0m
+[48;5;238;37m  Nginx: Not applicable                 [0m
+[48;5;238;97m  Role: Node  ·  Transport: raw         [0m
+[48;5;238;97m  Public entry port: 8443  ·  Users: 1  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0

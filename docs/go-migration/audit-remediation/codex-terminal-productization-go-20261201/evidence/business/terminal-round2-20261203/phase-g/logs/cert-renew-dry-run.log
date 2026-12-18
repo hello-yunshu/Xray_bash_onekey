@@ -1,0 +1,10 @@
+cert renew (dry-run): domain=node.local state=due
+certificate: /etc/idleleo/cert/xray.crt
+key: /etc/idleleo/cert/xray.key
+notAfter: 2026-12-23T16:04:38Z
+renewAt: 2026-11-23T16:04:38Z
+renewBefore: 720h0m0s
+challenge: http-01 (webroot /var/www/acme)
+directory: https://acme-staging-v02.api.letsencrypt.org/directory
+reload: none (idleleo schedule reloads services after renewal)
+reason: renew window reached (expires in 480h0m0s)

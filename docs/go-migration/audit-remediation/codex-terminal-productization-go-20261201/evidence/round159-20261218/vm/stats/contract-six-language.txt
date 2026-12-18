@@ -1,0 +1,74 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+== zh service status
+xray.service active=active enabled=enabled
+nginx.service active=active enabled=enabled
+idleleo-schedule.timer active=inactive enabled=not-found
+rc=0
+== zh update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+rc=0
+== zh stats
+统计查询需要 root 权限
+rc=5
+== en service status
+xray.service active=active enabled=enabled
+nginx.service active=active enabled=enabled
+idleleo-schedule.timer active=inactive enabled=not-found
+rc=0
+== en update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+rc=0
+== en stats
+stats query requires root
+rc=5
+== fr service status
+xray.service active=active enabled=enabled
+nginx.service active=active enabled=enabled
+idleleo-schedule.timer active=inactive enabled=not-found
+rc=0
+== fr update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+rc=0
+== fr stats
+la requête de statistiques nécessite root
+rc=5
+== fa service status
+xray.service active=active enabled=enabled
+nginx.service active=active enabled=enabled
+idleleo-schedule.timer active=inactive enabled=not-found
+rc=0
+== fa update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+rc=0
+== fa stats
+پرس‌وجوی آمار به root نیاز دارد
+rc=5
+== ru service status
+xray.service active=active enabled=enabled
+nginx.service active=active enabled=enabled
+idleleo-schedule.timer active=inactive enabled=not-found
+rc=0
+== ru update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+rc=0
+== ru stats
+для запроса статистики нужен root
+rc=5
+== ko service status
+xray.service active=active enabled=enabled
+nginx.service active=active enabled=enabled
+idleleo-schedule.timer active=inactive enabled=not-found
+rc=0
+== ko update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+rc=0
+== ko stats
+통계 조회에는 root 권한이 필요합니다
+rc=5

@@ -1,0 +1,26 @@
+{
+  "round": 29,
+  "date": "2026-12-10",
+  "head": "cd401ddbf8f970fc44d652c2040838578c56b49b",
+  "idleleoSha256": "a3e584075c5469512c51b42b071f0184aa6b2a0c4c385c76c8b3387c0de2765b",
+  "recoverSha256": "edc70a348643823155813a54e27850ac0b3b876f686e3e23e18ed0948770a7ba",
+  "toolchain": "go1.27.4 linux/amd64; golang:1.27.4-bookworm; vendor",
+  "changes": [
+    "User page shows selected inbound security/transport and port plus real user count.",
+    "Compact removal confirmation preserves other-user/shared-short-ID scope, existing-session interruption, config write/restart and new-connection failure without pushing title/target off 40x24."
+  ],
+  "gates": {
+    "goTestAll": "PASS rc=0 after disk cleanup; first attempt failed only with no space left on device",
+    "goVetAll": "PASS rc=0",
+    "goTestRace": "PASS all listed packages rc=0",
+    "i18nPython": "PASS 56 tests rc=0",
+    "catalog": "PASS 852 messages rc=0",
+    "userMessageScan": "PASS 126 product Go sources rc=0"
+  },
+  "pty": {
+    "nodeRisk": "36/36 PASS: six languages x 40/80/120 columns x user-node/removal-risk; fixture-backed, no delete write",
+    "relay": "real R menu install, Nginx active, role/N/A facts and HTTP backend verification; home captured before the subsequent probe",
+    "partial": "pending"
+  },
+  "note": "Development evidence only, not release approval or overall Goal GO."
+}

@@ -1,0 +1,378 @@
+===add-user.pty.render.txt
+  用户管理 / 添加用户…
+
+  节点：VLESS-Reality-in · 8443
+  UUID：自动生成；确认页提供高级 UUID 选项
+
+  0  取消   ·   ?  帮助   ·   L  切换语言
+
+  输入用户名称 ›
+
+
+
+
+
+
+
+
+
+
+
+
+===home-ascii.pty.render.txt
+  Idleleo / Xray 0.2.0-phase04
+
+  [OK] Xray active - Nginx N/A
+  Reality + raw - Public port 8443
+  Users 1 - Cert N/A
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit  ?  Help  L  Language
+  Choose an action >
+
+
+
+
+===home-en.pty.render.txt
+  Idleleo · Xray Manager 0.2.0-phase04
+
+  ● Xray active · Nginx N/A
+  Reality + raw · Public port 8443
+  Users 1 · Cert N/A
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+===home-fault.pty.render.txt
+  Idleleo · Xray 管理器 0.2.0-phase04
+
+  Xray 已停止 · Nginx 不适用
+  Reality + raw · 端口 8443
+  用户 1 · 证书不适用
+
+  建议：检查 Xray 启动失败原因
+  D  运行诊断
+
+  1  节点与分享
+  2  用户管理
+  3  网络与安全
+  4  证书管理
+  5  运行与诊断
+  6  维护与更新
+  7  系统设置
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+===home-healthy.pty.render.txt
+  Idleleo · Xray 管理器 0.2.0-phase04
+
+  ● Xray 运行中 · Nginx 不适用
+  Reality + raw · 端口 8443
+  用户 1 · 证书不适用
+
+  1  节点与分享
+  2  用户管理
+  3  网络与安全
+  4  证书管理
+  5  运行与诊断
+  6  维护与更新
+  7  系统设置
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+===home-legacy.pty.render.txt
+  Idleleo / 旧版安装
+
+  ! 检测到 Bash 管理的安装
+  现有服务暂不修改；迁移前将检查并备份。
+  Bash 3.3.6
+
+  M  查看迁移方案
+  B  创建迁移前备份
+  D  检查现有服务
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+
+
+
+
+===home-narrow.pty.render.txt
+  Idleleo / Xray 0.2.0-phase04
+
+  ● Xray 运行中 · Nginx 不适用
+  Reality + raw · 端口 8443
+  用户 1 · 证书不适用
+
+  1  节点与分享
+  2  用户管理
+  3  网络与安全
+  4  证书管理
+  5  运行与诊断
+  6  维护与更新
+  7  系统设置
+
+  0  退出  ?  帮助  L  语言
+  选择操作 ›
+
+
+
+
+===home-new.pty.render.txt
+  Idleleo / 开始使用
+
+  ○ 尚未安装代理服务
+  当前环境尚无托管安装。可先检查环境。
+
+  I  安装代理节点
+  R  安装中转节点
+  M  检查旧版安装
+  D  环境检查
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+
+
+
+
+===home-relay.pty.render.txt
+  Idleleo / 中转节点 0.2.0-phase04
+
+  ● Nginx：运行中
+  中转 · 端口 9443 · 后端 XXXXXXXXXX:19443
+  本机 Xray 与用户管理不适用。
+  转发：未验证（需真实客户端检查）
+
+  D  运行诊断
+
+  1  节点与分享
+  2  用户管理 (不适用) [x]
+  3  网络与安全
+  4  证书管理
+  5  运行与诊断
+  6  维护与更新
+  7  系统设置
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+===language.pty.render.txt
+  切换语言
+
+  仅本次会话使用；未写入系统设置。
+
+  1  简体中文   ✓ 当前
+  2  English
+  3  Français
+  4  فارسی
+  5  Русский
+  6  한국어
+
+  0  取消
+  选择操作 ›
+
+
+
+
+
+
+
+===maintenance.pty.render.txt
+  维护与更新
+
+  尚未配置管理器更新源。检查与应用是分开的操作。
+
+  1 更新
+  2 组件与 GeoData
+  3 备份与恢复
+  4 迁移与修复
+  5 卸载
+
+  0  返回上一级   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+
+
+
+
+===port-preview.pty.render.txt
+  节点与分享 / 修改对外入口端口
+
+  节点：raw
+  当前端口：8443
+  新端口：18445
+  客户端需要更新连接端口。
+  此操作会移动直连 Xray 监听端口；没有独立的 Nginx 前置。
+  变更前检查端口冲突和适用配置。
+  按现有事务执行验证及失败恢复。
+  连接信息已隐藏，按 S 在本终端显示。
+
+  S  查看旧/新连接信息
+  1  确认变更
+  0  取消（默认）
+  确认 ›
+
+
+
+
+
+===remove-preview.pty.render.txt
+  用户管理 / 删除用户…
+
+  用户：r81u02
+  入站节点：VLESS-Reality-in · 8443
+
+  移除生效后，该用户将无法建立新连接。
+  其他用户和共享 short ID 保持不变。
+  既有会话可能继续或中断，取决于实时连接；不承诺立即断开。
+  确认后将通过现有事务写入受管配置并重启 Xray。
+
+  1  确认移除
+  0  取消（默认）
+  操作确认 ›
+
+
+
+
+
+
+
+===result-cancel.pty.render.txt
+  用户管理 / 添加用户…
+
+  已取消，未执行更改。
+
+  0  返回上一级
+  选择操作 ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===result-error.pty.render.txt
+  节点与分享 / 修改对外入口端口
+
+  × 修改未完成
+  原因：客户端探测失败
+  ✓ 已验证原配置和服务已恢复
+  对外入口端口：8443
+  检查请求端口的
+  DNS、防火墙和监听状态，再运行诊断；仅换端口不能修复不可达链路。
+
+  1  重新选择端口
+  2  查看详细诊断
+
+  0  返回节点管理
+
+  选择操作 ›
+
+
+
+
+
+===result-ok.pty.render.txt
+  节点与分享 / 修改对外入口端口
+
+  端口修改成功
+  8443 → 18445
+  ✓ 配置校验通过
+  ✓ Xray 服务运行中
+  ✓ 新端口客户端请求通过
+  请更新客户端连接信息。
+
+  1  查看新的连接信息
+  2  执行详情
+
+  0  返回节点管理
+
+  选择操作 ›
+
+
+
+
+
+===result-partial.pty.render.txt
+  节点与分享 / 修改对外入口端口
+
+  配置已提交，业务验证未完成
+  18087 → 18088
+  ✓ 配置校验通过
+  ✓ Xray 服务运行中
+  ! 尚未验证客户端连接。
+  原因：未返回探测结论
+  请先检查当前服务与数据面。
+
+  D  运行诊断
+  2  执行详情
+
+  0  返回节点管理
+
+  选择操作 ›
+
+
+
+
+===users.pty.render.txt
+  用户管理
+
+  节点：Reality · 8443 · 用户：3
+  输入用户编号查看该用户可执行的操作；A 添加用户。
+
+  1  user-00001 · 主用户
+  2  r81u02
+  3  r81u03
+
+  A  添加
+
+  0  返回上一级   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+
+
+

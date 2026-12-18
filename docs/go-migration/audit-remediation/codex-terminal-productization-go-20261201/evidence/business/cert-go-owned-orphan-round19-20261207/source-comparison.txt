@@ -1,0 +1,4 @@
+Comparison command run locally:
+git diff --quiet 6886f2b019e254673637ca69a99db339bba9a69 c2df37284089f1d570a6556afa67073cab39eb49 -- cmd internal vendor go.mod go.sum
+Exit code: 0 (no product source/build-input changes).
+The tested `idleleo` binary SHA-256 is 680c4c8da90c745247d1591ad525078b03481550348f5d3b2498a6a72e730a07.

@@ -1,0 +1,24 @@
+  Real request probe / Health diagnostics
+
+  Enter an HTTP origin reachable by this node. The probe sends one GET request
+  through the managed client or relay.
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Origin URL (http://...):
+not-a-url
+Enter a valid http:// URL without user information.
+  Origin URL (http://...): ›
+
+
+
+
+
+
+
+
+
+
+
+
+

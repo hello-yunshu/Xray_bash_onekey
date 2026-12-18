@@ -158,6 +158,181 @@ func TestEditConfigWritesCandidateAndBackup(t *testing.T) {
 	}
 }
 
+// TestEditMigratesLegacyConfigFreedomRule is the regression for editing an old
+// runtime: a config written before the 26.11 default must gain the explicit
+// allow rule on the next managed rewrite, keep the pre-edit bytes in the backup,
+// stay idempotent, and honour the opt-out switch.
+func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
+	root, configPath, old := editSandbox(t)
+	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
+	report, err := EditConfig(context.Background(), EditSpec{
+		Root: root, Request: xraycfg.EditRequest{Port: 8080}, NoRestart: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if report.FreedomAllowRule != xraycfg.FreedomRuleAdded {
+		t.Fatalf("freedomAllowRule = %q, want %q", report.FreedomAllowRule, xraycfg.FreedomRuleAdded)
+	}
+	// The change set stays request-only: the Bash-parity contract asserts the
+	// exact list, and transparency comes from freedomAllowRule, the human
+	// freedom-allow-rule line and the docs instead of an extra changed entry.
+	if strings.Join(report.Changed, ",") != "port" {
+		t.Fatalf("changed = %v, want [port]", report.Changed)
+	}
+	body := readConfig(t, configPath)
+	assertEditFreedomRules(t, body, 1)
+	if backup := readConfig(t, filepath.Join(report.BackupDir, "config.json")); string(backup) != string(old) {
+		t.Fatal("the edit backup must hold the pre-migration bytes")
+	}
+	// The warning is the only place the operator learns that the runtime bytes
+	// changed, so it must name the config, the backup and the opt-out, and use
+	// the same prefix as the install migration.
+	wantPrefix := "existing runtime config " + configPath + " migrated:"
+	warned := false
+	for _, warning := range report.Warnings {
+		if strings.Contains(warning, wantPrefix) &&
+			strings.Contains(warning, report.BackupDir) &&
+			strings.Contains(warning, "--no-freedom-allow-rule") {
+			warned = true
+		}
+	}
+	if !warned {
+		t.Fatalf("migration warning = %v, want prefix %q plus backup %q and the opt-out", report.Warnings, wantPrefix, report.BackupDir)
+	}
+
+	second, err := EditConfig(context.Background(), EditSpec{
+		Root: root, Request: xraycfg.EditRequest{Port: 8081}, NoRestart: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if second.FreedomAllowRule != xraycfg.FreedomRulePresent {
+		t.Fatalf("second edit freedomAllowRule = %q, want %q", second.FreedomAllowRule, xraycfg.FreedomRulePresent)
+	}
+	assertEditFreedomRules(t, readConfig(t, configPath), 1)
+
+	optRoot, optPath, _ := editSandbox(t)
+	opted, err := EditConfig(context.Background(), EditSpec{
+		Root: optRoot, Request: xraycfg.EditRequest{Port: 8082}, NoRestart: true, NoFreedomAllowRule: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if opted.FreedomAllowRule != "disabled" {
+		t.Fatalf("opt-out freedomAllowRule = %q, want disabled", opted.FreedomAllowRule)
+	}
+	assertEditFreedomRules(t, readConfig(t, optPath), 0)
+}
+
+// TestEditNoOpReportsAbsentFreedomRule proves a request that changes nothing
+// does not describe a legacy config as already migrated: the runtime bytes are
+// untouched, so the report must say the allow rule is still absent.
+func TestEditNoOpReportsAbsentFreedomRule(t *testing.T) {
+	root, configPath, old := editSandbox(t)
+	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
+	report, err := EditConfig(context.Background(), EditSpec{Root: root, NoRestart: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !report.NoChanges {
+		t.Fatalf("empty request must be a no-op: %+v", report)
+	}
+	if report.FreedomAllowRule != xraycfg.FreedomRuleAbsent {
+		t.Fatalf("freedomAllowRule = %q, want %q", report.FreedomAllowRule, xraycfg.FreedomRuleAbsent)
+	}
+	if body := readConfig(t, configPath); string(body) != string(old) {
+		t.Fatal("a no-op edit must not rewrite the runtime config")
+	}
+	assertEditFreedomRules(t, readConfig(t, configPath), 0)
+}
+
+func readConfig(t *testing.T, path string) []byte {
+	t.Helper()
+	body, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return body
+}
+
+// assertEditFreedomRules counts the explicit allow entries on the freedom
+// outbound. Zero means the outbound kept its pre-26.11 shape.
+func assertEditFreedomRules(t *testing.T, raw []byte, want int) {
+	t.Helper()
+	var doc struct {
+		Outbounds []struct {
+			Protocol string         `json:"protocol"`
+			Settings map[string]any `json:"settings"`
+		} `json:"outbounds"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	for _, outbound := range doc.Outbounds {
+		if outbound.Protocol != "freedom" {
+			continue
+		}
+		rules, _ := outbound.Settings["finalRules"].([]any)
+		if len(rules) != want {
+			t.Fatalf("freedom finalRules = %v, want %d", rules, want)
+		}
+		for _, rule := range rules {
+			if entry, _ := rule.(map[string]any); entry["action"] != "allow" {
+				t.Fatalf("freedom finalRule = %v, want action=allow", entry)
+			}
+		}
+		return
+	}
+	t.Fatal("runtime config has no freedom outbound")
+}
+
+func contains(values []string, want string) bool {
+	for _, v := range values {
+		if v == want {
+			return true
+		}
+	}
+	return false
+}
+
+// TestEditClassifiesAPIFirstConfig guards the classification half of the
+// api-first defect: `xray api enable` can leave the dokodemo-door endpoint at
+// index 0, so reading inbounds[0] misclassified the node as mode none and every
+// edit failed with an unsupported transport.
+func TestEditClassifiesAPIFirstConfig(t *testing.T) {
+	root, configPath, _ := editSandbox(t)
+	var doc map[string]any
+	raw := readConfig(t, configPath)
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	inbounds, _ := doc["inbounds"].([]any)
+	api := map[string]any{
+		"listen": "127.0.0.1", "port": float64(10085), "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	doc["inbounds"] = append([]any{api}, inbounds...)
+	doc["api"] = map[string]any{"tag": "api", "services": []any{"StatsService", "HandlerService"}}
+	doc["stats"] = map[string]any{}
+	body, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(configPath, body, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	report, err := EditConfig(context.Background(), EditSpec{
+		Root: root, Request: xraycfg.EditRequest{Port: 8080}, DryRun: true,
+	})
+	if err != nil {
+		t.Fatalf("an api-first config must still be editable: %v", err)
+	}
+	if report.Mode != xraycfg.ModeReality {
+		t.Fatalf("classified mode = %q, want %q", report.Mode, xraycfg.ModeReality)
+	}
+}
+
 func TestEditPlanMatchesDryRunAndApply(t *testing.T) {
 	root, _, _ := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
@@ -262,6 +437,55 @@ func TestEditConfigSelfCheckFailureWritesNothing(t *testing.T) {
 	backups, _ := filepath.Glob(filepath.Join(root, "etc/idleleo/backup/edit-*"))
 	if len(backups) != 0 {
 		t.Fatalf("no backup should be written before the candidate passes, found %v", backups)
+	}
+}
+
+func TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure(t *testing.T) {
+	root, configPath, old := editSandbox(t)
+	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
+	stubEditService(t, func(context.Context, ...string) error { return nil })
+	oldProbe := verifyRealityHandshake
+	probeCalls := 0
+	verifyRealityHandshake = func(_ context.Context, probeRoot, shareURI, addr string) error {
+		if probeRoot != root {
+			t.Fatalf("probe root=%q, want %q", probeRoot, root)
+		}
+		probeCalls++
+		if probeCalls == 1 {
+			if !strings.Contains(shareURI, ":18443?") {
+				t.Fatalf("probe did not use the new public port: %q", shareURI)
+			}
+			if addr != "127.0.0.1:18443" {
+				t.Fatalf("probe address=%q, want new public endpoint", addr)
+			}
+			return errors.New("injected client connection failure")
+		}
+		if !strings.Contains(shareURI, ":443?") || addr != "127.0.0.1:443" {
+			t.Fatalf("rollback probe did not target the prior endpoint: uri=%q addr=%q", shareURI, addr)
+		}
+		return nil
+	}
+	t.Cleanup(func() { verifyRealityHandshake = oldProbe })
+
+	report, err := EditConfig(context.Background(), EditSpec{
+		Root: root, AllowContainerWrites: true,
+		Request: xraycfg.EditRequest{PublicPort: 18443, Port: 18443},
+	})
+	if err == nil || !strings.Contains(err.Error(), "previous configuration restored") {
+		t.Fatalf("failed public endpoint probe must trigger a successful rollback, report=%+v err=%v", report, err)
+	}
+	if report.FailurePoint != "reality-handshake" {
+		t.Fatalf("failure point=%q, want reality-handshake", report.FailurePoint)
+	}
+	if probeCalls != 2 || !strings.Contains(report.RealityRollbackProbe, "ok:") {
+		t.Fatalf("rollback endpoint was not verified: calls=%d report=%q", probeCalls, report.RealityRollbackProbe)
+	}
+	got, readErr := os.ReadFile(configPath)
+	if readErr != nil {
+		t.Fatal(readErr)
+	}
+	if string(got) != string(old) {
+		t.Fatal("failed public endpoint probe left the new runtime config committed")
 	}
 }
 
@@ -595,5 +819,34 @@ func TestParseRelayConf(t *testing.T) {
 	target, addr, port := relayConfParts(conf)
 	if addr != "0.0.0.0" || port != 8443 || target != "203.0.113.5:443" {
 		t.Fatalf("parsed %q %d %q", addr, port, target)
+	}
+}
+
+func TestUpdateMetadataAfterEditPersistsPublicPort(t *testing.T) {
+	root, _, _ := editSandbox(t)
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	metaPath, err := paths.Join(paths.ManagerMetadata(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	seed := `{"schemaVersion":1,"activeEngine":"xray","role":"node","tls":"Reality","transport":"raw",` +
+		`"runtimeConfigPath":"etc/idleleo/conf/xray/config.json","install":{"port":8443}}` + "\n"
+	if err := os.WriteFile(metaPath, []byte(seed), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	rep := EditReport{Changed: []string{"public-port", "port"}}
+	updateMetadataAfterEdit(paths, xraycfg.EditResult{Mode: xraycfg.ModeReality, Transport: "raw", PublicPort: 10443}, []byte(`{"inbounds":[]}`), &rep)
+	meta, _, err := store.LoadMetadata(paths)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if meta.Install == nil || meta.Install.Port != 10443 {
+		t.Fatalf("install port = %+v, want 10443", meta.Install)
 	}
 }

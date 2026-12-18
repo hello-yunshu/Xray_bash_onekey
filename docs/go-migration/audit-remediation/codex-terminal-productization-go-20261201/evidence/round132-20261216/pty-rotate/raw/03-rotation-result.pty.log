@@ -1,0 +1,78 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray active                           Nginx N/A[0m
+[0m  Reality + raw                           Public port 8443[0m
+[0m  Users 1                                 Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  Menu › Nodes and sharing[0m
+
+  [36m1[0m  View node details
+  [36m2[0m  Show connection and sharing details
+  [36m3[0m  Inspect configuration summary
+  [36m4[0m  Change public entry port
+  [36m5[0m  Edit transport and domain…
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Edit transport and domain…[0m
+
+[0m  Choose what to change[0m
+
+[2m  Transport: raw[0m
+  [36m1[0m  Transport  ·  raw
+  [36m2[0m  Camouflage domain (SNI)
+  [36m3[0m  Manage Reality short IDs…
+
+[2m  0  Cancel   ·   ?  Help   ·   L  Change language[0m
+
+[1m  Choose an action ›[0m
+3
+[2J[H[1;36m  Reality short IDs / Edit transport and domain…[0m
+
+[2m  View or add accepted short IDs, remove one selected ID, or rotate the[0m
+[2m  Reality private key. Key rotation invalidates every existing client link.[0m
+
+  [36m1[0m  View accepted short IDs
+  [36m2[0m  Generate an additional short ID
+  [36m3[0m  Remove a selected short ID
+  [36m4[0m  Rotate Reality private key…
+
+[2m  0  Cancel[0m
+
+[1m  Choose an action ›[0m
+4
+[2J[H[1;36m  Rotate Reality private key / Edit transport and domain…[0m
+
+[31m  Rotating the Reality private key disconnects every client until it switches[0m
+[31m  to the new link. The old link cannot be kept alive.[0m
+[33m  The old link is not displayed and cannot be kept alive. After rotation,[0m
+[33m  distribute the new link through Share and update every client.[0m
+[33m  Type rotate-reality-key exactly to rotate the private key, or 0 to cancel:[0m
+
+[2m  0  Cancel   ·   ?  Help   ·   L  Change language[0m
+
+[1m  Confirmation phrase: ›[0m
+wrong-phrase
+[33m  ! The phrase does not match. Nothing was rotated; enter the exact phrase or[0m
+[33m  0 to cancel.[0m
+[1m  Confirmation phrase: › [0mrotate-reality-key
+[2J[H[1;36m  Rotate Reality private key[0m
+
+[32m  The Reality private key was rotated and the core probe with the new link[0m
+[32m  succeeded. Distribute the new Share link to every client; the old link[0m
+[32m  cannot be restored for normal use.[0m
+[2m  Client probe: ok: vless+reality handshake+request through 127.0.0.1:8443[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

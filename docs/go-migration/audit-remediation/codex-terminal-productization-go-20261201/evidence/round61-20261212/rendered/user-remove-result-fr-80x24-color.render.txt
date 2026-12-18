@@ -1,0 +1,24 @@
+  Supprimer un utilisateur…
+
+  Validé ; vérification incomplète
+  État de la transaction : COMMITTED
+  Cible : r61fr80x24color
+  ✓ Configuration validée.
+  ! Le moment de déconnexion des sessions existantes n’a pas été vérifié ; les
+  nouvelles connexions de cet utilisateur doivent être refusées.
+  Ensuite : revenez à la liste des utilisateurs pour confirmer la disparition
+  de l’entrée ; vérifiez séparément l’impact sur les clients actifs.
+
+  0  Retour aux utilisateurs   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+

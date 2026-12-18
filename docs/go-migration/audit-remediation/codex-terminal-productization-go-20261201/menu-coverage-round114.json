@@ -1,0 +1,52 @@
+{
+  "round": 114,
+  "date": "2026-12-14",
+  "baseProductCommit": "caea579b368ef19123f7a8b139bc2da0f16dcced",
+  "finalProductCommit": "65235b127b686502d382df1da906f3c56341f60c",
+  "baseCandidate": "r113h 1f16f55684515dedf478e406e45daa1c5164746ae6040279f46f8d25211fb0a1",
+  "finalUsersCandidate": "r114b c43778c75494411f02afdbcbea42498c83dee75ce54e9fd16655797dba918cfa",
+  "catalogMessages": 1395,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "report": "report-round114-20261214.md",
+  "screenMatrix": "design-screen-matrix-round114.json",
+  "evidence": "evidence/round114-20261214/",
+  "screens18": {
+    "captured": "18/18",
+    "structuralAndPngSize": "18/18",
+    "binding": "17 screens r113h + users r114b; not a single final SHA",
+    "independentVisual": "initial 15 PASS / 3 PARTIAL / 0 FAIL; narrow evidence and users-target PARTIALs CLOSED in limited recheck",
+    "ownerAcceptance": "NOT_GRANTED"
+  },
+  "sixLanguageTaskMatrix": {
+    "scope": "language/users/add-user/remove-preview/port-preview x zh/en/fr/fa/ru/ko x 40/80/120 columns x 24/40 rows",
+    "captured": "180/180",
+    "initialValidation": "175 PASS / 5 FAIL",
+    "initialFailures": "users en/fr/fa/ru/ko 40x40 long action labels exceeded width",
+    "final": "180/180 with five failures superseded by real r114b recaptures; initial failure records retained",
+    "notCovered": "other 13 design screens, result success/error/partial/cancel matrix, NO_COLOR/ASCII, native RTL and physical terminals"
+  },
+  "realBusinessEvidence": {
+    "realityPortSuccess": "8443->18445 committed; config/service and real VLESS+Reality client probe passed; restored to 8443",
+    "realityPortError": "temporary REJECT 18445 caused real probe failure and verified rollback; rule removed",
+    "noneWSPartial": "18087->18088 committed; config/service verified; client unverified",
+    "users": "three-user isolated root; add/remove previews and cancellation without new writes in Round114",
+    "r34": "config SHA unchanged; Xray active; relay metadata byte-restored; fault stop/start recovered"
+  },
+  "gates": "r114b go test ./..., vet, CLI/deploy/xraycfg race, catalog 1395 and build passed",
+  "notProven": [
+    "owner visual acceptance or complete independent design signoff",
+    "six languages x all 18 screens and all result states",
+    "real Nginx/TLS partial, client import/QR/data plane, multi-inbound sharing",
+    "secondary, all topologies, migration, restore matrix, old-session timing, native RTL/Windows/mobile",
+    "online Actions translation, full dynamic message coverage, D2/OPS and formal release approval"
+  ],
+  "ci": {
+    "productCommit": "65235b127",
+    "productAllSuccess": true,
+    "evidenceCommit": "a75eef7ec9885ac01f02c70a3f32db4a2df5822d",
+    "evidenceRuns": 8,
+    "evidenceAllSuccess": true,
+    "snapshot": "evidence/round114-20261214/ci-a75eef7ec.json",
+    "note": "2918e2f59 parity/Privacy failed due 180 host paths in matrix JSON; sanitized in a75eef7ec and all checks passed. Failure history retained in GitHub."
+  }
+}

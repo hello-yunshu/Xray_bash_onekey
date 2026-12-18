@@ -1,0 +1,73 @@
+{
+  "round": 95,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "13313f8ed84e0b9bc1d587f3fbcf1f9c397b44ae",
+  "productCommits": [
+    "50999a44e2072acc3799b24ef6185bb1f1aac567",
+    "082f6794c85b845ee0077c1677fc2fd065070c5b"
+  ],
+  "finalProductCommit": "082f6794c85b845ee0077c1677fc2fd065070c5b",
+  "candidate": "idleleo-r95final / idleleo-r95f",
+  "candidateSha256": "ce03115cfc126bde2f45e8c41807f0d1fd7fab0acffbf651ff7dc13c235ee5a8",
+  "catalogMessages": 1318,
+  "scope": "TCP tuning preview, apply, rollback and result pages under 3 -> T",
+  "routes": [
+    {
+      "id": "tcp-status",
+      "state": "PREVIOUSLY_PRODUCTIZED",
+      "evidence": "menu_tcp_status.go; Round87 evidence; unchanged route dispatch except shared fallback."
+    },
+    {
+      "id": "tcp-plan",
+      "state": "PRODUCTIZED",
+      "before": "Raw `tcp plan` stdout followed by generic pause.",
+      "after": "Structured current/target values, readiness/blocked/noop state and recheck/apply actions. Raw paths, file content and diagnostics hidden from summary.",
+      "realPTY": "Six languages at 80x24 and zh/en at 40x24 on r34; actual unsupported-kernel page; zero writes. Clean process exit NOT_PROVEN.",
+      "unitCoverage": "Preview redaction, blocked state and recheck count."
+    },
+    {
+      "id": "tcp-apply",
+      "state": "PRODUCTIZED_WITH_REAL_PTY",
+      "before": "One generic confirmation then raw `tcp apply` output.",
+      "after": "Fresh plan, blocked-plan stop, old/new values, explicit default-no confirmation and truthful applied/noop/drift/permission/recovery result.",
+      "realPTY": "English real task entry on .223 host-network disposable container: fq_codel/cubic -> fq/bbr, rc=0. Not a full home-navigation capture and not six-language mutation.",
+      "realCoreCI": "OPS-18 run 49131122839 on ephemeral Azure VM at 50999a44e: real fq/bbr apply and rollback.",
+      "faultInjection": "Core unit tests plus labeled component menu fixtures only; no real pending-journal or runtime-fault injection through PTY."
+    },
+    {
+      "id": "tcp-rollback",
+      "state": "PRODUCTIZED_WITH_REAL_PTY_AND_RETRY_FIX",
+      "before": "Generic confirmation and raw output; failed post-restore retry could mistake original file for drift.",
+      "after": "Explicit journal restore impact, default-no confirmation, no-journal/changed/recovery outcomes, idempotent retry after file restore or journal removal failure.",
+      "realPTY": "English real task entry: fq/bbr -> fq_codel/cubic, journal and managed file removed, rc=0.",
+      "faultInjection": "Unit tests cover runtime failure retry, journal removal retry, restore permission failure and third-party change refusal. Component fixture covers recovery wording only."
+    }
+  ],
+  "verification": {
+    "fullGoTest": "PASS: ./... -count=1 on final tree",
+    "goVet": "PASS",
+    "race": "PASS: ./internal/cli and ./internal/tcpcfg",
+    "catalog": "PASS: 1318 messages",
+    "ciAtFinalHead": "7/7 pull_request checks plus push Privacy Guard success at 082f6794c",
+    "independentReview": "Two rounds; initial MAJORs fixed; final retry review CLOSED. Static review only, not overall acceptance.",
+    "realHostState": ".223 baseline restored to fq_codel/cubic; managed TCP file and journal absent; temporary containers removed. r34 Xray config SHA unchanged.",
+    "notProven": [
+      "Full home-to-write continuous PTY navigation",
+      "Six-language real write matrix",
+      "Real pending journal/drift/recovery fault injection via menu",
+      "Xray/Reality/Nginx throughput, latency or client data-plane effect",
+      "Clean exit of the read-only six-language collector"
+    ]
+  },
+  "remainingGoal": [
+    "Other raw reports and task result pages",
+    "18-screen owner acceptance and add-user hardware-cursor evidence limitation",
+    "Complete six-language/height/ASCII/RTL matrix",
+    "Real secondary and all topology/migration/update/backup matrices",
+    "Immediate deleted-user session disconnect",
+    "Native RTL, Windows amd64, mobile SSH",
+    "Online Actions translation generation",
+    "D2-07, D2-13 and formal OPS re-signoff"
+  ],
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

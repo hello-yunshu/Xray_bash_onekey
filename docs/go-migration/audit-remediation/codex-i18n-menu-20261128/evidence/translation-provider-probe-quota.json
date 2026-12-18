@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-11-28 12:54 UTC",
+  "scope": "one public static source sentence only; no catalog mutation",
+  "provider": "Google fallback via existing i18n/tools/translation_backend.py and deep-translator 1.11.4",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "source": "Restore from backup",
+  "dependencyInstall": {
+    "result": "success",
+    "version": "deep-translator 1.11.4",
+    "target": "/private/tmp/xray-goal-i18n-deps",
+    "projectDependenciesChanged": false
+  },
+  "providerProbe": {
+    "result": "failed",
+    "errorType": "ProviderError",
+    "kind": "quota",
+    "error": "Server Error: You made too many requests to the server. According to google, you are allowed to make 5 requests per second and up to 200k requests per day."
+  },
+  "providerConfiguration": {
+    "AI_API_KEY": "not configured",
+    "LIBRETRANSLATE_URL": "not configured",
+    "LIBRETRANSLATE_API_KEY": "not configured",
+    "TRANSLATION_PROVIDER_CHAIN": "not configured in environment; probe explicitly selected google"
+  },
+  "catalogChanged": false,
+  "conclusion": "The existing real Google fallback was reached, but returned a quota error. This is not a successful provider translation and did not update the catalog or cache."
+}

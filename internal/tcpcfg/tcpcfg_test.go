@@ -307,8 +307,8 @@ func TestApplyThenIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Apply: %v", err)
 	}
-	if !result.Changed || result.Noop {
-		t.Fatalf("first apply must change: %+v", result)
+	if !result.Changed || result.Noop || result.RecoveryUnverified {
+		t.Fatalf("first apply must be a verified change: %+v", result)
 	}
 	file := backend.files[managedPath(t, m)]
 	if file == nil {
@@ -379,8 +379,11 @@ func TestApplyRequiresRootOnRealRoot(t *testing.T) {
 func TestApplyReadOnlyFileLeavesKernelAlone(t *testing.T) {
 	m, backend := newFakeManager(t)
 	backend.failWrite[managedPath(t, m)] = os.ErrPermission
-	_, err := m.Apply(ProfileBBRFQ)
+	result, err := m.Apply(ProfileBBRFQ)
 	mustKind(t, err, store.KindPermission)
+	if result.RecoveryUnverified {
+		t.Fatalf("preflight file failure was mislabeled as partial recovery: %+v", result)
+	}
 	if backend.sysctl["net.core.default_qdisc"] != "fq_codel" || backend.sysctl["net.ipv4.tcp_congestion_control"] != "cubic" {
 		t.Fatal("read-only file failure must not touch runtime keys")
 	}
@@ -392,9 +395,12 @@ func TestApplyReadOnlyFileLeavesKernelAlone(t *testing.T) {
 func TestApplyPartialFailureRollsBack(t *testing.T) {
 	m, backend := newFakeManager(t)
 	backend.failSysctl["net.ipv4.tcp_congestion_control"] = 1
-	_, err := m.Apply(ProfileBBRFQ)
+	result, err := m.Apply(ProfileBBRFQ)
 	if err == nil {
 		t.Fatal("injected partial failure must be reported")
+	}
+	if result.RecoveryUnverified {
+		t.Fatalf("verified rollback was mislabeled as recovery unverified: %+v", result)
 	}
 	if backend.sysctl["net.core.default_qdisc"] != "fq_codel" {
 		t.Fatalf("qdisc was not restored: %v", backend.sysctl)
@@ -435,8 +441,8 @@ func TestRollbackRestoresKernelAndFile(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Rollback: %v", err)
 	}
-	if !result.Changed {
-		t.Fatalf("rollback must report a change: %+v", result)
+	if !result.Changed || result.RecoveryUnverified {
+		t.Fatalf("rollback must report a verified change: %+v", result)
 	}
 	if backend.sysctl["net.core.default_qdisc"] != "fq_codel" || backend.sysctl["net.ipv4.tcp_congestion_control"] != "cubic" {
 		t.Fatalf("runtime not restored: %v", backend.sysctl)
@@ -470,6 +476,95 @@ func TestRollbackRestoresExistingFileBytesAndOwner(t *testing.T) {
 	if restored.mode != 0o640 || restored.uid != 1000 || restored.gid != 1000 {
 		t.Fatalf("previous mode/owner were not restored: %+v", restored)
 	}
+}
+
+func TestRollbackFileRestoreFailureRequiresRecovery(t *testing.T) {
+	m, backend := newFakeManager(t)
+	original := "# Managed by Xray_bash_onekey (Go): idleleo tcp\nnet.core.default_qdisc = fq_codel\n"
+	backend.put(t, m, ManagedFileRel, original, 0o640, 1000, 1000)
+	if _, err := m.Apply(ProfileBBRFQ); err != nil {
+		t.Fatalf("Apply: %v", err)
+	}
+	// Fail only after the original file has been written, during the ownership
+	// restoration that follows. The journal must remain a recovery record.
+	backend.chownErr = os.ErrPermission
+	result, err := m.Rollback()
+	mustKind(t, err, store.KindPermission)
+	if !result.RecoveryUnverified {
+		t.Fatalf("post-journal restore failure did not mark recovery: %+v", result)
+	}
+	if _, ok := backend.files[statePath(t, m)]; !ok {
+		t.Fatal("journal was removed after incomplete rollback")
+	}
+}
+
+func TestRollbackRetryAfterFileRestoredAndRuntimeFailure(t *testing.T) {
+	m, backend := newFakeManager(t)
+	original := "# Managed by Xray_bash_onekey (Go): idleleo tcp\nnet.core.default_qdisc = fq_codel\n"
+	backend.put(t, m, ManagedFileRel, original, 0o640, 1000, 1000)
+	if _, err := m.Apply(ProfileBBRFQ); err != nil {
+		t.Fatalf("Apply: %v", err)
+	}
+	backend.failSysctl["net.ipv4.tcp_congestion_control"] = 2
+	first, err := m.Rollback()
+	if err == nil || !first.RecoveryUnverified {
+		t.Fatalf("first rollback should stop after file restore: result=%+v err=%v", first, err)
+	}
+	// The file is already original and must be recognized as an interrupted
+	// rollback, not as third-party drift. The next call retries runtime only.
+	second, err := m.Rollback()
+	if err != nil || !second.Changed || second.RecoveryUnverified {
+		t.Fatalf("rollback retry failed: result=%+v err=%v", second, err)
+	}
+	if backend.sysctl["net.ipv4.tcp_congestion_control"] != "cubic" {
+		t.Fatalf("runtime not restored on retry: %v", backend.sysctl)
+	}
+	if _, ok := backend.files[statePath(t, m)]; ok {
+		t.Fatal("journal must be removed after successful retry")
+	}
+}
+
+func TestRollbackRetryAfterJournalRemovalFailure(t *testing.T) {
+	m, backend := newFakeManager(t)
+	original := "# Managed by Xray_bash_onekey (Go): idleleo tcp\nnet.core.default_qdisc = fq_codel\n"
+	backend.put(t, m, ManagedFileRel, original, 0o640, 1000, 1000)
+	if _, err := m.Apply(ProfileBBRFQ); err != nil {
+		t.Fatalf("Apply: %v", err)
+	}
+	backend.removeErr = os.ErrPermission
+	first, err := m.Rollback()
+	if err == nil || !first.RecoveryUnverified {
+		t.Fatalf("journal removal failure must remain unverified: %+v err=%v", first, err)
+	}
+	backend.removeErr = nil
+	second, err := m.Rollback()
+	if err != nil || !second.Changed || second.RecoveryUnverified {
+		t.Fatalf("retry after journal cleanup failure failed: %+v err=%v", second, err)
+	}
+	if _, ok := backend.files[statePath(t, m)]; ok {
+		t.Fatal("journal still present after retry")
+	}
+}
+
+func TestRollbackRetryStillRefusesThirdPartyFileChange(t *testing.T) {
+	m, backend := newFakeManager(t)
+	original := "# Managed by Xray_bash_onekey (Go): idleleo tcp\nnet.core.default_qdisc = fq_codel\n"
+	backend.put(t, m, ManagedFileRel, original, 0o640, 1000, 1000)
+	if _, err := m.Apply(ProfileBBRFQ); err != nil {
+		t.Fatalf("Apply: %v", err)
+	}
+	stateRaw := backend.files[statePath(t, m)].data
+	var state State
+	if err := json.Unmarshal(stateRaw, &state); err != nil {
+		t.Fatal(err)
+	}
+	state.AppliedHash = "different-target-hash"
+	raw, _ := json.Marshal(state)
+	backend.files[statePath(t, m)].data = raw
+	// Make the current file equal neither target nor original.
+	backend.files[managedPath(t, m)].data = []byte("third-party edit\n")
+	_, err := m.Rollback()
+	mustKind(t, err, store.KindDrift)
 }
 
 func TestRollbackRefusesFileDrift(t *testing.T) {

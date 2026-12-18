@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
+  "workflow": "Go CLI catalog",
+  "runId": 46168611824,
+  "runUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46168611824",
+  "headCommit": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
+  "verifyJobId": 141051692115,
+  "verifyConclusion": "success",
+  "generationJobId": 141051692386,
+  "generationConclusion": "success",
+  "generationStartedAt": "2026-11-28T17:05:57Z",
+  "generationCompletedAt": "2026-11-28T17:18:28Z",
+  "artifactId": 15272657787,
+  "artifactName": "go-i18n-review-candidate",
+  "artifactBytes": 89427,
+  "artifactExpiresAt": "2027-02-26T17:05:31Z",
+  "candidateCatalogSha256": "9e2027f028511e3fd27377fb29e059a295c7eeb9e4cf3d5709583807e517d710",
+  "repositoryCatalogSha256": "1b846c7b375ba7f0fa6fa86bf7ada3813f0b120bcc9cfd5844318a423e7a0127",
+  "messageCount": 151,
+  "localeNonEmptyCounts": {
+    "zh": 151,
+    "en": 151,
+    "fr": 151,
+    "fa": 151,
+    "ru": 151,
+    "ko": 151
+  },
+  "reviewStatusCounts": {
+    "unreviewed": 151
+  },
+  "keysAddedSinceCommit": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
+  "addedKeys": [
+    "cert.clear.planChanged",
+    "menu.action.certCleanup",
+    "menu.certCleanup.done",
+    "menu.certCleanup.impact",
+    "menu.certCleanup.none",
+    "menu.certCleanup.plan",
+    "menu.certCleanup.removePath",
+    "menu.confirm.certCleanup"
+  ],
+  "existingKeysWithChangedTranslationCount": 142,
+  "candidateCheck": "python3 i18n/tools/translate_go.py --check --catalog <downloaded candidate>; rc=0",
+  "reviewFinding": "All 151 entries remain unreviewed. The Persian candidate for cert.clear.planChanged uses نظارت (supervise/monitor) where the source asks the operator to review the plan; keep this wording for human/native review. Candidate was not promoted into the repository catalog.",
+  "artifactPage": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46168611824#artifacts",
+  "archivedCandidatePath": "evidence/actions-candidates/go-i18n-review-candidate-46168611824/catalog.json",
+  "archivedCandidateSha256": "9e2027f028511e3fd27377fb29e059a295c7eeb9e4cf3d5709583807e517d710"
+}

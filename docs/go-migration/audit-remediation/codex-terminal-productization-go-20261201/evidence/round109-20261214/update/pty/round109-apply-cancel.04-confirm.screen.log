@@ -1,0 +1,17 @@
+ › [0m3
+[2J[H[1;36m  Apply a release update[0m
+
+[33m  A verified update is available.[0m
+[2m  Current version: 0.2.0-phase04 · latest version: 109.1.0-abcde[0m
+[32m  Release signature and asset digest verified. Nothing was installed.[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m
+[2J[H[0m  Fetch the configured release, verify its signature and asset digest, then replace the Go manager binary? Managed[0m
+[0m  Xray/Nginx configuration will not be changed; Xray client connectivity will not be verified.[0m
+[33m  Default is cancel. Choose 1 to continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action

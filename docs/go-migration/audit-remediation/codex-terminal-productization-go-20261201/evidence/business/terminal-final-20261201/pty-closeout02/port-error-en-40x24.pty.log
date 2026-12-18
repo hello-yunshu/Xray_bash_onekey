@@ -1,0 +1,87 @@
+[2J[H[1;36mIdleleo 0.2.0-phase04[0m
+
+[48;5;22;92m  Status: Installed            [0m
+[48;5;22;92m  Xray: active                 [0m
+[48;5;22;92m  Nginx: active                [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Public entry port: 1443      [0m
+[48;5;238;97m  Users: 2                     [0m
+[48;5;238;37m  Certificate: not applicable  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help  [0m
+[48;5;235;37m  L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  View node details
+[36m2[0m  Show connection and sharing details
+[36m3[0m  Inspect configuration summary
+[36m4[0m  Change public entry port
+
+[48;5;235;37m  0  Back   ·   ?  Help  [0m
+[48;5;235;37m  L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[48;5;238;97m  Enter the new public port (1–65535).  [0m
+[48;5;238;97m  Enter 0 to cancel.                    [0m
+
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  › [0m22
+[2J[H[1;36mChange public entry port[0m
+
+[48;5;238;37m  Public entry port: 1443              [0m
+[48;5;52;91m  Nothing was committed; the previous  [0m
+[48;5;52;91m  port remains in effect.              [0m
+[48;5;238;37m  Check the service status and logs,   [0m
+[48;5;238;37m  then retry; the previous port is     [0m
+[48;5;238;37m  still active.                        [0m
+
+[48;5;235;37m  0  Return to node management  [0m
+[48;5;235;37m  ?  Help  [0m
+[48;5;235;37m  L  Change language  [0m
+The command ended with exit code 1.
+
+0  Back
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  View node details
+[36m2[0m  Show connection and sharing details
+[36m3[0m  Inspect configuration summary
+[36m4[0m  Change public entry port
+
+[48;5;235;37m  0  Back   ·   ?  Help  [0m
+[48;5;235;37m  L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo 0.2.0-phase04[0m
+
+[48;5;22;92m  Status: Installed            [0m
+[48;5;22;92m  Xray: active                 [0m
+[48;5;22;92m  Nginx: active                [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Public entry port: 1443      [0m
+[48;5;238;97m  Users: 2                     [0m
+[48;5;238;37m  Certificate: not applicable  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help  [0m
+[48;5;235;37m  L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

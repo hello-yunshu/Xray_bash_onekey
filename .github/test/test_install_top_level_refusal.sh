@@ -93,7 +93,11 @@ grep -q 'Bash 不再执行配置变更/更新/重装（-u）' "$WORK/err.log" ||
 [[ ! -s "$CALLS" ]] ||
     fail "network/package/system command ran: $(tr '\n' ' ' <"$CALLS")"
 [[ "$before" == "$after" ]] || {
-    delta=$(diff <(printf '%s\n' "$before") <(printf '%s\n' "$after") | grep -E '^[<>]' | head -10)
+    # diff returns 1 for a difference; preserve the diagnostic under pipefail.
+    delta=$(
+        { diff <(printf '%s\n' "$before") <(printf '%s\n' "$after") || [[ $? -eq 1 ]]; } |
+            awk '/^[<>]/ && ++count <= 10'
+    )
     fail "system tree changed: ${delta//$'\n'/ }"
 }
 grep -q '^+ idleleo_go_refuse_bash_mutation' "$WORK/err.log" ||

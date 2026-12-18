@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 2,
+  "currentRound": 160,
+  "date": "2026-12-18",
+  "branch": "work/go-hardening-parity-20261119",
+  "productAndEvidenceHead": "product 4932a32bcdefaa1dc60e0a2af784b1b8fd2aceee (Round160 final product HEAD); the fourth-round VM re-run is bound to it in evidence/round160-20261218/vm/final-4932a32bc/, while the older logs remain bound to evidenceProductCommit 868e98d9c5d26f0cd45c71b5e27878400176883f",
+  "productCommit": "4932a32bcdefaa1dc60e0a2af784b1b8fd2aceee",
+  "evidenceProductCommit": "868e98d9c5d26f0cd45c71b5e27878400176883f",
+  "productHeadCandidateSha256": "dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc",
+  "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1 (-trimpath from evidenceProductCommit 868e98d9c, vcs.modified=false; recipe re-verified); final productHead 4932a32bc rebuilds to dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc (vcs.modified=false; log under evidence/round160-20261218/build/rebuild-4932a32bc.log) and that binary was run in the fourth-round QEMU TCG VM (evidence/round160-20261218/vm/final-4932a32bc/); previous 0c29a633f rebuilt to 106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c and 06cde6012 to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c (both logs committed); Xray 26.11.9 676eaf6",
+  "candidateSha256": "fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1",
+  "currentEvidenceCI": "4932a32bc: 32 checks = 30 success / 2 skipped / 0 failure",
+  "currentEvidenceCIAllSuccess": true,
+  "currentEvidenceCIResult": "4932a32bc green (final productHead; literal --inbound 0 restored, N-1..N-5 closed; N-6 completed in the docs-only 33f35ec33)",
+  "translationAutomation": "CANCELLED_BY_OWNER on 2026-12-18: Update Translations and its auto branch/PR flow are disabled; do not reopen, trigger or depend on i18n/auto-translations; translations are manual on demand and this is no longer a gate.",
+  "headNote": "Round149: scoped P0-A/P0-B/P1-A/P1-C evidence and read-only P1-B/P2-C indexing. Default dynamic output covers 108 synthetic-root CLI/PTY records; live business, full 18-screen owner acceptance and release remain open. Overall NO_GO_OPEN.",
+  "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
+  "previousRound112CI": "evidence/round112-20261214/ci-dd591c3f9.json",
+  "round77FinalProductCommit": "3857edf02",
+  "round77InitialResultIteration": "15f9149e2",
+  "round76FinalProductCommit": "97fa1913f",
+  "round76InitialProductIteration": "8566f0645",
+  "round76EvidenceFixCommit": "aa9ba72ca",
+  "round74CIFixCommit": "b05faef2f9db9ba8b3220518f2caba5be3b288f8",
+  "round74MenuCommit": "7f7d39eef317de58be27de1f6a8bb47c01eb15c5",
+  "round72ProductCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
+  "round72FixCommit": "998ddaf85225dc9d59e1bdbf087d30705376df57",
+  "gofmtCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
+  "i18nFixCommit": "8537cc8a62483206f52496283c1066513785a93b",
+  "evidenceHeadBeforeRound67Ledger": "af9b82d87",
+  "evidenceHeadBeforeRound68Ledger": "ed8c81673",
+  "candidateBaseCommit": "7f7d39eef",
+  "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
+  "catalogMessages": 1564,
+  "candidateSha256Round107b": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+  "candidateSha256Round107c": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
+  "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
+  "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
+  "currentEvidence": "evidence/round160-20261218/",
+  "currentReport160": "report-cloud-round160-20261218.md",
+  "round160Fixes": [
+    "config edit with api inbound",
+    "--keep-config front port",
+    "Freedom finalRules",
+    "stats zero"
+  ],
+  "currentChecksums": null,
+  "currentBinaryChecksums": "evidence/round149-20261217/gates/binaries.sha256",
+  "currentChecksumsNote": "Rounds 149-153 have per-record artifact hashes and a binary checksum file, not a whole-evidence-tree SHA256SUMS manifest; VM image SHA512 is in evidence/round153-20261218/vm/image-verify.txt.",
+  "currentReport": "report-cloud-round160-20261218.md",
+  "acceptanceReport": "acceptance-report-round65-20261212.md",
+  "currentCoverage": "menu-coverage-round149.json",
+  "currentScreenMatrix": "evidence/round146-20261216/canonical-grid-check.json",
+  "designScreenCoverage": "design-screen-matrix-round133.json",
+  "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
+  "candidateSha256Round84": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
+  "productCommitRound83": "de8ba550bf61632b197767841cb242e811a6f44f",
+  "candidateSha256Round83": "d9792fcf3dfdabb1653ebc850038bd20e3a342b93ab475a6f6435437a9e573ed",
+  "round59Evidence": "evidence/round59-20261212/evidence-index.json",
+  "round59Report": "report-round59-20261212.md",
+  "round60Evidence": "evidence/round60-20261212/evidence-index.json",
+  "round60Report": "report-round60-20261212.md",
+  "round61Evidence": "evidence/round61-20261212/evidence-index.json",
+  "round61Report": "report-round61-20261212.md",
+  "round62Evidence": "evidence/round62-20261212/evidence-index.json",
+  "round62Report": "report-round62-20261212.md",
+  "round55Report": "report-round55-20261212.md",
+  "round56Report": "report-round56-20261212.md",
+  "round54Report": "report-round54-20261212.md",
+  "round51Evidence": "evidence/round51-20261212/evidence-index.json",
+  "round51Report": "report-round51-20261212.md",
+  "round52Evidence": "evidence/round52-20261212/evidence-index.json",
+  "round52Report": "report-round52-20261212.md",
+  "round50Evidence": "evidence/round50-20261212/evidence-index.json",
+  "round50Report": "report-round50-20261212.md",
+  "round49Evidence": "evidence/round49-20261212/evidence-index.json",
+  "round49Report": "report-round49-20261212.md",
+  "round48Report": "report-round48-20261212.md",
+  "round47Report": "report-round47-20261212.md",
+  "round46Report": "report-round46-20261212.md",
+  "round44Evidence": "evidence/round44-20261212/evidence-index.json",
+  "round44Report": "report-round44-20261212.md",
+  "round43Report": "report-round43-20261212.md",
+  "round42Report": "report-round42-20261212.md",
+  "round41Report": "report-round41-20261212.md",
+  "round40Evidence": "evidence/round40-20261212/evidence-index.json",
+  "round39Report": "report-round39-20261212.md",
+  "round38Report": "report-round38-20261212.md",
+  "round37Evidence": "evidence/round37-20261212/evidence-index.json",
+  "round36Evidence": "evidence/round36-20261211/",
+  "round35Evidence": "evidence/round35-20261211/evidence-index.json",
+  "agentHandoffs": "Round149 main Agent integrated scoped evidence and indexes. Independent semantic Agent 0808be50-9f44-4c26-a0d2-490d6ddb9736 returned two low-severity translation findings and passed the follow-up after 8c36c7794; no owner or OPS approval was granted.",
+  "ciForCurrentHead": "Round160: 8e10f4a16 (2 failure + 1 cancelled), 59a9ac2cc (stage-parity GAP), 78eb9d5b0 (F21), 72c277c9b (32 checks = 30/2/0 green), 4c2e9425a (1 failure, F08 changed=[port]), 2d759711b (no CI run), e565440a (1 failure, same F08), 868e98d9c (no CI run, covered by bbebf51aa), bbebf51aa/18dbd19c4/1089175ec (32 checks = 30 success / 2 skipped / 0 failure), 06cde6012 (no own run, covered by 71ad62c3b), 71ad62c3b (32 checks = 30/2/0), 71297f458 (32 checks = 30 success / 1 skipped / 1 cancelled), 0c29a633f (32 checks = 30/2/0, superseded item-7 semantics), 2a9f2d0fc (32 checks = 30/2/0, docs-only), 4932a32bc (32 checks = 30/2/0, final productHead), 33f35ec33 (32 checks = 30/2/0, docs-only record).",
+  "overall": "GOAL_NO_GO_OPEN",
+  "newlyClosedCoreEvidence": [
+    "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
+    "Round60: 24 advanced-UUID/remove-result screens across six languages at 80/40, real add/remove and exact config restoration",
+    "Round61: committed user result now says verification incomplete and uses warning tone; representative ASCII/height matrices",
+    "Round62: NO_COLOR retains screen clearing; four before/after result flows prove removal of previous-page residue",
+    "Add-user advanced custom UUID with staged confirmation and real commit/removal",
+    "Real multi-user selection and remove preview/result at zh 80x24",
+    "Direct Reality result-ok six languages at 80x24 and 40x24, 24 transcripts including returns",
+    "Independent new-port REAL_CLIENT_PASS at 18445 and exact config restoration to 8443",
+    "result-error six languages at 40/80/120 columns; 15 r50d captures plus three Round49 40-column carryovers"
+  ],
+  "openRequirements": [
+    "Round100 proves only the healthy installed home matrix. Other 14 design screens at current SHA, home fault/relay/new/legacy variants, 40-row/NO_COLOR/ASCII and owner visual acceptance remain open.",
+    "Round99 improves only home density. Latest-SHA 18-screen recapture, six-language real home PTY, owner acceptance and full visual review remain open; f38a113fe Rill timeout requires final-CI reconciliation.",
+    "Round98 covers traffic/speedtest only. Latest-SHA 18-screen recapture/owner acceptance, speedtest six-language PTY, other raw reports, Xray client throughput, StatsService-enabled node verification and all pre-existing topology/session/native-terminal/OPS gaps remain open.",
+    "Round81 adds direct user workspace, clearer removal preview, single result prompt/cancel return, 36/36 six-language home layout checks and 12/12 zero-write removal cancels. Final uniform 18-screen visual/owner acceptance remains open; see design-screen-matrix-round81.json.",
+    "Round81 real port ok/error/partial evidence is captured on r81d or explicitly intermediate r81a-era logs; secure secondary join, all topologies, native RTL/Windows/mobile and other task pages remain open.",
+    "Network/user/port result pagination now has real 40x12 PTY evidence, but 40x24/six-language matrices and other maintenance/log/advanced reports remain open.",
+    "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
+    "Complete six-language result matrices for ASCII/NO_COLOR/alternate heights and native RTL; Round61/62 cover representative flows only, and three error 40-column legacy-SHA carryovers remain",
+    "Nginx/TLS external-versus-internal dual-port preview and real topology evidence",
+    "Immediate deleted-user live-session disconnect remains unproven; Round63 observed delayed exit 18 about 39s after COMMITTED and separately reconfirmed new-connection rejection, but lacks pre-delete growth and kernel FIN/RST timing across transports",
+    "Sentence-level localization for healthy-node, write-operation and active-transaction dynamic messages remains open; Round149 covers only the default read-only synthetic-root subset and preserves fixed CLI safety errors/raw diagnostics by contract",
+    "Real online Actions translation generation",
+    "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
+    "D2-07 scheduled Xray/Nginx component-update handoff",
+    "D2-13 trusted forward component update and Bash/Go comparison",
+    "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
+  ],
+  "history": [
+    {
+      "round": 122,
+      "evidence": "evidence/round122-20261215/",
+      "coverage": "menu-coverage-round122.json",
+      "productCommit": "8b3505c42",
+      "ci": "evidence/round122-20261215/ci/runs-8b3505c42.json",
+      "note": "18/18 same candidate; 48/48 task locales; 8/8 CI; Goal remains NO_GO."
+    },
+    {
+      "round": 120,
+      "evidence": "evidence/round120-20261215/",
+      "coverage": "menu-coverage-round120.json",
+      "productCommit": "00931593c",
+      "ci": "evidence/round120-20261215/ci-00931593c.json",
+      "note": "8/8 CI."
+    },
+    {
+      "round": 119,
+      "evidence": "evidence/round119-20261215/",
+      "coverage": "menu-coverage-round119.json",
+      "productCommit": "efeec0661",
+      "ci": "evidence/round119-20261215/ci-efeec0661.json",
+      "note": "Result pager nav footer and status language rebuild; 8/8 CI. Clean PTY exit not proven for Round119 collector."
+    },
+    {
+      "round": 118,
+      "evidence": "evidence/round118-20261215/",
+      "coverage": "menu-coverage-round118.json",
+      "productCommit": "244ec6cd8",
+      "ci": "evidence/round118-20261215/ci-3dcb6a35c.json",
+      "note": "two stable component preflight explanations; evidence head 8/8 CI."
+    },
+    {
+      "round": 117,
+      "evidence": "evidence/round117-20261215/",
+      "coverage": "menu-coverage-round117.json",
+      "productCommit": "0e8f444ab"
+    },
+    {
+      "round": 116,
+      "evidence": "evidence/round116-20261215/",
+      "coverage": "menu-coverage-round116.json",
+      "productCommit": "8701de07b",
+      "note": "Real exported Reality URI public data plane pass; loopback timeout; QR payload hash match."
+    },
+    {
+      "round": 115,
+      "evidence": "evidence/round115-20261214/",
+      "report": "report-round115-20261214.md",
+      "coverage": "menu-coverage-round115.json",
+      "productCommit": "8701de07b",
+      "note": "Nginx thread children, ASCII session language, user result details, friendly node labels, maintenance parent and dynamic i18n; 10 PTY and four scoped visual CLOSED; 8/8 CI."
+    },
+    {
+      "round": 114,
+      "evidence": "evidence/round114-20261214/",
+      "report": "report-round114-20261214.md",
+      "coverage": "menu-coverage-round114.json",
+      "screenMatrix": "design-screen-matrix-round114.json",
+      "productCommit": "65235b127",
+      "note": "18 real screens and six-language five-family matrix; d45025996 parity failure later addressed in Round115; no owner acceptance."
+    },
+    {
+      "round": 113,
+      "evidence": "evidence/round113-20261214/",
+      "report": "report-round113-20261214.md",
+      "coverage": "menu-coverage-round113.json",
+      "productCommit": "caea579b3",
+      "note": "Interaction/failure/i18n fixes and Round112 provenance corrections; scoped independent review closed."
+    },
+    {
+      "round": 112,
+      "evidence": "evidence/round112-20261214/",
+      "report": "report-round112-20261214.md",
+      "coverage": "menu-coverage-round112.json",
+      "screenMatrix": "design-screen-matrix-round112.json",
+      "productCommit": "ba7ebcae8",
+      "note": "18 real contract-screen captures; users provenance and public hashes corrected in Round113; no owner acceptance."
+    },
+    {
+      "round": 111,
+      "evidence": "evidence/round111-20261214/",
+      "report": "report-round111-20261214.md",
+      "coverage": "menu-coverage-round111.json",
+      "productCommit": "eef73adba",
+      "note": "Six-language task matrices, add/share and backup verify loops, host validation, long-name pagination and single prompt."
+    },
+    {
+      "round": 110,
+      "evidence": "evidence/round110-20261214/",
+      "report": "report-round110-20261214.md",
+      "coverage": "menu-coverage-round110.json",
+      "productCommit": "d26dd4132",
+      "note": "Wide home fact columns and share-host session memory. Superseded as current pointer by Round111; remains historical evidence."
+    },
+    {
+      "round": 109,
+      "evidence": "evidence/round109-20261214/",
+      "report": "report-round109-20261214.md",
+      "coverage": "menu-coverage-round109.json",
+      "productCommit": "69e2f86eb",
+      "note": "Round109 six-language error/cancel matrices, controlled update evidence and pagination. Superseded as current pointer by Round111; remains historical evidence."
+    },
+    {
+      "round": 107,
+      "evidence": "evidence/round107-20261214/",
+      "report": "report-round107-20261214.md",
+      "coverage": "menu-coverage-round107.json",
+      "screenMatrix": "design-screen-matrix-round107.json",
+      "productCommit": "21d790129",
+      "note": "18/18 captured; 17 r107b + r107c error page; structural fixes and real transaction recovery; no owner acceptance."
+    },
+    {
+      "round": 106,
+      "evidence": "evidence/round106-20261214/",
+      "report": "report-round106-20261214.md",
+      "note": "r106a real port ok/error/partial runs; superseded by r107 unified evidence for current UI."
+    },
+    {
+      "round": 105,
+      "superseded": true,
+      "supersessionReason": "PTY executed old r81e; r104c hash did not identify the actual process",
+      "evidence": "evidence/round105-20261214/",
+      "report": "report-round105-20261214.md",
+      "screenMatrix": "design-screen-matrix-round105.json",
+      "productCommit": "38d6d2a47",
+      "note": "14/18 latest-candidate screens recaptured; 4 port/partial screens open; no owner acceptance."
+    },
+    {
+      "round": 104,
+      "evidence": "evidence/round104-20261214/",
+      "report": "report-round104-20261214.md",
+      "coverage": "menu-coverage-round104.json",
+      "productCommit": "38d6d2a47",
+      "note": "Certificate cleanup paginated preview, retention groups, plan-hash/result verification and real cancel/apply PTY; no overall Goal approval."
+    },
+    {
+      "round": 103,
+      "evidence": "evidence/round103-20261214/",
+      "report": "report-round103-20261214.md",
+      "coverage": "menu-coverage-round103.json",
+      "productCommit": "5d16a8d4c",
+      "note": "S/C/main share unified; QR size/failure/ASCII fallbacks; r103h PTY+zbar; no phone/client/six-language or Goal approval."
+    },
+    {
+      "round": 102,
+      "evidence": "evidence/round102-20261214/",
+      "report": "report-round102-20261214.md",
+      "coverage": "menu-coverage-round102.json",
+      "productCommit": "342cb7767",
+      "note": "Three real 40-column ASCII/NO_COLOR/dumb home PTY cases; physical terminal/Windows/mobile/RTL remain open."
+    },
+    {
+      "round": 100,
+      "evidence": "evidence/round100-20261214/",
+      "report": "report-round100-20261214.md",
+      "coverage": "menu-coverage-round100.json",
+      "productCommit": "342cb7767",
+      "note": "18/18 real home PTY across six languages and 40/80/120; width/height/exit checks. Other design screens and owner acceptance open."
+    },
+    {
+      "round": 99,
+      "evidence": "evidence/round99-20261214/",
+      "report": "report-round99-20261214.md",
+      "coverage": "menu-coverage-round99.json",
+      "productCommit": "342cb7767",
+      "note": "Compact home facts and real-page six-language width/height tests; zh r34 80/40 PTY; no full 18-screen/owner acceptance. Goal open."
+    },
+    {
+      "round": 98,
+      "evidence": "evidence/round98-20261214/",
+      "report": "report-round98-20261214.md",
+      "coverage": "menu-coverage-round98.json",
+      "productCommit": "3cac98709",
+      "note": "Structured traffic and host-speedtest results, six-language real traffic PTY, real Xray/r34 failure/Cloudflare success; no client throughput, StatsService mutation or Goal approval."
+    },
+    {
+      "round": 97,
+      "evidence": "evidence/round97-20261214/",
+      "report": "report-round97-20261214.md",
+      "coverage": "menu-coverage-round97.json",
+      "productCommit": "1b5ed87f5",
+      "note": "Typed uninstall results, incomplete-cleanup warnings and core error visibility; six-language sandbox uninstall E2E and real-core PTY; no production-node uninstall. Goal open."
+    },
+    {
+      "round": 96,
+      "evidence": "evidence/round96-20261214/",
+      "report": "report-round96-20261214.md",
+      "coverage": "menu-coverage-round96.json",
+      "productCommit": "686c10f9a",
+      "note": "Fail2ban mutation summaries, report validation, path/raw hiding, core written/preserved truthfulness, and actual uninstall route registration. Real confirm/cancel only; no real uninstall. Goal remains open."
+    },
+    {
+      "round": 95,
+      "evidence": "evidence/round95-20261213/",
+      "report": "report-round95-20261213.md",
+      "coverage": "menu-coverage-round95.json",
+      "productCommit": "082f6794c",
+      "note": "Structured TCP plan/apply/rollback/result pages; real English menu-task PTY and ephemeral-host CLI/core apply/rollback; six-language unsupported-kernel read-only PTY; retry/recovery fixes. Full home-to-write navigation, real fault matrix, data plane and Goal remain open."
+    },
+    {
+      "round": 94,
+      "evidence": "evidence/round94-20261213/",
+      "report": "report-round94-20261213.md",
+      "coverage": "menu-coverage-round94.json",
+      "productCommit": "16254ea3e",
+      "note": "Removed unreachable legacy change-port validator/service prompts; public-port and advanced CLI retained. Static review NONE for diff/reachability only; clean PTY exit and full cancellation E2E NOT_PROVEN; Goal remains NO_GO_OPEN."
+    },
+    {
+      "round": 93,
+      "evidence": "evidence/round93-20261213/",
+      "report": "report-round93-20261213.md",
+      "coverage": "menu-coverage-round93.json",
+      "productCommit": "a04645837",
+      "note": "Stage-specific port failure guidance and recovery/reserved/busy precedence; labeled component PTY only, no new real network fault injection."
+    },
+    {
+      "round": 92,
+      "evidence": "evidence/round92-20261213/",
+      "report": "report-round92-20261213.md",
+      "coverage": "menu-coverage-round92.json",
+      "productCommit": "f38c850bc",
+      "note": "Object actions revealed after user selection; uppercase shortcut regression fixed; real single and disposable multi-user PTY; mutations open."
+    },
+    {
+      "round": 91,
+      "evidence": "evidence/round91-20261213/",
+      "report": "report-round91-20261213.md",
+      "coverage": "menu-coverage-round91.json",
+      "productCommit": "3a6c892eb",
+      "note": "Structured Guard status and core truthfulness fixes; six-language real N/A PTY; active/drift/decoy and mutations open."
+    },
+    {
+      "round": 90,
+      "evidence": "evidence/round90-20261213/",
+      "report": "report-round90-20261213.md",
+      "coverage": "menu-coverage-round90.json",
+      "productCommit": "b6312dd97",
+      "note": "Structured Fail2ban status with strict complete counts and bounded failure page; six-language seven-layout real PTY; active jails and mutations open."
+    },
+    {
+      "round": 89,
+      "evidence": "evidence/round89-20261213/",
+      "report": "report-round89-20261213.md",
+      "coverage": "menu-coverage-round89.json",
+      "productCommit": "761025762",
+      "note": "Read-only blocking status separated from mutation result; real unconfigured PTY; apply/drift/data-plane open."
+    },
+    {
+      "round": 86,
+      "evidence": "evidence/round86-20261213/",
+      "report": "report-round86-20261213.md",
+      "coverage": "menu-coverage-round86.json",
+      "productCommit": "b4a8b6377",
+      "note": "Structured firewall status; real unconfigured PTY; real iptables managed rules open."
+    },
+    {
+      "round": 87,
+      "evidence": "evidence/round87-20261213/",
+      "report": "report-round87-20261213.md",
+      "coverage": "menu-coverage-round87.json",
+      "productCommit": "d7d1b729d",
+      "note": "Structured TCP status; real cubic/unknown-qdisc PTY; apply/rollback open."
+    },
+    {
+      "round": 88,
+      "evidence": "evidence/round88-20261213/",
+      "report": "report-round88-20261213.md",
+      "coverage": "menu-coverage-round88.json",
+      "productCommit": "6629c8a67",
+      "note": "Structured Rill status; real absent PTY; active/stale open."
+    },
+    {
+      "round": 85,
+      "evidence": "evidence/round85-20261213/",
+      "report": "report-round85-20261213.md",
+      "coverage": "menu-coverage-round85.json",
+      "productCommit": "63a03ab5a",
+      "note": "Structured six-language legacy audit; seven real PTY flows; independent static review fixes; overall remains NO_GO_OPEN."
+    },
+    {
+      "round": 84,
+      "evidence": "evidence/round84-20261213/",
+      "note": "Structured repair dry-run preview, localized categories, explicit confirmation and result; real core sandbox cancel/confirm mode evidence and zh/en real PTY. Overall NO_GO for other reports, all-locale live PTY, owner visual acceptance, secondary/topology/native terminals/OPS."
+    },
+    {
+      "round": 83,
+      "evidence": "evidence/round83-20261213/",
+      "note": "Structured node overview and config-preservation details for 1->1/1->3; real before/after PTY on Reality and TLS+WS+Nginx, 40x24 and 80x24, six-language unit/layout tests and full Go gates. Overall NO_GO for other task pages, all-locale live PTY, owner visual acceptance, secondary/topology/native terminals/OPS."
+    },
+    {
+      "round": 82,
+      "evidence": "evidence/round82-20261213/",
+      "note": "Structured status --json menu page with six-language stable warnings and details; three real PTY flows and full Go gates. Round81 host-path metadata sanitized. Overall NO_GO for remaining task pages, owner visual acceptance, secondary/topology/native terminals/OPS."
+    },
+    {
+      "round": 81,
+      "evidence": "evidence/round81-20261213/",
+      "note": "Direct users 2->object workspace; removal preview hierarchy/default labels; duplicate prompt and nested cancel wait fixed. 1150 catalog, full Go gates, 131-source clean scan, d801c2e3c 8/8 CI. 36/36 home matrix and 12/12 removal cancels; real port results. Overall NO_GO pending final 18-screen/owner and broader external requirements."
+    },
+    {
+      "round": 80,
+      "evidence": "evidence/round80-20261213/",
+      "note": "Real six-language fresh primary installs; install/network/user/port pager PTY (40x24 and 40x12), cancellation, warnings; initial backend write verified with unreachable documentation address; REAL_CLIENT_PASS public HTTP origin. 1148 catalog, full gates and CI. Overall NO_GO: compatible secondary identity/dataplane, 18-screen owner review, broader topology/OPS remain."
+    },
+    {
+      "round": 79,
+      "evidence": "evidence/round79-20261213/",
+      "note": "Real primary menu install succeeds in disposable container: services active/enabled, metadata matches, drift empty, listeners and reality upstream verified. Client HTTP probe to loopback origin times out and is not claimed as data-plane pass; success result frame missing because PTY harness detached early. Overall NO_GO."
+    },
+    {
+      "round": 78,
+      "evidence": "evidence/round78-20261213/",
+      "note": "Primary reality-balance install type added to I->3; core generates UUID/reality keys/shortId; optional initial backend and explicit no-auto-join boundary. Full Go gates, 1137 catalog, clean-source scan, parameter/cancel tests and real preview/cancel pass. Confirmed fresh primary install E2E and secondary join remain open."
+    },
+    {
+      "round": 77,
+      "evidence": "evidence/round77-20261213/",
+      "note": "Network result pages gain task breadcrumb, separate heading/exit code/reason/next step and one return prompt; six-language tests and real zh/en PTY pass. Real r77c ws add/remove restores fragment/config exactly; explicit confirmation argument positions and success next step fixed in 3857edf02. 1132 catalog and full Go gates. Not full 18-screen visual acceptance or new-backend data-plane proof."
+    },
+    {
+      "round": 76,
+      "evidence": "evidence/round76-20261213/",
+      "note": "aa9ba72ca fixes Round75 PTY classification and passes eight CI runs; 12 stable balance errors localized in six languages (1125 catalog). Initial 8566f0645 passed CI, then independent review found numeric-host/%q defects; 97fa1913f fixes them, r76b passes full Go gates and six-language real preflight PTY without writes; 97fa1913f has eight visible CI successes. First-deployment wizard, visual/owner and native RTL remain tracked."
+    },
+    {
+      "round": 75,
+      "evidence": "evidence/round75-20261213/",
+      "note": "Two stable balance warnings localized in six languages; unknown diagnostics preserved; 1113 catalog; 83d4872bf eight CI success; PTY harness did not reach add and is not counted."
+    },
+    {
+      "round": 74,
+      "evidence": "evidence/round74-20261212/",
+      "note": "Six-language config-edit invalid/cancel matrix and zero writes; SNI no-change; balance unsupported transport fields hidden; full Go gates and 1111 catalog pass."
+    },
+    {
+      "round": 73,
+      "evidence": "evidence/round73-20261212/",
+      "note": "Windows OpenSSH/ConPTY to WSL four home captures; native windows/amd64 build blocked by existing Flock/Stat_t code; 48a28068e eight CI success; overall NO_GO."
+    },
+    {
+      "round": 72,
+      "evidence": "evidence/round72-20261212/",
+      "note": "Real two-container reality-balance E2E and menu remove/readd pass; Nginx same-build include repair, deferred activation and pre-repair journal restoration; visual 7 PASS/4 PARTIAL/7 NOT_VIEWED."
+    },
+    {
+      "round": 71,
+      "evidence": "evidence/round71-20261212/",
+      "note": "Reality menu add and managed-primary rejection; real Nginx stream two-plain-TCP-backend round-robin/SNI isolation only; incomplete menu remove confirmation not claimed."
+    },
+    {
+      "round": 70,
+      "evidence": "evidence/round70-20261212/",
+      "note": "Persian evidence image CLOSED after RTL bbox fix; real TLS/WS balance add/remove and loopback removal fix pass; reality-balance two-backend and native RTL remain open."
+    },
+    {
+      "round": 69,
+      "evidence": "evidence/round69-20261212/",
+      "note": "Five targeted visual items closed; remove-preview not independently viewed; 6 r69 plus 12 retained screens; f8eb96449 eight CI success; overall NO_GO."
+    },
+    {
+      "round": 68,
+      "evidence": "evidence/round68-20261212/",
+      "note": "Uniform r65 18-screen recapture/reuse and 36 six-language frames; real port/user state restored; EOF/SIGINT/non-TTY and TLS/WS balance-list evidence. Visual owner acceptance and full goal remain open."
+    },
+    {
+      "round": 67,
+      "evidence": "evidence/round67-20261212/",
+      "note": "Evidence glyph/add-user/home-relay corrections verified; 2347 checksum entries OK; af9b82d87 Test Install failed on Microsoft apt 403; no product code change."
+    },
+    {
+      "round": 66,
+      "evidence": "evidence/round66-20261212/",
+      "note": "Real relay install/edit/restore and client forwarding 8/8; balance core tests only; full two-backend E2E open."
+    },
+    {
+      "round": 65,
+      "evidence": "evidence/round65-20261212/",
+      "note": "Long localized titles wrap at 40 columns; 18/18 add/remove/UUID width tests and full Go gates pass."
+    },
+    {
+      "round": 64,
+      "evidence": "evidence/round64-20261212/",
+      "note": "One real none/ws backup create/verify/dry-run/restore pass; marker removed, config exact, Xray active; failure paths and other topologies open."
+    },
+    {
+      "round": 63,
+      "evidence": "evidence/round63-20261212/",
+      "note": "PARTIAL: long request exit 18 about 39s after COMMITTED; old-UUID new connection empty reply; immediate forced disconnect not proven."
+    },
+    {
+      "round": 62,
+      "evidence": "evidence/round62-20261212/",
+      "note": "NO_COLOR retains screen control; four representative before/after result flows pass."
+    },
+    {
+      "round": 61,
+      "evidence": "evidence/round61-20261212/",
+      "note": "Committed user result qualified as verification incomplete; representative ASCII/height and real port matrices; NO_COLOR superseded by r62."
+    },
+    {
+      "round": 60,
+      "evidence": "evidence/round60-20261212/",
+      "note": "24 advanced-UUID/remove-result screens at six languages x 80/40, real add/remove and exact restoration."
+    },
+    {
+      "round": 59,
+      "evidence": "evidence/round59-20261212/",
+      "note": "66 real PTY frames for six-language home/maintenance/language and user flows."
+    },
+    {
+      "round": 57,
+      "evidence": "evidence/round57-20261212/",
+      "note": "All 18 IDs bound to real evidence; core screens recaptured on r56b, final owner/signoff still open."
+    },
+    {
+      "round": 56,
+      "evidence": "evidence/round56-20261212/",
+      "note": "TLS certificate pinning compatibility and REAL_CLIENT_PASS; a525eed22 seven CI workflows success."
+    },
+    {
+      "round": 55,
+      "evidence": "evidence/round55-20261212/",
+      "note": "Real Nginx/TLS 443 to 8443 with Xray loopback 10000."
+    },
+    {
+      "round": 54,
+      "evidence": "evidence/round54-20261212/",
+      "note": "Staged UUID state and deletion-specific result guidance."
+    },
+    {
+      "round": 52,
+      "evidence": "evidence/round52-20261212/",
+      "note": "result-error six languages at 40/80/120; 15 r50d + three Round49 carryovers."
+    },
+    {
+      "round": 51,
+      "evidence": "evidence/round51-20261212/",
+      "note": "result-ok 24 real transcripts and new-port client pass; seven CI workflows success."
+    },
+    {
+      "round": 50,
+      "evidence": "evidence/round50-20261212/",
+      "note": "Advanced UUID and user-management evidence; candidate 2396cc89."
+    },
+    {
+      "round": 49,
+      "evidence": "evidence/round49-20261212/",
+      "note": "result-error six-language 80x24 and en/zh/fr 40x24."
+    },
+    {
+      "round": 48,
+      "evidence": "evidence/round48-20261212/",
+      "note": "result-partial six-language 120x24."
+    },
+    {
+      "round": 47,
+      "evidence": "evidence/round47-20261212/",
+      "note": "Home/language/maintenance/cancel/legacy/relay."
+    },
+    {
+      "round": 46,
+      "evidence": "evidence/round46-20261212/",
+      "note": "Compact 40-column public-port result layout."
+    },
+    {
+      "round": 44,
+      "evidence": "evidence/round44-20261212/",
+      "note": "none/ws result-partial core zh/en 80x24."
+    },
+    {
+      "round": 43,
+      "evidence": "evidence/round43-20261212/",
+      "note": "Real Reality probe failure and verified rollback."
+    },
+    {
+      "round": 42,
+      "evidence": "evidence/round42-20261212/",
+      "note": "r40-preview actually removed; old-session disconnect not proven."
+    },
+    {
+      "round": 41,
+      "evidence": "evidence/round41-20261212/",
+      "note": "Port preflight fix and six-language preflight page."
+    },
+    {
+      "round": 40,
+      "evidence": "evidence/round40-20261212/",
+      "note": "Real user add/cancel and 443 to 8443 migration."
+    },
+    {
+      "round": 39,
+      "evidence": "evidence/round39-20261212/",
+      "note": "Structured ops pages."
+    },
+    {
+      "round": 38,
+      "evidence": "evidence/round38-20261212/",
+      "note": "Structured inbound stats."
+    },
+    {
+      "round": 37,
+      "evidence": "evidence/round37-20261212/",
+      "note": "Log snapshot/follow."
+    }
+  ],
+  "previousCiEvidence": "evidence/round43-20261212/ci-runs.json",
+  "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
+  "round66Evidence": "evidence/round66-20261212/evidence-index.json",
+  "round66Report": "report-round66-20261212.md",
+  "currentMenuCoverage": "menu-coverage-round149.json",
+  "round79Report": "report-round79-20261213.md",
+  "round78Report": "report-round78-20261213.md",
+  "round77Report": "report-round77-20261213.md",
+  "round76Report": "report-round76-20261213.md",
+  "round75Report": "report-round75-20261213.md",
+  "round74Report": "report-round74-20261212.md",
+  "round73Report": "report-round73-20261212.md",
+  "round72Report": "report-round72-20261212.md",
+  "round71Report": "report-round71-20261212.md",
+  "round70Report": "report-round70-20261212.md",
+  "visualReviewRound72": "visual-review-round72.json: 18/18 key-region visual inspection, 7 PASS / 11 PARTIAL / 0 FAIL; full-frame and owner acceptance open",
+  "round73Ci": "evidence/round73-20261212/gates/ci-48a28068e.json: eight visible runs success for evidence head 48a28068e",
+  "visualReviewRound67": "visual-review-round67.json",
+  "visualReviewRound69": "visual-review-round69.json",
+  "finalVisualReviewRound69": "visual-review-round69-final.json: 9 PASS / 1 FAIL language / 8 NOT_VIEWED; not ready for owner final visual acceptance",
+  "round69Report": "report-round69-20261212.md",
+  "round68Report": "report-round68-20261212.md",
+  "round68Ci": "evidence/round68-20261212/ci-ed8c81673.json: eight visible runs success for ed8c81673",
+  "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open.",
+  "round80InitialProductCommit": "ca0051ed5",
+  "round80FooterFixCommit": "073ae16d9",
+  "round80PagingFixCommit": "7fe4bcf34",
+  "round80PortNoticeFixCommit": "0458f447f",
+  "round80PortCandidateSha256": "18fc31d7101c52202be6b7d977b2162f42640acbe06ac9d05fb61dfc7d03d8da",
+  "visualReview": "visual-review-round81.json",
+  "round81Visual": {
+    "artifacts": 18,
+    "promptPass": 18,
+    "independentQaPass": 17,
+    "addUser": "FAIL only for static hardware cursor not drawn by evidence renderer; prompt glyph present and PTY input verified",
+    "ownerAcceptance": "NOT_GRANTED"
+  },
+  "productCommitRound85": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
+  "candidateSha256Round85": "8dcf778279836b26816a127cc4a69170968847b32947475f3b0dada0fe407308",
+  "productCommitRound88": "6629c8a671314b4e8427756aefe6a5050a9d04f7",
+  "candidateSha256Round88": "267d0c530baa6be3dfbe4a08fbbe10c415894bc4152045f2dd1cba90183e71a6",
+  "productCommitRound89": "761025762dd6baa49a2d47c431b2aede6decba2f",
+  "candidateSha256Round89": "1598cd3a4379f27294740f3cb4172611bb2e96ce4c33b028e06850ecb3a6d006",
+  "candidateSha256Round95": "ce03115cfc126bde2f45e8c41807f0d1fd7fab0acffbf651ff7dc13c235ee5a8",
+  "candidateSha256Round96": "b29bb029ee7a321237c899cbc5e9742016cbb0dca610b11c4ecfffc365cba515",
+  "candidateSha256Round97": "0fec840f01e2435fc3e1a602549f206022197a796ede58c3d82d779a5e65bc51",
+  "candidateSha256Round98": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a",
+  "candidateSha256Round99": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
+  "candidateSha256Round111f": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
+  "currentCI": "GitHub check-runs for 4932a32bc: 32 checks = 30 success / 2 skipped / 0 failure",
+  "evidenceHeadBeforeFinalCI": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "productCI": "evidence/round149-20261217/ci/head-8c36c7794-check-runs.json",
+  "finalEvidenceCIAllSuccess": true,
+  "finalEvidenceCIResult": "4932a32bc green (30 success / 2 skipped / 0 failure); fourth-round VM re-run in evidence/round160-20261218/vm/final-4932a32bc/; 868e98d9c is the older evidence tree; 71ad62c3b remains a previous evidence-record commit",
+  "evidenceHead": "4932a32bc",
+  "evidenceCommit": "4932a32bc",
+  "lastVerifiedCIHead": "4932a32bc",
+  "currentEvidenceHead": "4932a32bc",
+  "round123Increment": "evidence/round123-20261215/tls-nginx-port/summary.json",
+  "round134Increment": {
+    "coverage": "menu-coverage-round134.json",
+    "evidence": "evidence/round134-20261216/",
+    "report": "report.md",
+    "ci": "evidence/round134-20261216/ci/head-71a0a2b20.json",
+    "note": "Does not close owner design, full task matrix, gRPC Nginx/TLS, public ACME, native/mobile/secondary/OPS or overall Goal."
+  },
+  "round135Increment": {
+    "coverage": "menu-coverage-round135.json",
+    "evidence": "evidence/round135-20261216/",
+    "summary": "evidence/round135-20261216/summary.json",
+    "note": "single primary TLS node/pinned cert only; no public CA, all topology, owner visual or overall Goal approval"
+  },
+  "round136Increment": {
+    "coverage": "menu-coverage-round136.json",
+    "evidence": "evidence/round136-20261216/",
+    "beforeAfter": "evidence/round136-20261216/before-after.html",
+    "report": "report.md"
+  },
+  "round137Increment": {
+    "coverage": "menu-coverage-round137.json",
+    "evidence": "evidence/round137-20261216/",
+    "report": "report.md"
+  },
+  "round149Increment": {
+    "coverage": "menu-coverage-round149.json",
+    "evidence": "evidence/round149-20261217/evidence-index.json",
+    "report": "report-cloud-round149-20261217.md",
+    "designSupplement": "design-screen-matrix-round133.json#round149Supplement",
+    "productCI": "evidence/round149-20261217/ci/head-8c36c7794-check-runs.json",
+    "evidenceCI": "evidence/round149-20261217/ci/head-605c271a7-check-runs.json",
+    "note": "Scoped cloud evidence only; no live-node, full 18-screen owner, native-terminal, formal OPS re-signing or release approval."
+  },
+  "round150Increment": {
+    "evidence": "evidence/round150-20261217/",
+    "report": "report-cloud-round150-20261217.md",
+    "capabilityProbe": "evidence/round150-20261217/capability-probe.log",
+    "writePathMatrix": "evidence/round150-20261217/write-path/matrix.json",
+    "ciSnapshots": [
+      "evidence/round150-20261217/ci-head-0fac0999d-check-runs.json",
+      "evidence/round150-20261217/ci-head-0fac0999d-test-install-jobs.json",
+      "evidence/round150-20261217/ci-head-ee9c2bb38-check-runs.json",
+      "evidence/round150-20261217/ci-head-ee9c2bb38-test-install-jobs.json"
+    ],
+    "note": "Sandbox-real backup/restore (six languages), user add/remove and inbound-port change (zh/en) pass; no systemd unit, listener or client data plane. Live-node items stay BLOCKED with explicit unblock conditions."
+  },
+  "round151Increment": {
+    "evidence": "evidence/round151-20261217/",
+    "report": "report-cloud-round151-20261217.md",
+    "ciFailure": "evidence/round151-20261217/ci/head-17853daae-security-regression.failure.log",
+    "readonlyMatrix": "evidence/round151-20261217/readonly/matrix.json",
+    "note": "Documentation-only CI fix plus 30/30 six-language read-only records (cert status, log read, ops summary with explicitly unknown service state); zero writes; live-node work still BLOCKED."
+  },
+  "round152Increment": {
+    "evidence": "evidence/round152-20261218/",
+    "report": "report-cloud-round152-20261218.md",
+    "refusalMatrix": "evidence/round152-20261218/refusal/matrix.json",
+    "ciSnapshots": [
+      "evidence/round152-20261218/ci/head-de7ebd4fe-check-runs.json",
+      "evidence/round152-20261218/ci/head-de7ebd4fe-test-install-jobs.json"
+    ],
+    "unblockProbe": "podman/crun/uidmap/slirp4netns install rc=100; qemu no candidate; deb.debian.org and cloud.debian.org unreachable; only GitHub reachable; no CAP_SYS_ADMIN and PID1 is not systemd, so live-node items stay BLOCKED",
+    "note": "18/18 refusal records pass with localized failure prefixes plus raw diagnostics and zero writes; translation automation is CANCELLED_BY_OWNER and no longer a gate."
+  },
+  "round153Increment": {
+    "evidence": "evidence/round153-20261218/",
+    "report": "report-cloud-round153-20261218.md",
+    "plan": "plan-round154-20261218.md",
+    "vm": "evidence/round153-20261218/vm/",
+    "note": "QEMU TCG Debian 13 VM (EMULATED_SYSTEMD_HOST): real systemd, xray active on *:443, COMMITTED/ROLLED_BACK transactions and backup restore verified; TLS+WS reinstall, six-language PTY home and client data plane remain NOT_RUN."
+  },
+  "round154Increment": {
+    "evidence": "evidence/round154-20261218/",
+    "report": "report-cloud-round154-20261218.md",
+    "note": "TLS+WS reinstall blocked by the product's Nginx version fetch from GitHub raw inside QEMU slirp; rc=0 with retained config is not a mode switch; PTY home still refused by the TTY check with six raw logs kept. Deferred sandbox items carry no resource blocker."
+  },
+  "round155Increment": {
+    "evidence": "evidence/round155-20261218/",
+    "report": "report-cloud-round155-20261218.md",
+    "vm": "evidence/round155-20261218/vm/",
+    "note": "Emulated TLS+WS node: mode/transport/nginxVerified verified, six 80x24 PTY home records with Cert 1 day; emulated host only, no client data plane."
+  },
+  "round156Increment": {
+    "evidence": "evidence/round156-20261218/",
+    "report": "report-cloud-round156-20261218.md",
+    "note": "certificate ownership dry-run refuses deletion with reasons and unchanged hashes; delivery index added to report.md and tasks.md"
+  },
+  "lastGreenProductHead": "4932a32bc (final productHead; 32 checks = 30 success / 2 skipped / 0 failure); fourth-round VM re-run in final-4932a32bc/, older evidence tree 868e98d9c",
+  "round160AuditRemediation": {
+    "b1": "preserved-config Freedom migration in deploy.Install (backup dir + install transaction + idempotent present + --no-freedom-allow-rule), same policy on deploy.EditConfig rewrites; regressions TestKeepConfigUpgradeAddsFreedomAllowRule / TestKeepConfigMigrationRollsBackOnServiceFailure / TestEditMigratesLegacyConfigFreedomRule",
+    "b2": "evidence rebound to 868e98d9c; four defects re-run with raw logs and checksums under evidence/round160-20261218/vm/final-868e98d9c/; fourth-round semantic re-run bound to 4932a32bc under evidence/round160-20261218/vm/final-4932a32bc/",
+    "nonBlocking": "ordered auxiliary inbounds (plus api-first classification and share selection), adoptFrontPort metadata fallback, documented allow-rule default with an opt-out switch, Install wiring / api-stats-policy / watch JSON zero tests, workflow uses pinned to SHAs, F19 fake fixture private keys removed",
+    "round2": "checksums relative + five missing logs committed; CI ledger corrected (bbebf51aa/18dbd19c4/1089175ec = 30/2/0 of 32 checks, 2d759711b has no run, F08 red at 4c2e9425a/e565440a, 71297f458 = 30/1/1); freedomAllowRule=absent on no-op legacy edits; rollback deletes backup/migrate-*; EditConfig migration warning tested; KNOWN_LIMITATIONS numbering, F21 and the §9 CI snapshot corrected; explicit --inbound 0 stays literal with TestShareExplicitInboundZeroStaysLiteral"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "totalRows": 411,
+  "ruleRows": 408,
+  "dynamicKeyRows": 3,
+  "byBucket": {
+    "machine-key-value": 263,
+    "real-gap": 83,
+    "format-only-template": 33,
+    "usage-error": 29,
+    "dynamic-key-false-positive": 3
+  },
+  "bySink": {
+    "stdout": 320,
+    "error-value": 56,
+    "stderr": 35
+  },
+  "bucketBySink": {
+    "dynamic-key-false-positive|stdout": 3,
+    "format-only-template|stderr": 2,
+    "format-only-template|stdout": 31,
+    "machine-key-value|stderr": 5,
+    "machine-key-value|stdout": 258,
+    "real-gap|error-value": 32,
+    "real-gap|stderr": 24,
+    "real-gap|stdout": 27,
+    "usage-error|error-value": 24,
+    "usage-error|stderr": 4,
+    "usage-error|stdout": 1
+  },
+  "menuFacingRealGaps": 27,
+  "stderrRealGaps": 24,
+  "unknownSinkRealGaps": 0,
+  "realGapByFile": {
+    "xray.go": 17,
+    "stats.go": 12,
+    "fail2ban.go": 9,
+    "xrayblock.go": 9,
+    "cert.go": 8,
+    "backup.go": 4,
+    "bridge.go": 4,
+    "net.go": 4,
+    "tcp.go": 4,
+    "cli.go": 2,
+    "language.go": 2,
+    "schedule.go": 2,
+    "doctor.go": 1,
+    "flags.go": 1,
+    "metadata.go": 1,
+    "speedtest.go": 1,
+    "update.go": 1,
+    "xraylogs.go": 1
+  }
+}

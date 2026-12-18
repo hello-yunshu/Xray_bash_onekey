@@ -1,0 +1,57 @@
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 6
+Menu › Maintenance et mises à jour
+1 Rechercher des mises à jour (sans installation automatique)
+2 Créer une sauvegarde (clés incluses)…
+3 Prévisualiser la réparation des dossiers et droits
+4 Afficher l’état de migration héritée
+5 Vérifier l’installation Bash existante (lecture seule)
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 5
+
+verdict: blocked
+role:  tls:  transport: 
+legacy:  xray:  users: 0 runtime: 
+entry: <TEMP_ROOT>/usr/bin/idleleo
+rill: absent installed=false mode= age=0s
+customItems: 0 permissionFixes: 0
+finding[block]: legacy-metadata-missing no install_config.json; cannot classify the installation
+
+Menu › Maintenance et mises à jour
+1 Rechercher des mises à jour (sans installation automatique)
+2 Créer une sauvegarde (clés incluses)…
+3 Prévisualiser la réparation des dossiers et droits
+4 Afficher l’état de migration héritée
+5 Vérifier l’installation Bash existante (lecture seule)
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

@@ -1,0 +1,40 @@
+  Nœuds et partage / Modifier le port d’entrée public
+
+  Port modifié ; requête client vérifiée
+  8443 → 18443
+  ✓ Configuration validée
+  ! Xray : Inconnu
+  ✓ La requête client sur le nouveau port a réussi
+  Mettez à jour les informations de connexion du client.
+
+  1  Voir les nouvelles informations de connexion
+  2  Détails d’exécution
+
+  0  Retour à la gestion du nœud   ·   ?  Aide   ·   L  Changer de langue
+
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

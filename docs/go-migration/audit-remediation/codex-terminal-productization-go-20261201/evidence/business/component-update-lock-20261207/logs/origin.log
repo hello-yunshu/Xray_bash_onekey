@@ -1,0 +1,16 @@
+127.0.0.1 - - [07/Dec/2026 03:45:30] "GET /geo/geoip.dat.sha256sum HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:45:38] "GET /geo/geoip.dat.sha256sum HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:45:38] "GET /geo/geoip.dat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:45:38] "GET /geo/geosite.dat.sha256sum HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:45:38] "GET /geo/geosite.dat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:46:30] "GET /geo/geoip.dat.sha256sum HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:46:30] "GET /geo/geoip.dat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:47:25] "GET /comp/xray.json HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:47:25] "GET /comp/xray-artifact HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:47:25] "GET /comp/xray.json HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:47:25] "GET /comp/xray-artifact HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:48:30] "GET /comp/xray.json HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:48:30] "GET /comp/xray-artifact HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:48:55] "GET /comp/xray-bad-digest.json HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:48:56] "GET /comp/xray-artifact HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 03:49:44] "GET /comp/xray-downgrade.json HTTP/1.1" 200 -

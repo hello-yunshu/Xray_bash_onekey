@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "E050",
+  "candidateBinarySha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+  "validatorBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+  "environment": "One disposable container with Docker network=none; local HTTP server 127.0.0.1:18080, Xray server inbound 127.0.0.1:2443, Xray client SOCKS 127.0.0.1:10808",
+  "clientConfig": "Xray client uses VLESS over WebSocket, fixture UUID, path /fixture-ws, destination 127.0.0.1:18080",
+  "results": {
+    "serverConfigTestRc": 0,
+    "clientConfigTestRc": 0,
+    "curlRc": 28,
+    "curlStderr": "curl: (28) Operation timed out after 8003 milliseconds with 0 bytes received",
+    "vlessInboundAccessLogObserved": true,
+    "loopbackForwarding": "Xray finalrule blocked outbound forwarding to 127.0.0.1:18080; no HTTP response reached the client"
+  },
+  "xrayAccessLog": "2026/11/28 12:23:28.858674 from 127.0.0.1:58686 accepted tcp:127.0.0.1:18080 [VLESS-ws-in -> direct] email: ws1@example.invalid\n",
+  "xrayErrorLog": "2026/11/28 12:23:28.603632 [Warning] core: Xray 26.11.9 started\n2026/11/28 12:23:28.858774 [Warning] [1853804043] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 1m29s\n",
+  "interpretation": "The client authenticated to the updated inbound (Xray access log records accepted TCP on VLESS-ws-in with fixture user), but the fixture’s Xray security finalrule blocked forwarding to the local HTTP target. This proves the new port received a real VLESS/WS client connection handshake, but not a successful end-to-end proxied HTTP response. No external network or public target was used."
+}

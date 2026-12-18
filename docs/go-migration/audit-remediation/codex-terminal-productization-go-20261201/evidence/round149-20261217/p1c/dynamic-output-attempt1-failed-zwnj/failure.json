@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "preserved-harness-failure-not-product-failure",
+  "sourceHead": "70fbf0f2bcbd11397885d2141664760a00fc2ac7",
+  "binarySha256": "19fd2b7cf2a4cc075735709bd8b06e05e44c6564647e3669fa8a716521656340",
+  "command": "dynamic_output_matrix.py --bin /tmp/idleleo-r149-dynamic --work /tmp/r149-dynamic-full-work-v1 --out <evidence>/p1c/dynamic-output --source-head 70fbf0f2bcbd11397885d2141664760a00fc2ac7",
+  "rc": 1,
+  "completedLanguagesBeforeFailure": ["zh", "en", "fr"],
+  "failedCase": "fa:real-pty-default-menu-page:update-status",
+  "failure": "The real PTY emitted the complete Persian sentence, but pyte display text stopped at a zero-width non-joiner, so the unchanged full-sentence marker was not found and the harness timed out.",
+  "evidence": "pty/fa-update-status.pty.log contains the complete logical sentence in the emitted final frame; this is a VT reconstruction limitation, not evidence of missing product text.",
+  "disposition": "Preserved without overwriting. The live decoder was changed to remove zero-width joiners only before pyte, matching the existing Round147 renderer; raw PTY bytes and semantic assertions remain unchanged. A separate regression test failed before and passed after the change.",
+  "nativePersianShapingAndBidi": "NOT_TESTED; this evidence does not claim native terminal shaping or owner visual acceptance"
+}

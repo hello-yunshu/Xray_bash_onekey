@@ -1,0 +1,14 @@
+{
+  "upstream": "reality",
+  "backends": [
+    {
+      "host": "X.X.X.X",
+      "port": 9443,
+      "weight": 50,
+      "file": "/etc/idleleo/conf/nginx/X.X.X.X.realityServers"
+    }
+  ],
+  "changed": false,
+  "probed": false,
+  "warnings": []
+}

@@ -1,0 +1,1 @@
+عملیات مؤلفهٔ xray کامل نشد. جزئیات: invalid component manifest: signature verification failed: manifest signature verification failed

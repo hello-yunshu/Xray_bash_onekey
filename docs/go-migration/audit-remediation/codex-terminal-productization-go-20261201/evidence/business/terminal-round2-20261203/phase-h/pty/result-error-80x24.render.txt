@@ -1,0 +1,24 @@
+Change public entry port
+
+  Public entry port: 443
+  Change did not complete: Operation failed: xray exited after the edit (state
+  failed); previous configuration restored
+  Nothing was committed; the previous port remains in effect.
+  Check the service status and logs, then retry; the previous port is still
+  active.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Choose another port
+2  Execution details
+
+  0  Return to node management
+  Choose an action ›
+
+
+
+
+
+
+
+
+

@@ -74,6 +74,34 @@ func TestRecoverRollsBackDeadInstall(t *testing.T) {
 	}
 }
 
+// TestRecoverRemovesRolledBackMigrationBackup proves crash recovery also
+// deletes the operator-visible copy of a migration it reverts; otherwise the
+// manifest keeps describing the Xray 26.11 rewrite that no longer exists.
+func TestRecoverRemovesRolledBackMigrationBackup(t *testing.T) {
+	paths, _, j := journalFixture(t)
+	dir := filepath.Join(paths.Root, filepath.FromSlash(editBackupRel), "migrate-20260101T000000")
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "manifest.json"), []byte("{}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	j.MigrationBackup = dir
+	if err := writeJournal(paths, j); err != nil {
+		t.Fatal(err)
+	}
+	report, err := recoverPendingLocked(context.Background(), paths)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if report.Action != "rolled_back" {
+		t.Fatalf("action = %q, want rolled_back", report.Action)
+	}
+	if _, err := os.Stat(dir); !os.IsNotExist(err) {
+		t.Fatalf("rolled-back migration backup still exists: %v", err)
+	}
+}
+
 func TestRecoverKeepsJournalWhenSnapshotIsBad(t *testing.T) {
 	paths, _, j := journalFixture(t)
 	// Corrupt the snapshot the journal points at, then make the live file

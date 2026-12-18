@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"unicode"
 )
 
 // EditDefaults carries the install facts that the runtime config does not
@@ -33,12 +34,16 @@ type EditDefaults struct {
 // numbers and empty strings keep the current value, which is what makes the
 // command a patch instead of a rewrite.
 type EditRequest struct {
-	Listen           string
-	Port             int
-	PublicPort       int
-	Transport        string
-	WSPath           string
-	XHTTPPath        string
+	Listen     string
+	Port       int
+	PublicPort int
+	Transport  string
+	WSPath     string
+	XHTTPPath  string
+	// XHTTPPathSet distinguishes `--xhttp-path ''` (reject) from an omitted
+	// flag. The Bash menu re-prompts on empty input; silently ignoring the flag
+	// or normalising whitespace to a different path is not equivalent.
+	XHTTPPathSet     bool
 	GRPCServiceName  string
 	Target           string
 	ServerNames      []string
@@ -62,6 +67,10 @@ type EditRequest struct {
 	LinkSpiderX      string
 	LinkSpiderXSet   bool
 	RotatePrivateKey bool
+	// Host is the public address clients dial. It is a rendering input, never a
+	// config field: Reality keeps its SNI in serverNames, so without it the edit
+	// report can only fall back to the SNI, which is not what clients connect to.
+	Host string
 	// ListShortIDs is read-only: it reports the accepted sids with one link per
 	// sid so the operator can hand out the new link before removing the old one.
 	ListShortIDs bool
@@ -151,13 +160,22 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 			"inbounds use different UUIDs; use: idleleo xray user uuid --email <email> --new-uuid %s (it updates every inbound that carries that user)", req.UUID)
 	}
 	spec.LinkFingerprint, spec.LinkSpiderX = base.LinkFingerprint, base.LinkSpiderX
+	shareHost := strings.TrimSpace(req.Host)
+	if strings.Contains(shareHost, "/") || strings.Contains(shareHost, "://") {
+		return Generated{}, EditResult{}, fmt.Errorf("--host takes the address clients dial (for example 203.0.113.10 or node.example.com), not a URL")
+	}
+	if shareHost == "" {
+		// No dial address was supplied and none is stored, so the report keeps
+		// the legacy fallback (the SNI) and the caller warns about it.
+		shareHost = shareHostFor(spec)
+	}
 	reality := spec.Mode == ModeReality || spec.Mode == ModeRealityNginx || spec.Mode == ModeRealityBalance
 	oldShare := ""
 	if reality {
 		// The pre-edit link must carry the same link preferences the clients
 		// already hold, otherwise the rollback probe uses a link nobody has.
 		if pub, keyErr := DerivePublicKey(spec.PrivateKey); keyErr == nil {
-			oldShare = buildShareURI(spec, TransportRaw, shareHostFor(spec), pub,
+			oldShare = buildShareURI(spec, TransportRaw, shareHost, pub,
 				firstShortID(spec.ShortIDs), firstOf(spec.ServerNames, ""))
 		}
 	}
@@ -169,7 +187,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		links := make([]ShortIDLink, 0, len(spec.ShortIDs))
 		for _, id := range spec.ShortIDs {
 			links = append(links, ShortIDLink{ShortID: id, ShareURI: buildShareURI(
-				spec, TransportRaw, shareHostFor(spec), pub, id, firstOf(spec.ServerNames, ""))})
+				spec, TransportRaw, shareHost, pub, id, firstOf(spec.ServerNames, ""))})
 		}
 		return Generated{}, EditResult{
 			Mode: spec.Mode, Transport: spec.Transport,
@@ -177,16 +195,47 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 			NoChanges: true,
 		}, nil
 	}
+	oldPrimaryPort, oldPublicPort := spec.Port, spec.PublicPort
+	preservedPorts := map[int]bool{}
+	for _, item := range inbounds {
+		if port := asInt(asMap(item)["port"]); port > 0 {
+			preservedPorts[port] = true
+		}
+	}
+	if req.Listen == "" && req.AllowNonLoopback == false && spec.Listen != "" && !isLoopback(spec.Listen) {
+		// The operator is changing another field (commonly the port), not
+		// exposing a previously loopback-only service. Preserve the binding
+		// authorization that the existing managed config already carries.
+		// An explicit --listen edit still requires its own confirmation.
+		spec.AllowNonLoopback = true
+	}
 	changed, err := applyEditRequest(&spec, base, req)
 	if err != nil {
 		return Generated{}, EditResult{}, err
 	}
-	// The running service owns the ports this patch preserves, so a bind probe
-	// would report a conflict against our own listener.
-	spec.SkipPortProbe = true
+	// Only a binding that actually moves needs a fresh availability probe.
+	// Unchanged listeners are owned by the running service and would fail a
+	// bind test against themselves.
+	if (base.Mode == ModeReality || base.Mode == ModeNone) &&
+		spec.Port != oldPrimaryPort && !preservedPorts[spec.Port] && !PortAvailable(spec.Listen, spec.Port) {
+		return Generated{}, EditResult{}, fmt.Errorf("port %d is already in use on %s; stop the listener or choose another --port", spec.Port, probeAddr(spec.Listen))
+	}
+	nginxFront := base.Mode == ModeRealityNginx || base.Mode == ModeTLS || base.Mode == ModeRealityBalance
+	if nginxFront && spec.PublicPort != oldPublicPort && !preservedPorts[spec.PublicPort] && !PortAvailable("", spec.PublicPort) {
+		return Generated{}, EditResult{}, fmt.Errorf("public port %d is already in use on 0.0.0.0; stop the listener or choose another --port", spec.PublicPort)
+	}
+	spec.PreservedPorts = preservedPorts
 	g, err := Generate(spec)
 	if err != nil {
 		return Generated{}, EditResult{}, err
+	}
+	// The generator only renders proxy inbounds. Re-attach the API/stats inbound
+	// (`xray api enable`) and its routing rule, otherwise the diff below treats
+	// a healthy auxiliary section as an unrequested rewrite.
+	if merged, mergeErr := preserveAuxiliaryInbounds(raw, g.Config); mergeErr != nil {
+		return Generated{}, EditResult{}, mergeErr
+	} else {
+		g.Config = merged
 	}
 	// Regeneration starts from a bare generator config. Re-apply the traffic
 	// block and hand it the live non-owned rules so an edit never silently
@@ -205,21 +254,39 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		g.Config = merged
 		blockApplied = applied
 	}
-	allow, err := editScopeFor(req, len(inbounds), base.RoutingBlock != nil)
+	allow, err := editScopeFor(req, len(inbounds), primaryInboundIndex(inbounds), base.RoutingBlock != nil)
 	if err != nil {
 		return Generated{}, EditResult{}, err
+	}
+	// The generator renders exactly one client per inbound from the spec, but a
+	// node that has been in service carries every user added since install. An
+	// edit must never drop them (and must not refuse to run just because they
+	// exist), so the live client list wins for every inbound this edit did not
+	// ask to rewrite.
+	identityChange := req.UUID != ""
+	if merged, mergeErr := preserveLiveClients(raw, g.Config, identityChange, spec); mergeErr != nil {
+		return Generated{}, EditResult{}, mergeErr
+	} else {
+		g.Config = merged
 	}
 	diffs, err := diffRuntime(raw, g.Config)
 	if err != nil {
 		return Generated{}, EditResult{}, err
 	}
 	for _, d := range diffs {
-		if !allow.permits(d) {
-			return Generated{}, EditResult{}, fmt.Errorf(
-				"refusing to rewrite %q: regeneration would change a field this edit did not ask for; use 'idleleo xray install --rewrite-config'", d)
+		if allow.permits(d) {
+			continue
 		}
+		return Generated{}, EditResult{}, fmt.Errorf(
+			"refusing to rewrite %q: regeneration would change a field this edit did not ask for; use 'idleleo xray install --rewrite-config'", d)
 	}
 	linkChanged := hasChange(changed, "link-fingerprint", "link-spiderx")
+	// A public-port edit on an Nginx front moves only the generated front and
+	// the share link; the Xray inbound keeps its loopback port, so the runtime
+	// diff is empty by design. Compare against the live front instead of
+	// treating the empty diff as a no-op.
+	frontPortChanged := (spec.Mode == ModeRealityNginx || spec.Mode == ModeTLS) &&
+		spec.PublicPort > 0 && spec.PublicPort != base.PublicPort
 	res := EditResult{
 		Changed:           changed,
 		Mode:              spec.Mode,
@@ -244,7 +311,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		// A link-preference change produces no runtime diff and must still count
 		// as a change: the share link the operator copies is the product.
 		NoChanges: len(changed) == 0 ||
-			(len(diffs) == 0 && !nginxOnlyChange(changed) && !linkChanged),
+			(len(diffs) == 0 && !nginxOnlyChange(changed) && !linkChanged && !frontPortChanged),
 		Diff:           diffs,
 		BlockPreserved: base.RoutingBlock != nil,
 		BlockRuleCount: blockApplied.BlockRuleCount(),
@@ -255,7 +322,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 			probeSID = lastOf(spec.ShortIDs, probeSID)
 		}
 		if pub, keyErr := DerivePublicKey(spec.PrivateKey); keyErr == nil {
-			res.NewShareURI = buildShareURI(spec, TransportRaw, shareHostFor(spec), pub,
+			res.NewShareURI = buildShareURI(spec, TransportRaw, shareHost, pub,
 				probeSID, firstOf(spec.ServerNames, ""))
 			g.ShareURI = res.NewShareURI
 		}
@@ -279,6 +346,65 @@ func hasChange(changed []string, names ...string) bool {
 		}
 	}
 	return false
+}
+
+// ValidateGRPCServiceName accepts the conservative service-name alphabet used
+// by generated share links and Nginx fragments. Slashes, whitespace, controls,
+// commas and URI query separators are refused rather than escaped late.
+func ValidateGRPCServiceName(name string) error {
+	if len(name) < 1 || len(name) > 128 {
+		return fmt.Errorf("gRPC service name must be 1-128 bytes")
+	}
+	for _, r := range name {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '.' || r == '_' || r == '-' {
+			continue
+		}
+		return fmt.Errorf("gRPC service name may contain only letters, digits, '.', '_' and '-'")
+	}
+	return nil
+}
+
+// ValidateXHTTPPath refuses any value that would render an unusable Xray path.
+// unicode.IsSpace covers NBSP, ideographic space and the other Unicode spaces a
+// plain ASCII ` \t\r\n` check silently accepts; control characters are refused
+// for the same reason.
+func ValidateXHTTPPath(p string) error {
+	if p == "" {
+		return fmt.Errorf("xhttp path must not be empty")
+	}
+	if i := strings.IndexFunc(p, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }); i >= 0 {
+		return fmt.Errorf("xhttp path must not contain whitespace or control characters (byte %d)", i)
+	}
+	return nil
+}
+
+// normalizeXHTTPPath renders a path with one leading slash and collapses
+// repeated slashes. Nginx normalizes repeated slashes in request URIs by
+// default, so a managed location containing them would not match the path the
+// XHTTP client sends. Keep one trailing slash when present. Whitespace is
+// never trimmed: validation rejects it first.
+func normalizeXHTTPPath(p string) string {
+	if p == "" {
+		return p
+	}
+	if !strings.HasPrefix(p, "/") {
+		p = "/" + p
+	}
+	var out strings.Builder
+	out.Grow(len(p))
+	previousSlash := false
+	for i := 0; i < len(p); i++ {
+		if p[i] == '/' {
+			if previousSlash {
+				continue
+			}
+			previousSlash = true
+		} else {
+			previousSlash = false
+		}
+		out.WriteByte(p[i])
+	}
+	return out.String()
 }
 
 // shareHostFor mirrors the host Generate uses for the share link.
@@ -338,9 +464,9 @@ type editScope struct {
 	block bool
 }
 
-func editScopeFor(req EditRequest, inbounds int, block bool) (editScope, error) {
+func editScopeFor(req EditRequest, inbounds, primary int, block bool) (editScope, error) {
 	a := editScope{exact: map[string]bool{}, block: block}
-	if req.Transport != "" || req.WSPath != "" || req.XHTTPPath != "" || req.GRPCServiceName != "" {
+	if req.Transport != "" || req.WSPath != "" || req.XHTTPPathSet || req.GRPCServiceName != "" {
 		a.structural = true
 		// The generated routing rules reference inbound tags, so a transport
 		// change legitimately rewrites routing.rules[*].inboundTag.
@@ -348,7 +474,9 @@ func editScopeFor(req EditRequest, inbounds int, block bool) (editScope, error) 
 		return a, nil
 	}
 	if req.Port != 0 {
-		a.exact["inbounds[0].port"] = true
+		// The port belongs to the primary proxy inbound, which is not necessarily
+		// inbounds[0]: `xray api enable` can put its endpoint first.
+		a.exact[fmt.Sprintf("inbounds[%d].port", primary)] = true
 	}
 	if req.Listen != "" {
 		for i := 0; i < inbounds; i++ {
@@ -451,19 +579,25 @@ func applyEditRequest(spec *Spec, base EditDefaults, req EditRequest) ([]string,
 		spec.Path = req.WSPath
 		changed = append(changed, "ws-path")
 	}
-	if req.XHTTPPath != "" {
+	if req.XHTTPPathSet {
 		if !usesXHTTP {
 			return nil, fmt.Errorf("--xhttp-path requires a transport with xhttp")
 		}
 		if spec.Transport == TransportMulti {
 			return nil, fmt.Errorf("the multi transport fixes the xhttp path; use a single xhttp transport to change it")
 		}
-		spec.Path = req.XHTTPPath
+		if err := ValidateXHTTPPath(req.XHTTPPath); err != nil {
+			return nil, fmt.Errorf("--xhttp-path: %w", err)
+		}
+		spec.Path = normalizeXHTTPPath(req.XHTTPPath)
 		changed = append(changed, "xhttp-path")
 	}
 	if req.GRPCServiceName != "" {
 		if !usesGRPC {
 			return nil, fmt.Errorf("--grpc-service-name requires a transport with grpc")
+		}
+		if err := ValidateGRPCServiceName(req.GRPCServiceName); err != nil {
+			return nil, fmt.Errorf("--grpc-service-name: %w", err)
 		}
 		spec.ServiceName = req.GRPCServiceName
 		changed = append(changed, "grpc-service-name")
@@ -655,7 +789,20 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 	if len(inbounds) == 0 {
 		return Spec{}, false, fmt.Errorf("runtime config has no inbounds")
 	}
-	first := asMap(inbounds[0])
+	// The API endpoint (`xray api enable`) is a dokodemo-door inbound without
+	// streamSettings. Treating it as a transport inbound made every edit fail
+	// with "unsupported inbound network combination [ws raw]", because the
+	// absent transport reads as raw and collides with the real ws inbound.
+	first := map[string]any(nil)
+	for _, item := range inbounds {
+		if isVLESSInbound(asMap(item)) {
+			first = asMap(item)
+			break
+		}
+	}
+	if first == nil {
+		return Spec{}, false, fmt.Errorf("runtime config has no vless inbound")
+	}
 	spec := Spec{
 		Mode:        base.Mode,
 		Port:        asInt(first["port"]),
@@ -682,8 +829,16 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 	networks := make([]string, 0, len(inbounds))
 	var uuid, email, flow, wsPath, xhttpPath string
 	sharedUUID := true
-	for i, item := range inbounds {
+	proxySeen := false
+	for _, item := range inbounds {
 		inbound := asMap(item)
+		if !isVLESSInbound(inbound) {
+			// API/stats inbounds are not proxy transports; counting them would
+			// also misread their port as the primary ws/gRPC port.
+			continue
+		}
+		primary := !proxySeen
+		proxySeen = true
 		stream := asMap(inbound["streamSettings"])
 		network := asString(stream["network"])
 		if network == "" {
@@ -695,7 +850,7 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 			if p := asString(asMap(stream["wsSettings"])["path"]); p != "" {
 				wsPath = p
 			}
-			if i > 0 || spec.Mode == ModeTLS {
+			if !primary || spec.Mode == ModeTLS {
 				// TLS keeps its primary ws inbound on a pool port.
 				spec.WSPort = asInt(inbound["port"])
 			}
@@ -703,14 +858,14 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 			if s := asString(asMap(stream["grpcSettings"])["serviceName"]); s != "" {
 				spec.ServiceName = s
 			}
-			if i > 0 || spec.Mode == ModeTLS || spec.Mode == ModeNone {
+			if !primary || spec.Mode == ModeTLS || spec.Mode == ModeNone {
 				spec.GRPCPort = asInt(inbound["port"])
 			}
 		case TransportXHTTP:
 			if p := asString(asMap(stream["xhttpSettings"])["path"]); p != "" {
 				xhttpPath = p
 			}
-			if i > 0 || spec.Mode == ModeTLS || spec.Mode == ModeNone {
+			if !primary || spec.Mode == ModeTLS || spec.Mode == ModeNone {
 				spec.XHTTPPort = asInt(inbound["port"])
 			}
 		}
@@ -718,7 +873,7 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 		if len(clients) > 0 {
 			c := asMap(clients[0])
 			id := asString(c["id"])
-			if i == 0 {
+			if primary {
 				uuid, email, flow = id, asString(c["email"]), asString(c["flow"])
 			} else if id != uuid {
 				sharedUUID = false
@@ -794,6 +949,128 @@ func multiUserInbound(root map[string]any) (int, int, string, bool) {
 		}
 	}
 	return 0, 0, "", false
+}
+
+// primaryInboundIndex reports the first regenerable proxy inbound. Auxiliary
+// endpoints (API/stats) may sit in front of it, so position 0 is not a safe
+// assumption.
+func primaryInboundIndex(inbounds []any) int {
+	for i, item := range inbounds {
+		if isVLESSInbound(asMap(item)) {
+			return i
+		}
+	}
+	return 0
+}
+
+// isVLESSInbound reports whether the inbound is a proxy entry the editor may
+// regenerate. The API/stats endpoint uses dokodemo-door and carries no
+// streamSettings, so it must never take part in transport classification.
+func isVLESSInbound(inbound map[string]any) bool {
+	return strings.EqualFold(asString(inbound["protocol"]), "vless")
+}
+
+// preserveAuxiliaryInbounds copies the non-VLESS inbounds, the api/stats
+// sections and their routing rule from the live config into a regenerated one.
+// An edit owns the proxy layout only; dropping the API endpoint would silently
+// disable stats and traffic accounting on a node that had it enabled.
+func preserveAuxiliaryInbounds(oldRaw, newRaw []byte) ([]byte, error) {
+	oldRoot, err := parseRuntime(oldRaw)
+	if err != nil {
+		return nil, err
+	}
+	newRoot, err := parseRuntime(newRaw)
+	if err != nil {
+		return nil, err
+	}
+	preserved := map[string]bool{}
+	oldInbounds := asSlice(oldRoot["inbounds"])
+	newInbounds := asSlice(newRoot["inbounds"])
+	// Rebuild the list in live order: every non-VLESS auxiliary inbound keeps the
+	// position it really has, and the regenerated proxy inbounds fill the slots
+	// in order. Appending them instead (the previous behavior) turned an
+	// api-first config -- `xray api enable` prepends its endpoint -- into a full
+	// reordering, and the drift guard refused every scalar edit of such a node.
+	merged := make([]any, 0, len(oldInbounds)+len(newInbounds))
+	generated := 0
+	for _, item := range oldInbounds {
+		inbound := asMap(item)
+		if isVLESSInbound(inbound) {
+			if generated < len(newInbounds) {
+				merged = append(merged, newInbounds[generated])
+				generated++
+			}
+			continue
+		}
+		merged = append(merged, inbound)
+		if tag := asString(inbound["tag"]); tag != "" {
+			preserved[tag] = true
+		}
+	}
+	merged = append(merged, newInbounds[generated:]...)
+	newRoot["inbounds"] = merged
+	// The api/stats/policy sections belong to the traffic-accounting feature,
+	// not to the proxy layout this edit regenerates.
+	for _, key := range []string{"api", "stats", "policy"} {
+		if value, ok := oldRoot[key]; ok {
+			newRoot[key] = value
+		}
+	}
+	// Keep the live freedom outbound settings: a fresh install carries the
+	// explicit allow rule that older generators did not write, and an edit must
+	// neither drop it nor rewrite it.
+	for i, item := range asSlice(newRoot["outbounds"]) {
+		outbound := asMap(item)
+		if !strings.EqualFold(asString(outbound["protocol"]), "freedom") {
+			continue
+		}
+		for _, oldItem := range asSlice(oldRoot["outbounds"]) {
+			oldOutbound := asMap(oldItem)
+			if !strings.EqualFold(asString(oldOutbound["protocol"]), "freedom") {
+				continue
+			}
+			settings, live := oldOutbound["settings"]
+			if _, exists := outbound["settings"]; live && !exists {
+				outbound["settings"] = settings
+				asSlice(newRoot["outbounds"])[i] = outbound
+			}
+			break
+		}
+		break
+	}
+	oldRouting, _ := oldRoot["routing"].(map[string]any)
+	newRouting, _ := newRoot["routing"].(map[string]any)
+	if len(preserved) > 0 && oldRouting != nil && newRouting != nil {
+		// Keep auxiliary routing rules at their live position for the same
+		// reason: the API rule normally sits before the proxy rule, and moving it
+		// is an unrequested rewrite.
+		oldRules := asSlice(oldRouting["rules"])
+		newRules := asSlice(newRouting["rules"])
+		mergedRules := make([]any, 0, len(oldRules)+len(newRules))
+		reused := 0
+		for _, item := range oldRules {
+			rule := asMap(item)
+			auxiliary := false
+			for _, tag := range asSlice(rule["inboundTag"]) {
+				auxiliary = true
+				if !preserved[asString(tag)] {
+					auxiliary = false
+					break
+				}
+			}
+			if auxiliary {
+				mergedRules = append(mergedRules, rule)
+				continue
+			}
+			if reused < len(newRules) {
+				mergedRules = append(mergedRules, newRules[reused])
+				reused++
+			}
+		}
+		mergedRules = append(mergedRules, newRules[reused:]...)
+		newRouting["rules"] = mergedRules
+	}
+	return mustJSON(newRoot), nil
 }
 
 // transportFromNetworks maps the inbound network list back to the transport
@@ -951,4 +1228,95 @@ func asInt(v any) int {
 	default:
 		return 0
 	}
+}
+
+// preserveLiveClients keeps the user list the live config already has.
+//
+// Generate renders one client per inbound from the single-user spec. Replacing
+// the live list wholesale is fine for a fresh install and wrong for a node in
+// service: it silently drops every user added later, and the drift guard then
+// refuses the edit rather than corrupting data. This copies the live clients
+// for every inbound whose tag matches, and only rewrites the primary client
+// when the edit itself changed the identity fields.
+func preserveLiveClients(liveRaw, newRaw []byte, identityChange bool, spec Spec) ([]byte, error) {
+	liveRoot, err := parseRuntime(liveRaw)
+	if err != nil {
+		return nil, err
+	}
+	newRoot, err := parseRuntime(newRaw)
+	if err != nil {
+		return nil, err
+	}
+	liveInbounds, _ := liveRoot["inbounds"].([]any)
+	newInbounds, _ := newRoot["inbounds"].([]any)
+	for i := range newInbounds {
+		if i >= len(liveInbounds) {
+			break
+		}
+		ni, _ := newInbounds[i].(map[string]any)
+		li, _ := liveInbounds[i].(map[string]any)
+		if ni == nil || li == nil {
+			continue
+		}
+		// Auxiliary inbounds are re-tagged by the generator as transports are
+		// added or reordered, so the stable identity is the protocol plus the
+		// position, not the tag. Users belong to every VLESS inbound of the
+		// node, so all of them keep the live client list.
+		if fmt.Sprint(ni["protocol"]) != "vless" || fmt.Sprint(li["protocol"]) != "vless" {
+			continue
+		}
+		liveSettings, _ := li["settings"].(map[string]any)
+		newSettings, _ := ni["settings"].(map[string]any)
+		if liveSettings == nil || newSettings == nil {
+			continue
+		}
+		if _, ok := newSettings["clients"]; !ok {
+			continue
+		}
+		liveClients, _ := liveSettings["clients"].([]any)
+		if len(liveClients) == 0 {
+			continue
+		}
+		preserved := make([]any, len(liveClients))
+		for k := range liveClients {
+			preserved[k] = cloneJSON(liveClients[k])
+		}
+		// The identity lives on the node's primary user only. Auxiliary
+		// inbounds keep their own address (ws@, xhttp@) and rewriting it would
+		// both break those users and trip the drift guard.
+		if identityChange && i == 0 {
+			if first, ok := preserved[0].(map[string]any); ok {
+				if spec.UUID != "" {
+					first["id"] = spec.UUID
+				}
+				if spec.Email != "" {
+					first["email"] = spec.Email
+				}
+				if spec.Flow != "" {
+					first["flow"] = spec.Flow
+				}
+			}
+		}
+		newSettings["clients"] = preserved
+	}
+	return encode(newRoot), nil
+}
+
+// cloneJSON deep-copies one decoded JSON value so mutations never reach the
+// live document we are comparing against.
+func cloneJSON(v any) any {
+	raw, err := json.Marshal(v)
+	if err != nil {
+		return v
+	}
+	// Keep numeric literals as written: the drift guard compares scalars by
+	// their text, so a float64 round-trip could turn 443 into 443 and looked
+	// equal while turning a large int64 into scientific notation.
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber()
+	var out any
+	if err := dec.Decode(&out); err != nil {
+		return v
+	}
+	return out
 }

@@ -1,0 +1,21 @@
+{
+  "route": "macOS SSH client -> Windows 11 OpenSSH -> WSL Ubuntu 24.04; Windows conhost/ConPTY escape sequences present",
+  "candidateSha256": "104fc64bbfead1e5685abfd4f310aa3d7526e7b1ef3961454b23b76fb8ff0f2e",
+  "screens": [
+    {"lang":"en","cols":80,"rows":24,"exit":0,"ptyBytes":688},
+    {"lang":"zh","cols":80,"rows":24,"exit":0,"ptyBytes":697},
+    {"lang":"fa","cols":80,"rows":24,"exit":0,"ptyBytes":863},
+    {"lang":"zh","cols":40,"rows":24,"exit":0,"ptyBytes":668}
+  ],
+  "observed": "Get-started pages displayed and 0 exited; English and Persian reconstructed images visually read; Chinese 40-column image not independently viewed",
+  "notProven": [
+    "native Windows/amd64 binary",
+    "Windows Terminal graphical UI (wt.exe was present but not automated)",
+    "physical Windows console, mobile SSH, native RTL shaping by a real terminal",
+    "installed-node/service operations under WSL"
+  ],
+  "harnessNotes": [
+    "First four attempts failed before product because the temporary file was not visible in a later WSL invocation; a stable WSL home-directory path fixed it.",
+    "The collector sent 0 only after output became quiet; echoed 0 appears in transcript. No install or service mutation was attempted."
+  ]
+}

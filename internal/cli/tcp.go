@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
@@ -40,7 +41,7 @@ func tcpCommand(ctx context.Context, opts Options, cfg config, args []string) in
 			fmt.Fprintf(opts.Out, "managed: path=%s exists=%t owned=%t mode=%04o sha256=%s\n",
 				status.ManagedFile.Path, status.ManagedFile.Exists, status.ManagedFile.Owned, status.ManagedFile.Mode, status.ManagedFile.SHA256)
 		}
-		fmt.Fprintf(opts.Out, "current:")
+		fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.tcp.current"))
 		for key, value := range status.Current {
 			fmt.Fprintf(opts.Out, " %s=%s", key, value)
 		}
@@ -94,7 +95,7 @@ func tcpCommand(ctx context.Context, opts Options, cfg config, args []string) in
 			if !opts.TTY {
 				return fail(opts, cfg, &change.UsageError{Msg: "tcp apply needs --confirm (or an interactive TTY confirmation)"})
 			}
-			fmt.Fprintf(opts.Out, "Apply TCP profile %s? [y/N] ", profile)
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.tcp.apply.prompt", profile))
 			scanner := bufio.NewScanner(opts.In)
 			if !scanner.Scan() {
 				fmt.Fprint(opts.Err, "aborted: no confirmation\n")

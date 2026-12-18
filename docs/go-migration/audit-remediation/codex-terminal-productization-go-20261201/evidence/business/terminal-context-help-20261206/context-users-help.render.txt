@@ -1,0 +1,13 @@
+Help / Users
+
+  Select a user number first.
+  Credentials and connection links are hidden in this list.
+
+─────────────────────────────────────────────────────────
+A  Add a user…
+S  Show selected user's connection info
+U  Change selected user's credentials (UUID)
+R  Remove a user…
+
+  0  Back
+  Choose an action ›

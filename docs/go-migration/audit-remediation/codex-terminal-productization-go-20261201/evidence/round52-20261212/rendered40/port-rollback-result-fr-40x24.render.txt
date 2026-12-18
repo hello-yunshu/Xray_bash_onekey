@@ -1,0 +1,24 @@
+  Nœuds et partage / Port
+
+  × Le changement n'a pas abouti
+  Raison : la sonde client a échoué
+  ✓ Configuration et service
+  précédents vérifiés comme restaurés
+  Port d’entrée public : 8443
+  Choisissez un autre port public puis
+  réessayez.
+
+  1  Choisir un autre port
+  2  Voir les détails de diagnostic
+
+  0  Retour à la gestion du nœud
+  ?  Aide
+  L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+

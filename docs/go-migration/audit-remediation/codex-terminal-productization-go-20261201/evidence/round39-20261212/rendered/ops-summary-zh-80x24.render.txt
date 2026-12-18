@@ -1,0 +1,24 @@
+  查看运维摘要 / 诊断与测速
+
+  xray · 角色：node · TLS：Reality · 传输：raw
+  Xray：运行中 · Nginx：已停止 · 开机启用：已设为开机启用
+  受管证书：不存在
+  Xray 重启次数：0
+  配置漂移：0 · 警告：2 · 最近失败变更：0 · 计划任务告警：0
+  详情：custom-dns-present
+  详情：custom-routing-present
+
+  N  下一页
+
+  0  返回上一级   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+
+
+
+
+
+

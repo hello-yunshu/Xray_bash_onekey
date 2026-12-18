@@ -1,0 +1,24 @@
+  Idleleo / Relay node 0.2.0-phase04
+
+  Nginx: Not applicable
+  Xray: Not applicable
+  Listen: 0.0.0.0:9443
+  Relay target: 127.0.0.1:8443
+  Forwarding: unverified (needs a real client check)
+
+  D  Run diagnostics
+
+  1  Nodes and sharing
+  2  Users (Not applicable) [x]
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+

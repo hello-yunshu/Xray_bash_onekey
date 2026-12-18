@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "round": 42,
+  "date": "2026-12-12",
+  "candidateCommit": "0f6c7a298d95385ce2a81f0f35234ed6d215bab6",
+  "candidateSha256": "dbc88d01b40684f11184b4bfc42a8eac7b5c2263c6938f2e8a909acaf80c1e18",
+  "report": "../../report-round42-20261212.md",
+  "coverage": "../../menu-coverage-round42.json",
+  "pty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "r40-preview was actually removed; only the protected primary remains",
+    "COMMITTED is not proof of deleted-user session disconnect",
+    "Post-removal REAL_CLIENT_PASS uses the retained primary through 8443",
+    "User-route committed/unverified result is not the port-context contract result-partial"
+  ]
+}

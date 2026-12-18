@@ -1,0 +1,24 @@
+  Configurer la rotation des journaux…
+
+  La suppression de la rotation gérée
+  est terminée ; seuls la
+  configuration appartenant au
+  programme et le drop-in pouvaient
+  être supprimés.
+  2 fichier(s) géré(s) supprimé(s).
+  Les autres fichiers logrotate et
+  archives sont restés intacts.
+  logrotate.timer est actif ; cette
+  opération ne l’a ni arrêté ni
+  désactivé.
+
+  0  Retour
+
+  Choisissez une action ›
+
+
+
+
+
+
+

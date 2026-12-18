@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "convertible",
+  "planPath": "/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+  "candidateVersion": "0.2.0-phase04（Go）",
+  "candidatePinned": false,
+  "recoverySha256": "b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "projectCronLines": 0,
+  "retainedCronLines": [],
+  "customItems": 0,
+  "customAcknowledged": false,
+  "permissionFixes": 0,
+  "rillStatus": "absent",
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)"
+  ],
+  "warnings": [
+    "candidate-unpinned: no --candidate-manifest given; sha256 b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c was computed locally and is not compared with a trusted release manifest",
+    "degraded:auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)"
+  ]
+}

@@ -1,0 +1,70 @@
+spawn /usr/local/bin/idleleo --lang fr
+[1;36mIdleleo · Gestionnaire Xray[0m
+0.2.0-phase04
+Xray: actif Nginx: actif
+Rôle: node Transport: ws
+[1m1 Nœuds et partage[0m
+[1m2 Utilisateurs[0m
+[1m3 Réseau et sécurité[0m
+[1m4 Certificats[0m
+[1m5 Exécution et diagnostic[0m
+[1m6 Maintenance et mises à jour[0m
+[1m7 Paramètres[0m
+0  Quitter
+?  Aide
+L  Changer de langue
+Choisissez une action › 4
+
+[1;36mMenu[0m › Certificats
+1 [1mAfficher l’état des certificats[0m
+2 [1mAfficher le calendrier de
+renouvellement[0m
+3 [1mNettoyer les certificats gérés
+inutilisés…[0m
+────────────────────────
+0  Retour
+?  Aide
+L  Changer de langue
+Choisissez une action › 1
+
+Certificat : valide ; clé privée
+présente : oui
+Validité : du 2026-11-28T19:07:44Z au
+2036-11-25T19:07:44Z ; 0 jours écoulés,
+3649 jours restants ; renouvellement
+possible à partir du
+2036-10-26T19:07:44Z ; fenêtre de
+renouvellement : 30 jours
+Renouvellement automatique :
+planificateur non ; tâche non ; minuteur
+non installé ; dernière exécution non
+renseigné ; résultat non renseigné ;
+alerte non
+[1;36mMenu[0m › Certificats
+1 [1mAfficher l’état des certificats[0m
+2 [1mAfficher le calendrier de
+renouvellement[0m
+3 [1mNettoyer les certificats gérés
+inutilisés…[0m
+────────────────────────
+0  Retour
+?  Aide
+L  Changer de langue
+Choisissez une action › 0
+
+[1;36mIdleleo · Gestionnaire Xray[0m
+0.2.0-phase04
+Xray: actif Nginx: actif
+Rôle: node Transport: ws
+[1m1 Nœuds et partage[0m
+[1m2 Utilisateurs[0m
+[1m3 Réseau et sécurité[0m
+[1m4 Certificats[0m
+[1m5 Exécution et diagnostic[0m
+[1m6 Maintenance et mises à jour[0m
+[1m7 Paramètres[0m
+0  Quitter
+?  Aide
+L  Changer de langue
+Choisissez une action › 0
+

@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"os/user"
 	"path/filepath"
@@ -78,24 +79,35 @@ type InstallSpec struct {
 	// RewriteConfig is the explicit opt-in for replacing an existing runtime
 	// config. Without it (or KeepConfig) Install refuses to overwrite a live
 	// config, so a migration cannot silently change ports, paths, UUIDs or keys.
-	RewriteConfig        bool
+	RewriteConfig bool
+	// NoFreedomAllowRule opts out of the Xray 26.11 Freedom allow default. The
+	// default keeps private and reserved targets reachable; an operator who
+	// wants the strict post-26.11 behavior opts out explicitly instead of the
+	// manager keeping the old bytes by accident.
+	NoFreedomAllowRule   bool
 	NoService            bool
 	AllowContainerWrites bool
 }
 
 // Report is the machine-readable installation result.
 type Report struct {
-	Mode           string   `json:"mode"`
-	Transport      string   `json:"transport"`
-	TLS            string   `json:"tls"`
-	BinaryPath     string   `json:"binaryPath"`
-	ConfigPath     string   `json:"configPath"`
-	UnitPath       string   `json:"unitPath"`
-	MetadataPath   string   `json:"metadataPath"`
-	ConfigSHA256   string   `json:"configSha256"`
-	ServiceActive  string   `json:"serviceActive,omitempty"`
-	ServiceEnabled string   `json:"serviceEnabled,omitempty"`
-	Preserved      bool     `json:"preservedConfig"`
+	Mode           string `json:"mode"`
+	Transport      string `json:"transport"`
+	TLS            string `json:"tls"`
+	BinaryPath     string `json:"binaryPath"`
+	ConfigPath     string `json:"configPath"`
+	UnitPath       string `json:"unitPath"`
+	MetadataPath   string `json:"metadataPath"`
+	ConfigSHA256   string `json:"configSha256"`
+	ServiceActive  string `json:"serviceActive,omitempty"`
+	ServiceEnabled string `json:"serviceEnabled,omitempty"`
+	Preserved      bool   `json:"preservedConfig"`
+	// FreedomAllowRule reports what happened to the 26.11 allow default:
+	// "added", "present", "not-applicable" or "disabled" (--no-freedom-allow-rule).
+	FreedomAllowRule string `json:"freedomAllowRule,omitempty"`
+	// BackupDir is the operator-visible copy of the bytes a preserved-config
+	// migration replaced.
+	BackupDir      string   `json:"backupDir,omitempty"`
 	ValidatorExit  int      `json:"validatorExit"`
 	OwnedResources []string `json:"ownedResources"`
 	Warnings       []string `json:"warnings"`
@@ -175,14 +187,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	adoptWarning := ""
+	// adoptDetected records the Bash-compatible default: an existing runtime is
+	// adopted in place instead of being regenerated. The warning text depends on
+	// whether the documented 26.11 Freedom migration also ran.
+	adoptDetected := false
 	if _, statErr := os.Lstat(configPath); statErr == nil && !spec.RewriteConfig && !spec.KeepConfig {
 		// Bash reinstall keeps the existing runtime and edits it in place. Match
 		// that default: adopt the config unchanged unless the operator
 		// explicitly asks for a rewrite. The explicit --keep-config switch
 		// remains valid and produces the same behavior.
 		spec.KeepConfig = true
-		adoptWarning = fmt.Sprintf("existing runtime config %s adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly", configPath)
+		adoptDetected = true
 	}
 	// A fresh Reality install binds the public port inside Xray. Refuse early
 	// when something else already owns it: otherwise the generated config only
@@ -208,17 +223,22 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		return Report{}, fmt.Errorf("mode %s needs Nginx verification: pass --nginx-bin to run nginx -t on the generated artifacts", spec.Mode)
 	}
 	rep := Report{Mode: spec.Mode, Warnings: []string{}}
-	if adoptWarning != "" {
-		rep.Warnings = append(rep.Warnings, adoptWarning)
-	}
 	var configBytes []byte
+	// preservedRaw is the exact live config a --keep-config (or default) install
+	// adopted. It is kept so a migration can store an operator-visible backup.
+	var preservedRaw []byte
 	var generated *xraycfg.Generated
 	if spec.KeepConfig {
 		if existing, readErr := os.ReadFile(configPath); readErr == nil {
 			configBytes = existing
+			preservedRaw = existing
 			rep.Preserved = true
 			adoptRuntimeSettings(&spec, existing)
 		}
+		// The managed front owns the public port. Generate falls back to the TLS
+		// default 443 when the public port is unset, so an adopted 8443 front
+		// would silently move back to 443 on a --keep-config reinstall.
+		adoptFrontPort(&spec, paths)
 	}
 	// Generate even when the runtime config is preserved: Nginx-front modes need
 	// fresh fragments for verification, and a preserved config must not block
@@ -253,6 +273,25 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			rep.Mode, rep.Transport = g.Mode, g.Transport
 		}
 	}
+	// The 26.11 allow default belongs to every runtime this manager writes, not
+	// only to a fresh install. Applying it only when !Preserved left the original
+	// upgrade bug in place: a --keep-config upgrade (the Bash-compatible default
+	// when a config already exists) kept the pre-26.11 outbound and every
+	// private/reserved target became unreachable after the engine moved.
+	// The write stays transactional: configPath is captured into the install
+	// journal before this point, so a later failure restores the exact bytes.
+	freedomState := xraycfg.FreedomRulePresent
+	if spec.NoFreedomAllowRule {
+		freedomState = "disabled"
+	} else if updated, state, applyErr := xraycfg.ApplyFreedomAllowRule(configBytes); applyErr != nil {
+		return Report{}, applyErr
+	} else if state == xraycfg.FreedomRuleAdded {
+		configBytes = updated
+		freedomState = state
+	} else {
+		freedomState = state
+	}
+	rep.FreedomAllowRule = freedomState
 	if rep.Mode == "" {
 		mode, transport, _ := classifyConfig(configBytes)
 		rep.Mode, rep.Transport = promoteFrontMode(paths, mode, transport)
@@ -261,6 +300,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 
 	var nginxDir string
 	var nginxFiles []string
+	var preNginxRepairStates []fileState
 	managedNginx := false
 	if requiresNginx(rep.Mode, spec.BalanceRole) {
 		if generated == nil {
@@ -290,7 +330,11 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		artifact, installedOK := nginx.InstalledArtifact(paths.Root)
 		if !installedOK {
 			var resolveErr error
-			artifact, resolveErr = resolveManagedNginx(ctx, nginx.Options{})
+			artifact, resolveErr = resolveManagedNginx(ctx, nginx.Options{
+				// The E2E harness seeds this directory so a verdict never depends
+				// on a flaky GitHub download; unset means the normal online path.
+				CacheDir: os.Getenv("IDLELEO_NGINX_CACHE"),
+			})
 			if resolveErr != nil {
 				return Report{}, resolveErr
 			}
@@ -303,10 +347,34 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 				localIP = detected
 			}
 		}
+		// The same-build repair path can rewrite the main config and unit before
+		// the Xray transaction snapshots its targets. Capture those pre-repair
+		// files now and add them to the same journal below, so a later Xray
+		// failure cannot leave repaired main config paired with rolled-back
+		// fragments. Missing files are intentionally not added: a fresh Nginx
+		// component remains installed after an Xray failure by existing policy.
+		for _, rel := range []string{nginx.InstallDirRel + "/conf/nginx.conf", nginx.UnitRel} {
+			path, joinErr := paths.Join(rel, false)
+			if joinErr != nil {
+				if os.IsNotExist(joinErr) {
+					continue
+				}
+				return Report{}, joinErr
+			}
+			state, captureErr := captureFile(path)
+			if captureErr != nil {
+				return Report{}, captureErr
+			}
+			preNginxRepairStates = append(preNginxRepairStates, state)
+		}
 		installed, installErr := installManagedNginx(ctx, nginx.InstallSpec{
 			Root: paths.Root, Artifact: artifact,
-			Stream:  strings.Contains(generated.NginxConf, "stream {"),
-			LocalIP: localIP, NoService: spec.NoService,
+			Stream: strings.Contains(generated.NginxConf, "stream {"),
+			// Xray writes the real site fragments after this returns. Do not
+			// start/restart the front with empty placeholders in the interim;
+			// Finalize performs the authoritative config test and activation.
+			DeferService: true,
+			LocalIP:      localIP, NoService: spec.NoService,
 		})
 		if installErr != nil {
 			// Do not roll Nginx back here: it is a separate managed component and
@@ -352,6 +420,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	// Include pre-repair Nginx state after the regular targets. Restore walks
+	// backups in reverse, so main/unit state is restored before fragments.
+	backups = append(backups, preNginxRepairStates...)
 	snap := captureService(ctx, unitPath, paths.Root, spec.NoService)
 
 	// The durable journal must be fsynced before the first byte of live state
@@ -364,11 +435,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if recovery.Action == "rolled_back" {
 		rep.Warnings = append(rep.Warnings, "recovered unfinished deploy transaction")
 	}
+	// migrationBackupDir is set when this transaction writes the operator-visible
+	// copy of a preserved config. A rollback restores the original bytes, so the
+	// copy would describe a migration that no longer exists and must be removed
+	// with the rest of the transaction.
+	var migrationBackupDir string
 	fail := func(cause error) (Report, error) {
 		if rbErr := restoreTransaction(ctx, backups, snap, logDirMissing); rbErr != nil {
 			journalMarkRecoveryRequired(paths, &j, rbErr)
 			return rep, fmt.Errorf("%w; rollback failed: %v; recovery journal kept, inspect and run 'idleleo xray recover'", cause, rbErr)
 		}
+		removeMigrationBackup(migrationBackupDir)
 		_ = journalMarkRolledBack(paths, &j, cause)
 		return rep, fmt.Errorf("%w; installation rolled back to the previous state", cause)
 	}
@@ -405,6 +482,43 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	}
 	if err := os.MkdirAll(filepath.Dir(configPath), 0o755); err != nil {
 		return fail(err)
+	}
+	// Migrating a live config is a real rewrite of operator data, so keep the
+	// exact previous bytes where a manual rollback can find them even after the
+	// transaction journal is removed on commit. A fresh install has nothing to
+	// preserve and writes no migration backup.
+	migrated := freedomState == xraycfg.FreedomRuleAdded && rep.Preserved
+	if migrated {
+		dir, dirErr := newMigrationBackupDir(paths)
+		if dirErr != nil {
+			return fail(dirErr)
+		}
+		// Record the directory before creating it. A crash after MkdirAll but
+		// before a later journal write would otherwise leave an orphan
+		// migrate-<UTC>/ directory that recovery cannot attribute to the
+		// rolled-back transaction.
+		migrationBackupDir = dir
+		j.MigrationBackup = dir
+		if err := writeJournal(paths, j); err != nil {
+			return fail(err)
+		}
+		rep.BackupDir = dir
+		if err := writeMigrationBackup(dir, configPath, preservedRaw, configBytes); err != nil {
+			return fail(err)
+		}
+	}
+	// Name the adopted-config outcome explicitly. The migration is a documented
+	// default, not a silent rewrite: the operator sees it, gets the backup path,
+	// and has a switch to opt out.
+	if adoptDetected || (rep.Preserved && migrated) {
+		if migrated {
+			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
+				"existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
+				configPath, rep.BackupDir))
+		} else {
+			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
+				"existing runtime config %s adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly", configPath))
+		}
 	}
 	if err := writeFileAtomic(configPath, configBytes, 0o600); err != nil {
 		return fail(err)
@@ -546,10 +660,35 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if rep.ServiceActive != "active" {
 		return fail(fmt.Errorf("xray.service is %q after start", rep.ServiceActive))
 	}
+	// A simple unit is "active" as soon as the process exists, not when it has
+	// bound the public port. A caller that starts a client immediately would
+	// otherwise race the first listen() on a slow or emulated host. Best effort:
+	// a port that never opens is still reported by the caller's own probe.
+	waitForListener(ctx, 10*time.Second, "127.0.0.1", spec.PublicPort)
 	if err := journalMarkCommitted(paths, &j); err != nil {
 		return fail(err)
 	}
 	return rep, nil
+}
+
+// waitForListener blocks until addr accepts a TCP connection or budget expires.
+func waitForListener(ctx context.Context, budget time.Duration, hostName string, port int) {
+	if port <= 0 {
+		return
+	}
+	addr := net.JoinHostPort(hostName, strconv.Itoa(port))
+	deadline := time.Now().Add(budget)
+	for {
+		conn, err := net.DialTimeout("tcp", addr, 250*time.Millisecond)
+		if err == nil {
+			_ = conn.Close()
+			return
+		}
+		if time.Now().After(deadline) || ctx.Err() != nil {
+			return
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
 }
 
 // requiresNginx reports whether the mode cannot provide a public entry point
@@ -704,10 +843,12 @@ func streamModule(ctx context.Context, bin string) string {
 	if err != nil || res.ExitCode != 0 || !strings.Contains(res.Stdout, "--with-stream=dynamic") {
 		return ""
 	}
+	// The module that belongs to this nginx build wins over a host-wide path:
+	// otherwise a sandboxed or alternate nginx would load another build's ABI.
 	candidates := []string{
+		filepath.Join(filepath.Dir(bin), "..", "lib", "nginx", "modules", "ngx_stream_module.so"),
 		"/usr/lib/nginx/modules/ngx_stream_module.so",
 		"/usr/local/nginx/modules/ngx_stream_module.so",
-		filepath.Join(filepath.Dir(bin), "..", "lib", "nginx", "modules", "ngx_stream_module.so"),
 	}
 	for _, candidate := range candidates {
 		if _, err := os.Stat(candidate); err == nil {
@@ -747,14 +888,20 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		if paths.Root == "/" {
 			if err := service(ctx, "stop", "xray"); err == nil {
 				rep.ServiceStopped = true
+			} else {
+				rep.Warnings = append(rep.Warnings, "xray service stop failed; verify the service before considering uninstall complete")
 			}
 			if err := service(ctx, "disable", "xray"); err == nil {
 				rep.ServiceDisabled = true
+			} else {
+				rep.Warnings = append(rep.Warnings, "xray service disable failed; verify boot state before considering uninstall complete")
 			}
 			_ = service(ctx, "daemon-reload")
 		}
 		if err := os.Remove(unitPath); err == nil {
 			rep.Removed = append(rep.Removed, unitRel)
+		} else if !os.IsNotExist(err) {
+			rep.Warnings = append(rep.Warnings, "xray unit removal failed; verify remaining managed service metadata")
 		}
 	}
 	for _, rel := range []string{binaryRel, paths.ManagerMetadata()} {
@@ -764,6 +911,8 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		}
 		if err := os.Remove(p); err == nil {
 			rep.Removed = append(rep.Removed, rel)
+		} else if !os.IsNotExist(err) {
+			rep.Warnings = append(rep.Warnings, "managed xray component removal was incomplete; verify remaining files before reinstall")
 		}
 	}
 	// The managed front is part of the product: stop it and remove its tree and
@@ -791,6 +940,8 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 			}
 			if err := os.RemoveAll(p); err == nil {
 				rep.Removed = append(rep.Removed, rel)
+			} else {
+				rep.Warnings = append(rep.Warnings, "purge removal was incomplete; verify retained configuration/log directories before considering uninstall complete")
 			}
 		}
 	} else {
@@ -1002,6 +1153,56 @@ func joinDir(paths host.Paths, rel string) (string, error) {
 		return paths.Join(rel, true)
 	}
 	return "", err
+}
+
+// newMigrationBackupDir returns the operator-visible directory that will hold
+// the bytes a preserved-config migration replaces. The journal records it
+// before the directory is created, so crash recovery can remove a partial copy.
+func newMigrationBackupDir(paths host.Paths) (string, error) {
+	base, err := joinDir(paths, editBackupRel)
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(base, "migrate-"+time.Now().UTC().Format("20060102T150405")), nil
+}
+
+// writeMigrationBackup keeps the bytes a preserved-config migration replaces in
+// the same operator-visible backup root the edit and traffic-block paths use.
+// The install journal is transaction state and disappears on commit; this copy
+// survives so a manual rollback never depends on the tool. A failed write
+// removes the half-written directory instead of leaving a partial manifest.
+func writeMigrationBackup(dir, configPath string, original, migrated []byte) error {
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	if err := writeFileAtomic(filepath.Join(dir, "config.json"), original, 0o600); err != nil {
+		_ = os.RemoveAll(dir)
+		return err
+	}
+	manifest, _ := json.MarshalIndent(map[string]any{
+		"configPath": configPath,
+		"reason":     "preserved runtime config migrated with the Xray 26.11 Freedom allow finalRules default",
+		"oldSha256":  store.HashBytes(original),
+		"newSha256":  store.HashBytes(migrated),
+		"createdAt":  time.Now().UTC().Format(time.RFC3339),
+	}, "", "  ")
+	manifest = append(manifest, '\n')
+	if err := writeFileAtomic(filepath.Join(dir, "manifest.json"), manifest, 0o600); err != nil {
+		_ = os.RemoveAll(dir)
+		return err
+	}
+	return nil
+}
+
+// removeMigrationBackup deletes a migration backup whose transaction was rolled
+// back. Removal is best-effort: the rollback itself already restored the live
+// bytes, and a leftover directory is reported through the journal rather than
+// turned into a second failure.
+func removeMigrationBackup(dir string) {
+	if dir == "" {
+		return
+	}
+	_ = os.RemoveAll(dir)
 }
 
 func requireWriteAccess(paths host.Paths, ack bool) error {
@@ -1289,6 +1490,33 @@ func realityOrigin(raw []byte) (target string, serverNames []string) {
 		return target, append([]string(nil), rs.ServerNames...)
 	}
 	return "", nil
+}
+
+// adoptFrontPort keeps an adopted Nginx front on the port it already serves.
+// Generate fills the TLS public port with 443 when it is unset, so without this
+// a --keep-config reinstall moves an existing 8443 front and records
+// metadata.install.port=443 even though the operator changed nothing.
+func adoptFrontPort(spec *InstallSpec, paths host.Paths) {
+	if spec.PublicPort != 0 {
+		return
+	}
+	mainConf, err := paths.Join(filepath.Join(nginxDirRel, nginx.MainConf), false)
+	if err == nil {
+		if body, readErr := os.ReadFile(mainConf); readErr == nil {
+			if port := listenPort(string(body), 0); port > 0 {
+				spec.PublicPort = port
+				return
+			}
+		}
+	}
+	// An external Nginx (or a front whose main config is missing) is not in the
+	// managed tree, so the recorded install port is the only evidence of the
+	// front the operator already runs. Without it Generate falls back to 443 and
+	// a --keep-config reinstall silently records the wrong public entry.
+	meta, _, metaErr := store.LoadMetadata(paths)
+	if metaErr == nil && meta.Install != nil && meta.Install.Port > 0 {
+		spec.PublicPort = meta.Install.Port
+	}
 }
 
 // installPort is the port clients dial, mirroring Bash's install_config "port":

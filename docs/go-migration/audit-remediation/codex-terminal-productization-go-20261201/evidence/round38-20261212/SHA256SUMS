@@ -1,0 +1,14 @@
+f62929759a9e66d456fb2f9a62ca1e11b5f5001e363a3a271c6a1d5955dec25c  ./ci-runs.json
+c3fd5e5c624c0040f8ce14048859a7c9cd1c3c9362260a464aa4148ddaec8ff3  ./evidence-index.json
+0c1201b3a09d9f3d737e6e857d268dac364cdcfcdbfd120ec9ea16380e020a1f  ./gates/cli-race-build.log
+2e6e25130188447dea0c9d853af98fa1639a5f25e981c5d243f4cd8aa0ac7095  ./gates/go-test-all.log
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./gates/go-test-all.rc
+585b1b536b029665526faaa9a14ad808257f678b3a9ccc0431f64177b7e91586  ./gates/pty-capture.log
+74a9591203de36cb502c8e0e3f90a727e02d7f5424e5ca4eaad00c876ad48e19  ./gates/targeted.txt
+74069a7f5c743f52a9e6a45dd57c6afe1adcc4127b4f4b2577c9468b0e2f636f  ./pty-render-cjk.py
+1af1e69d17baa70c47b3eb8b8be6515857d6ffb538a03a4165f137f51965cc61  ./pty/stats-unavailable-en-40x24.pty.log
+66c7d93290357e15ed4fbd51d9d508aca039d8cf20edfab30bf1ee5b70c34afb  ./pty/stats-unavailable-zh-80x24.pty.log
+42dee315f4af4ecf6ec99155b7d7634dc6f4c4e3987342d4bf51e627c18ee3bf  ./rendered/stats-unavailable-en-40x24.render.txt
+111b0092249ead78093a143b094c3081e9c60d594e89cfceb39f7a72eb18131e  ./rendered/stats-unavailable-zh-80x24.render.txt
+9fe161b2d054c36576f353207ef27ca92bb86361261d73c8ec9e0115a3ae9991  ./screenshots/stats-unavailable-en-40x24.png
+a0c708666389c6a02091dac3fc4a985479dd303cc3391f2ddaf956f50f912e8c  ./screenshots/stats-unavailable-zh-80x24.png

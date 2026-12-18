@@ -1,0 +1,8 @@
+renewal=issued
+service_reload=reloaded
+legacy_account_url_match=true
+serial_before=710A680E6FB2A6DE
+serial_after=22289EE3EDEB3C59
+fingerprint_changed=true
+Pebble_account_registrations=1
+validated_HTTP01_challenges=3

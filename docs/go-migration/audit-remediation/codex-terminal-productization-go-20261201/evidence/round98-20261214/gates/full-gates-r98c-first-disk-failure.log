@@ -1,0 +1,43 @@
+a51c5c2be2a3b81c9e70a0325f76b4a5d1ef78cf3fc44b5dd576d6f6562878cf  internal/cli/menu_traffic.go
+4510626a8c50afcf5bbe65989addbe7e157e107c88dfdc1076c3b15f141d6d29  internal/cli/menu_traffic_test.go
+7b944d7e5beb2fe2c2dffaec9d93772ac006ca2b381018cda6436bde0b1a3403  internal/cli/menu_terminal.go
+2d02e84565bb04a86531552441214b7e516b2d79d2e1ce35c2e33e465993e76a  internal/cli/menu_terminal_test.go
+bcb460c7b895f4bc8dba5027560674afbf3f9dd6d4ef01e77a585c8e42184a7f  internal/i18n/catalog.json
+a90e7214a7d07e72d93c28e1b2c7d5f80889c1c037a64b1429536985946dd13b  i18n/go/catalog_keys.json
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.031s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.303s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	1.738s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.307s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	3.706s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.067s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.005s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.186s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.208s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	14.841s
+--- FAIL: TestRunHealthySandbox (0.00s)
+    doctor_test.go:127: disk = {ID:disk Status:warn Message:less than 1 GiB free Detail:905 MiB Method:statfs Evidence:warn Cause: Suggestion:inspect the detail; this check never writes}
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.081s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.012s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.215s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.072s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.244s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.034s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.299s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.070s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.027s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.506s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.343s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.216s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.026s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.026s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.103s
+FAIL

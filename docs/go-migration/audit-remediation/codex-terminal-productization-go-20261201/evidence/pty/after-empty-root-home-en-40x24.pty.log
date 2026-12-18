@@ -1,0 +1,27 @@
+[2J[H[1;36mGet started[0m
+
+[2mSome content is below the terminal[0m
+[2mheight; scroll to review.[0m
+[48;5;58;93m  ○ No managed proxy service is       [0m
+[48;5;58;93m  installed                           [0m
+[48;5;238;37m  No managed installation yet. Check  [0m
+[48;5;238;37m  the environment first.              [0m
+
+[2m────────────────────────────[0m
+[36mI[0m  Install proxy node
+[36mR[0m  Install relay node
+[36mM[0m  Check previous install
+[36mD[0m  Check system
+
+[2m────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help  [0m
+[48;5;235;37m  L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0

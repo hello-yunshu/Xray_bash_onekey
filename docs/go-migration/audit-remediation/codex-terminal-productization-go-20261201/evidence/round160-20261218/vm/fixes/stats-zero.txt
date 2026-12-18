@@ -1,0 +1,8 @@
+Round160 defect 4: zero counters printed <nil>
+  $ sudo idleleo --lang en stats
+  inbound>>>api>>>traffic>>>downlink=548
+  inbound>>>VLESS-ws-in>>>traffic>>>uplink=0
+  inbound>>>VLESS-ws-in>>>traffic>>>downlink=0
+  inbound>>>api>>>traffic>>>uplink=447
+  stats_rc=0
+Zero counters now print 0 (previously <nil>); the watch JSON uses the same value.

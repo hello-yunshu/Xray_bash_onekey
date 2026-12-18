@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -36,39 +38,73 @@ type EditSpec struct {
 	NoProbe              bool
 	DryRun               bool
 	AllowContainerWrites bool
+	// NoFreedomAllowRule opts out of the 26.11 Freedom allow default; the edit
+	// then writes exactly what the request asked for.
+	NoFreedomAllowRule bool
 	// RotationConfirmed is set only after the CLI collected the typed phrase.
 	// A y/N answer is not enough for a private-key rotation.
 	RotationConfirmed bool
 }
 
+// RealitySNIDialHostWarning is the CLI report warning for a link that uses SNI as its address.
+const RealitySNIDialHostWarning = "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+
+type editRollbackError struct {
+	cause      error
+	restoreErr error
+}
+
+func (e *editRollbackError) Error() string {
+	if e.restoreErr != nil {
+		return fmt.Sprintf("%v; rollback failed: %v", e.cause, e.restoreErr)
+	}
+	return fmt.Sprintf("%v; previous configuration restored", e.cause)
+}
+
+func (e *editRollbackError) Unwrap() error { return e.cause }
+
+// EditRollbackStatus reports whether the edit attempted and completed restoration.
+func EditRollbackStatus(err error) (attempted, restored bool) {
+	var rollback *editRollbackError
+	if !errors.As(err, &rollback) {
+		return false, false
+	}
+	return true, rollback.restoreErr == nil
+}
+
 // EditReport describes what the edit changed and where the backup lives.
 type EditReport struct {
-	Mode          string   `json:"mode"`
-	Transport     string   `json:"transport"`
-	Changed       []string `json:"changed"`
-	Diff          []string `json:"diff,omitempty"`
-	ConfigPath    string   `json:"configPath"`
-	OldSHA256     string   `json:"oldSha256"`
-	NewSHA256     string   `json:"newSha256,omitempty"`
-	BackupDir     string   `json:"backupDir,omitempty"`
-	NoChanges     bool     `json:"noChanges"`
-	NoRestart     bool     `json:"noRestart"`
-	NoProbe       bool     `json:"noProbe,omitempty"`
-	DryRun        bool     `json:"dryRun"`
-	NginxUpdated  bool     `json:"nginxUpdated"`
-	NginxVerified bool     `json:"nginxVerified"`
-	ShareURI      string   `json:"shareUri,omitempty"`
-	OriginTarget  string   `json:"originTarget,omitempty"`
-	OriginProbe   string   `json:"originProbe,omitempty"`
-	Domain        string   `json:"domain,omitempty"`
-	CertFile      string   `json:"certFile,omitempty"`
-	CertKeyFile   string   `json:"certKeyFile,omitempty"`
-	CertNotAfter  string   `json:"certNotAfter,omitempty"`
-	CertSANs      []string `json:"certSans,omitempty"`
-	TLSProbe      string   `json:"tlsProbe,omitempty"`
-	TLSServerName string   `json:"tlsServerName,omitempty"`
-	TLSVersion    string   `json:"tlsVersion,omitempty"`
-	TLSTrusted    bool     `json:"tlsSystemTrusted"`
+	Mode       string   `json:"mode"`
+	Transport  string   `json:"transport"`
+	Changed    []string `json:"changed"`
+	Diff       []string `json:"diff,omitempty"`
+	ConfigPath string   `json:"configPath"`
+	OldSHA256  string   `json:"oldSha256"`
+	NewSHA256  string   `json:"newSha256,omitempty"`
+	BackupDir  string   `json:"backupDir,omitempty"`
+	NoChanges  bool     `json:"noChanges"`
+	NoRestart  bool     `json:"noRestart"`
+	NoProbe    bool     `json:"noProbe,omitempty"`
+	// FreedomAllowRule reports the 26.11 allow default for the config this edit
+	// leaves on disk: "added", "present", "absent", "not-applicable" or
+	// "disabled". A no-op report says "absent" when a legacy config still has no
+	// finalRules entry instead of claiming it was already migrated.
+	FreedomAllowRule string   `json:"freedomAllowRule,omitempty"`
+	DryRun           bool     `json:"dryRun"`
+	NginxUpdated     bool     `json:"nginxUpdated"`
+	NginxVerified    bool     `json:"nginxVerified"`
+	ShareURI         string   `json:"shareUri,omitempty"`
+	OriginTarget     string   `json:"originTarget,omitempty"`
+	OriginProbe      string   `json:"originProbe,omitempty"`
+	Domain           string   `json:"domain,omitempty"`
+	CertFile         string   `json:"certFile,omitempty"`
+	CertKeyFile      string   `json:"certKeyFile,omitempty"`
+	CertNotAfter     string   `json:"certNotAfter,omitempty"`
+	CertSANs         []string `json:"certSans,omitempty"`
+	TLSProbe         string   `json:"tlsProbe,omitempty"`
+	TLSServerName    string   `json:"tlsServerName,omitempty"`
+	TLSVersion       string   `json:"tlsVersion,omitempty"`
+	TLSTrusted       bool     `json:"tlsSystemTrusted"`
 	// ScheduleUpdated records whether the cert-renew target in jobs.json was
 	// moved with the edit; no re-issue ever happens here.
 	ScheduleUpdated bool     `json:"scheduleUpdated,omitempty"`
@@ -185,16 +221,47 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if err != nil {
 		return EditReport{}, err
 	}
+	// The 26.11 allow default is a manager policy, not a regeneration artifact:
+	// it is applied to every runtime config this command rewrites, so a legacy
+	// config stops blackholing private/reserved targets on its next edit. A
+	// no-op request and a front-only edit write no runtime bytes and are left
+	// alone; the pre-edit bytes are already preserved by writeEditBackup. The
+	// reported state therefore starts from the bytes that stay on disk, so an
+	// unmigrated no-op says "absent" instead of "present".
+	freedomState, inspectErr := xraycfg.InspectFreedomAllowRule(raw)
+	if inspectErr != nil {
+		return EditReport{}, inspectErr
+	}
+	runtimeRewrite := !bytes.Equal(raw, g.Config)
+	switch {
+	case spec.NoFreedomAllowRule:
+		freedomState = "disabled"
+	case !res.NoChanges && runtimeRewrite:
+		updated, state, applyErr := xraycfg.ApplyFreedomAllowRule(g.Config)
+		if applyErr != nil {
+			return EditReport{}, applyErr
+		}
+		freedomState = state
+		if state == xraycfg.FreedomRuleAdded {
+			g.Config = updated
+		}
+	}
 	report := EditReport{
 		Mode: res.Mode, Transport: res.Transport, Changed: res.Changed, Diff: res.Diff,
 		ConfigPath: configPath, OldSHA256: store.HashBytes(raw),
 		NoChanges: res.NoChanges, NoRestart: spec.NoRestart, NoProbe: spec.NoProbe, DryRun: spec.DryRun,
 		Disconnect: res.Disconnect, ShareURI: g.ShareURI,
-		Domain: res.Domain, CertFile: res.CertFile, CertKeyFile: res.KeyFile,
+		FreedomAllowRule: freedomState,
+		Domain:           res.Domain, CertFile: res.CertFile, CertKeyFile: res.KeyFile,
 		ShortIDs: res.ShortIDs, ShortIDLinks: res.ShortIDLinks,
 		OldShareURI: res.OldShareURI, LinkFingerprint: res.LinkFingerprint, LinkSpiderX: res.LinkSpiderX,
 		PrivateKeyRotated: res.PrivateKeyRotated,
 		BlockPreserved:    res.BlockPreserved, BlockRuleCount: res.BlockRuleCount,
+	}
+	if res.Mode == xraycfg.ModeReality && strings.TrimSpace(spec.Request.Host) == "" {
+		// serverNames is the SNI clients present, not the address they dial. Say
+		// so instead of leaving a link that nobody can connect to.
+		report.Warnings = append(report.Warnings, RealitySNIDialHostWarning)
 	}
 	if spec.Request.ListShortIDs {
 		// Read-only: the runtime config and the front are untouched.
@@ -301,6 +368,14 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		return report, err
 	}
 	report.BackupDir = backupDir
+	// A preserved runtime that gains the allow rule is a real rewrite of
+	// operator data, so the report carries the same warning the install path
+	// emits: the migration is not silent and names the backup + opt-out.
+	if freedomState == xraycfg.FreedomRuleAdded {
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
+			configPath, backupDir))
+	}
 	if report.Plan != nil {
 		body, err := change.MarshalPlan(*report.Plan)
 		if err != nil {
@@ -357,18 +432,17 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		// The rollback is only complete if the old credential still works. Run
 		// the same real-client handshake with the pre-edit link.
 		if point == "reality-handshake" && res.OldShareURI != "" && !spec.NoProbe && !spec.NoRestart {
-			if probeErr := verifyRealityHandshake(ctx, spec.Root, res.OldShareURI,
-				realityProbeAddress(res)); probeErr != nil {
+			oldAddress, addressErr := realityProbeAddressForLink(res, res.OldShareURI)
+			if addressErr != nil {
+				restoreErr = joinRollbackErr(restoreErr, "old-link endpoint", addressErr)
+			} else if probeErr := verifyRealityHandshake(ctx, spec.Root, res.OldShareURI, oldAddress); probeErr != nil {
 				report.RealityRollbackProbe = "failed: " + probeErr.Error()
 				restoreErr = joinRollbackErr(restoreErr, "old-link handshake probe", probeErr)
 			} else {
 				report.RealityRollbackProbe = "ok: old link still completes a vless+reality handshake+request"
 			}
 		}
-		if restoreErr != nil {
-			return report, fmt.Errorf("%w; rollback failed: %v", cause, restoreErr)
-		}
-		return report, fmt.Errorf("%w; previous configuration restored", cause)
+		return report, &editRollbackError{cause: cause, restoreErr: restoreErr}
 	}
 
 	if frontDir != "" {
@@ -400,6 +474,13 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 			if state := waitActive(ctx); state != "active" {
 				return fail(fmt.Errorf("xray did not become active after the edit (state %s)", state))
 			}
+			// systemd can report "active" in the instant before a listener bind
+			// failure kills the process. Re-check after a short settle window so a
+			// committed edit never claims success for a dead service.
+			time.Sleep(750 * time.Millisecond)
+			if state := waitActive(ctx); state != "active" {
+				return fail(fmt.Errorf("xray exited after the edit (state %s)", state))
+			}
 		}
 	}
 	if frontDir != "" && !spec.NoRestart {
@@ -419,7 +500,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	} else {
 		report.UpstreamUnchanged = true
 	}
-	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+	if needsRealityProbe(res) {
 		if err := realityProbe(g.ShareURI); err != nil {
 			return failAt("reality-handshake", err)
 		}
@@ -498,6 +579,60 @@ func realityProbeAddress(res xraycfg.EditResult) string {
 	return net.JoinHostPort(host, strconv.Itoa(res.Port))
 }
 
+// realityProbeAddressForLink targets the endpoint encoded in a share URI.
+// During rollback the edit result still describes the proposed endpoint, so
+// realityProbeAddress(res) would incorrectly probe the new port after the old
+// configuration has already been restored.
+func realityProbeAddressForLink(res xraycfg.EditResult, shareURI string) (string, error) {
+	u, err := url.Parse(shareURI)
+	if err != nil || u.Scheme != "vless" || u.Hostname() == "" {
+		return "", fmt.Errorf("invalid Reality rollback link endpoint")
+	}
+	port := u.Port()
+	if port == "" {
+		port = "443"
+	}
+	portNumber, err := strconv.Atoi(port)
+	if err != nil || portNumber < 1 || portNumber > 65535 {
+		return "", fmt.Errorf("invalid Reality rollback link port")
+	}
+	host := "127.0.0.1"
+	if res.Mode == xraycfg.ModeReality {
+		host = res.Listen
+		if host == "" || host == "0.0.0.0" || host == "::" || host == "[::]" {
+			host = "127.0.0.1"
+		}
+	}
+	return net.JoinHostPort(host, strconv.Itoa(portNumber)), nil
+}
+
+// needsRealityProbe covers both credential edits and public entry changes.
+// A successful service reload does not prove that the new listener can serve
+// a client: an occupied Nginx port can leave old workers alive while the
+// reload command itself exits successfully. Probe the generated Reality link
+// through the public endpoint before committing metadata for the new port.
+func needsRealityProbe(res xraycfg.EditResult) bool {
+	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+		return true
+	}
+	publicPortChanged := false
+	for _, field := range res.Changed {
+		if field == "public-port" {
+			publicPortChanged = true
+			break
+		}
+	}
+	if !publicPortChanged {
+		return false
+	}
+	switch res.Mode {
+	case xraycfg.ModeReality, xraycfg.ModeRealityNginx, xraycfg.ModeRealityBalance:
+		return true
+	default:
+		return false
+	}
+}
+
 // editPlan describes an edit without exposing any config bytes or credentials.
 // Every listed validation step is one the apply path really performs.
 func editPlan(configPath string, report EditReport, res xraycfg.EditResult, frontDir, schedulePath string, tlsTouched bool) change.Plan {
@@ -512,7 +647,7 @@ func editPlan(configPath string, report EditReport, res xraycfg.EditResult, fron
 	if schedulePath != "" {
 		scope += " + certificate renewal target"
 	}
-	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+	if needsRealityProbe(res) {
 		steps = append(steps, "vless+reality handshake with the new link")
 	}
 	if tlsTouched {
@@ -579,8 +714,15 @@ func restoreEditState(ctx context.Context, spec EditSpec, config fileState, ngin
 		}
 	}
 	if !spec.NoRestart && runtimeChanged {
+		// A failed candidate can exhaust systemd's start limit, so a plain
+		// restart of the restored unit is rejected with "start request repeated
+		// too quickly". Clear the failed state first, then require the restored
+		// service to actually become active.
+		_ = service(ctx, "reset-failed", "xray")
 		if err := service(ctx, "restart", "xray"); err != nil {
 			restoreErr = joinRollbackErr(restoreErr, "xray restart", err)
+		} else if state := waitActive(ctx); state != "active" {
+			restoreErr = joinRollbackErr(restoreErr, "xray rollback", fmt.Errorf("xray did not become active after rollback (state %s)", state))
 		}
 	}
 	if nginxDir != "" {
@@ -605,6 +747,7 @@ func joinRollbackErr(current error, step string, err error) error {
 func editBase(paths host.Paths, raw []byte) (xraycfg.EditDefaults, string, error) {
 	var probe struct {
 		Inbounds []struct {
+			Protocol       string `json:"protocol"`
 			Listen         string `json:"listen"`
 			Port           int    `json:"port"`
 			StreamSettings struct {
@@ -622,9 +765,16 @@ func editBase(paths host.Paths, raw []byte) (xraycfg.EditDefaults, string, error
 	if err := json.Unmarshal(raw, &probe); err != nil {
 		return xraycfg.EditDefaults{}, "", fmt.Errorf("runtime config is not valid JSON: %w", err)
 	}
+	// `xray api enable` may place its dokodemo-door endpoint first. Classify the
+	// install from the first proxy inbound instead of inbounds[0], otherwise an
+	// api-first node reads as security "" and is misclassified as mode none.
 	security := ""
-	if len(probe.Inbounds) > 0 {
-		security = probe.Inbounds[0].StreamSettings.Security
+	for _, in := range probe.Inbounds {
+		if !strings.EqualFold(in.Protocol, "vless") {
+			continue
+		}
+		security = in.StreamSettings.Security
+		break
 	}
 	dir, dirErr := joinDir(paths, nginxDirRel)
 	if dirErr != nil {
@@ -726,6 +876,8 @@ func listenPort(conf string, fallback int) int {
 		} else if i := strings.LastIndex(value, ":"); i >= 0 {
 			value = value[i+1:]
 		}
+		// A bare `listen 8443;` keeps the terminator in the token.
+		value = strings.TrimSuffix(value, ";")
 		if port, err := strconv.Atoi(value); err == nil {
 			return port
 		}
@@ -970,6 +1122,19 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	if res.Mode != xraycfg.ModeTLSDirect && meta.Install != nil {
 		// Keep the snapshot describing the live origin, not the pre-edit one.
 		meta.Install.Target, meta.Install.ServerNames = realityOrigin(config)
+	}
+	// A public-port edit (and, in a direct topology, the inbound move that
+	// accompanies it) changes the client-facing entry. Persist it so the home
+	// page, share links and later edits stop describing the old port.
+	changedPublicPort := false
+	for _, field := range rep.Changed {
+		if field == "public-port" {
+			changedPublicPort = true
+			break
+		}
+	}
+	if changedPublicPort && res.PublicPort > 0 && meta.Install != nil {
+		meta.Install.Port = res.PublicPort
 	}
 	// Persist link-only preferences. An empty pair clears the field instead of
 	// writing a meaningless default.

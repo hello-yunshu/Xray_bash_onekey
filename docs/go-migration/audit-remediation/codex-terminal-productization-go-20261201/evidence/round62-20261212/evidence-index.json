@@ -1,0 +1,20 @@
+{
+  "round": 62,
+  "date": "2026-12-12",
+  "productCommit": "b3f71a502",
+  "candidateSha256": "c9c96f22defa9d9c6b7c1b73fa07f722af29406c8ce525f6266b544b013bea4c",
+  "report": "../../report-round62-20261212.md",
+  "overall": "NO_COLOR_SCREEN_CONTROL_FIXED_4_REPRESENTATIVE_FRAMES_PASS; GOAL_NO_GO_OPEN",
+  "screens": 4,
+  "gate": "gates/nocolor-check.json",
+  "beforeAfter": "before/ contains Round61 transcripts showing previous-page residue",
+  "configSha256": {
+    "reality": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "ws": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb"
+  },
+  "limitations": [
+    "Only four NO_COLOR representative flows were recaptured.",
+    "No native RTL, Windows/mobile or complete size matrix.",
+    "Full Goal remains open."
+  ]
+}

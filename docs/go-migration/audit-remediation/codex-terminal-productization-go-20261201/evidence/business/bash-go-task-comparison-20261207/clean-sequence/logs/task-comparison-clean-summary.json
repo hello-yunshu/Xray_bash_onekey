@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-07",
+  "host": "Ubuntu .223; all real service tasks inside disposable idleleo-e2e:24.04 Docker/systemd container",
+  "bashBaseline": {
+    "version": "3.3.6",
+    "sourceCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+    "installBlob": "6b259f326e311a672779596ac454f027c7731924"
+  },
+  "runtime": {
+    "xray": "26.11.9",
+    "initialVlessClients": 1,
+    "finalVlessClients": 1,
+    "finalXrayActive": true,
+    "finalXrayConfigTestExit": 0,
+    "finalPort": 443,
+    "finalConfigSha256": "56b63d5f070320169b043f66ec1d75b988ba2784da1aa80d3cae52661aeaa31a"
+  },
+  "tasks": {
+    "bashInstall": {
+      "result": "PASS",
+      "facts": [
+        "frozen Bash v3.3.6 installer installed actual Xray 26.11.9",
+        "Xray active; initial one-client config; xray run -test exit 0"
+      ]
+    },
+    "goMigration": {
+      "result": "PASS_CLEAN_SEQUENCE",
+      "facts": [
+        "Go menu prepared, validated and activated in the clean sequence",
+        "entry points to Go manager; bridge reports COMMITTED; Xray stayed active; runtime config hash unchanged across activation"
+      ]
+    },
+    "bashUserAddRemove": {
+      "result": "PASS_MENU_CONFIG_AND_SERVICE_ONLY",
+      "facts": [
+        "actual Bash menu add changed client count 1 to 2; service active and config test exit 0",
+        "actual Bash menu remove changed count 2 back to 1",
+        "No separate old/new client data-plane probe was run for the Bash add/remove sequence."
+      ]
+    },
+    "goUserAddRemove": {
+      "result": "PARTIAL_MENU_COMMIT_AND_ADD_CLIENT_PROBE",
+      "facts": [
+        "actual Go menu add 1 to 2, COMMITTED; client data-plane returned HTTP 301 and 167 bytes",
+        "actual Go menu removal 2 to 1, COMMITTED; config test exit 0; Xray active; post-removal hash differs from pre-add hash, so only count/health are claimed",
+        "Post-removal bridge audit recorded one remaining client, COMMITTED, active service and Xray config test 0; no negative client probe was run to prove the removed credential no longer connects."
+      ]
+    },
+    "bashPort": {
+      "result": "PARTIAL_MENU_CONFIG_ONLY",
+      "facts": [
+        "actual Bash menu changed 443 to 8443 and explicitly changed back to 443; each config test exit 0 and service active",
+        "the separate backup-restore attempt also wrote the prior port-443 config before reporting failure while replacing the active Xray binary; this is partial restoration evidence, not a restore pass",
+        "Phase BCD real client on port 8443 and after the rejected busy-port change returned HTTP 301 / 167 bytes; no client probe was recorded after the separate 443 restoration"
+      ]
+    },
+    "goPort": {
+      "result": "BLOCKED_BY_OWNERSHIP_GUARD",
+      "facts": [
+        "baseline menu disabled the port task because old Bash metadata has no Go install.port",
+        "controlled UI experiment inferred the sole verified VLESS listener and enabled the route; Go core then refused to edit only its copy because /etc/idleleo/conf/install_config.json remains Bash-owned",
+        "attempted change did not write; port remained 443, Xray active, config test exit 0; unsafe visibility-only patch was reverted"
+      ]
+    },
+    "bashBackupRestore": {
+      "result": "PARTIAL_RESTORE_REPORTED_FAILURE_CONFIG_REVERTED",
+      "facts": [
+        "real Bash menu created a backup successfully",
+        "restore menu reported failure: cp could not replace the active /usr/local/bin/xray binary (Text file busy)",
+        "the config had already returned to the prior port 443 and digest; Xray remained active and config-test exit was 0, but the full restore transaction did not complete",
+        "no client data-plane probe was run after this partial restore; do not treat the restored config state as a successful full restore"
+      ]
+    },
+    "goBackupRestore": {
+      "result": "PASS_TRANSACTION_FILES_SERVICE_CONFIG_AND_RESTORED_CLIENT_PROBE",
+      "facts": [
+        "Go menu created a 6-file 4306-byte archive and verified it",
+        "after adding a test user, Go menu restore previewed then restored 6 files; generated pre-restore backup; user count returned to 1; Xray active and config test exit 0",
+        "After restore, real Xray 26.11.9 Reality server and Xray client via local SOCKS returned HTTP 301 and 167 bytes; see go/go-after-restore-client-probe.json.",
+        "Redacted command/time/raw curl stdout are archived in go/go-after-restore-client-probe.log, runId go-after-restore-probe-20261207-rerun01."
+      ]
+    },
+    "goServiceLogs": {
+      "result": "PASS_READ_ONLY",
+      "facts": [
+        "Go diagnostics menu reports xray active/enabled, nginx absent/inactive, idleleo scheduler timer active/enabled",
+        "Go menu opened actual Xray error log; only service-start events appeared"
+      ]
+    },
+    "goUpdateCheck": {
+      "result": "UNAVAILABLE_NO_CHANNEL",
+      "facts": [
+        "actual update-check menu reports no update channel configured; no update was applied"
+      ]
+    },
+    "certificate": {
+      "result": "NOT_APPLICABLE_TO_FIXTURE",
+      "facts": [
+        "both sides use Reality/raw and no TLS certificate; this does not close the overall certificate comparison requirement"
+      ]
+    }
+  },
+  "limitations": [
+    "This is not the complete D2 Bash/Go task matrix: Bash service/log and update parity remain unverified; Go port remains safely blocked by legacy ownership; certificate comparison needs a TLS fixture.",
+    "Go candidate is not bound to a trusted release manifest and update channel is unconfigured.",
+    "Original mixed-order container migration drift failure remains preserved separately; this clean sequence does not erase it.",
+    "Bash port and Bash user mutations lack a dedicated same-sequence client data-plane probe; Go user deletion lacks a negative probe against the removed credential.",
+    "Bash port/user operations and Go user deletion still lack the listed positive/negative data-plane checks; Bash backup restore data plane was not re-probed."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "round": 72,
+  "date": "2026-12-12",
+  "productFixCommit": "998ddaf85225dc9d59e1bdbf087d30705376df57",
+  "gofmtCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
+  "candidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
+  "candidateBinding": "Built before gofmt-only field alignment; rebuilt at ab5620bdb with identical SHA-256",
+  "report": "../../report-round72-20261212.md",
+  "overall": "REAL_TWO_CONTAINER_REALITY_BALANCE_E2E_AND_MENU_REMOVE_READd_PASS; FULL_GOAL_NO_GO",
+  "installation": {
+    "primary": "cli/primary-install-r2.json",
+    "secondary": "cli/secondary-install.json",
+    "initialFailure": "logs/primary-install.failed.err",
+    "finalStatus": "gates/live-state-after-menu.txt"
+  },
+  "menu": {
+    "pty": "pty/",
+    "visibleText": "gates/*.pty.txt",
+    "phases": 9,
+    "remove": "backends=1 changed=true",
+    "add": "backends=2 changed=true"
+  },
+  "dataPlane": {
+    "summary": "gates/dataplane-verified.json",
+    "initialHarnessFailure": "cli/dataplane.initial-harness-fail.json",
+    "roundRobin": "12/12; primary 8->14, secondary 5->11",
+    "secondaryDown": "8/8; primary 14->22, secondary unchanged 11",
+    "recovery": "first request rejoined; six supplementary 200; secondary 12->15",
+    "menuReadd": "8/8; primary 25->30, secondary 15->18",
+    "isolation": "unknown SNI rejected; plain HTTP 400/248; backend counts unchanged"
+  },
+  "tests": {
+    "goTestAll": "PASS",
+    "goVetAll": "PASS",
+    "raceHostRuntimeChangeCLIDeployNginx": "PASS",
+    "gofmt": "ab5620bdb clean",
+    "log": "logs/go-final-r7.log"
+  },
+  "visual": "../../visual-review-round72.json",
+  "privacy": {
+    "first": "gates/privacy-first.txt",
+    "second": "gates/privacy-second.txt",
+    "findings": 0
+  },
+  "notProven": [
+    "first-run reality-balance menu wizard and identity distribution",
+    "public DNS/CA/production two-host network",
+    "native RTL/Windows/mobile and owner acceptance",
+    "all topologies, online translations, session timing, D2-07/D2-13 and OPS"
+  ]
+}

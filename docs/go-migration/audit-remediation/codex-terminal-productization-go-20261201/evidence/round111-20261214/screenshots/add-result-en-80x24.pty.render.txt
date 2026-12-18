@@ -1,0 +1,24 @@
+  Add a user…
+
+  Committed; verification incomplete
+  Transaction state: COMMITTED
+  Target: r111direct
+  ✓ Configuration committed.
+  ! Client connection was not verified.
+  Next: press 1 to view connection information, or 0 to return to Users.
+
+  1  Share
+
+  0  Return to Users   ·   ?  Help   ·   L  Change language
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/07 13:15:52.761785 [Info] infra/conf/serial: Reading config: &{Name:/tmp/xray-client-qa.json Format:json}
+2026/12/07 13:15:52.762965 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/07 13:15:52.764468 [Warning] core: Xray 26.11.9 started
+2026/12/07 13:15:53.015567 from tcp:127.0.0.1:39256 accepted tcp:127.0.0.1:8080

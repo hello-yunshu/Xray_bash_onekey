@@ -1,0 +1,13 @@
+{
+  "phase": "r136-grpc-v2",
+  "pass": true,
+  "network": "grpc",
+  "security": "tls",
+  "sni": "node.example.invalid",
+  "addr": "<sanitized-container-ip>",
+  "origin": "http://example.com/",
+  "httpStatus": "HTTP/1.1 200 OK",
+  "bodyBytes": 589,
+  "marker": "Example Domain",
+  "realClientStarted": true
+}

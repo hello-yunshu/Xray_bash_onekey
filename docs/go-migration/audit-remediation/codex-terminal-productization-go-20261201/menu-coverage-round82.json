@@ -1,0 +1,32 @@
+{
+  "round": 82,
+  "date": "2026-12-13",
+  "productCommit": "2b3c791eb24a4f7e6d74314bfecf0dbbd435568f",
+  "evidenceSanitizationCommit": "2aa7c5964338f6ad981f8b813d7bb9f59deefa35",
+  "candidate": "idleleo-r82a",
+  "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
+  "catalogMessages": 1158,
+  "updates": [
+    {
+      "area": "runtime status",
+      "route": "5 -> D -> 1 (Runtime and diagnostics group -> View runtime status)",
+      "coreEntry": "existing status --json / app.Status; no second status implementation",
+      "status": "STRUCTURED_STATUS_REAL_PTY_PASS",
+      "proven": "Reality zh 80x24, TLS+Nginx zh 40x24 and Reality en 80x24 opened typed status; matched metadata, services, drift/warning/alert counts and localized stable warnings displayed; details, R recheck and 0 return exercised; no raw JSON or config hash dumped.",
+      "evidence": [
+        "evidence/round82-20261213/pty",
+        "evidence/round82-20261213/rendered",
+        "evidence/round82-20261213/gates/full-gates.log",
+        "internal/cli/menu_status_test.go"
+      ],
+      "notProven": "Only three real PTY combinations; six-language rendering is unit-tested, not all six captured live. Alert detail and malformed report states are fixture-tested. Does not close Rill, every maintenance/report page, full topology or owner visual acceptance."
+    }
+  ],
+  "cliCompatibility": {
+    "statusCommand": "unchanged",
+    "jsonSchema": "unchanged",
+    "exitCodes": "unchanged",
+    "note": "The menu ignores status exit code only after attempting to decode a valid partial report; malformed JSON still shows an explicit error and sanitized diagnostic."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

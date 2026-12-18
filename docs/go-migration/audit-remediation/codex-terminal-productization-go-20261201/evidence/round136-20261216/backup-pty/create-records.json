@@ -1,0 +1,18 @@
+[
+  {
+    "id": "backup-menu.pty",
+    "kind": "recovered raw frame from first capture; collector timed out after created page because wait token mismatched",
+    "raw": "create-raw/backup-menu.pty.log",
+    "text": "  Menu › Maintenance and updates › Backup & restore\n\n  1  Create backup (includes keys)…\n  2  Verify backup\n  3  Restore from backup…\n  4  Recover interrupted transaction\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › ",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "captureNote": "No verify action was sent by this first collector; verification was completed in a separate later session against the same archive."
+  },
+  {
+    "id": "create-confirm.pty",
+    "kind": "recovered raw frame from first capture; collector timed out after created page because wait token mismatched",
+    "raw": "create-raw/create-confirm.pty.log",
+    "text": "  Create backup (includes keys)…\n\n  This creates a backup containing private keys, saved with product permissions.\n  Default is cancel. Choose 1 to continue.\n\n  1  Continue\n  0  Cancel\n  Confirm action › ",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "captureNote": "No verify action was sent by this first collector; verification was completed in a separate later session against the same archive."
+  }
+]

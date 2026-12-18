@@ -1,0 +1,40 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;97m  [92m●[48;5;238;97m Xray: active                   [0m
+[48;5;238;97m  Protocol: TLS + onlyws           [0m
+[48;5;238;97m  Users: 1 · Certificate: 89 days  [0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[1;36mMenu › Certificates[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View certificate status
+[36m2[0m  Check certificate renewal
+[36m3[0m  Issue or renew certificate
+[36m4[0m  View renewal schedule
+[36m5[0m  Clean unused managed certificates…
+[36m6[0m  Run configured certificate renewal
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mCertificate status[0m
+
+[48;5;238;97m  Certificate: valid; private key present: yes                                [0m
+[48;5;238;37m  Validity: 2026-12-07T10:44:30Z to 2027-03-07T10:44:30Z; 0 days elapsed, 89  [0m
+[48;5;238;37m  days remaining; renewal opens at 2027-02-05T10:44:30Z; renewal window: 30   [0m
+[48;5;238;37m  days                                                                        [0m
+[48;5;238;37m  Automatic renewal: scheduler yes; task no; timer active; last run not       [0m
+[48;5;238;37m  recorded; result not recorded; alert no                                     [0m
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

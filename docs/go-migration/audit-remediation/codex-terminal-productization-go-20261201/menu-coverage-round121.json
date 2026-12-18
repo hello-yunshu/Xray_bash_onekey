@@ -1,0 +1,45 @@
+{
+  "round": 121,
+  "date": "2026-12-15",
+  "productCommit": "340d91953",
+  "previousProductCommit": "37861c9f1",
+  "candidate": "r121b",
+  "candidateSha256": "7169732bfbac8ee1c206b68612250bf3584594b02c94b1d2de1a92b3ffe5212d",
+  "catalogMessages": 1411,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closed": [
+    "All 18 contract screens have real r121a/r121b PTY frames, VT renders and PNGs; 14 r121a plus four scoped r121b replacements",
+    "Independent text review initially 14 PASS / 4 PARTIAL / 0 FAIL; four follow-up items CLOSED only for specified text frames",
+    "Selected user is named in summary; status returns to diagnostics; narrow result footer has localized Back/Help/Language labels; unknown service offers diagnostics",
+    "Raw log lstat detail moved behind 2; None TLS omitted; relay disabled category no longer uses ambiguous [x]; numeric action gutter preserved during wrapping",
+    "Real user add/remove/cancel, Reality port ok/error and none/ws partial flows executed in disposable containers; config SHAs restored and fault rule removed",
+    "r121a and r121b full go test/vet/race/catalog/build passed; 37861c9f1 has 8/8 CI; 340d91953 CI pending at ledger creation"
+  ],
+  "evidence": "evidence/round121-20261215/",
+  "screenMatrix": "design-screen-matrix-round121.json",
+  "notProven": [
+    "same final SHA for all 18 screens; ANSI/color/glyph and owner visual acceptance",
+    "six languages x all screens/results/sizes and native RTL/Windows/mobile",
+    "real PTY for all new language/return paths and home unknown advice; certificate/port details not all recaptured",
+    "signed component update, remaining dynamic messages, public ACME/trusted certificate, Nginx mutation/rollback and full topology/client matrix",
+    "secondary, migration/restore, immediate session disconnect, online Actions, D2-07/D2-13 and formal OPS"
+  ],
+  "homeLocales": {
+    "cases": 36,
+    "pass": 36,
+    "scope": "six languages x 40/80/120 columns x 24/40 rows; real PTY prompt/no-catalog plus conservative layout checks; independent text review NONE",
+    "notProven": [
+      "native RTL shaping/bidi",
+      "ANSI/color/glyph visual acceptance",
+      "other screens and result states"
+    ],
+    "evidence": "evidence/round121-20261215/home-locales/validation.json"
+  },
+  "ci340d91953": {
+    "success": 7,
+    "cancelled": 1,
+    "all8Success": false,
+    "testInstallRun": 49400574232,
+    "rerun": "NOT_AUTHORIZED_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION"
+  }
+}

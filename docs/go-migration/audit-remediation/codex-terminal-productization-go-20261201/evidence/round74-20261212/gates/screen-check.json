@@ -1,0 +1,128 @@
+{
+  "result": "PASS",
+  "screens": [
+    {
+      "run": "en-40x24-cancelled.pty",
+      "lang": "en",
+      "cols": 40,
+      "rows": 24,
+      "nonblankCells": 104,
+      "maxLineCells": 34,
+      "promptVisible": true,
+      "maxDisplayWidth": 34
+    },
+    {
+      "run": "en-80x24-cancelled.pty",
+      "lang": "en",
+      "cols": 80,
+      "rows": 24,
+      "nonblankCells": 104,
+      "maxLineCells": 40,
+      "promptVisible": true,
+      "maxDisplayWidth": 40
+    },
+    {
+      "run": "fa-40x24-cancelled.pty",
+      "lang": "fa",
+      "cols": 40,
+      "rows": 24,
+      "nonblankCells": 95,
+      "maxLineCells": 33,
+      "promptVisible": true,
+      "maxDisplayWidth": 33
+    },
+    {
+      "run": "fa-80x24-cancelled.pty",
+      "lang": "fa",
+      "cols": 80,
+      "rows": 24,
+      "nonblankCells": 95,
+      "maxLineCells": 33,
+      "promptVisible": true,
+      "maxDisplayWidth": 33
+    },
+    {
+      "run": "fr-40x24-cancelled.pty",
+      "lang": "fr",
+      "cols": 40,
+      "rows": 24,
+      "nonblankCells": 126,
+      "maxLineCells": 38,
+      "promptVisible": true,
+      "maxDisplayWidth": 38
+    },
+    {
+      "run": "fr-80x24-cancelled.pty",
+      "lang": "fr",
+      "cols": 80,
+      "rows": 24,
+      "nonblankCells": 126,
+      "maxLineCells": 50,
+      "promptVisible": true,
+      "maxDisplayWidth": 50
+    },
+    {
+      "run": "ko-40x24-cancelled.pty",
+      "lang": "ko",
+      "cols": 40,
+      "rows": 24,
+      "nonblankCells": 64,
+      "maxLineCells": 22,
+      "promptVisible": true,
+      "maxDisplayWidth": 37
+    },
+    {
+      "run": "ko-80x24-cancelled.pty",
+      "lang": "ko",
+      "cols": 80,
+      "rows": 24,
+      "nonblankCells": 64,
+      "maxLineCells": 22,
+      "promptVisible": true,
+      "maxDisplayWidth": 37
+    },
+    {
+      "run": "ru-40x24-cancelled.pty",
+      "lang": "ru",
+      "cols": 40,
+      "rows": 24,
+      "nonblankCells": 108,
+      "maxLineCells": 33,
+      "promptVisible": true,
+      "maxDisplayWidth": 33
+    },
+    {
+      "run": "ru-80x24-cancelled.pty",
+      "lang": "ru",
+      "cols": 80,
+      "rows": 24,
+      "nonblankCells": 108,
+      "maxLineCells": 41,
+      "promptVisible": true,
+      "maxDisplayWidth": 41
+    },
+    {
+      "run": "zh-40x24-cancelled.pty",
+      "lang": "zh",
+      "cols": 40,
+      "rows": 24,
+      "nonblankCells": 55,
+      "maxLineCells": 15,
+      "promptVisible": true,
+      "maxDisplayWidth": 24
+    },
+    {
+      "run": "zh-80x24-cancelled.pty",
+      "lang": "zh",
+      "cols": 80,
+      "rows": 24,
+      "nonblankCells": 55,
+      "maxLineCells": 15,
+      "promptVisible": true,
+      "maxDisplayWidth": 24
+    }
+  ],
+  "note": "pyte final-grid checks; RTL visual bidi is not asserted by cell geometry",
+  "displayWidthFailures": [],
+  "displayWidthResult": "PASS"
+}

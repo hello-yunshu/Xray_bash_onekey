@@ -1,0 +1,46 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé  [0m
+
+[2m─────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray: actif     │ Reality + raw  ·  Port d’entrée public : 8443          [0m
+[48;5;238;37m  Nginx: Sans objet │ Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m─────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m6
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m──────────────────────────────────────────────────[0m
+[36m1[0m  Mises à jour
+[36m2[0m  Composants et GeoData
+[36m3[0m  Sauvegarde et restauration
+[36m4[0m  Migration et réparation
+[36m5[0m  Désinstallation
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m5
+La commande de désinstallation arrête les services gérés et supprime les
+binaires ainsi que les métadonnées de service gérés. La configuration et les
+fragments Nginx gérés sont conservés.
+[2J[H[48;5;238;97m  Continuer ? Les services et binaires Xray/Nginx gérés seront supprimés ; la  [0m
+[48;5;238;97m  configuration Xray et les fragments Nginx gérés seront conservés.            [0m
+[48;5;58;93m  Annulation par défaut. Choisissez 1 pour continuer.                          [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Continuer
+[48;5;235;37m  0  Annuler  [0m
+[48;5;236;1;97m  Confirmer l’action › [0m0
+[2J[H[48;5;238;37m  Annulé ; aucune modification effectuée.  [0m
+[48;5;238;37m  Aucune modification n'a été écrite.      [0m
+
+0  Retour
+[48;5;236;1;97m  Choisissez une action › [0m

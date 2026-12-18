@@ -1,0 +1,74 @@
+[
+  {
+    "conclusion": "success",
+    "databaseId": 49005805892,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Privacy Guard",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:47:21Z",
+    "workflowName": "Privacy Guard"
+  },
+  {
+    "conclusion": "success",
+    "databaseId": 49005805926,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Go CLI catalog",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:47:18Z",
+    "workflowName": "Go CLI catalog"
+  },
+  {
+    "conclusion": "success",
+    "databaseId": 49005805954,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Go preview qualification (NOT FOR RELEASE)",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:46:57Z",
+    "workflowName": "Go preview qualification (NOT FOR RELEASE)"
+  },
+  {
+    "conclusion": "success",
+    "databaseId": 49005805921,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Go real-root change acceptance (container)",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:49:03Z",
+    "workflowName": "Go real-root change acceptance (container)"
+  },
+  {
+    "conclusion": "success",
+    "databaseId": 49005805967,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Go production parity release qualification",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:49:01Z",
+    "workflowName": "Go production parity release qualification"
+  },
+  {
+    "conclusion": "failure",
+    "databaseId": 49005805865,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Test Install",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:48:46Z",
+    "workflowName": "Test Install"
+  },
+  {
+    "conclusion": "success",
+    "databaseId": 49005805861,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Go parity stage gate",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:49:11Z",
+    "workflowName": "Go parity stage gate"
+  },
+  {
+    "conclusion": "success",
+    "databaseId": 49005789524,
+    "headSha": "ad930f60cc39cacb68fc62d845184999e4cbb4d1",
+    "name": "Privacy Guard",
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:47:17Z",
+    "workflowName": "Privacy Guard"
+  }
+]

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "round": 16,
+  "candidateSha256": "c3ee3259da81a4a309e6d7ac7ecf709c91db3e286e42e7d882acdbc534820aaf",
+  "redaction": "clean",
+  "files": [
+    {
+      "path": "README.md",
+      "sizeBytes": 5725,
+      "sha256": "930782f54ebc31f132ec5d5c8bf3eb184ab492a094e670152d2ee517349cd0ca"
+    },
+    {
+      "path": "SHA256SUMS",
+      "sizeBytes": 3515,
+      "sha256": "b781c39f02270d450ee6e5102971ac7c1f736be0be3ef3c16f5997048e1abd6e"
+    },
+    {
+      "path": "attempts/attempt-invalid-config.log",
+      "sizeBytes": 700,
+      "sha256": "c13eb729417f1eb86f5cd00443b69a90feb12d956ed0c5fa113587337856ace6"
+    },
+    {
+      "path": "attempts/f13-cgo1-recapture/candidate-sha256.txt",
+      "sizeBytes": 85,
+      "sha256": "0d09b8a8152d78325cea51610be9ac45fcd71ecf8a90f1ffd007625a3e955d2d"
+    },
+    {
+      "path": "attempts/f13-cgo1-recapture/commands.log",
+      "sizeBytes": 26063,
+      "sha256": "1de1f641776885afe8d3af991771f129696bc20ded9325fe8ea91966743f5ba7"
+    },
+    {
+      "path": "attempts/f13-cgo1-recapture/fixture-result.json",
+      "sizeBytes": 250,
+      "sha256": "f46a4043cfb2924b0cc3e35ea8aa4a8fcd5d0933eb55877b46fd2300facfd3c8"
+    },
+    {
+      "path": "attempts/f13-cgo1-recapture/run.log",
+      "sizeBytes": 10251,
+      "sha256": "a8b21a944ce70cc022daf3a539174100060e58b9e356878875ea2ee2f47e7c9f"
+    },
+    {
+      "path": "attempts/f13-nonroot.log",
+      "sizeBytes": 9409,
+      "sha256": "6afe13886b47f3aec79605ce9ce5889a0bf672cde1d34b7bf1829e62686909cb"
+    },
+    {
+      "path": "attempts/f13-path-attempts/attempt-cli-args.log",
+      "sizeBytes": 302,
+      "sha256": "f29e167c860eb718ab0bd206e2f4630bd0eeff684f369631923dac780ff3c7e1"
+    },
+    {
+      "path": "attempts/f13-path-attempts/nginx-path-unavailable-commands.log",
+      "sizeBytes": 9005,
+      "sha256": "e46563385e5478dc2737b35b38c6ea020a245e8366ae905d50ee279323a48a5a"
+    },
+    {
+      "path": "attempts/f13-path-attempts/nginx-path-unavailable-fixture-result.json",
+      "sizeBytes": 250,
+      "sha256": "a2d7f86aac35f62ece40fc9bef66d116cbbee00054e756b61f2cbefe3d9bff2c"
+    },
+    {
+      "path": "attempts/f13-path-attempts/nginx-path-unavailable-run.log",
+      "sizeBytes": 5560,
+      "sha256": "0a88c9d24f4e54f8f9743c22e3a6023aa08a45e8b5b91cdae8475c9e2efd256f"
+    },
+    {
+      "path": "attempts/menu-pty-capture.txt",
+      "sizeBytes": 467,
+      "sha256": "6eeb120e98032d86ba0cc4eb1e034aa91c43bfdd98948e0de3048c0db3f9ead7"
+    },
+    {
+      "path": "attempts/round16-reverification-notes.md",
+      "sizeBytes": 2074,
+      "sha256": "100a1b6090c0a1f8866cee40832fcaeb2e97d1a31ce8f1dc4f05cb5a1a90b6dc"
+    },
+    {
+      "path": "build/build-test-vet-i18n.log",
+      "sizeBytes": 326,
+      "sha256": "57cb899d478e545cb6a45f1d0688b15d66f4f9696dfd2a0b79076b41571893a6"
+    },
+    {
+      "path": "build/candidate-sha256.txt",
+      "sizeBytes": 81,
+      "sha256": "31697eb782b36cec7d9477928b8b21b8110014929deca40891835b4c8b8f50c2"
+    },
+    {
+      "path": "build/ci-product-commit.json",
+      "sizeBytes": 402,
+      "sha256": "02577c7e81d039131ab62940be877ceb0dfcab3bea58aea61445549dfc44b220"
+    },
+    {
+      "path": "build/go-image-id.txt",
+      "sizeBytes": 72,
+      "sha256": "bb3f2a9c3a5c6a7514a0a2ba7f98b787e6edade982d2f193bd01f03a2ca7590f"
+    },
+    {
+      "path": "build/i18n-check.log",
+      "sizeBytes": 35,
+      "sha256": "91aabc6edd502523c238dfe9f968f9402be7188e28af0535a3d2a5170c8fe587"
+    },
+    {
+      "path": "channel-cli/configure.json",
+      "sizeBytes": 93,
+      "sha256": "c17227b04c425570b5b32284b34cda4ffe28f63b4aabdeb82d40c7b064d31a74"
+    },
+    {
+      "path": "channel-cli/status-after.json",
+      "sizeBytes": 115,
+      "sha256": "efeefc8c227cc09ddecc93fd62711484b2ed730f5aab45d492ba814a61241fae"
+    },
+    {
+      "path": "channel-cli/status-before.json",
+      "sizeBytes": 48,
+      "sha256": "18f27fb392a83f7924cdb56e507f910cea73fdcf522f01e78b7b88fab52d1215"
+    },
+    {
+      "path": "component/component-test.pub",
+      "sizeBytes": 113,
+      "sha256": "153ea36a83f6137d3b32a49fae9fc31b68591684525a0e92f807e5c0d7f37b8f"
+    },
+    {
+      "path": "component/manifest-tampered.json",
+      "sizeBytes": 305,
+      "sha256": "9129f9058b886279995a770e741154acce46feb7cac7c2ae21fe0302e95ecc94"
+    },
+    {
+      "path": "component/manifest.json",
+      "sizeBytes": 304,
+      "sha256": "f55f5d74d70f454a2b8e55633e08e0d51b10e35aa18b7db2688f20948fead057"
+    },
+    {
+      "path": "component/run.log",
+      "sizeBytes": 1024,
+      "sha256": "79aa262013cc9db0d71b09710133d239cbbd02fd3f9994ff757edbec60302552"
+    },
+    {
+      "path": "component/tampered.err",
+      "sizeBytes": 135,
+      "sha256": "a0ef7102f7035036c3d909315c1140ec5e56856eebc20e40bedf8c53843658b1"
+    },
+    {
+      "path": "component/update.json",
+      "sizeBytes": 514,
+      "sha256": "4313fa13e46a6713da0b3423739d4bb77570b1caf0aa3bbe6f30418b37d774c5"
+    },
+    {
+      "path": "component/xray-health.log",
+      "sizeBytes": 271,
+      "sha256": "47ef0e3af6e1b892addad10c26a128b449988c89624a80be17557800d8974df1"
+    },
+    {
+      "path": "component/xray-image-id.txt",
+      "sizeBytes": 72,
+      "sha256": "fd1661d37451217e479a0fa512e692aeb5ac8e11cf5776e7cdc029de3385631c"
+    },
+    {
+      "path": "f13/baseline-compare.json",
+      "sizeBytes": 1211,
+      "sha256": "df68e78ba85de12042098abb43a02ebdecf81b2be1dbf5aeaee72b1c0204b2a1"
+    },
+    {
+      "path": "f13/commands.log",
+      "sizeBytes": 26063,
+      "sha256": "a54a61b5c1e18b994e32cbffac65fac3ca9a9f13c9f1c044fadfd0bfe3505f45"
+    },
+    {
+      "path": "f13/component-verification.pub",
+      "sizeBytes": 113,
+      "sha256": "1993ee4add65bd736c6258feb204b75890409632c525156a0a612f185fd29bd4"
+    },
+    {
+      "path": "f13/fixture-result.json",
+      "sizeBytes": 250,
+      "sha256": "3318ad7511fab31d7bf7446eab67e60112a46b617b9762e49284b92041e4ee86"
+    },
+    {
+      "path": "f13/observed.json",
+      "sizeBytes": 327,
+      "sha256": "f4f278da687e63115197a0c967b13d1897b941f06dbbffb7698fc1c3ee5f6b9e"
+    },
+    {
+      "path": "f13/run.log",
+      "sizeBytes": 10383,
+      "sha256": "40dc784db828dfaf9d5056d6de1f060151d2a495354cf990e4ba2d25b5896a06"
+    },
+    {
+      "path": "run_signed_xray_update_in_docker.sh",
+      "sizeBytes": 4479,
+      "sha256": "d3bedd4b7c0fa29aac63ab7d8a5d093dc1a7afa0b6ed385c93857fd8203a1d95"
+    }
+  ]
+}

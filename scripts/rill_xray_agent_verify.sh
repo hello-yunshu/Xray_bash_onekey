@@ -9,6 +9,7 @@ static_check() {
         /opt/rill-xray-agent/bin/rill-xray-agent-runtime
         /opt/rill-xray-agent/bin/rill-xray-agent-agent
         /opt/rill-xray-agent/bin/rill-xray-agent-auto-evaluate
+        /opt/rill-xray-agent/bin/rill-xray-agent-manage
         /etc/systemd/system/rill-xray-agent-runtime.service
         /etc/systemd/system/rill-xray-agent-agent.service
         /etc/systemd/system/rill-xray-agent-apply.path
@@ -23,22 +24,16 @@ static_check() {
     done
     [[ -d "$root/var/spool/rill-xray-agent-apply" ]] || { echo "缺少应用链暂存目录: /var/spool/rill-xray-agent-apply" >&2; exit 1; }
     bash -n "$root/etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh"
-    python3 -m py_compile "$root/opt/rill-xray-agent/python/rill_xray_agent/runtime_service.py"
-    python3 - "$root/etc/rill-xray-agent/config.json" <<'PY'
-import json,sys
-data=json.load(open(sys.argv[1]))
-assert data['routeAssistEnabled'] is False
-assert data['boundedAutoAllowed'] is False
-assert data['mode'] in {'normal','observe-only','safe-disabled'}
-PY
-    python3 - "$root/opt/rill-xray-agent/share/release-capabilities.json" <<'PY'
-import json,sys
-data=json.load(open(sys.argv[1]))
-assert data.get('schemaVersion') == 1
-for f in ('routeAssist','boundedAuto'):
-    assert data['features'][f]['supported'] is True
-    assert data['features'][f]['released'] is False
-PY
+    local manage=${RILL_XRAY_AGENT_MANAGE:-$root/opt/rill-xray-agent/bin/rill-xray-agent-manage}
+    [[ -x "$manage" ]] || { echo "缺少 native manage 校验入口: $manage" >&2; exit 1; }
+    # Native identity + config/release schema checks. REQUIRE_ELF prevents a
+    # path-only pass for the native daemons in staged installation trees.
+    RILL_XRAY_AGENT_VERIFY_REQUIRE_CONFIG=1 \
+    RILL_XRAY_AGENT_MANAGE="$manage" \
+        "$manage" verify-static "$root" || {
+        echo 'native identity/schema/release 校验失败' >&2
+        exit 1
+    }
     echo 'Rill Xray AI 运维助手静态安装校验通过'
 }
 
@@ -50,9 +45,8 @@ PY
 # this script itself only keeps the static package checks.
 runtime_check() {
     command -v systemctl >/dev/null 2>&1 || { echo '缺少 systemctl，无法校验实时运行状态' >&2; exit 1; }
-    source "$root/etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh"
-
-    rxa_verify_live_contract || { echo 'Rill Xray AI 运维助手实时运行校验失败' >&2; exit 1; }
+    export RILL_XRAY_AGENT_MANAGE=${RILL_XRAY_AGENT_MANAGE:-/opt/rill-xray-agent/bin/rill-xray-agent-manage}
+    "$RILL_XRAY_AGENT_MANAGE" verify-live || { echo 'Rill Xray AI 运维助手实时运行校验失败' >&2; exit 1; }
 
     echo 'Rill Xray AI 运维助手实时运行校验通过'
 }

@@ -1,0 +1,36 @@
+{
+  "round": 134,
+  "date": "2026-12-16",
+  "productCommit": "71a0a2b20af47c5080bd22b9ce313792e62ab0eb",
+  "candidate": "r134b",
+  "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+  "entrypoints": {
+    "report": "../../report.md",
+    "tasks": "../../tasks.md",
+    "visualReview": "../../visual-review.md",
+    "agentHandoffs": "../../agent-handoffs.md",
+    "coverage": "../../menu-coverage-round134.json",
+    "gates": "gates/r134b-full-gates.log",
+    "ci": "ci/head-71a0a2b20.json"
+  },
+  "counts": {
+    "finalEnglishPTY": 5,
+    "sixLanguageRotationPTY": 24,
+    "localeGridBad": 0,
+    "successfulDueRotationsRecorded": 6,
+    "retainedArchives": 3,
+    "managedFilesRemovedByDisable": 2,
+    "catalogMessages": 1503,
+    "ciVisibleRuns": 8,
+    "ciSuccess": 7,
+    "ciFailure": 1
+  },
+  "boundaries": [
+    "Due rotation was simulated by backdating logrotate state and invoking the real service, not waiting for a natural weekly trigger.",
+    "Rotate-3/compression evidence covers Xray access.log; Nginx postrotate/reopen and actual TLS ReadWritePaths remain unproven.",
+    "Partial-failure JSON/PTY proves reporting, not rollback.",
+    "24 locale frames cover only rotation confirmation/result at 40x24, not all tasks/results/sizes or native RTL/owner acceptance.",
+    "PNGs are VT reconstructions with font fallback, not design mockups or physical terminal photos.",
+    "CI Test Install failed on Docker Hub auth 403 before repository test script; overall GOAL remains NO_GO/OPEN."
+  ]
+}

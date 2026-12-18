@@ -1,0 +1,16 @@
+spawn docker run --rm -it -e TERM=xterm -v /private/tmp/xray-go-menu-20261128/bin:/out -v /private/tmp/xray-go-menu-20261128/persist:/sandbox golang:1.27.4-bookworm /out/idleleo --root /sandbox
+0
+0
+[1;36mIdleleo · Gestionnaire Xray[0m 0.2.0-phase04
+État: Non installé
+------------------------------------------------------------------------------
+[1m1 Nœuds et partage · Configuration, connexion et QR[0m
+[1m2 Utilisateurs · Consulter et gérer les identifiants[0m
+[1m3 Réseau et sécurité · Relais, backends, Guard, pare-feu[0m
+[1m4 Certificats · Validité et état du renouvellement[0m
+[1m5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé[0m
+[1m6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles[0m
+[1m7 Paramètres · Langue et aide CLI[0m
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

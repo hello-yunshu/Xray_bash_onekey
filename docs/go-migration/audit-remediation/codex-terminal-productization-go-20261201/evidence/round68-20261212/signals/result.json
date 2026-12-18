@@ -1,0 +1,21 @@
+[
+  {
+    "case": "eof",
+    "hostExitCode": 0,
+    "error": null,
+    "newContainerResidualPids": [],
+    "initialHarnessStatus": "PASS",
+    "boundedWithin10s": true,
+    "status": "PASS_BOUNDED_EXIT_NO_RESIDUAL"
+  },
+  {
+    "case": "sigint",
+    "hostExitCode": 130,
+    "error": null,
+    "newContainerResidualPids": [],
+    "initialHarnessStatus": "FAIL",
+    "boundedWithin10s": true,
+    "status": "PASS_BOUNDED_EXIT_NO_RESIDUAL",
+    "exitCodeNote": "130 is the conventional SIGINT exit status; GOAL requires bounded termination, not status zero."
+  }
+]

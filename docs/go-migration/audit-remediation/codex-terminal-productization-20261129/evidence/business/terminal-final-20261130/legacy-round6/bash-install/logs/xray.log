@@ -1,0 +1,6 @@
+<TS> 446e73f84f0c systemd[1]: Started xray.service - Xray Service.
+<TS> 446e73f84f0c xray[<PID>]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+<TS> 446e73f84f0c xray[<PID>]: A unified platform for anti-censorship.
+<TS> 446e73f84f0c xray[<PID>]: 2026/11/30 12:23:21.785724 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+<TS> 446e73f84f0c xray[<PID>]: 2026/11/30 12:23:21.786639 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/11/30 12:23:21.796909 [Warning] core: Xray 26.11.9 started

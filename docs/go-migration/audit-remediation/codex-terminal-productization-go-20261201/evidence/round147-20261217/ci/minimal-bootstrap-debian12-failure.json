@@ -1,0 +1,21 @@
+{
+  "headSha": "bfa1f5bda70ac7318e694951bf5d041b1efd3a39",
+  "runId": 49893566310,
+  "jobId": 153760716624,
+  "jobName": "Minimal Bootstrap (debian:12-slim)",
+  "conclusion": "failure",
+  "failedSteps": [
+    {
+      "name": "Run minimal bootstrap test in container",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 3
+    }
+  ],
+  "phase": "container image pull before repository bootstrap script",
+  "exitCode": 125,
+  "rootCauseEvidence": "docker: Error response from daemon: authentication required - incorrect username or password",
+  "scriptExecuted": false,
+  "log": "minimal-bootstrap-debian12-failure.log",
+  "boundary": "Infrastructure/registry acquisition failure for this attempt; not a bootstrap test assertion or product regression. Original failure retained; any later rerun is a separate attempt."
+}

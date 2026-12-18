@@ -1,0 +1,42 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;97m  [92m●[48;5;238;97m Xray: active                                     [0m
+[48;5;238;37m  Nginx: Not applicable                              [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 8443  [0m
+[48;5;238;97m  Users: 2 · Certificate: not applicable             [0m
+
+[2m───────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m3
+[2J[H[1;36mMenu › Network and security[0m
+
+[2m──────────────────────────────────────────────[0m
+[36mG[0m  Guard and blocking
+[2m   Policy, decoy and blocked destinations[0m
+[36mF[0m  Firewall and Fail2ban
+[2m   Allowed ports, protection and bans[0m
+[36mT[0m  TCP and BBR
+[2m   Inspect, apply or roll back network tuning[0m
+[36mB[0m  Load balancing and relay
+[2m   Upstreams, relay targets and backends[0m
+[36mA[0m  All tasks and legacy shortcuts
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0mb
+[2J[H[1;36mMenu › Network and security › Load balancing and relay[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View backend list
+[36m2[0m  Remove load-balanced backend
+[2m3  Edit relay target and listen port  [x][0m
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

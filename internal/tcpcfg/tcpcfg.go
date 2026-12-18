@@ -209,6 +209,10 @@ type Result struct {
 	StatePath string      `json:"statePath,omitempty"`
 	Applied   []KeyChange `json:"applied"`
 	Message   string      `json:"message,omitempty"`
+	// RecoveryUnverified is set after the journal becomes the recovery record
+	// and a later step fails. It means the final file/runtime state is not
+	// proven restored; it does not mean recovery has definitely failed.
+	RecoveryUnverified bool `json:"recoveryUnverified,omitempty"`
 }
 
 func (m *Manager) managedPath() (string, error) { return m.Paths.Join(ManagedFileRel, true) }
@@ -368,7 +372,7 @@ func (m *Manager) Plan(profile string) (Plan, error) {
 
 // Apply performs the confirmed transition. It is idempotent: a second run with
 // the same file and runtime values returns Changed=false without writing.
-func (m *Manager) Apply(profile string) (Result, error) {
+func (m *Manager) Apply(profile string) (res Result, err error) {
 	keys, err := ProfileKeys(profile)
 	if err != nil {
 		return Result{}, err
@@ -389,7 +393,7 @@ func (m *Manager) Apply(profile string) (Result, error) {
 	}
 	defer release()
 
-	res := Result{Profile: profile, Applied: []KeyChange{}}
+	res = Result{Profile: profile, Applied: []KeyChange{}}
 	mp, err := m.managedPath()
 	if err != nil {
 		return res, err
@@ -487,13 +491,20 @@ func (m *Manager) Apply(profile string) (Result, error) {
 	if err := m.saveState(sp, recoveredState); err != nil {
 		return res, err
 	}
-
+	settled := false
+	defer func() {
+		if !settled {
+			res.RecoveryUnverified = true
+		}
+	}()
 	mode := os.FileMode(0o644)
 	if ours.Exists {
 		mode = os.FileMode(ours.Mode)
 	}
 	if err := m.Backend.WriteFile(mp, []byte(content), mode); err != nil {
-		_ = m.Backend.RemoveFile(sp)
+		if removeErr := m.Backend.RemoveFile(sp); removeErr == nil {
+			settled = true
+		}
 		return res, classifyIO("write "+mp, err)
 	}
 	ownerUID, ownerGID := 0, 0
@@ -501,8 +512,9 @@ func (m *Manager) Apply(profile string) (Result, error) {
 		ownerUID, ownerGID = ours.UID, ours.GID
 	}
 	if err := m.Backend.Chown(mp, ownerUID, ownerGID); err != nil {
-		_ = m.Backend.RemoveFile(sp)
-		_ = m.restoreFile(recoveredState)
+		if restoreErr := m.restoreFile(recoveredState); restoreErr == nil {
+			settled = m.Backend.RemoveFile(sp) == nil
+		}
 		return res, classifyIO("chown "+mp, err)
 	}
 
@@ -515,13 +527,13 @@ func (m *Manager) Apply(profile string) (Result, error) {
 		}
 		if err := m.Backend.WriteSysctl(key, want); err != nil {
 			rbErr := m.rollbackRuntime(applied, oldValues)
-			_ = m.restoreFile(recoveredState)
-			if rbErr != nil {
+			restoreErr := m.restoreFile(recoveredState)
+			if rbErr != nil || restoreErr != nil {
 				recoveredState.AppliedKeys = applied
 				_ = m.saveState(sp, recoveredState)
-				return res, store.New(store.KindCorrupt, "apply failed and runtime restore failed; run `idleleo tcp rollback` manually: "+rbErr.Error(), err)
+				return res, store.New(store.KindCorrupt, "apply failed and runtime/file restore failed; run `idleleo tcp rollback` manually", err)
 			}
-			_ = m.Backend.RemoveFile(sp)
+			settled = m.Backend.RemoveFile(sp) == nil
 			return res, classifyIO("apply "+key, err)
 		}
 		applied = append(applied, key)
@@ -530,13 +542,13 @@ func (m *Manager) Apply(profile string) (Result, error) {
 		got, err := m.Backend.ReadSysctl(key)
 		if err != nil || got != newValues[key] {
 			rbErr := m.rollbackRuntime(applied, oldValues)
-			_ = m.restoreFile(recoveredState)
-			if rbErr != nil {
+			restoreErr := m.restoreFile(recoveredState)
+			if rbErr != nil || restoreErr != nil {
 				recoveredState.AppliedKeys = applied
 				_ = m.saveState(sp, recoveredState)
-				return res, store.New(store.KindCorrupt, "verification and runtime restore both failed; run `idleleo tcp rollback` manually", err)
+				return res, store.New(store.KindCorrupt, "verification and runtime/file restore failed; run `idleleo tcp rollback` manually", err)
 			}
-			_ = m.Backend.RemoveFile(sp)
+			settled = m.Backend.RemoveFile(sp) == nil
 			if err != nil {
 				return res, classifyIO("verify "+key, err)
 			}
@@ -551,10 +563,12 @@ func (m *Manager) Apply(profile string) (Result, error) {
 		if rbErr != nil {
 			return res, store.New(store.KindCorrupt, "state write failed and runtime restore failed; run `idleleo tcp rollback` manually", err)
 		}
-		_ = m.restoreFile(recoveredState)
-		_ = m.Backend.RemoveFile(sp)
+		if restoreErr := m.restoreFile(recoveredState); restoreErr == nil {
+			settled = m.Backend.RemoveFile(sp) == nil
+		}
 		return res, classifyIO("write state "+sp, err)
 	}
+	settled = true
 	res.Changed = true
 	res.Applied = changes
 	res.Message = "profile applied"
@@ -563,8 +577,8 @@ func (m *Manager) Apply(profile string) (Result, error) {
 
 // Rollback retracts only the changes recorded in this transaction's journal.
 // Third-party drift on the same key or file is refused, never overwritten.
-func (m *Manager) Rollback() (Result, error) {
-	res := Result{Applied: []KeyChange{}}
+func (m *Manager) Rollback() (res Result, err error) {
+	res = Result{Applied: []KeyChange{}}
 	if m.Backend.GOOS() != "linux" {
 		return res, store.New(store.KindUnsupported, "TCP management is linux-only", nil)
 	}
@@ -606,7 +620,12 @@ func (m *Manager) Rollback() (Result, error) {
 		return res, err
 	}
 	if ours.Exists {
-		if expectedHash != "" && ours.SHA256 != expectedHash {
+		originalHash := ""
+		if state.FileExisted {
+			originalHash = sha256Hex([]byte(state.FileContent))
+		}
+		alreadyRestored := originalHash != "" && ours.SHA256 == originalHash
+		if expectedHash != "" && ours.SHA256 != expectedHash && !alreadyRestored {
 			return res, store.New(store.KindDrift, "managed sysctl file changed outside idleleo; refusing to roll back (manual review required)", nil)
 		}
 	} else if state.FileExisted {
@@ -640,6 +659,12 @@ func (m *Manager) Rollback() (Result, error) {
 			return res, store.New(store.KindDrift, fmt.Sprintf("%s was changed outside idleleo (now %q); refusing to overwrite", key, got), nil)
 		}
 	}
+	settled := false
+	defer func() {
+		if !settled {
+			res.RecoveryUnverified = true
+		}
+	}()
 	if err := m.restoreFile(state); err != nil {
 		return res, classifyIO("restore "+state.FilePath, err)
 	}
@@ -651,6 +676,7 @@ func (m *Manager) Rollback() (Result, error) {
 	if err := m.Backend.RemoveFile(sp); err != nil {
 		return res, classifyIO("remove state "+sp, err)
 	}
+	settled = true
 	res.Changed = true
 	res.Applied = changes
 	res.Message = "rollback complete"

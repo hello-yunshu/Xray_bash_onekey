@@ -1,0 +1,156 @@
+security-regression	Run Phase 1 regression tests	﻿2026-11-29T16:35:58.4564177Z ##[group]Run set -euo pipefail
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4564609Z ^[[36;1mset -euo pipefail^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4565075Z ^[[36;1m# S1: the ONLINE mutation entrypoint must exit at the Go metadata gate^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4565953Z ^[[36;1m# before OS validation, logging, network, packages or /etc writes.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4566462Z ^[[36;1m# Runs first because it needs a clean runner without /etc/idleleo.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4566923Z ^[[36;1msudo -E bash .github/test/test_install_top_level_refusal.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4567300Z ^[[36;1mbash .github/test/test_redact.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4567810Z ^[[36;1mbash .github/test/test_fail2ban.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4568136Z ^[[36;1mbash .github/test/test_nginx_tar_security.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4568498Z ^[[36;1mbash .github/test/test_nginx_update_rollback.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4568931Z ^[[36;1m# Historical template defect 335f4d8c: the generated xhttp location^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4569389Z ^[[36;1m# must carry an active client_max_body_size 0 and no dead^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4569809Z ^[[36;1m# proxy_buffering next to grpc_pass.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4570145Z ^[[36;1mbash .github/test/test_nginx_xhttp_limits.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4570567Z ^[[36;1m# The Go migration offer must stay invisible to ordinary Bash users:^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4571047Z ^[[36;1m# `-u` never arms it, only explicit --internal-bridge-offer may.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4571467Z ^[[36;1mbash .github/test/test_bridge_offer_dormant.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4571894Z ^[[36;1m# S1: Bash derives state from Go metadata read-only and fails loudly on^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4572315Z ^[[36;1m# a missing field instead of defaulting.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4572657Z ^[[36;1mbash .github/test/test_go_metadata_adapter.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4573000Z ^[[36;1mbash .github/test/test_phase1_safety.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4573432Z ^[[36;1m# Bootstrap dependency / error-propagation regression (13.2-13.4, 13.10):^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4573984Z ^[[36;1m# pkg_install multi-package failure propagation, offline/online language^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4574517Z ^[[36;1m# init ordering, lazy config load, candidate-guard stage diagnostics.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4574963Z ^[[36;1mbash .github/test/test_bootstrap_dependencies.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4575555Z ^[[36;1mbash .github/test/test_log_rotation.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4576165Z ^[[36;1m# Issue #102: metadata must be loaded before the first immutable^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4576637Z ^[[36;1m# candidate URL is constructed; this is separate from the full^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4577020Z ^[[36;1m# zero-state user journey below.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4577367Z ^[[36;1mbash .github/test/test_shell_bootstrap_ordering.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4577781Z ^[[36;1m# Xray update transaction tests (auto + manual mode coverage)^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4578205Z ^[[36;1mbash .github/test/test_xray_update_transaction.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4578591Z ^[[36;1mbash .github/test/test_shell_update_confirmation.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4578962Z ^[[36;1mbash .github/test/test_backup_permissions.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4579373Z ^[[36;1m# User-facing --backup/restore: content completeness, timestamp^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4579867Z ^[[36;1m# selection, corrupt/truncated archive rejection, version reporting.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4580364Z ^[[36;1m# Immutable release candidates published before this test existed^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4580841Z ^[[36;1m# cannot contain it; log the exception instead of failing the legacy^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4581302Z ^[[36;1m# re-verification. Every new candidate from main runs it.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4581717Z ^[[36;1mif [[ -f .github/test/test_backup_restore.sh ]]; then^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4582087Z ^[[36;1m  bash .github/test/test_backup_restore.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4582500Z ^[[36;1m  # Legacy archives without the managed asset symlink must self-heal^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4582974Z ^[[36;1m  # on restore; layout/rollback assertions run here, the real-Xray^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4583405Z ^[[36;1m  # read-through probe runs in stats-readout-matrix.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4583994Z ^[[36;1m  bash .github/test/test_restore_geodata_selfheal.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4584403Z ^[[36;1m  # Traffic stats: api/stats/policy merge is idempotent, the^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4584841Z ^[[36;1m  # downloaded status_config merge source is removed, and^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4585428Z ^[[36;1m  # enable->disable->enable converges byte-for-byte.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4585914Z ^[[36;1m  bash .github/test/test_xray_stats.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4586204Z ^[[36;1melse^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4586644Z ^[[36;1m  echo "legacy candidate predates test_backup_restore.sh; skipped only for immutable re-verification"^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4587305Z ^[[36;1mfi^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4587531Z ^[[36;1mbash .github/test/test_log_privacy.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4587905Z ^[[36;1mbash .github/test/test_install_uninstall_transaction.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4588309Z ^[[36;1mbash .github/test/test_legacy_auto_update_path.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4588689Z ^[[36;1mbash .github/test/test_xray_version_pipefail.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4589070Z ^[[36;1mbash .github/test/test_xray_installer_metadata.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4589498Z ^[[36;1m# Xray config/log ownership must follow the systemd unit account^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4589931Z ^[[36;1m# (Xray-install switched User=nobody -> User=xray).^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4590335Z ^[[36;1mbash .github/test/test_xray_service_user_permissions.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4590791Z ^[[36;1m# Stage 01: certificate renewal must never leave a running Nginx down,^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4591270Z ^[[36;1m# Xray logs must not be world-readable, and new ws/gRPC/xHTTP ONLY^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4591684Z ^[[36;1m# backends must not bind 0.0.0.0 by default.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4592033Z ^[[36;1mbash .github/test/test_ssl_update_recovery.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4592413Z ^[[36;1mbash .github/test/test_cert_update_recovery.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4592840Z ^[[36;1mbash .github/test/test_ws_only_listen_address.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4593272Z ^[[36;1m# Stage 02: the XTLS ONLY profile is gone (Vision/Reality untouched)^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4593744Z ^[[36;1m# and the independent relay role only ever writes a managed Nginx^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4594187Z ^[[36;1m# Stream fragment, with rollback and role persistence.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4594545Z ^[[36;1mbash .github/test/test_relay_node.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4594918Z ^[[36;1m# Stage 03: normal nodes get Xray's native geodata schedule (no^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4595620Z ^[[36;1m# external cron, no restart), scoped asset permissions, and an^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4596074Z ^[[36;1m# honest status view instead of the legacy geo_version.json.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4596468Z ^[[36;1mbash .github/test/test_geodata_native.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4596868Z ^[[36;1m# Stage 05: `-u` runs the newly installed script's internal migration^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4597332Z ^[[36;1m# in the same run; the startup hook remains the fallback for older^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4597761Z ^[[36;1m# updaters and for hosts where the child cannot run.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4598146Z ^[[36;1mbash .github/test/test_geodata_update_path.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4598560Z ^[[36;1m# ANSI output: color variables must be real ESC bytes, non-TTY logs^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4599048Z ^[[36;1m# must stay control-byte free, and a PTY must still render colors.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4599502Z ^[[36;1m# The wrapper turns a missing python3 into an explicit SKIP.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4599891Z ^[[36;1mbash .github/test/test_color_output.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4600269Z ^[[36;1m# Stage 04: auto-update retries are keyed on the failed target^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4600724Z ^[[36;1m# version (legacy .xray/.nginx markers no longer block forever),^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4601184Z ^[[36;1m# metadata falls back to GitHub Raw, and relay nodes never treat a^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4601561Z ^[[36;1m# missing Xray as a failure.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4601899Z ^[[36;1mbash .github/test/test_auto_update_failure_records.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4602329Z ^[[36;1m# Stage 04: Xray 26.7.11 made an unset REALITY minClientVer reject^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4602949Z ^[[36;1m# older clients; the installer/template now write it explicitly and^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4603416Z ^[[36;1m# repair existing configs without touching a user-chosen value.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4603839Z ^[[36;1mbash .github/test/test_reality_min_client_ver.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4604265Z ^[[36;1m# Stage 04: "different" is not "newer". A regressed metadata target^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4604723Z ^[[36;1m# must never reinstall an older Xray/Nginx over a working host.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4605501Z ^[[36;1mbash .github/test/test_version_downgrade_guard.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4606028Z ^[[36;1m# The release workflow tags whatever install.sh declares; CHANGELOG^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4606536Z ^[[36;1m# must have the matching entry. README is product documentation, not^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4606999Z ^[[36;1m# release history, and must not narrate a shell version.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4607407Z ^[[36;1mbash .github/test/test_shell_version_consistency.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4607821Z ^[[36;1mbash -n .github/test/test_installer_candidate_smoke.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4608226Z ^[[36;1mbash .github/test/test_vps_auto_update_schedule.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4608697Z ^[[36;1m# Online version metadata must fall back cleanly without contaminating values.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4609157Z ^[[36;1mbash .github/test/test_version_loading.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4609541Z ^[[36;1m# Install wizard profile tests (hierarchical menu profiles)^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4609945Z ^[[36;1mbash .github/test/test_install_menu_profiles.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4610396Z ^[[36;1m# Reinstall config preservation tests (8 scenarios: backup/restore/merge)^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4610857Z ^[[36;1mbash .github/test/test_reinstall_preservation.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4611305Z ^[[36;1m# Reinstall call-chain RETURN trap tests (real install chain coverage)^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4611741Z ^[[36;1mbash .github/test/test_reinstall_call_chain.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4612102Z ^[[36;1msudo bash .github/test/test_nginx_security.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4612453Z ^[[36;1m# Production Nginx health default path (P0-3)^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4612845Z ^[[36;1mbash .github/test/test_nginx_health_production_defaults.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4613337Z ^[[36;1m# Reality+Nginx user-feedback regressions: serverNames single-hostname^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4613840Z ^[[36;1m# validation, stale/corrupt *.serverNames self-heal on reinstall,^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4614271Z ^[[36;1m# and Reality privateKey not printed to terminal.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4614648Z ^[[36;1mbash .github/test/test_reality_nginx_feedback.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4615086Z ^[[36;1m# Cross-repository release automation must remain deterministic and^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4615813Z ^[[36;1m# must never overwrite manually promoted tested-version metadata.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4616250Z ^[[36;1mpython3 .github/test/test_release_automation.py^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4616608Z ^[[36;1mpython3 .github/test/test_convergence.py^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4617019Z ^[[36;1m# S6-2/S6-3 trust roots: unsigned metadata is only tolerated below the^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4617491Z ^[[36;1m# cutover, and an unpinned helper is refused at its own cutover.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4617907Z ^[[36;1mbash .github/test/test_versions_signature.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4618255Z ^[[36;1mbash .github/test/test_helper_checksum.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4618658Z ^[[36;1m# Both publishers must sign before upload and fail closed when the^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4619137Z ^[[36;1m# signing secret is missing; the preflight is executed against real^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4619561Z ^[[36;1m# fixtures, so a weakened check turns this red.^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4619958Z ^[[36;1mpython3 .github/test/test_release_signing_workflows.py^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4620325Z ^[[36;1mbash -n scripts/merge_checked_pr.sh^[[0m
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4653867Z shell: /usr/bin/bash -e {0}
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4654140Z ##[endgroup]
+security-regression	Run Phase 1 regression tests	2026-11-29T16:35:58.4720836Z sudo: preserving the entire environment is not supported, '-E' is ignored
+security-regression	Run Phase 1 regression tests	2026-11-29T16:37:08.5091767Z ##[error]Process completed with exit code 1.
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	﻿2026-11-29T16:37:37.6577306Z ##[group]Run echo "release-gate: all qualification jobs evaluated"
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6578311Z ^[[36;1mecho "release-gate: all qualification jobs evaluated"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6579162Z ^[[36;1mecho "security-regression: failure"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6580119Z ^[[36;1mecho "test-install matrix: success"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6580792Z ^[[36;1mecho "minimal-bootstrap matrix: success"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6581463Z ^[[36;1mecho "true-fresh-install: success"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6582113Z ^[[36;1mecho "true-fresh-modes matrix: success"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6582892Z ^[[36;1mfor job in failure success success success success success; do^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6583639Z ^[[36;1m  if [ "$job" != "success" ]; then^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6584497Z ^[[36;1m    echo "release-gate FAIL: required job result '$job' (only success qualifies)" >&2^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6585334Z ^[[36;1m    exit 1^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6585788Z ^[[36;1m  fi^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6586216Z ^[[36;1mdone^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6586684Z ^[[36;1mecho "release-gate PASS"^[[0m
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6940117Z shell: /usr/bin/bash -e {0}
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.6941034Z ##[endgroup]
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7132099Z release-gate FAIL: required job result 'failure' (only success qualifies)
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7133820Z release-gate: all qualification jobs evaluated
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7134987Z security-regression: failure
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7135921Z test-install matrix: success
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7136847Z minimal-bootstrap matrix: success
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7137801Z true-fresh-install: success
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7138693Z true-fresh-modes matrix: success
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-11-29T16:37:37.7174137Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,14 @@
+Idleleo · Xray Manager 0.2.0-phase04
+Usage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>
+
+Commands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.
+
+Nodes and sharing: xray generate, xray share, xray relay, show
+Users: xray user list|add|remove|uuid, xray config edit
+Network and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban
+Certificates: xray cert status|issue|renew|clear, schedule
+Runtime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest
+Maintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover
+Settings: language show|set, rill status
+
+Risky actions keep the CLI permission, preflight, confirmation, and transaction guards.

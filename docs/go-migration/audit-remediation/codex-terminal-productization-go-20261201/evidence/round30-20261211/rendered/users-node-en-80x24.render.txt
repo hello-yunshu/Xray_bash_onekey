@@ -1,0 +1,24 @@
+  Users
+
+  Node: Reality · 8443 · Users: 2
+  Selected: <primary-user>
+  The primary user cannot be removed. Share, QR and UUID changes remain
+  available.
+
+  1  ▸ <primary-user> · Primary
+  2  visual-user
+
+  A  Add
+  S  Share
+  C  QR code
+  U  UUID
+  R  Remove
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+

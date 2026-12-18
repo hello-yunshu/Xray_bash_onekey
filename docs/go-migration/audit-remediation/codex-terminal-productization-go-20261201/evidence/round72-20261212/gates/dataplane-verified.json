@@ -1,0 +1,69 @@
+{
+  "round": 72,
+  "scope": "TWO_DISPOSABLE_SYSTEMD_CONTAINERS_ON_PRIVATE_DOCKER_NETWORK; REAL_GO_INSTALL; REAL_NGINX_1.30.6; TWO_XRAY_26.11.9; REAL_VLESS_REALITY_CLIENT",
+  "candidateBeforeGofmt": "104fc64bbfead1e5685abfd4f310aa3d7526e7b1ef3961454b23b76fb8ff0f2e",
+  "candidateFinalPreGofmtLogic": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
+  "primary": {
+    "role": "reality-balance primary",
+    "installPort": 8443,
+    "xrayBackend": "0.0.0.0:9443",
+    "nginxPublic": "0.0.0.0:8443",
+    "installReport": "active/enabled, nginxManaged=true, nginxVerified=true, validatorExit=0",
+    "statusAfterMenu": "matchesMetadata=true, drift=[], xray=active, nginx=active"
+  },
+  "secondary": {
+    "role": "reality-balance secondary",
+    "installPort": 10444,
+    "service": "active/enabled",
+    "nginx": "not installed by secondary role"
+  },
+  "roundRobin": {
+    "requests": 12,
+    "http2xx3xx": 12,
+    "primaryAcceptedTCP": [8, 14],
+    "secondaryAcceptedTCP": [5, 11],
+    "result": "PASS_BOTH_BACKENDS_SERVED_REAL_REALITY_TRAFFIC"
+  },
+  "secondaryDown": {
+    "xray": "inactive",
+    "requests": 8,
+    "http2xx3xx": 8,
+    "primaryAcceptedTCP": [14, 22],
+    "secondaryAcceptedTCP": [11, 11],
+    "result": "PASS_PRIMARY_ABSORBED_FAILURE"
+  },
+  "secondaryRecovery": {
+    "xray": "active",
+    "firstRecoveryRequest": "200 and secondary accepted count 11->12",
+    "supplementaryRequests": 6,
+    "supplementaryHTTP200": 6,
+    "primaryAcceptedTCP": [22, 25],
+    "secondaryAcceptedTCP": [12, 15],
+    "result": "PASS_REJOINED"
+  },
+  "isolation": {
+    "unknownSNI": "three openssl attempts exited 1; TLS unrecognized name / alert 112",
+    "plainHTTP": "HTTP 400, 248 bytes from Nginx",
+    "primaryAcceptedTCP": [25, 25],
+    "secondaryAcceptedTCP": [15, 15],
+    "result": "PASS_NO_BACKEND_CONNECTION_FOR_UNKNOWN_SNI_OR_PLAIN_HTTP_PROBE"
+  },
+  "menuRemoveReadd": {
+    "candidate": "r72 before final journal snapshot addition; menu behavior unchanged by that addition",
+    "remove": "3 -> B -> 3 -> Reality -> choice 2 (verified 172.30.72.12:10444) -> 1; result success, backends=1, changed=true",
+    "add": "3 -> B -> 2 -> Reality -> 172.30.72.12 -> 10444 -> 50 -> 1; result success, backends=2, changed=true",
+    "after": "8/8 HTTP requests succeeded; primary accepted 25->30, secondary 15->18; nginx -t successful; all services active"
+  },
+  "harnessCorrections": [
+    "First dataplane script failed before any stop because dex() signature mismatch; no mutation.",
+    "Second script reported FAIL after one recovery request because it required five recovery samples; business evidence showed rejoin. Six additional requests passed.",
+    "Plain HTTP curl exit code 0 means curl received an HTTP response, not that isolation failed; observed status was 400 and backend counts did not grow."
+  ],
+  "notProven": [
+    "public DNS, public CA, production network or real remote two-host latency",
+    "Reality balance first-run menu wizard or automated private-key/identity distribution",
+    "all transport/topology combinations and persistence after container deletion",
+    "physical terminal/native RTL or owner visual acceptance"
+  ],
+  "overall": "REAL_TWO_CONTAINER_REALITY_BALANCE_E2E_PASS_FOR_TESTED_SCOPE; FULL_GOAL_REMAINS_NO_GO"
+}

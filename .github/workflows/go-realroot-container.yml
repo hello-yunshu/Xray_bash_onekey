@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Container Go tests for gated suites
         run: bash tests/go-parity/parity/run_container_go_tests.sh
@@ -31,7 +31,7 @@ jobs:
 
       - name: Upload real-root evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: realroot-evidence
           path: ${{ runner.temp }}/realroot-evidence

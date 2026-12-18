@@ -1,0 +1,55 @@
+# sanitized PTY transcript; locale=fr; width=80; TERM=dumb; NO_COLOR=1
+3
+5
+1
+0
+0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › Menu › Réseau et sécurité
+1 Afficher la règle Guard
+2 Afficher l’état du pare-feu
+3 Afficher l’état du réglage TCP
+4 Afficher l’état de Fail2ban
+5 Afficher la liste des backends
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Choisissez un serveur :
+1  Serveur Reality
+2  Serveur WebSocket
+3  Serveur gRPC
+4  Serveur de transport HTTP
+0  Retour
+
+non installé : métadonnées du gestionnaire absentes ; les commandes en lecture seule ne créent aucun fichier
+La commande s’est terminée avec le code de sortie 3.
+
+Menu › Réseau et sécurité
+1 Afficher la règle Guard
+2 Afficher l’état du pare-feu
+3 Afficher l’état du réglage TCP
+4 Afficher l’état de Fail2ban
+5 Afficher la liste des backends
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

@@ -1,0 +1,56 @@
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== step 0: install a node so a certificate has an owner ===
+pty: CAPTURED install-node bytes=2975
+PASS manager metadata written
+PASS xray active
+probe: http=301 bytes=167
+PASS baseline: client carries traffic
+=== step 1: HTTP-01 webroot and CA trust ===
+PASS the HTTP-01 webroot answers
+PASS the isolated CA publishes its root
+PASS the CA root is a usable certificate
+=== step 2: an ageing certificate is on disk ===
+old cert: sha=AA370D44C31D60EA serial=77E34D758E99F94DAEB0FD5AB721670D7F1CB8AD issuer=CN = node.local notAfter=Dec 27 01:36:49 2026 GMT
+old cert: xray restarts=0 started=Mon 2026-12-07 01:35:48 UTC
+PASS the scheduler is configured for a native ACME renewal
+PASS the renewal job is enabled
+PASS the ACME directory is the isolated CA
+=== step 3: a dry run reports due and is not a renewal ===
+dry run: cert renew (dry-run): domain=node.local state=due
+PASS the dry run reports the certificate as due
+PASS the dry run left the certificate untouched
+pty: CAPTURED cert-due-page bytes=3426
+=== step 4: renewal from the menu ===
+pty: CAPTURED cert-renew bytes=4635
+new cert: sha=4639A0CCFC3B7CD9 serial=76BEBFB9C7324DE5 issuer=CN = Pebble Intermediate CA 130a3c notAfter=Mar  7 01:37:05 2027 GMT
+new cert: xray restarts=0 started=Mon 2026-12-07 01:37:06 UTC
+PASS the certificate fingerprint changed
+PASS the certificate serial changed
+PASS the new certificate was issued by the isolated CA
+PASS the new certificate is not self-signed any more
+PASS the new certificate is valid for about 90 days
+PASS the issuer changed from the local self-signed CN
+PASS the managed certificate marker records ownership
+PASS xray was restarted by the renewal
+PASS xray is active after the renewal
+probe: http=301 bytes=167
+PASS client still carries traffic after the renewal
+=== step 5: the renewed pair really serves TLS ===
+PASS the renewed pair completes a verified TLS handshake
+served fingerprint: 4639A0CCFC3B7CD9 expected: 4639A0CCFC3B7CD9
+PASS the served certificate is the renewed one
+PASS the handshake verified against the isolated CA root
+=== step 6: renewal when it is not due must not renew ===
+pty: CAPTURED cert-not-due bytes=3645
+PASS an unnecessary renewal left the certificate alone
+PASS an unnecessary renewal did not restart xray
+PASS xray is still active
+=== step 7: an unreachable CA must be reported, not hidden ===
+PASS the renewal window is reached again
+pty: CAPTURED cert-renew-failed bytes=3827
+PASS the failed renewal kept the previous certificate
+PASS the failed renewal kept the previous serial
+PASS xray is still active after the failed renewal
+PASS the failure was recorded as an alert
+PASS the ACME directory is restored
+PASS=33 FAIL=0

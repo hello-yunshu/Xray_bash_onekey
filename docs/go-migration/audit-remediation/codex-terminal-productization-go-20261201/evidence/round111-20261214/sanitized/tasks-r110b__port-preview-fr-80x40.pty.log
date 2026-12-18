@@ -1,0 +1,18 @@
+[2J[H[1;36m  Nœuds et partage / Modifier le port d’entrée public[0m
+
+[0m  Nœud : raw[0m
+[2m  Port actuel : 8443[0m
+[0m  Nouveau port : 18445[0m
+[33m  Les clients doivent mettre à jour le port de connexion.[0m
+[2m  Cela déplace l’écoute directe de Xray ; il n’y a pas de façade Nginx[0m
+[2m  séparée.[0m
+[2m  Vérifie les conflits de port et la configuration applicable avant le[0m
+[2m  changement.[0m
+[2m  La validation et la reprise sur échec passent par la transaction existante.[0m
+[2m  Les liens de connexion sont masqués ; appuyez sur S pour les afficher dans[0m
+[2m  ce terminal.[0m
+
+  [36mS[0m  Afficher les liens de connexion avant/après
+  [36m1[0m  Confirmer le changement
+[2m  0  Annuler (par défaut)[0m
+[1m  Confirmer › [0m

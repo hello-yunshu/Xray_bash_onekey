@@ -1,0 +1,376 @@
+===== locale=zh =====
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test/root --lang zh
+Idleleo · Xray 管理器 0.2.0-phase04
+状态: 未安装
+下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 →
+旧版安装检查”（只读）。
+------------------------------------------------------------------------------
+1 节点与分享 · 配置、连接信息与二维码
+2 用户管理 · 查看与维护用户凭据
+3 网络与安全 · 中转、后端、Guard、防火墙
+4 证书管理 · 有效期与续期状态
+5 运行与诊断 · 流量、日志、服务、健康检查
+6 维护与更新 · 备份、恢复、迁移和手动更新
+7 系统设置 · 语言与 CLI 帮助
+0  退出    ?  帮助    L  切换语言
+选择操作 › 6
+菜单 › 维护与更新
+1 检查更新（不会自动安装）
+2 创建备份（包含密钥）…
+3 从备份恢复…
+4 预览目录与权限修复
+5 查看旧版迁移状态
+6 检查旧版 Bash 安装（只读）
+0  返回上一级    ?  帮助    L  切换语言
+选择操作 › 3
+备份归档路径（输入 0 取消）
+› /test/state.tar.gz
+将恢复的文件（仅预览）：
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+恢复会替换列表中的文件，并保留恢复前备份。在此隔离环境中不会重启服务。
+应用此次恢复以替换列表中的文件，并保留恢复前备份？
+默认取消。选择 1 才会继续。
+1 继续 0 取消
+› 0
+已取消，未执行更改。
+菜单 › 维护与更新
+1 检查更新（不会自动安装）
+2 创建备份（包含密钥）…
+3 从备份恢复…
+4 预览目录与权限修复
+5 查看旧版迁移状态
+6 检查旧版 Bash 安装（只读）
+0  返回上一级    ?  帮助    L  切换语言
+选择操作 › 0
+Idleleo · Xray 管理器 0.2.0-phase04
+状态: 未安装
+下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 →
+旧版安装检查”（只读）。
+------------------------------------------------------------------------------
+1 节点与分享 · 配置、连接信息与二维码
+2 用户管理 · 查看与维护用户凭据
+3 网络与安全 · 中转、后端、Guard、防火墙
+4 证书管理 · 有效期与续期状态
+5 运行与诊断 · 流量、日志、服务、健康检查
+6 维护与更新 · 备份、恢复、迁移和手动更新
+7 系统设置 · 语言与 CLI 帮助
+0  退出    ?  帮助    L  切换语言
+选择操作 › 0
+===== locale=en =====
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test/root --lang en
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 6
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Restore from backup…
+4 Preview directory and permission repair
+5 View legacy migration status
+6 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 3
+Backup archive path (enter 0 to cancel)
+› /test/state.tar.gz
+Files to be restored (preview only):
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+Restore replaces the listed files and keeps a pre-restore backup. Services are
+not restarted in this sandbox.
+Apply this restore to replace the listed files and keep a pre-restore backup?
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› 0
+Cancelled; no changes were made.
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Restore from backup…
+4 Preview directory and permission repair
+5 View legacy migration status
+6 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 0
+===== locale=fr =====
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test/root --lang fr
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 6
+Menu › Maintenance et mises à jour
+1 Rechercher des mises à jour (sans installation automatique)
+2 Créer une sauvegarde (clés incluses)…
+3 Restaurer depuis une sauvegarde…
+4 Prévisualiser la réparation des dossiers et droits
+5 Afficher l’état de migration héritée
+6 Vérifier l’installation Bash existante (lecture seule)
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 3
+Chemin de l’archive de sauvegarde (saisissez 0 pour annuler)
+› /test/state.tar.gz
+Fichiers à restaurer (aperçu uniquement) :
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+La restauration remplace les fichiers listés et conserve une sauvegarde
+préalable. Aucun service ne redémarre dans cet environnement isolé.
+Appliquer cette restauration pour remplacer les fichiers listés et conserver une
+sauvegarde préalable ?
+Annulation par défaut. Choisissez 1 pour continuer.
+1 Continuer 0 Annuler
+› 0
+Annulé ; aucune modification effectuée.
+Menu › Maintenance et mises à jour
+1 Rechercher des mises à jour (sans installation automatique)
+2 Créer une sauvegarde (clés incluses)…
+3 Restaurer depuis une sauvegarde…
+4 Prévisualiser la réparation des dossiers et droits
+5 Afficher l’état de migration héritée
+6 Vérifier l’installation Bash existante (lecture seule)
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 0
+===== locale=fa =====
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test/root --lang fa
+Idleleo · مدیر Xray 0.2.0-phase04
+وضعیت: نصب نشده
+گام بعد: برای سرور جدید از فرمان نصب موجود استفاده کنید؛ برای نصب Bash موجود،
+ابتدا «نگهداری و به‌روزرسانی ← بررسی نصب قدیمی» را باز کنید (فقط خواندنی).
+------------------------------------------------------------------------------
+1 گره‌ها و اشتراک · پیکربندی، اطلاعات اتصال و QR
+2 کاربران · مشاهده و مدیریت اطلاعات کاربران
+3 شبکه و امنیت · رله، سرورها، Guard و دیوار آتش
+4 گواهی‌ها · اعتبار و وضعیت تمدید
+5 اجرا و عیب‌یابی · ترافیک، گزارش‌ها، سرویس‌ها و بررسی سلامت
+6 نگهداری و به‌روزرسانی · پشتیبان‌گیری، بازیابی، مهاجرت و به‌روزرسانی دستی
+7 تنظیمات · زبان و راهنمای CLI
+0  خروج    ?  راهنما    L  تغییر زبان
+یک گزینه انتخاب کنید › 6
+منو › نگهداری و به‌روزرسانی
+1 بررسی به‌روزرسانی (بدون نصب خودکار)
+2 ایجاد پشتیبان (شامل کلیدها)…
+3 بازیابی از نسخهٔ پشتیبان…
+4 پیش‌نمایش تعمیر پوشه و مجوزها
+5 مشاهدهٔ وضعیت مهاجرت نسخهٔ قدیمی
+6 بررسی نصب قدیمی Bash (فقط خواندنی)
+0  بازگشت    ?  راهنما    L  تغییر زبان
+یک گزینه انتخاب کنید › 3
+مسیر بایگانی پشتیبان (برای لغو 0 را وارد کنید)
+› /test/state.tar.gz
+فایل‌هایی که بازیابی می‌شوند (فقط پیش‌نمایش):
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+بازیابی فایل‌های فهرست‌شده را جایگزین می‌کند و نسخهٔ پشتیبان پیش از بازیابی را نگه
+می‌دارد. سرویس‌ها در این محیط آزمایشی راه‌اندازی مجدد نمی‌شوند.
+این بازیابی برای جایگزینی فایل‌های فهرست‌شده و نگه‌داشتن نسخهٔ پشتیبان پیش از
+بازیابی اجرا شود؟
+گزینهٔ پیش‌فرض لغو است. برای ادامه 1 را انتخاب کنید.
+1 ادامه 0 لغو
+› 0
+لغو شد؛ تغییری انجام نشد.
+منو › نگهداری و به‌روزرسانی
+1 بررسی به‌روزرسانی (بدون نصب خودکار)
+2 ایجاد پشتیبان (شامل کلیدها)…
+3 بازیابی از نسخهٔ پشتیبان…
+4 پیش‌نمایش تعمیر پوشه و مجوزها
+5 مشاهدهٔ وضعیت مهاجرت نسخهٔ قدیمی
+6 بررسی نصب قدیمی Bash (فقط خواندنی)
+0  بازگشت    ?  راهنما    L  تغییر زبان
+یک گزینه انتخاب کنید › 0
+Idleleo · مدیر Xray 0.2.0-phase04
+وضعیت: نصب نشده
+گام بعد: برای سرور جدید از فرمان نصب موجود استفاده کنید؛ برای نصب Bash موجود،
+ابتدا «نگهداری و به‌روزرسانی ← بررسی نصب قدیمی» را باز کنید (فقط خواندنی).
+------------------------------------------------------------------------------
+1 گره‌ها و اشتراک · پیکربندی، اطلاعات اتصال و QR
+2 کاربران · مشاهده و مدیریت اطلاعات کاربران
+3 شبکه و امنیت · رله، سرورها، Guard و دیوار آتش
+4 گواهی‌ها · اعتبار و وضعیت تمدید
+5 اجرا و عیب‌یابی · ترافیک، گزارش‌ها، سرویس‌ها و بررسی سلامت
+6 نگهداری و به‌روزرسانی · پشتیبان‌گیری، بازیابی، مهاجرت و به‌روزرسانی دستی
+7 تنظیمات · زبان و راهنمای CLI
+0  خروج    ?  راهنما    L  تغییر زبان
+یک گزینه انتخاب کنید › 0
+===== locale=ru =====
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test/root --lang ru
+Idleleo · Менеджер Xray 0.2.0-phase04
+Состояние: Не установлено
+Далее: для нового сервера используйте существующую команду установки; для
+имеющейся установки Bash сначала откройте «Обслуживание и обновления → Проверка
+прежней установки» (только чтение).
+------------------------------------------------------------------------------
+1 Узлы и ссылки · Конфигурация, подключение и QR
+2 Пользователи · Просмотр и управление учётными данными
+3 Сеть и безопасность · Ретрансляция, узлы, Guard, брандмауэр
+4 Сертификаты · Срок действия и состояние продления
+5 Работа и диагностика · Трафик, журналы, службы, проверка состояния
+6 Обслуживание и обновления · Резервное копирование, восстановление, перенос и
+ручные обновления
+7 Настройки · Язык и справка CLI
+0  Выход    ?  Справка    L  Сменить язык
+Выберите действие › 6
+Меню › Обслуживание и обновления
+1 Проверить обновления (без автоустановки)
+2 Создать копию (включая ключи)…
+3 Восстановить из резервной копии…
+4 Предпросмотр исправления каталогов и прав
+5 Показать состояние переноса старой версии
+6 Проверить прежнюю установку Bash (только чтение)
+0  Назад    ?  Справка    L  Сменить язык
+Выберите действие › 3
+Путь к архиву резервной копии (введите 0 для отмены)
+› /test/state.tar.gz
+Файлы для восстановления (только предварительный просмотр):
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+Восстановление заменит перечисленные файлы и сохранит резервную копию перед
+восстановлением. В этой изолированной среде службы не перезапускаются.
+Выполнить восстановление перечисленных файлов с сохранением резервной копии до
+восстановления?
+По умолчанию отмена. Для продолжения выберите 1.
+1 Продолжить 0 Отмена
+› 0
+Отменено; изменения не внесены.
+Меню › Обслуживание и обновления
+1 Проверить обновления (без автоустановки)
+2 Создать копию (включая ключи)…
+3 Восстановить из резервной копии…
+4 Предпросмотр исправления каталогов и прав
+5 Показать состояние переноса старой версии
+6 Проверить прежнюю установку Bash (только чтение)
+0  Назад    ?  Справка    L  Сменить язык
+Выберите действие › 0
+Idleleo · Менеджер Xray 0.2.0-phase04
+Состояние: Не установлено
+Далее: для нового сервера используйте существующую команду установки; для
+имеющейся установки Bash сначала откройте «Обслуживание и обновления → Проверка
+прежней установки» (только чтение).
+------------------------------------------------------------------------------
+1 Узлы и ссылки · Конфигурация, подключение и QR
+2 Пользователи · Просмотр и управление учётными данными
+3 Сеть и безопасность · Ретрансляция, узлы, Guard, брандмауэр
+4 Сертификаты · Срок действия и состояние продления
+5 Работа и диагностика · Трафик, журналы, службы, проверка состояния
+6 Обслуживание и обновления · Резервное копирование, восстановление, перенос и
+ручные обновления
+7 Настройки · Язык и справка CLI
+0  Выход    ?  Справка    L  Сменить язык
+Выберите действие › 0
+===== locale=ko =====
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test/root --lang ko
+Idleleo · Xray 관리자 0.2.0-phase04
+상태: 설치되지 않음
+다음 단계: 새 서버에는 기존 설치 명령을 사용하세요. 기존 Bash 설치가 있다면 먼저
+유지 관리 및 업데이트 → 기존 설치 확인(읽기 전용)을 여세요.
+------------------------------------------------------------------------------
+1 노드 및 공유 · 구성, 연결 정보 및 QR
+2 사용자 관리 · 사용자 자격 증명 확인 및 관리
+3 네트워크 및 보안 · 중계, 백엔드, Guard, 방화벽
+4 인증서 관리 · 유효 기간 및 갱신 상태
+5 실행 및 진단 · 트래픽, 로그, 서비스, 상태 점검
+6 유지 관리 및 업데이트 · 백업, 복원, 마이그레이션, 수동 업데이트
+7 시스템 설정 · 언어 및 CLI 도움말
+0  종료    ?  도움말    L  언어 변경
+작업을 선택하세요 › 6
+메뉴 › 유지 관리 및 업데이트
+1 업데이트 확인(자동 설치 안 함)
+2 백업 만들기(키 포함)…
+3 백업에서 복원…
+4 디렉터리 및 권한 복구 미리 보기
+5 기존 버전 마이그레이션 상태 보기
+6 기존 Bash 설치 확인(읽기 전용)
+0  뒤로    ?  도움말    L  언어 변경
+작업을 선택하세요 › 3
+백업 보관 파일 경로(취소하려면 0 입력)
+› /test/state.tar.gz
+복원할 파일(미리보기만):
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+복원은 목록의 파일을 교체하고 복원 전 백업을 보관합니다. 이 격리 환경에서는
+서비스를 다시 시작하지 않습니다.
+목록의 파일을 교체하고 복원 전 백업을 보관하도록 복원하시겠습니까?
+기본값은 취소입니다. 계속하려면 1을 선택하세요.
+1 계속 0 취소
+› 0
+취소했습니다. 변경 사항은 없습니다.
+메뉴 › 유지 관리 및 업데이트
+1 업데이트 확인(자동 설치 안 함)
+2 백업 만들기(키 포함)…
+3 백업에서 복원…
+4 디렉터리 및 권한 복구 미리 보기
+5 기존 버전 마이그레이션 상태 보기
+6 기존 Bash 설치 확인(읽기 전용)
+0  뒤로    ?  도움말    L  언어 변경
+작업을 선택하세요 › 0
+Idleleo · Xray 관리자 0.2.0-phase04
+상태: 설치되지 않음
+다음 단계: 새 서버에는 기존 설치 명령을 사용하세요. 기존 Bash 설치가 있다면 먼저
+유지 관리 및 업데이트 → 기존 설치 확인(읽기 전용)을 여세요.
+------------------------------------------------------------------------------
+1 노드 및 공유 · 구성, 연결 정보 및 QR
+2 사용자 관리 · 사용자 자격 증명 확인 및 관리
+3 네트워크 및 보안 · 중계, 백엔드, Guard, 방화벽
+4 인증서 관리 · 유효 기간 및 갱신 상태
+5 실행 및 진단 · 트래픽, 로그, 서비스, 상태 점검
+6 유지 관리 및 업데이트 · 백업, 복원, 마이그레이션, 수동 업데이트
+7 시스템 설정 · 언어 및 CLI 도움말
+0  종료    ?  도움말    L  언어 변경
+작업을 선택하세요 › 0

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "archive-list",
+    "kind": "real archive chooser; newest first",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/archive-list.pty.log",
+    "text": "  Verify backup\n\n  Backup archive path (enter 0 to cancel)\n  Choose a numbered backup archive. Newest archives are listed first.\n  1  manual-20261216T012803Z.tar.gz\nSize: 6064 bytes · modified: 2026-12-16T01:28:03Z\n  2  manual-20261216T011646Z.tar.gz\nSize: 6064 bytes · modified: 2026-12-16T01:16:46Z\n  A Enter archive path…\n\n  0  Cancel\n\n  Select an archive number, N/P for pages, A for path, or 0 to cancel: ›\n  Select an archive number, N/P for pages, A for path, or 0 to cancel: › "
+  },
+  {
+    "id": "verified",
+    "kind": "newest archive selected and verified through shared core",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/verified.pty.log",
+    "text": "  Verify backup\n\n  Backup verification passed.\n  10 entries · created 2026-12-16T01:28:03Z · GeoData included: no\n  Selected archive: /etc/idleleo/backup/manual-20261216T012803Z.tar.gz\n\n  0  Back\n\n  Choose an action ›\n"
+  }
+]

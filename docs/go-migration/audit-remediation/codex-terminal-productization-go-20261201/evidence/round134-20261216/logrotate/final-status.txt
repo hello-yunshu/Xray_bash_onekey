@@ -1,0 +1,3 @@
+"/var/log/xray/access.log" 2026-12-15-23:24:8
+active
+enabled

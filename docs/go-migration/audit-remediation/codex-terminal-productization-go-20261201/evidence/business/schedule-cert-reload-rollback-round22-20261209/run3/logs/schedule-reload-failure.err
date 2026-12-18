@@ -1,0 +1,7 @@
+time=2026-12-08T18:23:07.837Z level=INFO msg="Obtaining bundled SAN certificate." domains=node.local
+time=2026-12-08T18:23:07.897Z level=INFO msg="Use solver." domain=node.local type=http-01
+time=2026-12-08T18:23:07.898Z level=INFO msg="http01: Trying to solve HTTP-01." domain=node.local
+time=2026-12-08T18:23:12.719Z level=INFO msg="The server validated our request." domain=node.local
+time=2026-12-08T18:23:12.719Z level=INFO msg="Validations succeeded; requesting certificates." domains=node.local
+time=2026-12-08T18:23:12.722Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=node.local
+time=2026-12-08T18:23:12.724Z level=INFO msg="Server responded with a certificate." domains=node.local

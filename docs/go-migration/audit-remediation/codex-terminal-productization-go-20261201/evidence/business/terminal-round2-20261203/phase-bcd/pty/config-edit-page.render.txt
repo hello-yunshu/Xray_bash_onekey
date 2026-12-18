@@ -1,0 +1,30 @@
+Edit transport and domain…
+
+  Choose what to change
+
+────────────────────────────────────────────────
+  Transport: raw
+1  Transport  ·  raw
+2  Camouflage domain (SNI)
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Choose an action
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

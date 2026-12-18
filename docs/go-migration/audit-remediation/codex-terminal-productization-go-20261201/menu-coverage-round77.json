@@ -1,0 +1,28 @@
+{
+  "round": 77,
+  "date": "2026-12-13",
+  "productCommit": "3857edf02",
+  "initialResultIteration": "15f9149e2",
+  "binarySha256": "40dfc56bffee3bec99c90622f26e2ee0a0849753e85a0c579fc1dcd102025e16",
+  "catalogMessages": 1132,
+  "updates": [
+    {
+      "area": "network task result information hierarchy",
+      "status": "SIX_LANG_TEST_AND_REAL_PTY_PASS",
+      "evidence": "evidence/round77-20261213/ and internal/cli/menu_network_tasks_test.go",
+      "proven": "Specific task breadcrumb, separate failure heading and exit-code fact, localized reason, contextual next step, one return row and one prompt; six-language tests and real zh 80x24, zh 40x24, en 80x24 PTY pass.",
+      "notProven": "The r49 checks are preflight rejections; separate r77c r55 evidence proves real add/remove and exact fragment/config restoration, but not traffic to the unlistened test backend."
+    },
+    {
+      "area": "overall 18-screen visual acceptance",
+      "status": "OPEN",
+      "reason": "Only one network result family changed and was inspected. Full final-SHA matrix, independent review and owner acceptance remain incomplete."
+    },
+    {
+      "area": "first reality-balance deployment wizard",
+      "status": "OPEN",
+      "reason": "Requires a secure primary/secondary identity and key synchronization design; no pseudo-wizard was added."
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "reason": "Migration window closed (2026-12-16): both mains carry the final canonical/Pin pair and the bidirectional dry run reports NO_CHANGE.",
+  "resumeRequires": "Both repositories' main carry the final canonical/Pin pair and a bidirectional dry run reports NO_CHANGE. Set enabled to true only from a reviewed main commit.",
+  "owner": "hello-yunshu/rill-xray-agent main coordination"
+}

@@ -1,0 +1,40 @@
+  Nodes and sharing / Change public entry port
+
+  × Change did not complete
+  Reason: Port 18443 is already in use; choose another port.
+  Public entry port: 8443
+  Nothing was committed; the previous port remains in effect.
+  Choose a different public port and retry.
+
+  1  Choose another port
+  2  View diagnostic details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

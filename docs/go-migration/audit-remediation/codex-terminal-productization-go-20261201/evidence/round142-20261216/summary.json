@@ -1,0 +1,20 @@
+{
+  "round": 142,
+  "date": "2026-12-16",
+  "productCommit": "e76485e9b",
+  "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+  "change": "Shortened blocking-object title/intro/category hint in six languages; no behavior or business logic changed.",
+  "realPTY": "6 language x 40x24 object-hub captures from r142a, VT100-rendered text/PNG.",
+  "observed": {
+    "zh": "title reduced from two lines to one; intro remains two lines but shorter",
+    "en": "intro reduced from three wrapped lines to two",
+    "fr/fa/ru/ko": "some breadcrumb/count rows still wrap; accepted as language-length difference, not full visual sign-off"
+  },
+  "gates": "r142a full test/vet/race/catalog 1562/build passed.",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "evidence": [
+    "locale/records.json",
+    "locale/rendered/",
+    "gates/r142a-full-gates.log"
+  ]
+}

@@ -1,0 +1,6 @@
+/etc/idleleo/conf/nginx/00-xray.conf:3:    listen 8443 ssl reuseport;
+/etc/idleleo/conf/nginx/00-xray.conf:5:    listen 8443 quic reuseport;
+/etc/idleleo/conf/nginx/00-xray.conf:40:        proxy_pass http://xray-ws-server;
+/etc/idleleo/conf/nginx/00-xray.conf:3:    listen 8443 ssl reuseport;
+/etc/idleleo/conf/nginx/00-xray.conf:5:    listen 8443 quic reuseport;
+/etc/idleleo/conf/nginx/00-xray.conf:40:        proxy_pass http://xray-ws-server;

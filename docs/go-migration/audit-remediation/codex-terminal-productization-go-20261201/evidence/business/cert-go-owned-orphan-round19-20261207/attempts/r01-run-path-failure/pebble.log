@@ -1,0 +1,16 @@
+Running in strict mode
+Pebble 2026/12/07 11:36:15 Starting Pebble ACME server
+Pebble 2026/12/07 11:36:15 Generated new root issuer CN=Pebble Root CA 5ea178 with serial 472fe1a97d9b2e37 and SKI 31c6358598a5ac18e26f1bb9b169ae4298a5c6f0
+Pebble 2026/12/07 11:36:15 Generated new intermediate issuer CN=Pebble Intermediate CA 3e8845 with serial 3bb0f7c32f3b1c6c and SKI ab28ddad3182a23e43f6c82df9f064540a065a2c
+Pebble 2026/12/07 11:36:15 Generated issuance chain: Pebble Root CA 5ea178 -> Pebble Intermediate CA 3e8845
+Pebble 2026/12/07 11:36:15 Loaded profile "default" with certificate validity period of 7776000 seconds (promote CN=false)
+Pebble 2026/12/07 11:36:15 Using system DNS resolver for ACME challenges
+Pebble 2026/12/07 11:36:15 Disabling random VA sleeps
+Pebble 2026/12/07 11:36:15 No CAA identities configured, using default [pebble.letsencrypt.org]
+Pebble 2026/12/07 11:36:15 Configured to reject 5% of good nonces
+Pebble 2026/12/07 11:36:15 Configured to attempt authz reuse for each identifier 0% of the time
+Pebble 2026/12/07 11:36:15 Configured to show 3 orders per page
+Pebble 2026/12/07 11:36:15 Management interface listening on: 0.0.0.0:15000
+Pebble 2026/12/07 11:36:15 Root CA certificate available at: https://0.0.0.0:15000/roots/0
+Pebble 2026/12/07 11:36:15 Listening on: 0.0.0.0:14000
+Pebble 2026/12/07 11:36:15 ACME directory available at: https://0.0.0.0:14000/dir

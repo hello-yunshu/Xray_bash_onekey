@@ -1,0 +1,101 @@
+spawn docker run --rm -it -e TERM=xterm -e COLUMNS=40 -v /private/tmp/xray-go-menu-20261128/bin:/out -v /private/tmp/xray-go-menu-20261128/root:/sandbox golang:1.27.4-bookworm /out/idleleo --root /sandbox --lang fr
+2
+3
+test@example.invalid
+
+0
+0
+L
+3
+0
+2
+3
+test@example.invalid
+
+0
+0
+L
+3
+0
+[1;36mIdleleo · Gestionnaire Xray[0m
+0.2.0-phase04
+État: Non installé
+[1m1 Nœuds et partage[0m
+[1m2 Utilisateurs[0m
+[1m3 Réseau et sécurité[0m
+[1m4 Certificats[0m
+[1m5 Exécution et diagnostic[0m
+[1m6 Maintenance et mises à jour[0m
+[1m7 Paramètres[0m
+0  Quitter
+?  Aide
+L  Changer de langue
+Choisissez une action › [1;36mMenu[0m › Utilisateurs
+1 [1mLister les utilisateurs[0m
+2 [1mAjouter un utilisateur…[0m
+3 [1mSupprimer un utilisateur…[0m
+────────────────────────
+0  Retour
+?  Aide
+L  Changer de langue
+Choisissez une action › Adresse e-mail de l’utilisateur:
+› Chemin du validateur de configuration
+Xray (vide pour la valeur par défaut, 0
+pour annuler)
+[/sandbox/usr/local/bin/xray]:
+› Confirmer l’action · Supprimer un
+utilisateur…
+Cible: test@example.invalid
+L’utilisateur sera supprimé et la
+configuration appliquée ; les nouvelles
+connexions ne pourront plus utiliser ces
+identifiants.
+Annulation par défaut. Choisissez 1 pour
+continuer.
+1 Continuer 0 Annuler
+› Annulé ; aucune modification effectuée.
+[1;36mMenu[0m › Utilisateurs
+1 [1mLister les utilisateurs[0m
+2 [1mAjouter un utilisateur…[0m
+3 [1mSupprimer un utilisateur…[0m
+────────────────────────
+0  Retour
+?  Aide
+L  Changer de langue
+Choisissez une action › [1;36mIdleleo · Gestionnaire Xray[0m
+0.2.0-phase04
+État: Non installé
+[1m1 Nœuds et partage[0m
+[1m2 Utilisateurs[0m
+[1m3 Réseau et sécurité[0m
+[1m4 Certificats[0m
+[1m5 Exécution et diagnostic[0m
+[1m6 Maintenance et mises à jour[0m
+[1m7 Paramètres[0m
+0  Quitter
+?  Aide
+L  Changer de langue
+Choisissez une action › 1  简体中文
+2  English
+3  Français
+4  فارسی
+5  Русский
+6  한국어
+0  Annuler
+Choisissez une action › 
+Utilisée pour cette session ; les
+paramètres système n’ont pas changé.
+[1;36mIdleleo · Gestionnaire Xray[0m
+0.2.0-phase04
+État: Non installé
+[1m1 Nœuds et partage[0m
+[1m2 Utilisateurs[0m
+[1m3 Réseau et sécurité[0m
+[1m4 Certificats[0m
+[1m5 Exécution et diagnostic[0m
+[1m6 Maintenance et mises à jour[0m
+[1m7 Paramètres[0m
+0  Quitter
+?  Aide
+L  Changer de langue
+Choisissez une action › 

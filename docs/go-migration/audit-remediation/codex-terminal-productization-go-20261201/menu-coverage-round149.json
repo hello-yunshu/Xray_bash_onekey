@@ -1,0 +1,128 @@
+{
+  "round": 149,
+  "date": "2026-12-17",
+  "kind": "cloud-remediation-scoped-increment-over-round147-display-base",
+  "productHead": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+  "evidenceHead": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "catalogMessages": 1564,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "releaseAuthorized": "NO",
+  "historicalBase": {
+    "coverage": "menu-coverage-round147.json",
+    "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+    "candidate": "r145d / r147a rebuild",
+    "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+    "reusePolicy": "The 252 navigation and 108 typed-result frames remain bound to their original product and binary. Round149 does not relabel them or upgrade typed display fixtures into transaction evidence."
+  },
+  "currentCandidates": [
+    {
+      "candidate": "idleleo-r149",
+      "binarySha256": "4a6b3c5810fa4749d1b15ed10e444b11aadb1a143c4f0cd43c66bae6c95faa1f",
+      "usedBy": [
+        "p0b",
+        "p1a"
+      ],
+      "sourceBinding": "Product code 3834a40bdeff03e55e71d2dbacacbd6c2dc378bd; per-artifact source and binary facts are retained in p0b/summary.json and p1a/signal-matrix.json."
+    },
+    {
+      "candidate": "idleleo-r149-lang",
+      "sourceHead": "0fa413d5dfba50c0a2d29d6a60c4af55ce67fecc",
+      "binarySha256": "1265007a3bfc423d825ceb253d51167f07e74f5d40011d1edd07ccdcfc7f7ce9",
+      "usedBy": [
+        "p1c-language-preference"
+      ]
+    },
+    {
+      "candidate": "idleleo-r149-dynamic-v2",
+      "sourceHead": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+      "binarySha256": "9e98ee60ef143c8e80ba8a542ea29751759dfbc991b9204226d6a87209f7eee6",
+      "usedBy": [
+        "p1c-default-dynamic-output"
+      ],
+      "buildBoundary": "Built from a temporary clean worktree; Go vcs.modified=false."
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "P0-A",
+      "status": "SCOPED_FIX_AND_CI_OBSERVED",
+      "coverage": "Narrow literal-ANSI construction fixes in two Round147 Python harness files; no scanner relaxation or evidence-directory exemption. Original failures retained.",
+      "evidence": "evidence/round149-20261217/ci/",
+      "boundary": "Green CI does not establish the main contract, owner acceptance or release authorization."
+    },
+    {
+      "id": "P0-B",
+      "status": "SYNTHETIC_DISPLAY_PASS__LIVE_NODE_BLOCKED",
+      "coverage": "18 scoped certificate singular/plural records: six languages at 40x24 and 80x24, en/fr 120x24 supplements, and en zero/two-day plural checks.",
+      "evidence": "evidence/round149-20261217/p0b/summary.json",
+      "remaining": "Live dual-user TLS+WS node reshoot is BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD. Original Round133/147 screen bindings remain unchanged."
+    },
+    {
+      "id": "P1-A",
+      "status": "SANDBOX_NEGATIVE_PATH_PASS__ACTIVE_TRANSACTION_NOT_RUN",
+      "coverage": "14 real PTY signal/cancel cases plus 4 non-interactive cases; replay reproduced all 18 archived cases with matching rc/markers and zero sandbox writes.",
+      "evidence": "evidence/round149-20261217/p1a/signal-matrix.json",
+      "remaining": "Port changes, backup/restore and signals during active transactions or real rollback are NOT_RUN."
+    },
+    {
+      "id": "P1-B",
+      "status": "READONLY_HISTORICAL_COMPARISON__CURRENT_SHA_REAL_RERUN_BLOCKED",
+      "coverage": "Seven D2 task categories indexed with explicit historical candidate bindings and open categories.",
+      "evidence": "evidence/round149-20261217/p1b/README.md",
+      "remaining": "D2-07 and D2-13 remain OPEN; no current-SHA live business PASS is claimed."
+    },
+    {
+      "id": "P1-C-language-preference",
+      "status": "SCOPED_REAL_PROCESS_PASS",
+      "coverage": "14/14 cases and 17 real CLI/PTY sessions for session switching, persistence, --lang non-persistence, historical preference forms and malformed-preference fallback.",
+      "evidence": "evidence/round149-20261217/p1c/language-preference/language-preference-matrix.json",
+      "boundary": "Only expected language.conf changes occurred; no service or business transaction ran."
+    },
+    {
+      "id": "P1-C-default-dynamic-output",
+      "status": "SCOPED_SIX_LANGUAGE_SEMANTIC_PASS",
+      "coverage": "108/108 records: 54 default human CLI cases and 54 real 80x24 PTY result pages across six languages; 24 encountered translation keys and 7 stable-contract groups checked; zero root writes.",
+      "evidence": "evidence/round149-20261217/p1c/dynamic-output/dynamic-output-matrix.json",
+      "review": "Independent semantic review found ru/ko issues; both were fixed in 8c36c7794 and the full matrix was recaptured. Follow-up review passed.",
+      "remaining": "Healthy installed-node output, writes, active transaction phases and native Persian shaping/bidi remain NOT_RUN or NOT_TESTED. Online translation Actions were BLOCKED_NO_CREDENTIALS and are now CANCELLED_BY_OWNER (2026-12-18); they are no longer a gate."
+    },
+    {
+      "id": "P2-C",
+      "status": "READONLY_HISTORICAL_OPS_CONSISTENT__NO_RE_SIGN",
+      "coverage": "34 OPS retained as 32 DUAL plus OPS-14/27 APPROVED_DIFF; approval fingerprints and provenance checked without modifying formal ledgers.",
+      "evidence": "evidence/round149-20261217/p2/ledger-consistency.json",
+      "boundary": "Historical OPS consistency is not a new owner or OPS approval."
+    }
+  ],
+  "ci": {
+    "productHeadSnapshot": "evidence/round149-20261217/ci/head-8c36c7794-check-runs.json",
+    "evidenceHeadSnapshot": "evidence/round149-20261217/ci/head-605c271a7-check-runs.json",
+    "evidenceHeadRuns": "evidence/round149-20261217/ci/head-605c271a7-runs.json",
+    "evidenceHeadTestInstall": "evidence/round149-20261217/ci/head-605c271a7-test-install-jobs.json",
+    "evidenceHeadResult": "8/8 workflow runs success; 32 checks = 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure",
+    "skippedNotPass": [
+      "release-candidate-gate",
+      "generate-review-artifact"
+    ],
+    "indexIntegrationHead": "11d88957804438a2f4d09ff4a980e7d01701ec7d",
+    "indexIntegrationResult": "7 success / 23 cancelled / 1 failure (release-gate) / 1 skipped → INCONCLUSIVE, superseded by the later 0fac0999d push; not PASS, not a product-code failure",
+    "indexIntegrationSnapshot": "evidence/round149-20261217/ci/head-11d889578-check-runs.json",
+    "ciArchiveHead": "0fac0999d018529f36e921d8c60f96c0487cf5b0",
+    "ciArchiveHeadResult": "still running at round close-out (12 success / 0 failure at observation); final result requires a fresh read",
+    "newHeadRule": "Any later index/report commit requires its own real GitHub Actions snapshot; an earlier green SHA is not inherited."
+  },
+  "roundCloseout": {
+    "status": "COMPLETE_PENDING_USER_AUTHORIZATION_FOR_NEXT_ROUND",
+    "nextAction": "Read the real CI of 0fac0999d and of this close-out commit; then await explicit user authorization before continuing P0-B/P1/P2 work.",
+    "overallGoal": "GOAL_NO_GO_OPEN",
+    "releaseAuthorized": "NO"
+  },
+  "notClosed": [
+    "Current-SHA live D2 business matrix, D2-07 and D2-13",
+    "Public ACME/DNS-01/EAB, BBR apply/persistence, secondary/migration and controlled signed forward updates",
+    "Interrupted/power-loss recovery and active-transaction signal rollback",
+    "Windows Terminal/ConPTY, mobile SSH, physical terminals and native Persian shaping/bidi",
+    "Full final-candidate 18-screen independent review and explicit owner visual acceptance",
+    "Formal OPS re-signing and release authorization"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "candidateSha256": "589aba61d3496d9cc995e1389aa0dc602f3dbe4f120c8252f9343270beebe15d",
+  "productCommit": "386aa3a3dadea5f379d445daf8a85ee598c2ea51",
+  "scope": "final2 summary 40x24; real empty root; backup warning present",
+  "results": [
+    {
+      "lang": "zh",
+      "missing": []
+    },
+    {
+      "lang": "en",
+      "missing": []
+    },
+    {
+      "lang": "fr",
+      "missing": []
+    },
+    {
+      "lang": "fa",
+      "missing": []
+    },
+    {
+      "lang": "ru",
+      "missing": []
+    },
+    {
+      "lang": "ko",
+      "missing": []
+    }
+  ],
+  "pass": true
+}

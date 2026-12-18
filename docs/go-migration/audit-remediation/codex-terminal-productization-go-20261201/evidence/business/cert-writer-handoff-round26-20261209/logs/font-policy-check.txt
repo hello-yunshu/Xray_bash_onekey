@@ -1,0 +1,5 @@
+product_font_selection=none
+bundled_or_required_language_font=none
+font_packages_installed_for_round26=none
+host_terminal_default_font_and_fallback=used_for_visual_evidence
+visual_evidence=candidate-ff6db2d-20261209 (18 screens, six languages)

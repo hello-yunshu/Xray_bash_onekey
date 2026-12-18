@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "round": 34,
+  "date": "2026-12-11",
+  "productCommit": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
+  "candidateSha256": "f4fee8fa864cdacea638d20ada25bed3006e01aef97f97d6c6bc53343e375180",
+  "report": "../../report-round34-20261211.md",
+  "coverage": "../../menu-coverage-round34.json",
+  "designSupplement": "../../design-screen-matrix-round34-supplement.json",
+  "handoffs": "../../agent-handoffs-round33-34.md",
+  "evidence": {
+    "pty": "pty/",
+    "rendered": "rendered/",
+    "screenshots": "screenshots/",
+    "gates": "gates/",
+    "run": "run.json",
+    "ci": "ci-runs.json",
+    "visibleScreenCheck": "summary-check.json"
+  },
+  "overall": "ROUND34_UX_INCREMENT_GOAL_NO_GO_OPEN"
+}

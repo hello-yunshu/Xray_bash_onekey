@@ -240,19 +240,32 @@ func TestBalanceRemoveRefusesLastLocalAndRestores(t *testing.T) {
 	// The only backend is the loopback one: refuse both as loopback and as last.
 	if _, err := RemoveBalance(context.Background(), BalanceSpec{
 		Root: root, Upstream: BalanceUpstreamReality, Host: "127.0.0.1",
-	}); err == nil || !strings.Contains(err.Error(), "loopback") {
-		t.Fatalf("loopback backend must be refused: %v", err)
+	}); err == nil || !strings.Contains(err.Error(), "127.0.0.1") {
+		t.Fatalf("managed 127.0.0.1 backend must be refused: %v", err)
 	}
 	if _, err := RemoveBalance(context.Background(), BalanceSpec{
 		Root: root, Upstream: BalanceUpstreamReality, Host: "10.0.0.2",
 	}); err == nil || !strings.Contains(err.Error(), "no backend file") {
 		t.Fatalf("missing backend must be reported: %v", err)
 	}
+	if err := os.WriteFile(filepath.Join(root, nginxDirRel, "127.0.0.2.realityServers"),
+		[]byte("server 127.0.0.2:10001 weight=10 max_fails=2 fail_timeout=10;\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	rep, err := RemoveBalance(context.Background(), BalanceSpec{
+		Root: root, Upstream: BalanceUpstreamReality, Host: "127.0.0.2", Port: 10001,
+	})
+	if err != nil {
+		t.Fatalf("an additional loopback backend must be removable: %v", err)
+	}
+	if _, statErr := os.Lstat(filepath.Join(root, nginxDirRel, "127.0.0.2.realityServers")); !os.IsNotExist(statErr) {
+		t.Fatalf("removed loopback backend still on disk: %v", statErr)
+	}
 	if err := os.WriteFile(filepath.Join(root, nginxDirRel, "10.0.0.2.realityServers"),
 		[]byte("server 10.0.0.2:8443 weight=50 max_fails=2 fail_timeout=10;\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	rep, err := RemoveBalance(context.Background(), BalanceSpec{
+	rep, err = RemoveBalance(context.Background(), BalanceSpec{
 		Root: root, Upstream: BalanceUpstreamReality, Host: "10.0.0.2", Port: 8443,
 	})
 	if err != nil {

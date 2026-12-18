@@ -1,0 +1,20 @@
+=== RUN   TestR96CaptureFail2banResult
+  Install the managed Fail2ban jails now?
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  Confirm action › 
+  Network and security result / Install Fail2ban rules
+
+  ✓ Operation completed successfully.
+  Jails written: 1 · skipped: 1 · files: 2 · Fail2ban restarted: true
+  Next: return to the previous page and verify the service and current
+  connection status.
+
+  0  Back
+
+  Choose an action ›
+
+--- PASS: TestR96CaptureFail2banResult (0.00s)
+PASS

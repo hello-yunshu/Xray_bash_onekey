@@ -1,0 +1,25 @@
+{
+  "round": 148,
+  "kind": "independent-read-only-semantic-review",
+  "scope": "Round147 final-frame-validation records: zh/en/fr/fa/ru/ko add-user, remove-preview, cancel, home, language, users, selected; ok/partial/rolled-back result text, 40x24 and major size variants",
+  "actualCoverage": "Parsed 252 navigation records and 108 result records; checked target/risk/default-cancel, status consistency, placeholders and exaggerated success/rollback claims",
+  "findings": [
+    {
+      "severity": "low",
+      "language": "en",
+      "page": "home",
+      "evidence": "Cert 1 days",
+      "issue": "singular/plural mismatch",
+      "status": "FIXED_IN_3834a40bd",
+      "fix": "Added menu.summary.certDay and menu.home.compact.certDay; English and French singular forms selected only when RemainingDays == 1; regression covers 0/1/2 and compact/full rows"
+    }
+  ],
+  "otherFindings": "No other provable semantic issue in the inspected key pages: target, risk, default cancellation and return actions were clear; ok stated service unknown, partial stated committed/client-unverified, rolled-back did not claim overall success.",
+  "notCovered": [
+    "native Persian shaping and bidi ordering",
+    "all dynamic messages and second/later result pages",
+    "transaction authenticity and real business execution",
+    "owner visual acceptance"
+  ],
+  "approval": "NOT_GOAL_APPROVAL_NOT_OWNER_SIGNOFF"
+}

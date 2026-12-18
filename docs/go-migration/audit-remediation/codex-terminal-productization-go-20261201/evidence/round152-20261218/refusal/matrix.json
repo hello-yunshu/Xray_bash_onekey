@@ -1,0 +1,455 @@
+{
+  "kind": "round152-corrupt-archive-refusal-matrix",
+  "sourceHead": "1bf9fb15b62b209e79a30f9514443d9e4290b1c8",
+  "binarySha256": "c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec",
+  "languages": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "cases": [
+    "verify-corrupt",
+    "restore-dry-run-corrupt",
+    "verify-missing"
+  ],
+  "results": [
+    {
+      "lang": "zh",
+      "verdict": "PASS",
+      "failures": [],
+      "corruptArchiveSha256": "52ade1c46fb8d34d5cf90b02e4f52ac61910a4e278af4a193f239b6fb277e834",
+      "records": [
+        {
+          "case": "verify-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "zh",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "操作失败：archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "restore-dry-run-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "zh",
+            "backup",
+            "restore",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz",
+            "--dry-run"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "操作失败：archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "verify-missing",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "zh",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/absent.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "操作失败：open <sandbox-root>/etc/idleleo/backup/absent.tar.gz: no such file or directory\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "verdict": "PASS",
+      "failures": [],
+      "corruptArchiveSha256": "52ade1c46fb8d34d5cf90b02e4f52ac61910a4e278af4a193f239b6fb277e834",
+      "records": [
+        {
+          "case": "verify-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "en",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Operation failed: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "restore-dry-run-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "en",
+            "backup",
+            "restore",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz",
+            "--dry-run"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Operation failed: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "verify-missing",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "en",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/absent.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Operation failed: open <sandbox-root>/etc/idleleo/backup/absent.tar.gz: no such file or directory\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "verdict": "PASS",
+      "failures": [],
+      "corruptArchiveSha256": "52ade1c46fb8d34d5cf90b02e4f52ac61910a4e278af4a193f239b6fb277e834",
+      "records": [
+        {
+          "case": "verify-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "fr",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Échec de l’opération : archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "restore-dry-run-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "fr",
+            "backup",
+            "restore",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz",
+            "--dry-run"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Échec de l’opération : archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "verify-missing",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "fr",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/absent.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Échec de l’opération : open <sandbox-root>/etc/idleleo/backup/absent.tar.gz: no such file or directory\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        }
+      ]
+    },
+    {
+      "lang": "fa",
+      "verdict": "PASS",
+      "failures": [],
+      "corruptArchiveSha256": "52ade1c46fb8d34d5cf90b02e4f52ac61910a4e278af4a193f239b6fb277e834",
+      "records": [
+        {
+          "case": "verify-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "fa",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "عملیات ناموفق بود: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "restore-dry-run-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "fa",
+            "backup",
+            "restore",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz",
+            "--dry-run"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "عملیات ناموفق بود: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        },
+        {
+          "case": "verify-missing",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "fa",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/absent.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "عملیات ناموفق بود: open <sandbox-root>/etc/idleleo/backup/absent.tar.gz: no such file or directory\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645",
+          "afterSha": "aa1f9cbe1e11ad29b2bc2431d368290d0879cd5fef83a45d17ce05a67f250645"
+        }
+      ]
+    },
+    {
+      "lang": "ru",
+      "verdict": "PASS",
+      "failures": [],
+      "corruptArchiveSha256": "b4c4b0740547a3f84ae7ccd183b5c8fa2027948f7bdd2497f0c17d538a64f84b",
+      "records": [
+        {
+          "case": "verify-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "ru",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Не удалось выполнить операцию: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff",
+          "afterSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff"
+        },
+        {
+          "case": "restore-dry-run-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "ru",
+            "backup",
+            "restore",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz",
+            "--dry-run"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Не удалось выполнить операцию: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff",
+          "afterSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff"
+        },
+        {
+          "case": "verify-missing",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "ru",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/absent.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "Не удалось выполнить операцию: open <sandbox-root>/etc/idleleo/backup/absent.tar.gz: no such file or directory\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff",
+          "afterSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff"
+        }
+      ]
+    },
+    {
+      "lang": "ko",
+      "verdict": "PASS",
+      "failures": [],
+      "corruptArchiveSha256": "b4c4b0740547a3f84ae7ccd183b5c8fa2027948f7bdd2497f0c17d538a64f84b",
+      "records": [
+        {
+          "case": "verify-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "ko",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "작업에 실패했습니다: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff",
+          "afterSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff"
+        },
+        {
+          "case": "restore-dry-run-corrupt",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "ko",
+            "backup",
+            "restore",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/valid.tar.gz",
+            "--dry-run"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "작업에 실패했습니다: archive/tar: invalid tar header\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff",
+          "afterSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff"
+        },
+        {
+          "case": "verify-missing",
+          "argv": [
+            "idleleo-r152-clean",
+            "--root",
+            "<sandbox-root>",
+            "--lang",
+            "ko",
+            "backup",
+            "verify",
+            "--archive",
+            "<sandbox-root>/etc/idleleo/backup/absent.tar.gz"
+          ],
+          "rc": 1,
+          "stdout": "",
+          "stderr": "작업에 실패했습니다: open <sandbox-root>/etc/idleleo/backup/absent.tar.gz: no such file or directory\n",
+          "rawEsc": false,
+          "changedPaths": [],
+          "beforeSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff",
+          "afterSha": "03717a8a7979c1e68b4f7b6cbf7262cc3509879bb2c45240dd0982cb10b663ff"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS",
+  "boundary": "Sandbox root only. Archives are created by the product, then one payload byte is flipped. No systemd unit, listener or client data plane exists; this proves refusal semantics, not live-node backup health."
+}

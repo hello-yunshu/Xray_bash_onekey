@@ -1,0 +1,4 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	27.962s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	1.144s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	9.073s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	2.130s

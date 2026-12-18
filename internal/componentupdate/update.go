@@ -47,6 +47,21 @@ var nginxVersion = regexp.MustCompile(`nginx version:\s*nginx/([0-9]+(?:\.[0-9]+
 // Apply runs manifest validation, download, backup, activation, health and
 // rollback as one transaction. A downgrade or digest failure touches nothing.
 func Apply(ctx context.Context, spec Spec) (Report, error) {
+	return apply(ctx, spec, nil, false)
+}
+
+// ApplyWithLock runs the same transaction while reusing a scheduler or
+// transaction lock already held by the caller. The lock must belong to this
+// install root and remains owned by the caller after this function returns.
+// The caller must keep it live until this method returns; concurrent Release
+// while an update is in progress is unsupported.
+// It intentionally is not exposed as a CLI flag: ordinary callers use Apply,
+// which acquires and releases its own lock.
+func ApplyWithLock(ctx context.Context, spec Spec, held *host.UpdateLock) (Report, error) {
+	return apply(ctx, spec, held, true)
+}
+
+func apply(ctx context.Context, spec Spec, held *host.UpdateLock, requireHeld bool) (Report, error) {
 	paths, err := host.NewPaths(spec.Root)
 	if err != nil {
 		return Report{}, &change.UsageError{Msg: err.Error()}
@@ -56,6 +71,9 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 	}
 	if spec.Component != KindXray && spec.Component != KindNginx {
 		return Report{}, &change.UsageError{Msg: "component must be xray or nginx"}
+	}
+	if requireHeld && !held.Holds(paths.LockFile()) {
+		return Report{}, errors.New("component update requires the live update lock for this install root")
 	}
 	m, err := LoadManifest(ctx, spec.ManifestSource)
 	if err != nil {
@@ -72,33 +90,65 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 		SHA256:        m.SHA256,
 		SizeBytes:     m.SizeBytes,
 	}
+	// Preflight enough state to reject a downgrade before creating the lock
+	// file. The version is read again under the lock below so a concurrent
+	// component writer cannot make this decision stale.
 	previous, err := installedVersion(ctx, paths.Root, spec.Component)
 	if err != nil {
 		return report, err
 	}
 	report.PreviousVersion = previous
-	report.Action = "install"
-	if previous != "" {
-		cmp, err := CompareVersions(m.Version, previous)
-		if err != nil {
-			return report, err
-		}
-		switch {
-		case cmp < 0:
-			return report, fmt.Errorf("%w: installed %s, manifest %s",
-				ErrDowngrade, previous, m.Version)
-		case cmp == 0:
-			report.Action = "reinstall"
-		default:
-			report.Action = "update"
-		}
+	report.Action, err = componentAction(m.Version, previous)
+	if err != nil {
+		return report, err
 	}
 
 	data, err := FetchAsset(ctx, m)
 	if err != nil {
 		return report, err
 	}
+	// Component replacement shares the manager's update lock with scheduler,
+	// restore, repair, and configuration transactions. Acquire it only after
+	// read-only rejection paths have completed, then re-read the installed
+	// version while holding it before creating backups or replacing files.
+	if held == nil {
+		lock, err := host.AcquireUpdate(paths.LockFile())
+		if err != nil {
+			return report, fmt.Errorf("acquire component update lock: %w", err)
+		}
+		defer lock.Release()
+	} else if !held.Holds(paths.LockFile()) {
+		return report, errors.New("component update lock no longer matches this install root")
+	}
+	previous, err = installedVersion(ctx, paths.Root, spec.Component)
+	if err != nil {
+		return report, err
+	}
+	report.PreviousVersion = previous
+	report.Action, err = componentAction(m.Version, previous)
+	if err != nil {
+		return report, err
+	}
 	report.Verified = true
+	// The Nginx distribution archive contains a stock nginx.conf. Keep the
+	// installed main config across upgrades: it is the entry point for the
+	// managed site fragments under /etc/idleleo/conf/nginx. Without this,
+	// replacing the installation tree silently disables the public front while
+	// the stock config still passes `nginx -t`.
+	var nginxConfig []byte
+	var nginxConfigMode os.FileMode
+	if spec.Component == KindNginx && previous != "" {
+		configPath := filepath.Join(nginxDir(paths.Root), "conf/nginx.conf")
+		if info, statErr := os.Stat(configPath); statErr == nil && info.Mode().IsRegular() {
+			nginxConfig, err = os.ReadFile(configPath)
+			if err != nil {
+				return report, fmt.Errorf("read installed nginx config: %w", err)
+			}
+			nginxConfigMode = info.Mode().Perm()
+		} else if statErr != nil && !os.IsNotExist(statErr) {
+			return report, fmt.Errorf("inspect installed nginx config: %w", statErr)
+		}
+	}
 
 	backup, err := backup(ctx, paths.Root, spec.Component, previous)
 	if err != nil {
@@ -111,7 +161,7 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 	case KindXray:
 		healthErr = installXray(paths.Root, data)
 	case KindNginx:
-		healthErr = installNginx(paths.Root, data)
+		healthErr = installNginx(paths.Root, data, nginxConfig, nginxConfigMode)
 	}
 	if healthErr == nil {
 		healthErr = verifyVersion(ctx, paths.Root, spec.Component, m.Version)
@@ -141,6 +191,24 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 			"service reload skipped for a sandbox root; restart xray/nginx on the target host")
 	}
 	return report, nil
+}
+
+func componentAction(candidate, installed string) (string, error) {
+	if installed == "" {
+		return "install", nil
+	}
+	cmp, err := CompareVersions(candidate, installed)
+	if err != nil {
+		return "", err
+	}
+	switch {
+	case cmp < 0:
+		return "", fmt.Errorf("%w: installed %s, manifest %s", ErrDowngrade, installed, candidate)
+	case cmp == 0:
+		return "reinstall", nil
+	default:
+		return "update", nil
+	}
 }
 
 func systemdAvailable() bool {
@@ -299,7 +367,7 @@ func installXray(root string, data []byte) error {
 	return os.Rename(tmp, bin)
 }
 
-func installNginx(root string, data []byte) error {
+func installNginx(root string, data, preservedConfig []byte, configMode os.FileMode) error {
 	stageParent := filepath.Join(root, "usr/local/.nginx-stage")
 	_ = os.RemoveAll(stageParent)
 	if err := os.MkdirAll(stageParent, 0o755); err != nil {
@@ -314,6 +382,17 @@ func installNginx(root string, data []byte) error {
 	if !executable(bin) {
 		_ = os.RemoveAll(stageParent)
 		return errors.New("artifact does not contain an executable nginx/sbin/nginx")
+	}
+	if preservedConfig != nil {
+		conf := filepath.Join(staged, "conf/nginx.conf")
+		if err := os.WriteFile(conf, preservedConfig, configMode.Perm()); err != nil {
+			_ = os.RemoveAll(stageParent)
+			return fmt.Errorf("preserve installed nginx config: %w", err)
+		}
+		if err := os.Chmod(conf, configMode.Perm()); err != nil {
+			_ = os.RemoveAll(stageParent)
+			return fmt.Errorf("preserve installed nginx config permissions: %w", err)
+		}
 	}
 	target := nginxDir(root)
 	if err := os.Rename(staged, target); err != nil {

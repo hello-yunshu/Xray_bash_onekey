@@ -1,0 +1,16 @@
+  Nœuds et partage / Modifier le port d’entrée public
+
+  Configuration enregistrée ; vérification métier incomplète
+  18087 → 18088
+  ✓ Configuration validée
+  ! L’état du service n’a pas été confirmé ; ouvrez Exécution et diagnostic.
+  ! La connexion client n'a pas été vérifiée.
+  Raison : aucun verdict de sonde n'a été rapporté
+  Vérifiez d'abord le service en cours et le plan de données.
+
+  D  Lancer le diagnostic
+  2  Détails d’exécution
+
+  0  Retour à la gestion du nœud
+
+  Choisissez une action ›

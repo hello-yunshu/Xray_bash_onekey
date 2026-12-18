@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "round": 49,
+  "date": "2026-12-12",
+  "candidateCommit": "7709a08d35dd82584777abb1a88428e930be8338",
+  "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
+  "overall": "ALL_18_IDS_HAVE_REAL_EVIDENCE_BUT_NOT_FINAL_SIGNOFF; ERROR_40_PARTIAL_AND_OWNER_OPEN",
+  "screens": [
+    {"id": "result-error", "status": "SIX_LANG_80X24; EN_ZH_FR_40X24", "gap": "fa/ru/ko 40x24 and all-language 120 columns/ASCII/RTL."},
+    {"id": "home-legacy", "status": "INDEPENDENT_REVIEW_PASS_READ_ONLY_FIXTURE", "gap": "No real legacy service/migration topology implied."},
+    {"id": "home-relay", "status": "INDEPENDENT_REVIEW_PASS_METADATA_FIXTURE", "gap": "No real Nginx/end-to-end relay forwarding implied."},
+    {"id": "users/add-user/remove-preview/port-preview/result-ok", "status": "FINAL_DIFF_REVIEW_IN_PROGRESS"}
+  ],
+  "incident": {
+    "failedCapture": "fa 40x24 marker did not match across line wrap; local capture stopped after config restore was verified",
+    "actualState": "No lingering 18444 iptables rule; config 49cb9b46… and Xray active on 8443",
+    "notEvidence": "timeout/preview frames are not result coverage"
+  },
+  "remaining": [
+    "final review/recapture of users and port preview/result-ok",
+    "result-error missing sizes/locales",
+    "owner visual acceptance and full six-language matrix",
+    "full topology, migration, relay forwarding, update/backup and OPS"
+  ]
+}

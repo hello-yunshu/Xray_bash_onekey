@@ -1,0 +1,24 @@
+  Maintenance et mises à jour / Mises
+  à jour
+
+  1  Afficher l’état des mises à jour
+  2  Rechercher des mises à jour (sans
+     installation automatique)
+  3  Appliquer une mise à jour de
+     version
+  4  Configurer la source de mise à
+     jour…
+
+  0  Retour  ?  Aide  L  Langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+

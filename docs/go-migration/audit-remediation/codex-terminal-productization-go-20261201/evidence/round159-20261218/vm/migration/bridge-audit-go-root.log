@@ -1,0 +1,62 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+=== bridge audit (Go-managed root)
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "role": "",
+  "tls": "",
+  "transport": "",
+  "nginxRequired": false,
+  "userCount": 0,
+  "customDns": false,
+  "customRouting": false,
+  "customOutbounds": false,
+  "customItems": [],
+  "certFiles": [],
+  "nginxFiles": [],
+  "units": {},
+  "entry": {
+    "path": "/usr/bin/idleleo",
+    "exists": false,
+    "isSymlink": false,
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "/etc/idleleo/install.sh"
+  },
+  "geoLegacyCron": false,
+  "projectCronLines": 0,
+  "certRenewalInventory": {
+    "scannedDomains": 0,
+    "inventoryComplete": false,
+    "otherRenewalWriters": null,
+    "blockers": null
+  },
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [],
+  "findings": [
+    {
+      "code": "legacy-metadata-missing",
+      "severity": "block",
+      "message": "no install_config.json; cannot classify the installation"
+    }
+  ],
+  "verdict": "blocked"
+}
+rc=0
+=== bridge status
+{
+  "schemaVersion": 1,
+  "state": "",
+  "root": "/"
+}
+rc=0

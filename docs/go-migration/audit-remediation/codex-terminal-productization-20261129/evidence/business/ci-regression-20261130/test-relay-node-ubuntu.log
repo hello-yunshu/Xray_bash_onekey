@@ -1,0 +1,156 @@
+============================================================
+  Stage 02: XTLS ONLY removal + relay node role
+============================================================
+
+-- A. XTLS ONLY profile removal --
+  PASS: install_xray_xtls_only() is gone
+  PASS: install_config_xtls_only() is gone
+  PASS: config/vless_xtls.json is deleted
+  PASS: CLI flag --install-xtls survives only as a rejection stub
+  PASS: help no longer lists the -4 flag
+  PASS: CLI flag --install-relay exists
+  PASS: apply_install_profile has no xtls_only branch
+  PASS: install wizard presets have no xtls_only branch
+  PASS: installer code still offers XTLS ONLY
+  PASS: installer menu offers 中转节点
+  PASS: first-level install menu routes to menu_install_relay
+  PASS: legacy XTLS reinstall is explicitly refused
+is_legacy_xtls_mode
+  PASS: legacy XTLS detection helper exists
+  PASS: stale -4 CLI flag is rejected
+  PASS: --install-relay dispatches the relay role
+
+-- A2. general XTLS/Vision and Reality capability preserved --
+  PASS: Vision flow xtls-rprx-vision is still referenced
+install_xray_reality
+  PASS: Reality installer is untouched
+nginx_reality_conf_add
+  PASS: Reality Nginx front-end is untouched
+  PASS: Reality settings builder is untouched
+  PASS: no XTLS ONLY reference survives in README
+
+-- B1. relay role detection --
+  PASS: default role is not relay
+  PASS: relay role is detected
+  PASS: legacy XTLS installs are detected
+  PASS: normal node installs are not flagged as legacy XTLS
+
+-- B2. backend host validation --
+  PASS: accepts backend host 203.0.113.10
+  PASS: accepts backend host 10.0.0.1
+  PASS: accepts backend host 2001:db8::1
+  PASS: accepts backend host ::1
+  PASS: accepts backend host relay.example.com
+  PASS: accepts backend host a-b.example.com
+  PASS: rejects backend host ''
+  PASS: rejects backend host '443'
+  PASS: rejects backend host '1.2.3.4; rm -rf /'
+  PASS: rejects backend host 'evil host'
+  PASS: rejects backend host 'evil}'
+  PASS: rejects backend host 'evil"'
+  PASS: rejects backend host 'a..b'
+  PASS: rejects backend host '-bad-'
+  PASS: rejects backend host 'aaaaaaaaaaaaaaaaaaaaaaaa'
+
+-- B3. input validation --
+  PASS: valid IPv4 target accepted
+  PASS: valid IPv6 target accepted
+  PASS: valid DNS target accepted
+  PASS: backend port 0 rejected
+  PASS: backend port 65536 rejected
+  PASS: non-numeric backend port rejected
+  PASS: listen port 0 rejected
+  PASS: invalid listen address rejected
+  PASS: empty backend host rejected
+
+-- B4. stream config rendering --
+  PASS: renders the managed listen line
+  PASS: renders the single proxy_pass target
+  PASS: declares exactly one stream context
+  PASS: never declares an http context
+  PASS: does not enable PROXY protocol
+  PASS: does not terminate TLS
+  PASS: does not reference reality
+  PASS: keeps TCP sessions alive with keepalive
+  PASS: IPv6 listen address is bracketed
+  PASS: IPv6 backend target is bracketed
+
+-- B5. top-level include management --
+  PASS: main conf accepts the managed include
+  PASS: include line is appended to the main conf
+  PASS: include is added exactly once
+  PASS: re-preparing does not duplicate the include
+  PASS: include sits outside any http block
+[错误]  Nginx 主配置中已存在自定义 stream 块, 请手动处理后重试 
+  PASS: refuses a main conf that already owns a stream block
+  PASS: refused prepare leaves the main conf untouched
+  PASS: include can be removed again
+  PASS: managed marker comment is removed too
+
+-- B6. transactional apply and rollback --
+[OK]  Nginx 重启 完成 
+  PASS: apply succeeds when nginx -t passes
+  PASS: applied content reaches the managed fragment
+[错误]  Nginx 配置校验失败, 已恢复原转发配置 
+[错误]  恢复转发配置后 Nginx 校验仍失败, 请查看 Nginx 错误日志 
+  PASS: apply fails when nginx -t rejects the config
+  PASS: failed apply restores the previous forwarding
+  PASS: failed apply does not leave the rejected target behind
+[错误]  Nginx 配置校验失败, 已恢复原转发配置 
+[错误]  恢复转发配置后 Nginx 校验仍失败, 请查看 Nginx 错误日志 
+  PASS: first-time apply failure is reported
+  PASS: first-time failure leaves no managed fragment
+  PASS: first-time failure leaves no dangling include
+
+-- B7. role persistence and re-detection --
+  PASS: relay config write succeeds
+  PASS: role is persisted as relay
+  PASS: backend target is persisted
+  PASS: backend port is persisted
+  PASS: listen port is persisted
+  PASS: listen address is persisted
+  PASS: relay is recorded as enabled
+  PASS: nginx build version is persisted
+  PASS: relay config carries no xray_version
+  PASS: relay config carries no UUID client
+  PASS: role is re-detected from install_config.json
+  PASS: re-detected role is relay
+  PASS: re-detected backend host is restored
+  PASS: re-detected listen port is restored
+  PASS: generic port mirrors the relay listen port
+  PASS: re-detected mode is not an Xray mode
+  PASS: node config is not treated as relay
+  PASS: node role stays node
+
+-- B8. preflight refusal (no mixing with a managed node) --
+  PASS: clean host passes preflight
+[错误]  检测到已有普通节点安装, 中转节点需要独立服务器 
+[警告]  请先卸载原节点或改用普通节点安装, 本脚本不会覆盖现有配置 
+  PASS: existing node install is refused
+[错误]  检测到脚本管理的 Nginx 站点配置: /tmp/tmp.ehvZO2tUgD/conf/nginx/00-xray.conf 
+[警告]  中转节点不能与普通节点或受管站点混装, 请先手动处理 
+  PASS: managed nginx site is refused
+[错误]  检测到 Xray 配置文件: /tmp/tmp.ehvZO2tUgD/xray/config.json 
+[警告]  中转节点不安装 Xray, 请先手动处理现有 Xray 配置 
+  PASS: pre-existing Xray config is refused
+  PASS: reconfiguring the relay itself is allowed
+
+-- B9. relay path never touches Xray --
+  PASS: install_nginx_relay does not install Xray
+  PASS: install_nginx_relay never writes an Xray config
+  PASS: relay function family was found
+  PASS: no relay function calls Xray installation or UUID generation
+  PASS: judge_mode hydrates the relay role
+  PASS: uninstall branches to relay_uninstall
+  PASS: nginx update branches to nginx_update_relay
+  PASS: main menu branches to menu_relay_main
+  PASS: show/status branches to relay output
+  PASS: offline root mutations bootstrap the relay role
+  PASS: relay menu exposes no Rill/Xray-agent entry
+  PASS: relay menu exposes no UUID/user management
+  PASS: client-side guidance states keys stay unchanged
+  PASS: TCP reachability is not sold as a REALITY handshake
+
+============================================================
+  Result: 112 passed, 0 failed
+============================================================

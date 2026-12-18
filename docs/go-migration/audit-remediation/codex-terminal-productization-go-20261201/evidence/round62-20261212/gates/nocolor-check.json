@@ -1,0 +1,46 @@
+{
+  "screens": 4,
+  "failed": [],
+  "checks": [
+    {
+      "name": "user-remove-en-80x24-nocolor",
+      "kind": "user-remove",
+      "cols": 80,
+      "rows": 24,
+      "mode": "nocolor",
+      "firstNonEmptyLine": "Remove a user…",
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "name": "port-ok-nocolor-80x24",
+      "kind": "ok",
+      "cols": 80,
+      "rows": 24,
+      "mode": "nocolor",
+      "firstNonEmptyLine": "Nodes and sharing / Change public entry port",
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "name": "port-error-en-40x24-nocolor",
+      "kind": "error",
+      "cols": 40,
+      "rows": 24,
+      "mode": "nocolor",
+      "firstNonEmptyLine": "Nodes and sharing / Port",
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "name": "port-partial-nocolor-80x24",
+      "kind": "partial",
+      "cols": 80,
+      "rows": 24,
+      "mode": "nocolor",
+      "firstNonEmptyLine": "Nodes and sharing / Change public entry port",
+      "status": "PASS",
+      "problems": []
+    }
+  ]
+}

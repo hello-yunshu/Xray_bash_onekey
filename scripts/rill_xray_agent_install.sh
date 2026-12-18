@@ -6,11 +6,30 @@ root() { printf '%s%s' "$DESTDIR" "$1"; }
 [[ ${EUID:-$(id -u)} -eq 0 || -n "$DESTDIR" ]] || { echo '需要 root 权限' >&2; exit 77; }
 
 UPGRADE=0
-case "${1:-}" in
-    --upgrade) UPGRADE=1 ;;
-    '') ;;
-    *) echo "用法: $0 [--upgrade]" >&2; exit 64 ;;
-esac
+# FULL_ZIG: only the native implementation is accepted. The compatibility
+# option remains parseable so old automation receives a clear migration error
+# instead of silently selecting another implementation.
+IMPL=${RILL_AGENT_IMPL:-zig}
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --upgrade) UPGRADE=1 ;;
+        --impl) IMPL=${2:?--impl 需要 zig|python}; shift ;;
+        --impl=*) IMPL=${1#*=} ;;
+        -h|--help)
+            echo '用法: rill_xray_agent_install.sh [--upgrade] [--impl zig|python]'
+            exit 0 ;;
+        *) echo "用法: $0 [--upgrade] [--impl zig|python]" >&2; exit 64 ;;
+    esac
+    shift
+done
+if [[ "$IMPL" == python ]]; then
+    echo '已移除 Python 双实现：--impl python / RILL_AGENT_IMPL=python 不再受支持。请使用上一正式 Bundle 回退旧版本，或仅以 --impl zig（默认）安装本候选；配置和状态会保留。' >&2
+    exit 64
+fi
+if [[ "$IMPL" != zig ]]; then
+    echo "未知实现: $IMPL（本版本仅支持 zig）" >&2
+    exit 64
+fi
 
 # An upgrade is only valid for a real deployment. Residual config/state is
 # deliberately insufficient: standalone uninstall may retain those paths.
@@ -31,21 +50,32 @@ if ((UPGRADE)); then
         echo '拒绝升级：Rill config.json 不存在或不可读' >&2
         exit 65
     fi
-    if ! SAVED_MODE=$(python3 - "$config_file" <<'PY'
-import json
-import sys
-
-try:
-    with open(sys.argv[1], encoding='utf-8') as stream:
-        mode = json.load(stream).get('mode')
-except (OSError, ValueError, TypeError, AttributeError):
-    raise SystemExit(1)
-
-if mode not in {'normal', 'observe-only', 'safe-disabled'}:
-    raise SystemExit(1)
-print(mode)
-PY
-    ); then
+    # The pre-upgrade mode probe is a read-only install-helper command.
+    # RILL_XRAY_AGENT_MANAGE may point at the distinct manage binary, whose
+    # equivalent command is `upgrade-saved-mode FILE`; never send the install
+    # argv form to the wrong entrypoint.
+    saved_mode_helper=""
+    case "$(uname -m)" in
+        x86_64|amd64) triple=x86_64-linux-musl ;;
+        aarch64|arm64) triple=aarch64-linux-musl ;;
+        armv7l|armv7|armv8l) triple=arm-linux-musleabihf ;;
+        *) triple= ;;
+    esac
+    for candidate in \
+        "${RILL_XRAY_AGENT_INSTALL_HELPER:-}" \
+        "$SOURCE/../assets/zig/$triple/bin/rill-xray-agent-install" \
+        "$SOURCE/../../assets/zig/$triple/bin/rill-xray-agent-install" \
+        "$(root /opt/rill-xray-agent/bin/rill-xray-agent-install)"; do
+        if [[ -n "$candidate" && -x "$candidate" ]]; then saved_mode_helper=$candidate; break; fi
+    done
+    if [[ -n "$saved_mode_helper" ]]; then
+        mode_probe=("$saved_mode_helper" saved-mode --config "$config_file")
+    elif [[ -n "${RILL_XRAY_AGENT_MANAGE:-}" && -x "$RILL_XRAY_AGENT_MANAGE" ]]; then
+        mode_probe=("$RILL_XRAY_AGENT_MANAGE" upgrade-saved-mode "$config_file")
+    else
+        mode_probe=()
+    fi
+    if [[ ${#mode_probe[@]} -eq 0 ]] || ! SAVED_MODE=$("${mode_probe[@]}" 2>/dev/null); then
         echo '拒绝升级：config.json 无效或工作模式非法' >&2
         exit 65
     fi
@@ -55,6 +85,7 @@ install -d -m 0750 \
   "$(root /etc/rill-xray-agent)" \
   "$(root /etc/rill-xray-agent/scripts)" \
   "$(root /var/lib/rill-xray-agent-runtime)" \
+  "$(root /var/lib/rill-xray-agent-runtime/delivery)" \
   "$(root /var/lib/rill-xray-agent-root/transactions)" \
   "$(root /var/lib/rill-xray-agent-xray/status)" \
   "$(root /var/lib/rill-xray-agent-xray/history)" \
@@ -72,38 +103,166 @@ STAGE_DIR="$TXN_DIR/candidate"
 BACKUP_DIR="$TXN_DIR/backup"
 mkdir -p "$STAGE_DIR/opt/rill-xray-agent" "$STAGE_DIR/etc/rill-xray-agent/scripts" "$STAGE_DIR/etc/systemd/system" "$STAGE_DIR/var/spool/rill-xray-agent-apply"
 cp -a "$SOURCE/../rill_payload/." "$STAGE_DIR/opt/rill-xray-agent/"
-for file in rill_xray_agent_manager.sh rill_xray_agent_observe.py rill_xray_agent_install.sh rill_xray_agent_verify.sh rill_xray_agent_uninstall.sh rill_xray_agent_bootstrap.sh; do
+for file in rill_xray_agent_manager.sh rill_xray_agent_install.sh rill_xray_agent_verify.sh rill_xray_agent_uninstall.sh rill_xray_agent_bootstrap.sh; do
     [[ -f "$SOURCE/$file" ]] && install -m 0755 "$SOURCE/$file" "$STAGE_DIR/etc/rill-xray-agent/scripts/$file"
 done
 for unit in "$SOURCE"/../systemd/*; do
     [[ -f "$unit" ]] && install -m 0644 "$unit" "$STAGE_DIR/etc/systemd/system/$(basename "$unit")"
 done
+
+# ---------------------------------------------------------------- native impl
+# Resolve, verify and stage the native Zig entrypoints. Everything below is
+# fail-closed: a wrong target, a wrong toolchain, a bad digest, a wrong ELF
+# class/machine, a missing binary or an unexpected build commit aborts the
+# install (exit 66) instead of quietly installing something else.
+native_triple() {
+    case "$(uname -m)" in
+        x86_64|amd64) echo x86_64-linux-musl ;;
+        aarch64|arm64) echo aarch64-linux-musl ;;
+        armv7l|armv7|armv8l) echo arm-linux-musleabihf ;;
+        *) echo '' ;;
+    esac
+}
+
+stage_native() {
+    local triple=$1 dest=$2
+    local root=''
+    # The canonical bundle layout (assets/zig/<triple> next to scripts/) comes
+    # first; the in-repo checkout layout is the second candidate. There is no
+    # external-payload escape hatch: a real distribution must carry its own
+    # native payload.
+    if [[ -d "$SOURCE/../assets/zig/$triple" ]]; then
+        root="$SOURCE/../assets/zig/$triple"
+    elif [[ -d "$SOURCE/../../assets/zig/$triple" ]]; then
+        root="$SOURCE/../../assets/zig/$triple"
+    fi
+    if [[ -z "$root" ]]; then
+        echo "错误：分发包中缺少 $triple 的完整原生载荷" >&2
+        exit 66
+    fi
+    # Strict manifest/ELF validation + staging. The validator is shipped in
+    # the bundle, so build-time validation and install-time validation are the
+    # same code and the same rules (allowlist, uniqueness, sizes, digests,
+    # ELF class/endianness/machine, ARM hard-float, static linkage).
+    local expect_args=()
+    if [[ -n "${RILL_AGENT_EXPECT_BUILD_COMMIT:-}" ]]; then
+        expect_args=(--expect-commit "$RILL_AGENT_EXPECT_BUILD_COMMIT")
+    fi
+    local verifier="$root/bin/rill-xray-agent-install"
+    if [[ ! -x "$verifier" ]]; then
+        echo "错误：原生安装校验器缺失：$verifier" >&2
+        exit 66
+    fi
+    "$verifier" payload \
+        --root "$root" --triple "$triple" \
+        --dest "$dest" \
+        --record "$STAGE_DIR/etc/rill-xray-agent/implementation.json" \
+        "${expect_args[@]}" >/dev/null || exit 66
+}
+
+# Production Runtime limits are owned by the shipped unit file. The drop-in
+# that selects an implementation may only replace the executable path, so the
+# arguments are copied from the unit instead of being duplicated (a switch can
+# never silently drop --max-completed / ledger / replay-protection limits).
+unit_exec_args() {
+    "${RILL_XRAY_AGENT_MANAGE:-${manage_bootstrap:-/opt/rill-xray-agent/bin/rill-xray-agent-manage}}" \
+        unit-exec-args "$1"
+}
+
+NATIVE_TRIPLE=$(native_triple)
+# Stage before unit argv parsing so an old installation without the stable
+# manage path can still upgrade using the already verified candidate helper.
+if [[ -z "$NATIVE_TRIPLE" ]]; then
+    echo '错误：当前架构不在原生静态载荷支持契约内（x86_64/aarch64/armv7）' >&2
+    exit 66
+fi
+stage_native "$NATIVE_TRIPLE" "$STAGE_DIR/opt/rill-xray-agent/bin"
+manage_bootstrap="$STAGE_DIR/opt/rill-xray-agent/bin/rill-xray-agent-manage"
+
+for required_args in \
+    '--max-completed 4096' \
+    '--ledger-max-entries 65536' \
+    '--ledger-max-bytes 67108864' \
+    '--replay-protection-seconds 21600'; do
+    if [[ " $(unit_exec_args "$STAGE_DIR/etc/systemd/system/rill-xray-agent-runtime.service") " != *" $required_args "* ]]; then
+        echo "错误：生产 Runtime 参数缺失：$required_args" >&2
+        exit 67
+    fi
+done
+RUNTIME_ARGS=$(unit_exec_args "$STAGE_DIR/etc/systemd/system/rill-xray-agent-runtime.service")
+AGENT_ARGS=$(unit_exec_args "$STAGE_DIR/etc/systemd/system/rill-xray-agent-agent.service")
+AUTO_ARGS=$(unit_exec_args "$STAGE_DIR/etc/systemd/system/rill-xray-agent-auto-evaluate.service")
+
+UNIT_DROPINS=("rill-xray-agent-runtime.service" "rill-xray-agent-agent.service" "rill-xray-agent-auto-evaluate.service")
+# The staged production tree carries no legacy Python implementation. The
+# source checkout may retain test/reference Python until FZ-06, but it never
+# reaches the install candidate.
+rm -rf -- "$STAGE_DIR/opt/rill-xray-agent/python"
+find "$STAGE_DIR/opt/rill-xray-agent" -depth -type d -name __pycache__ -exec rm -rf {} +
+chmod 0755 "$STAGE_DIR"/opt/rill-xray-agent/bin/rill-xray-agent*
+# Keep the three daemon identities in their established per-unit directory.
+install -d -m 0755 "$STAGE_DIR/opt/rill-xray-agent/bin/native"
+for entry in rill-xray-agent-runtime rill-xray-agent-agent rill-xray-agent-auto-evaluate; do
+    install -m 0755 "$STAGE_DIR/opt/rill-xray-agent/bin/$entry" \
+        "$STAGE_DIR/opt/rill-xray-agent/bin/native/$entry"
+done
+for spec in "rill-xray-agent-runtime.service:rill-xray-agent-runtime:$RUNTIME_ARGS" \
+            "rill-xray-agent-agent.service:rill-xray-agent-agent:$AGENT_ARGS" \
+            "rill-xray-agent-auto-evaluate.service:rill-xray-agent-auto-evaluate:$AUTO_ARGS"; do
+    unit=${spec%%:*}; rest=${spec#*:}; exe=${rest%%:*}; args=${rest#*:}
+    if [[ -d "$STAGE_DIR/etc/systemd/system/$unit.d" ]]; then
+        echo "错误：暂存区存在非本项目创建的 $unit.d" >&2
+        exit 68
+    fi
+    install -d -m 0755 "$STAGE_DIR/etc/systemd/system/$unit.d"
+    {
+        printf '[Service]\n'
+        printf '# Native implementation selected and recorded by the installer.\n'
+        printf 'ExecStart=\n'
+        if [[ -n "$args" ]]; then
+            printf 'ExecStart=/opt/rill-xray-agent/bin/native/%s %s\n' "$exe" "$args"
+        else
+            printf 'ExecStart=/opt/rill-xray-agent/bin/native/%s\n' "$exe"
+        fi
+    } > "$STAGE_DIR/etc/systemd/system/$unit.d/10-implementation.conf"
+done
 [[ -f "$STAGE_DIR/etc/rill-xray-agent/config.json" ]] || install -m 0640 "$STAGE_DIR/opt/rill-xray-agent/config/default.json" "$STAGE_DIR/etc/rill-xray-agent/config.json"
-python3 - "$STAGE_DIR" <<'PY'
-import ast, pathlib, stat, subprocess, sys
-root=pathlib.Path(sys.argv[1])
-for p in root.rglob('*'):
- s=p.lstat()
- if stat.S_ISLNK(s.st_mode) or not (stat.S_ISDIR(s.st_mode) or stat.S_ISREG(s.st_mode)):
-  raise SystemExit(f'unsupported payload file type: {p}')
-for p in root.rglob('*.sh'):
- b=p.read_bytes().replace(b'\r\n',b'\n').replace(b'\r',b'\n')
- p.write_bytes(b)
- subprocess.run(['bash','-n',str(p)],check=True)
-for p in (root/'opt/rill-xray-agent').rglob('*.py'):
- ast.parse(p.read_text(encoding='utf-8'),filename=str(p))
-PY
-DESTDIR="$STAGE_DIR" bash "$STAGE_DIR/etc/rill-xray-agent/scripts/rill_xray_agent_verify.sh"
-MANAGED_PATHS=(/opt/rill-xray-agent/PROVENANCE /opt/rill-xray-agent/bin /opt/rill-xray-agent/config /opt/rill-xray-agent/python /opt/rill-xray-agent/share /opt/rill-xray-agent/systemd /etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh /etc/rill-xray-agent/scripts/rill_xray_agent_observe.py /etc/rill-xray-agent/scripts/rill_xray_agent_install.sh /etc/rill-xray-agent/scripts/rill_xray_agent_verify.sh /etc/rill-xray-agent/scripts/rill_xray_agent_uninstall.sh /etc/rill-xray-agent/scripts/rill_xray_agent_bootstrap.sh)
+"$STAGE_DIR/opt/rill-xray-agent/bin/rill-xray-agent-install" stage-check --root "$STAGE_DIR" || exit 65
+DESTDIR="$STAGE_DIR" RILL_XRAY_AGENT_MANAGE="$STAGE_DIR/opt/rill-xray-agent/bin/rill-xray-agent-manage" \
+    bash "$STAGE_DIR/etc/rill-xray-agent/scripts/rill_xray_agent_verify.sh"
+# Do NOT list both a directory and a child of that directory here: the backup
+# loop creates each file's parent before copying, so `bin/manage` followed by
+# `bin` made cp -a nest the second copy as backup/.../bin/bin. The parent dir
+# already covers every child (including manage and native/).
+MANAGED_PATHS=(/opt/rill-xray-agent/PROVENANCE /opt/rill-xray-agent/bin /opt/rill-xray-agent/config /opt/rill-xray-agent/python /opt/rill-xray-agent/share /opt/rill-xray-agent/systemd /etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh /etc/rill-xray-agent/scripts/rill_xray_agent_observe.py /etc/rill-xray-agent/scripts/rill_xray_agent_install.sh /etc/rill-xray-agent/scripts/rill_xray_agent_verify.sh /etc/rill-xray-agent/scripts/rill_xray_agent_uninstall.sh /etc/rill-xray-agent/scripts/rill_xray_agent_bootstrap.sh /etc/rill-xray-agent/implementation.json /etc/systemd/system/rill-xray-agent-runtime.service.d/10-implementation.conf /etc/systemd/system/rill-xray-agent-agent.service.d/10-implementation.conf /etc/systemd/system/rill-xray-agent-auto-evaluate.service.d/10-implementation.conf)
 for unit in "$SOURCE"/../systemd/*; do [[ -f "$unit" ]] && MANAGED_PATHS+=("/etc/systemd/system/$(basename "$unit")"); done
 
 restore_upgrade() {
     local path saved unit enabled active mode="$SAVED_MODE"
     [[ -n "$mode" || ! -r "$TXN_DIR/saved-mode" ]] || mode=$(< "$TXN_DIR/saved-mode")
     for path in "${MANAGED_PATHS[@]}"; do
-        saved="$BACKUP_DIR$path"; rm -rf -- "$(root "$path")"
-        if [[ -e "$saved" || -L "$saved" ]]; then install -d -m 0750 "$(dirname "$(root "$path")")"; cp -a -- "$saved" "$(root "$path")"; fi
+        saved="$BACKUP_DIR$path"
+        if [[ -d "$(root "$path")" && ! -L "$(root "$path")" ]]; then
+            rm -rf -- "$(root "$path")"
+        else
+            rm -f -- "$(root "$path")"
+        fi
+        if [[ -e "$saved" || -L "$saved" ]]; then
+            install -d -m 0755 "$(dirname "$(root "$path")")"
+            local restore_src="$saved" base
+            base=$(basename "$path")
+            # Accept backups produced by the old overlapping MANAGED_PATHS
+            # bug: its directory copy landed at saved/<base>/. Restore that
+            # nested full directory instead of recreating bin/bin.
+            if [[ -d "$saved/$base" && ! -L "$saved/$base" ]]; then
+                restore_src="$saved/$base"
+            fi
+            cp -a -- "$restore_src" "$(root "$path")"
+        fi
     done
+    # Drop-in directories are shared with operator-owned overrides: restore
+    # only removes an empty directory left behind by our own file.
+    for unit in "${UNIT_DROPINS[@]}"; do rmdir "$(root "/etc/systemd/system/$unit.d")" 2>/dev/null || true; done
     [[ -z "$DESTDIR" ]] || return 0
     systemctl daemon-reload || return 1
     while read -r unit enabled active; do
@@ -152,11 +311,12 @@ if ((UPGRADE)); then
     # config, runtime state, audit/timeline data and transaction state live
     # outside this list and must survive an upgrade.
     for owned in PROVENANCE bin config python share systemd; do
+        # `python` is retained here only to remove the legacy owned tree.
         rm -rf -- "$(root "/opt/rill-xray-agent/${owned}")"
     done
 fi
 
-for file in rill_xray_agent_manager.sh rill_xray_agent_observe.py rill_xray_agent_install.sh rill_xray_agent_verify.sh rill_xray_agent_uninstall.sh rill_xray_agent_bootstrap.sh; do
+for file in rill_xray_agent_manager.sh rill_xray_agent_install.sh rill_xray_agent_verify.sh rill_xray_agent_uninstall.sh rill_xray_agent_bootstrap.sh; do
     [[ -f "$STAGE_DIR/etc/rill-xray-agent/scripts/$file" ]] && install -m 0755 "$STAGE_DIR/etc/rill-xray-agent/scripts/$file" "$(root /etc/rill-xray-agent/scripts/$file)"
 done
 cp -a "$STAGE_DIR/opt/rill-xray-agent/." "$(root /opt/rill-xray-agent/)"
@@ -170,6 +330,21 @@ find "$(root /opt/rill-xray-agent)" -depth -type d -name __pycache__ -exec rm -r
 for unit in "$SOURCE"/../systemd/*; do
     install -m 0644 "$STAGE_DIR/etc/systemd/system/$(basename "$unit")" "$(root "/etc/systemd/system/$(basename "$unit")")"
 done
+# Implementation drop-ins are owned by the installer, but ONLY the
+# 10-implementation.conf file is ours. Operator-authored overrides in the same
+# .service.d directory are never touched (no rm -rf of the whole directory).
+for unit in "${UNIT_DROPINS[@]}"; do
+    dropin_dir="$(root "/etc/systemd/system/$unit.d")"
+    staged="$STAGE_DIR/etc/systemd/system/$unit.d/10-implementation.conf"
+    if [[ -f "$staged" ]]; then
+        install -d -m 0755 "$dropin_dir"
+        install -m 0644 "$staged" "$dropin_dir/10-implementation.conf"
+    else
+        rm -f "$dropin_dir/10-implementation.conf"
+        rmdir "$dropin_dir" 2>/dev/null || true
+    fi
+done
+install -m 0644 "$STAGE_DIR/etc/rill-xray-agent/implementation.json" "$(root /etc/rill-xray-agent/implementation.json)"
 [[ -f "$(root /etc/rill-xray-agent/config.json)" ]] || install -m 0640 "$SOURCE/../rill_payload/config/default.json" "$(root /etc/rill-xray-agent/config.json)"
 
 if [[ -n "$DESTDIR" ]]; then
@@ -239,6 +414,13 @@ else
     systemctl enable --now rill-xray-agent-runtime.service
     systemctl enable --now rill-xray-agent-apply.path
     systemctl enable --now rill-xray-agent-auto-evaluate.path
+fi
+# Test-only post-commit failure injection (never set by a production path):
+# files have been replaced and units restarted at this point, so the EXIT/ERR
+# trap must really roll the previous implementation, service and state back.
+if ((UPGRADE)) && [[ ${RILL_AGENT_TEST_FAIL_AFTER_RESTART:-0} == 1 ]]; then
+    echo '注入升级提交后失败（测试专用）' >&2
+    exit 70
 fi
 # shellcheck disable=SC1090
 source "$(root /etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh)"
@@ -355,18 +537,17 @@ fi
 # Best-effort RillML prebuilt runtime install (§30/§61): the prebuilt native
 # runtime is an enhancement, never a single point of failure for the core
 # service. We resolve the signed stable index and activate a matching prebuilt;
-# ANY failure (network down, index/signature/checksum/probe error, unsupported
-# platform) leaves RillML Native unavailable and the agent on the Portable
-# Python fallback. A RillML failure never changes the install exit code, and
-# the core install result above is already final.
+# RillML is an optional prebuilt model runtime, not a Python fallback. A
+# network/index/probe failure leaves it unavailable without blocking the core
+# Agent; an upgrade never mutates the existing verified RillML current tree.
 if (( ! UPGRADE )) && [[ -x "$RILL_XRAY_AGENT_CLI" ]]; then
     if rxa_rillml install --probe lightweight >/dev/null 2>&1; then
         echo 'RillML 预编译运行时安装完成；RillML Native 已启用'
     else
-        echo 'RillML 预编译运行时暂不可用；保持 Portable Python 回退'
+        echo 'RillML 预编译运行时暂不可用；Agent 核心仍为原生实现'
     fi
 else
-    echo 'RillML 预编译运行时跳过（CLI 不可用）'
+    echo 'RillML 预编译运行时在升级中保持不变'
 fi
 if ((UPGRADE)); then
     echo "Rill Xray AI 运维助手升级完成；工作模式保持 ${SAVED_MODE}；RillML 未变更"

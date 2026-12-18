@@ -1,0 +1,47 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;97m  [92m●[48;5;238;97m Xray: active                                    [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 443  [0m
+[48;5;238;97m  Users: 2 · Certificate: not applicable            [0m
+
+[2m──────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View node details
+[36m2[0m  Show connection and sharing details
+[36m3[0m  Inspect configuration summary
+[36m4[0m  Change public entry port
+[36m5[0m  Edit transport and domain…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[48;5;238;97m  Enter the new public port (1–65535). Enter 0 to cancel.  [0m
+
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  › [0m9443
+[2J[H[1;36mNodes and sharing / Change public entry port[0m
+
+[48;5;52;91m  × Change did not complete                                                   [0m
+[48;5;52;91m  Reason: Port 9443 is reserved for Reality internals. Choose another public  [0m
+[48;5;52;91m  port.                                                                       [0m
+[48;5;238;37m  Public entry port: 443                                                      [0m
+[48;5;238;37m  Nothing was committed; the previous port remains in effect.                 [0m
+[48;5;238;37m  Choose a different public port and retry.                                   [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Choose another port
+[36m2[0m  View diagnostic details
+
+[48;5;235;37m  0  Return to node management   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

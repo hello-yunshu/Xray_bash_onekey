@@ -1,0 +1,37 @@
+{
+  "round": 84,
+  "date": "2026-12-13",
+  "baseProductCommit": "06435f9b6f71cee3df6d08d7b84664d4f4f75341",
+  "candidate": "idleleo-r84b",
+  "candidateSha256": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
+  "catalogMessages": 1187,
+  "scope": {
+    "route": "6 -> 4 -> 2 (Maintenance and updates -> Migration and repair -> Preview directory and permission repair)",
+    "before": "Generic dispatch printed repair action:/remaining:/summary lines, then a generic pause. No explicit apply path was exposed by this menu action.",
+    "after": "Existing repair --dry-run --json feeds a structured preview. 2 shows localized action-category counts, R reruns preview, D opens doctor, 0 returns. 1 opens an explicit impact confirmation before calling the unchanged repair core without --dry-run. Results distinguish healthy true from unresolved remaining checks."
+  },
+  "coreCompatibility": {
+    "businessCore": "unchanged internal/repair and host write gates",
+    "cliRepairCommand": "unchanged",
+    "jsonSchema": "unchanged repair.Report",
+    "writes": "Only after 1 on the preview and 1 on the confirmation. Sandbox marker/container acknowledgement and update locking remain enforced by existing core.",
+    "rawDetails": "remaining entries and command stderr are not rendered by the new menu; raw CLI/JSON remains available outside the menu."
+  },
+  "verification": {
+    "goGates": "gofmt clean; go test ./... -count=1; go vet ./...; CGO_ENABLED=1 go test -race ./internal/cli -count=1 all passed on final code",
+    "i18n": "translate_go.py --check: 1187 messages; clean detached worktree user-message scan: 134 product Go sources passed",
+    "realPTY": [
+      "Reality container zh 80x24 preview/categories/return",
+      "TLS+WS+Nginx container zh 40x24 preview/categories/return",
+      "Reality container en 80x24 preview/categories/return"
+    ],
+    "realCoreSandbox": "TestMenuRepairCancelLeavesModeAndConfirmUsesCore starts from backup mode 0755: cancel leaves 0755; explicit confirm invokes existing repair core and restores 0700.",
+    "notProven": "No repair was applied to the two live test nodes; their real remaining-check warning was displayed but its raw cause was not investigated in this round. Six-language fr/fa/ru/ko live PTY, actual stale-lock/staging cleanup, real service-group correction and full repair failure injection remain open. No client data-plane operation was needed for this read-only/dry-run menu change."
+  },
+  "auditNotes": [
+    "The older menuChangePort validator/service prompt and menuArgs archive/webroot prompts were checked and are not reachable as current generic paths: public-port, archive verify/restore and cert issue have dedicated adapters. They were not presented as new user-visible fixes.",
+    "Stats, update, certificate and backup pages were already structured and were not duplicated.",
+    "An initial dynamic i18n key concatenation was caught by the 134-source scanner and replaced with five explicit catalog keys; final r84b was rebuilt and recaptured."
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

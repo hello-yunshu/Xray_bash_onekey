@@ -1,0 +1,24 @@
+  未运行 · 配置与密钥权限 · runtime config missing, permissions not checked
+  [permissions]
+  未运行 · 服务账户读取权限 · service account xray is not present
+  [service-access]
+  未运行 · 证书 · 没有需要检查的受管证书 [certificate]
+  未运行 · Nginx · 受管 Nginx 未安装 [nginx]
+  未运行 · 服务单元 · sandbox root: host units are not queried [services]
+  警告 · 备份 · 没有可用备份 [backup]
+  建议：运行 idleleo backup create 创建备份
+  通过 · 磁盘空间 · 可用磁盘空间充足 [disk]
+  详情：1785 MiB
+  通过 · 更新锁 · no update lock is held [lock]
+  警告 · Geo 数据 · geo assets are missing [geodata]
+  详情：[geoip.dat geosite.dat]
+  建议：查看详细信息；本检查不会写入任何内容
+  限制：证书链、SAN 匹配和有效期仅从受管 PEM 读取；不会查询公共 CA 信任库
+  限制：外部源站、DNS 和云安全组不在本进程范围内；仅测试本机可访问的目标
+  限制：通过 Reality 入站建立 TCP 连接或 TLS 握手并不代表用户会话；只有
+  --client-probe 能验证用户会话
+  限制：TLS 监听器探测只能证明隧道可用，不能证明公共证书链
+  限制：relay 节点没有 Xray 入站或用户凭据；其 --client-probe 是通过 Nginx
+  流发起的真实 HTTP 请求，只能证明转发可用，不能证明 VLESS 会话
+  证据等级：文件与服务状态
+  选择操作 ›

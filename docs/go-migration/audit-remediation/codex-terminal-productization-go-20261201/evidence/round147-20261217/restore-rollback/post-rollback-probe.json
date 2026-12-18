@@ -1,0 +1,63 @@
+{
+  "kind": "post-restore-failure-rollback-real-client-probe",
+  "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "generatedAt": "2026-12-16T19:41:05Z",
+  "command": [
+    "doctor",
+    "--json",
+    "--client-probe",
+    "--probe-url",
+    "http://example.com/"
+  ],
+  "exitCode": 0,
+  "healthy": true,
+  "evidenceLevel": "REAL_CLIENT_PASS",
+  "summary": {
+    "ok": 9,
+    "warn": 4,
+    "fail": 0,
+    "skip": 0,
+    "unknown": 0
+  },
+  "clientProbe": {
+    "status": "ok",
+    "detail": "HTTP/1.1 200 OK, 589 body bytes",
+    "evidence": "REAL_CLIENT_PASS",
+    "message": "a real client reached the origin through loopback; internal port redacted"
+  },
+  "postRollbackState": {
+    "configSha256": "adf1be4cccb3f1599e8c79817e02ca7ffbfcf2c7143f7a1acae47ab74bd5e7c2",
+    "preRestoreUserPresent": true,
+    "xrayActive": true,
+    "nginxActive": true,
+    "preRestoreBackupPresent": true,
+    "restoreSnapshotDirectoriesRemaining": 0,
+    "restoreTargetsChecked": 10,
+    "restoreTargetsMatchingPreRestoreSha256": 10,
+    "configuredClientCount": 3,
+    "preRestoreArchiveManagedFiles": 10,
+    "preRestoreArchiveManifestFiles": 1
+  },
+  "warnings": [
+    {
+      "id": "certificate",
+      "status": "warn"
+    },
+    {
+      "id": "disk",
+      "status": "warn"
+    },
+    {
+      "id": "lock",
+      "status": "warn"
+    },
+    {
+      "id": "geodata",
+      "status": "warn"
+    }
+  ],
+  "redactions": [
+    "loopback internal port omitted"
+  ],
+  "boundary": "Real Xray/VLESS client request through Nginx on the disposable TLS+WS container; origin reachable from that host. This is post-rollback data-plane evidence, not public Internet probing or owner design sign-off."
+}

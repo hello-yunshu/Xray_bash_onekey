@@ -1,0 +1,11 @@
+qemu_version=QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+cmd=qemu-system-x86_64 -accel tcg,thread=multi -cpu max -m 2048 -smp 2 -drive file=debian.qcow2,if=virtio,format=qcow2 -drive file=seed.iso,media=cdrom,format=raw -netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=n0 -nographic -no-reboot
+boot_pid1=systemd
+boot_to_ssh_seconds=40
+sample_boot_tail:
+Debian GNU/Linux 13 r153-vm ttyS0
+
+r153-vm login: [  117.947620] systemd-ssh-generator[1141]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[  120.373962] systemd-ssh-generator[1173]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[  275.064640] systemd-ssh-generator[2581]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[  277.391714] systemd-ssh-generator[2614]: Failed to query local AF_VSOCK CID: Cannot assign requested address

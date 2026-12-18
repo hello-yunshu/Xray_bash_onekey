@@ -1,0 +1,13 @@
+{
+  "action": "rolled-back",
+  "backupPath": "/home/qa/out/vm-2f25ba3/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "true (GNU coreutils) 9.7\nPackaged by Debian (9.7-3)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Jim Meyering.",
+  "installPath": "/home/qa/out/vm-2f25ba3/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:41625/manifest-rollback.json",
+  "newSha256": "b381cc8c55ec524b9fa92897f0882e855357468b4a763519cec47e05994d61ff",
+  "newVersion": "0.2.1",
+  "platform": "linux-amd64",
+  "previousSha256": "5a02bff17ff07e76e6fdfc1c1cb35d670b2c7d2bd3d0da92c6f9c03c60fcfebf",
+  "previousVersion": "0.2.0-phase04\uff08Go\uff09",
+  "schemaVersion": 1
+}

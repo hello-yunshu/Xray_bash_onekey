@@ -1,0 +1,24 @@
+  Check for updates (never installs automatically)
+
+  A verified update is available.
+  Current version: 109.3.0-abcde · latest version: 109.4.0
+  Release signature and asset digest verified. Nothing was installed.
+
+  0  Back
+
+  Choose an action
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

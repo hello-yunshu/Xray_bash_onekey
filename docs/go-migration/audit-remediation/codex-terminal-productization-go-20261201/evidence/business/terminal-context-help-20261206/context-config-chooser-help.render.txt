@@ -1,0 +1,9 @@
+Help / Edit transport and domain…
+
+  Choose what to change
+  The change goes through the shared transaction: the candidate configuration
+  is validated, managed services restart, and a failure rolls back to the
+  previous files.
+
+  0  Back
+  Choose an action ›

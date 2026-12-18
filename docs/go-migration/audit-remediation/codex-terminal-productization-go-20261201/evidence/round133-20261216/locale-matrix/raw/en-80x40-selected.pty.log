@@ -1,0 +1,17 @@
+[2J[H[1;36m  Users[0m
+
+[2m  Credentials and connection links are hidden in this list.[0m
+[2m  Node: Reality · 8443 · Users: 2[0m
+[0m  Selected: user02    . Then choose S/C/U/R for this user.[0m
+
+[0m  1  user01     · Primary[0m
+[0m  2  ▸ user02    [0m
+
+  [36mA[0m  Add
+  [36mS[0m  Show selected user's connection info
+  [36mC[0m  Show QR code for selected user
+  [36mU[0m  Change selected user's credentials (UUID)
+  [36mR[0m  Remove a user…
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m

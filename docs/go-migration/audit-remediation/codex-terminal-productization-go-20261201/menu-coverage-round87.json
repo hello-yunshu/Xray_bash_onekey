@@ -1,0 +1,29 @@
+{
+  "round": 87,
+  "date": "2026-12-13",
+  "baseProductCommit": "b4a8b63772a71da2570b14cc1240426d5f7c0274",
+  "finalProductCommit": "d7d1b729dcf6037f463a6776f07b0d1feb2117fd",
+  "candidate": "idleleo-r87a",
+  "candidateSha256": "4f773439f569b053a557bc79023fc41124443fed4a763e62db2da7d4b1c97c7d",
+  "catalogMessages": 1234,
+  "scope": {
+    "route": "3 -> T -> 1 (Network and security -> TCP and BBR -> View TCP status)",
+    "before": "Generic dispatch printed supported/GOOS/kernel, congestion list, managed path/mode/SHA, raw sysctl values, state path, conflicts and warnings.",
+    "after": "Uses tcpcfg.Manager.Status directly. Shows supported state, bounded congestion/qdisc values, absent/owned/foreign managed file, none/pending/historical journal, and conflict/warning counts. Details show available algorithms and a bounded transaction profile; R rechecks, D opens doctor, 0 returns.",
+    "unchanged": "tcp plan/apply/rollback, profile validation, confirmation, sandbox gates, transaction and rollback core remain unchanged."
+  },
+  "verification": {
+    "goGates": "r87a: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1234 messages passed.",
+    "userMessages": "Fresh clean detached worktree at d7d1b729dcf6037f463a6776f07b0d1feb2117fd: 136 product Go sources passed.",
+    "independentReview": "General-purpose read-only reviewer reported NONE for BLOCKER/MAJOR; static only, no tests run and no real-kernel verification.",
+    "realPTY": [
+      "Reality zh 80x24 summary/details/back/r/clean exit",
+      "TLS+WS+Nginx zh 40x24 same flow/clean exit",
+      "Reality en 80x24 same flow/clean exit"
+    ],
+    "realObservation": "Both nodes reported congestion cubic and qdisc Unknown, no managed file/journal, zero conflicts and two status warnings. The page did not claim BBR or health and did not print raw paths/diagnostics.",
+    "unitCoverage": "Six-language formatting, pending versus historical state, foreign file, unsupported platform, unsafe sysctl/profile values, algorithm bounds, 2/r/0 navigation and safe read failure.",
+    "notProven": "No TCP apply/rollback, BBR enablement, reboot persistence, conflict resolution or full warning classification was performed. fr/fa/ru/ko live PTY, real non-Linux status and complete advanced diagnostic details remain open."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

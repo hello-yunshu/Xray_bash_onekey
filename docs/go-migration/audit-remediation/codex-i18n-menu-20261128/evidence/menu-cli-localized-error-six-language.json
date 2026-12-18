@@ -1,0 +1,75 @@
+{
+  "testedSourceCommit": "1071196f6f4c47083b2bde8447542fd2cdffa351",
+  "candidateLinuxArm64Sha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+  "runtime": "golang:1.27.4-bookworm; network-none Docker PTYs; Linux/arm64; width=80; TERM=dumb; NO_COLOR=1; empty disposable root",
+  "navigation": [
+    "home → Runtime/Diagnostics (5)",
+    "Logs (5)",
+    "Access log (1)",
+    "capture missing-directory error",
+    "back (0)",
+    "exit (0)"
+  ],
+  "observedOsError": "lstat /test/var: no such file or directory",
+  "expectedLocalizedSummary": {
+    "zh": "操作失败：",
+    "en": "Operation failed: ",
+    "fr": "Échec de l’opération : ",
+    "fa": "عملیات ناموفق بود: ",
+    "ru": "Не удалось выполнить операцию: ",
+    "ko": "작업에 실패했습니다: "
+  },
+  "expectedLocalizedCommandResult": {
+    "zh": "命令结束，退出码为 1。",
+    "en": "The command ended with exit code 1.",
+    "fr": "La commande s’est terminée avec le code de sortie 1.",
+    "fa": "فرمان با کد خروج 1 پایان یافت.",
+    "ru": "Команда завершилась с кодом выхода 1.",
+    "ko": "명령이 종료되었습니다. 종료 코드: 1."
+  },
+  "runs": {
+    "zh": {
+      "processRc": 0,
+      "errorSummaryObserved": true,
+      "rawDiagnosticObserved": true,
+      "localizedCommandRc1Observed": true,
+      "normalExitObserved": true
+    },
+    "en": {
+      "processRc": 0,
+      "errorSummaryObserved": true,
+      "rawDiagnosticObserved": true,
+      "localizedCommandRc1Observed": true,
+      "normalExitObserved": true
+    },
+    "fr": {
+      "processRc": 0,
+      "errorSummaryObserved": true,
+      "rawDiagnosticObserved": true,
+      "localizedCommandRc1Observed": true,
+      "normalExitObserved": true
+    },
+    "fa": {
+      "processRc": 0,
+      "errorSummaryObserved": true,
+      "rawDiagnosticObserved": true,
+      "localizedCommandRc1Observed": true,
+      "normalExitObserved": true
+    },
+    "ru": {
+      "processRc": 0,
+      "errorSummaryObserved": true,
+      "rawDiagnosticObserved": true,
+      "localizedCommandRc1Observed": true,
+      "normalExitObserved": true
+    },
+    "ko": {
+      "processRc": 0,
+      "errorSummaryObserved": true,
+      "rawDiagnosticObserved": true,
+      "localizedCommandRc1Observed": true,
+      "normalExitObserved": true
+    }
+  },
+  "result": "All six real menu PTYs displayed the locale-specific operation-failed summary, preserved the raw lstat diagnostic, displayed the localized command exit-code-1 notice, accepted back/exit, and returned process rc=0. No application files were created in the empty root. The dispatched logs command itself returned 1, as shown by the localized notice."
+}

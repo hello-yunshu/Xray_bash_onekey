@@ -1,0 +1,20 @@
+  Nodes and sharing / Port
+
+  Public port changed successfully
+  8443 → 18445
+  ✓ Configuration validated
+  ! Service state was not confirmed;
+  open Runtime and diagnostics.
+  ✓ Client request on the new port
+  succeeded
+  Update the client connection
+  information.
+
+  1  View the new connection information
+  2  Execution details
+
+  0  Back  ·  ?  Help
+  L  Language
+
+  Choose an action ›
+PASS

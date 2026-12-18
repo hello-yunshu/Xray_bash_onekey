@@ -1,0 +1,10 @@
+{
+  "matrix": "add/remove/UUID x six languages x 40x24",
+  "passed": 18,
+  "assertions": [
+    "no NeedsScroll",
+    "every display line <=40 columns",
+    "committed title and operation-specific next step present"
+  ],
+  "candidate": "r65"
+}

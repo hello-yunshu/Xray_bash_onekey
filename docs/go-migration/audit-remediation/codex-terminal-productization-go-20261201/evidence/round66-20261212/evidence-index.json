@@ -1,0 +1,18 @@
+{
+  "round": 66,
+  "date": "2026-12-12",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "report": "../../report-round66-20261212.md",
+  "overall": "RELAY_REAL_INSTALL_EDIT_RESTORE_PASS_8_OF_8; BALANCE_CORE_TESTS_ONLY_FULL_E2E_OPEN",
+  "relay": {
+    "initialChecks": "8/8 PASS",
+    "editedRoute": "18444 -> 19444 returned relay-backend-second",
+    "restoredRoute": "18443 -> 19443 returned relay-backend-ok",
+    "homeProbeState": "still unverified; no verdict persistence"
+  },
+  "balance": {
+    "tests": "12/12 TestBalance* PASS",
+    "ordinaryReality": "explicitly refused as not reality-balance primary",
+    "fullTwoBackendE2E": "OPEN; missing idleleo-a2-bash:24.04 image; no fabricated metadata"
+  }
+}

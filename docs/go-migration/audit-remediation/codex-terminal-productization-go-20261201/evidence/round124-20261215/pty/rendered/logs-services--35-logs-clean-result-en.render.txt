@@ -1,0 +1,24 @@
+  Clean or truncate logs…
+
+  Log cleanup completed.
+  Truncated 2 files, freed 0 bytes, failures: 0.
+  No Xray or Nginx service restart was performed.
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

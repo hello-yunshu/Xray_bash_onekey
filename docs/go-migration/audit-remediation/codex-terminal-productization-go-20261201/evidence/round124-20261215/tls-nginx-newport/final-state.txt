@@ -1,0 +1,31 @@
+capturedAt=2026-12-15T05:19:27Z
+== clone before deletion ==
+active
+active
+38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b  /etc/idleleo/conf/xray/config.json
+22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb  /etc/idleleo/conf/nginx/00-xray.conf
+304454f91fd35bf44a1ffdee2c11369c7f5a406b47a80c39ffe2bc5be73c1c1a  /etc/idleleo/v1/metadata.json
+10273c4bec58f4fbb16e7fb10dfcf0821f2355aa794b98c15a0d89f450120c5f  /etc/idleleo/cert/xray.crt
+{"installPort":8443,"runtimeSha256":"38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b","updatedAt":"2026-12-15T05:17:54Z"}
+0.0.0.0:8443
+127.0.0.1:10000
+[::]:8443
+== r55 original ==
+status=running startedAt=2026-12-12T01:39:37.826072457Z restartCount=0
+active
+active
+MainPID=3915
+Id=xray.service
+
+MainPID=208
+Id=nginx.service
+38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b  /etc/idleleo/conf/xray/config.json
+22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb  /etc/idleleo/conf/nginx/00-xray.conf
+fd36ed1a7b021be828e86040b97b034b0793215e3565ff0f55f369ad179aeb8e  /etc/idleleo/v1/metadata.json
+0db2fb76ed7631d350bdd2da89db521a059904a31bb91cf59a06e0933065a356  /etc/idleleo/v1/nginx.json
+10273c4bec58f4fbb16e7fb10dfcf0821f2355aa794b98c15a0d89f450120c5f  /etc/idleleo/cert/xray.crt
+a182471ba2bd0b896a8aa2d13a5b5dd8badebc1900204d1764bec979a44b808e  -
+== r34 ==
+status=running startedAt=2026-12-11T16:22:16.711488537Z
+== r124 published ports ==
+{}

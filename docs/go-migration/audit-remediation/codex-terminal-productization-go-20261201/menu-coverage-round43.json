@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "round": 43,
+  "date": "2026-12-12",
+  "candidateCommitBase": "ff58c0016888088906cf74e62442fee83c043872",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "overall": "CONTRACT_RESULT_ERROR_CORE_ZH_EN_80X24_REAL_VERIFIED_ROLLBACK; OTHER_LOCALES_PARTIAL_AND_18_SIGNOFF_OPEN",
+  "screens": [
+    {
+      "contractId": "result-error",
+      "status": "CORE_EVIDENCE_ZH_EN_80X24_NOT_FULL_SIGNOFF",
+      "route": "1 → 4 → 18444 → 1 with disposable loopback tcp/18444 REJECT",
+      "evidence": [
+        "screenshots/port-rollback-result-zh-80x24.png",
+        "screenshots/port-rollback-result-en-80x24.png",
+        "screenshots/port-rollback-details-en-80x40.png"
+      ],
+      "checks": {
+        "failureReasonShown": true,
+        "oldLinkRollbackProbeOK": true,
+        "configHashRestoredExactly": true,
+        "xrayActiveOn8443": true,
+        "independentClientProbeOKAfterRollback": true,
+        "nothingCommittedFalseClaimRemoved": true,
+        "faultRuleRemoved": true
+      },
+      "gap": "Other four languages, 40/120 columns, ASCII/RTL and owner visual acceptance remain."
+    }
+  ],
+  "remaining": [
+    "result-partial in port context without bypassing real probes",
+    "full result-error locale/size matrix and owner signoff",
+    "deleted-user live disconnect/new-connection rejection proof",
+    "Nginx/TLS, relay/balance, DNS/domain, transports, backup/restore",
+    "home states, maintenance, online translations and final 18-screen audit"
+  ]
+}

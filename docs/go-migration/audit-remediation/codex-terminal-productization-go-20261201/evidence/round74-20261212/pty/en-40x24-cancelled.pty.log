@@ -1,0 +1,65 @@
+[2J[H[1;36m  Idleleo / Xray 0.2.0-phase04[0m
+
+[0m  ● Xray active · Nginx N/A[0m
+[0m  Reality + raw · Public port 8443[0m
+[0m  Users 1 · Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  Menu › Nodes and sharing[0m
+
+  [36m1[0m  View node details
+  [36m2[0m  Show connection and sharing details
+  [36m3[0m  Inspect configuration summary
+  [36m4[0m  Change public entry port
+  [36m5[0m  Edit transport and domain…
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Edit transport and domain…[0m
+
+[0m  Choose what to change[0m
+
+[2m  Transport: raw[0m
+  [36m1[0m  Transport  ·  raw
+  [36m2[0m  Camouflage domain (SNI)
+
+[2m  0  Cancel   ·   ?  Help[0m
+[2m  L  Change language[0m
+
+[1m  Choose an action[0m
+1
+[2J[H[1;36m  Edit transport and domain… /[0m
+[1;36m  Transport[0m
+
+[2m  Transport: raw[0m
+[2m  The change goes through the shared[0m
+[2m  transaction: the candidate[0m
+[2m  configuration is validated, managed[0m
+[2m  services restart, and a failure[0m
+[2m  rolls back to the previous files.[0m
+
+[2m  0  Cancel   ·   ?  Help[0m
+[2m  L  Change language[0m
+
+[1m  New transport (ws, grpc, xhttp, raw; 0 cancels)[0m
+r74-invalid-transport
+Enter one of: ws, grpc, xhttp, raw.
+[1m  New transport (ws, grpc, xhttp, raw; 0 cancels) › [0m0
+[2J[H[1;36m  Edit transport and domain… /[0m
+[1;36m  Transport[0m
+
+[2m  Cancelled; no changes were made.[0m
+
+0  Back
+[1m  Choose an action › [0m

@@ -1,0 +1,23 @@
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/zh
+    menu_network_tasks_test.go:323: zh: unknown diagnostic was hidden
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/en
+    menu_network_tasks_test.go:323: en: unknown diagnostic was hidden
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fr
+    menu_network_tasks_test.go:323: fr: unknown diagnostic was hidden
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fa
+    menu_network_tasks_test.go:323: fa: unknown diagnostic was hidden
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ru
+    menu_network_tasks_test.go:323: ru: unknown diagnostic was hidden
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ko
+    menu_network_tasks_test.go:323: ko: unknown diagnostic was hidden
+--- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages (0.00s)
+    --- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/zh (0.00s)
+    --- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/en (0.00s)
+    --- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fr (0.00s)
+    --- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fa (0.00s)
+    --- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ru (0.00s)
+    --- FAIL: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ko (0.00s)
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.026s
+FAIL

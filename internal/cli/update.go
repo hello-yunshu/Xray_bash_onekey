@@ -6,7 +6,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
 
@@ -65,6 +67,8 @@ func updateCommand(ctx context.Context, opts Options, cfg config, args []string)
 		}
 		fmt.Fprintf(opts.Out, "channel=%s manifest=%s installPath=%s\n", ch.Channel, ch.ManifestURL, ch.InstallPath)
 		return 0
+	case "component":
+		return componentChannelCommand(opts, cfg, rest)
 	case "xray", "nginx":
 		return componentUpdateCommand(ctx, opts, cfg, sub, rest)
 	case "preflight":
@@ -91,6 +95,50 @@ func updateCommand(ctx context.Context, opts Options, cfg config, args []string)
 	}
 }
 
+func componentChannelCommand(opts Options, cfg config, args []string) int {
+	if len(args) == 0 {
+		return usage(opts, cfg.lang, "help")
+	}
+	switch args[0] {
+	case "status":
+		ch, err := componentupdate.LoadChannel(cfg.root)
+		report := struct {
+			SchemaVersion int    `json:"schemaVersion"`
+			Configured    bool   `json:"configured"`
+			ManifestURL   string `json:"manifestUrl,omitempty"`
+		}{SchemaVersion: 1}
+		if err == nil {
+			report.Configured = true
+			report.ManifestURL = ch.ManifestURL
+		} else if !errors.Is(err, componentupdate.ErrChannelNotConfigured) {
+			fmt.Fprintln(opts.Err, err.Error())
+			return 1
+		}
+		if cfg.json {
+			return writeJSON(opts, report)
+		}
+		fmt.Fprintf(opts.Out, "configured=%t\n", report.Configured)
+		return 0
+	case "configure":
+		if err := host.RequireSystemWrite(cfg.root, hasFlag(args, "--container")); err != nil {
+			fmt.Fprintln(opts.Err, err.Error())
+			return 2
+		}
+		ch, err := componentupdate.ConfigureChannel(cfg.root, flagValue(args, "--manifest-url"))
+		if err != nil {
+			fmt.Fprintln(opts.Err, err.Error())
+			return 1
+		}
+		if cfg.json {
+			return writeJSON(opts, ch)
+		}
+		fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.update.componentConfigured"))
+		return 0
+	default:
+		return usage(opts, cfg.lang, "help")
+	}
+}
+
 // updateFail maps the release error classes to stable exit codes.
 func updateFail(opts Options, cfg config, rep any, err error) int {
 	if cfg.json {
@@ -98,6 +146,8 @@ func updateFail(opts Options, cfg config, rep any, err error) int {
 	}
 	switch {
 	case errors.Is(err, release.ErrNotConfigured):
+		// The go-parity suite (F14) pins this English token together with the JSON
+		// body; localizing it changes the stderr contract the suite asserts.
 		fmt.Fprint(opts.Err, "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n")
 		return 3
 	case errors.Is(err, release.ErrDowngrade):

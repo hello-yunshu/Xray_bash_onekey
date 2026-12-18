@@ -1,0 +1,24 @@
+  Menu › Settings
+
+  1  Choose display language
+  2  View CLI command help
+  3  View version
+  4  Terminal and compatibility
+  5  Advanced CLI command index
+
+  0  Back  ?  Help  L  Language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

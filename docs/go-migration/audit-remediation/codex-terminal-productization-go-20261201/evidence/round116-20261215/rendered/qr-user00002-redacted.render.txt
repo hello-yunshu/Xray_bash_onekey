@@ -1,0 +1,40 @@
+  Show QR code for selected user / Users
+
+  User user-00002 · reality/raw · 127.0.0.1:8443
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  This link contains the selected user's credentials. Send it only to that user; do not post it publicly.
+
+  0  Return to Users
+
+  Choose an action ›
+

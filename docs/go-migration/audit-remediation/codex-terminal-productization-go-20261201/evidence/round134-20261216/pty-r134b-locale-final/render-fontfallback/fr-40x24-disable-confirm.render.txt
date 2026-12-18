@@ -1,0 +1,24 @@
+  Configurer la rotation des journaux…
+  / Journaux et trafic
+
+  Seuls la configuration logrotate
+  gérée et le drop-in de service sont
+  supprimés. Les archives restent sur
+  le disque, et cette action n’arrête
+  ni ne désactive logrotate.timer ;
+  les autres fichiers logrotate ne
+  sont pas modifiés.
+  Annulation par défaut. Choisissez 1
+  pour continuer.
+
+  1  Continuer
+  0  Annuler
+  Confirmer l’action ›
+
+
+
+
+
+
+
+

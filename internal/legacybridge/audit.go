@@ -145,6 +145,7 @@ type Audit struct {
 	LegacyScript     FileFingerprint     `json:"legacyScript"`
 	GeoLegacyCron    bool                `json:"geoLegacyCron"`
 	ProjectCronLines int                 `json:"projectCronLines"`
+	CertRenewal      CertRenewalPlan     `json:"certRenewalInventory"`
 	RelayConf        FileFingerprint     `json:"relayConf"`
 	Rill             RillInfo            `json:"rill"`
 	PermissionFixes  []PermissionFix     `json:"permissionFixes"`
@@ -320,6 +321,7 @@ func AuditMigration(root string) (Audit, error) {
 		a.GeoLegacyCron = true
 	}
 	a.scanCron(root)
+	a.CertRenewal = auditCertRenewal(root, a)
 	a.computeVerdict()
 	return a, nil
 }
@@ -393,7 +395,11 @@ func (a *Audit) scanRuntime(root string, lc legacyConfig) error {
 	if a.TLS == "Reality" && !realityKey {
 		a.block("reality-key-missing", "Reality is configured but the runtime config has no privateKey")
 	}
-	if a.TLS == "Reality" && lc.Port > 0 {
+	// The public port belongs to nginx when a managed nginx fronts Xray: the
+	// Xray inbound listens on a loopback upstream (9443 in the real installer),
+	// so comparing install_config.port against inbound ports falsely blocks a
+	// legitimate nginx+Reality import.
+	if a.TLS == "Reality" && lc.Port > 0 && !a.NginxRequired {
 		ports := inboundPorts(doc)
 		if len(ports) > 0 && !ports[lc.Port] {
 			a.block("runtime-port-conflict", fmt.Sprintf("install_config port %d is not present in the runtime inbounds", lc.Port))
@@ -502,7 +508,7 @@ func (a *Audit) scanPermissions(root string) {
 	// Only file modes are tightened. Directory modes are deliberately left
 	// alone: the legacy installer may rely on a specific group/other traversal
 	// bit for the xray/nginx users, and changing it can lock the service out.
-	xrayGroup := a.Units["xray"].Group
+	keyMode, keyGroup := privateKeyPolicy(a.Units["xray"])
 	a.checkPermission(root, runtimeConfigRel, 0o002, 0o644, "", "runtime config is world-writable")
 	keyDir := mustResolve(root, certDirRel)
 	_ = filepath.Walk(keyDir, func(p string, fi os.FileInfo, err error) error {
@@ -517,10 +523,44 @@ func (a *Audit) scanPermissions(root string) {
 		if relErr != nil {
 			return nil
 		}
-		a.checkPermission(root, filepath.ToSlash(rel), 0o077, 0o640, xrayGroup, "private key is group/other readable")
+		mask := os.FileMode(0o077)
+		if keyGroup != "" {
+			// A non-root Xray service needs group read access. Group write/execute
+			// and all other access remain forbidden.
+			mask = 0o037
+		}
+		a.checkPermission(root, filepath.ToSlash(rel), mask, keyMode, keyGroup, "private key permissions do not match the Xray service policy")
 		return nil
 	})
 	sort.SliceStable(a.PermissionFixes, func(i, j int) bool { return a.PermissionFixes[i].Path < a.PermissionFixes[j].Path })
+}
+
+// privateKeyPolicy grants group read only when Xray runs as a non-root user.
+// Root can read an owner-only key, so retaining group access in that case is
+// unnecessary. A non-root service uses its explicit systemd group, or its
+// account's primary group when Group= is omitted.
+func privateKeyPolicy(unit UnitInfo) (os.FileMode, string) {
+	mode := os.FileMode(0o600)
+	serviceUser := strings.TrimSpace(unit.User)
+	if serviceUser == "" || serviceUser == "root" {
+		return mode, ""
+	}
+	group := strings.TrimSpace(unit.Group)
+	if group == "" {
+		u, err := user.Lookup(serviceUser)
+		if err != nil {
+			return mode, ""
+		}
+		g, err := user.LookupGroupId(u.Gid)
+		if err != nil {
+			return mode, ""
+		}
+		group = g.Name
+	}
+	if _, ok := groupID(group); !ok {
+		return mode, ""
+	}
+	return 0o640, group
 }
 
 func (a *Audit) checkPermission(root, rel string, mask, want os.FileMode, wantGroup, reason string) {
@@ -530,20 +570,27 @@ func (a *Audit) checkPermission(root, rel string, mask, want os.FileMode, wantGr
 		return
 	}
 	perm := fi.Mode().Perm()
-	if perm&mask == 0 {
+	currentGID := -1
+	if st, ok := fi.Sys().(*syscall.Stat_t); ok {
+		currentGID = int(st.Gid)
+	}
+	wantGID, hasWantGID := 0, false
+	if wantGroup != "" {
+		wantGID, hasWantGID = groupID(wantGroup)
+	}
+	groupMismatch := hasWantGID && currentGID != wantGID
+	if perm&mask == 0 && !groupMismatch {
 		return
 	}
 	fix := PermissionFix{
 		Path: rel, OldMode: fmt.Sprintf("%04o", perm), NewMode: fmt.Sprintf("%04o", want), Reason: reason,
 	}
-	if st, ok := fi.Sys().(*syscall.Stat_t); ok {
-		fix.OldGID = int(st.Gid)
+	if currentGID >= 0 {
+		fix.OldGID = currentGID
 		fix.NewGID = fix.OldGID
 	}
-	if wantGroup != "" {
-		if gid, ok := groupID(wantGroup); ok {
-			fix.NewGID = gid
-		}
+	if hasWantGID {
+		fix.NewGID = wantGID
 	}
 	a.PermissionFixes = append(a.PermissionFixes, fix)
 	a.fix("permissions-"+strings.ReplaceAll(rel, "/", "-"), fmt.Sprintf("%s: %04o -> %04o", reason, perm, want))
@@ -562,11 +609,21 @@ func groupID(name string) (int, bool) {
 }
 
 func (a *Audit) scanUnits(root string) {
-	for name, rel := range map[string]string{"xray": unitXrayRel, "nginx": unitNginxRel} {
-		p := mustResolve(root, rel)
-		u := UnitInfo{Path: p}
-		b, err := os.ReadFile(p)
-		if err == nil {
+	unitCandidates := map[string][]string{
+		"xray":  {unitXrayRel, "run/systemd/system/xray.service", "usr/local/lib/systemd/system/xray.service", "usr/lib/systemd/system/xray.service", "lib/systemd/system/xray.service"},
+		"nginx": {unitNginxRel, "run/systemd/system/nginx.service", "usr/local/lib/systemd/system/nginx.service", "usr/lib/systemd/system/nginx.service", "lib/systemd/system/nginx.service"},
+	}
+	for _, name := range []string{"xray", "nginx"} {
+		u := UnitInfo{Path: mustResolve(root, unitCandidates[name][0])}
+		var b []byte
+		for _, rel := range unitCandidates[name] {
+			p, contents, err := readUnitCandidate(root, rel)
+			if err == nil {
+				u.Path, b = p, contents
+				break
+			}
+		}
+		if b != nil {
 			u.Present = true
 			u.SHA256 = hashBytes(b)
 			for _, line := range strings.Split(string(b), "\n") {
@@ -589,6 +646,32 @@ func (a *Audit) scanUnits(root string) {
 	if a.NginxRequired && !a.Units["nginx"].Present {
 		a.fix("nginx-unit-missing", "nginx.service is missing for a TLS/relay installation")
 	}
+}
+
+// readUnitCandidate follows normal systemd symlinks but rejects a candidate
+// that escapes an alternate installation root. This lets audits recognize
+// vendor units such as Ubuntu's /usr/lib/systemd/system/nginx.service without
+// reading a host unit through a malicious sandbox symlink.
+func readUnitCandidate(root, rel string) (string, []byte, error) {
+	p := mustResolve(root, rel)
+	absoluteRoot, err := filepath.Abs(root)
+	if err != nil {
+		return "", nil, err
+	}
+	absoluteRoot, err = filepath.EvalSymlinks(absoluteRoot)
+	if err != nil {
+		return "", nil, err
+	}
+	resolved, err := filepath.EvalSymlinks(p)
+	if err != nil {
+		return "", nil, err
+	}
+	relative, err := filepath.Rel(absoluteRoot, resolved)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(os.PathSeparator)) {
+		return "", nil, fmt.Errorf("systemd unit candidate escapes installation root")
+	}
+	b, err := os.ReadFile(resolved)
+	return resolved, b, err
 }
 
 // projectCronMarkers are the exact script names this project installs.

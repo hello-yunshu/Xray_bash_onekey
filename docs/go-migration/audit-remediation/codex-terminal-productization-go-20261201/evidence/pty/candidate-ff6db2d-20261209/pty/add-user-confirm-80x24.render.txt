@@ -1,0 +1,13 @@
+Add a user…
+
+  Target: visual-user
+  Inbound: VLESS-Reality-in · 443
+  A real-root user change writes system config and restarts a service. Confirm
+  its target and impact before continuing.
+  The Go transaction will add the user and validate the candidate config.
+  Default is cancel. Choose 1 to continue.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Continue
+0  Cancel
+  Confirm action ›

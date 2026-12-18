@@ -1,0 +1,61 @@
+[2J[H[1;36mIdleleo / Relay node  0.2.0-phase04[0m
+
+[48;5;238;92m  [92m●[48;5;238;92m Nginx: active                                     [0m
+[48;5;238;37m  Listen: 0.0.0.0:18443                               [0m
+[48;5;238;37m  Relay target: 127.0.0.1:19443                       [0m
+[48;5;58;93m  Forwarding: unverified (needs a real client check)  [0m
+[48;5;238;37m  Relay · public port 18443                           [0m
+[48;5;238;37m  Local Xray and user management are not applicable.  [0m
+
+[2m──────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[2m2  Users (Not applicable)[0m
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m5
+[2J[H[1;36mMenu › Runtime and diagnostics[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View runtime status
+[36m2[0m  View operations summary
+[36m3[0m  Run health checks
+[36m4[0m  View traffic statistics
+[36m5[0m  View Xray logs
+[36m6[0m  Follow logs
+[36m7[0m  View service status
+[36m8[0m  Start service
+[36m9[0m  Stop service
+[36m10  Restart service[0m
+[36m11  View Rill status[0m
+[2m12  Sample traffic (3 readings)  [x][0m
+[36m13  Measure download speed[0m
+
+[48;5;238;37m  [x] Not applicable  [0m
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m12
+Not applicable
+[2J[H[1;36mMenu › Runtime and diagnostics[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View runtime status
+[36m2[0m  View operations summary
+[36m3[0m  Run health checks
+[36m4[0m  View traffic statistics
+[36m5[0m  View Xray logs
+[36m6[0m  Follow logs
+[36m7[0m  View service status
+[36m8[0m  Start service
+[36m9[0m  Stop service
+[36m10  Restart service[0m
+[36m11  View Rill status[0m
+[2m12  Sample traffic (3 readings)  [x][0m
+[36m13  Measure download speed[0m
+
+[48;5;238;37m  [x] Not applicable  [0m
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

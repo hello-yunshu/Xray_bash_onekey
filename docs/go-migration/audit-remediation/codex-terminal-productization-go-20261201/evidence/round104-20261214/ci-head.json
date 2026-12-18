@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+  "observedAt": "2026-12-13T21:48:00Z",
+  "source": "gh api actions/runs branch filter, exact head SHA filtered locally",
+  "scope": "Round104 final CI-fix HEAD; includes product 38d6d2a47 and evidence c02521e6b in history",
+  "runCount": 8,
+  "uniqueWorkflowCount": 7,
+  "allCompletedSuccess": true,
+  "historyNotes": [
+    "38d6d2a47 and c02521e6b Go CLI catalog failed on one stale menu.go raw-output allowlist entry; removed in 67465e55a.",
+    "67465e55a first Test Install True Fresh Mode (reality) failed before installation because packages.microsoft.com returned 403 to apt-get update; same-SHA --failed rerun succeeded and Test Install release-gate completed success.",
+    "Earlier product/evidence SHA cancellations from later pushes remain in GitHub history and are not rewritten."
+  ],
+  "runs": [
+    {
+      "id": 49167382239,
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382239",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:41:18Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167382183,
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382183",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:41:34Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167382225,
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382225",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:39:49Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167382164,
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382164",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:42:02Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167382160,
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382160",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:41:39Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167382162,
+      "name": "Privacy Guard",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382162",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:40:52Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167363282,
+      "name": "Privacy Guard",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167363282",
+      "createdAt": "2026-12-13T21:39:01Z",
+      "updatedAt": "2026-12-13T21:40:03Z",
+      "runAttempt": 1
+    },
+    {
+      "id": 49167382206,
+      "name": "Test Install",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "67465e55acd16249b661e79d81b41403ec95431c",
+      "htmlUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49167382206",
+      "createdAt": "2026-12-13T21:39:12Z",
+      "updatedAt": "2026-12-13T21:49:04Z",
+      "runAttempt": 2
+    }
+  ]
+}

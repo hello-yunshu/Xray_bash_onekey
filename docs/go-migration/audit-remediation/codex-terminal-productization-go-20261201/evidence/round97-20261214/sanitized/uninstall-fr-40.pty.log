@@ -1,0 +1,28 @@
+=== RUN   TestR97CaptureUninstall
+  Désinstaller Xray géré (conserver la configuration)…
+
+  Les fichiers Xray/Nginx gérés dans cet environnement isolé seront supprimés.
+  La configuration et les fragments Nginx gérés seront conservés ; aucun
+  service système ne sera touché.
+  Continuer ? Les services et binaires Xray/Nginx gérés seront supprimés ; la
+  configuration Xray et les fragments Nginx gérés seront conservés.
+  Annulation par défaut. Choisissez 1 pour continuer.
+
+  1  Continuer
+  0  Annuler
+  Confirmer l’action › 
+  Désinstaller Xray géré (conserver la configuration)… / Maintenance et mises
+  à jour
+
+  Entrées supprimées : 4 · service arrêté : false · service désactivé : false
+  · configuration conservée : true
+  Les composants gérés sont supprimés ; cette désinstallation avec
+  conservation ne supprime pas la configuration Xray ni les fragments Nginx
+  gérés. Une réinstallation peut les réutiliser.
+
+  0  Retour
+
+  Choisissez une action ›
+
+--- PASS: TestR97CaptureUninstall (0.00s)
+PASS

@@ -1,0 +1,38 @@
+{
+  "round": 95,
+  "reviewerType": "independent_general_purpose_read_only_agent",
+  "overall": "CLOSED_FOR_SCOPED_DIFF",
+  "rounds": [
+    {
+      "review": 1,
+      "verdict": "MAJOR",
+      "finding": "All store.KindPermission errors after journal write were shown as ordinary permission preflight guidance, hiding possible partial mutation/recovery.",
+      "resolution": "Added tcpcfg.Result.RecoveryUnverified and menu precedence for err && RecoveryUnverified; added menu and core regressions."
+    },
+    {
+      "review": 2,
+      "verdict": "MAJOR",
+      "finding": "After file restore succeeded but runtime restore or journal removal failed, retrying Rollback compared the original file with target hash and rejected it as third-party drift.",
+      "resolution": "Recognize only exact original journal content hash as already restored; preserve target-hash and third-party drift checks. Added runtime-failure retry, journal-removal retry and third-party-change tests."
+    },
+    {
+      "review": 3,
+      "verdict": "CLOSED",
+      "scope": "Recovery marker precedence, success/noop/preflight classification, idempotent rollback retry and drift refusal.",
+      "note": "Static review only. Reviewer did not run builds/tests/PTY and did not approve the overall Goal."
+    }
+  ],
+  "verificationByMainAgent": {
+    "tcpcfgTests": "PASS, including repeated runs and race",
+    "cliTCPTests": "PASS",
+    "fullGoGates": "PASS on final tree",
+    "realMenuApplyRollbackPTY": "PASS English task-entry flow on .223 host-network disposable container",
+    "ci": "7/7 PR plus push Privacy Guard success at 082f6794c"
+  },
+  "notCovered": [
+    "Overall Goal acceptance",
+    "Visual owner sign-off",
+    "Six-language real mutation matrix",
+    "All remaining routes and topologies"
+  ]
+}

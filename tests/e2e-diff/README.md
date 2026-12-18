@@ -88,6 +88,19 @@ P1 未覆盖（留给后续阶段）：M2/M3/M5–M10、relay 分支、ACME、OP
 E2E_ONLY=E5,E6 bash tests/e2e-diff/run_p2_matrix.sh
 ```
 
+For isolated OPS-08 or OPS-30 reruns where container egress cannot discover the host's
+public IP, `E2E_TEST_PUBLIC_IP` may supply an RFC 5737 TEST-NET IPv4 address.
+This is accepted only with `E2E_ONLY=OPS-08` or `E2E_ONLY=OPS-30`; it answers
+the real Bash wizard's manual-IP prompt and leaves the real Bash/Go installs
+intact. The OPS-08 harness also provides an in-network TLS 1.3 decoy for
+Reality's fallback path so the known-SNI handshake does not depend on public
+egress. These fixtures do not establish public reachability. Example:
+
+```bash
+E2E_RUN_ID=ops08-offline-<short-sha> E2E_ONLY=OPS-08 \
+  E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh
+```
+
 - E5：TLS 证书替换成功路径（M4）。校验写入、reload、本地握手、jobs.json 续期目标、
   旧证书对进入 `edit-<ts>/`、runtime 逐字节不变且 Xray 不重启。
 - E6：回滚路径（M4）。(a) `--domain` 与证书 SAN 不匹配时写前拒写、零落盘；

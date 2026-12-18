@@ -1,0 +1,19 @@
+{
+  "round": 63,
+  "date": "2026-12-12",
+  "candidateSha256": "c9c96f22defa9d9c6b7c1b73fa07f722af29406c8ce525f6266b544b013bea4c",
+  "report": "../../report-round63-20261212.md",
+  "overall": "NEW_CONNECTION_REJECTED; LONG_REQUEST_CLOSED_ABOUT_39_SECONDS_AFTER_COMMIT; IMMEDIATE_DISCONNECT_NOT_PROVEN",
+  "longRequest": {
+    "curlExit": 18,
+    "http": 200,
+    "bytesDownloaded": 5013504,
+    "secondsFromConfirmToObservedExit": 41.0243396759,
+    "secondsFromCommittedToObservedExitApprox": 39.2
+  },
+  "limitations": [
+    "pre-delete io samples did not prove growth at that instant",
+    "observer polling not kernel FIN/RST timeline",
+    "one none/ws client/origin only"
+  ]
+}

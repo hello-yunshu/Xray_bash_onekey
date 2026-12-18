@@ -1,0 +1,22 @@
+Round109 controlled update E2E: PASS
+public key DER SHA256: 10131ead3c6a052dd9a86846b4fc881fb9ab86d288ff88ef3cfb6d77b37f97bc
+candidate SHA256: 970cbabe3727a2a94a8dfcfc29110b88483fee41ede43cbc5ca6fabf0dd5b211
+
+PASS cancel_hash_unchanged
+PASS cli_baseline_apply
+PASS cli_configure
+PASS cli_rollback_report
+PASS cli_unconfigured_check_exit_3
+PASS cli_unconfigured_status
+PASS downgrade_refused_exit_4
+PASS final_apply_uptodate
+PASS final_state_1093
+PASS menu_apply_cancel
+PASS menu_apply_success_1093
+PASS menu_check_available
+PASS menu_rollback_1092
+PASS menu_status_final
+PASS menu_uptodate_1091
+
+No product bug found. Fixture-only failures and evidence-recording limitations are listed in RESULT.json and preserved in logs/pty.
+Private key never stored here; text evidence contains no private PEM. Binary byte-pattern scan false positives are the Go executables.

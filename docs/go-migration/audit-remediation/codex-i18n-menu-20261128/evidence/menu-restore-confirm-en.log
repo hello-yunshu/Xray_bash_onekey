@@ -1,0 +1,63 @@
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-restore-e2e:/test -v /private/tmp/idleleo-linux-restore:/idleleo:ro --entrypoint bash golang:1.27.4-bookworm -c mkdir -p /var/log/xray; exec /idleleo --root /test/root --lang en
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 6
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Restore from backup…
+4 Preview directory and permission repair
+5 View legacy migration status
+6 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 3
+Backup archive path (enter 0 to cancel)
+› /test/state.tar.gz
+Files to be restored (preview only):
+unchanged etc/idleleo/conf/install_config.json
+replace etc/idleleo/conf/xray/config.json
+dry-run: files=2 archive=/test/state.tar.gz
+Restore replaces the listed files and keeps a pre-restore backup. Services are
+not restarted in this sandbox.
+Apply this restore to replace the listed files and keep a pre-restore backup?
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› 1
+
+restored=2 archive=/test/state.tar.gz preBackup=/test/root/etc/idleleo/backup/pre-restore-20261128T111933Z.tar.gz
+warning: service restart and unit rebuild are skipped for a sandbox root
+
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Restore from backup…
+4 Preview directory and permission repair
+5 View legacy migration status
+6 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 0

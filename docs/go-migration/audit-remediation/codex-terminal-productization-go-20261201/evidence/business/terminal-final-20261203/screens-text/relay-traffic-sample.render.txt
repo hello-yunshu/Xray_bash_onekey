@@ -1,0 +1,24 @@
+Menu › Runtime and diagnostics
+
+──────────────────────────────────────────────
+1  View runtime status
+2  View operations summary
+3  Run health checks
+4  View traffic statistics
+5  View Xray logs
+6  Follow logs
+7  View service status
+8  Start service
+9  Stop service
+10  Restart service
+11  View Rill status
+12  Sample traffic (3 readings)  [x]
+
+[x] Not applicable
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+

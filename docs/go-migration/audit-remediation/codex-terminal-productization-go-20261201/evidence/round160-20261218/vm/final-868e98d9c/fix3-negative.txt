@@ -1,0 +1,2 @@
+curl: (28) Operation timed out after 8002 milliseconds with 0 bytes received
+curl rc=28

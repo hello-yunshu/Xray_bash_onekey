@@ -6,9 +6,11 @@ import (
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
+	"crypto/rsa"
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/pem"
+	"errors"
 	"math/big"
 	"os"
 	"os/user"
@@ -20,6 +22,55 @@ import (
 
 	legoacme "github.com/go-acme/lego/v5/acme"
 )
+
+func TestParseAccountKeyAcmeShPEMEncodings(t *testing.T) {
+	ec, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rsaKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pkcs8, err := x509.MarshalPKCS8PrivateKey(ec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ecSEC1, err := x509.MarshalECPrivateKey(ec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		name string
+		pem  []byte
+		want any
+	}{
+		{"EC SEC1", pem.EncodeToMemory(&pem.Block{Type: "EC PRIVATE KEY", Bytes: ecSEC1}), (*ecdsa.PrivateKey)(nil)},
+		{"RSA PKCS1", pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(rsaKey)}), (*rsa.PrivateKey)(nil)},
+		{"PKCS8", pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: pkcs8}), (*ecdsa.PrivateKey)(nil)},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := parseAccountKey(tc.pem)
+			if err != nil {
+				t.Fatal(err)
+			}
+			switch tc.want.(type) {
+			case *ecdsa.PrivateKey:
+				if _, ok := got.(*ecdsa.PrivateKey); !ok {
+					t.Fatalf("parsed key type = %T, want ECDSA signer", got)
+				}
+			case *rsa.PrivateKey:
+				if _, ok := got.(*rsa.PrivateKey); !ok {
+					t.Fatalf("parsed key type = %T, want RSA signer", got)
+				}
+			}
+		})
+	}
+	if _, err := parseAccountKey([]byte("not a PEM key")); err == nil {
+		t.Fatal("non-PEM account key was accepted")
+	}
+}
 
 func testPair(t *testing.T, serial int64, commonName string) ([]byte, []byte) {
 	t.Helper()
@@ -171,6 +222,55 @@ func TestReloadFailureRestoresPreviousPair(t *testing.T) {
 	}
 	if info, err := os.Stat(keyPath); err != nil || info.Mode().Perm() != 0o600 {
 		t.Fatalf("restored key mode = %v, %v; want 0600", info, err)
+	}
+}
+
+func TestReloadFuncFailureRestoresPreviousPair(t *testing.T) {
+	dir := t.TempDir()
+	certPath := filepath.Join(dir, "cert.pem")
+	keyPath := filepath.Join(dir, "key.pem")
+	oldChain, oldKeyDER := testPair(t, 1, "old.example.com")
+	if err := replacePair(certPath, keyPath, oldChain, oldKeyDER); err != nil {
+		t.Fatal(err)
+	}
+	oldCert, err := os.ReadFile(certPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	oldKey, err := os.ReadFile(keyPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := snapshotPair(certPath, keyPath)
+	newChain, newKeyDER := testPair(t, 2, "new.example.com")
+	if err := replacePair(certPath, keyPath, newChain, newKeyDER); err != nil {
+		t.Fatal(err)
+	}
+	reloadCalls := 0
+	cfg := Config{
+		CertFile: certPath,
+		KeyFile:  keyPath,
+		ReloadFunc: func(context.Context) error {
+			reloadCalls++
+			if reloadCalls == 1 {
+				return errors.New("injected first service reload failure")
+			}
+			return nil
+		},
+	}
+	if err := reloadOrRestore(context.Background(), cfg, old); err == nil || !strings.Contains(err.Error(), "previous pair restored") {
+		t.Fatalf("reload failure = %v, want a previous-pair-restored error", err)
+	}
+	if reloadCalls != 2 {
+		t.Fatalf("service reload calls=%d, want initial reload plus old-pair rollback reload", reloadCalls)
+	}
+	gotCert, err := os.ReadFile(certPath)
+	if err != nil || !bytes.Equal(gotCert, oldCert) {
+		t.Fatalf("restored certificate mismatch: err=%v", err)
+	}
+	gotKey, err := os.ReadFile(keyPath)
+	if err != nil || !bytes.Equal(gotKey, oldKey) {
+		t.Fatalf("restored private key mismatch: err=%v", err)
 	}
 }
 
@@ -335,7 +435,14 @@ func TestMigrateLegacyAccountMovesState(t *testing.T) {
 
 func TestMarkManagedWritesOwnershipMarker(t *testing.T) {
 	certPath := filepath.Join(t.TempDir(), "xray.crt")
-	if err := markManaged(certPath, ""); err != nil {
+	keyPath := filepath.Join(filepath.Dir(certPath), "xray.key")
+	if err := os.WriteFile(certPath, []byte("certificate"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(keyPath, []byte("private key"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := markManaged(certPath, keyPath, ""); err != nil {
 		t.Fatal(err)
 	}
 	info, err := os.Stat(ManagedMarker(certPath))
@@ -344,6 +451,19 @@ func TestMarkManagedWritesOwnershipMarker(t *testing.T) {
 	}
 	if info.Mode().Perm() != 0o644 {
 		t.Fatalf("marker mode = %o, want 0644", info.Mode().Perm())
+	}
+	raw, err := os.ReadFile(ManagedMarker(certPath))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range []string{certPath, keyPath} {
+		sum, err := fileSHA256(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(raw), "sha256="+sum) {
+			t.Fatalf("ownership record must bind %s by content hash: %q", file, raw)
+		}
 	}
 	if IsUserManaged(certPath) {
 		t.Fatal("managed marker must not read as user-managed")
@@ -395,5 +515,21 @@ func TestInspectReportsMissingCertificate(t *testing.T) {
 	}
 	if !ins.Missing || !ins.Due {
 		t.Fatalf("inspection = %+v, want missing+due", ins)
+	}
+}
+
+func TestInspectReportsValidityWindow(t *testing.T) {
+	dir := t.TempDir()
+	certPath := filepath.Join(dir, "xray.crt")
+	chain, _ := testPair(t, 87, "example.com")
+	if err := os.WriteFile(certPath, chain, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	ins, err := Inspect(certPath, 30*24*time.Hour)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ins.NotBefore == "" || ins.NotAfter == "" || ins.Expired || ins.ElapsedDays < 0 || ins.RemainingDays < 0 || !ins.Due {
+		t.Fatalf("inspection = %+v, want valid, dated, and inside the 30-day renewal window", ins)
 	}
 }

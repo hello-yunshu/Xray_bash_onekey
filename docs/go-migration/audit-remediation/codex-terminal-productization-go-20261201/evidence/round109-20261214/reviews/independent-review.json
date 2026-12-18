@@ -1,0 +1,46 @@
+{
+  "round": 109,
+  "codeReview": {
+    "scope": "e667879d7..5662c1bfd menu_flow.go, menu_port.go, menu_test.go",
+    "major": 0,
+    "minor": 3,
+    "findings": [
+      {
+        "id": "R109-MINOR-1",
+        "finding": "Inline validation and loop top both painted a prompt.",
+        "status": "CLOSED_IN_69e2f86eb",
+        "verification": "Prompt-count regression plus full internal/cli tests"
+      },
+      {
+        "id": "R109-MINOR-2",
+        "finding": "Cancel page rebuild ignored the new language after L.",
+        "status": "CLOSED_IN_69e2f86eb",
+        "verification": "Builder now receives live config; full internal/cli tests"
+      },
+      {
+        "id": "R109-MINOR-3",
+        "finding": "Test ending in 1 could enter apply dispatch; one-call assertion did not prove dry-run-only.",
+        "status": "CLOSED_IN_69e2f86eb",
+        "verification": "Preview cancelled with 0 then explicit return; dispatch count remains one and no apply input is sent"
+      }
+    ],
+    "reviewerDidNotRunTests": true
+  },
+  "designAudit": {
+    "source": "Independent read-only comparison with SCREEN_SPEC and Round107 PTY text",
+    "actionableFindings": 6,
+    "addressedThisRound": [
+      "port first-step cancel is a stable readable result",
+      "invalid port retries locally with current node/port context",
+      "large user roster paginates while preserving global selection and fixed actions"
+    ],
+    "stillOpen": [
+      "generic menuShowResult long diagnostics lack N/P pagination",
+      "share S/C asks for host even when existing metadata may safely derive it",
+      "80-column home fact pairs remain dot-joined rather than two aligned columns"
+    ],
+    "limits": "Source/text judgments; reviewer did not view all PNGs or dynamically reproduce every item. Main agent reproduced and implemented the port/user items. The remaining three are not claimed as independently reproduced runtime failures."
+  },
+  "searchAgent": "A broad search returned possible raw-output locations; manual tracing showed the named status/ops/doctor/stats/logs/update paths already structured, so no product change was made from those unverified suggestions.",
+  "overall": "NO_MAJOR_IN_REVIEWED_DIFF_BUT_GOAL_NO_GO; no owner visual acceptance"
+}

@@ -1,0 +1,1 @@
+Operation failed: service apply failed: systemctl restart xray exited 1: Job for xray.service failed because the control process exited with error code.

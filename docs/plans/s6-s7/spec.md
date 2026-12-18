@@ -33,7 +33,7 @@
 | acme.sh | [339](../../../install.sh#L339)、[7475-7479](../../../install.sh#L7475-L7479)、[7888-7900](../../../install.sh#L7888-L7900)、[8745-8754](../../../install.sh#L8745-L8754)、[8860-8937](../../../install.sh#L8860-L8937)、[10073-10123](../../../install.sh#L10073-L10123)、[11241-11242](../../../install.sh#L11241-L11242)、[14024](../../../install.sh#L14024)、[14362](../../../install.sh#L14362) |
 | Go TCP 实现 | [internal/cli/tcp.go](../../../internal/cli/tcp.go)、[internal/tcpcfg](../../../internal/tcpcfg)（`status/plan/apply/rollback`，sandbox gate） |
 | Go CLI 注册点 | [internal/cli/cli.go](../../../internal/cli/cli.go) `dispatch` |
-| manifest | [assets/go/manifest.json](../../../assets/go/manifest.json)（`go1.24.0` / `a1e00850…` / `0.2.0-phase04`，已过期） |
+| manifest | [assets/go/manifest.unsigned.template.json](../../../assets/go/manifest.unsigned.template.json)（`go1.24.0` / `a1e00850…` / `0.2.0-phase04`，已过期；**未签名模板，不是发布输入**） |
 | 已有 Go 构建入口 | 容器 `golang:1.27.4`，`GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=vendor` |
 | 已有 Bash 测试范式 | [.github/test/test_version_loading.sh](../../../.github/test/test_version_loading.sh)：`_TEST_MODE=1` source install.sh，覆写 `curl`/`log_echo` |
 
@@ -167,7 +167,10 @@ S6-0 已核实完成：`git ls-files vendor` 812 个文件，无 `* 2.*` 副本�
 
 ### S7-5 manifest 刷新与签名
 
-- `assets/go/manifest.json` 由发布流水线产出，本任务只做**签名字段与校验**：
+- `manifest.json` 只在发布流水线的 `$RUNNER_TEMP/go-release/` 里由
+  `packaging/build-go-release.sh` 产出并签名；仓库内只保留
+  `assets/go/manifest.unsigned.template.json`（未签名模板，不可当作发布输入，
+  预检 `rc=1`），本任务只做**签名字段与校验**：
   - 新增 `internal/release/signature.go`：`CanonicalManifest([]byte) ([]byte, error)`（解析为 map、删 `signature`、`json.Encoder` 且 `SetEscapeHTML(false)`、键排序）+ `VerifyManifest([]byte, ed25519.PublicKey) error`。
   - `internal/release` 校验入口在签名存在时强制校验；`signature` 缺失时保持现状并返回可识别的 warning 类型。
   - 签名格式与 S6-3 相同：`"signature": "ed25519:<b64>"`；签名器复用 `scripts/sign_json_ed25519.sh`（S6-3 脚本泛化为 `sign_json_ed25519.sh <json> <key> <field>`）。
@@ -187,9 +190,9 @@ S6-0 已核实完成：`git ls-files vendor` 812 个文件，无 `* 2.*` 副本�
 | 项 | 值 |
 |---|---|
 | 算法 | Ed25519 |
-| 公钥（SPKI PEM，内嵌） | `MCowBQYDK2VwAyEAUoalfNZ0sm8gFnuKlitv2fJP7Scfae3YHhCE3YMr7lc=` |
-| SHA-256 指纹（DER） | `i9tgMeTyzckKNYJCpg1uiPlI1mHdPQl9H3SfXeOM6+E=` |
-| 私钥位置（不入库） | GitHub Secret `IDLELEO_VERSIONS_ED25519_KEY`（Go manifest 用独立的 `IDLELEO_RELEASE_ED25519_KEY`） |
+| 公钥（SPKI PEM，内嵌） | `MCowBQYDK2VwAyEABcpZ36XVT/SC6eNK5boYnnHsck5W7NOLa2NSJLXgusg=` |
+| SHA-256 指纹（DER） | `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`（base64：`3hN14wiTE/q29M+e5u69Q62bCBGlB0bzwh4MPWGZxSQ=`） |
+| 私钥位置（不入库） | GitHub Secret `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY`（单密钥策略：两者保存同一把私钥，一次轮换必须同时更新两个 Secret） |
 | 未登记 Secret 时 | 发布流水线 fail-closed（`exit 1`），不发布未签名 JSON；3.6.0 起 install.sh 拒绝未签名元数据 |
 
 ## 6. 未纳入本轮 / 明确不做

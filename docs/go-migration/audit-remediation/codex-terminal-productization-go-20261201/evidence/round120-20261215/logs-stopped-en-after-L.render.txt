@@ -1,0 +1,24 @@
+  Follow logs / Logs and traffic
+
+  Log following stopped because the read failed. No service restart or log
+  cleanup was performed.
+  Detail: lstat <sandbox-root>/var/log/xray: no such file or directory
+
+  0  Back   ·   ?  Help   ·   L  Change language
+
+  Choose an action ›
+0
+
+
+
+
+
+
+
+
+
+
+
+
+
+

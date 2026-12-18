@@ -1,0 +1,24 @@
+  Diagnostics de santé
+
+  Un ou plusieurs contrôles ont échoué
+  Réussis 2 · avertissements 2 ·
+  échecs 3 · inconnus 0 · ignorés 5
+  Attention requise
+  ÉCHEC · répertoires gérés · la
+  structure de répertoires gérée est
+  absente
+  Étape suivante : Ouvrez Tous les
+  contrôles pour voir la commande
+  suggérée et les détails techniques.
+
+  1  Voir tous les contrôles
+  2  Exécuter à nouveau
+  B  Créer une sauvegarde…
+
+  0  Retour
+  Choisissez une action ›
+
+
+
+
+

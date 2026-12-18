@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "round": 34,
+  "date": "2026-12-11",
+  "scope": "Specific home/users/doctor supporting screens only; not an 18-screen signoff",
+  "baselineMatrix": "design-screen-matrix-round30.json",
+  "productCommit": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
+  "candidateSha256": "f4fee8fa864cdacea638d20ada25bed3006e01aef97f97d6c6bc53343e375180",
+  "screens": [
+    {
+      "evidenceId": "home-narrow-real-active",
+      "supportsContractIds": ["home-narrow", "home-healthy", "home-en"],
+      "status": "REAL_PTY_REPRESENTATIVE_NODE",
+      "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+      "sizes": ["40x24", "en/zh-80x24", "en-120x40"],
+      "evidence": "evidence/round34-20261211/screenshots/home-*.png and rendered/home-*.render.txt",
+      "proves": "Three compact fact rows for active Xray, Nginx N/A, Reality/raw/443 and one user; seven stable categories and prompt remain visible.",
+      "gap": "Only direct-Reality/Nginx-N/A healthy topology. Fault, relay, legacy and every unknown state are not all recaptured; owner signoff not obtained. Persian is pyte text/cell evidence, not native RTL shaping."
+    },
+    {
+      "evidenceId": "users-selection-and-primary-guard",
+      "supportsContractIds": ["users", "remove-preview", "result-error"],
+      "status": "REAL_PTY_PRIMARY_USER_PROTECTION",
+      "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+      "sizes": ["en-80x24", "other-five-40x24"],
+      "evidence": "evidence/round34-20261211/screenshots/users-list-*.png; users-primary-blocked-en-80x24.png",
+      "proves": "No duplicate Selected row or long primary restriction in the list; selected marker and short protected suffix remain. R opens a persistent explanation and 0 returns without dispatch.",
+      "gap": "No new successful/non-primary destructive remove or full add-user flow. The blocked explanation is not a removal confirmation and must not be counted as remove-preview acceptance."
+    },
+    {
+      "evidenceId": "doctor-prioritized-index-and-detail",
+      "supportsContractIds": ["home-fault", "result-partial", "result-error", "maintenance"],
+      "status": "REAL_PTY_HEALTHY_WITH_WARNINGS_AND_ROUND33_FAULT_RETURN",
+      "languages": ["zh", "en"],
+      "sizes": ["40x24", "80x24"],
+      "evidence": "evidence/round34-20261211/screenshots/doctor-*.png; Round33 pty/port-conflict-D-*",
+      "proves": "Failure/unknown/warn-first index, page position, N/P and ? actions, full per-check detail and limitations. Round33 proves stopped-Xray and unverified rollback contexts; Round34 proves healthy-Xray warnings.",
+      "gap": "Only Chinese detail/limitations and Chinese/English index captured on final SHA; six-language detail and every failure topology not recaptured. Supports, but does not newly sign off, the four contract IDs."
+    }
+  ],
+  "contractScreenChanges": {
+    "home-healthy": "Compact representative direct-Reality home improved and recaptured; not a new unconditional all-topology pass.",
+    "home-narrow": "Six-language 40x24 active/Nginx-N/A evidence on final SHA; no owner acceptance.",
+    "home-fault": "Round33 stopped-Xray and port-failure doctor evidence retained, but not recaptured on e5d3eeefa.",
+    "users": "Duplicate prose removed and six-language object list recaptured; visual owner signoff remains open.",
+    "result-error": "Persistent primary-user blocked result and Round33 recovery D flow support this state; no new verified-rollback capture.",
+    "result-partial": "Diagnostic index supports the next-step flow; no new TLS partial port-result capture on final SHA.",
+    "remove-preview": "No new actual non-primary removal preview; primary-blocked page is explicitly not the same contract screen.",
+    "unchangedScreens": ["home-new", "home-legacy", "home-relay", "add-user", "port-preview", "result-ok", "result-cancel", "maintenance", "language", "home-ascii"],
+    "unchangedEvidence": "No new final-SHA direct capture in Round34 for these screens; inherited evidence statuses unchanged."
+  },
+  "summary": {
+    "contracted18UnconditionalPass": false,
+    "newContractedScreenSignoffs": 0,
+    "ownerSignoff": "NOT_OBTAINED",
+    "overall": "THREE_SPECIFIC_HIERARCHY_GAPS_IMPROVED; FULL_18_SCREEN_GOAL_STILL_NO_GO"
+  }
+}

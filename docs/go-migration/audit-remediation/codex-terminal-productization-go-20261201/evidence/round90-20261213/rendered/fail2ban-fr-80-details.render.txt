@@ -1,0 +1,24 @@
+  Afficher l’état de Fail2ban / Pare-feu et Fail2ban
+
+  État Fail2ban disponible. La réussite de la requête ne signifie pas une
+  installation ou modification de jail réussie.
+  Jails : 0 · bannis actuellement : 0 · total banni (signalé) : 0
+  Les adresses IP bannies sont volontairement omises de ce résumé. Utilisez la
+  CLI avancée pour un examen par objet.
+  Le cœur a aussi renvoyé un état brut ; il reste disponible dans la CLI
+  avancée et n’est pas répété ici.
+
+  0  Retour
+
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+

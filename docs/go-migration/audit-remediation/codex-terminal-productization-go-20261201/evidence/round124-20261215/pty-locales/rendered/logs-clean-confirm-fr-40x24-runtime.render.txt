@@ -1,0 +1,24 @@
+  Menu › Exécution et diagnostic
+
+  S  Services
+  T  Journaux et trafic
+  D  Diagnostic et vitesse
+  A  Toutes les tâches et raccourcis
+     numériques
+
+  0  Retour  ?  Aide  L  Langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

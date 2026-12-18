@@ -1,0 +1,14 @@
+{
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "source": "idleleo-r34-visual root=/tmp/r111-root",
+  "realTransaction": "cancelled before user name submission; no confirmation or write",
+  "size": [
+    80,
+    24
+  ],
+  "rawRemote": "<sanitized-host-path>/r122-18screen/raw/result-cancel.pty.log",
+  "rawSha256": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6",
+  "rawBytes": 147,
+  "captureStatus": "CAPTURED",
+  "metadataNote": ""
+}

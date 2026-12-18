@@ -1,0 +1,47 @@
+{
+  "round": 120,
+  "date": "2026-12-15",
+  "productCommit": "00931593c",
+  "candidate": "r120c",
+  "candidateSha256": "c2bf1df2c369eda2faf767367d7a77a707e1e51812883edd30ded9e12260e50c",
+  "catalogMessages": 1407,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closed": [
+    "Port result D/d now follows the displayed action; typed port reports rebuild localized stage details after L without rerunning the command or losing machine fields",
+    "Certificate renewal result rows and language now rebuild after details/L; logs follow-stopped pages handle ?/L with the same single asynchronous input owner",
+    "OPS summary and warning/drift details reuse four existing localized status meanings; exact wrapped backup-lock and Bash-ownership reasons are translated in all six languages while unknown mixed diagnostics stay intact",
+    "Service sandbox-not-queried is no longer a raw long token; OPS counts are grouped into two rows and 40-column pages use compact 0/?/L plus existing N/P labels",
+    "Independent review found plain-stderr detail loss and operation_failed wrapper mismatches; all three were fixed and scoped re-review CLOSED",
+    "r120c full go test ./..., vet, CLI/deploy/xraycfg race, catalog 1407 and Linux build passed; real 80/40-column OPS flows and a failed-log-follow zh-to-English flow exited 0; original metadata SHA stayed unchanged"
+  ],
+  "evidence": "evidence/round120-20261215/",
+  "intermediateCandidates": [
+    {
+      "candidate": "r120a",
+      "sha256": "785d411b4b899cedef0e17590505a26b954374d17fd636f6469f700959a56487",
+      "note": "full gates passed; superseded after OPS visual wrapping and short-state refinements"
+    },
+    {
+      "candidate": "r120b",
+      "sha256": "9ec39ea947a0feaf9696b5e4d0609b1077682e143a2ca64e42afe3ac8ef56c64",
+      "note": "full gates passed and PTY captured; superseded by concise sandbox state and pager labels"
+    },
+    {
+      "candidate": "r120-red",
+      "note": "valid product RED for d key, OPS tokens, backup lock, ownership and preflight; initial test type error and missing test fixtures are not counted as product evidence"
+    }
+  ],
+  "notProven": [
+    "real PTY for certificate renewal details/L, port details/L and backup-lock/ownership failures; logs follow-stopped L is captured on a copied sandbox with a missing log and clean exit",
+    "six-language all-screen matrix, final single-SHA 18-screen recapture, Chinese orphan wrapping and owner visual acceptance",
+    "all dynamic doctor/backup/update/port messages and signed component-update E2E",
+    "public ACME/trusted unexpired certificates, real Nginx port mutation/rollback, loopback origin and complete multi-user/multi-inbound/topology matrix",
+    "secondary, migration/restore, immediate session disconnect, native RTL/Windows/mobile, online Actions, D2-07/D2-13 and formal OPS"
+  ],
+  "evidenceHeadCI": {
+    "commit": "00931593c",
+    "runs": 8,
+    "allSuccess": true,
+    "snapshot": "evidence/round120-20261215/ci-00931593c.json"
+  }
+}

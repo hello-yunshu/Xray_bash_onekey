@@ -1,0 +1,2 @@
+source=edc263d4bdd40799cfea44ec098cb35b79abc14a
+command=go build -mod=vendor -trimpath -buildvcs=false -o /out/idleleo ./cmd/idleleo

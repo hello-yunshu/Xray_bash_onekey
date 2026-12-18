@@ -1,0 +1,50 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray actif                            Nginx S/O[0m
+[0m  Reality + raw                           Port public 8443[0m
+[0m  Utilisateurs 1                          Cert. S/O[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m5
+[2J[H[1;36m  Menu › Exécution et diagnostic[0m
+
+  [36mS[0m  Services
+[2m   État, démarrage, arrêt, redémarrage, rechargement et journaux récents[0m
+  [36mT[0m  Journaux et trafic
+[2m   Instantanés, suivi, nettoyage et échantillons de trafic limités[0m
+  [36mD[0m  Diagnostic et vitesse
+[2m   Contrôles, aperçu, Rill et test de débit[0m
+  [36mA[0m  Toutes les tâches et raccourcis numériques
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0mT
+[2J[H[1;36m  Menu › Exécution et diagnostic › Journaux et trafic[0m
+
+  [36m1[0m  Afficher les statistiques de trafic
+  [36m2[0m  Afficher les journaux Xray
+  [36m3[0m  Suivre les journaux
+  [36m4[0m  Nettoyer ou tronquer les journaux…
+  [36m5[0m  Échantillonner le trafic (3 relevés)
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m4
+[2J[H[1;36m  Nettoyer ou tronquer les journaux… / Journaux et trafic[0m
+
+[33m  Le nettoyage tronque les fichiers *.log de Xray et Nginx. Les[0m
+[33m  enregistrements de diagnostic actuels seront perdus ; les archives pivotées[0m
+[33m  ne sont pas supprimées.[0m
+[2m  Les services en cours conservent leurs descripteurs de fichiers journaux.[0m
+[2m  Aucun redémarrage ni changement de configuration n’est effectué.[0m
+[33m  Annulation par défaut. Choisissez 1 pour continuer.[0m
+
+  [36m1[0m  Tronquer les fichiers journaux actuels
+[2m  0  Annuler[0m
+[1m  Confirmer l’action › [0m

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "status-before",
+    "kind": "real blocking state before menu toggle",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/status-before.pty.log",
+    "text": "  Show blocking status / Guard and blocking\n\n  Blocking configuration or live application needs attention; review the facts below before\n  changing rules.\n  Configured: true · applied: false · drift: false · owned rules: 0\n  Ads: false · private IP blocking: false · BitTorrent blocking: false\n  Custom domains: 0 items · custom IPs: 0 items · warnings: 2\n\n  2  View countries, sniffing and geo asset state\n  E  Edit ad/private-IP/BitTorrent rules\n  A  Apply saved blocking rules\n  R  Run again\n  D  Run diagnostics\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "switches",
+    "kind": "three saved policy switches",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/switches.pty.log",
+    "text": "  Blocking policy switches\n\n  Select a number to toggle its saved setting. Changes are not applied to Xray until you return\n  and choose Apply.\n  1  Block advertising and tracking domains · Disabled\n  2  Block access to private IP destinations · Disabled\n  3  Block BitTorrent traffic · Disabled\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "saved-only",
+    "kind": "BitTorrent enabled in saved policy; no apply yet",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/saved-only.pty.log",
+    "text": "  Blocking policy switches\n\n  Saved setting: Block BitTorrent traffic = Enabled.\n  Saved only; Xray routing has not been changed by this toggle. Return and use Apply after\n  reviewing the impact and confirmation.\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "status-saved-drift",
+    "kind": "return from result and switch list refreshes status",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/status-saved-drift.pty.log",
+    "text": "  Show blocking status / Guard and blocking\n\n  Blocking configuration or live application needs attention; review the facts below before\n  changing rules.\n  Configured: true · applied: false · drift: false · owned rules: 0\n  Ads: false · private IP blocking: false · BitTorrent blocking: true\n  Custom domains: 0 items · custom IPs: 0 items · warnings: 2\n\n  2  View countries, sniffing and geo asset state\n  E  Edit ad/private-IP/BitTorrent rules\n  A  Apply saved blocking rules\n  R  Run again\n  D  Run diagnostics\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "apply-confirm",
+    "kind": "existing apply confirmation and impact boundary",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/apply-confirm.pty.log",
+    "text": "  Apply the owned Xray blocking rules now? This rewrites routing rules and restarts Xray.\n  Default is cancel. Choose 1 to continue.\n\n  1  Continue\n  0  Cancel\n  Confirm action › "
+  },
+  {
+    "id": "apply-result",
+    "kind": "real Xray validation, restart, active and control probe",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/apply-result.pty.log",
+    "text": "  Network and security result / Network and security\n\n  ✓ Operation completed successfully.\n  Configured: true · applied: true · owned rules: 1\n  Next: return to the previous page and verify the service and current connection status.\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "status-after",
+    "kind": "refreshed applied/no-drift state",
+    "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+    "raw": "raw/status-after.pty.log",
+    "text": "  Show blocking status / Guard and blocking\n\n  The managed blocking policy is configured, applied and has no reported drift.\n  Configured: true · applied: true · drift: false · owned rules: 1\n  Ads: false · private IP blocking: false · BitTorrent blocking: true\n  Custom domains: 0 items · custom IPs: 0 items · warnings: 2\n\n  2  View countries, sniffing and geo asset state\n  E  Edit ad/private-IP/BitTorrent rules\n  A  Apply saved blocking rules\n  R  Run again\n  D  Run diagnostics\n\n  0  Back\n\n  Choose an action ›\n"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "clients": 2,
+  "configSha256": "45a5ab59d4de75b824598ffbf0adb15e780230775b49aabc233ddb7b5e438c0c",
+  "service": "active",
+  "xrayConfigTestExit": 0
+}

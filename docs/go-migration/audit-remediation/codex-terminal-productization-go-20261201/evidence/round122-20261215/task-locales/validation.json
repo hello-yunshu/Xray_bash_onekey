@@ -1,0 +1,258 @@
+{
+  "frames": 48,
+  "issues": [],
+  "rawSha256": [
+    {
+      "file": "add-user-en-40x24.pty.log",
+      "bytes": 285,
+      "sha256": "38f8c6924b007ae081c8afc54dd6652f362bf7f5055ef5092d5590323968ffe5"
+    },
+    {
+      "file": "add-user-en-80x24.pty.log",
+      "bytes": 293,
+      "sha256": "888a55279ec5e697494da3104a041a82474cc4e6a9a07e93bdfeea1472c15a29"
+    },
+    {
+      "file": "add-user-fa-40x24.pty.log",
+      "bytes": 345,
+      "sha256": "dcb778c7b15e34f17bbaf4b3022f0115844911ac78a48746eb93f37bab0ab43a"
+    },
+    {
+      "file": "add-user-fa-80x24.pty.log",
+      "bytes": 357,
+      "sha256": "61d246d5b6a32a1f729f9b9b9eba8433c95f98c1a6a9e29a697e3c4802af5a22"
+    },
+    {
+      "file": "add-user-fr-40x24.pty.log",
+      "bytes": 327,
+      "sha256": "8cf58d2412197cc0c48aea631870dd13e5ffdbc61370bdb9eafec6e69c882eb6"
+    },
+    {
+      "file": "add-user-fr-80x24.pty.log",
+      "bytes": 325,
+      "sha256": "8eb505288e3f8a1aa12cb70b3b6d334f2772ad52357fd21278b372a56a85fdaf"
+    },
+    {
+      "file": "add-user-ko-40x24.pty.log",
+      "bytes": 283,
+      "sha256": "41db08a64f694fca9cfc3a34aebdfba03e626879fd5fdf0d216a1c53682c3180"
+    },
+    {
+      "file": "add-user-ko-80x24.pty.log",
+      "bytes": 291,
+      "sha256": "85e0397f68160738ffaa3151f9d63fa0537d7374d7a105c1a2f8a259edb81171"
+    },
+    {
+      "file": "add-user-ru-40x24.pty.log",
+      "bytes": 462,
+      "sha256": "1b01d403253101f6b1b1b1c467e928fbb0ff5328870fd8be49128c3bd55d8fdf"
+    },
+    {
+      "file": "add-user-ru-80x24.pty.log",
+      "bytes": 464,
+      "sha256": "46663eda9c012fa64847cfe8a8b6e77afbd54de0697b5278ca7fd3bc0324f481"
+    },
+    {
+      "file": "add-user-zh-40x24.pty.log",
+      "bytes": 249,
+      "sha256": "65b2f3add5d0324356692289757d110ea2521102df9878badec11053d41ad543"
+    },
+    {
+      "file": "add-user-zh-80x24.pty.log",
+      "bytes": 256,
+      "sha256": "3c3aebecc360bbb9dbc4581603664cded1ce38eccc5ebd39db92447bf3c72067"
+    },
+    {
+      "file": "port-preview-en-40x24.pty.log",
+      "bytes": 463,
+      "sha256": "d00223b8458f925c698c170fd1469c767c47574e3c845ca4c840b765f697e375"
+    },
+    {
+      "file": "port-preview-en-80x24.pty.log",
+      "bytes": 664,
+      "sha256": "051c11f447490d64e2a4ae2ee585ce6be598a720e0b65919d0ce5407517c264e"
+    },
+    {
+      "file": "port-preview-fa-40x24.pty.log",
+      "bytes": 677,
+      "sha256": "afbcac6b0a2d99b27718ff89ef0ece796bdb252e47fca61739dd1049f81b7dbf"
+    },
+    {
+      "file": "port-preview-fa-80x24.pty.log",
+      "bytes": 1008,
+      "sha256": "5ebb5cb4884d0feb6ed3f3198f066067cbe27eb24f7cecdd0bc335367f3e8a78"
+    },
+    {
+      "file": "port-preview-fr-40x24.pty.log",
+      "bytes": 532,
+      "sha256": "3299ca65b265f1578fd0dd309f15a88657f6924687edd88a1e5ff8d10796096e"
+    },
+    {
+      "file": "port-preview-fr-80x24.pty.log",
+      "bytes": 820,
+      "sha256": "a737b38af6f94292196c14249c0991ec0368540cbaa58c69554d7282258d422d"
+    },
+    {
+      "file": "port-preview-ko-40x24.pty.log",
+      "bytes": 546,
+      "sha256": "d1d76c320ee02d0e1ecf0d4bf4439a0a0d2255c6b444907ad9e321c7e6315149"
+    },
+    {
+      "file": "port-preview-ko-80x24.pty.log",
+      "bytes": 738,
+      "sha256": "dbab9edbf9fd2b5895941e6e0939ca661a7936fe62dcf8eb6378348f2358a5bc"
+    },
+    {
+      "file": "port-preview-ru-40x24.pty.log",
+      "bytes": 699,
+      "sha256": "d3d253259ea2da0ed02a0bd233cfd0807392b95a9ed47e6f02827dd3febb56dd"
+    },
+    {
+      "file": "port-preview-ru-80x24.pty.log",
+      "bytes": 1117,
+      "sha256": "e37acfa983ea5fd3b28af4090b71b56bd1ffa375929fc6ed84b2e05d3030247f"
+    },
+    {
+      "file": "port-preview-zh-40x24.pty.log",
+      "bytes": 468,
+      "sha256": "29fa8d3f77eeefffb0bddbe27911cf2e5961a644f2e0021e691a5407617bff99"
+    },
+    {
+      "file": "port-preview-zh-80x24.pty.log",
+      "bytes": 605,
+      "sha256": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855"
+    },
+    {
+      "file": "remove-preview-en-40x24.pty.log",
+      "bytes": 664,
+      "sha256": "5be51752babf62afca258b41426bdc1bae4dfacccaae7290e5ddfc5ab2903ff5"
+    },
+    {
+      "file": "remove-preview-en-80x24.pty.log",
+      "bytes": 608,
+      "sha256": "744cb5f8d2a72ea3d4fef794ef830777bc4782dfbd4b02e2ef7960368e30e48a"
+    },
+    {
+      "file": "remove-preview-fa-40x24.pty.log",
+      "bytes": 892,
+      "sha256": "9e1b5653ad968362df6824e69802481c7fd7ffb1cbf6803a56800bd86e0902f5"
+    },
+    {
+      "file": "remove-preview-fa-80x24.pty.log",
+      "bytes": 847,
+      "sha256": "2831899bc9452f1ae53894cc56d65774392a526056b2c0f1af71e00ecc2e4b40"
+    },
+    {
+      "file": "remove-preview-fr-40x24.pty.log",
+      "bytes": 818,
+      "sha256": "3cdaba4ddb193b2143e7d0a9d793eee9b3048d8dbd99f0bdf7318f2141204789"
+    },
+    {
+      "file": "remove-preview-fr-80x24.pty.log",
+      "bytes": 737,
+      "sha256": "65fd8f23d8c7f95d0c0a47c9fdd768e8e41ab8c72ac45a235795f2c52b43c887"
+    },
+    {
+      "file": "remove-preview-ko-40x24.pty.log",
+      "bytes": 712,
+      "sha256": "924edd7be9a49c8b1a44dded3a723bc08f42557f17a1f0d7fef113440d68bb81"
+    },
+    {
+      "file": "remove-preview-ko-80x24.pty.log",
+      "bytes": 667,
+      "sha256": "1a1e13b92f755d6524a82e5861321495dcfa928fdb1ad8c09ae25baa4b0d82dd"
+    },
+    {
+      "file": "remove-preview-ru-40x24.pty.log",
+      "bytes": 1193,
+      "sha256": "784f8c0313dbe5bd9699751a679e31b8a8b286883225a2db8ffd8c8480bc21e2"
+    },
+    {
+      "file": "remove-preview-ru-80x24.pty.log",
+      "bytes": 1126,
+      "sha256": "f66aa3c000e6d9a1b8b682c4ce3f77e2d646cbe64d710bc90fc9b4cdbd2a19a4"
+    },
+    {
+      "file": "remove-preview-zh-40x24.pty.log",
+      "bytes": 542,
+      "sha256": "59d9711ecc9ea3d51a42bb57947e56d37e5f462d9ccfe107666da18c88fd1afe"
+    },
+    {
+      "file": "remove-preview-zh-80x24.pty.log",
+      "bytes": 517,
+      "sha256": "27ce985e59dcfccf45d7c34c20cefdd80a6e271f9ac94ad0c0d2f0a9cf2afa2f"
+    },
+    {
+      "file": "users-en-40x24.pty.log",
+      "bytes": 595,
+      "sha256": "bdc94dae3fb06461237c8bd72f696107ea48ab113b9820e21e93fa517de85f72"
+    },
+    {
+      "file": "users-en-80x24.pty.log",
+      "bytes": 634,
+      "sha256": "37d7eadf48f1c926451f12597b9e8cbd283bc421363ba23bace2ca8e82325ddf"
+    },
+    {
+      "file": "users-fa-40x24.pty.log",
+      "bytes": 742,
+      "sha256": "505e3fdae6f8224493711dd9235a80043f4fa79bb1c33753cced818afc87e469"
+    },
+    {
+      "file": "users-fa-80x24.pty.log",
+      "bytes": 791,
+      "sha256": "025a69c37127544314f014d12a97970d9121dd6c6f5916fc72d4eea7fb523006"
+    },
+    {
+      "file": "users-fr-40x24.pty.log",
+      "bytes": 632,
+      "sha256": "365f022c9f45c2353d81fe2cb37a3affcfbc9f4803187ab899933bab6f5db78c"
+    },
+    {
+      "file": "users-fr-80x24.pty.log",
+      "bytes": 685,
+      "sha256": "5847b4e7c10d0e6485caef5d217f3baf317ee5d59965bf6ffce23daa33bc39ca"
+    },
+    {
+      "file": "users-ko-40x24.pty.log",
+      "bytes": 662,
+      "sha256": "a90d32cf86ac5d706f59130dfee313d832ab28a847b84a7e728a8609fa01e99e"
+    },
+    {
+      "file": "users-ko-80x24.pty.log",
+      "bytes": 716,
+      "sha256": "46afb7abe3b697c7ca658c482110b2e0e0c62b029397225bad5db2319c033cf0"
+    },
+    {
+      "file": "users-ru-40x24.pty.log",
+      "bytes": 781,
+      "sha256": "8013542fa93cd3693949d4096129a410d90dc2a5e1c9b274ba43817a568a2ea0"
+    },
+    {
+      "file": "users-ru-80x24.pty.log",
+      "bytes": 845,
+      "sha256": "29a8bb83b748b3c3dd5d0ac15f47ff153151dab6da13ea12f61490360308f4d6"
+    },
+    {
+      "file": "users-zh-40x24.pty.log",
+      "bytes": 639,
+      "sha256": "3a9ae186e098f3480d4876293010088aea5cebbac241fd38afe857a44b671184"
+    },
+    {
+      "file": "users-zh-80x24.pty.log",
+      "bytes": 680,
+      "sha256": "7322cd3576c9aa0ccec91ebd350b9f309aba7eb0f7dfd20cc9fe3b094eecf0f0"
+    }
+  ],
+  "notes": [
+    "conservative width, not terminal-shaped bidi verification",
+    "no catalog key checks are semantic translation acceptance"
+  ],
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "independentTextReview": "NONE high-confidence issues; Persian zero key behavior separately verified in persian-zero/result.json",
+  "notProven": [
+    "native RTL shaping/bidi",
+    "ANSI/color/glyph visual acceptance",
+    "all 18 screens and result states",
+    "120-column and 40-row coverage"
+  ]
+}

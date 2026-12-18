@@ -1,0 +1,6 @@
+{
+  "targetAlias": "www.cloudflare.com",
+  "transport": "container-network TLS 1.3 decoy",
+  "purpose": "provide Reality fallback TLS only; not public reachability",
+  "certificateSha256": "c1d815d781bffc10516dfd9df1d67d596cae29f12c607a0b37dfcdce6f40a366"
+}

@@ -1,0 +1,17 @@
+[2J[H[1;36m  Users / Remove a user…[0m
+
+[1m  User:[0m
+[1m  user13-abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcde[0m
+[1m  fghabcdefgh[0m
+[2m  Inbound: VLESS-Reality-in · 8443[0m
+
+[0m  After removal is active, this user cannot establish new connections.[0m
+[2m  Other users and shared short IDs remain unchanged.[0m
+[2m  Existing sessions may continue or be interrupted depending on the live[0m
+[2m  connection; immediate disconnection is not promised.[0m
+[33m  Confirming writes the managed config and restarts Xray through the existing[0m
+[33m  transaction.[0m
+
+  [36m1[0m  Confirm removal
+[2m  0  Cancel (default)[0m
+[1m  Confirm action › [0m

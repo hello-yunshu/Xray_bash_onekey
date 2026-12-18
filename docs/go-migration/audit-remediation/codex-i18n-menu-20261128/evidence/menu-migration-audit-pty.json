@@ -1,0 +1,108 @@
+{
+  "candidateCommit": "d5644dd946eab15a6ea5e855fb2529cf865de48e",
+  "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+  "runs": [
+    {
+      "lang": "zh",
+      "sequence": [
+        "6",
+        "5",
+        "0",
+        "0"
+      ],
+      "columns": 80,
+      "term": "dumb",
+      "noColor": true,
+      "promptsObserved": true,
+      "verdictBlockedExpectedOnEmptyRoot": true,
+      "rc": 0,
+      "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "transcript": "evidence/menu-migration-audit-zh.log"
+    },
+    {
+      "lang": "en",
+      "sequence": [
+        "6",
+        "5",
+        "0",
+        "0"
+      ],
+      "columns": 80,
+      "term": "dumb",
+      "noColor": true,
+      "promptsObserved": true,
+      "verdictBlockedExpectedOnEmptyRoot": true,
+      "rc": 0,
+      "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "transcript": "evidence/menu-migration-audit-en.log"
+    },
+    {
+      "lang": "fr",
+      "sequence": [
+        "6",
+        "5",
+        "0",
+        "0"
+      ],
+      "columns": 80,
+      "term": "dumb",
+      "noColor": true,
+      "promptsObserved": true,
+      "verdictBlockedExpectedOnEmptyRoot": true,
+      "rc": 0,
+      "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "transcript": "evidence/menu-migration-audit-fr.log"
+    },
+    {
+      "lang": "fa",
+      "sequence": [
+        "6",
+        "5",
+        "0",
+        "0"
+      ],
+      "columns": 80,
+      "term": "dumb",
+      "noColor": true,
+      "promptsObserved": true,
+      "verdictBlockedExpectedOnEmptyRoot": true,
+      "rc": 0,
+      "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "transcript": "evidence/menu-migration-audit-fa.log"
+    },
+    {
+      "lang": "ru",
+      "sequence": [
+        "6",
+        "5",
+        "0",
+        "0"
+      ],
+      "columns": 80,
+      "term": "dumb",
+      "noColor": true,
+      "promptsObserved": true,
+      "verdictBlockedExpectedOnEmptyRoot": true,
+      "rc": 0,
+      "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "transcript": "evidence/menu-migration-audit-ru.log"
+    },
+    {
+      "lang": "ko",
+      "sequence": [
+        "6",
+        "5",
+        "0",
+        "0"
+      ],
+      "columns": 80,
+      "term": "dumb",
+      "noColor": true,
+      "promptsObserved": true,
+      "verdictBlockedExpectedOnEmptyRoot": true,
+      "rc": 0,
+      "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "transcript": "evidence/menu-migration-audit-ko.log"
+    }
+  ]
+}

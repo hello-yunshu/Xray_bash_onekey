@@ -1,0 +1,55 @@
+{
+  "candidate": "r128a",
+  "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
+  "frames": 5,
+  "files": [
+    {
+      "name": "01-edit-fields",
+      "rawFile": "01-edit-fields.pty.log",
+      "sha256": "06249c0daf4b40c2ea893a190c3426a4fff9bda1a2ea2a2d910a105a42b48ead",
+      "bytes": 1365,
+      "cols": 80,
+      "rows": 24
+    },
+    {
+      "name": "02-shortid-menu",
+      "rawFile": "02-shortid-menu.pty.log",
+      "sha256": "46a5b2abc861ae1a188199cfe0e4d3f58a0675731cec3d66e587ffa8fa9a158d",
+      "bytes": 1860,
+      "cols": 80,
+      "rows": 24
+    },
+    {
+      "name": "04-auto-add-preview",
+      "rawFile": "04-auto-add-preview.pty.log",
+      "sha256": "5a898ff07b6079cccfeb61d92321d28d10725d6b01f6248c96759a9466160ab4",
+      "bytes": 2368,
+      "cols": 80,
+      "rows": 24
+    },
+    {
+      "name": "05-auto-add-cancel",
+      "rawFile": "05-auto-add-cancel.pty.log",
+      "sha256": "52502975235bf1edbc9df5e6fc82396bc16ea7bcba75f3fdb9d8ae77430b0030",
+      "bytes": 2778,
+      "cols": 80,
+      "rows": 24
+    },
+    {
+      "name": "03-shortid-list",
+      "rawFile": "03-shortid-list.pty.log",
+      "sha256": "5115d2328bf760671ae3245e60caf69cd761351941921975a5be5401e3fc62a4",
+      "bytes": 2288,
+      "cols": 80,
+      "rows": 24
+    }
+  ],
+  "facts": {
+    "list": "real short-id-list displayed one ID and hid share URI/UUID/private key",
+    "autoAdd": "real dry-run preview reached confirmation; 0 cancelled before apply",
+    "configSha256BeforeAfter": "9c32c327ae8f6ae5cbb16b046c39c165250acd7acebf5e425e2d210ae50d823e",
+    "actualAutoAdd": "NOT_EXECUTED",
+    "privateKeyRotationAndRemoval": "not offered in menu; remain CLI-only"
+  },
+  "capturedAt": "2026-12-15T13:07:04.225368+00:00"
+}

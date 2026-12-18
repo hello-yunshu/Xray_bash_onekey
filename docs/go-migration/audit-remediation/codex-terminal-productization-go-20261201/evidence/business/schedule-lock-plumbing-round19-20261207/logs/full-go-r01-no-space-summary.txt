@@ -1,0 +1,14 @@
+Attempt: go test ./... in Docker using pinned golang:1.27.4 image
+Date: 2026-12-07
+Result: did not complete; do not count as pass.
+
+Observed failure class from the live command output:
+- compiler/vet temporary output and package build work directories failed with "no space left on device";
+- the doctor package's disk-availability assertion saw 7 MiB free in its bounded test environment;
+- unrelated package jobs printed passing results before the overall command failed.
+
+Observed host capacity on Ubuntu .223 immediately after the attempt:
+Filesystem /dev/sda1: 96G total, 96G used, 502M available, 100% capacity.
+tmpfs /tmp: 2.9G total, 2.2G used, 748M available, 75% capacity.
+
+The command's raw full output was not captured to a file by the runner. This file is a summary of the observed output and capacity readings, not a substitute raw log. No claim is made that go test ./... passed, and no existing shared Docker/host data was deleted.

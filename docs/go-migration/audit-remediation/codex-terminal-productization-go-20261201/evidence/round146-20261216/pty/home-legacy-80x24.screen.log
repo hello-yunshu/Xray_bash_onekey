@@ -1,0 +1,11 @@
+[2J[H[1;36m  Idleleo / Legacy install[0m
+
+[33m  ! Detected a Bash-managed installation[0m
+[2m  Existing services are not modified. Migration checks and backs up first.[0m
+
+  [36mM[0m  Review migration plan
+  [36mB[0m  Create pre-migration backup
+  [36mD[0m  Check existing services
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m0

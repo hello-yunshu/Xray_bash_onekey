@@ -1,0 +1,24 @@
+  Aperçu de l’optimisation TCP
+
+  Ce noyau ou cette plateforme n’offre pas la capacité TCP requise. Aucun
+  remplacement de noyau ni installation tierce tenté.
+
+  0  Retour
+  Choisissez une action › 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

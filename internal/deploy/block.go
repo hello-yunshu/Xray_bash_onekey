@@ -898,7 +898,17 @@ func blockControlProbe(ctx context.Context, paths host.Paths, raw []byte) (strin
 		}
 		return "ok: vless+reality handshake+request through " + addr, nil
 	}
-	conn, err := net.DialTimeout("tcp", probeAddress(base.PublicPort), 3*time.Second)
+	// The unit is "active" once the process exists; a bounded readiness wait
+	// avoids reporting a slow first bind as a broken control path.
+	var conn net.Conn
+	deadline := time.Now().Add(10 * time.Second)
+	for {
+		conn, err = net.DialTimeout("tcp", probeAddress(base.PublicPort), 500*time.Millisecond)
+		if err == nil || time.Now().After(deadline) || ctx.Err() != nil {
+			break
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
 	if err != nil {
 		return "failed: " + err.Error(), fmt.Errorf("control probe: xray is not accepting connections on the public port: %w", err)
 	}

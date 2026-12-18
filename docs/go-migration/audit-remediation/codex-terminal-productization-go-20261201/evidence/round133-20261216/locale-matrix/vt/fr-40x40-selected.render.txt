@@ -1,0 +1,40 @@
+  Utilisateurs
+
+  Les identifiants et liens de
+  connexion sont masqués dans cette
+  liste.
+  Reality · 8443 · 2 util.
+  Sélectionné : user02    .
+  Choisissez ensuite S/C/U/R pour cet
+  utilisateur.
+
+  1  user01     · Principal
+  2  ▸ user02
+
+  A  Ajouter
+  S  Partager
+  C  QR-code
+  U  UUID
+  R  Retirer
+
+  0  Retour  ?  Aide  L  Langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

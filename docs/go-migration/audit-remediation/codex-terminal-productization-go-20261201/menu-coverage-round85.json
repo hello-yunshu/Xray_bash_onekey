@@ -1,0 +1,67 @@
+{
+  "round": 85,
+  "date": "2026-12-13",
+  "baseProductCommit": "171d13d4bd91fcde06c7b33838a5207263609230",
+  "productCommits": [
+    "368390c647dc2a92d8fcd5d139732eb3d4b324f1",
+    "9c54fbd64b6edefb5896fbd197bbaae16e435104",
+    "0cb1b30926ba9c5e5b812c58ab7404571a06337c",
+    "63a03ab5ac1cb055c2434e0d11d3df7c2476c591"
+  ],
+  "finalProductCommit": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
+  "candidate": "idleleo-r85d",
+  "candidateSha256": "8dcf778279836b26816a127cc4a69170968847b32947475f3b0dada0fe407308",
+  "catalogMessages": 1209,
+  "scope": {
+    "routes": [
+      "6 -> 4 -> 3 (Maintenance and updates -> Migration and repair -> legacy audit)",
+      "M from the first-run/uninstalled home",
+      "M from the legacy-detected home still opens the existing migration ladder"
+    ],
+    "before": "Generic dispatch printed verdict:, role:, runtime SHA, cert renewal internals and finding[index] messages, followed by a generic pause. The first-run M shortcut had the same raw behavior.",
+    "after": "Directly calls legacybridge.AuditMigration through the existing Go core. Shows verdict, role/TLS/transport/user count, block/fix/warn counts, custom-item counts, certificate inventory readiness and planned permission-fix count. 2 opens paginated stable finding codes; M opens the unchanged migration ladder; R reruns the audit; D opens doctor; 0 returns. Unknown or malformed audit data fails closed and never implies convertibility."
+  },
+  "coreCompatibility": {
+    "businessCore": "unchanged internal/legacybridge audit, migration, journal, permission planning and activation gates",
+    "cliAndJSON": "unchanged bridge audit/status/prepare/validate/activate commands and schemas",
+    "writes": "The audit task itself is read-only. M only opens the existing ladder; no prepare/validate/activate command was added or executed by this task.",
+    "displayAllowlist": "Role, TLS and transport use closed display enums. Finding codes accept only bounded lowercase machine tokens; permission-derived codes collapse to permissions-managed-path. Raw Finding.Message, paths, SHA256, certificate domains, cron details, stderr and credentials are not rendered.",
+    "sharedNavigationFix": "menuShowResult option keys now use EqualFold, matching pager/global shortcut behavior. This also makes lowercase r/d work in other structured result pages; full Go tests and relevant result-page tests were rerun."
+  },
+  "verification": {
+    "goGates": "Final r85d: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1209 messages all passed.",
+    "userMessages": "Fresh clean detached worktree at 63a03ab5a, verified before scanning: 135 product Go sources passed.",
+    "realPTY": [
+      "Reality container zh 80x24: summary/details/back/lowercase-r recheck/clean exit",
+      "TLS+WS+Nginx container zh 40x24: same flow/clean exit",
+      "Reality container en 80x24: same flow/clean exit",
+      "Reality container fr/fa/ru/ko 40x24: summary/details/back/clean exit"
+    ],
+    "beforeAfter": "Real r84b binary captured before r85d on the same Reality node at zh 80x24: raw verdict:/finding[block] output and raw finding message. Its old generic pause exit automation timed out; no claim that the old flow exited cleanly.",
+    "regressionTests": [
+      "Six-language summary and formatting",
+      "40x24 summary fit and first detail page reaches finding codes in all six languages",
+      "Many-finding pagination and row-height bound",
+      "Unknown verdict is not success-colored",
+      "Malformed topology values and permission-derived codes do not pass through",
+      "2/r/d/M/EOF navigation without migration prepare/validate/activate dispatch",
+      "First-run home M six-language structured audit and no raw verdict field"
+    ],
+    "notProven": "No real legacy fixture migration, activation, rollback, certificate renewal or permission repair was executed on the two live nodes. Their empty/non-legacy roots produce blocked/unknown verdicts; that is not evidence that a genuine legacy installation is convertible. Full six-language x 40/80/120 x 24/40 matrix, native RTL shaping, real SSH/mobile and owner visual acceptance remain open."
+  },
+  "auditNotes": [
+    "The search worker's validator/service-path finding was not accepted as a current user-facing defect: menuChangePort remains dead compatibility code with no current change-port action entry; public-port has a dedicated trusted workflow.",
+    "A first 40-column French detail capture showed the entire summary repeated before findings. Detail rows were compacted and a regression now requires a finding code on page 1 in all six languages.",
+    "A harness timeout was traced to insufficient 0 keys and output-idle waiting around process exit, not a proven product hang. Final scripts write queued return keys and wait for actual process exit; all seven final runs exited rc=0.",
+    "Independent review found unknown-verdict color, dynamic permission-code and topology echo issues. They were fixed and re-reviewed CLOSED statically; runtime and tests were independently rerun by the main agent."
+  ],
+  "remainingBacklog": [
+    "rill status and some network/maintenance/advanced reports still use raw generic output",
+    "Other certificate/backup/update failure and help flows need route-by-route audit",
+    "18-screen owner visual signoff and broader six-language/width/height matrix",
+    "Real secondary identity sync/secure join, full topology/public ACME/certificate rotation",
+    "Old-session disconnect timing, native RTL/Windows amd64/mobile SSH",
+    "Online translation generation, D2-07/D2-13 and formal OPS reconciliation"
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

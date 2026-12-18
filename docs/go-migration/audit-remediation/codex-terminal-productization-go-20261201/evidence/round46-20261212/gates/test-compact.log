@@ -1,0 +1,16 @@
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits/zh
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits/en
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits/fr
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits/fa
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits/ru
+=== RUN   TestPublicPortPartialCompact40x24KeepsStateAndFits/ko
+--- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits (0.00s)
+    --- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits/zh (0.00s)
+    --- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits/en (0.00s)
+    --- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits/fr (0.00s)
+    --- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits/fa (0.00s)
+    --- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits/ru (0.00s)
+    --- PASS: TestPublicPortPartialCompact40x24KeepsStateAndFits/ko (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.023s

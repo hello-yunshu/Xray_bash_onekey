@@ -1,0 +1,60 @@
+== terminal-final inside container ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+candidate-version=idleleo 0.2.0-phase04（Go）
+xray=Xray 26.11.9
+systemd=running
+--- clean install (reality, direct) ---
+PASS fresh reality install
+PASS metadata public port 8443
+PASS xray active after install
+PASS xray -test after install
+PROBE tag=baseline port=8443 socks=1081 expect=ok got=ok bytes=577
+PASS reality data path via 8443
+--- six-language home matrix 40/80 ---
+PASS six-language 40x24 home captured
+PASS six-language 80x24 home captured
+--- home-fault: real failed service state ---
+PASS fault fixture owns 8443 while xray is stopped
+PASS service is failed (port conflict, real state)
+PASS fault home renders the recovery advice
+PASS service active after fault fixture cleanup
+--- public port apply 8443 -> 10443 (direct topology) ---
+PASS metadata public port moved to 10443
+PASS xray inbound port moved to 10443
+PASS xray active after port apply
+PASS new port 10443 is listening
+PASS old port 8443 no longer listening
+PROBE tag=new-port port=10443 socks=1082 expect=ok got=ok bytes=577
+PASS real client works on new port 10443
+PROBE tag=old-port port=8443 socks=1083 expect=fail got=fail bytes=0
+PASS real client on old port 8443 is rejected
+PASS success result page shows the new port
+--- public port failure + rollback (target 9555 occupied) ---
+PASS target port blocker still owns 9555
+PASS metadata stayed on 10443 after failure
+PASS config stayed on 10443 after failure
+PASS xray active after rollback
+PROBE tag=rollback port=10443 socks=1084 expect=ok got=ok bytes=577
+PASS real client still works after rollback
+PASS failure result page states nothing was committed
+--- cancel result page ---
+PASS cancel result page rendered
+--- users: multi-user share/remove real data path ---
+PASS added second user via managed systemd adapter
+PASS service active after user add
+PROBE tag=bob-before port=10443 socks=1085 expect=ok got=ok bytes=577
+PASS second user client works before removal
+PASS share page names the selected user
+PASS bob removed from runtime config
+PASS service active after user removal
+PASS xray -test after user removal
+PROBE tag=bob-after port=10443 socks=1086 expect=fail got=fail bytes=0
+PASS removed user's client is rejected
+PROBE tag=primary-after port=10443 socks=1087 expect=ok got=ok bytes=577
+PASS primary client still works after removal
+--- language persistence across restarts ---
+PASS language choice persisted as ko
+PASS restarted menu without --lang renders the saved Korean UI
+== summary ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+pass=37 fail=0

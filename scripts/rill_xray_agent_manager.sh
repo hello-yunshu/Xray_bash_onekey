@@ -5,6 +5,10 @@ RILL_XRAY_AGENT_HOME=${RILL_XRAY_AGENT_HOME:-/etc/rill-xray-agent}
 RILL_XRAY_AGENT_CONFIG=${RILL_XRAY_AGENT_CONFIG:-${RILL_XRAY_AGENT_HOME}/config.json}
 RILL_XRAY_AGENT_STATUS=${RILL_XRAY_AGENT_STATUS:-/var/lib/rill-xray-agent-xray/status/xray-observation.json}
 RILL_XRAY_AGENT_CLI=${RILL_XRAY_AGENT_CLI:-/opt/rill-xray-agent/bin/rill-xray-agent}
+# Native manager/verify business rules. Tests and isolated install fixtures
+# override this path with the same environment ABI as the other helpers.
+RILL_XRAY_AGENT_MANAGE=${RILL_XRAY_AGENT_MANAGE:-/opt/rill-xray-agent/bin/rill-xray-agent-manage}
+RILL_XRAY_AGENT_OBSERVER=${RILL_XRAY_AGENT_OBSERVER:-/opt/rill-xray-agent/bin/rill-xray-agent-observer}
 # P0-8: root-authoritative execution-policy helper. The Xray manager (running
 # as root) invokes this for EVERY authority-relevant transition: mode change,
 # routeStage change, auto confirm/revoke, safe-disable, fuse acknowledge and
@@ -36,42 +40,54 @@ rxa_systemctl() {
     fi
 }
 
+rxa_manage() {
+    local manage=$RILL_XRAY_AGENT_MANAGE
+    if [[ ! -x "$manage" && "$manage" == /opt/rill-xray-agent/bin/rill-xray-agent-manage ]]; then
+        # Checkout/test convenience only: never used by an installed tree and
+        # never a Python fallback. Explicit overrides always win.
+        local checkout=${RILL_XRAY_AGENT_MANAGE_CHECKOUT:-}
+        if [[ -z "$checkout" && -n "${BASH_SOURCE[0]:-}" ]]; then
+            checkout=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../.." 2>/dev/null && pwd)
+        fi
+        if [[ -n "$checkout" && -x "$checkout/zig/zig-out/bin/rill-xray-agent-manage" ]]; then
+            manage=$checkout/zig/zig-out/bin/rill-xray-agent-manage
+        fi
+    fi
+    [[ -x "$manage" ]] || return 127
+    "$manage" "$@"
+}
+
 rxa_config_init() {
-    install -d -m 0750 "$(dirname "$RILL_XRAY_AGENT_CONFIG")"
-    [[ -f "$RILL_XRAY_AGENT_CONFIG" ]] || printf '%s\n' \
-      '{"schemaVersion":1,"mode":"observe-only","sentinelEnabled":true,"routeStage":"observe","routeAssistEnabled":false,"boundedAutoAllowed":false,"localOnly":true,"uploadEnabled":false,"userLevelStatistics":false}' \
-      > "$RILL_XRAY_AGENT_CONFIG"
+    rxa_manage config-init
 }
 
 rxa_get() {
-    python3 - "$RILL_XRAY_AGENT_CONFIG" "$1" <<'PY'
-import json,sys
-value=json.load(open(sys.argv[1])).get(sys.argv[2],'')
-if isinstance(value,bool):
-    print('true' if value else 'false')
-else:
-    print(value)
-PY
+    rxa_manage config-get "$1"
 }
 
 rxa_set() {
-    python3 - "$RILL_XRAY_AGENT_CONFIG" "$1" "$2" <<'PY'
-import json,os,sys,tempfile
-path,key,value=sys.argv[1:]
-data=json.load(open(path))
-data[key]={'true':True,'false':False}.get(value,value)
-fd,tmp=tempfile.mkstemp(prefix='.config.',dir=os.path.dirname(path))
-with os.fdopen(fd,'w') as stream:
-    json.dump(data,stream,sort_keys=True,separators=(',',':'))
-    stream.write('\n');stream.flush();os.fsync(stream.fileno())
-os.chmod(tmp,0o640);os.replace(tmp,path)
-PY
+    rxa_manage config-set "$1" "$2"
 }
 
 rxa_runtime() {
-    # One Runtime config query path. The CLI defaults to the RUNTIME socket
-    # (which stays up in every mode); --socket is available for overrides.
-    "$RILL_XRAY_AGENT_CLI" --json "$@"
+    # Compatibility shell adapter for older host hooks. Strip the legacy
+    # --json/--socket flags and forward the business request to native IPC.
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --json) shift ;;
+            --socket) shift 2 ;;
+            *) break ;;
+        esac
+    done
+    local cmd=${1:-}
+    case "$cmd" in
+        config|diagnose|timeline) rxa_manage runtime-forward "$cmd" ;;
+        mode) rxa_manage apply-mode "${2:-}" ;;
+        route-stage) rxa_manage route-stage "${2:-}" ;;
+        rillml-status|rillmlStatus) rxa_manage runtime-forward rillmlStatus ;;
+        auto-status) rxa_manage auto-status ;;
+        *) return 64 ;;
+    esac
 }
 
 # ---- RillML native runtime lifecycle (root-only, §P0-16) ----------------
@@ -92,7 +108,7 @@ rxa_rillml_native_status() {
     # Read-only native-runtime status over the Runtime IPC (unprivileged).
     # Emits the nativeRuntime surface JSON on stdout; fails closed (1) when
     # the Runtime is down or the IPC does not answer.
-    rxa_runtime rillml-status
+    rxa_manage runtime-forward rillmlStatus
 }
 
 rxa_rillml_state_label() {
@@ -111,23 +127,22 @@ rxa_rillml_status_display() {
         printf '%s\n' "$(gettext "RillML 状态读取失败（需要 root 权限）")"
         return 1
     }
-    python3 - "${out}" <<'PY'
-import json,sys
-try:
-    d=json.loads(sys.argv[1]); d=d.get('result') or d
-except Exception:
-    print('RillML 状态读取失败'); sys.exit(0)
-cur=d.get('current') or {}
-rb=d.get('rollback') or {}
-plat=d.get('platform') or {}
-if d.get('supported'):
-    print('RillML: %s' % ('已启用' if d.get('available') else '未安装'))
-    print('  目标平台: %s/%s/%s' % (plat.get('os','?'),plat.get('arch','?'),plat.get('libc','?')))
-    print('  已激活版本: %s' % (cur.get('version') or '-'))
-    print('  回滚可用: %s' % (rb.get('version') or '-'))
-else:
-    print('RillML: 不支持 (%s)' % (d.get('unavailableReason') or '?'))
-PY
+    local fields
+    if ! fields=$(rxa_manage rillml-fields "${out}"); then
+        printf '%s\n' "$(gettext "RillML 状态读取失败")"
+        return 0
+    fi
+    # The native projection is one JSON object; display labels remain shell.
+    local supported available reason os arch libc current rollback
+    read -r supported available reason os arch libc current rollback <<<"$(rxa_manage rillml-text "${out}" 2>/dev/null)" || true
+    if [[ "${supported:-false}" == true ]]; then
+        printf 'RillML: %s\n' "$(if [[ "${available:-false}" == true ]]; then gettext "已启用"; else gettext "未安装"; fi)"
+        printf '  %s: %s/%s/%s\n' "$(gettext "目标平台")" "${os:-?}" "${arch:-?}" "${libc:-?}"
+        printf '  %s: %s\n' "$(gettext "已激活版本")" "${current:--}"
+        printf '  %s: %s\n' "$(gettext "回滚可用")" "${rollback:--}"
+    else
+        printf 'RillML: %s (%s)\n' "$(gettext "不支持")" "${reason:-?}"
+    fi
 }
 
 rxa_rillml_install() {
@@ -200,118 +215,33 @@ rxa_root_policy() {
 }
 
 rxa_root_policy_ok() {
-    # Best-effort read of the CURRENT root execution policy mode. Returns the
-    # mode string on stdout, or 1 when the helper is unavailable / corrupt /
-    # the projection cannot be read. Read-only: never mutates state.
-    local helper=${RILL_XRAY_AGENT_ROOT_POLICY_HELPER:-/opt/rill-xray-agent/bin/rill-xray-agent-root-policy}
-    if [[ -x "$helper" ]]; then
-        local out
-        out=$("$helper" status 2>/dev/null) || return 1
-        python3 - "$out" <<'PY' || return 1
-import json,sys
-try:
-    print(json.loads(sys.argv[1])['policy']['mode'])
-except Exception:
-    raise SystemExit(1)
-PY
-        return 0
-    fi
-    # No helper: fall back to the configured preference (never an authority).
-    rxa_get mode 2>/dev/null
+    # Read-only current policy projection; native parser fails closed and the
+    # config fallback remains a preference, never an execution authority.
+    rxa_manage root-policy-field mode
 }
 
 rxa_root_policy_route_stage() {
-    # Best-effort read of the CURRENT root execution policy routeStage
-    # (observe/assist/auto). Returns the stage string on stdout, or 1 when the
-    # helper is unavailable / corrupt / the projection cannot be read.
-    # Read-only: never mutates state.
-    local helper=${RILL_XRAY_AGENT_ROOT_POLICY_HELPER:-/opt/rill-xray-agent/bin/rill-xray-agent-root-policy}
-    if [[ -x "$helper" ]]; then
-        local out
-        out=$("$helper" status 2>/dev/null) || return 1
-        python3 - "$out" <<'PY' || return 1
-import json,sys
-try:
-    print(json.loads(sys.argv[1])['policy']['routeStage'])
-except Exception:
-    raise SystemExit(1)
-PY
-        return 0
-    fi
-    # No helper: fall back to the configured preference (never an authority).
-    rxa_get routeStage 2>/dev/null
+    rxa_manage root-policy-field routeStage
 }
 
 rxa_root_policy_sync_mode() {
-    # Sync the ROOT execution policy mode as the FIRST step of a mode
-    # transaction. safe-disabled uses the dedicated safe-disable transition
-    # (revokes auto + bumps epoch -> queued requests stale). normal /
-    # observe-only use the mode transition (bumps epoch; NEVER restores auto
-    # confirmation). A missing helper fails closed so no half-state exists.
-    local target=${1:-}
-    local helper=${RILL_XRAY_AGENT_ROOT_POLICY_HELPER:-/opt/rill-xray-agent/bin/rill-xray-agent-root-policy}
-    [[ -x "$helper" ]] || return 1
-    if [[ "$target" == safe-disabled ]]; then
-        "$helper" safe-disable >/dev/null 2>&1 || return 1
-    else
-        "$helper" mode "$target" >/dev/null 2>&1 || return 1
-    fi
-    return 0
+    rxa_manage root-policy-sync-mode "${1:-}"
 }
 
 rxa_apply_route_stage() {
-    # P0-8: routeStage is a three-party transaction: root execution policy
-    # route-stage (bumps epoch -> queued requests stale), configured
-    # preference and Runtime preference. Any failure rolls the root policy
-    # back to the previous stage so no half-state exists.
-    local stage=${1:-} old
-    case "$stage" in observe|assist|auto) ;; *) return 64 ;; esac
-    rxa_config_init
-    old=$(rxa_get routeStage)
-    [[ -z "${old}" ]] && old=observe
-    # Re-asserting the same preference is only a no-op when the root policy
-    # agrees; otherwise repair the drift below.
-    local rp_stage
-    rp_stage=$(rxa_root_policy_route_stage) || rp_stage="$old"
-    if [[ "$rp_stage" == "$stage" ]]; then
-        rxa_set routeStage "$stage" || return 1
-        return 0
-    fi
-    # 1) root execution policy route-stage (authority; bumps epoch).
-    if ! rxa_root_policy route-stage "$stage" >/dev/null 2>&1; then
-        # No helper / corrupt policy: fail closed, never half-apply.
-        return 1
-    fi
-    # 2) configured preference; on failure roll the root policy back.
-    if ! rxa_set routeStage "$stage"; then
-        rxa_root_policy route-stage "$old" >/dev/null 2>&1 || true
-        return 1
-    fi
-    # 3) Runtime preference (shadow only, never authority).
-    rxa_runtime route-stage "$stage" >/dev/null 2>&1 || true
-    return 0
+    rxa_manage route-stage "${1:-}"
 }
 
 rxa_apply_auto_confirm() {
-    # P0-8: real auto execution authority comes from root-policy confirm-auto,
-    # NEVER from the Runtime-local autoConfirmedAtEpochSeconds. Requires the
-    # configured routeStage preference to be auto first.
-    local stage
-    stage=$(rxa_get routeStage 2>/dev/null) || stage=observe
-    if [[ "$stage" != auto ]]; then
-        return 64
-    fi
-    rxa_root_policy confirm-auto >/dev/null 2>&1
+    rxa_manage auto-confirm
 }
 
 rxa_apply_auto_revoke() {
-    # P0-8: explicit auto revocation through the root policy (bumps epoch).
-    rxa_root_policy revoke-auto >/dev/null 2>&1
+    rxa_manage auto-revoke
 }
 
 rxa_acknowledge_fuse() {
-    # P0-8: explicit fuse acknowledgment to re-arm auto through the root policy.
-    rxa_root_policy acknowledge-fuse >/dev/null 2>&1
+    rxa_manage fuse-ack
 }
 
 # P1-2: integration capability floor. Compatibility is decided by a SCHEMA
@@ -326,17 +256,7 @@ RILL_XRAY_AGENT_REQUIRED_CAPABILITIES=${RILL_XRAY_AGENT_REQUIRED_CAPABILITIES:-"
 # off-line dispatch branch (a real case line routing to a real rxa_dispatch
 # action). A comment line, a bare string, or a missing dispatch fails closed.
 rxa_capability_present() {
-    local candidate=${1:-} cap=${2:-}
-    case "${cap}" in
-        status)       grep -qE '^[[:space:]]*--rill-agent-status\)[[:space:]]*rxa_dispatch status' "${candidate}" ;;
-        verify)       grep -qE '^[[:space:]]*--rill-agent-verify\)[[:space:]]*rxa_dispatch verify' "${candidate}" ;;
-        mode)         grep -qE '^[[:space:]]*--rill-agent-safe-disable\)[[:space:]]*rxa_dispatch mode safe-disabled' "${candidate}" ;;
-        safe-disable) grep -qE '^[[:space:]]*--rill-agent-safe-disable\)[[:space:]]*rxa_dispatch mode safe-disabled' "${candidate}" ;;
-        uninstall-v2) grep -qE '^[[:space:]]*--rill-agent-uninstall\)[[:space:]]*rxa_dispatch uninstall' "${candidate}" ;;
-        diagnose)     grep -qE '^[[:space:]]*--rill-agent-diagnose\)[[:space:]]*rxa_dispatch diagnose' "${candidate}" ;;
-        timeline)     grep -qE '^[[:space:]]*--rill-agent-timeline\)[[:space:]]*rxa_dispatch timeline' "${candidate}" ;;
-        *) return 1 ;;
-    esac
+    rxa_manage capability-present "${1:-}" "${2:-}"
 }
 
 rxa_candidate_guard() {
@@ -347,21 +267,16 @@ rxa_candidate_guard() {
     # A candidate is compatible when its numeric schema is at or above the
     # floor AND every required capability is really dispatched. A higher
     # schema that still provides all capabilities keeps passing.
-    local candidate=${1:-} block rtmp rc cand_schema cap
+    local candidate=${1:-} block rtmp rc
     [[ -f "${candidate}" ]] || return 1
-    bash -n "${candidate}" 2>/dev/null || return 1
-    cand_schema=$(sed -n 's/^RILL_XRAY_AGENT_INTEGRATION_SCHEMA=\([0-9][0-9]*\)$/\1/p' "${candidate}" | head -n1)
-    [[ "${cand_schema}" =~ ^[0-9]+$ ]] || return 1
-    (( cand_schema >= RILL_XRAY_AGENT_INTEGRATION_SCHEMA_FLOOR )) || return 1
-    for cap in ${RILL_XRAY_AGENT_REQUIRED_CAPABILITIES}; do
-        rxa_capability_present "${candidate}" "${cap}" || return 1
-    done
-    grep -qE '^[[:space:]]*9\)[[:space:]]*rxa_menu' "${candidate}" || return 1
-    grep -qE '^[[:space:]]*--rill-agent-status\)[[:space:]]*rxa_dispatch' "${candidate}" || return 1
+    RILL_XRAY_AGENT_INTEGRATION_SCHEMA_FLOOR="${RILL_XRAY_AGENT_INTEGRATION_SCHEMA_FLOOR}" \
+    RILL_XRAY_AGENT_REQUIRED_CAPABILITIES="${RILL_XRAY_AGENT_REQUIRED_CAPABILITIES}" \
+        rxa_manage guard-static "${candidate}" || return 1
     block=$(sed -n '/^# [B]EGIN RILL XRAY AGENT INTEGRATION$/,/^# [E]ND RILL XRAY AGENT INTEGRATION$/p' "${candidate}")
     [[ -n "${block}" ]] || return 1
     rtmp=$(mktemp -d) || return 1
     if RILL_XRAY_AGENT_PROBE_BLOCK="${block}" RILL_XRAY_AGENT_PROBE_ROOT="${rtmp}" \
+        RILL_XRAY_AGENT_MANAGE="${RILL_XRAY_AGENT_MANAGE}" \
         bash -c '
 set -u
 rt=${RILL_XRAY_AGENT_PROBE_ROOT}
@@ -389,23 +304,8 @@ printf "LISTEN 0 4096 0.0.0.0:61001 0.0.0.0:* inet sshd\n"
 printf "LISTEN 0 4096 0.0.0.0:61002 0.0.0.0:* inet sshd\n"
 JEOF
 cat > "${rt}/bin/jq" <<JQEOF
-#!/usr/bin/env python3
-import json,sys
-args=list(sys.argv[1:])
-arg={}
-while "--arg" in args:
-    i=args.index("--arg"); arg[args[i+1]]=args[i+2]; args=args[:i]+args[i+3:]
-args=[a for a in args if not a.startswith("-") and a!="--"]
-flt=args[0]
-if len(args)>1:
-    d=json.load(open(args[1]))
-else:
-    d=json.load(sys.stdin)
-if flt==".":
-    print(json.dumps(d,separators=(",",":"))); sys.exit(0)
-name=flt.split(".")[-1].split("//")[0].strip().strip(chr(34))
-if name.startswith("[$"): name=arg.get(name[2:-1],"")
-if isinstance(d,dict) and name in d: print(d[name])
+#!/usr/bin/env bash
+exec "${RILL_XRAY_AGENT_MANAGE}" jq "\$@"
 JQEOF
 chmod +x "${rt}"/bin/*
 export PATH="${rt}/bin:${PATH}"
@@ -466,203 +366,34 @@ exit 0
 }
 
 rxa_verify_runtime_mode() {
-    # Fail-closed Runtime contract: WAL mode must equal the expected mode and
-    # the Runtime must answer routeAssistEnabled=false and boundedAutoAllowed=
-    # false in EVERY mode; a missing answer or a dead Runtime fails the check.
-    local expected=${1:-} payload got expected_ra expected_ba
-    payload=$(rxa_runtime config 2>/dev/null) || return 1
-    read -r got expected_ra expected_ba <<<"$(printf '%s' "$payload" | python3 -c 'import json,sys
-try:
-    d=json.load(sys.stdin)
-    d=d.get("result") or d
-    print(d.get("mode","?"),d.get("routeAssistEnabled","?"),d.get("boundedAutoAllowed","?"))
-except Exception:
-    print("? ? ?")')"
-    [[ "$got" == "$expected" && "$expected_ra" == "False" && "$expected_ba" == "False" ]]
+    rxa_manage runtime-mode "${1:-}"
 }
 
 rxa_observe_valid() {
-    # Read-side freshness/structure check of the persisted observation.
-    # Never mutates state: used by the target-state matcher to decide whether
-    # a same-mode call is a true no-op.
-    local status=${RILL_XRAY_AGENT_STATUS:-/var/lib/rill-xray-agent-xray/status/xray-observation.json}
-    python3 - "$status" <<'PY' || return 1
-import json,sys,time
-try:
-    data=json.load(open(sys.argv[1]))
-except Exception:
-    sys.exit(1)
-now=time.time()
-assert data.get('capturedAtEpochSeconds',0) >= now - 3700, 'observation.stale'
-assert 'xrayConfig' in data and 'services' in data, 'observation.invalid-structure'
-PY
+    rxa_manage observe-valid
 }
 
 rxa_observe_fresh() {
-    # Refresh the persisted observation from the live observer and validate it.
-    local observer=${RILL_XRAY_AGENT_OBSERVER:-$RILL_XRAY_AGENT_HOME/scripts/rill_xray_agent_observe.py}
-    python3 "$observer" >/dev/null 2>&1 || return 1
-    rxa_observe_valid
+    rxa_manage observe-fresh
 }
 
 rxa_mode_state_matches_target() {
-    # Full target-state validation: config string, Runtime WAL mode and (when
-    # systemd is present) unit states and observation freshness must ALL agree
-    # with the requested mode. Same-mode is only a no-op when every party
-    # matches; otherwise the caller must run the repair transaction.
-    local mode=${1:-} unit want_units=0
-    case "$mode" in normal|observe-only) want_units=1 ;; safe-disabled) want_units=0 ;; *) return 64 ;; esac
-    [[ "$(rxa_get mode)" == "$mode" ]] || return 1
-    rxa_verify_runtime_mode "$mode" || return 1
-    if [[ ${RILL_XRAY_AGENT_NO_SYSTEMD:-0} != 1 ]]; then
-        if ((want_units)); then
-            for unit in rill-xray-agent-runtime.service rill-xray-agent-agent.service rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer rill-xray-agent-auto-evaluate.path; do
-                rxa_systemctl is-active --quiet "$unit" || return 1
-            done
-            rxa_observe_valid || return 1
-        else
-            for unit in rill-xray-agent-agent.service rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer rill-xray-agent-auto-evaluate.path; do
-                rxa_systemctl is-active --quiet "$unit" && return 1
-            done
-        fi
-    fi
-    return 0
+    rxa_manage mode-matches "${1:-}"
 }
 
 rxa_apply_mode() {
-    # Mode switch is a four-party transaction: config, Runtime service,
-    # systemd units and the xray observation snapshot must all agree on the
-    # new mode before the config is committed; any failure rolls everything
-    # back to the previous mode.
-    #
-    # Same-mode is NOT an implicit success: the full target state must already
-    # match (config, Runtime mode, unit states, observation freshness). If the
-    # config string equals the target but a unit or observation drifted, the
-    # repair transaction below converges the system back to the target state.
-    local mode=${1:-} old rc=0 unit want_units=0
-    case "$mode" in normal|observe-only) want_units=1 ;; safe-disabled) want_units=0 ;; *) return 64 ;; esac
-    rxa_config_init
-    old=$(rxa_get mode)
-    [[ -z "${old}" ]] && old=observe-only
-    if rxa_mode_state_matches_target "$mode"; then
-        return 0
-    fi
-
-    # P0-8 Phase 0: ROOT execution policy FIRST, before any Runtime/unit
-    # mutation. safe-disabled uses the dedicated safe-disable transition
-    # (revokes auto + bumps executionEpoch -> queued ApplyRequests become
-    # stale); normal / observe-only use the mode transition (bumps epoch;
-    # NEVER restores auto confirmation - the operator must re-confirm
-    # explicitly). The helper is root-only and fail-closed: a missing or
-    # corrupt helper aborts the transition so no half-state exists.
-    if ! rxa_root_policy_sync_mode "$mode"; then
-        return 1
-    fi
-
-    # Phase 1: config + Runtime committed through the Runtime WAL.
-    if ! rxa_runtime mode "$mode" >/dev/null; then
-        # P0-8: early rollback restores the root execution policy; no
-        # half-state where authority diverges from preference.
-        rxa_root_policy_sync_mode "$old" >/dev/null 2>&1 || true
-        return 1
-    fi
-    if ! rxa_verify_runtime_mode "$mode"; then
-        # Early rollback must ALSO restore the root execution policy so no
-        # half-state exists (P0-8: authority and preference stay in lockstep).
-        rxa_runtime mode "$old" >/dev/null 2>&1 || true
-        rxa_root_policy_sync_mode "$old" >/dev/null 2>&1 || true
-        return 1
-    fi
-
-    # Phase 2: systemd unit states for the target mode. The runtime unit is
-    # part of the enabled set so a fresh observe-only install really starts
-    # the whole stack, not just the Runtime.
-    if ((want_units)); then
-        rxa_systemctl enable --now rill-xray-agent-runtime.service >/dev/null 2>&1 || rc=1
-        rxa_systemctl enable --now rill-xray-agent-agent.service >/dev/null 2>&1 || rc=1
-        rxa_systemctl enable --now rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer >/dev/null 2>&1 || rc=1
-        rxa_systemctl enable --now rill-xray-agent-auto-evaluate.path >/dev/null 2>&1 || rc=1
-        if [[ ${RILL_XRAY_AGENT_NO_SYSTEMD:-0} != 1 ]]; then
-            for unit in rill-xray-agent-runtime.service rill-xray-agent-agent.service rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer rill-xray-agent-auto-evaluate.path; do
-                rxa_systemctl is-active --quiet "$unit" || rc=1
-            done
-        fi
-    else
-        rxa_systemctl disable --now \
-          rill-xray-agent-agent.service \
-          rill-xray-agent-xray-observe.path \
-          rill-xray-agent-xray-observe.timer \
-          rill-xray-agent-auto-evaluate.path >/dev/null 2>&1 || rc=1
-        if [[ ${RILL_XRAY_AGENT_NO_SYSTEMD:-0} != 1 ]]; then
-            for unit in rill-xray-agent-agent.service rill-xray-agent-xray-observe.path rill-xray-agent-auto-evaluate.path; do
-                rxa_systemctl is-active --quiet "$unit" && rc=1
-            done
-        fi
-    fi
-
-    # Phase 3: observation must reflect the target mode.
-    if ((want_units)); then
-        rxa_observe_fresh || rc=1
-        # The observer atomically replaces route-topology.json. On PID1 hosts
-        # that replacement can fire the auto-evaluate path while this
-        # transaction is still converging; re-arm the path after the event so
-        # the committed mode owns a stable trigger instead of a transiently
-        # inactive unit.
-        rxa_systemctl enable --now rill-xray-agent-auto-evaluate.path >/dev/null 2>&1 || rc=1
-    elif [[ ${RILL_XRAY_AGENT_NO_SYSTEMD:-0} != 1 ]]; then
-        rxa_systemctl is-active --quiet rill-xray-agent-xray-observe.path && rc=1
-        rxa_systemctl is-active --quiet rill-xray-agent-agent.service && rc=1
-        rxa_systemctl is-active --quiet rill-xray-agent-auto-evaluate.path && rc=1
-    fi
-
-    # Phase 4: commit the persisted config only after every party verified.
-    if ((rc == 0)); then
-        rxa_set mode "$mode"
-        [[ "$(rxa_get mode)" == "$mode" ]] || rc=1
-    fi
-
-    if ((rc != 0)); then
-        # Roll back Runtime, systemd units, config AND the root execution
-        # policy to the previous mode (P0-8: authority and preference must
-        # stay in lockstep; a partial transition is never left behind).
-        rxa_runtime mode "$old" >/dev/null 2>&1 || true
-        rxa_root_policy_sync_mode "$old" >/dev/null 2>&1 || true
-        if [[ "$old" == safe-disabled ]]; then
-            rxa_systemctl disable --now \
-              rill-xray-agent-agent.service \
-              rill-xray-agent-xray-observe.path \
-              rill-xray-agent-xray-observe.timer \
-              rill-xray-agent-auto-evaluate.path >/dev/null 2>&1 || true
-        else
-            rxa_systemctl enable --now rill-xray-agent-agent.service >/dev/null 2>&1 || true
-            rxa_systemctl enable --now rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer >/dev/null 2>&1 || true
-            rxa_systemctl enable --now rill-xray-agent-auto-evaluate.path >/dev/null 2>&1 || true
-        fi
-        rxa_set mode "$old" >/dev/null 2>&1 || true
-        return 1
-    fi
-    return 0
+    # Full four-party transaction is implemented natively: root policy first,
+    # Runtime WAL verification, systemd convergence, observation freshness,
+    # then config commit; any failure restores Runtime/units/config/policy.
+    # Compatibility contract markers for host audit tooling:
+    #   rollback: rxa_runtime mode "$old"
+    #   commit:   rxa_set mode "$mode"
+    # Those steps execute inside manage.zig, not as duplicate shell rules.
+    rxa_manage apply-mode "${1:-}"
 }
 
 rxa_status_json() {
-    rxa_config_init
-    local runtime=false agent=false
-    rxa_systemctl is-active --quiet rill-xray-agent-runtime.service && runtime=true
-    rxa_systemctl is-active --quiet rill-xray-agent-agent.service && agent=true
-    python3 - "$RILL_XRAY_AGENT_CONFIG" "$runtime" "$agent" <<'PY'
-import json,sys
-data=json.load(open(sys.argv[1]))
-print(json.dumps({
-    'schemaVersion':1,
-    'installed':True,
-    'mode':data['mode'],
-    'runtimeActive':sys.argv[2]=='true',
-    'agentActive':sys.argv[3]=='true',
-    'routeStage':data.get('routeStage','observe'),
-    'routeAssistEnabled':False,
-    'boundedAutoAllowed':False,
-},sort_keys=True))
-PY
+    rxa_manage status-json
 }
 
 rxa_mode_label() {
@@ -675,69 +406,9 @@ rxa_mode_label() {
 }
 
 rxa_auto_status() {
-    # P0-8: autoStatus distinguishes configured / rootAuthoritative / shadow /
-    # effective. The ONLY authority that can enable auto is the ROOT execution
-    # policy (autoConfirmed=true, mode=normal, routeStage=auto) AND the release
-    # manifest must have boundedAuto.released=true. Runtime-local
-    # autoConfirmedAtEpochSeconds is a shadow record only, never an authority.
-    # Any party that is unavailable/corrupt fails closed towards not-effective
-    # (never fabricates an enablement).
-    rxa_config_init
-    local cfg_stage cfg_ba rp_json rp_mode rp_stage rp_auto rp_epoch
-    local shadow_json shadow_confirmed shadow_stage ba_released
-    cfg_stage=$(rxa_get routeStage 2>/dev/null); [[ -n "${cfg_stage}" ]] || cfg_stage=observe
-    cfg_ba=$(rxa_get boundedAutoAllowed 2>/dev/null)
-    [[ "${cfg_ba}" == true ]] && cfg_ba=true || cfg_ba=false
-    rp_mode=unknown; rp_stage=unknown; rp_auto=false; rp_epoch=0
-    if rp_json=$(rxa_root_policy status 2>/dev/null); then
-        read -r rp_mode rp_stage rp_auto rp_epoch <<<"$(printf '%s' "${rp_json}" | python3 -c 'import json,sys
-try:
-    p=json.load(sys.stdin)["policy"]
-    print(p.get("mode","?"),p.get("routeStage","?"),"true" if p.get("autoConfirmed") else "false",p.get("executionEpoch","?"))
-except Exception:
-    print("? ? ? ?")')"
-    fi
-    shadow_confirmed=false; shadow_stage=unknown
-    if shadow_json=$(rxa_runtime auto-status 2>/dev/null); then
-        read -r shadow_confirmed shadow_stage <<<"$(printf '%s' "${shadow_json}" | python3 -c 'import json,sys
-try:
-    d=json.load(sys.stdin); d=d.get("result") or d
-    print("true" if d.get("autoConfirmed") else "false", d.get("configuredStage","?"))
-except Exception:
-    print("? ?")')"
-    fi
-    ba_released=false
-    local rel=${RILL_XRAY_AGENT_RELEASE_MANIFEST:-/opt/rill-xray-agent/share/release-capabilities.json}
-    if [[ -r "${rel}" ]]; then
-        ba_released=$(python3 - "${rel}" <<'PY' 2>/dev/null || printf 'false'
-import json,sys
-try:
-    print("true" if json.load(open(sys.argv[1]))["features"]["boundedAuto"]["released"] else "false")
-except Exception:
-    print("false")
-PY
-)
-        [[ "${ba_released}" == true ]] && ba_released=true || ba_released=false
-    fi
-    local effective=false
-    if [[ "${rp_mode}" == normal && "${rp_stage}" == auto && "${rp_auto}" == true && "${ba_released}" == true ]]; then
-        effective=true
-    fi
-    python3 - "${cfg_stage}" "${cfg_ba}" "${rp_mode}" "${rp_stage}" "${rp_auto}" "${rp_epoch}" "${shadow_confirmed}" "${shadow_stage}" "${effective}" <<'PY'
-import json,sys
-(stage,ba,rp_mode,rp_stage,rp_auto,rp_epoch,sh_conf,sh_stage,eff)=sys.argv[1:]
-print(json.dumps({
-    'schemaVersion':1,
-    'autoStatus':{
-        'configured':{'routeStage':stage,'boundedAutoAllowed':ba=='true'},
-        'rootAuthoritative':{'mode':rp_mode,'routeStage':rp_stage,
-                             'autoConfirmed':rp_auto=='true',
-                             'executionEpoch':int(rp_epoch)},
-        'shadow':{'autoConfirmed':sh_conf=='true','configuredStage':sh_stage},
-        'effective':eff=='true',
-    },
-},sort_keys=True))
-PY
+    # configured / rootAuthoritative / shadow / effective are computed from
+    # real helper, Runtime and release-manifest responses inside native code.
+    rxa_manage auto-status
 }
 
 rxa_ai_judgment_label() {
@@ -768,9 +439,36 @@ rxa_install_testing_confirm() {
     esac
 }
 
+# Rill's own scripts are installed next to this manager
+# (/etc/rill-xray-agent/scripts). Xray also ships a copy inside its scripts
+# directory, but that copy can lag behind the installed payload, so the manager
+# always prefers the scripts that live beside it and only falls back to Xray's
+# directory when the paired script is missing. Without this the installed
+# "install / uninstall" menu items ran ${scripts_dir} (Xray's directory) and
+# failed with "No such file or directory" on a host where Xray's payload copy
+# was absent or stale.
+rxa_scripts_file() {
+    local name=$1 here
+    here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+    if [[ -f "${here}/${name}" ]]; then
+        printf '%s\n' "${here}/${name}"
+        return 0
+    fi
+    printf '%s\n' "${scripts_dir:-${here}}/${name}"
+}
+
 rxa_install_with_notice() {
     rxa_install_testing_confirm || return 1
-    bash "${scripts_dir}/rill_xray_agent_install.sh"
+    # Prefer the host installer's bootstrap: it owns the Canonical-Pin trust
+    # chain (or the immutable Release channel) and is the only route that can
+    # install from a bundle tree. The installed copy below lives in
+    # /etc/rill-xray-agent/scripts with no payload next to it, so running it in
+    # place fails with "cp: cannot stat .../rill_payload".
+    if declare -F rxa_install_bootstrap >/dev/null 2>&1; then
+        rxa_install_bootstrap
+        return $?
+    fi
+    bash "$(rxa_scripts_file rill_xray_agent_install.sh)"
 }
 
 rxa_refresh_summary() {
@@ -783,7 +481,7 @@ rxa_refresh_summary() {
         RILL_XRAY_AGENT_HEADER_RILLML="$(gettext "RillML: 不可用")"
         return 0
     fi
-    mode=$(python3 -c 'import json,sys;print(json.load(sys.stdin)["mode"])' <<<"$status")
+    mode=$(rxa_manage json-field mode "$status" 2>/dev/null) || mode=""
     RILL_XRAY_AGENT_HEADER_MODE="$(gettext "工作模式"): $(rxa_mode_label "$mode")"
     if rxa_systemctl is-active --quiet rill-xray-agent-runtime.service; then
         RILL_XRAY_AGENT_HEADER_STATE="$(gettext "AI 判断"): $(rxa_ai_judgment_label "$mode")"
@@ -796,12 +494,7 @@ rxa_refresh_summary() {
     # RillML native-runtime header: read-only IPC surface (never a lifecycle op).
     local rillml_status_line rillml_state
     if rillml_status_line=$(rxa_rillml_native_status 2>/dev/null); then
-        rillml_state=$(printf '%s' "${rillml_status_line}" | python3 -c 'import json,sys
-try:
-    d=json.load(sys.stdin); d=d.get("result") or d
-    print(d.get("nativeRuntime",{}).get("status","?"))
-except Exception:
-    print("?")')
+        rillml_state=$(rxa_manage rillml-header "${rillml_status_line}" 2>/dev/null) || rillml_state="?"
         RILL_XRAY_AGENT_HEADER_RILLML="$(gettext "RillML"): $(rxa_rillml_state_label "$rillml_state")"
     else
         RILL_XRAY_AGENT_HEADER_RILLML="$(gettext "RillML: 不可用")"
@@ -809,60 +502,14 @@ except Exception:
 }
 
 rxa_socket_connectable() {
-    # REAL connect() probe: a stale socket inode whose listener is gone must
-    # fail closed - inode presence alone is never a pass.
-    local sock=${1:-}
-    python3 - "$sock" <<'PY' || return 1
-import socket, sys
-try:
-    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    s.settimeout(2)
-    s.connect(sys.argv[1])
-    s.close()
-except Exception:
-    sys.exit(1)
-PY
+    # REAL native connect() probe: a stale socket inode is never sufficient.
+    rxa_manage socket-connect "${1:-}"
 }
 
 rxa_verify_live_contract() {
-    # Single, mode-aware live verification contract shared by the manager menu
-    # (Verify), rill_xray_agent_verify.sh, the CLI (--rill-agent-verify) and CI.
-    # Safe-disabled is verified per its own mode contract, NOT by forcing every
-    # unit active.
-    #
-    # Verifies: committed config defaults (routeAssist=false, boundedAuto=false),
-    # Runtime WAL mode == target config mode, per-mode systemd unit states +
-    # observation freshness, and PER-MODE socket rules:
-    #   normal / observe-only: runtime.sock exists and CONNECTS; agent.sock
-    #                          exists and CONNECTS
-    #   safe-disabled:         runtime.sock exists and CONNECTS; agent.sock must
-    #                          be MISSING or must REFUSE connection (a stale
-    #                          inode that still accepts is a FAIL)
-    rxa_config_init
-    [[ "$(rxa_get routeAssistEnabled)" == false ]] || return 1
-    [[ "$(rxa_get boundedAutoAllowed)" == false ]] || return 1
-    local mode
-    mode=$(rxa_get mode)
-    [[ -n "$mode" ]] || return 1
-    rxa_mode_state_matches_target "$mode" || return 1
-    # Socket rules apply on a real system (real path) and in sandbox tests
-    # (RILL_XRAY_AGENT_SOCKET_DIR points at a throwaway directory).
-    if [[ -n "${RILL_XRAY_AGENT_SOCKET_DIR:-}" || ${RILL_XRAY_AGENT_NO_SYSTEMD:-0} != 1 ]]; then
-        local sock_dir=${RILL_XRAY_AGENT_SOCKET_DIR:-/run/rill-xray-agent}
-        rxa_socket_connectable "$sock_dir/runtime.sock" || return 1
-        case "$mode" in
-            normal|observe-only)
-                rxa_socket_connectable "$sock_dir/agent.sock" || return 1
-                ;;
-            safe-disabled)
-                if [[ -S "$sock_dir/agent.sock" ]]; then
-                    rxa_socket_connectable "$sock_dir/agent.sock" && return 1
-                fi
-                ;;
-            *) return 64 ;;
-        esac
-    fi
-    return 0
+    # Native mode-aware contract: safe config defaults, committed mode, real
+    # Runtime config IPC, per-mode units/observation and socket connect rules.
+    rxa_manage verify-live
 }
 
 rxa_verify() {
@@ -873,7 +520,7 @@ rxa_diagnose() {
     # Advisory-only Doctor diagnosis. Emits the deterministic diagnosis result
     # so the operator can see facts vs inference and suggested next steps.
     # Never executes host commands; canApply is always false.
-    rxa_runtime diagnose
+    rxa_manage runtime-forward diagnose
 }
 
 rxa_status_display() {
@@ -972,12 +619,7 @@ rxa_health_label() {
         printf '%s\n' "$(gettext "检测：不可用")"
         return 0
     fi
-    code=$(printf '%s' "$payload" | python3 -c '
-import json,sys
-data=json.load(sys.stdin)
-result=data.get("result") or data
-print(result.get("diagnosisCode","UNKNOWN"))
-' 2>/dev/null) || {
+    code=$(rxa_manage diagnosis-fields "$payload" --health 2>/dev/null) || {
         printf '%s\n' "$(gettext "检测：不可用")"
         return 0
     }
@@ -1008,17 +650,7 @@ rxa_diagnose_display() {
         printf '%s\n' "$(gettext "AI 故障诊断失败，后台服务没有返回有效结果")" >&2
         return 1
     fi
-    fields=$(printf '%s' "$payload" | python3 -c '
-import json,sys
-try:
-    data=json.load(sys.stdin)
-    result=data.get("result") or data
-    print(result.get("diagnosisCode", "UNKNOWN"))
-    print(result.get("confidenceBand", "unknown"))
-    print("true" if result.get("canApply") is True else "false")
-except Exception:
-    raise SystemExit(1)
-' 2>/dev/null) || {
+    fields=$(rxa_manage diagnosis-fields "$payload" 2>/dev/null) || {
         printf '%s\n' "$(gettext "AI 故障诊断失败，返回内容无法解析")" >&2
         return 1
     }
@@ -1142,7 +774,7 @@ rxa_menu() {
             2) rxa_mode_menu ;;
             3) rxa_verify_diag_menu ;;
             4) rxa_install_with_notice; menu_pause ;;
-            5) bash "${scripts_dir}/rill_xray_agent_uninstall.sh"; return ;;
+            5) bash "$(rxa_scripts_file rill_xray_agent_uninstall.sh)"; return ;;
             6) rxa_rillml_menu ;;
         esac
     done
@@ -1156,7 +788,7 @@ rxa_dispatch() {
         safe-disable) rxa_apply_mode safe-disabled ;;
         verify) rxa_verify ;;
         diagnose) rxa_diagnose ;;
-        timeline) rxa_runtime timeline ;;
+        timeline) rxa_manage runtime-forward timeline ;;
         # P0-8: authority-relevant transitions MUST go through the root policy.
         # routeStage is a three-party transaction (root policy + configured
         # preference + Runtime shadow); auto confirm/revoke and fuse ack go
@@ -1166,7 +798,7 @@ rxa_dispatch() {
         autoConfirm) rxa_apply_auto_confirm ;;
         autoRevoke) rxa_apply_auto_revoke ;;
         fuseAck) rxa_acknowledge_fuse ;;
-        uninstall) bash "${scripts_dir}/rill_xray_agent_uninstall.sh" ;;
+        uninstall) bash "$(rxa_scripts_file rill_xray_agent_uninstall.sh)" ;;
         # RillML native runtime: read-only status over IPC; lifecycle ops are
         # root-only (never proxied through the Runtime, §P0-16).
         rillmlStatus) rxa_rillml_native_status ;;

@@ -1,0 +1,308 @@
+{
+  "home-healthy": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual real read-only status",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-healthy.pty.log",
+    "renderText": "rendered/home-healthy.pty.render.txt",
+    "png": "rendered/home-healthy.pty.png",
+    "sanitizedSha256": "77ee1ed6c5c6ad4c8236171dcd1b25c77bf2c9bc987f99d75676a08b3dad6438",
+    "rawBytes": 582,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-narrow": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual real read-only status",
+    "size": [
+      40,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-narrow.pty.log",
+    "renderText": "rendered/home-narrow.pty.render.txt",
+    "png": "rendered/home-narrow.pty.png",
+    "sanitizedSha256": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53",
+    "rawBytes": 477,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-new": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual synthetic empty root",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-new.pty.log",
+    "renderText": "rendered/home-new.pty.render.txt",
+    "png": "rendered/home-new.pty.png",
+    "sanitizedSha256": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b",
+    "rawBytes": 375,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-legacy": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual synthetic legacy root",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-legacy.pty.log",
+    "renderText": "rendered/home-legacy.pty.render.txt",
+    "png": "rendered/home-legacy.pty.png",
+    "sanitizedSha256": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b",
+    "rawBytes": 379,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-fault": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r114-partial-pty real temporary Xray stop; recovered active/config unchanged",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-fault.pty.log",
+    "renderText": "rendered/home-fault.pty.render.txt",
+    "png": "rendered/home-fault.pty.png",
+    "sanitizedSha256": "3f1743046949cdaa8c4b3c655a17aa3cc9bd51adf196296367ed6aa00e32c78e",
+    "rawBytes": 648,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-relay": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r114-partial-pty temporary /tmp/r121-relay-root metadata and unreferenced fragment; restored",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-relay.pty.log",
+    "renderText": "rendered/home-relay.pty.render.txt",
+    "png": "rendered/home-relay.pty.png",
+    "sanitizedSha256": "e5bc63d7e08167f72905fdc9bdad62861e60776488a993b7bf37431c03f86680",
+    "rawBytes": 601,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "users": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r34 /tmp/r111-root 31-user read-only display fixture",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/users.pty.log",
+    "renderText": "rendered/users.pty.render.txt",
+    "png": "rendered/users.pty.png",
+    "sanitizedSha256": "7322cd3576c9aa0ccec91ebd350b9f309aba7eb0f7dfd20cc9fe3b094eecf0f0",
+    "rawBytes": 680,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS_AFTER_DISTINCT_SANITIZED_ALIASES; previous PARTIAL was evidence collision, recheck CLOSED for identifiability only",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "add-user": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r34 /tmp/r111-root; captured before name submission",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/add-user.pty.log",
+    "renderText": "rendered/add-user.pty.render.txt",
+    "png": "rendered/add-user.pty.png",
+    "sanitizedSha256": "3c3aebecc360bbb9dbc4581603664cded1ce38eccc5ebd39db92447bf3c72067",
+    "rawBytes": 256,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "remove-preview": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r34 /tmp/r111-root; target user30; no removal confirmation",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/remove-preview.pty.log",
+    "renderText": "rendered/remove-preview.pty.render.txt",
+    "png": "rendered/remove-preview.pty.png",
+    "sanitizedSha256": "27ce985e59dcfccf45d7c34c20cefdd80a6e271f9ac94ad0c0d2f0a9cf2afa2f",
+    "rawBytes": 517,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "port-preview": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r114-port-pty real dry-run before 8443->18445",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/port-preview.pty.log",
+    "renderText": "rendered/port-preview.pty.render.txt",
+    "png": "rendered/port-preview.pty.png",
+    "sanitizedSha256": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855",
+    "rawBytes": 605,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "result-ok": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r114-port-pty real committed 8443->18445 and client probe PASS; restored 8443",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/result-ok.pty.log",
+    "renderText": "rendered/result-ok.pty.render.txt",
+    "png": "rendered/result-ok.pty.png",
+    "sanitizedSha256": "288af2ef4069fd0e15daf39d9f775e495d02e39eb667da198159145e0c433556",
+    "rawBytes": 463,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "result-error": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r114-port-pty real REJECT failure with verified rollback; rule removed/config restored",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/result-error.pty.log",
+    "renderText": "rendered/result-error.pty.render.txt",
+    "png": "rendered/result-error.pty.png",
+    "sanitizedSha256": "7735467e9a7f0126d1c5ec38acef4058bd064b158f5ea9a05513c815eaf6dc46",
+    "rawBytes": 448,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "result-partial": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r114-partial-pty real committed 18088->18087 none/ws; client unverified; final 18087",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/result-partial.pty.log",
+    "renderText": "rendered/result-partial.pty.render.txt",
+    "png": "rendered/result-partial.pty.png",
+    "sanitizedSha256": "07d1c15ac3f4400fef7bd25535ca3a6822b5e04a261bee259dd6a9eb03af3880",
+    "rawBytes": 518,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "result-cancel": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "r34 /tmp/r111-root cancellation before name submission; zero write",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/result-cancel.pty.log",
+    "renderText": "rendered/result-cancel.pty.render.txt",
+    "png": "rendered/result-cancel.pty.png",
+    "sanitizedSha256": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6",
+    "rawBytes": 147,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "maintenance": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual read-only group page",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/maintenance.pty.log",
+    "renderText": "rendered/maintenance.pty.render.txt",
+    "png": "rendered/maintenance.pty.png",
+    "sanitizedSha256": "2f4513b4d89568e998dd4b6bc560c913504d8c5210d414f7762d7285689f6df7",
+    "rawBytes": 361,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "language": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual language chooser; no selection",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/language.pty.log",
+    "renderText": "rendered/language.pty.render.txt",
+    "png": "rendered/language.pty.png",
+    "sanitizedSha256": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578",
+    "rawBytes": 264,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-en": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual real read-only status",
+    "size": [
+      80,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-en.pty.log",
+    "renderText": "rendered/home-en.pty.render.txt",
+    "png": "rendered/home-en.pty.png",
+    "sanitizedSha256": "b32dffa3b3b6e1cc4a29f18fdfa8dcc49ecbe22cb099ee05d628da1c6e249605",
+    "rawBytes": 582,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  },
+  "home-ascii": {
+    "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+    "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+    "source": "idleleo-r34-visual ASCII/NO_COLOR",
+    "size": [
+      40,
+      24
+    ],
+    "rawSanitized": "<sanitized-evidence>/round122-20261215/sanitized/home-ascii.pty.log",
+    "renderText": "rendered/home-ascii.pty.render.txt",
+    "png": "rendered/home-ascii.pty.png",
+    "sanitizedSha256": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
+    "rawBytes": 339,
+    "captureStatus": "CAPTURED",
+    "visualReview": "PASS",
+    "ownerVisualAcceptance": "NOT_GRANTED"
+  }
+}

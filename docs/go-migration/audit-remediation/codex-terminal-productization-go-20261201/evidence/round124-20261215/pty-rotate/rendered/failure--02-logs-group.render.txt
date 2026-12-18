@@ -1,0 +1,24 @@
+  Menu › Runtime and diagnostics › Logs and traffic
+
+  1  View traffic statistics
+  2  View Xray logs
+  3  Follow logs
+  4  Clean or truncate logs…
+  5  Sample traffic (3 readings)
+  6  Configure log rotation…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

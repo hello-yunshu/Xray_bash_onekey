@@ -1,0 +1,36 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.033s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.314s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	1.652s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.315s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	3.633s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.067s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.204s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.218s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	14.503s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.083s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.014s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.210s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.073s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.283s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.032s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.308s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.066s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.027s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.508s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.324s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.213s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.023s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.020s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.097s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	7.250s
+Go catalog validated: 1283 messages
+083d7af5be9437b690d9dfb5523515bd4b083a23cf795a3880fc5a8f28cce3a1  /src/idleleo-r91f

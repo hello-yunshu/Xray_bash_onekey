@@ -1,0 +1,53 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;97m  [92m●[48;5;238;97m Xray: active                                    [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 443  [0m
+[48;5;238;97m  Users: 2 · Certificate: not applicable            [0m
+
+[2m──────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m6
+[2J[H[1;36mMaintenance and updates[0m
+
+[48;5;58;93m  Manager update source is not configured. Checking and applying are separate  [0m
+[48;5;58;93m  actions.                                                                     [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[36m5[0m  Uninstall
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m3
+[2J[H[1;36mMenu › Maintenance and updates › Backup & restore[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Create backup (includes keys)…
+[36m2[0m  Verify backup
+[36m3[0m  Restore from backup…
+[36m4[0m  Recover interrupted transaction
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m2
+[2J[H[1;36mVerify backup[0m
+
+[48;5;238;97m  Backup archive path (enter 0 to cancel)                              [0m
+[48;5;238;37m  Choose a numbered backup archive. Newest archives are listed first.  [0m
+[48;5;238;97m  1 manual-20261209T194256Z.tar.gz                                     [0m
+[48;5;238;97m  Size: 1545 bytes · modified: 2026-12-09T19:42:56Z                    [0m
+[48;5;238;37m  A Enter archive path…                                                [0m
+
+[48;5;235;37m  0  Cancel  [0m
+
+[48;5;236;1;97m  Select an archive number, N/P for pages, A for path, or 0 to cancel:  [0m
+[48;5;236;1;97m  Select an archive number, N/P for pages, A for path, or 0 to cancel: › [0m

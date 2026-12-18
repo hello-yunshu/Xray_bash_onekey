@@ -1,0 +1,22 @@
+=== step 1: menu relay install (listen 18443 -> 127.0.0.1:19443) ===
+pty: CAPTURED install-relay bytes=2181
+=== step 2: relay facts ===
+PASS metadata written
+metadata: {'schemaVersion': 1, 'activeEngine': 'xray', 'role': 'relay', 'tls': 'None', 'transport': 'None'}
+metadata: runtimeConfigPath= ''
+metadata: hasRuntimeSha= False
+PASS nginx unit active
+PASS no local xray unit on a relay
+PASS relay listener on 18443
+PASS no local xray config on a relay
+PASS status --json returns for relay
+status: {'installed': True, 'role': 'relay', 'tls': 'None', 'transport': 'None'}
+status: serviceNginx= active
+status: warnings= ['metadata-has-no-runtime-sha']
+=== step 3: a real TCP client reaches the upstream through the relay ===
+PASS client reached the upstream through the relay
+=== step 4: traffic sample is not applicable on a relay ===
+pty: CAPTURED relay-traffic-sample bytes=2461
+PASS menu refuses traffic sample on a relay
+=== summary ===
+PASS=8 FAIL=0

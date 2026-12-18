@@ -1,0 +1,13 @@
+{
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "source": "r114-port-pty",
+  "size": [
+    80,
+    24
+  ],
+  "rawSha256": "288af2ef4069fd0e15daf39d9f775e495d02e39eb667da198159145e0c433556",
+  "rawBytes": 463,
+  "sessionRemote": "<sanitized-host-path><sanitized-host-path>/r122-port-ok/05-result.pty.log",
+  "captureStatus": "CAPTURED",
+  "realTransaction": "real 8443->18445 committed and product client probe passed; restored 8443 with config SHA 49cb9b46...d64d"
+}

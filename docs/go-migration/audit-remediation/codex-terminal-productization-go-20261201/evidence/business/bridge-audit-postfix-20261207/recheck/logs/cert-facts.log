@@ -1,0 +1,4 @@
+subject=CN = cert-qa.invalid
+issuer=CN = Idleleo-QA-Root
+notBefore=Dec  7 13:15:50 2026 GMT
+notAfter=Mar  7 13:15:50 2027 GMT

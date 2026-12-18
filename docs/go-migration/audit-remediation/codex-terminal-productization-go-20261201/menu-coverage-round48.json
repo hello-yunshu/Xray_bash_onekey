@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "round": 48,
+  "date": "2026-12-12",
+  "candidateCommit": "7709a08d35dd82584777abb1a88428e930be8338",
+  "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
+  "overall": "RESULT_PARTIAL_SIX_LANG_80_40_120_CORE; RESULT_ERROR_MATRIX_AND_18_SIGNOFF_OPEN",
+  "screens": [
+    {
+      "contractId": "result-partial",
+      "status": "SIX_LANG_REAL_120X24",
+      "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+      "evidence": "screenshots/port-partial-result-*-120x24.png",
+      "gap": "ASCII/native RTL and owner visual acceptance."
+    }
+  ],
+  "remaining": [
+    "result-error six-language and 40/120 matrix",
+    "ASCII/native RTL for both result pages",
+    "home-legacy/relay and final 18-screen owner signoff",
+    "full topology, session disconnect, online translation and OPS"
+  ]
+}

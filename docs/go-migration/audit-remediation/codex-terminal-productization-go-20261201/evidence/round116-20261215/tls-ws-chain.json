@@ -1,0 +1,39 @@
+{
+  "round": 116,
+  "supplement": "existing Nginx/TLS front -> loopback Xray WS backend",
+  "date": "2026-12-15",
+  "container": "idleleo-r55-nginx",
+  "productBinary": "r115f / 8701de07b used read-only to export share JSON",
+  "topology": {
+    "nginx": "0.0.0.0:8443 TLS with managed node.local certificate",
+    "xray": "127.0.0.1:10000 VLESS WS security=none",
+    "shareProjection": "public TLS + WS, host node.local, public port 8443",
+    "metadataRuntimeSha256Matched": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b"
+  },
+  "probe": {
+    "status": "PASS",
+    "implementation": "existing clientprobe ParseShareURI + Probe with one-off driver and explicit dial address 127.0.0.1:8443",
+    "origin": "http://speed.cloudflare.com/__down?bytes=64",
+    "result": "HTTP/1.1 200 OK, 64 body bytes",
+    "serverLog": "accepted tcp:speed.cloudflare.com:80 [VLESS-ws-in -> direct] for the primary user",
+    "certificateVerification": "pinned managed leaf DER SHA-256 a182471ba2bd0b896a8aa2d13a5b5dd8badebc1900204d1764bec979a44b808e; verification was not disabled"
+  },
+  "certificateLimits": [
+    "CN/SAN node.local is self-signed",
+    "notAfter 2026-12-14T01:39:39Z, already expired at probe time",
+    "this proves the managed leaf/pinned TLS+WS tunnel and data path, not public CA trust, validity, public DNS or ACME"
+  ],
+  "postState": {
+    "xrayActive": true,
+    "nginxActive": true,
+    "configSha256Unchanged": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b",
+    "temporaryShareAndDriverRemoved": true
+  },
+  "notProven": [
+    "public certificate issuance/renewal or unexpired trusted certificate",
+    "Nginx public-port mutation, preview/rollback or partial result in this round",
+    "all TLS transports, multi-inbound routing, mobile import and loopback origin",
+    "full Goal D2 topology matrix"
+  ],
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

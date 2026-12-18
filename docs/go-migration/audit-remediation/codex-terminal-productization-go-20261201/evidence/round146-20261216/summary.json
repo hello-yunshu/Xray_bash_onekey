@@ -1,0 +1,60 @@
+{
+  "round": 146,
+  "date": "2026-12-16",
+  "candidate": "r145d",
+  "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "kind": "real PTY/Docker/Xray/Nginx matrix plus focused multi-user, relay and partial captures",
+  "mainMatrix": {
+    "container": "r146b-final, fresh disposable privileged Ubuntu 24.04 systemd; correct IDLELEO_ALLOW_SYSTEM_WRITES and Nginx seed",
+    "pass": 65,
+    "fail": 1,
+    "captures": 38,
+    "summary": "summary.json",
+    "insideLog": "inside.log",
+    "failure": "add-user-confirm old assertion expected Cancel (default), actual product text is Default is cancel. No product assertion was weakened and no clean rerun is claimed.",
+    "realBusiness": [
+      "menu install + metadata + Xray active",
+      "SOCKS baseline HTTP 301 / 167 bytes",
+      "occupied port refusal kept 443 and client HTTP 301 / 167 bytes",
+      "real 443 -> 8443 success and new-port SOCKS HTTP 301 / 167 bytes",
+      "visual-user persisted; cancelled-user absent and config unchanged",
+      "real Xray stop/start fault home",
+      "six-language home/cancel, ASCII/NO_COLOR and responsive captures",
+      "real uninstall for home-new and legacy Bash fixture for home-legacy"
+    ]
+  },
+  "failedFirstContainer": {
+    "container": "r146-final",
+    "reason": "The first fresh container omitted IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY. Installation was refused before config write. PTY capture exits were incorrectly counted as PASS by the old harness. The run was stopped, not counted, and the corrected harness now refuses to start without the explicit disposable-container authorization.",
+    "publicEvidence": "not included as a successful matrix; failure facts retained in this summary"
+  },
+  "focusedCaptures": {
+    "multiUser": [
+      "users-multi-choose-80x24.pty.log",
+      "users-multi-unselected-80x24.pty.log",
+      "users-multi-selected-80x24.pty.log",
+      "remove-nonprimary-preview-80x24.pty.log"
+    ],
+    "multiUserEnvironment": "r145-partial TLS+WS with original primary plus real r145-user2 added through r145d menu. Selection 2 shows Selected: r145-user2 and row arrow; R is enabled; preview names r145-user2 and was not confirmed.",
+    "nonPrimaryMainMatrix": "remove-preview-80x24 from fresh r146b also names visual-user, the newly added second/non-primary user; no removal confirmed.",
+    "relay": "home-relay-final-80x24 and 40x24 from r145-relay with r145d; Nginx active, role/public/backend and forwarding unverified visible; backend loopback replaced by backend.invalid in public copies.",
+    "partial": "result-partial-r145d-80x24 from r145-partial real 9443 -> 8443 change; configuration validated and Xray+Nginx active, client probe verdict absent. Config SHA after adding second user and this change: f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd. No new-port client success or rollback is claimed."
+  },
+  "canonicalGridCheck": {
+    "artifact": "canonical-grid-check.json",
+    "canonicalScreens": 18,
+    "checked": 18,
+    "bad": 0,
+    "boundary": "Semantic anchors and Python character lengths at declared widths only; CJK display-cell width, ANSI appearance, native RTL and owner acceptance are not proven. Frames come from multiple real containers/states, not one process or identical installed state."
+  },
+  "privacy": "Public raw and duplicate screen logs were scrubbed for email, UUID, share URI and relay loopback backend, then VT-rendered. Harness itself includes email redaction; future captures should use the updated round146 pty_capture.py.",
+  "overall": "NO_GO_OPEN",
+  "remaining": [
+    "independent final visual review and owner sign-off",
+    "all real tasks x six languages x sizes",
+    "same final SHA full matrix in a single reusable automated run including focused flows",
+    "real restore/rollback, BBR-capable kernel, migration/secondary, signed positive update, public ACME and broader topologies",
+    "online Actions translation and D2/OPS"
+  ]
+}

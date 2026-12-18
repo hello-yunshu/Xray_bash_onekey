@@ -1,0 +1,24 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[PASS] layout           پوشههای مدیریتشده موجودند
+[PASS] metadata         فراداده مدیر قابل خواندن است
+[PASS] validator        Xray پیکربندی زمان اجرا را پذیرفت
+[PASS] permissions      مجوزهای پیکربندی و کلیدها محدودکننده هستند
+[PASS] service-access   حساب سرویس می‌تواند پیکربندی ثبت‌شده را بخواند
+[SKIPPED] certificate      گواهی مدیریتشدهای برای بررسی وجود ندارد
+[SKIPPED] nginx            Nginx مدیریتشده نصب نیست
+[PASS] services         واحدهای تحت مدیریت active هستند
+[WARN] backup           نسخه پشتیبانی موجود نیست
+        پیشنهاد: برای ایجاد نسخه پشتیبان، idleleo backup create را اجرا کنید
+[PASS] disk             فضای خالی دیسک کافی است (2028 MiB)
+[PASS] lock             قفل به‌روزرسانی فعالی وجود ندارد
+[WARN] geodata          دارایی‌های Geo موجود نیستند ([geoip.dat geosite.dat])
+        پیشنهاد: جزئیات را بررسی کنید؛ این بررسی هیچ چیزی نمینویسد
+محدودیتها:
+  - زنجیره گواهی، تطابق SAN و انقضا از PEM مدیریتشده خوانده میشود؛ هیچ مخزن اعتماد CA عمومی بررسی نمیشود
+  - مبدأ خارجی، DNS و گروههای امنیتی ابری خارج از این فرآیند هستند؛ فقط دسترسی همین میزبان آزمایش میشود
+  - اتصال TCP یا دستدهستی TLS از طریق ورودی Reality به معنای نشست کاربر نیست؛ فقط --client-probe آن را اثبات میکند
+  - بررسی شنونده TLS تونل را اثبات میکند، نه زنجیره گواهی عمومی را
+  - گره relay هیچ ورودی Xray یا اعتبار کاربری ندارد؛ --client-probe آن یک درخواست HTTP واقعی از طریق جریان Nginx است و ارسال را اثبات میکند، نه نشست VLESS
+summary: pass=8 warn=2 fail=0 unknown=0 skipped=2
+evidence-level: FILE_AND_SERVICE

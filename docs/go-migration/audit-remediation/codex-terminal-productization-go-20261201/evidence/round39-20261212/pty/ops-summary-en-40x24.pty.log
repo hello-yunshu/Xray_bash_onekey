@@ -1,0 +1,57 @@
+[2J[H[1;36m  Idleleo / Xray  0.2.0-phase04[0m
+
+[0m  ● Xray active · Nginx N/A[0m
+[0m  Reality + raw · Public port 443[0m
+[0m  Users 1 · Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Menu › Runtime and diagnostics[0m
+
+  [36mS[0m  Services
+  [36mL[0m  Logs and traffic
+  [36mD[0m  Diagnostics and speed
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0md
+[2J[H[1;36m  Menu › Runtime and diagnostics › Diagnostics and speed[0m
+
+  [36m1[0m  View runtime status
+  [36m2[0m  View operations summary
+  [36m3[0m  Run health checks
+  [36m4[0m  View Rill status
+  [36m5[0m  Measure download speed
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m2
+[2J[H[1;36m  View operations summary / Diagnostics and speed[0m
+
+[1m  xray · role: node · TLS: Reality ·[0m
+[1m  transport: raw[0m
+[32;1m  Xray: active · Nginx: inactive ·[0m
+[32;1m  autostart: enabled[0m
+[2m  Managed certificate: not present[0m
+[2m  Xray restart count: 0[0m
+[2m  Config drift: 0 · warnings: 2 ·[0m
+[2m  recent failed changes: 0 · scheduled[0m
+[2m  alerts: 0[0m
+[33m  Detail: custom-dns-present[0m
+[33m  Detail: custom-routing-present[0m
+
+  [36mN[0m  Next page
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m

@@ -1,0 +1,60 @@
+{
+  "dir": "/etc/idleleo/cert",
+  "removed": [],
+  "skipped": [
+    "/etc/idleleo/cert/qa-ca.crt",
+    "/etc/idleleo/cert/xray.crt",
+    "/etc/idleleo/cert/xray.key",
+    "<redacted-home>/.acme.sh/cert-qa.invalid_ecc"
+  ],
+  "planned": [
+    {
+      "path": "/etc/idleleo/cert/qa-ca.crt",
+      "kind": "file",
+      "owner": "unknown",
+      "inUse": false,
+      "action": "keep",
+      "reason": "ownership is not proven by the manager's ownership record; not removed"
+    },
+    {
+      "path": "/etc/idleleo/cert/xray.crt",
+      "kind": "file",
+      "owner": "project",
+      "inUse": true,
+      "referencedBy": [
+        "/etc/idleleo/schedule/jobs.json"
+      ],
+      "action": "keep",
+      "reason": "referenced by an effective configuration"
+    },
+    {
+      "path": "/etc/idleleo/cert/xray.key",
+      "kind": "file",
+      "owner": "project",
+      "inUse": true,
+      "referencedBy": [
+        "/etc/idleleo/schedule/jobs.json"
+      ],
+      "action": "keep",
+      "reason": "referenced by an effective configuration"
+    },
+    {
+      "path": "<redacted-home>/.acme.sh/cert-qa.invalid_ecc",
+      "kind": "directory",
+      "owner": "third-party",
+      "inUse": false,
+      "action": "keep",
+      "reason": "external acme.sh accounts, renewal state, CA material, hooks, and files are retained for manual management"
+    }
+  ],
+  "missing": false,
+  "dryRun": true,
+  "warnings": [
+    "ownership is not proven by the manager's ownership record; not removed: /etc/idleleo/cert/qa-ca.crt",
+    "referenced by an effective configuration: /etc/idleleo/cert/xray.crt",
+    "referenced by an effective configuration: /etc/idleleo/cert/xray.key",
+    "acme.sh state is preserved: external acme.sh accounts, renewal state, CA material, hooks, and files are retained for manual management",
+    "external acme.sh accounts, renewal state, CA material, hooks, and files are retained for manual management: <redacted-home>/.acme.sh/cert-qa.invalid_ecc"
+  ],
+  "planSha256": "4f69a63abc59d0cb82976b72233ba1ec655617338f62ef8f86a6c8611316d737"
+}

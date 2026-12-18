@@ -56,6 +56,69 @@ func TestRelayConfRejectsInvalidInput(t *testing.T) {
 	}
 }
 
+// TestShareDefaultsToProxyInAPIFirstConfig covers the same api-first layout as
+// the editor: the default selection means "the proxy inbound", so an endpoint at
+// index 0 must not turn a healthy node into "inbound 0 is not VLESS".
+func TestShareDefaultsToProxyInAPIFirstConfig(t *testing.T) {
+	g, err := Generate(Spec{Mode: ModeReality, Transport: TransportRaw, Domain: "www.example.org", Port: 18443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apiInbound := map[string]any{
+		"listen": "127.0.0.1", "port": 10085, "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	root["inbounds"] = append([]any{apiInbound}, asSlice(root["inbounds"])...)
+	root["api"] = map[string]any{"tag": "api", "services": []any{"StatsService"}}
+	info, err := ShareConfig(mustJSON(root), ShareOptions{Host: "www.example.org", PublicPort: 18443})
+	if err != nil {
+		t.Fatalf("sharing an api-first config: %v", err)
+	}
+	if info.UUID == "" || !strings.Contains(info.ShareURI, info.UUID) {
+		t.Fatalf("share link lost the user id: %+v", info)
+	}
+	if info.Port != 18443 {
+		t.Fatalf("share port = %d, want 18443", info.Port)
+	}
+}
+
+// TestShareExplicitInboundZeroStaysLiteral proves an explicit --inbound 0 is not
+// silently redirected to the first VLESS inbound: only the default (flag absent)
+// resolves the proxy inbound in an api-first config.
+func TestShareExplicitInboundZeroStaysLiteral(t *testing.T) {
+	g, err := Generate(Spec{Mode: ModeReality, Transport: TransportRaw, Domain: "www.example.org", Port: 18443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apiInbound := map[string]any{
+		"listen": "127.0.0.1", "port": 10085, "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	root["inbounds"] = append([]any{apiInbound}, asSlice(root["inbounds"])...)
+	root["api"] = map[string]any{"tag": "api", "services": []any{"StatsService"}}
+	raw := mustJSON(root)
+	if _, err := ShareConfig(raw, ShareOptions{
+		InboundIndex: 0, InboundIndexSet: true, Host: "www.example.org", PublicPort: 18443,
+	}); err == nil || !strings.Contains(err.Error(), "inbound 0 is not VLESS") {
+		t.Fatalf("explicit --inbound 0 error = %v, want the literal-index refusal", err)
+	}
+	info, err := ShareConfig(raw, ShareOptions{Host: "www.example.org", PublicPort: 18443})
+	if err != nil {
+		t.Fatalf("default selection must resolve the proxy inbound: %v", err)
+	}
+	if info.Port != 18443 {
+		t.Fatalf("share port = %d, want 18443", info.Port)
+	}
+}
+
 func TestShareRefusesAmbiguousLoopbackNone(t *testing.T) {
 	g, err := Generate(Spec{Mode: ModeTLS, Transport: TransportWS, Domain: "example.com", Port: 10086})
 	if err != nil {
@@ -109,7 +172,7 @@ func TestShareSelectsUserByEmailAndUUID(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, selector := range []string{"second@example.com", second.UUID} {
-		info, err := ShareConfig(cfg, ShareOptions{User: selector})
+		info, err := ShareConfig(cfg, ShareOptions{User: selector, Host: "198.51.100.25"})
 		if err != nil {
 			t.Fatalf("%q: %v", selector, err)
 		}
@@ -117,7 +180,31 @@ func TestShareSelectsUserByEmailAndUUID(t *testing.T) {
 			t.Fatalf("%q selected %s, want %s", selector, info.UUID, second.UUID)
 		}
 	}
-	if _, err := ShareConfig(cfg, ShareOptions{User: "missing@example.com"}); err == nil {
+	if _, err := ShareConfig(cfg, ShareOptions{User: "missing@example.com", Host: "198.51.100.25"}); err == nil {
 		t.Fatal("unknown user must be refused")
+	}
+}
+
+func TestShareRealityRequiresExplicitHost(t *testing.T) {
+	g, err := Generate(Spec{Mode: ModeReality, Domain: "www.example.com", Port: 443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShareConfig(g.Config, ShareOptions{}); err == nil ||
+		!strings.Contains(err.Error(), "--host is required") {
+		t.Fatalf("Reality SNI must not become the connection host: %v", err)
+	}
+	info, err := ShareConfig(g.Config, ShareOptions{Host: "198.51.100.25"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(info.ShareURI, "vless://") || !strings.Contains(info.ShareURI, "@198.51.100.25:443?") {
+		t.Fatalf("connection host not used: %s", info.ShareURI)
+	}
+	if !strings.Contains(info.ShareURI, "sni=www.example.com") {
+		t.Fatalf("SNI lost: %s", info.ShareURI)
+	}
+	if strings.Contains(info.ShareURI, "@www.example.com") {
+		t.Fatalf("camouflage SNI leaked into the dial address: %s", info.ShareURI)
 	}
 }

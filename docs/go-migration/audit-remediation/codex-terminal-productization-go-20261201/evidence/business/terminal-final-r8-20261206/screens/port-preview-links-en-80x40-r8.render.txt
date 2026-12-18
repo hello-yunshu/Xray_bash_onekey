@@ -1,0 +1,40 @@
+Nodes and sharing / Change public entry port
+
+  Node: raw
+  Current port: 443
+  New port: 8443
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

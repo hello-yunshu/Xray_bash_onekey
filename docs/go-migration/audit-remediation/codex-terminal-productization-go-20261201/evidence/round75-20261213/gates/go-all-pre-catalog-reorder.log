@@ -1,0 +1,37 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.029s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.266s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.013s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	1.933s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.307s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	3.419s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.076s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.184s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.215s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	13.810s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.096s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.012s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.215s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.074s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.331s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.042s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.308s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.069s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.027s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.507s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.373s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.212s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.022s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.023s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.094s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	6.918s
+Go catalog validated: 1113 messages
+Go user-message inventory error: not a usable Git worktree at /src; complete Go source discovery failed (git rc=128): fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).

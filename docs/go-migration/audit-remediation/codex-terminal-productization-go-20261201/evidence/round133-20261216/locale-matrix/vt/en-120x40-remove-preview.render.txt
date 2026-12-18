@@ -1,0 +1,40 @@
+  Users / Remove a user…
+
+  User: user02
+  Inbound: Reality · 8443
+
+  After removal is active, this user cannot establish new connections.
+  Other users and shared short IDs remain unchanged.
+  Existing sessions may continue or be interrupted depending on the live connection; immediate disconnection is not
+  promised.
+  Confirming writes the managed config and restarts Xray through the existing transaction.
+
+  1  Confirm removal
+  0  Cancel (default)
+  Confirm action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

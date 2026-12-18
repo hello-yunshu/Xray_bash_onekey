@@ -1,0 +1,74 @@
+{
+  "round": 115,
+  "date": "2026-12-14",
+  "finalProductCommit": "8701de07b",
+  "candidate": "r115f",
+  "candidateSha256": "6b9c5d3af14051e7c6d95e126cab33f88e8b2791aa9bead0e2d653d8139f6f47",
+  "catalogMessages": 1400,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "report": "report-round115-20261214.md",
+  "evidence": "evidence/round115-20261214/",
+  "closedThisRound": [
+    {
+      "id": "nginx-worker-thread-children",
+      "status": "CLOSED",
+      "evidence": "deterministic non-main-thread proc regression RED/GREEN; deploy package, repeated and race tests; r115a full gates; 8701de07b CI"
+    },
+    {
+      "id": "ascii-language-session-and-task-pages",
+      "status": "CLOSED_SCOPED",
+      "evidence": "real 40x24 PTY L -> Chinese -> users; English feedback/task page, no ???, zero writes; independent scoped recheck CLOSED"
+    },
+    {
+      "id": "user-result-raw-state",
+      "status": "CLOSED",
+      "evidence": "primary result uses human state; COMMITTED retained in execution details; detail action 2 and add-share action 1; Go tests"
+    },
+    {
+      "id": "internal-inbound-label",
+      "status": "CLOSED_SCOPED",
+      "evidence": "real add/remove PTY shows Reality · 8443; no VLESS-Reality-in; independent scoped recheck CLOSED"
+    },
+    {
+      "id": "maintenance-update-parent-label",
+      "status": "CLOSED_SCOPED",
+      "evidence": "real PTY parent shows 1 更新; nested page retains status/check/apply; independent scoped recheck CLOSED"
+    },
+    {
+      "id": "stable-dynamic-i18n-batch",
+      "status": "CLOSED_FOR_LISTED_MESSAGES",
+      "evidence": "doctor no-inbound six-language real --deep; three cause mappings; restore duplicate raw line removed; sandbox and rollback warning mappings; catalog 1400"
+    }
+  ],
+  "pty": {
+    "validScreens": "10/10",
+    "structuralValidation": "10/10",
+    "mutationConfirmationsSent": 0,
+    "independentScopedVisual": "4/4 CLOSED",
+    "ownerAcceptance": "NOT_GRANTED",
+    "removePngImageService": "BLOCKED_NOT_GUESSED",
+    "postConfigSha256Unchanged": true,
+    "xrayActiveInContainer": true
+  },
+  "ci": {
+    "commit": "8701de07b",
+    "runs": 8,
+    "workflowCount": 7,
+    "allSuccess": true,
+    "snapshot": "evidence/round115-20261214/ci-8701de07b.json",
+    "historicalFailuresRetained": [
+      "d45025996 parity Nginx worker generation timeout",
+      "3c05547d9 catalog stale /proc/stat literal after helper refactor",
+      "440bbeb1b Test Install cancelled by superseded push"
+    ]
+  },
+  "notProven": [
+    "users unselected S/C/U/R inline feedback and unified result-shell ?/L/back behavior",
+    "Chinese orphan wrapping and consistent breadcrumbs/density",
+    "six languages x all 18 screens and all result states, result 40x24 matrix",
+    "component preflight and full port cause/detail localization; all remaining dynamic doctor/update/backup messages",
+    "real client import/QR/data plane, multi-inbound sharing, Nginx/TLS partial",
+    "secondary/all topologies/migration/restore/session timing/native RTL/Windows/mobile",
+    "online Actions translation, D2/OPS and formal release requalification"
+  ]
+}

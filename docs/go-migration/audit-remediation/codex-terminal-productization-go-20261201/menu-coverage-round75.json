@@ -1,0 +1,23 @@
+{
+  "round": 75,
+  "date": "2026-12-13",
+  "productCommit": "83d4872bfbab53d066688af67c6fe17142709ccd",
+  "catalogMessages": 1113,
+  "updates": [
+    {
+      "area": "balance result warnings",
+      "status": "SIX_LANG_RESULT_RENDER_TEST_PASS",
+      "evidence": "evidence/round75-20261213/gates/final-targeted.log",
+      "proven": "no-probe and reload-skipped warnings render from six-language catalogs; raw English known warnings absent; unknown diagnostic preserved",
+      "machineContract": "CLI/JSON warning strings unchanged; translation only in menu presentation"
+    },
+    {
+      "area": "real PTY recapture",
+      "status": "HARNESS_DID_NOT_REACH_ADD_NOT_A_PRODUCT_RESULT",
+      "evidence": "evidence/round75-20261213/pty/harness-did-not-reach-add.*.pty.log",
+      "notProven": "No new real balance add result PTY was captured in round75; Round72 real menu remove/readd evidence remains the business-flow evidence"
+    }
+  ],
+  "remainingI18n": "Other dynamic doctor/service/stats/ops messages and online Actions generation remain open; two new entries are unreviewed",
+  "overallGoal": "NO_GO_OPEN"
+}

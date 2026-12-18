@@ -1,0 +1,67 @@
+[2J[H[1;36m  Idleleo · Xray Manager  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0md
+[2J[H[1;36m  Health diagnostics / Run and diagnostics[0m
+
+[33m  Attention needed: warnings or stale state[0m
+[2m  Pass 8 · warn 2 · fail 0 · unknown 0 · skipped 2[0m
+[2m  Evidence level: files and service state[0m
+[1m  Needs attention[0m
+[33m  WARN · backup · no backup is available[0m
+[33m  WARN · geo data · geo assets are missing[0m
+[33m  Next: Use Create backup below; the existing confirmation and backup[0m
+[33m  transaction apply.[0m
+
+  [36m1[0m  View all checks
+  [36m2[0m  Run again
+  [36mB[0m  Create backup…
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  All checks / Run and diagnostics[0m
+
+[32;1m  PASS · managed directories · managed directories are present [layout][0m
+[32;1m  PASS · manager metadata · manager metadata is readable [metadata][0m
+[32;1m  PASS · Xray configuration · xray accepted the runtime config [validator][0m
+[32;1m  PASS · config and key permissions · config and key permissions are[0m
+[32;1m  restrictive [permissions][0m
+[32;1m  PASS · service-account read access · service account can read the committed[0m
+[32;1m  config [service-access][0m
+[2m  NOT RUN · certificate · no managed certificate to check [certificate][0m
+[2m  NOT RUN · Nginx · managed nginx is not installed [nginx][0m
+[32;1m  PASS · service units · owned units are active [services][0m
+[33m  WARN · backup · no backup is available [backup][0m
+[2m  Suggestion: run idleleo backup create[0m
+[32;1m  PASS · disk space · enough free disk space [disk][0m
+[2m  Detail: 3396 MiB[0m
+[32;1m  PASS · update lock · no update lock is held [lock][0m
+[33m  WARN · geo data · geo assets are missing [geodata][0m
+[2m  Detail: [geoip.dat geosite.dat][0m
+[2m  Suggestion: inspect the detail; this check never writes[0m
+[2m  Limit: certificate chain, SAN matching and expiry are read from the managed[0m
+[2m  PEM; no public CA trust store is consulted[0m
+[2m  Limit: an external origin, DNS and cloud security groups are outside this[0m
+[2m  process; only what this host can reach is tested[0m
+[2m  Limit: a TCP connect or TLS handshake through a Reality inbound is not a[0m
+[2m  user session; only --client-probe proves one[0m
+[2m  Limit: a TLS listener probe proves the tunnel, not the public certificate[0m
+[2m  chain[0m
+[2m  Limit: a relay node has no Xray inbound or user credential; its[0m
+[2m  --client-probe is a real HTTP request through the Nginx stream and proves[0m
+[2m  forwarding, not a VLESS session[0m
+[2m  Evidence level: files and service state[0m
+[1m  Choose an action › [0m

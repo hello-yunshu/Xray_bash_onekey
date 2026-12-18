@@ -37,6 +37,22 @@ CANONICAL_ROOTS = {
     "systemd": "systemd",
     "assets": "assets",
 }
+# Native bootstrap helpers ship inside the same immutable Agent release as the
+# bundle.  The triple is the target ABI, not the host arch name: the pin maps
+# uname to exactly one of these and refuses everything else.
+NATIVE_TRIPLES = (
+    "x86_64-linux-musl",
+    "aarch64-linux-musl",
+    "arm-linux-musleabihf",
+)
+NATIVE_HELPER_REL = "native/zig/{triple}/bin/rill-xray-agent-install"
+NATIVE_HELPER_ASSET = "rill-xray-agent-install-{triple}"
+PIN_SCHEMA_VERSION = 2
+LEGACY_PIN_SCHEMA_VERSION = 1
+# The first Xray release whose Rill payload requires a native bootstrap helper.
+# Older versions keep the documented legacy extraction path.
+NATIVE_HELPER_MIN_VERSION = (3, 3, 7)
+
 
 
 def run(*argv: str, cwd: Path) -> None:
@@ -108,19 +124,94 @@ def canonical_identity(rill_repo: Path) -> str:
     return digest
 
 
-def pinned_canonical_digest(xray: Path) -> str | None:
-    pin = xray / PIN_FILE
-    if pin.is_file():
-        try:
-            value = json.loads(pin.read_text()).get("canonicalDigest")
-        except (OSError, json.JSONDecodeError, AttributeError):
-            raise SystemExit(f"invalid canonical pin: {pin}")
-        if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
-            raise SystemExit(f"invalid canonical digest in pin: {pin}")
-        return value
+def canonical_native_helpers(rill_repo: Path) -> dict[str, dict[str, str]] | None:
+    """Export the pinned helper map from the verified canonical manifest.
 
-    # Transition fallback for the pre-pin-file main revision. Once the
-    # migration PR lands, automated sync never writes workflow files.
+    The manifest is the single source of truth for the payload bytes; the pin
+    must never be hand-edited.  A manifest that carries no helper entries at all
+    describes the legacy payload and keeps Pin v1; a partial map is always a
+    rejection, because it would let a host install a helper that does not belong
+    to the bundle.
+    """
+    manifest = _canonical_manifest(rill_repo)
+    files = manifest["files"]
+    present = [triple for triple in NATIVE_TRIPLES
+               if NATIVE_HELPER_REL.format(triple=triple) in files]
+    if not present:
+        return None
+    if len(present) != len(NATIVE_TRIPLES):
+        raise SystemExit(
+            "canonical manifest has a partial native helper map: " + ", ".join(present)
+        )
+    helpers: dict[str, dict[str, str]] = {}
+    for triple in NATIVE_TRIPLES:
+        rel = NATIVE_HELPER_REL.format(triple=triple)
+        digest = files.get(rel)
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise SystemExit(f"canonical manifest lacks a native helper digest: {rel}")
+        helpers[triple] = {
+            "asset": NATIVE_HELPER_ASSET.format(triple=triple),
+            "sha256": digest,
+        }
+    return helpers
+
+
+def validate_pin(pin: object, source: Path) -> dict:
+    """Strictly validate a Canonical Pin (v1 legacy or v2 with helpers)."""
+    if not isinstance(pin, dict):
+        raise SystemExit(f"invalid canonical pin: {source}")
+    schema = pin.get("schemaVersion")
+    commit = pin.get("canonicalCommit")
+    digest = pin.get("canonicalDigest")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise SystemExit(f"invalid canonical commit in pin: {source}")
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        raise SystemExit(f"invalid canonical digest in pin: {source}")
+    if schema == LEGACY_PIN_SCHEMA_VERSION:
+        # v1 is only valid for an already pinned historical payload: it can
+        # never describe a helper-carrying release.
+        return {"schemaVersion": 1, "canonicalCommit": commit, "canonicalDigest": digest}
+    if schema != PIN_SCHEMA_VERSION:
+        raise SystemExit(f"unknown canonical pin schemaVersion in {source}: {schema!r}")
+    helpers = pin.get("nativeHelpers")
+    if not isinstance(helpers, dict) or set(helpers) != set(NATIVE_TRIPLES):
+        raise SystemExit(f"canonical pin nativeHelpers must cover exactly {list(NATIVE_TRIPLES)}: {source}")
+    validated: dict[str, dict[str, str]] = {}
+    for triple, entry in helpers.items():
+        if not isinstance(entry, dict):
+            raise SystemExit(f"invalid canonical pin helper entry ({triple}): {source}")
+        asset = entry.get("asset")
+        sha = entry.get("sha256")
+        if asset != NATIVE_HELPER_ASSET.format(triple=triple):
+            raise SystemExit(f"canonical pin helper asset mismatch ({triple}): {source}")
+        if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
+            raise SystemExit(f"invalid canonical pin helper digest ({triple}): {source}")
+        validated[triple] = {"asset": asset, "sha256": sha}
+    return {
+        "schemaVersion": 2,
+        "canonicalCommit": commit,
+        "canonicalDigest": digest,
+        "bundleSha256": pin.get("bundleSha256"),
+        "nativeHelpers": validated,
+    }
+
+
+def read_pin(xray: Path) -> dict | None:
+    path = xray / PIN_FILE
+    if not path.is_file():
+        return None
+    try:
+        raw = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"invalid canonical pin: {path}: {exc}") from exc
+    return validate_pin(raw, path)
+
+
+def pinned_canonical_digest(xray: Path) -> str | None:
+    pin = read_pin(xray)
+    if pin is not None:
+        return pin["canonicalDigest"]
+    # Transition fallback for the pre-pin-file main revision.
     text = (xray / ".github/workflows/rill-xray-agent.yml").read_text()
     match = PIN_DIGEST_RE.search(text)
     return match.group(0).split(":", 1)[1].strip() if match else None
@@ -199,16 +290,28 @@ def canonical_drift(xray: Path, rill: Path) -> tuple[list[Path], list[Path]]:
 
 def check_rill_drift(xray: Path, rill: Path, github_output: Path) -> None:
     current = canonical_identity(rill)
-    pinned = pinned_canonical_digest(xray)
+    pin = read_pin(xray)
+    pinned = pin["canonicalDigest"] if pin else pinned_canonical_digest(xray)
     changed = pinned is None or current != pinned
+    helper_drift = False
+    if pin is not None and pin["schemaVersion"] == PIN_SCHEMA_VERSION:
+        # The digest can match while the distributed helper identity does not
+        # (hand-edited pin, partial map).  Never report NO_CHANGE for that.
+        if pin["nativeHelpers"] != canonical_native_helpers(rill):
+            helper_drift = True
+            changed = True
     print(f"pinned canonical digest: {pinned or '<missing>'}")
     print(f"current canonical digest: {current}")
+    if helper_drift:
+        print("native helper identity drift")
     print("DRIFT" if changed else "NO_CHANGE")
     github_output.parent.mkdir(parents=True, exist_ok=True)
     with github_output.open("a") as handle:
         handle.write(f"changed={'true' if changed else 'false'}\n")
         handle.write(f"current_canonical_digest={current}\n")
         handle.write(f"pinned_canonical_digest={pinned or 'missing'}\n")
+        if pin is not None:
+            handle.write(f"pin_schema={pin['schemaVersion']}\n")
 
 
 def stage_rill(xray: Path, rill: Path) -> None:
@@ -232,6 +335,32 @@ def sync_rill(xray: Path, rill: Path) -> None:
     run(sys.executable, "scripts/verify_package_sums.py", cwd=rill)
 
 
+def _pin_document(commit: str, digest: str, manifest: dict, rill: Path) -> dict:
+    """Build the Canonical Pin from the verified manifest.
+
+    A helper-carrying payload gets Pin v2 with the full helper map; a legacy
+    payload without helper entries keeps the documented v1 shape so existing
+    consumers stay readable.
+    """
+    helpers = canonical_native_helpers(rill)
+    if helpers is None:
+        return {
+            "schemaVersion": LEGACY_PIN_SCHEMA_VERSION,
+            "canonicalCommit": commit,
+            "canonicalDigest": digest,
+        }
+    bundle_sha = manifest.get("bundleSha256")
+    if not isinstance(bundle_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", bundle_sha):
+        raise SystemExit("canonical manifest lacks a bundle digest")
+    return {
+        "schemaVersion": PIN_SCHEMA_VERSION,
+        "canonicalCommit": commit,
+        "canonicalDigest": digest,
+        "bundleSha256": bundle_sha,
+        "nativeHelpers": helpers,
+    }
+
+
 def apply_rill(xray: Path, rill: Path, commit: str, digest: str | None = None) -> None:
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise SystemExit("canonical commit must be a full 40-character SHA")
@@ -240,20 +369,35 @@ def apply_rill(xray: Path, rill: Path, commit: str, digest: str | None = None) -
     expected = {target for _source, target in owned}
     for stale in _canonical_stale_candidates(xray):
         if stale.relative_to(xray) not in expected:
-            stale.unlink()
+            # A tracked canonical file that the new manifest no longer owns is
+            # already absent from the worktree on a second apply; deletion must
+            # stay idempotent instead of raising FileNotFoundError.
+            stale.unlink(missing_ok=True)
     for source, target in owned:
         copy_file(source, xray / target)
+    # Deleting owned files can leave empty owned directories behind (the
+    # removed Python payload is the main case).  Prune them inside the owned
+    # roots only, deepest first, and never follow symlinks.
+    for root in sorted(CANONICAL_ROOTS.values()):
+        base = xray / root
+        if not base.is_dir() or base.is_symlink():
+            continue
+        for path in sorted(base.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+            if path.is_dir() and not path.is_symlink():
+                try:
+                    next(path.iterdir())
+                except StopIteration:
+                    path.rmdir()
+                except OSError:
+                    continue
 
     digest = digest or canonical_identity(rill)
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise SystemExit("canonical digest must be a full 64-character SHA-256")
     pin = xray / PIN_FILE
     pin.parent.mkdir(parents=True, exist_ok=True)
-    pin.write_text(json.dumps({
-        "canonicalCommit": commit,
-        "canonicalDigest": digest,
-        "schemaVersion": 1,
-    }, indent=2, sort_keys=True) + "\n")
+    manifest = _canonical_manifest(rill)
+    pin.write_text(json.dumps(_pin_document(commit, digest, manifest, rill), indent=2, sort_keys=True) + "\n")
 
     run(
         sys.executable,
@@ -262,6 +406,11 @@ def apply_rill(xray: Path, rill: Path, commit: str, digest: str | None = None) -
         str(integration / "CANONICAL_MANIFEST.json"),
         cwd=xray,
     )
+    # Re-read the pin through the strict reader: a generated pin that its own
+    # consumers would reject must fail the sync immediately.
+    written = read_pin(xray)
+    if written is None or written["canonicalCommit"] != commit or written["canonicalDigest"] != digest:
+        raise SystemExit("generated canonical pin does not round-trip")
 
 
 def version_tuple(value: str) -> tuple[int, int, int]:

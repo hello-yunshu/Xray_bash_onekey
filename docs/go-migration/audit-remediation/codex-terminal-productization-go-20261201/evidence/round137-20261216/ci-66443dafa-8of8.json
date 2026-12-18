@@ -1,0 +1,74 @@
+{
+  "head": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 49720778389,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Go CLI catalog",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720778404,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720778326,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Privacy Guard",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720778328,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720778319,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Go parity stage gate",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720778340,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Test Install",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720778406,
+      "event": "pull_request",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Go production parity release qualification",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49720750811,
+      "event": "push",
+      "headSha": "66443dafa00d0bd25ee51ad8766a95f0f87c7f6f",
+      "name": "Privacy Guard",
+      "status": "completed"
+    }
+  ],
+  "visibleCounts": {
+    "total": 8,
+    "success": 8
+  },
+  "note": "Evidence HEAD 66443dafa 8/8 success. Product commit 2a9d262fe had 6 success and Test Install/release-gate cancelled by later push; not claimed standalone 8/8. CI does not close owner design, full D2 or Goal."
+}

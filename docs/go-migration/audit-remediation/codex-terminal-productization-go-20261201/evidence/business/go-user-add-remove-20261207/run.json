@@ -1,0 +1,28 @@
+{
+  "capturedAtUTC": "2026-12-06T21:59:44Z",
+  "sourceCommit": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
+  "candidateSha256": "cced1ee3eae47e0ac3b74c56a3e6c33e0806384d86d5cf329db89cb19129f150",
+  "buildImageId": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "runtimeImageId": "sha256:70003ed0a18a734ac6732b7fc8a2fa14aa8aabeddf317fd198f9a692338a5c05",
+  "runtimeImageRef": "sha256:70003ed0a18a734ac6732b7fc8a2fa14aa8aabeddf317fd198f9a692338a5c05",
+  "runtimePortBindings": {},
+  "network": "bridge; no host port bindings",
+  "initialUserCount": 2,
+  "finalUserCount": 2,
+  "xrayVersion": "26.11.9",
+  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "addClient": {
+    "curlExit": 0,
+    "httpStatus": "301",
+    "responseBytes": 167
+  },
+  "removeSameCredential": {
+    "curlExit": 52,
+    "httpStatus": "000",
+    "responseBytes": 0
+  },
+  "removedUserAbsentFromConfig": true,
+  "xrayServiceAfterRemoval": "active",
+  "pass": true,
+  "scope": "Go user menu transaction and Reality client add/remove data plane in a disposable Ubuntu Docker runtime; does not close other Goal items."
+}

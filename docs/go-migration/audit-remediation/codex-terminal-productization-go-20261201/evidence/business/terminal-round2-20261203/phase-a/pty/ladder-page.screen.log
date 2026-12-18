@@ -1,0 +1,39 @@
+[2J[H[1;36mIdleleo / Legacy install[0m
+
+[48;5;58;93m  ! Detected a Bash-managed installation                                    [0m
+[48;5;238;37m  Existing services are not modified. Migration checks and backs up first.  [0m
+[48;5;238;37m  Bash 3.3.6                                                                [0m
+
+[2m────────────────────────────────────────────────────────────────────────[0m
+[36mM[0m  Review migration plan
+[36mB[0m  Create pre-migration backup
+[36mD[0m  Check existing services
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0mm
+[2J[H[1;36mMigration & repair / Legacy migration[0m
+
+[48;5;238;37m  Migration state: no plan staged  [0m
+[36m1[0m  Check and stage the migration…
+[2m2  Validate the staged candidate  [Not applicable][0m
+[2m3  Activate the migration…  [Not applicable][0m
+[2m4  Roll back to the legacy entry…  [Not applicable][0m
+[36m5[0m  View migration state
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+
+[48;5;236;1;97m  Choose an action  [0m
+0
+[2J[H[1;36mIdleleo / Legacy install[0m
+
+[48;5;58;93m  ! Detected a Bash-managed installation                                    [0m
+[48;5;238;37m  Existing services are not modified. Migration checks and backs up first.  [0m
+[48;5;238;37m  Bash 3.3.6                                                                [0m
+
+[2m────────────────────────────────────────────────────────────────────────[0m
+[36mM[0m  Review migration plan
+[36mB[0m  Create pre-migration backup
+[36mD[0m  Check existing services
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0

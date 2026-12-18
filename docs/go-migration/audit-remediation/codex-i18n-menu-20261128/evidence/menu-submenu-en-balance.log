@@ -1,0 +1,53 @@
+# sanitized PTY transcript; locale=en; width=80; TERM=dumb; NO_COLOR=1
+3
+5
+1
+0
+0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › Menu › Network and security
+1 View Guard policy
+2 View firewall status
+3 View TCP tuning status
+4 View Fail2ban status
+5 View backend list
+0  Back    ?  Help    L  Change language
+Choose an action › Choose a backend:
+1  Reality backend
+2  WebSocket backend
+3  gRPC backend
+4  HTTP transport backend
+0  Back
+
+not installed: manager metadata is missing; read-only commands create no files
+The command ended with exit code 3.
+
+Menu › Network and security
+1 View Guard policy
+2 View firewall status
+3 View TCP tuning status
+4 View Fail2ban status
+5 View backend list
+0  Back    ?  Help    L  Change language
+Choose an action › Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 

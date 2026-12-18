@@ -1,0 +1,19 @@
+{
+  "entry": {
+    "id": "1796151736202040483-1244",
+    "state": "COMMITTED",
+    "target": "/etc/idleleo/conf/xray/config.json",
+    "servicePath": "systemd:xray",
+    "oldSha256": "95472c7b2a17d363583145d8f6b98063f291a8fd904b29d949f13a1de32f0902",
+    "newSha256": "3abc300d1221909c4abe9c83d78acb45cc55c2ed60fdd6029b27f7504446c931",
+    "startedAt": "2026-12-01T19:02:16Z",
+    "updatedAt": "2026-12-01T19:02:16Z"
+  },
+  "user": {
+    "index": 2,
+    "uuid": "6e61d727-81a2-4c70-a258-876e20dd6c32",
+    "email": "dave",
+    "level": 0,
+    "primary": false
+  }
+}

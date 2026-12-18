@@ -1,0 +1,30 @@
+Edit transport and domain… / Transport
+
+  Transport: raw
+  The change goes through the shared transaction: the candidate configuration is validated,
+  managed services restart, and a failure rolls back to the previous files.
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  New transport (ws, grpc, xhttp, raw; 0 cancels)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

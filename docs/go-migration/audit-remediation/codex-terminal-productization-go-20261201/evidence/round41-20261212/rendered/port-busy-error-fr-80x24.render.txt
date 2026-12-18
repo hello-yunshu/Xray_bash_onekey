@@ -1,0 +1,24 @@
+  Nœuds et partage / Modifier le port d’entrée public
+
+  × Le changement n'a pas abouti
+  Raison : Le port 18443 est déjà utilisé ; choisissez un autre port.
+  Port d’entrée public : 8443
+  Aucune modification validée ; le port précédent reste actif.
+  Choisissez un autre port public puis réessayez.
+
+  1  Choisir un autre port
+  2  Voir les détails de diagnostic
+
+  0  Retour à la gestion du nœud   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+

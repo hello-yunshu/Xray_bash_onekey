@@ -1,0 +1,9 @@
+capturedAt=2026-12-12T01:23:13Z
+container=idleleo-r43-partial
+configSHA256=6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb
+xray=active
+listeners:
+LISTEN 0      4096       127.0.0.1:18128      0.0.0.0:*    users:(("xray",pid=5334,fd=3))
+users:
+"email": "me@hey.run"
+candidateSHA256=2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2

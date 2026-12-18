@@ -1,0 +1,125 @@
+{
+  "certificate": {
+    "bashPresent": true,
+    "goNotExpired": true,
+    "goPresent": true,
+    "goState": "not-due"
+  },
+  "goStatus": {
+    "preflightRc": 0,
+    "rc": 0,
+    "report": {
+      "certificate": {
+        "certificateFile": "/etc/idleleo/cert/xray.crt",
+        "due": false,
+        "elapsedDays": 0,
+        "expired": false,
+        "keyFile": "/etc/idleleo/cert/xray.key",
+        "notAfter": "2036-11-25T19:07:44Z",
+        "notBefore": "2026-11-28T19:07:44Z",
+        "reason": "next renewal at 2036-10-26T19:07:44Z (expires in 87600h0m0s)",
+        "remainingDays": 3649,
+        "renewAt": "2036-10-26T19:07:44Z",
+        "renewBefore": "720h0m0s"
+      },
+      "keyPresent": true,
+      "renewal": {
+        "alert": false,
+        "configured": false,
+        "jobEnabled": false,
+        "timer": "not-installed"
+      }
+    }
+  },
+  "id": "OPS-16",
+  "interactiveMenuChecks": {
+    "bashStatusValiditySchedulerObserved": true,
+    "certificateFactsMatch": true,
+    "goReadPreservedCertificateAndKey": true,
+    "goStatusAndRenewalPreflightSucceeded": true,
+    "goStatusValiditySchedulerAndScheduleObserved": true,
+    "schedulerAbsenceMatches": true,
+    "sixLocaleWidths18of18": true
+  },
+  "opsRc": {
+    "bash": 0,
+    "go": 0
+  },
+  "reasons": [
+    "Bash and Go independently rendered certificate status, validity, and scheduler state from their respective menus",
+    "bash rc=0",
+    "go cert status rc=0",
+    "go menu rc=0",
+    "go renewal preflight rc=0",
+    "bash certificate present=True",
+    "go certificate present=True notExpired=True state=not-due",
+    "certificate facts match=True",
+    "Go status preserved certificate/key hashes=True",
+    "interactive checks={\"bashStatusValiditySchedulerObserved\": true, \"certificateFactsMatch\": true, \"goReadPreservedCertificateAndKey\": true, \"goStatusAndRenewalPreflightSucceeded\": true, \"goStatusValiditySchedulerAndScheduleObserved\": true, \"schedulerAbsenceMatches\": true, \"sixLocaleWidths18of18\": true}"
+  ],
+  "run": {
+    "bashScriptSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+    "binarySha256": "4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957",
+    "dependencies": [
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/l4.sh",
+        "sha256": "5998653d99ae1228e3c6135791732ffcdf6944f97c416a73ee5009082ac59327",
+        "source": "tests/e2e-diff/collect/l4.sh"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/client_config.py",
+        "sha256": "f973eea05ed61d8e7de06d14597f58b97c0b650d45a88e0d8179d75fdb9d22ef",
+        "source": "tests/e2e-diff/collect/client_config.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/build_ledger.py",
+        "sha256": "37bf0f8d8c6576951f40780f6539afe899c02252e2ab0b7a43394e829a5ff226",
+        "source": "tests/e2e-diff/collect/build_ledger.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/prepare_ops17a_shell_release.py",
+        "sha256": "310812e6bd78aab2fb55962313c80fbcf976b4580a6fbefcddbb2d1735841238",
+        "source": "tests/e2e-diff/collect/prepare_ops17a_shell_release.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/run_ops17a_go_update.sh",
+        "sha256": "f4d5f4184a018143ed227e8e2b2fdd8ef4d4459816866d5ce6beed94e5a3588a",
+        "source": "tests/e2e-diff/collect/run_ops17a_go_update.sh"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/summarize_ops17a.py",
+        "sha256": "0018aee26294d0153f6fb4274850bd9b2bb8e12aaf5708b2c626fd1538523a2f",
+        "source": "tests/e2e-diff/collect/summarize_ops17a.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/drivers/bash_ops.exp",
+        "sha256": "79476b0063d29502af00f8edf9586c506585472dbf6230c7633293c520d45dbc",
+        "source": "tests/e2e-diff/drivers/bash_ops.exp"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/drivers/go_ops_menu.exp",
+        "sha256": "e01515d27f1bb0df8f7b9a8dc05f42f34e67e3c13b90a495dc702181584a5f3c",
+        "source": "tests/e2e-diff/drivers/go_ops_menu.exp"
+      },
+      {
+        "path": "build/dependencies/tests/go-parity/lib/docker_common.sh",
+        "sha256": "dfa72c1df64346719eee07e4e643ce4f951de1084323800c2b9ee4b72a20f340",
+        "source": "tests/go-parity/lib/docker_common.sh"
+      }
+    ],
+    "driverSha": "484484b8c936fad483e388eee31b169ec61d1c732de38b1a8f7b20892daa7994",
+    "finishedAt": "2026-11-28T19:08:22Z",
+    "fixedBy": null,
+    "fixedByKind": null,
+    "image": "sha256:d76d7ac569e35ac5995ae53851b24a3eabd5a1ac7a402b59a010239c4666605a",
+    "layer": "L0-L4 docker matrix",
+    "manifestPath": "build-manifest.json",
+    "manifestSha256": "ae2b6e83909dbfe1839d7db5db5f7ad3014c2201aa69d915f2b48ff553ab96f8",
+    "platform": "linux/arm64",
+    "productCodeSha": "2c61e8daadc048d97ddd8a830b13a02abd609570",
+    "runId": "ops16historic-2c61e8da",
+    "startedAt": "2026-11-28T19:07:37Z",
+    "supersedes": null
+  },
+  "verdict": "PASS"
+}

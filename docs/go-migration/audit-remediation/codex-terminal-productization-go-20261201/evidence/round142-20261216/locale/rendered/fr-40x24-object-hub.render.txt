@@ -1,0 +1,24 @@
+  Objets de blocage / Guard et blocage
+
+  Modifiez les listes enregistrées.
+  Revenez et choisissez Appliquer pour
+  modifier Xray.
+  Pays/régions · 0 entrées
+  Domaines personnalisés · Désactivé ·
+  0 entrées
+  Adresses IP personnalisées ·
+  Désactivé · 0 entrées
+
+  C  Pays/régions
+  D  Domaines personnalisés
+  I  Adresses IP personnalisées
+
+  0  Retour
+
+  Choisissez une action ›
+
+
+
+
+
+

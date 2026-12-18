@@ -1,0 +1,40 @@
+  Idleleo / Xray 0.2.0-phase04
+
+  ● Xray actif · ● Nginx actif
+  TLS + ws · Port public 8443
+  Utilisateurs 1 · Cert. 0 j
+
+  Le certificat arrive à échéance ou a
+  expiré. Vérifiez le renouvellement.
+  4  Certificats
+
+  1  Nœuds et partage
+  2  Utilisateurs
+  3  Réseau et sécurité
+  4  Certificats
+  5  Exécution et diagnostic
+  6  Maintenance et mises à jour
+  7  Paramètres
+
+  0  Quitter   ·   ?  Aide
+  L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

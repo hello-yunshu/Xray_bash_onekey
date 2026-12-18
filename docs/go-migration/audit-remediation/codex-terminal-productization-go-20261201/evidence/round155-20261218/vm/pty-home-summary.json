@@ -1,0 +1,26 @@
+{
+  "zh": {
+    "menu": true,
+    "head": "Idleleo · Xray 管理器 0.2.0-phase04 ● Xray 运行中 ● Nginx 运行中 TLS + ws 端口 443 用户 1 证书 1 天 证书即将到期或已过期，请检查续期。 4 证书管理 1 节点与分享 2 用户管理 3 网络与安全 4 证书管理 5 运行与诊断 6 维"
+  },
+  "en": {
+    "menu": true,
+    "head": "Idleleo · Xray Manager 0.2.0-phase04 ● Xray active ● Nginx active TLS + ws Public port 443 Users 1 Cert 1 day The certificate is due or expired. Check"
+  },
+  "fr": {
+    "menu": true,
+    "head": "Idleleo · Gestionnaire Xray 0.2.0-phase04 ● Xray actif ● Nginx actif TLS + ws Port public 443 Utilisateurs 1 Cert. 1 j Le certificat arrive à échéance"
+  },
+  "fa": {
+    "menu": true,
+    "head": "Idleleo · مدیر Xray 0.2.0-phase04 ● سرویس Xray فعال ● سرویس Nginx فعال TLS + ws درگاه عمومی 443 کاربران 1 گواهی 1 روز گواهی نزدیک به انقضا یا منقضی شد"
+  },
+  "ru": {
+    "menu": true,
+    "head": "Idleleo · Менеджер Xray 0.2.0-phase04 ● Xray работает ● Nginx работает TLS + ws Порт 443 Пользователи 1 Серт. 1 дн. Срок сертификата истекает или истё"
+  },
+  "ko": {
+    "menu": true,
+    "head": "Idleleo · Xray 관리자 0.2.0-phase04 ● Xray 실행 중 ● Nginx 실행 중 TLS + ws 공용 포트 443 사용자 1 인증서 1일 인증서가 곧 만료되거나 이미 만료되었습니다. 갱신을 확인하세요. 4 인증서 관리 1 노드 및 공유 2 사용자"
+  }
+}

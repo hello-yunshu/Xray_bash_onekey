@@ -1,0 +1,62 @@
+{
+  "runId": 46154488285,
+  "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46154488285",
+  "workflow": "Go CLI catalog",
+  "headSha": "7f1c6e0d042cd151ce0579c42e80daf9d0963365",
+  "startedAtUtc": "2026-11-28T14:24:19Z",
+  "completedAtUtc": "2026-11-28T14:36:43Z",
+  "jobs": {
+    "verify": "success",
+    "generate-review-artifact": "success"
+  },
+  "artifact": {
+    "id": 15266933451,
+    "name": "go-i18n-review-candidate",
+    "bytes": 77523
+  },
+  "candidateCatalogSha256": "2e99cfebe3e81b7e2473f3e857071bddc6d5f0148db725647774b2317f981c39",
+  "messageCount": 135,
+  "localeCoverage": {
+    "zh": 135,
+    "en": 135,
+    "fr": 135,
+    "fa": 135,
+    "ru": 135,
+    "ko": 135
+  },
+  "changedTranslationsComparedToHead7f1c6e0d": {
+    "zh": 81,
+    "en": 0,
+    "fr": 87,
+    "fa": 108,
+    "ru": 99,
+    "ko": 86
+  },
+  "reviewStatusCounts": {
+    "unreviewed": 135
+  },
+  "cacheFiles": {
+    "cache_fa.json": {
+      "sha256": "3f1c8c634f8405994db471548851d5cd48e052152a2cab5d23da28c580112b86",
+      "bytes": 21648
+    },
+    "cache_fr.json": {
+      "sha256": "d2b59105c094160fce0e0ffebd786c190f77e535e237a8ea3e32fd69504adad0",
+      "bytes": 19423
+    },
+    "cache_ko.json": {
+      "sha256": "a976fe7e8247f43c1574e4a7da80847b89eedd9bb3dfa88e1927044d787f256a",
+      "bytes": 18622
+    },
+    "cache_ru.json": {
+      "sha256": "aceb3c9a4e384d1af705c67519b09be01b1b1d8c5f496b4ef56433efbe84631f",
+      "bytes": 23007
+    },
+    "cache_zh.json": {
+      "sha256": "5cb5810b812caf5fb3cde2c09a363d6c2722a050bcca9e89ff028b4b88714034",
+      "bytes": 16964
+    }
+  },
+  "reviewFinding": "No generated values were promoted. Targeted sample found command identifiers translated as prose (including help and menu labels); keep the candidate as unreviewed evidence pending human review. This does not satisfy OPS-30 or native-language sign-off.",
+  "followUp": "After this run, help was updated locally to enumerate metadata import|export; the workflow candidate predates that source-text fix."
+}

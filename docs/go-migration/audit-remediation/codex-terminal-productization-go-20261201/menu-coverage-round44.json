@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "round": 44,
+  "date": "2026-12-12",
+  "candidateCommit": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "topology": "independent disposable container; mode=none, transport=ws, loopback listener",
+  "overall": "CONTRACT_RESULT_PARTIAL_CORE_ZH_EN_80X24_REAL_COMMITTED_UNVERIFIED; FULL_MATRIX_AND_18_SIGNOFF_OPEN",
+  "screens": [
+    {
+      "contractId": "result-partial",
+      "status": "CORE_EVIDENCE_ZH_EN_80X24_NOT_FULL_SIGNOFF",
+      "transactions": [
+        {"lang": "en", "route": "1 → 4 → 18086 → 1", "before": 10086, "after": 18086, "committed": true},
+        {"lang": "zh", "route": "1 → 4 → 18087 → 1", "before": 18086, "after": 18087, "committed": true}
+      ],
+      "evidence": [
+        "screenshots/port-partial-result-en-80x24.png",
+        "screenshots/port-partial-result-zh-80x24.png"
+      ],
+      "semantics": {
+        "configValidated": true,
+        "xrayActive": true,
+        "clientVerified": false,
+        "probeVerdict": "NOT_REPORTED_NOT_RUN",
+        "claimOfTimeout": false,
+        "claimOfBusinessSuccess": false
+      },
+      "gap": "Other locales/sizes and owner signoff; no Reality timeout-but-committed sample."
+    }
+  ],
+  "remaining": [
+    "full result-partial/result-error six-language and 40/120-column matrix",
+    "actual deleted-user disconnect proof",
+    "Nginx/TLS, relay/balance, DNS/domain, other transports and backup/restore",
+    "home states, maintenance, online translations and final 18-screen audit"
+  ]
+}

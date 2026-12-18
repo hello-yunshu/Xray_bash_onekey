@@ -1,0 +1,15 @@
+{
+  "path": "/etc/idleleo/conf/xray/config.json",
+  "sha256": "c6f0f3b66ed67503a73c2f63add570c626df2e4209a282a19477690a9d0b0714",
+  "authority": "127.0.0.1",
+  "inbounds": [
+    {
+      "index": 0,
+      "tag": "socks",
+      "protocol": "socks",
+      "listen": "127.0.0.1",
+      "port": "10808"
+    }
+  ],
+  "warnings": []
+}
