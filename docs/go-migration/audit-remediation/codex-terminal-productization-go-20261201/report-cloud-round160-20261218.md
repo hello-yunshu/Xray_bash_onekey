@@ -1,7 +1,8 @@
 # Round160：缺陷修复闭环（EMULATED_SYSTEMD_HOST）
 
 - 日期：2026-12-18
-- 产品代码：`868e98d9c`（最终 HEAD；本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`）
+- 产品代码：`06cde6012`（第二轮审计 7 项收口后的 HEAD）；VM 复验树为 `868e98d9c`
+  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`）
 - 主机：重建 QEMU TCG Debian 13，`pid1=systemd`；分类 `EMULATED_SYSTEMD_HOST`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**
 
@@ -24,6 +25,20 @@
   `adoptFrontPort` 在主配置缺失时回落 metadata `install.port`；allow 规则以文档 + JSON 状态 + 开关透明化；
   补 Install 接线、api/stats/policy 显式断言、watch JSON 零值三个测试；非核心 workflow `uses:` 固定到 SHA；
   删除历史 F19 fixture 假私钥。
+- **第二轮审计（无阻断，7 项收口）**：
+  1. `final-868e98d9c/checksums.sha256` 改为相对路径，47 个文件可原地 `sha256sum -c`；补齐此前未入库的
+     `client.log`、`http.log`、`fix1-apifirst-test.log`、`fix1-legacy-test.log`、`fix3-norule-test.log`
+     （含缺陷 3 的客户端/服务端原始日志）。
+  2. CI 台账按真实归属重写：`bbebf51aa`/`18dbd19c4`/`1089175ec` 为 32 checks = 30 success / 2 skipped / 0 failure；
+     `2d759711b` 无任何 CI run；F08 红灯记在 `4c2e9425a` 与 `e565440a`；`868e98d9c` 自身无 run。
+  3. 无变更编辑遇到无 `finalRules` 的旧配置时返回 `freedomAllowRule=absent`（新增 `FreedomRuleAbsent` /
+     `InspectFreedomAllowRule`），不再把“未迁移”报成“present”。
+  4. 安装回滚删除 `backup/migrate-<UTC>/`：事务失败路径与崩溃恢复都按 journal 记录清理，清单不再描述已回滚的迁移。
+  5. `deploy.EditConfig` 迁移现在输出与安装一致的 warning（含备份路径与 `--no-freedom-allow-rule` 退出说明）。
+  6. `KNOWN_LIMITATIONS.md` 章节重新编号（不再有两个 `## 8`），第 6 节移除已迁移的 F21。
+  7. 显式 `--inbound 0` 保持字面索引（api-first 下会报 `inbound 0 is not VLESS`）；只有未传 flag 的默认选择
+     才解析首个 VLESS inbound。
+  产品代码新增提交见第 2 节的最终 HEAD；候选二进制仍按同一 `-trimpath` 配方可重现。
 
 ## 1. 四个缺陷：根因与修复
 
@@ -43,6 +58,12 @@
 候选二进制由干净工作树 `-trimpath` 重建：`sha256=fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1`；
 VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 [final-868e98d9c/](evidence/round160-20261218/vm/final-868e98d9c/)。
+
+第二轮 7 项收口后的产品 HEAD 是 `06cde6012`；用同一配方从干净工作树重建得到
+`sha256=5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c`（`vcs.modified=false`）。
+VM 原始日志仍采集自 `868e98d9c`；`06cde6012` 的语义改动（`absent` 状态、回滚清理迁移备份、
+`config edit` 迁移 warning、显式 `--inbound 0`）由单元测试覆盖，**本轮未在已关机的 VM 内重跑**，
+这条差异明确记入索引的 `postEvidenceChanges`，不冒充最终树的 VM 重跑。
 
 - 缺陷 1：reality 安装 → 删除 `finalRules`（模拟 26.10 节点）→ `api enable` → 把 api inbound/规则移到首位 →
   `config edit --port 18444` rc=0；顺序仍为 `[api, VLESS-Reality-in]`，api/stats/policy 与 api 规则原样保留，
@@ -81,17 +102,24 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 | `59a9ac2cc` | 29 success / 1 failure（`stage-parity`）/ 2 skipped | **FAIL**：生成器新增 `finalRules` 与 Bash 基线不一致（6 个 GAP） |
 | `78eb9d5b0` | 29 success / 1 failure（`native-core-release-qualification`）/ 2 skipped | **FAIL**：F21 断言干净安装 `warnings == []`，新增默认规则提示破坏了契约 |
 | `72c277c9b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
-| `2d759711b` | **FAIL**：`native-core-release-qualification`，F08 断言 `changed=[port]`，编辑追加了 `freedom-allow-rule` |
-| `868e98d9c` | 由证据 HEAD `bbebf51aa` 的 run 覆盖（差异仅 docs） | **GREEN** |
-| `bbebf51aa` | 30 checks = **28 success / 2 skipped / 0 failure** | **GREEN** |
-| `18dbd19c4` | 30 checks = **28 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
+| `4c2e9425a` | 33 checks = 30 success / **1 failure**（`native-core-release-qualification`）/ 2 skipped | **FAIL**：F08 断言 `changed=[port]`，实际 `[port, freedom-allow-rule]` |
+| `2d759711b` | **没有任何 CI run**（check-runs `total_count=0`） | 无 CI 判定；代码由后续 `bbebf51aa` 的 run 覆盖 |
+| `e565440a` | 32 checks = 29 success / **1 failure**（`native-core-release-qualification`）/ 2 skipped | **FAIL**：同一 F08 断言（`[port, freedom-allow-rule]`） |
+| `868e98d9c` | **没有自己的 CI run**（`total_count=0`） | 由 `bbebf51aa` 的 run 覆盖（差异仅 docs） |
+| `bbebf51aa` | 32 checks = **30 success / 2 skipped / 0 failure** | **GREEN** |
+| `18dbd19c4` | 32 checks = **30 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
+| `1089175ec` | 32 checks = **30 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。
+F08 红灯的真实归属是 `4c2e9425a` 与 `e565440a`；`2d759711b` 与 `868e98d9c` 都没有 CI run，
+不能写成“由某次 run 判定为失败/成功”。
 
 ## 6. 证据
 
 - [vm/README.md](evidence/round160-20261218/vm/README.md)
-- [final-868e98d9c](evidence/round160-20261218/vm/final-868e98d9c/)（最终树复验原始日志 + `checksums.sha256`）
+- [final-868e98d9c](evidence/round160-20261218/vm/final-868e98d9c/)（最终树复验原始日志 + `checksums.sha256`；
+  清单已改为相对路径，47 个文件可在该目录直接 `sha256sum -c`；`client.log`、`http.log`、
+  `fix1-apifirst-test.log`、`fix1-legacy-test.log`、`fix3-norule-test.log` 已补入版本库）
 - [fixes](evidence/round160-20261218/vm/fixes/)、[recovery](evidence/round160-20261218/vm/recovery/)、[bbr](evidence/round160-20261218/vm/bbr/)（历史树）
 - [evidence-index-round160-20261218.json](evidence-index-round160-20261218.json)

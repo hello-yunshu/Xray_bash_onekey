@@ -3,9 +3,17 @@
   "round": 160,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "868e98d9c5d26f0cd45c71b5e27878400176883f",
+  "productHead": "06cde6012a4e874aac6a4843016ca81a4707ffee",
+  "evidenceProductHead": "868e98d9c5d26f0cd45c71b5e27878400176883f",
+  "productHeadCandidateSha256": "5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c",
+  "postEvidenceChanges": [
+    "freedomAllowRule=absent for a no-op edit of a legacy config (internal/xraycfg/freedom.go InspectFreedomAllowRule; TestEditNoOpReportsAbsentFreedomRule)",
+    "rollback deletes backup/migrate-<UTC>/ in the install failure path and in crash recovery (internal/deploy/deploy.go, journal.go; TestKeepConfigMigrationRollsBackOnServiceFailure, TestRecoverRemovesRolledBackMigrationBackup)",
+    "deploy.EditConfig emits the same migration warning as install (internal/deploy/edit.go)",
+    "explicit --inbound 0 stays literal; only the default selection resolves the first VLESS inbound (internal/xraycfg/share.go, internal/cli/xray.go; TestShareExplicitInboundZeroStaysLiteral)"
+  ],
   "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
-  "candidate": "idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from productHead 868e98d9c (vcs.modified=false); Xray 26.11.9 676eaf6",
+  "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from evidenceProductHead 868e98d9c (vcs.modified=false; recipe re-verified by rebuilding the same sha from a clean worktree); productHead 06cde6012 rebuilds to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c with the same recipe (vcs.modified=false); Xray 26.11.9 676eaf6",
   "fixes": [
     {
       "id": 1,
@@ -38,9 +46,11 @@
         "TestKeepConfigUpgradeAddsFreedomAllowRule",
         "TestKeepConfigMigrationRollsBackOnServiceFailure",
         "TestKeepConfigNoFreedomAllowRuleOptsOut",
-        "TestEditMigratesLegacyConfigFreedomRule"
+        "TestEditMigratesLegacyConfigFreedomRule",
+        "TestEditNoOpReportsAbsentFreedomRule",
+        "TestRecoverRemovesRolledBackMigrationBackup"
       ],
-      "fix": "write-layer migration in deploy.Install (fresh and preserved configs) and deploy.EditConfig; pre-migration bytes kept in etc/idleleo/backup/migrate-<UTC>/, transactional rollback through the install journal, idempotent present state, --no-freedom-allow-rule opt-out; xray generate unchanged"
+      "fix": "write-layer migration in deploy.Install (fresh and preserved configs) and deploy.EditConfig; pre-migration bytes kept in etc/idleleo/backup/migrate-<UTC>/, transactional rollback through the install journal (a rollback also deletes the migration backup), idempotent present state, absent state for no-op edits, migration warning on edit, --no-freedom-allow-rule opt-out; xray generate unchanged"
     },
     {
       "id": 4,
@@ -92,19 +102,23 @@
     "8e10f4a16": "FAIL: 2 failure + 1 cancelled; verify job unclassified Go error",
     "59a9ac2cc": "FAIL: stage-parity GAP because the generator added finalRules",
     "78eb9d5b0": "FAIL: F21 expected an empty install warnings list",
-    "72c277c9b": "GREEN: 30 success / 2 skipped / 0 failure",
-    "2d759711b": "FAIL: native-core-release-qualification, F08 asserted changed=[port] while the edit appended freedom-allow-rule",
-    "868e98d9c": "ancestor of the evidence HEAD; CI ran on bbebf51aa (docs-only delta) and passed",
-    "bbebf51aa": "GREEN: 28 success / 2 skipped / 0 failure (30 checks)",
-    "18dbd19c4": "GREEN: 28 success / 2 skipped / 0 failure (30 checks), docs-only record commit"
+    "72c277c9b": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure",
+    "4c2e9425a": "FAIL: 33 checks = 30 success / 1 failure (native-core-release-qualification) / 2 skipped; F08 asserted changed=[port] while the edit appended freedom-allow-rule",
+    "2d759711b": "NO CI RUN: check-runs total_count=0",
+    "e565440a": "FAIL: 32 checks = 29 success / 1 failure (native-core-release-qualification) / 2 skipped; same F08 assertion",
+    "868e98d9c": "NO CI RUN: check-runs total_count=0; the tree is covered by the bbebf51aa run (docs-only delta)",
+    "bbebf51aa": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure",
+    "18dbd19c4": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit",
+    "1089175ec": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
-  "previousProductHead": "9c302ca7a (historical VM evidence, superseded); 2d759711b was superseded by the F08 change-set fix",
+  "previousProductHead": "868e98d9c (VM evidence tree, superseded as productHead by the second-round follow-ups); 2d759711b was superseded by the F08 change-set fix",
   "candidateSha256": "fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1",
   "notes": [
     "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round.",
     "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs.",
-    "Final CI snapshot: bbebf51aa = 28 success / 2 skipped / 0 failure; the docs-only CI-record commit after it needs only its own docs run."
+    "Final CI snapshot: bbebf51aa/18dbd19c4/1089175ec = 32 checks, 30 success / 2 skipped / 0 failure.",
+    "VM logs in final-868e98d9c/ were captured on evidenceProductHead 868e98d9c; postEvidenceChanges are semantic follow-ups covered by unit tests, not re-run in the (powered-off) VM. The candidate recipe is identical and the new build sha is recorded under productHeadCandidateSha256."
   ]
 }

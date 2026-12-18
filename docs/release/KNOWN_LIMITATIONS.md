@@ -65,7 +65,6 @@
 |---|---|---|
 | Xray/Nginx 更新（F13） | 不能通过 Go 更新 Xray/Nginx；Go 自更新只更新自身 | 实现下载事务、SHA、降级拒绝、失败注入 |
 | Fail2ban（F20） | 无 Go 实现；D1 安全差异（不得删第三方 jail）待落地 | 实现自有边界 + 第三方 jail 保留 |
-| 防火墙/流量阻断（F21） | 无 Go 实现 | 规则生成 + `xray -test` + 事务化 |
 | 自定义 routing/DNS/outbounds 编辑 | 只在迁移审计中保护，未提供编辑命令 | 安全编辑或明确拒绝方案 |
 | Docker 产品交付（F24） | 本轮 Docker 只是测试环境 | 真实镜像、entrypoint、volumes、fake-systemctl |
 | 多发行版 / RPM / SELinux | 只跑 Ubuntu 24.04 容器 | Debian 12/13、CentOS Stream 10、Rocky/Alma、SELinux Enforcing |
@@ -74,7 +73,9 @@
 | 六语言完整文案（F23） | fr/fa/ru/ko 回退英文 | 逐条与 Bash 文案差分 |
 | Reality primary/secondary（F04） | 部分实现（容器级）：真实 Nginx + 双 Xray 后端 e2e 已过 | 双节点真实负载均衡与故障切换验收 |
 
-`backup create/verify/restore/recover`（F19）与 `xray uninstall --purge`（F27）**已迁移**，
+`backup create/verify/restore/recover`（F19）、`xray uninstall --purge`（F27）与
+路由层流量阻断 `xray block status/apply/off`（F21，含 ads/private-ip/bittorrent/
+country/custom 开关、`xray -test` 校验、事务化重启与 `config edit` 保留）**已迁移**，
 不再属于本节；备份归档的路径白名单、恶意归档拒绝、模式恢复与故障注入证据见
 `docs/release/MIGRATION_E2E_RESULTS.md` 与对应轮次的审计证据目录。
 
@@ -104,12 +105,12 @@ phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `in
 | 是什么 | Xray 26.11 起对 VLESS 系 inbound 默认阻断私网/保留地址（0.0.0.0/8、10/8、127/8、169.254/16、172.16/12、192.168/16、::1、fc00::/7 等）。管理器在写入运行时配置时给 `freedom` outbound 补 `settings.finalRules=[{"action":"allow"}]`，恢复 26.10 及以前的“可访问局域网/回环目标”行为 |
 | 为什么 | 不加这条规则，升级引擎后内网面板、局域网后端、回环健康检查会全部静默失败；这是升级阻断，不是可选项缺失 |
 | 生效范围 | `xray install`（全新安装**和** `--keep-config`/既有配置默认采用路径）与 `xray config edit`（任何会重写运行时配置的编辑）都生效；`xray generate` 仍与 Bash 逐字节一致，规则只在写盘层加 |
-| 透明度 | JSON 报告含 `freedomAllowRule`（`added`/`present`/`not-applicable`/`disabled`）；迁移既有配置时额外输出 warning、`backupDir`，并把改写前的原始字节保存到 `<root>/etc/idleleo/backup/migrate-<UTC>/config.json` + `manifest.json` |
+| 透明度 | JSON 报告含 `freedomAllowRule`（`added`/`present`/`absent`/`not-applicable`/`disabled`；`absent` 表示旧配置仍无 `finalRules`，用于无变更编辑，不会把“未迁移”报成“已存在”）；迁移既有配置时额外输出 warning、`backupDir`，并把改写前的原始字节保存到 `<root>/etc/idleleo/backup/migrate-<UTC>/config.json` + `manifest.json`；若安装回滚，该备份目录会随迁移一起删除 |
 | 关闭方式 | `xray install --no-freedom-allow-rule`、`xray config edit --no-freedom-allow-rule`：保持 26.11 的严格默认，管理器不写这条规则 |
 | 事务与幂等 | 保留配置的迁移走 install 事务（journal 先落盘再写），服务启动失败会回滚到迁移前的精确字节；已有 `finalRules` 的配置再次安装/编辑返回 `present`，不重复追加、不产生新备份 |
 | 证据 | 单元/回归：`TestKeepConfigUpgradeAddsFreedomAllowRule`、`TestKeepConfigMigrationRollsBackOnServiceFailure`、`TestEditMigratesLegacyConfigFreedomRule`、`TestKeepConfigNoFreedomAllowRuleOptsOut`、`TestEditKeepsAuxiliaryInboundOrder`；VM 数据面证据见 Round160 证据目录 |
 
-## 8. CI 状态
+## 9. CI 状态
 
 | 项 | 内容 |
 |---|---|
@@ -125,7 +126,7 @@ phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `in
 | 仍暴露的 pull ref | 普通 clone 三值 0 命中；`--mirror` clone（131 个 `refs/pull/*`）里 `4851375` 仍含一个旧用户名，仅由 `refs/pull/114..116` 可达，需 GitHub Support 清理 |
 | 影响 | 不能以“CI 已绿”为依据发布 |
 
-## 9. 安全与运维边界
+## 10. 安全与运维边界
 
 - 不修改真实 VPS；容器内真实 root 写入仍要求双确认，真机 root 放行但强制写审计日志。
 - 不执行浮动远程脚本（D3）；不复刻 `rm -f jail.d/*.local`（D1）。
@@ -135,7 +136,7 @@ phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `in
 - `--backup` 归档包含证书私钥与 `/root/.acme.sh` 的账户态（`account.conf`、`ca/`，含账户私钥）；归档写为 `0600`，必须按密钥文件保管，不要上传或外传。
 - `.workbuddy/`、`docs/plans/` 保持未跟踪。
 
-## 10. S6/S7：信任根、helper 校验与入口退役（2026-11-12）
+## 11. S6/S7：信任根、helper 校验与入口退役（2026-11-12）
 
 | 项 | 现状 | 仍未解决 |
 |---|---|---|

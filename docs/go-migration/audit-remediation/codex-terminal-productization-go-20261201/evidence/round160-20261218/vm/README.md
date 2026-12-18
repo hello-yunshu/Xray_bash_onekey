@@ -22,12 +22,19 @@
 `868e98d9c` 的干净工作树上重建候选二进制（`sha256=fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1`，
 `-trimpath`，`vcs.modified=false`），重新跑完四缺陷，原始输出在
 [final-868e98d9c/](final-868e98d9c/)（含 `checksums.sha256`、`environment.txt`）。
+该目录共 48 个文件；`checksums.sha256` 使用相对路径列出 47 个文件（不含清单自身），
+在目录内可直接执行 `sha256sum -c checksums.sha256`。
+
+第二轮审计 7 项收口后的产品 HEAD 是 `06cde6012`，同一配方重建为
+`sha256=5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c`（`vcs.modified=false`）；
+其语义改动（`absent`、回滚清理迁移备份、编辑迁移 warning、显式 `--inbound 0`）由单元测试覆盖，
+**未在本 VM 内重跑**，因此本节 VM 结果仍只绑定 `868e98d9c`。
 
 | 缺陷 | 最终树结果 | 原始日志 |
 |---|---|---|
-| 1 编辑 api-first 旧配置 | reality 安装 → 去除 `finalRules`（模拟 26.10）→ `api enable` → 把 api inbound/规则移到首位 → `config edit --port 18444`：rc=0，`freedomAllowRule=added`，inbound 顺序仍为 `api,VLESS-Reality-in`，api/stats/policy 与 api 路由规则原样保留，`backupDir` 内为迁移前精确字节（SHA 相同），服务 active，share URI 带 UUID | `fix1-*.json`、`fix1-*.rc`、`fix1-*.sha`、`fix1-share.json` |
+| 1 编辑 api-first 旧配置 | reality 安装 → 去除 `finalRules`（模拟 26.10）→ `api enable` → 把 api inbound/规则移到首位 → `config edit --port 18444`：rc=0，`freedomAllowRule=added`，inbound 顺序仍为 `api,VLESS-Reality-in`，api/stats/policy 与 api 路由规则原样保留，`backupDir` 内为迁移前精确字节（SHA 相同），服务 active，share URI 带 UUID | `fix1-*.json`、`fix1-*.rc`、`fix1-*.sha`、`fix1-share.json`、`fix1-apifirst-test.log`、`fix1-legacy-test.log` |
 | 2 `--keep-config` 端口保持 | `--mode none --port 19001` 安装后，`--keep-config` 重装（无 `--port`）：metadata `install.port` 与 inbound 端口均为 19001，配置 SHA 只在迁移前后按预期变化 | `keepconfig-*.json`、`keepconfig-*.sha`、`keepconfig-*-metadata.json` |
-| 3 私网目标数据面 | ws 节点 + 真实 VLESS 客户端（`10.0.2.15:19000`，RFC1918 地址）：有 allow 规则时 `private-target-ok`（curl rc=0）；删除规则并重启后 `curl rc=28`（被 26.11 默认阻断）；`--keep-config` 迁移后再次 rc=0 | `fix3-positive.txt`、`fix3-negative.txt`、`keepconfig-positive.txt` |
+| 3 私网目标数据面 | ws 节点 + 真实 VLESS 客户端（`10.0.2.15:19000`，RFC1918 地址）：有 allow 规则时 `private-target-ok`（curl rc=0）；删除规则并重启后 `curl rc=28`（被 26.11 默认阻断）；`--keep-config` 迁移后再次 rc=0 | `fix3-positive.txt`、`fix3-negative.txt`、`keepconfig-positive.txt`、`fix3-norule-test.log`、`client.log`、`http.log` |
 | 4 stats 零值 | `stats --watch --json --samples 2`：JSON 中 `"value": 0` 出现 4 次、`null` 0 次，rc=0；人读输出 `uplink=0 downlink=0` | `fix4-watch.json`、`fix4-watch.rc`、`fix4-human.txt` |
 
 B1 升级路径：VM 内把配置还原为无 `finalRules` 的旧形态（并同步 metadata SHA），再执行
