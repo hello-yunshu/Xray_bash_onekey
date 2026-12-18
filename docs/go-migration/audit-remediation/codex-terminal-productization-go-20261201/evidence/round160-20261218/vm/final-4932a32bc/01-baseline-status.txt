@@ -1,0 +1,3 @@
+baseline_install_rc=0
+39e02a74ee1fa3e82d4888deee0a935489b8062cabdf8f6254d196be27a505a8  /etc/idleleo/conf/xray/config.json
+0

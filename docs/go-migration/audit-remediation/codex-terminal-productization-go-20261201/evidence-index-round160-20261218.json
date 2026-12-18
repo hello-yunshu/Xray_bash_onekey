@@ -67,7 +67,9 @@
     "recovery": "evidence/round160-20261218/vm/recovery/",
     "bbr": "evidence/round160-20261218/vm/bbr/",
     "finalTree": "evidence/round160-20261218/vm/final-868e98d9c/",
-    "finalTreeChecksums": "evidence/round160-20261218/vm/final-868e98d9c/checksums.sha256"
+    "finalTreeChecksums": "evidence/round160-20261218/vm/final-868e98d9c/checksums.sha256",
+    "vmRerun4932a32bc": "evidence/round160-20261218/vm/final-4932a32bc/",
+    "vmRerun4932a32bcChecksums": "evidence/round160-20261218/vm/final-4932a32bc/checksums.sha256"
   },
   "results": {
     "editWithAPIInbound": "PASS (final tree): reality install -> strip finalRules -> api enable -> api-first order -> config edit --port 18444 rc=0; order [api,VLESS-Reality-in] kept, api/stats/policy and api rule kept, backup bytes equal to pre-edit SHA, service active",
@@ -115,7 +117,8 @@
     "71297f458": "NOT GREEN: 32 checks = 30 success / 1 skipped / 1 cancelled (release-candidate-gate cancelled); the commit message's 'verified by its own run' is too strong and corrected in the ledger",
     "0c29a633f": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, but its item-7 semantics were reverted by 4932a32bc; do not treat it as the final productHead",
     "2a9f2d0fc": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit superseded by 4932a32bc",
-    "4932a32bc": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, final productHead; literal --inbound 0 restored, N-1..N-5 closed"
+    "4932a32bc": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, final productHead; literal --inbound 0 restored, N-1..N-5 closed",
+    "33f35ec33": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record; N-6 (currentCI/evidenceHead/currentEvidenceHead/lastVerifiedCIHead consistency) completed here"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
@@ -125,6 +128,6 @@
     "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round.",
     "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs.",
     "Final CI snapshot: final productHead 4932a32bc = 32 checks, 30 success / 2 skipped / 0 failure; historical nodes bbebf51aa/18dbd19c4/1089175ec = 30/2/0, 71297f458 = 30 success / 1 skipped / 1 cancelled.",
-    "VM logs in final-868e98d9c/ were captured on evidenceProductHead 868e98d9c; postEvidenceChanges are semantic follow-ups covered by unit tests, not re-run in the (powered-off) VM. The candidate recipe is identical and the new build sha is recorded under productHeadCandidateSha256."
+    "VM logs in final-868e98d9c/ were captured on evidenceProductHead 868e98d9c; the fourth-round re-run is in final-4932a32bc/ bound to productHead 4932a32bc (idleleo sha256 dc9e8c...): no-change edit absent + unchanged SHA, real edit warning/backup, and --keep-config rollback deleting migrate-*; raw commands, outputs and checksums are committed there."
   ]
 }

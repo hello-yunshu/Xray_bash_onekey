@@ -1,8 +1,8 @@
 # Round160：缺陷修复闭环（EMULATED_SYSTEMD_HOST）
 
 - 日期：2026-12-18
-- 产品代码：`4932a32bc`（第三轮审计 N-1…N-6 收口后的 HEAD）；VM 复验树为 `868e98d9c`
-  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`、`0c29a633f`、`2a9f2d0fc`、`4932a32bc`）
+- 产品代码：`4932a32bc`（N-1…N-5 收口）；`33f35ec33` 完成 N-6 的索引一致性；VM 复验树为 `868e98d9c`
+  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`、`0c29a633f`、`2a9f2d0fc`、`4932a32bc`、`33f35ec33`）
 - 主机：重建 QEMU TCG Debian 13，`pid1=systemd`；分类 `EMULATED_SYSTEMD_HOST`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**
 
@@ -48,8 +48,8 @@
   4. N-4：`06cde6012`、`0c29a633f`、`4932a32bc` 的重建 sha 均有命令日志，见
      `evidence/round160-20261218/build/`。
   5. N-5：`KNOWN_LIMITATIONS.md` 第 9 节 CI 快照由 2026-11-11 更新为 Round160。
-  6. N-6：`evidence-index.json` 的 `currentEvidenceCI`、`evidenceHead`、`currentEvidenceHead`、
-     `lastVerifiedCIHead` 统一指向 `4932a32bc`。
+  6. N-6：`evidence-index.json` 的 `currentCI`、`currentEvidenceCI`、`evidenceHead`、`currentEvidenceHead`、
+     `lastVerifiedCIHead` 统一指向 `4932a32bc`；该索引一致性在 docs-only 的 `33f35ec33` 完成。
   产品代码新增提交见第 2 节的最终 HEAD；候选二进制仍按同一 `-trimpath` 配方可重现。
 
 ## 1. 四个缺陷：根因与修复
@@ -74,10 +74,17 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 第三轮审计后的产品 HEAD 是 `4932a32bc`；用同一配方从干净工作树重建得到
 `sha256=dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc`（`vcs.modified=false`；
 命令日志见 [build/rebuild-4932a32bc.log](evidence/round160-20261218/build/rebuild-4932a32bc.log)）。
-VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` 状态、回滚清理迁移备份、
-`config edit` 迁移 warning、显式 `--inbound 0` 字面索引）由单元测试覆盖，
-**本轮未在已关机的 VM 内重跑**，这条差异明确记入索引的 `postEvidenceChanges`，
-不冒充最终树的 VM 重跑。
+第四轮审计要求在最终产品树上补 VM 复跑。已在新建的 QEMU TCG Debian 13 VM 内用
+`4932a32bc` 构建的 idleleo（`sha256=dc9e8c…`）重跑三项，原始命令/输出与 checksums 见
+[vm/final-4932a32bc/README.md](evidence/round160-20261218/vm/final-4932a32bc/README.md)：
+
+- 无变更编辑：`freedomAllowRule=absent`，配置 SHA `39e02a74…` 前后不变；
+- 旧配置真实编辑：warning 含 `existing runtime config ... migrated`、备份路径
+  `.../edit-20261218T143926` 与 `--no-freedom-allow-rule`，备份 `config.json` 与编辑前同 SHA；
+- `--keep-config` + 注入 `systemctl restart` 失败：install rc=1，配置 SHA `39e02a74…` 回到迁移前，
+  watchdog 记录 `migrate-20261218T143912` 出现后最终 `find` 为空。
+
+VM 原始日志仍采集自 `868e98d9c` 的旧三项；本轮新增复跑绑定 `4932a32bc`，不再用旧日志冒充。
 
 - 缺陷 1：reality 安装 → 删除 `finalRules`（模拟 26.10 节点）→ `api enable` → 把 api inbound/规则移到首位 →
   `config edit --port 18444` rc=0；顺序仍为 `[api, VLESS-Reality-in]`，api/stats/policy 与 api 规则原样保留，
@@ -128,7 +135,8 @@ VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` �
 | `71297f458` | 32 checks = 30 success / 1 skipped / 1 cancelled（cancelled：`release-candidate-gate`） | **NOT GREEN**：提交信息“verified by its own run”表述过强，本行按实际 check-runs 更正 |
 | `0c29a633f` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**，但第 7 项语义被改回“显式 0 = 默认”，已由后续提交恢复 |
 | `2a9f2d0fc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（docs-only 记录提交，已被后续提交取代） |
-| `4932a32bc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（最终产品 HEAD；恢复字面 `--inbound 0`，N-1…N-6 收口） |
+| `4932a32bc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（最终产品 HEAD；恢复字面 `--inbound 0`，N-1…N-5 收口） |
+| `33f35ec33` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（docs-only 记录提交；N-6 索引一致性在此完成） |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。
