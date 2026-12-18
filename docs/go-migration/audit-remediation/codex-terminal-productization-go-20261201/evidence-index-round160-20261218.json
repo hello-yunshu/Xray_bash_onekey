@@ -109,7 +109,9 @@
     "868e98d9c": "NO CI RUN: check-runs total_count=0; the tree is covered by the bbebf51aa run (docs-only delta)",
     "bbebf51aa": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure",
     "18dbd19c4": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit",
-    "1089175ec": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit"
+    "1089175ec": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit",
+    "06cde6012": "productHead for the second-round follow-ups; VM logs stay bound to evidenceProductHead 868e98d9c",
+    "71ad62c3b": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs/evidence record on top of 06cde6012"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
