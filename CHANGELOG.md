@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 3.3.7（待发布）
+## 3.3.7 — 2026-12-19
 
 - Rill Xray Agent 使用 RillML 1.10.0 的签名索引。原生安装程序覆盖 x86_64、aarch64 和 arm 三种 Linux musl 目标，宿主契约与辅助程序校验逻辑保持一致。
 
