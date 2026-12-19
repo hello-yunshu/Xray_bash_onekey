@@ -7,7 +7,7 @@
 #   - the installer reports RillML handling (native enabled or clean fallback),
 #   - the root-owned managed tree holds a verified native binary
 #     (/var/lib/rill-xray-agent-rillml/current),
-#   - the root CLI status is supported + available + exact Rill 1.5.3 version,
+#   - the root CLI status is supported + available + the exact reviewed Rill version,
 #   - the unprivileged read-only IPC surface reflects active + verified
 #     (P0-16), and the binary is group-readable for the runtime user.
 #
@@ -23,7 +23,13 @@ BOOTSTRAP="${REPO_DIR}/scripts/rill_xray_agent_bootstrap.sh"
 ASSET="${REPO_DIR}/assets/rill-xray-agent-xray-bundle.tar.gz"
 MANAGER="/etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh"
 RILLML_ROOT=/var/lib/rill-xray-agent-rillml
-EXPECTED_RILL_VERSION=${RILLML_EXPECTED_VERSION:-1.5.3}
+EXPECTED_RILL_VERSION=${RILLML_EXPECTED_VERSION:-}
+if [[ -z "$EXPECTED_RILL_VERSION" ]]; then
+    EXPECTED_RILL_VERSION=$(python3 -c 'import json,sys
+print(json.load(open(sys.argv[1]))["rillMl"]["version"])' \
+        "${REPO_DIR}/rill_payload/PROVENANCE/upstream.json") || exit 99
+fi
+[[ "$EXPECTED_RILL_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 99
 
 PASS=0
 FAIL=0
