@@ -156,11 +156,14 @@ fi
 export _TEST_MODE=1
 # shellcheck source=/dev/null
 source "${REPO_DIR}/install.sh" >/dev/null 2>&1 || true
-TEST_VERSION=$(sed -n 's/^shell_version="\([0-9][0-9.]*\)"$/\1/p' "${REPO_DIR}/install.sh")
+# Last legacy release. From 3.3.7 onward the separate native helper is mandatory.
+LEGACY_VERSION=3.3.6
+BAD_SHA="0${ACTUAL#?}"
+if [[ "$BAD_SHA" == "$ACTUAL" ]]; then BAD_SHA="1${ACTUAL#?}"; fi
 printf '%s\n' 'stale canonical code' > "${STAGE}/opt/rill-xray-agent/bin/stale-from-old-release"
 jq '.mode = "safe-disabled"' "${STAGE}/etc/rill-xray-agent/config.json" > "${TMP_ROOT}/config.json"
 mv "${TMP_ROOT}/config.json" "${STAGE}/etc/rill-xray-agent/config.json"
-if DESTDIR="${STAGE}" rxa_release_bundle_install "${TEST_VERSION}" --upgrade "${ASSET}" "${ACTUAL}" >/dev/null 2>&1; then
+if DESTDIR="${STAGE}" rxa_release_bundle_install "${LEGACY_VERSION}" --upgrade "${ASSET}" "${ACTUAL}" >/dev/null 2>&1; then
     ok "Release reconciliation upgrades through the installer fallback"
 else
     bad "Release reconciliation fallback upgrade failed"
@@ -175,7 +178,7 @@ else
 fi
 
 # The compatibility branch must retain the outer checksum boundary.
-if DESTDIR="${TMP_ROOT}/bad-sha" rxa_release_bundle_install "${TEST_VERSION}" --upgrade "${ASSET}" "${ACTUAL%?}0" >/dev/null 2>&1; then
+if DESTDIR="${TMP_ROOT}/bad-sha" rxa_release_bundle_install "${LEGACY_VERSION}" --upgrade "${ASSET}" "${BAD_SHA}" >/dev/null 2>&1; then
     bad "fallback accepted a bundle with the wrong expected SHA-256"
 else
     ok "fallback rejects a bundle with the wrong expected SHA-256"
