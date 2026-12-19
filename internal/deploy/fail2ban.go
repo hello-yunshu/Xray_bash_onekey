@@ -52,6 +52,15 @@ var (
 		return host.Run(ctx, host.ExecSpec{Path: bin, Args: args, Timeout: 30 * time.Second})
 	}
 	sshClientIP = defaultSSHClientIP
+	// sshJournalReadable mirrors Bash's systemd SSH log probe: the active SSH
+	// unit is not enough, journald must also be readable. It is a seam so unit
+	// tests can cover both branches without an init system or a real journal.
+	sshJournalReadable = func(ctx context.Context, unit string) bool {
+		jctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(jctx, "journalctl", "-u", unit, "--since", "1 hour ago", "--no-pager", "-q")
+		return cmd.Run() == nil
+	}
 )
 
 var jailNamePattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
@@ -138,12 +147,20 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 	nginxDir := filepath.Join(paths.Root, filepath.FromSlash(nginx.InstallDirRel))
 	existing := func(rel string) bool { return fail2banRelExists(paths, rel) }
 
-	// sshd uses the journal, so its precondition is a reachable SSH unit.
+	// sshd uses the journal, so its precondition is a reachable SSH unit and
+	// a journald that the manager can actually read (same contract as Bash).
+	// A package jail.d file that already defines [sshd] (Debian's
+	// defaults-debian.conf) must be reused instead of duplicated: fail2ban
+	// 1.1 rejects two [sshd] sections in jail.d as DuplicateJailException.
 	sshJail, sshReason := JailState{Name: "sshd"}, ""
 	if !serviceManaged(paths.Root) {
 		sshReason = "sandbox root: systemd journal is not reachable"
 	} else if unit := activeSSHUnit(ctx); unit == "" {
 		sshReason = "no active ssh/sshd unit: systemd cannot read SSH logs"
+	} else if !sshJournalReadable(ctx, unit) {
+		sshReason = "systemd journal is not readable for " + unit + ": SSH logs cannot be read"
+	} else if rel := existingSSHDJailInJailD(paths); rel != "" {
+		sshReason = "sshd jail already defined in " + rel + "; reusing the package definition"
 	} else {
 		sshJail.Written = true
 		files[fail2banJailDirRel+"/sshd.local"] = sshdJailConfig()
@@ -330,6 +347,44 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 	}
 	sort.Strings(rep.Files)
 	return rep, nil
+}
+
+// existingSSHDJailInJailD reports a package jail.d file that already defines
+// the [sshd] section (Debian's defaults-debian.conf does). Our own sshd.local
+// is excluded so the adopt/foreign-file handling below still owns that path.
+func existingSSHDJailInJailD(paths host.Paths) string {
+	dir, err := paths.Join(fail2banJailDirRel, false)
+	if err != nil {
+		return ""
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return ""
+	}
+	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}
+		name := entry.Name()
+		if name == "sshd.local" || !(strings.HasSuffix(name, ".conf") || strings.HasSuffix(name, ".local")) {
+			continue
+		}
+		rel := fail2banJailDirRel + "/" + name
+		path, joinErr := paths.Join(rel, false)
+		if joinErr != nil {
+			continue
+		}
+		body, readErr := os.ReadFile(path)
+		if readErr != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(body), "\n") {
+			if strings.TrimSpace(line) == "[sshd]" {
+				return rel
+			}
+		}
+	}
+	return ""
 }
 
 func activeSSHUnit(ctx context.Context) string {

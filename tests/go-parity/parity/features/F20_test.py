@@ -67,6 +67,15 @@ findtime = 300
 """,
 }
 
+SSHD_JAIL = """[sshd]
+enabled = true
+filter = sshd
+logpath = %(sshd_log)s
+backend = systemd
+maxretry = 5
+bantime = 604800
+"""
+
 INCREMENTAL = """# Idleleo incremental ban policy
 # Repeat offenders get progressively longer bans.
 # Base bantime/maxretry/findtime per jail are NOT relaxed.
@@ -186,6 +195,37 @@ def main(f):
     f.need(FAIL2BAN_DIR.is_dir(), "/etc/fail2ban is missing in this image")
     f.need(f.bash_repo is not None, "--bash-repo is required for the Bash baseline")
 
+    # The sshd jail depends on the environment: an active ssh/sshd unit plus a
+    # readable journal. Both the Bash baseline and Go must agree on whichever
+    # branch this host is in; the Go unit tests cover both branches explicitly.
+    ssh_unit, ssh_journal_ok = "", False
+    for unit in ("ssh", "sshd"):
+        probe = f.run(["systemctl", "is-active", unit], timeout=15)
+        if (probe.out or "").strip() == "active":
+            journal = f.run(["journalctl", "-u", unit, "--since", "1 hour ago", "--no-pager", "-q"], timeout=20)
+            ssh_unit, ssh_journal_ok = unit, journal.rc == 0
+            break
+    ssh_enabled = bool(ssh_unit) and ssh_journal_ok
+    ssh_skip_reason = "journal is not readable" if (ssh_unit and not ssh_journal_ok) else "no active ssh/sshd unit"
+    # Debian's fail2ban ships jail.d/defaults-debian.conf with an enabled
+    # [sshd] jail. fail2ban 1.1 rejects a second [sshd] in jail.d, so Go reuses
+    # the package definition while Bash still writes sshd.local.
+    package_sshd = ""
+    jail_d = FAIL2BAN_DIR / "jail.d"
+    if jail_d.is_dir():
+        for probe in sorted(jail_d.iterdir()):
+            if (not probe.is_file() or probe.name == "sshd.local"
+                    or not (probe.name.endswith(".conf") or probe.name.endswith(".local"))):
+                continue
+            try:
+                body = probe.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if any(line.strip() == "[sshd]" for line in body.splitlines()):
+                package_sshd = str(probe)
+                break
+    go_writes_sshd = ssh_enabled and not package_sshd
+
     work = f.evidence / "f20-work"
     if work.exists():
         shutil.rmtree(work)
@@ -215,6 +255,13 @@ def main(f):
         "jailFiles": {},
         "bashBaseline": {},
         "gaps": [],
+        "sshdEnvironment": {
+            "activeUnit": ssh_unit,
+            "journalReadable": ssh_journal_ok,
+            "sshdJailExpected": ssh_enabled,
+            "packageDefinition": package_sshd,
+            "goWritesSSHDJail": go_writes_sshd,
+        },
     }
 
     # ------------------------------------------------------------ S7 guards
@@ -283,13 +330,24 @@ def main(f):
         "tree": snapshot_tree(bash_after),
     }
     f.check(bash.rc == 0, "S2 Bash baseline exits 0", f"rc={bash.rc}")
-    f.check(observed["bashBaseline"]["skippedSsh"],
-            "S2 Bash baseline skips the SSH jail without systemd journal")
-    f.check(bash_jails == sorted(EXPECTED_JAILS) + ["zzz-idleleo-incremental.local"],
-            "S2 Bash writes the same five jail files", str(bash_jails))
+    f.check(observed["bashBaseline"]["skippedSsh"] == (not ssh_enabled),
+            "S2 Bash baseline sshd decision matches the environment",
+            f"unit={ssh_unit} journal={ssh_journal_ok} skipped={observed['bashBaseline']['skippedSsh']}")
+    want_jails = sorted(EXPECTED_JAILS) + ["zzz-idleleo-incremental.local"]
+    if ssh_enabled:
+        want_jails = sorted(want_jails + ["sshd.local"])
+    f.check(bash_jails == want_jails,
+            "S2 Bash writes the environment's jail files", str(bash_jails))
     for name, body in EXPECTED_JAILS.items():
         got = (bash_after / "jail.d" / name).read_text() if (bash_after / "jail.d" / name).exists() else ""
         f.check(got == body, f"S2 Bash {name} content", got[:300])
+    if ssh_enabled:
+        got = (bash_after / "jail.d/sshd.local").read_text() if (bash_after / "jail.d/sshd.local").exists() else ""
+        observed["bashBaseline"]["sshdJail"] = got
+        f.check(got == SSHD_JAIL, "S2 Bash sshd.local content", got[:300])
+    else:
+        f.check(not (bash_after / "jail.d/sshd.local").exists(),
+                "S2 Bash writes no sshd.local without an active SSH unit")
     f.check((bash_after / "filter.d/nginx-no-host.conf").read_text() == FILTER,
             "S2 Bash nginx-no-host filter content")
     f.check((bash_after / "filter.d/nginx-tls-error.conf").read_text() == FILTER,
@@ -318,9 +376,17 @@ def main(f):
     if first is not None:
         jails = {j["name"]: j for j in first.get("jails", [])}
         f.check(set(jails) == {"sshd"} | set(JAILS), "S1 reports five jails", str(list(jails)))
-        f.check(jails.get("sshd", {}).get("written") is False
-                and "no active ssh/sshd unit" in jails.get("sshd", {}).get("reason", ""),
-                "S1 sshd is skipped with a reason", json.dumps(jails.get("sshd")))
+        if go_writes_sshd:
+            f.check(jails.get("sshd", {}).get("written") is True,
+                    "S1 sshd is written for the active SSH unit", json.dumps(jails.get("sshd")))
+        elif ssh_enabled and package_sshd:
+            f.check(jails.get("sshd", {}).get("written") is False
+                    and "already defined" in jails.get("sshd", {}).get("reason", ""),
+                    "S1 sshd reuses the package jail definition", json.dumps(jails.get("sshd")))
+        else:
+            f.check(jails.get("sshd", {}).get("written") is False
+                    and ssh_skip_reason in jails.get("sshd", {}).get("reason", ""),
+                    "S1 sshd is skipped with a reason", json.dumps(jails.get("sshd")))
         for jail in JAILS:
             entry = jails.get(jail, {})
             f.check(entry.get("written") is True,
@@ -343,8 +409,10 @@ def main(f):
             "/etc/fail2ban/filter.d/nginx-no-host.conf",
             "/etc/fail2ban/filter.d/nginx-tls-error.conf",
         }
+        if go_writes_sshd:
+            expected.add("/etc/fail2ban/jail.d/sshd.local")
         f.check(expected <= set(files),
-                "S1 install lists the eight jail/filter files", str(files))
+                "S1 install lists the jail/filter files for this environment", str(files))
         f.check(Path("/" + DROPPIN).is_file(),
                 "S1 restart drop-in exists")
         restarted = first.get("serviceRestarted")
@@ -370,13 +438,19 @@ def main(f):
             "S1 nginx-no-host filter content")
     f.check((go_after / "filter.d/nginx-tls-error.conf").read_text() == FILTER,
             "S1 nginx-tls-error filter content")
-    f.check(not (go_after / "jail.d/sshd.local").exists(),
-            "S1 no sshd.local without an SSH unit")
+    if go_writes_sshd:
+        got = (go_after / "jail.d/sshd.local").read_text() if (go_after / "jail.d/sshd.local").exists() else ""
+        observed["jailFiles"]["sshd.local"] = hashlib.sha256(got.encode()).hexdigest()
+        f.check(got == SSHD_JAIL, "S1 sshd.local content", got[:300])
+    else:
+        f.check(not (go_after / "jail.d/sshd.local").exists(),
+                "S1 no sshd.local duplicated or written when not applicable")
 
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     entries = sorted(manifest.get("files", []))
-    f.check(manifest.get("version") == 1 and len(entries) == 9,
-            "S1 manifest records version 1 and nine files", json.dumps(manifest))
+    want_manifest_files = 9 + (1 if go_writes_sshd else 0)
+    f.check(manifest.get("version") == 1 and len(entries) == want_manifest_files,
+            "S1 manifest records version 1 and the expected file count", json.dumps(manifest))
     f.check(DROPPIN in entries, "S1 manifest lists the systemd drop-in", str(entries))
     f.check((Path("/") / DROPPIN).exists(), "S1 systemd drop-in is written")
 
@@ -388,16 +462,23 @@ def main(f):
 
     # ------------------------------------------------ S2 cross-implementation
     compared = []
-    for rel in (["jail.d/" + n for n in EXPECTED_JAILS]
-                + ["jail.d/zzz-idleleo-incremental.local", "jail.local",
-                   "filter.d/nginx-no-host.conf", "filter.d/nginx-tls-error.conf"]):
+    compare_rels = (["jail.d/" + n for n in EXPECTED_JAILS]
+                    + ["jail.d/zzz-idleleo-incremental.local", "jail.local",
+                       "filter.d/nginx-no-host.conf", "filter.d/nginx-tls-error.conf"])
+    if go_writes_sshd:
+        compare_rels.append("jail.d/sshd.local")
+    for rel in compare_rels:
         b_path, g_path = bash_after / rel, go_after / rel
         same = b_path.exists() and g_path.exists() and b_path.read_bytes() == g_path.read_bytes()
         compared.append({"path": rel, "aligned": same, "status": "aligned" if same else "divergent"})
         f.check(same, f"S2 Bash and Go agree on {rel}",
                 f"bash={b_path.exists()} go={g_path.exists()}")
-    f.check(not (bash_after / "jail.d/sshd.local").exists(),
-            "S2 Bash writes no sshd.local either")
+    if ssh_enabled and package_sshd:
+        compared.append({"path": "jail.d/sshd.local", "aligned": False, "status": "approved-difference",
+                         "detail": "Bash duplicates the package [sshd] jail (fail2ban 1.1 refuses to start); Go reuses " + package_sshd})
+    if not ssh_enabled:
+        f.check(not (bash_after / "jail.d/sshd.local").exists(),
+                "S2 Bash writes no sshd.local either")
 
     # ------------------------------------------------------- S3 runtime state
     ping = f.run(["fail2ban-client", "ping"], timeout=15)
@@ -418,7 +499,8 @@ def main(f):
     f.check(status.rc == 0 and payload is not None, "S3 status exits 0", f"rc={status.rc}")
     if payload is not None:
         names = sorted(j["name"] for j in payload.get("jails", []))
-        f.check(names == sorted(JAILS), "S3 status lists the four Nginx jails", str(names))
+        want_names = sorted(list(JAILS) + (["sshd"] if (ssh_enabled or package_sshd) else []))
+        f.check(names == want_names, "S3 status lists the jails for this environment", str(names))
         f.check(payload.get("installed") is True, "S3 status reports installed=true")
         f.check(all(j.get("currentlyBanned") == 0 for j in payload.get("jails", [])),
                 "S3 no jail has bans yet")
@@ -540,9 +622,10 @@ def main(f):
     # ----------------------------------------------------------- S6 uninstall
     live_manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     removed_expected = {"/" + rel for rel in live_manifest.get("files", [])}
-    f.check(len(removed_expected) == 10,
-            "S6 manifest owns nine install files plus the trust file",
-            str(sorted(removed_expected)))
+    want_owned = 10 + (1 if go_writes_sshd else 0)
+    f.check(len(removed_expected) == want_owned,
+            "S6 manifest owns the install files plus the trust file",
+            f"got={len(removed_expected)} want={want_owned} {sorted(removed_expected)}")
 
     uninstall = go_run(["--root", "/", "fail2ban", "uninstall", "--container", "--json"])
     payload = parse_json(f, uninstall, "S6 uninstall")
@@ -589,8 +672,11 @@ def main(f):
         "bashScript": "scripts/fail2ban_manager.sh",
         "bashScriptSha256": observed["bashScriptSha256"],
         "entries": compared + [
-            {"path": "sshd.local", "status": "aligned",
-             "detail": "both sides skip without an SSH unit/journal"},
+            {"path": "sshd.local",
+             "status": "approved-difference" if (ssh_enabled and package_sshd) else "aligned",
+             "detail": ("Bash writes a duplicate [sshd] section; Go reuses %s" % package_sshd) if (ssh_enabled and package_sshd) else
+                       (("written by both sides: %s active and journal readable" % ssh_unit) if ssh_enabled else
+                        "both sides skip without an active SSH unit/journal")},
             {"path": "package installation", "status": "approved-difference",
              "detail": "Go prints apt/dnf/apk hints and never runs the package manager (G13)"},
             {"path": "uninstall scope", "status": "approved-difference",
@@ -601,12 +687,14 @@ def main(f):
              "detail": "Go only toggles manifest-owned files"},
             {"path": "systemd restart", "status": "aligned",
              "detail": "restart is attempted and reported as serviceRestarted=true or an explicit warning"},
-            {"path": "SSH journal trigger", "status": "gap",
-             "detail": "no sshd service or journal in the container"},
+            {"path": "SSH journal trigger",
+             "status": "covered" if ssh_enabled else "gap",
+             "detail": ("real %s unit + journald in this environment" % ssh_unit) if ssh_enabled else
+                       "no active sshd service or readable journal in this environment"},
             {"path": "iptables data plane", "status": "gap",
              "detail": "bans were created through fail2ban-client, not by real log traffic"},
             {"path": "fail2ban 1.1.x", "status": "gap",
-             "detail": "container ships 1.0.2; 1.1.x compatibility is not covered here"},
+             "detail": "Debian 13 ships fail2ban 1.0/1.1 depending on point release; other versions are not covered here"},
         ],
     }
     observed["gaps"] = [e for e in baseline_compare["entries"] if e["status"] == "gap"]
