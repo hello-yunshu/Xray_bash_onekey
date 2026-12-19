@@ -66,7 +66,7 @@ sha256sum -c SHA256SUMS
 | Bash → Go 迁移 E2E（Phase 03，VM 复跑） | **218 passed, 0 failed, rc=0** | `phase03/final-vm-218-passed.log` |
 | 临时测试密钥签名 / 篡改拒绝 / 未签名拒绝 / 生产锚点拒绝 | 全部符合预期 | `p1-11-signing/` |
 | i18n 延迟加载优化（启动/内存/并发） | 机器命令启动 −62%~−71%、RSS −37%~−38%、并行 2.18×~3.62× | `optimization/startup-memory.json` |
-| CI（push + 草稿 PR #201） | 以 GitHub Actions 实跑结果为准，见最终报告与 `KNOWN_LIMITATIONS.md` §10 | PR #201 |
+| CI（push + 草稿 PR #201） | **BLOCKED**：9 个工作流已触发但持续 pending/queued 无 runner 接单（>3 分钟）；不伪造通过；本地同口径全部通过 | PR #201、`KNOWN_LIMITATIONS.md` §10 |
 
 本轮补齐能力（原 NI-01..04）：**DNS-01、EAB、Rill 管理命令、`stats --reset`** 均已实现并
 通过 Go 单测/F12/F15/F22/P1-16 覆盖，详见 [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 第 5 节。

@@ -31,7 +31,7 @@
         "network": "raw",
         "realitySettings": {
           "minClientVer": "1.0.0",
-          "privateKey": "Mm758QkO6SCGfJN7AY8Hjww2gtWVCd2iznligUDL024",
+          "privateKey": "<redacted-test-key>",
           "serverNames": [
             "example.com"
           ],

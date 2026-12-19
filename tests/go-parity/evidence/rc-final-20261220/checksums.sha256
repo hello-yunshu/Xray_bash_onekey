@@ -366,7 +366,7 @@ d374b87a13201b25490f744c0d54289b4e3134bff5d4846b817e9cf57d0c50c5  ./p1-11-signin
 726c5733bec13a5350339bafe9763708c9f13d638f3d2121dd17be403dc81085  ./p1-11-signing/release-signature-unit.log
 baab942ed92ddb584202f64266f5fd251b7c0ec564e3bc907038bb6dff4cf500  ./p1-11-signing/signing.log
 351a68a7a3673dc77326502ba5653c1526ff5b99edcc168bf7e0f8ef80af2d37  ./p1-11-signing/test-pub.pem
-8809da8d90792395daff06f6dd30b8e3f611f3d40ce92796dbb0cb23b015d22d  ./p1-15-docker-image/config-install.json
+948d0230c66b1a3514ca79bca0aeabcd084c07a1f8ad97ab21da506f17adff5d  ./p1-15-docker-image/config-install.json
 81128630aa77983a10a417244afed09aa3d0cbd5ca04af9c3385d7b8bc052697  ./p1-15-docker-image/container-status-before.json
 d433fc58a43452a18ce1adb57c5e199c37ffb9e9b8283db1e030afc4f4f9bd75  ./p1-15-docker-image/container-status-down.json
 8b5c633d6905cfb21f4a5d25967e409241706d1aa18e3c9ce2329522bb678336  ./p1-15-docker-image/container-status-restart.json

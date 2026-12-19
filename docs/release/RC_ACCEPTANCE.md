@@ -101,7 +101,7 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | P1-09 | 安装包完整性 | `sha256sum -c SHA256SUMS`、manifest 逐字段比对、`file` 架构检查 | 宿主 | 4 个二进制 SHA/size 一致；manifest 与制品一致；未签名 | `p1-11-signing/manifest-consistency.txt`、`signing.log` | `1c05b26a8` | **PASS** |
 | P1-10 | 更新及签名验证机制 | F13/F14 + `go test ./internal/release/...` + 临时测试密钥 preflight/篡改/未签名（size/sha/version 三类篡改 + OpenSSL 直接验签） | 本地回环 origin + OpenSSL 3 + Go | 测试锚点有效签名通过；生产锚点拒绝测试签名；未签名/篡改全部拒绝 | `gate/F13/`、`gate/F14/`、`p1-11-signing/signing.log`、`release-signature-unit.log` | `1c05b26a8` | **PASS** |
 | P1-11 | 生产私钥签名（正式发布人工门禁） | 按 [signing-handoff.md](signing-handoff.md) 第 2 节由持钥人执行 | 用户本机 | 未执行生产签名；本轮仅用 `/tmp` 临时密钥验证流程，生产锚点拒绝测试签名 | `p1-11-signing/`（临时密钥流程）、`signing-handoff.md` | `1c05b26a8` | **DEFERRED（人工门禁）** |
-| P1-12 | CI 稳定性 / 预合并验证 | 推送分支并创建草稿 PR #201；核对 GitHub Actions（push + pull_request） | GitHub Actions | 最终报告 CI 节记录各工作流结果；不合并 main | 最终报告、PR #201、`docs/release/KNOWN_LIMITATIONS.md` §10 | `1c05b26a8` | 见最终报告（CI 结果） |
+| P1-12 | CI 稳定性 / 预合并验证 | 推送分支并创建草稿 PR #201；核对 GitHub Actions（push + pull_request） | GitHub Actions | 9 个工作流已触发但持续 pending/queued（>3 分钟无 runner 接单，含 Go preview/release qualification/real-root/stage gate/CLI catalog、Privacy Guard、Test Install、Rill Xray Agent）；无法在 GitHub 侧完成实跑 | PR #201 运行记录、`docs/release/KNOWN_LIMITATIONS.md` §10 | `f9d63f790` | **BLOCKED**（GitHub runner 未调度；本地同口径 28/28、go test/race 等已通过；不合并 main） |
 | P1-13 | 发布文档一致性 | 核对 `docs/release/`、README、CHANGELOG 与代码 | 仓库 | 版本/制品/门禁/渠道/限制描述与当前代码一致 | 本文件、`GO_RELEASE_CANDIDATE.md`、`KNOWN_LIMITATIONS.md`、`signing-handoff.md`、`gate-inventory.md`、`RC_AUDIT_OPTIMIZATION.md`、`BASH_GO_RELEASE_CHANNELS.md`、`CHANGELOG.md`、`README.md` | `1c05b26a8` | **PASS** |
 | P1-14 | RC 制品与当前代码一致 | `manifest.json.sourceCommit=1c05b26a8…`；`git diff` 产品路径；二进制 `--version` | 仓库 | 变更后仅文档/证据提交不触碰 `internal/`、`cmd/`、`packaging/`、`scripts/`、`install.sh`；制品版本 `0.2.0-phase04` | `p1-11-signing/manifest-consistency.txt`、`regression/build-go-release.log` | `1c05b26a8` | **PASS** |
 | P1-15 | Docker 真实镜像构建/运行 | `tests/go-parity/phase04/run_docker_product_cycle.sh`（真实 `docker/Dockerfile` 构建，镜像 ID `bf8cf480…`；entrypoint start → install → container up → 升级 → 重启自启 → 停止 → 卸载 → container down） | QEMU VM 内 Docker（Debian 12 镜像） | 39/0：镜像路径/入口/安装/运行/端口/重复 up/升级保留配置/重启自启/卸载停服关端口/幂等 down | `p1-15-docker-image/`（39/0） | `1c05b26a8` | **PASS** |
@@ -155,14 +155,14 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 |---|---|---|---|---|---|---|
 | 原始 28 项功能门禁（保留旧映射） | 28 | **28** | 0 | 0 | 0 | 0 |
 | P0 功能正确性 | 17 | **17** | 0 | 0 | 0 | 0 |
-| P1 发布质量 | 16 | **14** | 0 | 0 | 1（P1-11 生产私钥人工门禁） | 0 |
-| P1-12（CI 预合并验证） | 1 | 见最终报告 | 0 | 0 | 0 | 0 |
+| P1 发布质量 | 16 | **14** | 0 | **1**（P1-12 PR CI 排队无 runner 接单） | **1**（P1-11 生产私钥人工门禁） | 0 |
 | P2 外部专项 | 6 | 0 | 0 | 0 | **6** | 0 |
 | 原 NI-01..04 能力补齐 | 4 | **4** | 0 | 0 | 0 | 0 |
 
-> 上表 P1 的 14 为除 P1-11、P1-12 外的 14 项；P1-12 以草稿 PR #201 的 CI 实跑结果为准，
-> 结果写入最终报告与 `docs/release/KNOWN_LIMITATIONS.md` §10。`DEFERRED` 未计入通过数。
-> P1-04 明确标记为 QEMU 模拟，不等同 arm64 实机。
+> `BLOCKED` / `DEFERRED` 均未计入通过数。P1-12 已在草稿 PR #201 上触发全部 9 个相关
+> 工作流，但 GitHub Actions 持续处于 pending/queued、无 runner 调度，无法伪造或强行
+> 判定为通过；本地同口径（28 门禁、`go test`/`-race`、`gofmt`/`vet`、P1 专项）已全部
+> 通过。P1-04 明确标记为 QEMU 模拟，不等同 arm64 实机。
 
 ### 7.2 正式生产发布口径
 
@@ -180,12 +180,13 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 
 | 问题 | 结论 |
 |---|---|
-| 是否可作为 RC 交付 | **是**（28/28 门禁 PASS；P0 17/17；P1 除人工签名外本地项全部通过，CI 预合并结果见最终报告；无 FAIL；延期项逐项登记） |
+| 是否可作为 RC 交付 | **是**（28/28 门禁 PASS；P0 17/17；P1 14 PASS / 1 BLOCKED（PR CI 无 runner 调度）/ 1 DEFERRED（生产私钥人工门禁）；无 FAIL；阻塞/延期项逐项登记） |
 | 是否可正式发布 | **否**（生产私钥签名 + 受保护 CI 发布资格 + main 同步修复未完成） |
 | 是否可替代现有 Bash 稳定版 | **否**（Bash 冻结在 v3.3.6 为默认渠道；Go RC 未发布、未切换默认入口） |
 | 仍需人工执行的最小操作集 | ① 持生产私钥按 [signing-handoff.md](signing-handoff.md) 签名并通过生产 preflight；② 审阅并合并 PR #201（或按流程交付）使受保护 CI 产出发布资格；③ 维护者确认 tag/Release/桥接发布；④ 需要时在 arm64 实机复核 P1-04；⑤ 公网专项 EXT-01..06 |
 
-剩余风险（均已登记、未伪造）：真实公网 CA/运营商/云防火墙/跨地域性能未验证；
-arm64 仅 QEMU 用户态模拟；Docker/Pebble/Ubuntu 容器运行在 QEMU TCG 嵌套 Docker 中
-（非宿主硬件 Docker）；镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；
-`main` 的 `Sync Rill Canonical` 在合入前仍红；Rill 真实发布资产未在本轮安装。
+剩余风险（均已登记、未伪造）：P1-12 的 GitHub Actions 工作流在 PR #201 上排队但无 runner
+接单，需 CI 恢复后复跑确认；真实公网 CA/运营商/云防火墙/跨地域性能未验证；arm64 仅 QEMU
+用户态模拟；Docker/Pebble/Ubuntu 容器运行在 QEMU TCG 嵌套 Docker 中（非宿主硬件 Docker）；
+镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；`main` 的 `Sync Rill Canonical` 在合入前
+仍红；Rill 真实发布资产未在本轮安装。

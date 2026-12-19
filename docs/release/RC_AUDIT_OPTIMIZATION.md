@@ -65,8 +65,10 @@
   `go test -race ./...` 全部 `rc=0`（日志 `regression/`）。
 - 28 项功能门禁单独顺序重跑结果、L0 83/83、双机 relay、netem、BBR、Phase 03 与 P1 专项
   见 `RC_ACCEPTANCE.md` 与 `tests/go-parity/evidence/rc-final-20261220/`。
-- 证据目录已脱敏：`config-install.json` 的 `privateKey` 为 `<redacted-test-key>`；
-  `pebble-config.json` 的固定测试 EAB HMAC 已替换为占位符；不含任何 PEM 私钥或生产密钥。
+- 证据目录已脱敏：P1-02/P1-15 的 `config-install.json` 中 `privateKey` 均为
+  `<redacted-test-key>`；`pebble-config.json` 的固定测试 EAB HMAC 已替换为占位符；
+  门禁 commands.log 中仅保留测试夹具临时生成的 Reality 测试键（非生产密钥，属原始输出）；
+  不含任何 PEM 私钥或生产密钥。
 - 未发现空实现/占位实现/假成功/静默失败；新增命令的失败路径（信任校验失败、安装器失败、
   管理器缺失、无权限、无效参数、DNS 钩子失败、EAB 缺失/错误、reload 失败回滚）均有
   非零退出码与测试覆盖。

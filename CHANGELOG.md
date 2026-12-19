@@ -51,7 +51,8 @@
   P1-15 真实 Docker 产品镜像 39/0；P1-16 Pebble ACME 51/0；P1-11 临时测试密钥流程 PASS
   （生产私钥人工签名仍 DEFERRED）。
 - 双机 relay 6/6、netem 10/10、TCP/BBR apply→重启持久化→rollback、Phase 03 218/0。
-- CI（push + 草稿 PR #201）结果见最终报告；未合并 main、未触发 Release/tag。
+- CI（push + 草稿 PR #201）：9 个相关工作流已触发但持续 pending/queued、无 runner 接单，
+  P1-12 记为 **BLOCKED**；本地同口径全部通过，不伪造 CI 结果；未合并 main、未触发 Release/tag。
 
 ## 未发布 — Go 管理器 RC 收尾（2026-12-20）
 
