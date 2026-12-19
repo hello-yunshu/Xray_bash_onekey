@@ -95,6 +95,19 @@ ignoreregex =
 
 BASH_BASELINE = """set +u
 ok_rc=0
+# The baseline exists to compare generated files, not to manage the live
+# systemd unit. Bash calls `systemctl daemon-reload/enable/restart fail2ban`
+# after writing its files; running that for real would launch a daemon (with
+# Restart=on-failure from the drop-in) while the fixture is copying/restoring
+# /etc/fail2ban, and the restart race leaves the next step talking to a
+# half-started server. Read-only probes (is-active/is-enabled) stay real so
+# the SSH branch is decided by the same environment as Go.
+systemctl() {
+  case " $* " in
+    *" is-active "*|*" is-enabled "*) command systemctl "$@"; return $? ;;
+    *) printf 'stub systemctl %s\\n' "$*"; return 0 ;;
+  esac
+}
 mkdir -p /usr/local/nginx/sbin /usr/local/nginx/logs
 : > /usr/local/nginx/sbin/nginx
 chmod +x /usr/local/nginx/sbin/nginx
@@ -189,6 +202,43 @@ def write_sandbox(root, marker=True):
         (root / ".idleleo-phase01-sandbox").write_text("I_ACCEPT_DISPOSABLE_SANDBOX\n")
 
 
+def stop_fail2ban_daemon(f, budget=20.0):
+    """Stop any running fail2ban daemon and wait for its process to exit.
+
+    The fixture replaces /etc/fail2ban atomically (rmtree + copytree). A daemon
+    that is still starting or being auto-restarted would read a missing tree
+    and keep systemd restarting it in the background. Stopping the service
+    first (the fixture owns the daemon it starts) keeps every swap race-free.
+    """
+    f.run(["systemctl", "stop", "fail2ban"], timeout=30)
+    if f.run(["fail2ban-client", "ping"], timeout=10).rc == 0:
+        f.run(["fail2ban-client", "stop"], timeout=30)
+    deadline = time.monotonic() + budget
+    while time.monotonic() < deadline:
+        if f.run(["pgrep", "-x", "fail2ban-server"], timeout=10).rc != 0:
+            return True
+        time.sleep(0.5)
+    f.run(["pkill", "-TERM", "-x", "fail2ban-server"], timeout=10)
+    deadline = time.monotonic() + 10.0
+    while time.monotonic() < deadline:
+        if f.run(["pgrep", "-x", "fail2ban-server"], timeout=10).rc != 0:
+            return True
+        time.sleep(0.5)
+    return False
+
+
+def wait_fail2ban_ping(f, budget=20.0):
+    """Poll fail2ban-client ping until the daemon answers or the budget ends."""
+    deadline = time.monotonic() + budget
+    while True:
+        ping = f.run(["fail2ban-client", "ping"], timeout=15)
+        if ping.rc == 0:
+            return ping
+        if time.monotonic() >= deadline:
+            return ping
+        time.sleep(0.5)
+
+
 def main(f):
     f.need_root()
     f.need_tool("fail2ban-client")
@@ -236,6 +286,18 @@ def main(f):
     # distro's own sample files, which carry upstream addresses and host paths.
     raw = Path(tempfile.mkdtemp(prefix="f20-raw-"))
     base = raw / "base"
+    # A previous aborted run can leave the fixture's own operator probe file or
+    # a daemon behind. Clear both so every run starts from the same baseline and
+    # /etc/fail2ban is never swapped underneath a live fail2ban-server.
+    daemon_stopped = stop_fail2ban_daemon(f)
+    f.check(daemon_stopped, "fail2ban daemon quiesced before the tree snapshot")
+    stale_foreign = FAIL2BAN_DIR / "jail.d/user-custom.local"
+    if stale_foreign.is_file():
+        try:
+            if stale_foreign.read_text(encoding="utf-8", errors="replace") == "[user-custom]\nenabled = true\n":
+                stale_foreign.unlink()
+        except OSError:
+            pass
     snapshot_copy(FAIL2BAN_DIR, base)
 
     env = dict(f.env)
@@ -355,7 +417,9 @@ def main(f):
     f.check((bash_after / "jail.local").read_bytes() == (base / "jail.conf").read_bytes(),
             "S2 Bash jail.local is a byte copy of jail.conf")
 
-    # back to the pristine tree for the Go run
+    # back to the pristine tree for the Go run (the Bash baseline has no live
+    # daemon because systemctl is stubbed there; stop defensively anyway)
+    f.check(stop_fail2ban_daemon(f), "fail2ban daemon quiesced after Bash baseline")
     restore_tree(base, FAIL2BAN_DIR)
     if dropin_dir.exists():
         shutil.rmtree(dropin_dir)
@@ -481,17 +545,29 @@ def main(f):
                 "S2 Bash writes no sshd.local either")
 
     # ------------------------------------------------------- S3 runtime state
-    ping = f.run(["fail2ban-client", "ping"], timeout=15)
+    # S1 restarted fail2ban through systemd; systemctl returns when the unit is
+    # activated, before Type=simple's daemon necessarily listens. Poll for
+    # readiness instead of racing it. Never use `fail2ban-client -x start`
+    # against a server that may already be running: forcing a second config
+    # stream into a live server raises DuplicateJailException and tears the
+    # jails down.
+    systemd_usable = Path("/run/systemd/system").is_dir()
+    ready_started = time.monotonic()
+    ping = wait_fail2ban_ping(f, budget=20.0 if systemd_usable else 2.0)
     if ping.rc != 0:
-        started = f.run(["fail2ban-client", "-x", "start"], timeout=60)
-        already = "already running" in started.text
-        f.check(started.rc == 0 or already, "S3 fail2ban daemon starts",
-                f"rc={started.rc} {started.text[:300]}")
-        for _ in range(15):
-            ping = f.run(["fail2ban-client", "ping"], timeout=15)
-            if ping.rc == 0:
-                break
-            time.sleep(1)
+        if systemd_usable:
+            started = f.run(["systemctl", "start", "fail2ban"], timeout=60)
+            f.check(started.rc == 0, "S3 systemd starts the fail2ban service",
+                    f"rc={started.rc} {started.text[:300]}")
+            ping = wait_fail2ban_ping(f, budget=30.0)
+        if ping.rc != 0:
+            # Hosts without systemd (containers/CI) fall back to the plain
+            # client start; without -x it refuses instead of forcing a
+            # duplicate stream if the daemon is already up.
+            f.run(["fail2ban-client", "start"], timeout=60)
+            ping = wait_fail2ban_ping(f, budget=20.0)
+    f.check(ping.rc == 0, "S3 fail2ban daemon starts",
+            f"ready after {time.monotonic() - ready_started:.2f}s rc={ping.rc} {ping.text[:200]}")
     f.check(ping.rc == 0, "S3 fail2ban daemon answers ping", ping.text[:200])
 
     status = go_run(["fail2ban", "status", "--json"], timeout=60)
@@ -686,7 +762,9 @@ def main(f):
             {"path": "jail enable/disable ownership", "status": "approved-difference",
              "detail": "Go only toggles manifest-owned files"},
             {"path": "systemd restart", "status": "aligned",
-             "detail": "restart is attempted and reported as serviceRestarted=true or an explicit warning"},
+             "detail": "Go attempts restart and reports serviceRestarted=true or an explicit warning; Bash baseline stubs systemctl so file comparison does not mutate the live unit"},
+            {"path": "daemon readiness", "status": "covered",
+             "detail": "after Go's restart, S3 polls fail2ban-client ping instead of forcing `-x start` into a starting server"},
             {"path": "SSH journal trigger",
              "status": "covered" if ssh_enabled else "gap",
              "detail": ("real %s unit + journald in this environment" % ssh_unit) if ssh_enabled else
