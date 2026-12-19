@@ -25,8 +25,8 @@
 构建命令（真实执行，日志 `tests/go-parity/evidence/rc-20261220/regression/build-go-release.log`）：
 
 ```bash
-GO=/home/trae/.cache/go-mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go \
-  VERSION=0.2.0-phase04 \
+# 本机使用 go1.27.4 工具链（$GOROOT/bin/go），不依赖网络下载
+GO="$GOROOT/bin/go" VERSION=0.2.0-phase04 \
   bash packaging/build-go-release.sh dist/rc-e4067146c
 ```
 
