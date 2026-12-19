@@ -45,18 +45,18 @@
       "sourceHash": "4b607fc1456875a39ff84c3f5118bae2a0a91f41db8ec1f8e2c3fe6681b3cdfe"
     },
     "help": {
-      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
       "context": "Go CLI message and menu: help",
       "translations": {
-        "en": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
-        "fa": "Idleleo · مدیر Xray %s\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
-        "fr": "Idleleo · Gestionnaire Xray %s\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear, schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nParamètres : language show|set, rill status\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
-        "ko": "Idleleo · Xray 관리자 %s\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear, schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats, xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
-        "ru": "Idleleo · Менеджер Xray %s\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear, schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
-        "zh": "Idleleo · Xray 管理器 %s\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n"
+        "en": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+        "fa": "Idleleo · مدیر Xray %s\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear (HTTP-01/DNS-01، EAB)، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats [--reset --yes]، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
+        "fr": "Idleleo · Gestionnaire Xray %s\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nParamètres : language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
+        "ko": "Idleleo · Xray 관리자 %s\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear(HTTP-01/DNS-01, EAB), schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
+        "ru": "Idleleo · Менеджер Xray %s\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
+        "zh": "Idleleo · Xray 管理器 %s\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n"
       },
       "reviewStatus": "owner-accepted",
-      "sourceHash": "c166c2f3cc396441aee6106c17ebcc895ecfc7633ff0011364772d4f696c4a0a"
+      "sourceHash": "ab97a425d91aeadef61091d648124dbeed03f2cbcee59805f7e4c066a80b2fa4"
     },
     "io_error": {
       "source": "file operation failed: %s\n",
@@ -9705,18 +9705,18 @@
       "sourceHash": "d9d515a6cb67cb8380b7ff1d1d75d248c1012ec80f3ff353b931434bd3651f4c"
     },
     "cli.help.stats": {
-      "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\nRead-only: queries the Xray stats API with reset=false. A real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
-      "context": "Go CLI help: stats options, read-only behavior, host privilege and path safety.",
+      "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+      "context": "Go CLI help: stats options, read-only default, confirmed reset behavior, host privilege and path safety.",
       "translations": {
-        "en": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\nRead-only: queries the Xray stats API with reset=false. A real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
-        "zh": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]\n       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]\n只读操作：以 reset=false 查询 Xray 统计 API。真实主机需要 root；--path 路径限定在 --root 下。\n示例：idleleo stats --watch --interval 5s --samples 3\n",
-        "fr": "Usage : idleleo stats [--json] [--timeout DURÉE] [--path CHEMIN_RELATIF] [--pattern MOTIF]\n        idleleo stats --watch [--interval DURÉE] [--samples 2..120] [--json]\nLecture seule : interroge l’API de statistiques Xray avec reset=false. root est requis sur l’hôte réel ; --path reste sous --root.\nExemple : idleleo stats --watch --interval 5s --samples 3\n",
-        "fa": "روش استفاده: idleleo stats [--json] [--timeout مدت] [--path مسیر_نسبی] [--pattern الگو]\n             idleleo stats --watch [--interval مدت] [--samples 2..120] [--json]\nفقط‌خواندنی: API آمار Xray را با reset=false می‌خواند. روی میزبان واقعی به root نیاز دارد؛ --path زیرمجموعه --root است.\nنمونه: idleleo stats --watch --interval 5s --samples 3\n",
-        "ru": "Использование: idleleo stats [--json] [--timeout ДЛИТЕЛЬНОСТЬ] [--path ОТНОСИТЕЛЬНЫЙ_ПУТЬ] [--pattern ШАБЛОН]\n               idleleo stats --watch [--interval ДЛИТЕЛЬНОСТЬ] [--samples 2..120] [--json]\nТолько чтение: запрос к API статистики Xray с reset=false. На реальном хосте нужен root; --path остаётся внутри --root.\nПример: idleleo stats --watch --interval 5s --samples 3\n",
-        "ko": "사용법: idleleo stats [--json] [--timeout 기간] [--path 상대_경로] [--pattern 패턴]\n       idleleo stats --watch [--interval 기간] [--samples 2..120] [--json]\n읽기 전용: reset=false로 Xray 통계 API를 조회합니다. 실제 호스트에서는 root가 필요하며 --path는 --root 아래로 제한됩니다.\n예: idleleo stats --watch --interval 5s --samples 3\n"
+        "en": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+        "zh": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]\n       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern 模式]\n默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。\n真实主机需要 root；--path 路径限定在 --root 下。\n示例：idleleo stats --watch --interval 5s --samples 3\n",
+        "fr": "Usage : idleleo stats [--json] [--timeout DURÉE] [--path CHEMIN_RELATIF] [--pattern MOTIF]\n        idleleo stats --watch [--interval DURÉE] [--samples 2..120] [--json]\n        idleleo stats --reset --yes [--json] [--pattern MOTIF]\nLecture seule par défaut : interroge l’API de statistiques Xray avec reset=false. --reset efface les compteurs correspondants après confirmation --yes.\nroot est requis sur l’hôte réel ; --path reste sous --root.\nExemple : idleleo stats --watch --interval 5s --samples 3\n",
+        "fa": "روش استفاده: idleleo stats [--json] [--timeout مدت] [--path مسیر_نسبی] [--pattern الگو]\n             idleleo stats --watch [--interval مدت] [--samples 2..120] [--json]\n             idleleo stats --reset --yes [--json] [--pattern الگو]\nبه‌طور پیش‌فرض فقط‌خواندنی است: API آمار Xray را با reset=false می‌خواند. --reset پس از تأیید --yes شمارنده‌های منطبق را پاک می‌کند.\nروی میزبان واقعی به root نیاز دارد؛ --path زیرمجموعه --root است.\nنمونه: idleleo stats --watch --interval 5s --samples 3\n",
+        "ru": "Использование: idleleo stats [--json] [--timeout ДЛИТЕЛЬНОСТЬ] [--path ОТНОСИТЕЛЬНЫЙ_ПУТЬ] [--pattern ШАБЛОН]\n               idleleo stats --watch [--interval ДЛИТЕЛЬНОСТЬ] [--samples 2..120] [--json]\n               idleleo stats --reset --yes [--json] [--pattern ШАБЛОН]\nПо умолчанию только чтение: запрос к API статистики Xray с reset=false. --reset обнуляет подходящие счётчики после подтверждения --yes.\nНа реальном хосте нужен root; --path остаётся внутри --root.\nПример: idleleo stats --watch --interval 5s --samples 3\n",
+        "ko": "사용법: idleleo stats [--json] [--timeout 기간] [--path 상대_경로] [--pattern 패턴]\n       idleleo stats --watch [--interval 기간] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern 패턴]\n기본은 읽기 전용입니다: reset=false로 Xray 통계 API를 조회합니다. --reset은 --yes 확인 후 일치하는 카운터를 지웁니다.\n실제 호스트에서는 root가 필요하며 --path는 --root 아래로 제한됩니다.\n예: idleleo stats --watch --interval 5s --samples 3\n"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "ca6395f28c66868a012e15f6e73aca5dcf88edc99ce36798398274e554d38a11"
+      "sourceHash": "a1965f03d921bd34a3026107a00904e1f629439252f087380b94907b61041f2a"
     },
     "cli.help.update": {
       "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
@@ -21897,6 +21897,258 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "5a69547e7097a3a82b20c410dd771acfaab86208fd98dbf106944184f6884548"
+    },
+    "cli.stats.usage.resetWatch": {
+      "source": "--reset and --watch are mutually exclusive\n",
+      "context": "Go CLI stats usage: reset combined with watch sampling.",
+      "translations": {
+        "en": "--reset and --watch are mutually exclusive\n",
+        "zh": "--reset 与 --watch 互斥\n",
+        "fr": "--reset et --watch sont incompatibles\n",
+        "fa": "--reset و --watch نمی‌توانند هم‌زمان استفاده شوند\n",
+        "ru": "--reset и --watch несовместимы\n",
+        "ko": "--reset과 --watch는 함께 사용할 수 없습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "00505890de92da97f86dd6206cf4a5773877123f5b314f4f30fded1ad830d564"
+    },
+    "cli.stats.usage.yesReset": {
+      "source": "--yes is only valid with --reset\n",
+      "context": "Go CLI stats usage: --yes given without --reset.",
+      "translations": {
+        "en": "--yes is only valid with --reset\n",
+        "zh": "--yes 只能与 --reset 一起使用\n",
+        "fr": "--yes n’est valide qu’avec --reset\n",
+        "fa": "--yes فقط همراه با --reset معتبر است\n",
+        "ru": "--yes допустим только вместе с --reset\n",
+        "ko": "--yes는 --reset과 함께만 사용할 수 있습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4cff90f4ab21830001ae64a5294bc6c18e2f34feb91694d24d2a235752f26608"
+    },
+    "cli.stats.resetConfirm": {
+      "source": "--reset clears inbound counters; pass --yes to confirm\n",
+      "context": "Go CLI stats usage: destructive reset requires explicit --yes confirmation.",
+      "translations": {
+        "en": "--reset clears inbound counters; pass --yes to confirm\n",
+        "zh": "--reset 会清零入站计数；请传入 --yes 确认\n",
+        "fr": "--reset efface les compteurs entrants ; ajoutez --yes pour confirmer\n",
+        "fa": "--reset شمارنده‌های ورودی را پاک می‌کند؛ برای تأیید --yes را اضافه کنید\n",
+        "ru": "--reset обнуляет входящие счётчики; добавьте --yes для подтверждения\n",
+        "ko": "--reset은 인바운드 카운터를 지웁니다. 확인하려면 --yes를 추가하세요\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c8bd2a4331e545e73600c5c31b582a6331bd3ac40a9418e75c2c918796013b0c"
+    },
+    "cli.help.cert": {
+      "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+      "context": "Go CLI help: certificate issuance and renewal, HTTP-01/DNS-01 challenges, EAB, secret handling and dry-run.",
+      "translations": {
+        "en": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+        "zh": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）\n  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件\n  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136\n  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）\n--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。\nDNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。\n敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。\n",
+        "fr": "Usage : idleleo xray cert issue|renew [options] [--dry-run pour renew]\n  HTTP-01 : --domain DOMAINE --webroot DOSSIER --cert-out FICHIER --key-out FICHIER\n  DNS-01 :  --domain DOMAINE|*.DOMAINE --challenge dns-01 --dns-provider exec|rfc2136\n  EAB :     --eab-kid KID --eab-hmac BASE64URL (ou IDLELEO_ACME_EAB_KID/HMAC)\n--production sélectionne le répertoire de production Let’s Encrypt (un précontrôle staging s’exécute sauf si --directory ou --no-staging-check est défini).\nDNS-01 exec lance --dns-hook avec \"present|cleanup FQDN VALUE\" ; rfc2136 utilise --dns-nameserver et éventuellement --dns-zone et --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nLes secrets sont masqués dans les journaux ; préférez les variables d’environnement IDLELEO_ACME_*. renew --dry-run ne contacte aucune CA.\n",
+        "fa": "روش استفاده: idleleo xray cert issue|renew [گزینه‌ها] [--dry-run برای renew]\n  HTTP-01: --domain دامنه --webroot پوشه --cert-out فایل --key-out فایل\n  DNS-01:  --domain دامنه|*.دامنه --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (یا IDLELEO_ACME_EAB_KID/HMAC)\n--production پوشهٔ تولید Let’s Encrypt را انتخاب می‌کند (پیش‌بررسی staging اجرا می‌شود مگر --directory یا --no-staging-check داده شود).\nدر DNS-01، حالت exec اسکریپت --dns-hook را با \"present|cleanup FQDN VALUE\" اجرا می‌کند؛ rfc2136 از --dns-nameserver و به‌صورت اختیاری --dns-zone و کلیدهای TSIG استفاده می‌کند.\nاطلاعات حساس در گزارش‌ها پوشانده می‌شود؛ متغیرهای محیطی IDLELEO_ACME_* را ترجیح دهید. renew --dry-run با هیچ CA تماس نمی‌گیرد.\n",
+        "ru": "Использование: idleleo xray cert issue|renew [параметры] [--dry-run для renew]\n  HTTP-01: --domain ДОМЕН --webroot КАТАЛОГ --cert-out ФАЙЛ --key-out ФАЙЛ\n  DNS-01:  --domain ДОМЕН|*.ДОМЕН --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (или IDLELEO_ACME_EAB_KID/HMAC)\n--production выбирает производственный каталог Let’s Encrypt (предварительная проверка staging выполняется, если не заданы --directory или --no-staging-check).\nDNS-01 exec запускает --dns-hook с аргументами \"present|cleanup FQDN VALUE\"; rfc2136 использует --dns-nameserver и необязательные --dns-zone и параметры TSIG.\nСекреты скрываются в журналах; предпочтительны переменные окружения IDLELEO_ACME_*. renew --dry-run не обращается к CA.\n",
+        "ko": "사용법: idleleo xray cert issue|renew [옵션] [renew는 --dry-run 가능]\n  HTTP-01: --domain 도메인 --webroot 디렉터리 --cert-out 파일 --key-out 파일\n  DNS-01:  --domain 도메인|*.도메인 --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (또는 IDLELEO_ACME_EAB_KID/HMAC)\n--production은 Let’s Encrypt 프로덕션 디렉터리를 선택합니다(--directory 또는 --no-staging-check가 없으면 staging 사전 검사를 먼저 실행).\nDNS-01의 exec는 --dns-hook을 \"present|cleanup FQDN VALUE\"로 실행하며, rfc2136은 --dns-nameserver와 선택적 --dns-zone 및 TSIG 옵션을 사용합니다.\n비밀 값은 로그에서 가려지며 IDLELEO_ACME_* 환경 변수를 권장합니다. renew --dry-run은 CA와 통신하지 않습니다.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1d3346b1c2d7c64242e71f80d58c73a6b077eb4b5e00224b491a5cef003e3a05"
+    },
+    "cli.help.rill": {
+      "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+      "context": "Go CLI help: Rill status and management commands, trust chain, confirmation and privilege rules.",
+      "translations": {
+        "en": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+        "zh": "用法：idleleo rill <命令> [选项]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes\n  uninstall [--purge] --yes\n只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。\ninstall 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。\n",
+        "fr": "Usage : idleleo rill <commande> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FICHIER [--bundle-sha256 HEX] [--helper FICHIER --helper-sha256 HEX] [--pin FICHIER] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nLes commandes en lecture seule n’exigent pas root. Les mutations exigent root et --yes lorsque indiqué ; une racine de conteneur exige aussi --container.\ninstall vérifie l’archive avec un pin canonique ou les SHA256SUMS immuables d’une release, puis exécute le helper natif épinglé avant l’installateur officiel.\n",
+        "fa": "روش استفاده: idleleo rill <فرمان> [گزینه‌ها]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle فایل [--bundle-sha256 HEX] [--helper فایل --helper-sha256 HEX] [--pin فایل] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nفرمان‌های فقط‌خواندنی به root نیاز ندارند. تغییرات به root و در موارد نشان‌داده‌شده به --yes نیاز دارند؛ ریشهٔ کانتینر نیز --container می‌خواهد.\ninstall ابتدا بسته را با pin کانونیک یا SHA256SUMS تغییرناپذیر انتشار بررسی می‌کند و پیش از نصب‌کنندهٔ رسمی، helper بومی پین‌شده را اجرا می‌کند.\n",
+        "ru": "Использование: idleleo rill <команда> [параметры]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle ФАЙЛ [--bundle-sha256 HEX] [--helper ФАЙЛ --helper-sha256 HEX] [--pin ФАЙЛ] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nКомандам только чтения root не нужен. Изменения требуют root и --yes там, где указано; для корня контейнера также нужен --container.\ninstall проверяет архив по каноническому pin или неизменяемым SHA256SUMS релиза и сначала запускает закреплённый нативный helper, затем официальный установщик.\n",
+        "ko": "사용법: idleleo rill <명령> [옵션]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle 파일 [--bundle-sha256 HEX] [--helper 파일 --helper-sha256 HEX] [--pin 파일] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\n읽기 전용 명령은 root가 필요 없습니다. 변경 작업은 root와 표시된 경우 --yes가 필요하며, 컨테이너 루트는 --container도 필요합니다.\ninstall은 canonical pin 또는 변경 불가능한 release SHA256SUMS로 번들을 검증하고, 고정된 native helper를 실행한 뒤 공식 설치기를 실행합니다.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6cf3257e6ee3b307172417a1e47efcd139f65a7f8f9e6d9f5727abb631338738"
+    },
+    "cli.rill.confirmInstall": {
+      "source": "Installing or upgrading the Rill agent requires --yes confirmation\n",
+      "context": "Go CLI Rill install confirmation is missing.",
+      "translations": {
+        "en": "Installing or upgrading the Rill agent requires --yes confirmation\n",
+        "zh": "安装或升级 Rill 代理需要 --yes 确认\n",
+        "fr": "L’installation ou la mise à niveau de l’agent Rill exige la confirmation --yes\n",
+        "fa": "نصب یا ارتقای Rill agent به تأیید --yes نیاز دارد\n",
+        "ru": "Для установки или обновления агента Rill требуется подтверждение --yes\n",
+        "ko": "Rill 에이전트 설치 또는 업그레이드에는 --yes 확인이 필요합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "47d5da9964c9675aae8bb7cf1b623bcd9fcb40f6b71e8d254dd8d7b74e4fab0c"
+    },
+    "cli.rill.confirmUninstall": {
+      "source": "Uninstalling the Rill agent requires --yes confirmation\n",
+      "context": "Go CLI Rill uninstall confirmation is missing.",
+      "translations": {
+        "en": "Uninstalling the Rill agent requires --yes confirmation\n",
+        "zh": "卸载 Rill 代理需要 --yes 确认\n",
+        "fr": "La désinstallation de l’agent Rill exige la confirmation --yes\n",
+        "fa": "حذف Rill agent به تأیید --yes نیاز دارد\n",
+        "ru": "Для удаления агента Rill требуется подтверждение --yes\n",
+        "ko": "Rill 에이전트 제거에는 --yes 확인이 필요합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "254618da5bbae5c3cfb77cc8738989a1fb51c5c7faa1d3a84ec8fbe04e5821a3"
+    },
+    "cli.rill.managerUnavailable": {
+      "source": "Rill manager is unavailable: %s\n",
+      "context": "Go CLI Rill management: manager binary missing or not executable.",
+      "translations": {
+        "en": "Rill manager is unavailable: %s\n",
+        "zh": "Rill 管理器不可用：%s\n",
+        "fr": "Le gestionnaire Rill est indisponible : %s\n",
+        "fa": "مدیر Rill در دسترس نیست: %s\n",
+        "ru": "Менеджер Rill недоступен: %s\n",
+        "ko": "Rill 관리자를 사용할 수 없습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f375a25c9bcb47239c08d36668cf7705eab6062ead26ea7f3d5025bf07f4c0c5"
+    },
+    "cli.rill.uninstallScriptUnavailable": {
+      "source": "Rill uninstall script is unavailable: %s\n",
+      "context": "Go CLI Rill uninstall: installed purge script missing or unsafe.",
+      "translations": {
+        "en": "Rill uninstall script is unavailable: %s\n",
+        "zh": "Rill 卸载脚本不可用：%s\n",
+        "fr": "Le script de désinstallation Rill est indisponible : %s\n",
+        "fa": "اسکریپت حذف Rill در دسترس نیست: %s\n",
+        "ru": "Скрипт удаления Rill недоступен: %s\n",
+        "ko": "Rill 제거 스크립트를 사용할 수 없습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7594284f255cb006481d6e0d114c302fa9353c80b79ea1791034b6e087d10960"
+    },
+    "cli.rill.commandFailed": {
+      "source": "Rill command failed (exit %d): %s\n",
+      "context": "Go CLI Rill manager invocation returned non-zero.",
+      "translations": {
+        "en": "Rill command failed (exit %d): %s\n",
+        "zh": "Rill 命令失败（退出码 %d）：%s\n",
+        "fr": "La commande Rill a échoué (code %d) : %s\n",
+        "fa": "فرمان Rill ناموفق بود (کد %d): %s\n",
+        "ru": "Команда Rill завершилась ошибкой (код %d): %s\n",
+        "ko": "Rill 명령이 실패했습니다(종료 코드 %d): %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7cedc832bc8f8d66445b1af4d829cdac705d7ec5b6108cfe2947b33a88d26480"
+    },
+    "cli.rill.installInput": {
+      "source": "provide --bundle FILE with a trusted digest/pin, or --release-version X.Y.Z\n",
+      "context": "Go CLI Rill install usage: missing trusted bundle source.",
+      "translations": {
+        "en": "provide --bundle FILE with a trusted digest/pin, or --release-version X.Y.Z\n",
+        "zh": "请提供带可信摘要/Pin 的 --bundle 文件，或 --release-version X.Y.Z\n",
+        "fr": "fournissez --bundle FICHIER avec un condensé/pin approuvé, ou --release-version X.Y.Z\n",
+        "fa": "--bundle فایل همراه با digest/pin معتبر، یا --release-version X.Y.Z را فراهم کنید\n",
+        "ru": "укажите --bundle ФАЙЛ с доверенным digest/pin или --release-version X.Y.Z\n",
+        "ko": "신뢰할 수 있는 digest/pin이 있는 --bundle 파일 또는 --release-version X.Y.Z를 제공하세요\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0e859f410fe6a9c3fe779a18ab76fa793cb4a4b538b151cabe13632bc7da067f"
+    },
+    "cli.rill.trustFailed": {
+      "source": "Rill install trust check failed: %s\n",
+      "context": "Go CLI Rill install: bundle/helper digest, pin, release checksum or extraction failure.",
+      "translations": {
+        "en": "Rill install trust check failed: %s\n",
+        "zh": "Rill 安装信任校验失败：%s\n",
+        "fr": "Échec de la vérification de confiance de l’installation Rill : %s\n",
+        "fa": "بررسی اعتماد نصب Rill ناموفق بود: %s\n",
+        "ru": "Проверка доверия при установке Rill не пройдена: %s\n",
+        "ko": "Rill 설치 신뢰 검증에 실패했습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "730f029d3ccb9504f165b3e883bea28e1880211c4261041fbb6ea3551d6dad9b"
+    },
+    "cli.rill.installFailed": {
+      "source": "Rill install failed: %s\n",
+      "context": "Go CLI Rill install: helper or official installer execution failed.",
+      "translations": {
+        "en": "Rill install failed: %s\n",
+        "zh": "Rill 安装失败：%s\n",
+        "fr": "L’installation Rill a échoué : %s\n",
+        "fa": "نصب Rill ناموفق بود: %s\n",
+        "ru": "Установка Rill не удалась: %s\n",
+        "ko": "Rill 설치에 실패했습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "331d67ee3aa79a90e274d4b12f96e07e26467f0fa3df20d34ba1ef9c41232024"
+    },
+    "cli.rill.uninstallFailed": {
+      "source": "Rill uninstall failed: %s\n",
+      "context": "Go CLI Rill uninstall: uninstall script execution failed.",
+      "translations": {
+        "en": "Rill uninstall failed: %s\n",
+        "zh": "Rill 卸载失败：%s\n",
+        "fr": "La désinstallation Rill a échoué : %s\n",
+        "fa": "حذف Rill ناموفق بود: %s\n",
+        "ru": "Удаление Rill не удалось: %s\n",
+        "ko": "Rill 제거에 실패했습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7f64537d422e237f7a0a76b36439a570dd9884ca2af5016b74f55461adec354f"
+    },
+    "cli.rill.usage.mode": {
+      "source": "rill mode requires one of: observe-only, normal, safe-disabled\n",
+      "context": "Go CLI Rill mode: invalid or missing mode value.",
+      "translations": {
+        "en": "rill mode requires one of: observe-only, normal, safe-disabled\n",
+        "zh": "rill mode 需要以下之一：observe-only、normal、safe-disabled\n",
+        "fr": "rill mode attend l’une des valeurs : observe-only, normal, safe-disabled\n",
+        "fa": "rill mode یکی از این مقادیر را می‌خواهد: observe-only، normal، safe-disabled\n",
+        "ru": "rill mode требует одно из значений: observe-only, normal, safe-disabled\n",
+        "ko": "rill mode에는 observe-only, normal, safe-disabled 중 하나가 필요합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af606ddf5da77c5db390322f2c50f7a0fe4abf531c962ce5ffea74bf6d54a9ea"
+    },
+    "cli.rill.usage.route": {
+      "source": "rill route-stage requires one of: observe, assist, auto\n",
+      "context": "Go CLI Rill route-stage: invalid or missing stage value.",
+      "translations": {
+        "en": "rill route-stage requires one of: observe, assist, auto\n",
+        "zh": "rill route-stage 需要以下之一：observe、assist、auto\n",
+        "fr": "rill route-stage attend l’une des valeurs : observe, assist, auto\n",
+        "fa": "rill route-stage یکی از این مقادیر را می‌خواهد: observe، assist، auto\n",
+        "ru": "rill route-stage требует одно из значений: observe, assist, auto\n",
+        "ko": "rill route-stage에는 observe, assist, auto 중 하나가 필요합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1e92b5ea37f555ea333d57923ba0384a6c3baae3f4e75ea4a6a74c7c23e03d82"
+    },
+    "cli.rill.usage.auto": {
+      "source": "rill auto requires one of: status, confirm, revoke\n",
+      "context": "Go CLI Rill auto subcommand: invalid or missing action.",
+      "translations": {
+        "en": "rill auto requires one of: status, confirm, revoke\n",
+        "zh": "rill auto 需要以下之一：status、confirm、revoke\n",
+        "fr": "rill auto attend l’une des actions : status, confirm, revoke\n",
+        "fa": "rill auto یکی از این مقادیر را می‌خواهد: status، confirm، revoke\n",
+        "ru": "rill auto требует одно из значений: status, confirm, revoke\n",
+        "ko": "rill auto에는 status, confirm, revoke 중 하나가 필요합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "09105671d9b166b65078b3bf6298184312f6da13af6c7e164accbee2e1a6d2ea"
+    },
+    "cli.rill.unsupportedArch": {
+      "source": "Rill native helper does not support this CPU architecture\n",
+      "context": "Go CLI Rill install: host architecture has no pinned native helper.",
+      "translations": {
+        "en": "Rill native helper does not support this CPU architecture\n",
+        "zh": "Rill native helper 不支持当前 CPU 架构\n",
+        "fr": "Le helper natif Rill ne prend pas en charge cette architecture CPU\n",
+        "fa": "helper بومی Rill از این معماری CPU پشتیبانی نمی‌کند\n",
+        "ru": "Нативный helper Rill не поддерживает эту архитектуру CPU\n",
+        "ko": "Rill native helper가 이 CPU 아키텍처를 지원하지 않습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4f7d885edce06b1a5a6adcf360b060711d49b091bf8969d78ac599a0d4cd6f84"
     }
   },
   "translationAcceptance": {

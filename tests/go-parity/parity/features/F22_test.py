@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F22 — read-only Rill handover status.
+"""F22 — Rill handover status and Go management commands.
 
 Preview evidence level: CONTAINER_VERIFIED (real legacy projection + Bash CLI).
 
@@ -12,9 +12,13 @@ and stays readable without root.
 The fixed Bash baseline is `install.sh --rill-agent-status`, which sources the
 legacy manager's `rxa_status_json`. The two surfaces are compared where they
 overlap (installed, mode); their schema/freshness differences are recorded in
-`baseline-compare.json` instead of being papered over. Install, diagnose,
-authorize and uninstall are not migrated, so the fixture asserts they are
-refused with the help/exit-2 path rather than silently accepted.
+`baseline-compare.json` instead of being papered over.
+
+Rill management (`verify`, `diagnose`, `timeline`, `mode`, `route-stage`,
+`auto status|confirm|revoke`, `fuse-ack`, `install`, `uninstall`) is migrated to
+Go. The fixture injects a fake native manager to prove argument forwarding and
+write gating; install trust-chain and extraction logic are covered by Go unit
+tests (`internal/rill`, `internal/cli/rill_test.go`).
 """
 import hashlib
 import json
@@ -233,12 +237,71 @@ def main(f):
     f.check(rootless_info.get("status") == "active",
             "non-root status reads the same state", str(rootless_info.get("status")))
 
-    # 7) Unmigrated Rill surfaces are refused, never silently accepted.
-    for sub in ("install", "diagnose", "authorize", "uninstall"):
-        refused = rill(f, active, sub)
-        f.check(refused.rc == 2, f"rill {sub} is refused with exit 2", f"rc={refused.rc}")
-        f.check("rill status" in refused.out,
-                f"rill {sub} refusal shows the supported surface", refused.out.strip()[:120])
+    # 7) Migrated Rill management commands forward to the native manager.
+    manage_root = make_root(work, "manage", mode="normal", obs_age=10)
+    (manage_root / ".idleleo-phase01-sandbox").write_text(
+        "I_ACCEPT_DISPOSABLE_SANDBOX\n", encoding="utf-8")
+    os.chmod(manage_root / ".idleleo-phase01-sandbox", 0o600)
+    manage_log = work / "manager-calls.log"
+    manage_dir = manage_root / "opt/rill-xray-agent/bin"
+    manage_dir.mkdir(parents=True, exist_ok=True)
+    manage_path = manage_dir / "rill-xray-agent-manage"
+    manage_path.write_text(
+        "#!/bin/sh\n"
+        f"printf '%s\\n' \"$*\" >> {str(manage_log)!r}\n"
+        "printf '{\"ok\":true,\"args\":\"%s\"}\\n' \"$*\"\n",
+        encoding="utf-8")
+    os.chmod(manage_path, 0o755)
+    forwarded = [
+        (["verify"], "verify-live"),
+        (["diagnose"], "runtime-forward diagnose"),
+        (["timeline"], "runtime-forward timeline"),
+        (["auto", "status"], "auto-status"),
+        (["mode", "observe-only"], "apply-mode observe-only"),
+        (["route-stage", "assist"], "route-stage assist"),
+        (["auto", "confirm"], "auto-confirm"),
+        (["auto", "revoke"], "auto-revoke"),
+        (["fuse-ack"], "fuse-ack"),
+    ]
+    for args, expected in forwarded:
+        res = f.run([f.go, "--root", str(manage_root), "rill", *args, "--json"], timeout=60)
+        f.check(res.rc == 0, f"rill {' '.join(args)} exits 0",
+                f"rc={res.rc} {res.err[:200]}")
+        doc = f.json_of(res, f"rill {' '.join(args)} json") or {}
+        f.check(doc.get("ok") is True and doc.get("args") == expected,
+                f"rill {' '.join(args)} forwards {expected!r}",
+                str(doc)[:200])
+    f.check(manage_log.is_file() and len(manage_log.read_text().splitlines()) == len(forwarded),
+            "native manager saw exactly one call per subcommand",
+            str(manage_log.read_text()[:300] if manage_log.is_file() else "missing"))
+    bad_mode = rill(f, manage_root, "mode", "bogus")
+    f.check(bad_mode.rc == 2, "invalid rill mode exits 2", f"rc={bad_mode.rc}")
+    no_manage = rill(f, active, "verify")
+    f.check(no_manage.rc == 6, "missing Rill manager exits 6", f"rc={no_manage.rc}")
+    no_yes = rill(f, manage_root, "install")
+    f.check(no_yes.rc == 1, "rill install without --yes exits 1", f"rc={no_yes.rc}")
+    no_source = rill(f, manage_root, "install", "--yes")
+    f.check(no_source.rc == 2, "rill install without bundle/release exits 2",
+            f"rc={no_source.rc}")
+    bad_bundle = work / "bad-bundle.tar.gz"
+    bad_bundle.write_bytes(b"not a real bundle")
+    trust = f.run([f.go, "--root", str(manage_root), "--lang", "en", "rill", "install",
+                   "--bundle", str(bad_bundle), "--bundle-sha256", "0" * 64, "--yes"], timeout=60)
+    f.check(trust.rc == 8 and "trust check failed" in trust.err,
+            "rill install rejects a bad bundle digest", f"rc={trust.rc} {trust.err[:160]}")
+    uninstall_absent = work / "uninstall-absent"
+    uninstall_absent.mkdir()
+    absent_uninstall = rill(f, uninstall_absent, "uninstall", "--json")
+    absent_doc = f.json_of(absent_uninstall, "uninstall absent json") or {}
+    f.check(absent_uninstall.rc == 0 and absent_doc.get("installed") is False,
+            "rill uninstall on an absent agent is a no-op",
+            f"rc={absent_uninstall.rc} {absent_uninstall.out[:120]}")
+    installed_no_yes = rill(f, manage_root, "uninstall")
+    f.check(installed_no_yes.rc == 1,
+            "rill uninstall on an installed agent requires --yes",
+            f"rc={installed_no_yes.rc}")
+    f.write_json("management-forwarding.json", {"forwarded": [
+        {"args": args, "managerArgs": expected} for args, expected in forwarded]})
     no_sub = f.run([f.go, "--root", str(active), "rill"], timeout=30)
     f.check(no_sub.rc == 2, "rill without a subcommand exits 2", f"rc={no_sub.rc}")
     bogus = rill(f, active, "status", "--bogus")
@@ -292,7 +355,7 @@ def main(f):
         "notes": [
             "Bash rxa_status_json reports installed=true after creating a default config; Go projects actual files.",
             "Bash status JSON has no observation age/status; Go adds active/stale/installed-unobserved with a 600s freshness limit (Bash verify uses 3700s).",
-            "Install/diagnose/authorize/uninstall stay on the Bash side; Go refuses them with usage/exit 2.",
+            "Go now forwards verify/diagnose/timeline/mode/route-stage/auto/fuse-ack to the native manager and implements pinned install/uninstall; Bash status divergences above remain.",
         ],
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 

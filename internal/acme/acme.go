@@ -61,6 +61,28 @@ type Config struct {
 	CertGroup string
 	// Takeover replaces a certificate that the operator marked as user-managed.
 	Takeover bool
+
+	// Challenge selects the ACME challenge: "http-01" (default, webroot) or
+	// "dns-01" (wildcards and hosts without a public HTTP webroot).
+	Challenge string
+	// DNS-01 provider settings. Provider "exec" runs DNSHook with
+	// "present|cleanup <fqdn> <value>"; "rfc2136" performs signed or unsigned
+	// RFC 2136 dynamic updates against DNSNameserver.
+	DNSProvider             string
+	DNSHook                 string
+	DNSNameserver           string
+	DNSZone                 string
+	DNSTSIGKey              string
+	DNSTSIGSecret           string
+	DNSTSIGAlgorithm        string
+	DNSResolver             string
+	DNSPropagationTimeout   time.Duration
+	DNSPollingInterval      time.Duration
+	DNSSkipPropagationCheck bool
+	// EABKid/EABHMAC enable ACME external account binding (RFC 8555 §7.3.4)
+	// for CAs such as ZeroSSL or private CAs.
+	EABKid  string
+	EABHMAC string
 }
 
 // Result reports what happened.
@@ -243,14 +265,32 @@ func Renew(ctx context.Context, cfg Config) (Result, error) {
 	return Issue(ctx, cfg)
 }
 
-// Preflight validates the domain and HTTP-01 webroot against the staging CA
+// Preflight validates the domain and challenge setup against the staging CA
 // without installing anything. This mirrors the acme.sh flow the Bash
 // installer used: try staging first, discard it, then issue for production.
 func Preflight(ctx context.Context, cfg Config) error {
-	if cfg.Domain == "" || cfg.Webroot == "" {
-		return fmt.Errorf("domain and webroot are required")
+	switch cfg.challengeType() {
+	case HTTP01Challenge:
+		if cfg.Domain == "" || cfg.Webroot == "" {
+			return fmt.Errorf("domain and webroot are required")
+		}
+		if err := validateDomain(cfg.Domain); err != nil {
+			return err
+		}
+	case DNS01Challenge:
+		if cfg.Domain == "" {
+			return fmt.Errorf("domain is required")
+		}
+		if err := validateDNSDomain(cfg.Domain); err != nil {
+			return err
+		}
+		if _, err := newDNSProvider(cfg); err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("unsupported ACME challenge %q", cfg.Challenge)
 	}
-	if err := validateDomain(cfg.Domain); err != nil {
+	if err := validateEAB(cfg); err != nil {
 		return err
 	}
 	if err := migrateLegacyAccount(cfg); err != nil {
@@ -330,10 +370,28 @@ func validateConfig(cfg Config) error {
 	if cfg.DirectoryURL == "" {
 		return fmt.Errorf("acme directory URL is required")
 	}
-	if cfg.Domain == "" || cfg.Webroot == "" || cfg.CertFile == "" || cfg.KeyFile == "" {
-		return fmt.Errorf("domain, webroot, cert file and key file are required")
+	switch cfg.challengeType() {
+	case HTTP01Challenge:
+		if cfg.Domain == "" || cfg.Webroot == "" || cfg.CertFile == "" || cfg.KeyFile == "" {
+			return fmt.Errorf("domain, webroot, cert file and key file are required")
+		}
+		if err := validateDomain(cfg.Domain); err != nil {
+			return err
+		}
+	case DNS01Challenge:
+		if cfg.Domain == "" || cfg.CertFile == "" || cfg.KeyFile == "" {
+			return fmt.Errorf("domain, cert file and key file are required")
+		}
+		if err := validateDNSDomain(cfg.Domain); err != nil {
+			return err
+		}
+		if _, err := newDNSProvider(cfg); err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("unsupported ACME challenge %q (supported: http-01, dns-01)", cfg.Challenge)
 	}
-	return validateDomain(cfg.Domain)
+	return validateEAB(cfg)
 }
 
 func isAccountMissing(err error) bool {
@@ -366,6 +424,15 @@ func validateDomain(domain string) error {
 		return fmt.Errorf("invalid ACME domain %q", domain)
 	}
 	return nil
+}
+
+// validateDNSDomain allows a single leading wildcard label for DNS-01 while
+// keeping the same rejection rules for every other character.
+func validateDNSDomain(domain string) error {
+	if strings.HasPrefix(domain, "*.") {
+		return validateDomain(strings.TrimPrefix(domain, "*."))
+	}
+	return validateDomain(domain)
 }
 
 func loadOrCreateAccountKey(path string) (crypto.Signer, error) {

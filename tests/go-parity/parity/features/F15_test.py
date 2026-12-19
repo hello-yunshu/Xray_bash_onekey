@@ -368,14 +368,12 @@ def main(f):
         f.write_json("watch-output.json", {"stdout": watch.out, "stderr": watch.err,
                                             "exitCode": watch.rc})
 
-        # Counter mutation is deliberately not part of the Go stats contract.
-        for flag in ("--reset", "--yes"):
-            refused = f.run([f.go, "--root", str(root), "stats", flag], timeout=30)
-            f.check(refused.rc == 2, f"stats {flag} is refused with exit 2",
-                    f"rc={refused.rc}")
-            f.check("unknown flag" in refused.err,
-                    f"stats {flag} refusal names the unknown flag",
-                    refused.err.strip()[:160])
+        # Unknown flags stay rejected; reset is covered after the read-only
+        # assertions so clearing counters cannot perturb earlier snapshots.
+        bogus = f.run([f.go, "--root", str(root), "stats", "--bogus"], timeout=30)
+        f.check(bogus.rc == 2 and "unknown flag" in bogus.err,
+                "unknown stats flag exits 2",
+                f"rc={bogus.rc} {bogus.err.strip()[:160]}")
 
         # 7) Argument and config failures.
         bad_timeout = f.run([f.go, "--root", str(root), "stats", "--timeout", "nope"], timeout=30)
@@ -454,6 +452,54 @@ def main(f):
                     "stats.json is 0640", oct(stats_path.stat().st_mode & 0o777))
         f.check(sched_cfg.read_bytes() == sched_cfg_before,
                 "schedule stats-collect leaves the runtime config untouched")
+
+        # 9b) Go --reset: explicit confirmation, mutual exclusion, real
+        # StatsService reset, post-reset counters and idempotent repeat.
+        before_reset_digest = f.tree_digest(root)
+        reset_unconfirmed = f.run([f.go, "--root", str(root), "stats", "--reset"], timeout=30)
+        f.check(reset_unconfirmed.rc == 1, "stats --reset without --yes exits 1",
+                f"rc={reset_unconfirmed.rc} {reset_unconfirmed.err.strip()[:160]}")
+        before_reset = statsquery(f, xray, server) or {}
+        f.check(int(before_reset.get(up_name, 0)) > 0,
+                "counters still hold traffic before confirmed reset",
+                str(before_reset.get(up_name)))
+        for args, label in (
+            (["stats", "--reset", "--watch"], "reset plus watch"),
+            (["stats", "--yes"], "--yes without --reset"),
+        ):
+            bad = f.run([f.go, "--root", str(root), *args], timeout=30)
+            f.check(bad.rc == 2, f"{label} exits 2", f"rc={bad.rc}")
+        reset = f.run([f.go, "--root", str(root), "stats", "--reset", "--yes", "--json"], timeout=60)
+        f.check(reset.rc == 0, "stats --reset --yes exits 0", f"rc={reset.rc} {reset.err[:200]}")
+        reset_doc = f.json_of(reset, "reset json") or {}
+        f.write_json("stats-reset.json", reset_doc)
+        f.check(reset_doc.get("reset") is True, "reset JSON reports reset=true",
+                str(reset_doc.get("reset")))
+        reset_map = {s.get("name"): int(s.get("value", "0") or 0)
+                     for s in reset_doc.get("stat", []) if isinstance(s, dict)}
+        f.check(reset_map.get(up_name, 0) == 0 and reset_map.get(down_name, 0) == 0,
+                "reset response reports zeroed inbound counters", str(reset_map))
+        after_reset = statsquery(f, xray, server) or {}
+        # The stats API inbound itself gains traffic from these queries; only
+        # the traffic inbound under test must be zero.
+        f.check(int(after_reset.get(up_name, 0)) == 0 and int(after_reset.get(down_name, 0)) == 0,
+                "direct statsquery confirms traffic counters were cleared", str(after_reset))
+        reset_text = f.run([f.go, "--root", str(root), "stats", "--reset", "--yes"], timeout=60)
+        f.check(reset_text.rc == 0 and "reset=true" in reset_text.out,
+                "repeat confirmed reset is idempotent", reset_text.out[:200])
+        reset_root_digest = f.tree_digest(root)
+        f.check(reset_root_digest == before_reset_digest,
+                "confirmed reset leaves the root tree byte-identical",
+                f"{before_reset_digest[:12]} -> {reset_root_digest[:12]}")
+        f.write_json("reset-contract.json", {
+            "confirmed_exit": reset.rc,
+            "unconfirmed_exit": reset_unconfirmed.rc,
+            "reset_flag": reset_doc.get("reset"),
+            "counters_before": {up_name: before_reset.get(up_name),
+                                down_name: before_reset.get(down_name)},
+            "counters_after": reset_map,
+            "bash_baseline": "scripts/xray_stats.sh --reset [--yes] uses -reset=true then a reset=false snapshot",
+        })
 
         # 10) API down: Go exits 8; the Bash baseline reports 2.
         stop_xray(proc)

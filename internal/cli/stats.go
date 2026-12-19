@@ -19,14 +19,26 @@ import (
 // zero-counter contract do not need an installed Xray binary.
 var statsQuery = host.Run
 
-// statsCommand implements the read-only `--stats` replacement. It queries the
-// running Xray API with reset=false, so it never mutates counters or files.
+// statsCommand implements the `--stats` replacement. Queries default to
+// reset=false; `--reset --yes` explicitly clears counters through the same
+// Xray StatsService call the legacy `--stats-reset` path used.
 func statsCommand(ctx context.Context, opts Options, cfg config, args []string) int {
 	if rc, ok := checkFlags(opts, cfg, args, "stats"); ok && rc != 0 {
 		return rc
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
-	if !hasFlag(args, "--watch") && (flagValue(args, "--interval") != "" || flagValue(args, "--samples") != "") {
+	reset := hasFlag(args, "--reset")
+	yes := hasFlag(args, "--yes")
+	watch := hasFlag(args, "--watch")
+	if watch && reset {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.resetWatch"))
+		return 2
+	}
+	if yes && !reset {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.yesReset"))
+		return 2
+	}
+	if !watch && (flagValue(args, "--interval") != "" || flagValue(args, "--samples") != "") {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.watch"))
 		return 2
 	}
@@ -88,7 +100,11 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	if pattern == "" {
 		pattern = "inbound>>>"
 	}
-	if hasFlag(args, "--watch") {
+	if reset && !yes {
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.resetConfirm"))
+		return 1
+	}
+	if watch {
 		interval := 5 * time.Second
 		if raw := flagValue(args, "--interval"); raw != "" {
 			d, parseErr := time.ParseDuration(raw)
@@ -109,6 +125,26 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		}
 		return watchStats(ctx, opts, cfg, server, pattern, timeout, interval, samples)
 	}
+	if reset {
+		res, err := statsQuery(ctx, host.ExecSpec{
+			Path:    "xray",
+			Args:    []string{"api", "statsquery", "--server=" + server, "-pattern", pattern, "-reset=true"},
+			Timeout: timeout,
+		})
+		if err != nil {
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failed", err.Error()))
+			return 8
+		}
+		if res.ExitCode != 0 {
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failedExit", res.ExitCode, strings.TrimSpace(res.Stderr)))
+			return 8
+		}
+		var cleared map[string]json.RawMessage
+		if err := json.Unmarshal([]byte(res.Stdout), &cleared); err != nil {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badjson"))
+			return 8
+		}
+	}
 	res, err := statsQuery(ctx, host.ExecSpec{
 		Path:    "xray",
 		Args:    []string{"api", "statsquery", "--server=" + server, "-pattern", pattern, "-reset=false"},
@@ -123,12 +159,24 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		return 8
 	}
 	if cfg.json {
-		var parsed any
+		var parsed map[string]json.RawMessage
 		if err := json.Unmarshal([]byte(res.Stdout), &parsed); err != nil {
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badjson"))
 			return 8
 		}
+		if reset {
+			if parsed == nil {
+				parsed = map[string]json.RawMessage{}
+			}
+			if _, ok := parsed["stat"]; !ok {
+				parsed["stat"] = json.RawMessage("[]")
+			}
+			parsed["reset"] = json.RawMessage("true")
+		}
 		return writeJSON(opts, parsed)
+	}
+	if reset {
+		fmt.Fprintln(opts.Out, "reset=true")
 	}
 	var out struct {
 		Stat []struct {

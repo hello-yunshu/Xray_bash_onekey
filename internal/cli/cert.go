@@ -48,6 +48,35 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 	webroot := flagValue(rest, "--webroot")
 	certFile := flagValue(rest, "--cert-out")
 	keyFile := flagValue(rest, "--key-out")
+	challenge := certOption(rest, "challenge", "IDLELEO_ACME_CHALLENGE")
+	if challenge == "" {
+		challenge = acme.HTTP01Challenge
+	}
+	dnsProvider := certOption(rest, "dns-provider", "IDLELEO_ACME_DNS_PROVIDER")
+	dnsHook := certOption(rest, "dns-hook", "IDLELEO_ACME_DNS_HOOK")
+	dnsNameserver := certOption(rest, "dns-nameserver", "IDLELEO_ACME_DNS_NAMESERVER")
+	dnsZone := certOption(rest, "dns-zone", "IDLELEO_ACME_DNS_ZONE")
+	dnsTSIGKey := certOption(rest, "dns-tsig-key", "IDLELEO_ACME_DNS_TSIG_KEY")
+	dnsTSIGSecret := certOption(rest, "dns-tsig-secret", "IDLELEO_ACME_DNS_TSIG_SECRET")
+	dnsTSIGAlgorithm := certOption(rest, "dns-tsig-algorithm", "IDLELEO_ACME_DNS_TSIG_ALGORITHM")
+	dnsResolver := certOption(rest, "dns-resolver", "IDLELEO_ACME_DNS_RESOLVER")
+	eabKid := certOption(rest, "eab-kid", "IDLELEO_ACME_EAB_KID")
+	eabHMAC := certOption(rest, "eab-hmac", "IDLELEO_ACME_EAB_HMAC")
+	var dnsPropagationTimeout, dnsPollingInterval time.Duration
+	if raw := certOption(rest, "dns-propagation-timeout", "IDLELEO_ACME_DNS_PROPAGATION_TIMEOUT"); raw != "" {
+		d, err := time.ParseDuration(raw)
+		if err != nil || d < 0 {
+			return fail(opts, cfg, &change.UsageError{Msg: "--dns-propagation-timeout must be a duration such as 60s"})
+		}
+		dnsPropagationTimeout = d
+	}
+	if raw := certOption(rest, "dns-polling-interval", "IDLELEO_ACME_DNS_POLLING_INTERVAL"); raw != "" {
+		d, err := time.ParseDuration(raw)
+		if err != nil || d <= 0 {
+			return fail(opts, cfg, &change.UsageError{Msg: "--dns-polling-interval must be a positive duration such as 2s"})
+		}
+		dnsPollingInterval = d
+	}
 	explicitDirectory := flagValue(rest, "--directory")
 	if explicitDirectory == "" {
 		explicitDirectory = os.Getenv("IDLELEO_ACME_DIRECTORY")
@@ -62,8 +91,17 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 			directory = acme.StagingDirectory
 		}
 	}
-	if domain == "" || webroot == "" || certFile == "" || keyFile == "" {
-		return usage(opts, cfg.lang, "help")
+	switch challenge {
+	case acme.HTTP01Challenge:
+		if domain == "" || webroot == "" || certFile == "" || keyFile == "" {
+			return usage(opts, cfg.lang, "help")
+		}
+	case acme.DNS01Challenge:
+		if domain == "" || certFile == "" || keyFile == "" {
+			return usage(opts, cfg.lang, "help")
+		}
+	default:
+		return fail(opts, cfg, &change.UsageError{Msg: "--challenge must be http-01 or dns-01"})
 	}
 	if cfg.root != "/" {
 		return usage(opts, cfg.lang, "help")
@@ -95,21 +133,35 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 	}
 
 	spec := acme.Config{
-		DirectoryURL:   directory,
-		CACertFile:     flagValue(rest, "--ca-cert"),
-		Insecure:       hasFlag(rest, "--insecure-skip-verify"),
-		Email:          flagValue(rest, "--email"),
-		Domain:         domain,
-		Webroot:        webroot,
-		CertFile:       certFile,
-		KeyFile:        keyFile,
-		AccountKeyFile: accountKey,
-		StateFile:      stateFile,
-		RenewBefore:    renewBefore,
-		Force:          hasFlag(rest, "--force"),
-		ReloadCommand:  flagValue(rest, "--reload-command"),
-		CertGroup:      certGroup,
-		Takeover:       takeover,
+		DirectoryURL:            directory,
+		CACertFile:              flagValue(rest, "--ca-cert"),
+		Insecure:                hasFlag(rest, "--insecure-skip-verify"),
+		Email:                   flagValue(rest, "--email"),
+		Domain:                  domain,
+		Webroot:                 webroot,
+		CertFile:                certFile,
+		KeyFile:                 keyFile,
+		AccountKeyFile:          accountKey,
+		StateFile:               stateFile,
+		RenewBefore:             renewBefore,
+		Force:                   hasFlag(rest, "--force"),
+		ReloadCommand:           flagValue(rest, "--reload-command"),
+		CertGroup:               certGroup,
+		Takeover:                takeover,
+		Challenge:               challenge,
+		DNSProvider:             dnsProvider,
+		DNSHook:                 dnsHook,
+		DNSNameserver:           dnsNameserver,
+		DNSZone:                 dnsZone,
+		DNSTSIGKey:              dnsTSIGKey,
+		DNSTSIGSecret:           dnsTSIGSecret,
+		DNSTSIGAlgorithm:        dnsTSIGAlgorithm,
+		DNSResolver:             dnsResolver,
+		DNSPropagationTimeout:   dnsPropagationTimeout,
+		DNSPollingInterval:      dnsPollingInterval,
+		DNSSkipPropagationCheck: hasFlag(rest, "--dns-skip-propagation-check"),
+		EABKid:                  eabKid,
+		EABHMAC:                 eabHMAC,
 	}
 
 	cfg.json = cfg.json || hasFlag(rest, "--json")
@@ -141,7 +193,20 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 			fmt.Fprintf(opts.Out, "renewAt: %s\n", ins.RenewAt)
 		}
 		fmt.Fprintf(opts.Out, "renewBefore: %s\n", ins.RenewBefore)
-		fmt.Fprintf(opts.Out, "challenge: http-01 (webroot %s)\n", webroot)
+		if challenge == acme.DNS01Challenge {
+			detail := dnsProvider
+			if dnsProvider == acme.DNSProviderExec {
+				detail = fmt.Sprintf("exec hook %s", dnsHook)
+			} else if dnsProvider == acme.DNSProviderRFC2136 {
+				detail = fmt.Sprintf("rfc2136 nameserver %s", dnsNameserver)
+			}
+			fmt.Fprintf(opts.Out, "challenge: dns-01 (%s)\n", detail)
+		} else {
+			fmt.Fprintf(opts.Out, "challenge: http-01 (webroot %s)\n", webroot)
+		}
+		if eabKid != "" {
+			fmt.Fprintf(opts.Out, "eab: kid=%s (hmac configured)\n", eabKid)
+		}
 		fmt.Fprintf(opts.Out, "directory: %s\n", directory)
 		reload := "none (idleleo schedule reloads services after renewal)"
 		if spec.ReloadCommand != "" {
@@ -202,6 +267,16 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 		fmt.Fprintln(opts.Out, "reload: done")
 	}
 	return 0
+}
+
+// certOption resolves a flag first and falls back to its documented
+// IDLELEO_ACME_* environment variable. Secrets (EAB HMAC, TSIG secret) should
+// prefer the environment so they never appear in process arguments.
+func certOption(args []string, flag, env string) string {
+	if value := flagValue(args, "--"+flag); value != "" {
+		return value
+	}
+	return os.Getenv(env)
 }
 
 type certRenewalStatus struct {
@@ -280,11 +355,18 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 		}
 		certPath = filepath.Join(paths.Root, certRel)
 	}
-	_, err = paths.Join(keyRel, false)
-	keyPresent := err == nil
+	// Paths.Join returns the resolved path even when the final component does
+	// not exist yet (write targets), so presence must be checked explicitly.
+	keyPath, err := paths.Join(keyRel, false)
+	keyPresent := false
 	if err != nil && !os.IsNotExist(err) {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.cert.key.unsafe", err))
 		return 1
+	}
+	if err == nil {
+		if info, statErr := os.Lstat(keyPath); statErr == nil && info.Mode().IsRegular() && info.Mode()&os.ModeSymlink == 0 {
+			keyPresent = true
+		}
 	}
 	inspection, err := acme.Inspect(certPath, schedule.CertRenewWindow)
 	if err != nil {

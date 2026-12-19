@@ -13,6 +13,7 @@ import (
 	"syscall"
 	"testing"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/container"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
@@ -531,6 +532,51 @@ func TestUninstallReportsIgnoredComponentRemovalFailure(t *testing.T) {
 	}
 	if !found {
 		t.Fatalf("removal failure hidden from warnings: %+v", report)
+	}
+}
+
+// The systemd-free product container runs Xray through container.Down/pid
+// files, not systemd. Uninstall must stop that runtime instead of calling a
+// systemctl shim and leaving Xray listening after its config was removed.
+func TestUninstallDirectContainerStopsContainerRuntime(t *testing.T) {
+	root := sandbox(t)
+	stubManagedNginx(t, nil, nil)
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "reality",
+		Port: 18444, Domain: "example.com", NoService: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	oldDirect, oldDown := uninstallDirectContainer, uninstallContainerDown
+	t.Cleanup(func() { uninstallDirectContainer, uninstallContainerDown = oldDirect, oldDown })
+	uninstallDirectContainer = func(string) bool { return true }
+	downCalled := false
+	uninstallContainerDown = func(_ context.Context, spec container.Spec) (container.DownReport, error) {
+		downCalled = true
+		if spec.Root != root || spec.AllowContainerWrites {
+			t.Fatalf("container down spec = %+v", spec)
+		}
+		return container.DownReport{Stopped: []string{"xray", "nginx"}}, nil
+	}
+	systemctlCalled := false
+	stubService(t, func(context.Context, ...string) error {
+		systemctlCalled = true
+		return fmt.Errorf("systemctl must not be used in direct container mode")
+	}, func(context.Context, ...string) string { return "inactive" })
+	report, err := Uninstall(context.Background(), UninstallSpec{Root: root, Purge: true})
+	if err != nil {
+		t.Fatalf("uninstall: %v", err)
+	}
+	if !downCalled || systemctlCalled {
+		t.Fatalf("downCalled=%v systemctlCalled=%v", downCalled, systemctlCalled)
+	}
+	if !report.ServiceStopped {
+		t.Fatalf("report did not record the container runtime stop: %+v", report)
+	}
+	for _, warning := range report.Warnings {
+		if strings.Contains(warning, "xray service stop failed") {
+			t.Fatalf("direct-container uninstall emitted a systemd warning: %+v", report.Warnings)
+		}
 	}
 }
 
