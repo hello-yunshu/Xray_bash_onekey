@@ -1,0 +1,104 @@
+{
+  "binaries": {
+    "after": {
+      "bytes": 15343776,
+      "path": "/tmp/idleleo-opt",
+      "sha256": "d16effe0982b09942ae471c2137d26da3d53fd672e5a33bfaf20cad43f5b9abc"
+    },
+    "before": {
+      "bytes": 15343776,
+      "path": "/tmp/idleleo-p1",
+      "sha256": "4fb41d6ce06f0c08b256a132e95d629f3fa47673c47e302a454b2425b001a005"
+    }
+  },
+  "commands": {
+    "cert_status_json": {
+      "after": {
+        "maxRssKb": 10172,
+        "medianMs": 14.14,
+        "minMs": 11.42,
+        "p95Ms": 25.34
+      },
+      "before": {
+        "maxRssKb": 16124,
+        "medianMs": 37.69,
+        "minMs": 27.07,
+        "p95Ms": 57.48
+      }
+    },
+    "help": {
+      "after": {
+        "maxRssKb": 15312,
+        "medianMs": 32.99,
+        "minMs": 26.35,
+        "p95Ms": 49.14
+      },
+      "before": {
+        "maxRssKb": 15788,
+        "medianMs": 39.78,
+        "minMs": 28.83,
+        "p95Ms": 48.55
+      }
+    },
+    "rill_status_json": {
+      "after": {
+        "maxRssKb": 10064,
+        "medianMs": 14.03,
+        "minMs": 11.58,
+        "p95Ms": 25.45
+      },
+      "before": {
+        "maxRssKb": 16164,
+        "medianMs": 48.62,
+        "minMs": 27.61,
+        "p95Ms": 77.44
+      }
+    },
+    "show_json": {
+      "after": {
+        "maxRssKb": 15548,
+        "medianMs": 40.25,
+        "minMs": 26.73,
+        "p95Ms": 62.02
+      },
+      "before": {
+        "maxRssKb": 16020,
+        "medianMs": 35.13,
+        "minMs": 28.87,
+        "p95Ms": 54.33
+      }
+    },
+    "version": {
+      "after": {
+        "maxRssKb": 15208,
+        "medianMs": 29.96,
+        "minMs": 24.81,
+        "p95Ms": 44.33
+      },
+      "before": {
+        "maxRssKb": 15924,
+        "medianMs": 34.55,
+        "minMs": 26.78,
+        "p95Ms": 52.04
+      }
+    }
+  },
+  "parallel": {
+    "rill_status_16x4": {
+      "afterMs": 102.4,
+      "beforeMs": 370.4,
+      "speedup": 3.62,
+      "total": 16,
+      "workers": 4
+    },
+    "rill_status_32x8": {
+      "afterMs": 258.2,
+      "beforeMs": 562.3,
+      "speedup": 2.18,
+      "total": 32,
+      "workers": 8
+    }
+  },
+  "samples": 25,
+  "schemaVersion": 1
+}

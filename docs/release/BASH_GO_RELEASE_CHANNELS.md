@@ -3,6 +3,10 @@
 > 结论：两条通道**物理与契约隔离**。Go 通道不会读取或写入 Bash 的
 > `shell_online_version` / `shell_release_sha256`，也不会把 Bash 用户自动切到 Go。
 > 证据等级：`CONTAINER_VERIFIED`。
+>
+> 第二轮 RC 收尾（2026-12-20）后状态不变：Bash 冻结在 `v3.3.6`（未改 `install.sh`/`scripts/`/
+> `shell_version`、未触发 Bash Release）；Go RC 制品 `dist/rc-1c05b26a8/` 未签名、未发布、
+> 未切换默认入口；草稿 PR #201 仅用于 CI 预合并验证。
 
 ## 1. 两条通道对照
 

@@ -1,0 +1,77 @@
+{
+  "binary_version": "idleleo 0.2.0-phase04\uff08Go\uff09",
+  "checks": {
+    "failed": 0,
+    "passed": 30
+  },
+  "config_bytes_kept_on_upgrade": true,
+  "environment": "Ubuntu 24.04 container with real systemd (Docker in QEMU VM)",
+  "gate": "P1-02",
+  "install": {
+    "binaryPath": "/usr/local/bin/xray",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "configSha256": "fb45360c1e1f6728c8c3c83e44c65f0a711389ffdddac30bda7abcf0a0996475",
+    "freedomAllowRule": "added",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
+    "mode": "reality",
+    "nginxManaged": false,
+    "nginxVerified": false,
+    "ownedResources": [
+      "usr/local/bin/xray",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/systemd/system/xray.service"
+    ],
+    "preservedConfig": false,
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "tls": "Reality",
+    "transport": "raw",
+    "unitPath": "/etc/systemd/system/xray.service",
+    "validatorExit": 0,
+    "warnings": []
+  },
+  "os_release": [
+    "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+    "NAME=\"Ubuntu\"",
+    "VERSION_ID=\"24.04\"",
+    "VERSION=\"24.04.5 LTS (Noble Numbat)\""
+  ],
+  "result": "PASS",
+  "uninstall": {
+    "configPreserved": false,
+    "removed": [
+      "etc/systemd/system/xray.service",
+      "usr/local/bin/xray",
+      "etc/idleleo/v1/metadata.json",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/idleleo/conf/nginx",
+      "var/log/xray"
+    ],
+    "serviceDisabled": true,
+    "serviceStopped": true,
+    "warnings": []
+  },
+  "upgrade": {
+    "binaryPath": "/usr/local/bin/xray",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "configSha256": "fb45360c1e1f6728c8c3c83e44c65f0a711389ffdddac30bda7abcf0a0996475",
+    "freedomAllowRule": "present",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
+    "mode": "reality",
+    "nginxManaged": false,
+    "nginxVerified": false,
+    "ownedResources": [
+      "usr/local/bin/xray",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/systemd/system/xray.service"
+    ],
+    "preservedConfig": true,
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "tls": "Reality",
+    "transport": "raw",
+    "unitPath": "/etc/systemd/system/xray.service",
+    "validatorExit": 0,
+    "warnings": []
+  }
+}

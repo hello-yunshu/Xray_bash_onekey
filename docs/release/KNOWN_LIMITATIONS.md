@@ -1,7 +1,9 @@
 # Go 管理器 RC — 已知限制、未实现能力与外部专项
 
-> 更新：2026-12-20，对应产品提交 `e4067146c68209cdecdb0e1487bb92daa69c7261`
-> （分支 `work/go-hardening-parity-20261119`）。
+> 更新：2026-12-20（第二轮 RC 收尾），产品提交
+> `1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`），
+> 证据根 `tests/go-parity/evidence/rc-final-20261220/`。上一轮 `e4067146c` 的证据保留在
+> `tests/go-parity/evidence/rc-20261220/`。
 >
 > 原则：做不到的写清楚“是什么、为什么、影响、解锁条件”，不把隔离 VM / 本地 CA /
 > 模拟网络写成真实公网结果。统一门禁编号、证据路径与状态见
@@ -13,8 +15,9 @@
 | 项 | 事实 |
 |---|---|
 | 主验收环境 | QEMU TCG 虚拟机：Debian 13 (trixie)、systemd 257、root、4 vCPU、xray 26.10.31、nginx 1.26.3、fail2ban 1.1.0 |
-| 第二环境 | Debian 13 宿主（无 systemd、无 sshd、PID1=tini、fail2ban 1.1.0）用于 F20 无 sshd 分支与静态检查 |
-| 历史容器证据 | Ubuntu 24.04 固定 digest 容器（Phase 03/04、旧 F01–F28 preview）；仅作为历史与 CI 对照，不冒充本轮 VM 结果 |
+| 第二环境 | QEMU TCG 虚拟机 node-a：Debian 13、systemd、root；用于双机 relay 的 origin、netem 与 BBR apply/reboot/rollback |
+| 宿主 | Debian 13 宿主（无 systemd、无 sshd、PID1=tini、fail2ban 1.1.0）：静态/竞态/L0 与无 sshd 回归 |
+| 嵌套 Docker 环境 | 本任务宿主无 `CAP_SYS_ADMIN`（无法运行 docker daemon）；Docker daemon 运行在 QEMU Debian 13 VM 内（TCG，无桥接 iptables，容器使用 `--network host`）。Ubuntu 24.04、Pebble、产品镜像均在该环境真实执行；镜像拉取经可达镜像源，受限网络构建 Xray 安装器时临时传入 `-p` 代理（不改仓库 `docker/Dockerfile`） |
 | 真实 VPS / 公网 | **未使用**；真实公网 CA、运营商网络、云厂商公网防火墙、跨地域性能、公网 BBR 收益、公网 Reality 连通性全部登记为 P2 `DEFERRED` |
 | 虚拟化差异 | QEMU TCG 比物理机慢；网络是 slirp NAT 或宿主回环隧道；不代表真实网卡/云网络 |
 
@@ -31,10 +34,12 @@
 | EXT-05 | 实际公网 BBR 吞吐收益 | 两端公网主机 + 真实瓶颈链路 | cubic/bbr 各 3 轮对照，不能用回环结果代替 |
 | EXT-06 | 真实公网 Reality 连通性 | 公网客户端/服务端 | 公网双端真实握手与 HTTP 回源；本地等价证据见 F01 |
 
-**DNS-01、EAB 属于 `NOT_IMPLEMENTED`，不是“缺少测试环境”**：产品当前仅实现 ACME
-HTTP-01 + webroot（`idleleo xray cert issue|renew`）。公网 CA、真实域名与 DNS-01/EAB
-均未实现/未验收；`tests/go-parity/acme/` 的 Pebble 脚本保留，但本机无 docker daemon，
-本轮未运行 Pebble 容器（F12 使用 fixture 内进程内 ACME v2 CA 完成签发/续期/负面测试）。
+**DNS-01、EAB 已实现并通过本地 Pebble 真实 ACME 协议验证**（P1-16，`ACME_LOCAL_PEBBLE`，
+51/0）；它们不再是 `NOT_IMPLEMENTED`。但**真实公网 CA、真实域名与公网 DNS 传播**仍属
+外部专项 EXT-01（`DEFERRED`），不能用 Pebble 结果冒充公网验收。
+DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任意 DNS/API）与 `rfc2136`
+（动态更新，支持 TSIG）；未内置 Cloudflare/AliDNS 等商业 API SDK；不自动跟随
+`_acme-challenge` 的 CNAME 委托（可由钩子自行处理）。
 
 ## 3. 自动更新与发布通道
 
@@ -53,21 +58,26 @@ HTTP-01 + webroot（`idleleo xray cert issue|renew`）。公网 CA、真实域�
 - 原生实现基于 **lego v5.6.0**（vendor，离线可构建），入口 `idleleo xray cert issue|renew`；
   HTTP-01/webroot、账户/订单、原子证书替换（temp+fsync+rename）、证书 0644 / 私钥 0600、
   webroot token 校验、reload 失败恢复旧证书对均已实现。
-- F12 使用进程内 ACME v2 CA 验证签发、窗口内跳过、强制续期、reload 回滚与负面用例；
-  这是本地 CA，不是 Pebble 容器，也不是公网 CA。
-- **未实现**：DNS-01、EAB。**未验收**：真实公网 CA、真实域名、Bash 的
-  `idleleo-nginx` 组/重启语义。保留的外部续约状态契约（DER 指纹变化才重启/重载、
+- 新增 **DNS-01**（`--challenge dns-01`，通配符域名，`--dns-provider exec|rfc2136`，
+  可选 `--dns-resolver`、传播超时/轮询、RFC2136 TSIG）与 **EAB**
+  （`--eab-kid/--eab-hmac` 或 `IDLELEO_ACME_EAB_KID/HMAC`；敏感值不会进入日志/帮助输出）。
+  CLI 单测 `internal/acme/dns_test.go`、`internal/cli/cert_test.go`；F12 增加 DNS-01+EAB
+  只读 dry-run 与非法参数断言；P1-16 在 Pebble 容器（要求 EAB）中真实签发/续期/失败
+  路径 51 项全通过（HTTP-01、DNS-01 通配符、EAB 缺失/错误拒绝、旧证书对保留）。
+- F12 仍使用进程内 ACME v2 CA 覆盖 HTTP-01、窗口跳过、强制续期、reload 回滚与负面用例。
+- **未验收**：真实公网 CA/域名（EXT-01）、商业 DNS API 内置 provider、CNAME 委托自动跟随、
+  Bash 的 `idleleo-nginx` 组/重启语义。保留的外部续约状态契约（DER 指纹变化才重启/重载、
   私钥 world-readable 拒绝、<30 天未变化记录 degraded）已在本地验证。
 
 ## 5. 未实现或部分实现的用户能力
 
 | 能力 | 现状 | 影响 / 解锁条件 |
 |---|---|---|
-| Rill 管理 | 只有只读 `idleleo rill status`（installed/status/enabled/mode/observationAge/warning）；安装、诊断、授权、两阶段卸载命令未迁移 | 用户不能通过 Go 安装/授权/卸载 Rill；需实现并在隔离环境验证幂等/回滚 |
-| `stats reset` / `--reset` | F15 明确拒绝计数变更参数（只读查询、`--json`、有界 `--watch` 已实现） | 需要重置计数时仍用 `xray api statsquery -reset`；如要开放需与 Bash 契约差分 |
-| Docker 真实镜像 | `docker/` 产品资产（Dockerfile、entrypoint、fake-systemctl、DOCKER.md）已存在并通过 F24 入口契约测试；本机无 docker daemon，**未构建/运行真实镜像** | 镜像体积、entrypoint 在真实容器 PID1 行为、卷权限未在真实 docker 中验证 |
-| arm64 运行验证 | amd64/arm64 主程序与 recover 均已交叉编译、SHA256 入清单；**arm64 未在 arm64 硬件/模拟器上执行** | 仅证明可构建与摘要一致；运行验证需 arm64 设备或 qemu-user/云臂实例 |
-| 发行版覆盖 | 实测 Debian 13（VM + 宿主）；Ubuntu 24.04 为历史容器/CI 证据；RPM/SELinux、CentOS/Rocky/Alma、Alpine 未验证 | 不宣称支持；需对应发行版矩阵与 SELinux Enforcing 验证 |
+| Rill 管理 | `idleleo rill status` 保持只读投影；新增 `verify/diagnose/timeline/mode/route-stage/auto status|confirm|revoke/fuse-ack` 转发到原生 manager；`install` 按 Canonical Pin 或不可变 Release SHA256SUMS 校验 bundle/helper 后调用官方安装器；`uninstall` 委派已安装卸载脚本（两阶段）+ `--purge` | 需要在已安装原生 manager/bundle 的环境中运行；无网络/无 bundle 时需显式提供 `--bundle`+pin。单测 `internal/cli/rill_test.go` 与 F22 覆盖；真实 Rill 资产未在本轮安装（发布资产不在本仓库） |
+| `stats --reset` | 新增 `idleleo stats --reset --yes [--json] [--pattern]`：先 `-reset=true` 再 `-reset=false` 复核；未带 `--yes` 退出 1 且零调用；`--watch` 互斥 | 统计查询自身会计入 `api-in`；其他 inbound 计数归零，见 F15 `reset-contract.json` |
+| Docker 真实镜像 | 镜像由 `docker/Dockerfile` 在 QEMU VM 的 Docker 中真实构建（ID `bf8cf480…`），并在容器内完成 entrypoint → install → container up → keep-config 升级 → 重启自启 → uninstall → container down 全链路（39/0） | 镜像内验证覆盖 Debian 12 基础镜像 + 真实 xray/nginx；宿主硬件 Docker 未用。`/etc/idleleo/conf`、`/var/log/xray` 为 `VOLUME`，purge 后目录保留（文件已删），uninstall 会给出说明性警告 |
+| arm64 运行验证 | 使用 `qemu-aarch64-static` 在宿主 x86_64 上**用户态模拟**执行最终 arm64 主程序与 recover：version/help/rill status/cert status/stats 路径/backup；输出明确标注为模拟 | **不等同于 arm64 实机**；未验证 arm64 内核/硬件差异与 arm64 Xray 数据面 |
+| 发行版覆盖 | Debian 13（VM + 宿主）实测；Ubuntu 24.04（真实 systemd 容器）完成 install→keep-config 升级→uninstall 闭环（30/0）；RPM/SELinux、CentOS/Rocky/Alma、Alpine 未验证 | 不宣称支持未测发行版；需对应矩阵与 SELinux Enforcing 验证 |
 | 公网 Gateway / 自定义 routing 编辑 | 迁移审计中保护自定义 routing/DNS/outbounds，未提供安全编辑命令 | 编辑需走 `idleleo xray config edit` 已支持的字段或人工维护；其余保持受保护 |
 | 多用户/模式切换 | 支持字段见 CLI 契约；模式切换只复用主用户 UUID/email | 其他用户不自动迁移，属既有 Bash 契约 |
 
@@ -130,26 +140,31 @@ HTTP-01 + webroot（`idleleo xray cert issue|renew`）。公网 CA、真实域�
   [signing-handoff.md](signing-handoff.md) 第 4 节，临时公钥不在生产信任链。
 - `IDLELEO_RELEASE_PUBKEY_FILE` 只作测试/应急覆盖，生产默认使用内置锚点。
 
-## 10. CI 与仓库工程卫生（2026-12-20 核对）
+## 10. CI 与仓库工程卫生（2026-12-20 第二轮核对）
+
+> 第二轮收尾已推送产品提交 `1c05b26a8` 并创建**草稿 PR #201**
+> （`https://github.com/hello-yunshu/Xray_bash_onekey/pull/201`），使 Go 专用工作流在
+> `pull_request` 上真实触发（不合并 main、不打 tag、不发 Release）。下列为触发情况与
+> 实跑结果（排队/完成状态以最终报告和 PR 页面为准）。
 
 | 工作流 / 事项 | 当前事实 | 说明 |
 |---|---|---|
 | `main` `4b69b607c`：Test Install / Privacy Guard | success（2026-12-18） | 合并 #199 后的 main 推送运行 |
 | `main`：Rill Xray Agent | `c0006395a` success；`4b69b607c` 无触发 | 路径过滤只对 install.sh/rill 相关文件触发 |
 | `main`：`Sync Rill Canonical` | **failure**（2026-12-19 多轮，整点计划） | 根因：#198 改 `install.sh` 后 `HOST_CONTRACT.json` 的 release surface 摘要过期；本分支已用 `scripts/generate_rill_host_contract.py` 重算并 `verify_rill_host_contract.py` PASS，**需合入 main 后转绿** |
-| Go preview / parity-stage / real-root / release-qualification / CLI catalog | push 只触发 `develop/go-native`；PR 触发；main 上无 push 运行 | 历史在 `codex/rill-1.10` 分支上有成功记录；本轮工作分支推送不会自动触发这些 Go 工作流（未开 PR），本地用 `run_gate_inventory.py` 与 `go test` 提供同口径证据 |
+| Go preview / parity-stage / real-root / release-qualification / CLI catalog | 草稿 PR #201 已触发 `pull_request`（Go preview qualification、Go production parity release qualification、Go parity stage gate、Go real-root change acceptance (container)、Go CLI catalog）；同时触发 Privacy Guard、Test Install、Rill Xray Agent | 运行结果记录在 PR #201 与最终报告；本地同口径证据为 `run_gate_inventory.py` 28/28、`go test/-race`、P1-02/15 等。未合并 main、未发布 |
 | `publish-shell-version.yml` | 已恢复 `push main`（paths: install.sh）+ `workflow_dispatch` | #199 合并不触发 Release；未打 tag/未发版 |
 | `publish-go-bridge.yml` | 仅 `workflow_dispatch`，门禁未在发布 CI 放行 | 不手动触发、不伪造桥接资产 |
 | `Ops-18` BBR 工作流 | 触发分支 `work/go-hardening-parity-20261119`、路径相关；本机无 docker | 本地 VM 已做同路径 apply/重启/rollback 证据 |
-| 证据与忽略 | 新增 `tests/go-parity/evidence/rc-20261220/`（约数 MB，仅文本/JSON/日志，无私钥）；VM 沙箱工作目录（如 `bin/`、`F14/release-work/` 的 20MB 二进制）不入库，完整清单见 `checksums.vm-full.sha256` | `.gitignore` 已忽略 `__pycache__`、`tests/go-parity/.cache/`、preview 的每项根目录、证据私钥 `*.key`/`tls-key.pem`；本轮不删除任何历史证据或用户文件 |
+| 证据与忽略 | 第二轮新增 `tests/go-parity/evidence/rc-final-20261220/`（约 3.6 MB，511 个文件，仅文本/JSON/日志/公开证书与公钥，无 PEM 私钥；`checksums.sha256`）；门禁夹具临时 work 目录（含临时私钥与 15MB+ 二进制）已清理不入库；历史 `rc-20261220/` 保留 | `.gitignore` 已忽略 `__pycache__`、`tests/go-parity/.cache/`、preview 的每项根目录、证据私钥 `*.key`/`tls-key.pem`；本轮不删除任何历史有效证据或用户文件；`dist/rc-1c05b26a8/` 与证据按既有模式提交 |
 | 其他 | `docs/plans/`、`.workbuddy/` 保持未跟踪；根目录临时文件不入库 | 证据目录与 dist 制品按既有模式提交 |
 
 ## 11. 历史清理与未决事项
 
 - `main` 的 `Sync Rill Canonical` 需要合入本分支的 `HOST_CONTRACT.json` 修复后才能转绿；
   本轮不直接合并 `main`。
-- `work/go-hardening-parity-20261119` 推送后仅触发全分支工作流（如 Privacy Guard）；
-  Go 专用工作流需 PR 或 `develop/go-native` 分支，当前未创建 PR。
+- 第二轮草稿 PR #201 已创建（仅用于预合并 CI 验证；不合并 main）；Go 专用工作流在 PR 上
+  触发，push 仍只触发全分支工作流（如 Privacy Guard）。
 - 旧文档 `BASH_VERSION_3_3_5_ASSESSMENT.md`、`FEATURE_PARITY_RESULTS.md` 第 1 节起、
   `gate-inventory.md` 第 0–8 节为历史记录；当前口径以本文件、RC_ACCEPTANCE、
   GO_RELEASE_CANDIDATE 为准。

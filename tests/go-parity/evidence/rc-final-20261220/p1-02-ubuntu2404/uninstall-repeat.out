@@ -1,0 +1,11 @@
+{
+  "removed": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/conf/nginx",
+    "var/log/xray"
+  ],
+  "serviceStopped": false,
+  "serviceDisabled": false,
+  "configPreserved": false,
+  "warnings": []
+}

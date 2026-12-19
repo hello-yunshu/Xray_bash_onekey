@@ -1,5 +1,58 @@
 # CHANGELOG
 
+## 未发布 — Go 管理器 RC 第二轮收尾（2026-12-20）
+
+> 状态：**RC 候选，未合并 main、未打 tag、未发 Release、未用生产私钥签名、未切换默认安装渠道**。
+> 产品提交 `1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`，
+> 草稿 PR #201）。Bash 冻结在 `v3.3.6`：`install.sh`、`scripts/` 与 `shell_version` 未改。
+> 制品 `dist/rc-1c05b26a8/`；证据 `tests/go-parity/evidence/rc-final-20261220/`。
+
+### 新增（仅 Go 管理器）
+
+- **ACME DNS-01**：`idleleo xray cert issue|renew --challenge dns-01`，支持通配符域名；
+  内置 `exec` 钩子（`present|cleanup FQDN VALUE`）与 `rfc2136` 动态更新（可选 TSIG、
+  自动/SOA 发现 zone）；支持自定义 `--dns-resolver`、传播超时/轮询与
+  `--dns-skip-propagation-check`。失败/成功均原子保留旧证书对。
+- **ACME EAB**：`--eab-kid/--eab-hmac` 或 `IDLELEO_ACME_EAB_KID/HMAC`；lego
+  `RegisterWithExternalAccountBinding`；CA 要求 EAB 而缺失时给出可操作提示；HMAC 不进入
+  日志、审计参数或 dry-run 输出；EAB HMAC 校验对齐 lego（仅 base64url）。
+- **Rill 管理命令**：`idleleo rill verify|diagnose|timeline|mode|route-stage|
+  auto status|confirm|revoke|fuse-ack` 转发原生 manager；`install` 按 Canonical Pin 或
+  不可变 Release SHA256SUMS 校验 bundle/helper、原生 helper 解包、官方安装器、自动/显式
+  升级与 `--yes`；`uninstall [--purge] --yes` 委派已安装两阶段卸载脚本。写操作沿用 root
+  与容器写入门禁。
+- **`stats --reset`**：`idleleo stats --reset --yes [--pattern] [--json]`，先 `-reset=true`
+  清零再 `-reset=false` 复核；缺 `--yes` 退出 1 且零查询；与 `--watch` 互斥；JSON 加
+  `reset:true`。
+- **P1 自动化夹具**：`tests/go-parity/acme/run_pebble_local.sh`（Pebble + challtestsrv，
+  EAB/HTTP-01/DNS-01/续期/失败）、`tests/go-parity/phase04/run_ubuntu2404_cycle.sh`、
+  `tests/go-parity/phase04/run_docker_product_cycle.sh`、
+  `tests/go-parity/parity/scripts/bench_cli_startup.py`。
+
+### 修复 / 优化
+
+- **卸载停止容器运行时**：systemd-free 产品容器中 `xray uninstall` 先经
+  `container.Down` 停止 Go 管理的 xray/nginx 并跳过 systemctl shim，避免配置删除后进程
+  仍监听端口；`nginx.Uninstall` 直连模式传 `NoService`。
+- **`xray cert status`**：缺失私钥不再误报 `keyPresent=true`（显式 `Lstat` 普通文件）。
+- **Rill Release 下载**：增加 512 MiB 上限与部分文件清理。
+- **i18n 延迟加载**：1.4 MB 目录不再在 `init` 解析；机器命令启动 −62%~−71%、最大 RSS
+  −37%~−38%、并行 16/32 次分别提速 3.62×/2.18×（`optimization/startup-memory.json`）。
+- **卸载卷语义**：Docker `VOLUME`（`/etc/idleleo/conf`、`/var/log/xray`）目录保留属预期，
+  受管文件已移除；文档记录说明性警告。
+
+### 验证
+
+- 28 项功能门禁（产品提交 `1c05b26a8`，QEMU Debian 13 + systemd，固定 Bash oracle
+  `3b2a5045…`）：**PASS 28 / FAIL 0 / BLOCKED 0**（`rc-final-20261220/gate/`）。
+- P0 17/17 PASS；L0 **83/83**；`gofmt`/`go vet`/`go test`/`go test -race`/`go mod verify`
+  全部通过；amd64+arm64 交叉编译 4 制品。
+- P1-02 Ubuntu 24.04（真实 systemd 容器）30/0；P1-04 arm64 **QEMU 模拟**（非实机）PASS；
+  P1-15 真实 Docker 产品镜像 39/0；P1-16 Pebble ACME 51/0；P1-11 临时测试密钥流程 PASS
+  （生产私钥人工签名仍 DEFERRED）。
+- 双机 relay 6/6、netem 10/10、TCP/BBR apply→重启持久化→rollback、Phase 03 218/0。
+- CI（push + 草稿 PR #201）结果见最终报告；未合并 main、未触发 Release/tag。
+
 ## 未发布 — Go 管理器 RC 收尾（2026-12-20）
 
 > 状态：**RC 候选，未合并 main、未打 tag、未发 Release、未用生产私钥签名、未切换默认安装渠道**。

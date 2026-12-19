@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "inContainer": true,
+  "mode": "direct",
+  "xray": {
+    "required": true,
+    "config": false,
+    "pidFile": "/run/idleleo/container-xray.pid",
+    "pid": 0,
+    "alive": false,
+    "source": "direct"
+  },
+  "nginx": {
+    "required": false,
+    "config": false,
+    "pidFile": "/run/idleleo/container-nginx.pid",
+    "pid": 0,
+    "alive": false,
+    "source": "direct"
+  },
+  "warnings": [
+    "manager metadata read: open /etc/idleleo/v1/metadata.json: no such file or directory",
+    "metadata unreadable: manager metadata read: open /etc/idleleo/v1/metadata.json: no such file or directory"
+  ]
+}

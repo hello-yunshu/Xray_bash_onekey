@@ -2,6 +2,12 @@
 
 > 证据等级：`CONTAINER_VERIFIED`。**不是真实 VPS**，也没有在真实重启后验证。
 > 真实 VPS 按 2026-11-06 用户授权不作为本轮阻塞项，但不得写成已验证。
+>
+> **2026-12-20 第二轮 RC 收尾复跑**：在产品提交 `1c05b26a8` 上于 QEMU Debian 13 VM
+> （真实 systemd 257 / xray / nginx / crontab，固定 Bash oracle `3b2a5045…`）重跑
+> Phase 03 E2E：**218 passed, 0 failed, rc=0**，证据
+> `tests/go-parity/evidence/rc-final-20261220/phase03/final-vm-218-passed.log`。
+> 下文第 1 节起保留历史容器 E2E（201/201）与 macOS/OrbStack 环境记录。
 
 ## 1. 环境
 

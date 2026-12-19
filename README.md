@@ -169,7 +169,8 @@ idleleo --update --yes --allow-major  # 跨发布序列，需显式解除限制
 ## Go 管理器（RC 候选，默认未启用）
 
 仓库内已包含 Go 管理器源码和迁移桥接代码；当前分支已有可交付的 **RC 候选**
-（`0.2.0-phase04`，制品 `dist/rc-e4067146c/`，证据 `tests/go-parity/evidence/rc-20261220/`），
+（`0.2.0-phase04`，当前 RC 制品 `dist/rc-1c05b26a8/`，证据
+`tests/go-parity/evidence/rc-final-20261220/`；上一轮 `dist/rc-e4067146c/` 保留），
 但**当前发布/默认渠道仍不提供 Go 二进制，也不启用自动迁移**：
 
 - 新装、`-u`、全量重装、菜单、`auto_update` 与 cron 都不会探测、提示或下载任何 Go 相关资产，也不会向 bridge 清单发起请求。

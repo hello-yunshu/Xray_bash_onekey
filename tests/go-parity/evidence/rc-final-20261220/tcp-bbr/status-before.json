@@ -1,0 +1,31 @@
+{
+  "supported": true,
+  "goos": "linux",
+  "kernelRelease": "6.12.122+deb13-cloud-amd64",
+  "availableCongestion": [
+    "reno",
+    "cubic",
+    "bbr"
+  ],
+  "current": {
+    "net.core.default_qdisc": "fq_codel",
+    "net.ipv4.tcp_congestion_control": "cubic"
+  },
+  "managedFile": {
+    "path": "/etc/sysctl.d/90-idleleo-tcp.conf",
+    "exists": false,
+    "owned": false,
+    "mode": 0,
+    "uid": 0,
+    "gid": 0,
+    "values": {}
+  },
+  "statePath": "/var/lib/idleleo/tcp/state.json",
+  "sources": [],
+  "effective": {
+    "net.core.default_qdisc": "",
+    "net.ipv4.tcp_congestion_control": ""
+  },
+  "conflicts": [],
+  "warnings": []
+}

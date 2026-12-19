@@ -1,0 +1,190 @@
+{
+  "binary_version": "idleleo 0.2.0-phase04\uff08Go\uff09",
+  "checks": {
+    "failed": 0,
+    "passed": 39
+  },
+  "config_bytes_kept_on_upgrade": true,
+  "container_status": {
+    "after_down": {
+      "inContainer": true,
+      "mode": "direct",
+      "nginx": {
+        "alive": false,
+        "config": false,
+        "pid": 0,
+        "pidFile": "/run/idleleo/container-nginx.pid",
+        "required": false,
+        "source": "direct"
+      },
+      "root": "/",
+      "schemaVersion": 1,
+      "warnings": [
+        "manager metadata read: open /etc/idleleo/v1/metadata.json: no such file or directory",
+        "metadata unreadable: manager metadata read: open /etc/idleleo/v1/metadata.json: no such file or directory"
+      ],
+      "xray": {
+        "alive": false,
+        "config": false,
+        "pid": 0,
+        "pidFile": "/run/idleleo/container-xray.pid",
+        "required": true,
+        "source": "direct"
+      }
+    },
+    "after_restart": {
+      "inContainer": true,
+      "mode": "direct",
+      "nginx": {
+        "alive": false,
+        "config": true,
+        "pid": 26,
+        "pidFile": "/run/idleleo/container-nginx.pid",
+        "required": true,
+        "source": "direct"
+      },
+      "root": "/",
+      "schemaVersion": 1,
+      "warnings": [
+        "nginx pid file is stale"
+      ],
+      "xray": {
+        "alive": true,
+        "config": true,
+        "pid": 19,
+        "pidFile": "/run/idleleo/container-xray.pid",
+        "required": true,
+        "source": "direct"
+      }
+    },
+    "after_up": {
+      "inContainer": true,
+      "mode": "direct",
+      "nginx": {
+        "alive": true,
+        "config": true,
+        "pid": 250,
+        "pidFile": "/run/idleleo/container-nginx.pid",
+        "required": true,
+        "source": "direct"
+      },
+      "root": "/",
+      "schemaVersion": 1,
+      "xray": {
+        "alive": true,
+        "config": true,
+        "pid": 198,
+        "pidFile": "/run/idleleo/container-xray.pid",
+        "required": true,
+        "source": "direct"
+      }
+    },
+    "before": {
+      "inContainer": true,
+      "mode": "direct",
+      "nginx": {
+        "alive": false,
+        "config": true,
+        "pid": 0,
+        "pidFile": "/run/idleleo/container-nginx.pid",
+        "required": false,
+        "source": "direct"
+      },
+      "root": "/",
+      "schemaVersion": 1,
+      "warnings": [
+        "manager metadata not installed: lstat /etc/idleleo/v1: no such file or directory",
+        "metadata unreadable: manager metadata not installed: lstat /etc/idleleo/v1: no such file or directory"
+      ],
+      "xray": {
+        "alive": false,
+        "config": false,
+        "pid": 0,
+        "pidFile": "/run/idleleo/container-xray.pid",
+        "required": true,
+        "source": "direct"
+      }
+    }
+  },
+  "environment": "Real product image built from docker/Dockerfile and run in Docker (QEMU VM)",
+  "gate": "P1-15",
+  "image": {
+    "architecture": "amd64",
+    "cmd": [
+      "idleleo"
+    ],
+    "created": "2026-12-19T20:04:31.882086727Z",
+    "entrypoint": [
+      "/docker-entrypoint.sh"
+    ],
+    "id": "sha256:bf8cf4802894744db77301e14e605b076e930a999b041fb0f010bd57df42ab3b",
+    "os": "linux",
+    "size": 379158623
+  },
+  "install": {
+    "binaryPath": "/usr/local/bin/xray",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "configSha256": "8809da8d90792395daff06f6dd30b8e3f611f3d40ce92796dbb0cb23b015d22d",
+    "freedomAllowRule": "added",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
+    "mode": "reality",
+    "nginxManaged": false,
+    "nginxVerified": false,
+    "ownedResources": [
+      "usr/local/bin/xray",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/systemd/system/xray.service"
+    ],
+    "preservedConfig": false,
+    "tls": "Reality",
+    "transport": "raw",
+    "unitPath": "/etc/systemd/system/xray.service",
+    "validatorExit": 0,
+    "warnings": []
+  },
+  "os_release": [
+    "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"",
+    "NAME=\"Debian GNU/Linux\"",
+    "VERSION_ID=\"12\""
+  ],
+  "result": "PASS",
+  "uninstall": {
+    "configPreserved": false,
+    "removed": [
+      "etc/systemd/system/xray.service",
+      "usr/local/bin/xray",
+      "etc/idleleo/v1/metadata.json",
+      "etc/systemd/system/nginx.service",
+      "usr/local/nginx",
+      "etc/idleleo/conf/nginx",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/idleleo/conf/nginx"
+    ],
+    "serviceDisabled": false,
+    "serviceStopped": true,
+    "warnings": [
+      "purge removal was incomplete; verify retained configuration/log directories before considering uninstall complete"
+    ]
+  },
+  "upgrade": {
+    "binaryPath": "/usr/local/bin/xray",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "configSha256": "8809da8d90792395daff06f6dd30b8e3f611f3d40ce92796dbb0cb23b015d22d",
+    "freedomAllowRule": "present",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
+    "mode": "reality",
+    "nginxManaged": false,
+    "nginxVerified": false,
+    "ownedResources": [
+      "usr/local/bin/xray",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/systemd/system/xray.service"
+    ],
+    "preservedConfig": true,
+    "tls": "Reality",
+    "transport": "raw",
+    "unitPath": "/etc/systemd/system/xray.service",
+    "validatorExit": 0,
+    "warnings": []
+  }
+}

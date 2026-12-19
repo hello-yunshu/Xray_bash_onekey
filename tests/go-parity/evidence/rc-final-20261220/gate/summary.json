@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "label": "",
+  "generatedAt": "2026-12-19T20:24:05.646024+00:00",
+  "startedAt": "2026-12-19T20:17:45.872784+00:00",
+  "productCommit": "1c05b26a831fc9781aadf2a791ef3b5522304c37",
+  "bashOracle": {
+    "commit": "3b2a5045fec4535e189a0b25ca27dc534945bab5",
+    "installShSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c"
+  },
+  "manager": {
+    "path": "/srv/gate/bin/idleleo-final",
+    "sha256": "88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c",
+    "recipe": "pre-built (supplied)",
+    "provenance": {
+      "stamp": "/srv/gate/bin/idleleo-final: go1.27.4\n\tpath\tgithub.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo\n\tmod\tgithub.com/hello-yunshu/Xray_bash_onekey\tv0.0.0-20261219195914-1c05b26a831f\t\n\tdep\tgithub.com/cenkalti/backoff/v5\tv5.0.3\t\n\tdep\tgithub.com/go-acme/lego/v5\tv5.6.0\t\n\tdep\tgithub.com/go-jose/go-jose/v4\tv4.1.6\t\n\tdep\tgithub.com/miekg/dns\tv1.1.73\t\n\tdep\tgolang.org/x/crypto\tv0.58.0\t\n\tdep\tgolang.org/x/net\tv0.62.0\t\n\tdep\tgolang.org/x/sys\tv0.49.0\t\n\tdep\tgolang.org/x/text\tv0.43.0\t\n\tdep\tsoftware.sslmate.com/src/go-pkcs12\tv0.7.4\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=1c05b26a831fc9781aadf2a791ef3b5522304c37\n\tbuild\tvcs.time=2026-12-19T19:59:14Z\n\tbuild\tvcs.modified=false",
+      "commit": "1c05b26a831fc9781aadf2a791ef3b5522304c37",
+      "modified": "false"
+    }
+  },
+  "environment": {
+    "hostname": "localhost",
+    "machine": "x86_64",
+    "kernel": "6.12.122+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "euid": 0,
+    "systemd": "running",
+    "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+    "tools": {
+      "go": {
+        "path": "/usr/local/bin/go",
+        "version": "go version go1.25.1 linux/amd64",
+        "sha256": "66de70359a4bf7b99ca6f55a9cd9b2b5de83510bfd50860b06b8e441afce55e6"
+      },
+      "xray": {
+        "path": "/usr/local/bin/xray",
+        "version": "Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)",
+        "sha256": "cc4b84d3069569f297a61f04b914f2bb37e9d202fd7b84cb50def1fc30fd40e1"
+      },
+      "nginx": {
+        "path": "/usr/sbin/nginx",
+        "version": "nginx version: nginx/1.26.3",
+        "sha256": "779c49140d69d6fe7a573a5ca52d8207628fc0acc29c43d0b986aab78fffee50"
+      },
+      "jq": {
+        "path": "/usr/bin/jq",
+        "version": "jq-1.7",
+        "sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be"
+      },
+      "openssl": {
+        "path": "/usr/bin/openssl",
+        "version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+        "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+      },
+      "fail2ban-client": {
+        "path": "/usr/bin/fail2ban-client",
+        "version": "Fail2Ban v1.1.0",
+        "sha256": "e4582143076b85a9cba6c1a8179573a24c6d78f3799e1d17427b52e04d75d027"
+      },
+      "setpriv": {
+        "path": "/usr/bin/setpriv",
+        "version": "setpriv from util-linux 2.41.5",
+        "sha256": "f7cedc63bbc1df7912b343a1240a77d16db7633563d69897ec8ad2a99c24024b"
+      }
+    }
+  },
+  "fixtureTimeoutSeconds": 260,
+  "gateCriteria": "unmodified: check_release_gate.py runs the same fixtures; PASS requires rc=0, rc=2+UNSUPPORTED_ENVIRONMENT is BLOCKED, anything else is FAIL",
+  "results": [
+    {
+      "id": "F01",
+      "class": "B",
+      "requires": "root + systemd + xray + curl + outbound loopback network",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 44.39,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F01",
+      "passed": 33
+    },
+    {
+      "id": "F02",
+      "class": "B",
+      "requires": "root + jq + real xray for -test",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 9.75,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F02",
+      "passed": 171
+    },
+    {
+      "id": "F03",
+      "class": "B",
+      "requires": "root + jq + real xray for -test",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 13.74,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F03",
+      "passed": 159
+    },
+    {
+      "id": "F04",
+      "class": "B",
+      "requires": "root + jq + real xray -test + nginx -t",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 15.69,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F04",
+      "passed": 214
+    },
+    {
+      "id": "F05",
+      "class": "B",
+      "requires": "root + nginx with stream module",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 1.68,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F05",
+      "passed": 17
+    },
+    {
+      "id": "F06",
+      "class": "B",
+      "requires": "root (marked sandbox root)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 5.66,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F06",
+      "passed": 122
+    },
+    {
+      "id": "F07",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 3.77,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F07",
+      "passed": 94
+    },
+    {
+      "id": "F08",
+      "class": "A",
+      "requires": "sandbox root only (stub xray records argv)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 4.36,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F08",
+      "passed": 129
+    },
+    {
+      "id": "F09",
+      "class": "A",
+      "requires": "sandbox root + nginx -t",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 7.8,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F09",
+      "passed": 65
+    },
+    {
+      "id": "F10",
+      "class": "A",
+      "requires": "sandbox root + nginx -t",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 4.5,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F10",
+      "passed": 38
+    },
+    {
+      "id": "F11",
+      "class": "B",
+      "requires": "root + systemd + journald",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 15.42,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F11",
+      "passed": 21
+    },
+    {
+      "id": "F12",
+      "class": "B",
+      "requires": "root + systemd helpers + openssl + in-process ACME v2 CA",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 34.73,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F12",
+      "passed": 76
+    },
+    {
+      "id": "F13",
+      "class": "A",
+      "requires": "sandbox root + loopback HTTP manifest",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 9.18,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F13",
+      "passed": 60
+    },
+    {
+      "id": "F14",
+      "class": "B",
+      "requires": "root + systemctl + openssl + loopback release origin",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 10.28,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F14",
+      "passed": 62
+    },
+    {
+      "id": "F15",
+      "class": "B",
+      "requires": "root + jq + setpriv + real xray StatsService",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 26.03,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F15",
+      "passed": 64
+    },
+    {
+      "id": "F16",
+      "class": "B",
+      "requires": "root + setpriv + loopback GeoData origin",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 3.12,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F16",
+      "passed": 94
+    },
+    {
+      "id": "F17",
+      "class": "B",
+      "requires": "root + real UDP DNS + iptables shims",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 27.33,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F17",
+      "passed": 113
+    },
+    {
+      "id": "F18",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 3.56,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F18",
+      "passed": 178
+    },
+    {
+      "id": "F19",
+      "class": "B",
+      "requires": "root (legacy roots)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 4.21,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F19",
+      "passed": 136
+    },
+    {
+      "id": "F20",
+      "class": "B",
+      "requires": "root + real /etc/fail2ban + fail2ban-client",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 76.32,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F20",
+      "passed": 110
+    },
+    {
+      "id": "F21",
+      "class": "B",
+      "requires": "root + systemd + real xray",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 23.6,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F21",
+      "passed": 79
+    },
+    {
+      "id": "F22",
+      "class": "B",
+      "requires": "root + bash + jq + setpriv",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 6.11,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F22",
+      "passed": 72
+    },
+    {
+      "id": "F23",
+      "class": "A",
+      "requires": "sandbox root only (six .mo catalogs)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 15.12,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F23",
+      "passed": 161
+    },
+    {
+      "id": "F24",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 3.21,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F24",
+      "passed": 59
+    },
+    {
+      "id": "F25",
+      "class": "B",
+      "requires": "root + setpriv (sandboxed /proc/sys files)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 4.69,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F25",
+      "passed": 78
+    },
+    {
+      "id": "F26",
+      "class": "B",
+      "requires": "root (legacy root)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 1.28,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F26",
+      "passed": 21
+    },
+    {
+      "id": "F27",
+      "class": "B",
+      "requires": "root (sandbox root)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 2.7,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F27",
+      "passed": 29
+    },
+    {
+      "id": "F28",
+      "class": "B",
+      "requires": "root + real xray binary",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 1.38,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F28",
+      "passed": 57
+    }
+  ],
+  "stats": {
+    "PASS": 28,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "releaseAuthority": "NONE — this runner produces evidence only; check_release_gate.py in protected CI remains authoritative"
+}

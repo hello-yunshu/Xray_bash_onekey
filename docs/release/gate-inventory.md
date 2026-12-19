@@ -11,10 +11,28 @@
 > `internal/release/signature.go` 注释、docs、dist 与 `run_gate_inventory.py` 的 F17 分类，
 > 无产品逻辑改动（已用 `git diff --stat 2f25ba361..HEAD` 核对）。
 
-> **2026-12-20 RC 复验更新**：当前产品提交 `e4067146c` 上 28 项全部 **PASS（28 / FAIL 0 /
-> BLOCKED 0）**，证据 `tests/go-parity/evidence/rc-20261220/gate/`。下文第 0–8 节保留
-> 2026-12-18 的历史清点与原始失败记录（26 PASS / 2 FAIL）；F01/F20 的根因、修复与连续复验
-> 证据见第 9 节。新旧验收口径的统一矩阵见 [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md)。
+> **2026-12-20 RC 复验更新**：上一轮产品提交 `e4067146c` 上 28 项全部 **PASS（28 / FAIL 0 /
+> BLOCKED 0）**，证据 `tests/go-parity/evidence/rc-20261220/gate/`。
+>
+> **2026-12-20 第二轮收尾（最终）**：产品提交 `1c05b26a831fc9781aadf2a791ef3b5522304c37`
+> 上 28 项再次干净顺序单次重跑 **PASS（28 / FAIL 0 / BLOCKED 0）**，证据
+> `tests/go-parity/evidence/rc-final-20261220/gate/`（`summary.json`：
+> `productCommit=1c05b26a8…`、VM 二进制 `88c683fb…`、`vcs.modified=false`、固定 Bash oracle
+> `3b2a5045…`）。下文第 0–8 节保留 2026-12-18 的历史清点与原始失败记录（26 PASS / 2 FAIL）；
+> F01/F20 的根因、修复与连续复验证据见第 9 节。新旧验收口径的统一矩阵与 P1/P2 专项见
+> [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 与 [RC_AUDIT_OPTIMIZATION.md](RC_AUDIT_OPTIMIZATION.md)。
+
+### 第二轮追加专项（与 28 项门禁独立补充）
+
+| 专项 | 结果 | 证据（`rc-final-20261220/`） |
+|---|---|---|
+| P1-02 Ubuntu 24.04（真实 systemd 容器）安装→升级→卸载 | 30/0 PASS | `p1-02-ubuntu2404/` |
+| P1-04 arm64（`qemu-aarch64-static` 模拟，非实机） | PASS（标注模拟） | `p1-04-arm64/` |
+| P1-15 真实 Docker 产品镜像构建/运行 | 39/0 PASS | `p1-15-docker-image/` |
+| P1-16 Pebble ACME（EAB/HTTP-01/DNS-01 通配符/续期/失败） | 51/0 PASS | `p1-16-pebble/` |
+| P1-11 临时测试密钥签名/篡改拒绝（生产签名仍人工 DEFERRED） | PASS（临时流程） | `p1-11-signing/` |
+| L0 / relay / netem / BBR / Phase 03 | 83/83；6/6；10/10；apply/reboot/rollback；218/0 | `l0/`、`relay-two-node/`、`netem/`、`tcp-bbr/`、`phase03/` |
+| 优化前后对比 | 机器命令启动 −62%~−71%、RSS −37%~−38%、并行 2.18×~3.62× | `optimization/startup-memory.json` |
 
 ## 0. 结论
 

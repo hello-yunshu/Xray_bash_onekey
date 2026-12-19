@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-19T20:20:45Z",
+      "detail": "updated  -> 0.2.0-phase04\uff08Go\uff09 sha256=88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c health=idleleo 0.2.0-phase04\uff08Go\uff09",
+      "job": "auto-update",
+      "result": "ok"
+    }
+  ],
+  "root": "/tmp/final-gate-clean/F14/release-work/root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-19T20:20:45Z"
+}

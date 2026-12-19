@@ -1,0 +1,10 @@
+{
+  "caFingerprint": "2a8939d83fdd99fa896945a575b0c3708108e12ef8e4dd68ab51a3a0ea6ef7ea",
+  "domain": "example.com",
+  "originHits": 1,
+  "originLog": "/tmp/final-gate-clean/F01/origin-http.log",
+  "probePath": "/f01-probe-0ceace61",
+  "publicInternetUsed": false,
+  "targetLog": "/tmp/final-gate-clean/F01/target-tls.log",
+  "tlsTargetListening": true
+}

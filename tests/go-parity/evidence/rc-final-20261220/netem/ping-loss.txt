@@ -1,0 +1,21 @@
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=1.02 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.138 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.140 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.206 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.122 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.153 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.137 ms
+64 bytes from 127.0.0.1: icmp_seq=11 ttl=64 time=0.131 ms
+64 bytes from 127.0.0.1: icmp_seq=12 ttl=64 time=0.129 ms
+64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=0.132 ms
+64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.214 ms
+64 bytes from 127.0.0.1: icmp_seq=16 ttl=64 time=0.195 ms
+64 bytes from 127.0.0.1: icmp_seq=17 ttl=64 time=0.134 ms
+64 bytes from 127.0.0.1: icmp_seq=18 ttl=64 time=0.213 ms
+64 bytes from 127.0.0.1: icmp_seq=19 ttl=64 time=0.131 ms
+64 bytes from 127.0.0.1: icmp_seq=20 ttl=64 time=0.112 ms
+
+--- 127.0.0.1 ping statistics ---
+20 packets transmitted, 16 received, 20% packet loss, time 1054ms
+rtt min/avg/max/mdev = 0.112/0.206/1.023/0.213 ms

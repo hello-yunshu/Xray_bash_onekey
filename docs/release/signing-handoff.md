@@ -1,10 +1,10 @@
 # 发布签名交接（Ed25519，本机执行）
 
 本文件把生产签名这一步交给持有生产私钥的人执行。仓库里的门禁、脚本、阈值没有任何改动；
-本文件不包含生产私钥，也不假装生产签名已经完成。
+本文件不包含生产私钥，也不假装生产签名已经完成。本轮对应第二轮 RC 收尾（2026-12-20）。
 
-- 待签制品包：`dist/rc-e4067146c/`
-- 产品提交：`e4067146c68209cdecdb0e1487bb92daa69c7261`（分支 `work/go-hardening-parity-20261119`）
+- 待签制品包：`dist/rc-1c05b26a8/`
+- 产品提交：`1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`）
 - 版本：`0.2.0-phase04`；通道：`channel=go`；构建 Go：`go1.27.4`
 - 生产信任锚点：`internal/release/signature.go` 的 `releasePublicKeyPEM`，与 `install.sh`
   的版本元数据锚点为同一把 Ed25519 公钥（单密钥策略），DER SHA-256 指纹
@@ -15,29 +15,29 @@
   **无尾随换行**（即 shell 中必须用 `$(...)` 捕获后再 `printf '%s'` 写入，不能直接
   `jq ... > file`，后者会多一个 `\n` 导致验签失败）
 
-## 1. 制品清单
+## 1. 制品清单（`dist/rc-1c05b26a8/`）
 
 | 文件 | 作用 | 摘要（sha256） | Size (bytes) |
 |---|---|---|---|
-| `idleleo-linux-amd64` | 发布二进制 | `a89cf2e6d0d8f2d2415f625d1948b1bcd19014ad8afb63022c253bf35e9fc5a9` | 14766240 |
-| `idleleo-linux-arm64` | 发布二进制（交叉编译） | `b74dc9ef390149c6f10224c1d2d5d7a007ac32a7360b7943b18f6695a91b776f` | 13435040 |
-| `idleleo-recover-linux-amd64` | 恢复器二进制 | `01086ba51bdcc035cb835aec7c5fa93d12ac0b04f7fbdb34bb9049192fc70e36` | 6058144 |
-| `idleleo-recover-linux-arm64` | 恢复器二进制（交叉编译） | `db63ee7405610a95f045f0c739cafa53bd9f3ddef741a23da98c157a38ecffb7` | 5701792 |
-| `manifest.json` | **未签名**发布 manifest（待生产签名） | `d84523f368019629346c5ea4674ca4439ab70ee81c597b5cefae235fb767d7ca` | 525 |
-| `SHA256SUMS` | 四个二进制的摘要清单 | `01eb9c90251943dd47d8f04fdaba933b508857332f8df9700fa9d9cbeb69145c` | 360 |
+| `idleleo-linux-amd64` | 发布二进制 | `fc91b6dc8469b1bbe035e659d448dcde170d3b6d8ce7fc4a2f20087f517c8797` | 15343776 |
+| `idleleo-linux-arm64` | 发布二进制（交叉编译） | `b63ea99c01c8c920134ac9a12ce607a6ce267594b4613f5b306399f8d89ffd98` | 13959328 |
+| `idleleo-recover-linux-amd64` | 恢复器二进制 | `4cabe46ff388ff2691ca2adbf95aef75885ce4bb413af1d1a94d8cb75b3bd749` | 6058144 |
+| `idleleo-recover-linux-arm64` | 恢复器二进制（交叉编译） | `4b4c44db8ce8328896b87c8a63adb542beccbf2545fe9e810d4a557805a647e3` | 5701792 |
+| `manifest.json` | **未签名**发布 manifest（待生产签名） | `d374b87a13201b25490f744c0d54289b4e3134bff5d4846b817e9cf57d0c50c5` | 525 |
+| `SHA256SUMS` | 四个二进制的摘要清单 | `17460e83f0cd6753213cfeba01dedb53daf042ab3cda42b71aedfb75ae205f01` | 360 |
 
 `manifest.json` 内容（`signature` 字段尚不存在）：
 
 ```json
 {
   "assets": {
-    "linux-amd64": {"name": "idleleo-linux-amd64", "sha256": "a89cf2e6d0d8f2d2415f625d1948b1bcd19014ad8afb63022c253bf35e9fc5a9", "size": 14766240},
-    "linux-arm64": {"name": "idleleo-linux-arm64", "sha256": "b74dc9ef390149c6f10224c1d2d5d7a007ac32a7360b7943b18f6695a91b776f", "size": 13435040}
+    "linux-amd64": {"name": "idleleo-linux-amd64", "sha256": "fc91b6dc8469b1bbe035e659d448dcde170d3b6d8ce7fc4a2f20087f517c8797", "size": 15343776},
+    "linux-arm64": {"name": "idleleo-linux-arm64", "sha256": "b63ea99c01c8c920134ac9a12ce607a6ce267594b4613f5b306399f8d89ffd98", "size": 13959328}
   },
   "channel": "go",
   "goVersion": "go1.27.4",
   "schemaVersion": 1,
-  "sourceCommit": "e4067146c68209cdecdb0e1487bb92daa69c7261",
+  "sourceCommit": "1c05b26a831fc9781aadf2a791ef3b5522304c37",
   "version": "0.2.0-phase04"
 }
 ```
@@ -48,7 +48,7 @@
 
 ```bash
 # 0. 制品包与校验
-cd dist/rc-e4067146c
+cd dist/rc-1c05b26a8
 sha256sum -c SHA256SUMS
 
 # 1. 使用已有生产私钥（首次才生成；已有生产私钥不要覆盖）
@@ -101,10 +101,10 @@ mv manifest.signed.json manifest.json
 
 ## 4. 本轮已执行的临时测试密钥验证（不进入生产信任链）
 
-证据：`tests/go-parity/evidence/rc-20261220/signing/`（只有日志/公钥/测试签名副本，
-**不含私钥**）。使用一次性测试密钥（公钥指纹
-`0b4bd14e7e2cf75e63ef4636f5cf4c665836c7476e25b5f2ffbbf4e09a419227`）对当前
-`manifest.json` 得到的真实结果：
+证据：`tests/go-parity/evidence/rc-final-20261220/p1-11-signing/`（只有日志/公钥/测试签名
+副本，**不含私钥**；临时私钥仅存在于一次性 `/tmp` 并在流程结束后删除）。使用一次性测试
+密钥（公钥指纹 `84e2281cfaca794695cdb1dc2e5b202ff1cf625ea8444e8e90d7c941eab7e5ab`）对当前
+`manifest.json`（`1c05b26a8`）得到的真实结果：
 
 | 检查 | 结果 |
 |---|---|
@@ -115,7 +115,7 @@ mv manifest.signed.json manifest.json
 | 临时密钥签名 → preflight 使用**仅存在于 `/tmp` 的测试锚点副本** | 通过：`manifest carries a valid ed25519 signature`，`rc=0` |
 | 篡改 `size` / `sha256` / `version`（同一测试签名） | 全部拒绝，`rc=1` |
 | `openssl pkeyutl -verify`（正确 canonical 消息 / 篡改消息） | `Signature Verified Successfully` / `Signature Verification Failure` |
-| `internal/release.VerifyManifest`（`IDLELEO_RELEASE_PUBKEY_FILE=test-pub.pem`） | 签名 ACCEPT；未签名与三种篡改 REJECT；同一签名在生产锚点下 REJECT |
+| `internal/release` 单测（测试公钥覆盖、签名/篡改/未签名/生产锚点拒绝） | 通过（`release-signature-unit.log`） |
 
 结论：签名/验签/拒绝篡改/拒绝未签名的机制可用；临时密钥不在生产信任链；生产锚点未改。
 正式发布仍需由持生产私钥的人按第 2 节执行。
@@ -123,7 +123,7 @@ mv manifest.signed.json manifest.json
 ## 5. 签名之后必须回填的内容
 
 1. 将签好的 `manifest.json` 与四个二进制、`SHA256SUMS` 一起上传（`sourceCommit` 对应
-   `e4067146c`；不要上传测试密钥或测试签名副本）；
+   `1c05b26a831fc9781aadf2a791ef3b5522304c37`；不要上传测试密钥或测试签名副本）；
 2. 把生产公钥指纹写进发布记录；
 3. `homebrew-mira` 的 Cask 版本与 `sha256` 仍由主仓 CI 注入，**不要手改**；
 4. 签名属于本文件之外的人工动作：不签名时门禁不会变绿，也不会因为本文件存在而变绿。

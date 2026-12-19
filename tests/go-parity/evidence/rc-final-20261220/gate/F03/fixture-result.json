@@ -1,0 +1,10 @@
+{
+  "bashRepo": "/tmp/pinned-bash",
+  "elapsedSeconds": 12.85,
+  "failed": 0,
+  "fixture": "F03",
+  "goBin": "/srv/gate/bin/idleleo-final",
+  "goBinSha256": "88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c",
+  "hostMachine": "x86_64",
+  "passed": 159
+}

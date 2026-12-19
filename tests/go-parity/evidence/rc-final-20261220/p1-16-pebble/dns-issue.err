@@ -1,0 +1,11 @@
+time=2026-12-19T20:26:06.042Z level=INFO msg="Registering the account (EAB)." email=acme@idleleo.example
+time=2026-12-19T20:26:06.065Z level=INFO msg="Obtaining bundled SAN certificate." domains=*.acme.local
+time=2026-12-19T20:26:06.143Z level=INFO msg="Use solver." domain=*.acme.local type=dns-01
+time=2026-12-19T20:26:06.143Z level=INFO msg="dns01: preparing to solve the challenge." domain=*.acme.local
+time=2026-12-19T20:26:06.233Z level=INFO msg="dns01: trying to solve the challenge." domain=*.acme.local
+time=2026-12-19T20:26:06.246Z level=INFO msg="dns01: waiting for record propagation" timeout=1m0s interval=2s domain=*.acme.local
+time=2026-12-19T20:26:15.314Z level=INFO msg="The server validated our request." domain=*.acme.local
+time=2026-12-19T20:26:15.315Z level=INFO msg="dns01: cleaning DNS-01 challenge." domain=*.acme.local
+time=2026-12-19T20:26:15.406Z level=INFO msg="Validations succeeded; requesting certificates." domains=*.acme.local
+time=2026-12-19T20:26:15.425Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=*.acme.local
+time=2026-12-19T20:26:15.448Z level=INFO msg="Server responded with a certificate." domains=*.acme.local
