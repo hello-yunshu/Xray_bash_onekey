@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-19T17:25:19Z",
+      "detail": "server=127.0.0.1:54001 bytes=453",
+      "job": "stats-collect",
+      "result": "ok"
+    }
+  ],
+  "root": "/srv/gate/out/rc-e4067146c/F15/stats-work/schedule-root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-19T17:25:19Z"
+}

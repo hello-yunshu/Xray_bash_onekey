@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-19T17:24:32Z",
+      "detail": "xray.crt is user-managed (sha256=f2b2a73f92ed); renewal is external; expires in 89 days",
+      "job": "cert-renew",
+      "result": "ok"
+    }
+  ],
+  "root": "/",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-19T17:24:32Z"
+}

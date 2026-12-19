@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "TCP/HTTP still completes under 20% loss (retransmission)": {
+      "detail": "http_ok=5/5",
+      "status": "PASS"
+    },
+    "baseline http 200 with token": {
+      "detail": "rc=0 code=200 time=0.013250s bytes=28",
+      "status": "PASS"
+    },
+    "delay measurably increases latency (>0.05s over baseline)": {
+      "detail": "min_time=0.171765s baseline=0.013250s",
+      "status": "PASS"
+    },
+    "delay probes all 200": {
+      "detail": "min_time=0.171765s baseline=0.013250s",
+      "status": "PASS"
+    },
+    "loopback qdisc restored (0% loss)": {
+      "detail": "3 packets transmitted, 3 received, 0% packet loss, time 2043ms rtt min/avg/max/mdev = 0.266/0.354/0.412/0.063 ms ",
+      "status": "PASS"
+    },
+    "netem loss drops packets on lo": {
+      "detail": "ping_loss=45% ping_rc=0",
+      "status": "PASS"
+    },
+    "origin down is observable as connection failure": {
+      "detail": "rc=7 code=000",
+      "status": "PASS"
+    },
+    "origin restart restores loopback HTTP 200": {
+      "detail": "rc=0 code=200 time=0.009925s",
+      "status": "PASS"
+    },
+    "path recovers after delay removed": {
+      "detail": "rc=0 code=200 time=0.012950s",
+      "status": "PASS"
+    },
+    "short client timeout is observable under delay": {
+      "detail": "rc=28 code=000 time=0.150774s",
+      "status": "PASS"
+    }
+  },
+  "environment": "isolated Linux loopback with tc netem; not a public network",
+  "failed": 0,
+  "limits": [
+    "loopback impairment only",
+    "does not measure public RTT/loss, ISP filtering or WAN throughput"
+  ],
+  "passed": 10,
+  "schemaVersion": 1,
+  "token": "netem-token-1797704779-9691"
+}

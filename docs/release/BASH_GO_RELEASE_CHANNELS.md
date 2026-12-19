@@ -121,3 +121,17 @@ https://raw.githubusercontent.com/hello-yunshu/Xray_bash_onekey_api/main/bridge/
 未发布事实不变：上述 Release 与 API 清单在本轮均**未产生**；`publish-go-bridge.yml`
 在当前 28 项 PENDING 状态下会以 exit 2 拒绝发布，因此不存在“已发布但不可用”的清单。
 
+
+## 8. 2026-12-20 状态更新（Go RC，但默认渠道未切换）
+
+| 项 | Bash 稳定版 | Go RC（本轮） |
+|---|---|---|
+| 版本 / 提交 | `v3.3.6`（线上；默认安装渠道，未改） | `0.2.0-phase04`，产品提交 `e4067146c68209cdecdb0e1487bb92daa69c7261` |
+| 制品 | `install.sh` + 固定捆包（线上既有） | `dist/rc-e4067146c/`：amd64/arm64 主二进制与 recover 二进制、`SHA256SUMS`、未签名 `manifest.json` |
+| 发布状态 | 已发布；`publish-shell-version.yml` 的 push 触发器已在 main 恢复（#199），合并本身未触发 Release、未打新 tag | **未发布**：未打 tag、未发 Release、未上传 bridge 清单；`publish-go-bridge.yml` 仍为 `workflow_dispatch` 且受发布门禁约束 |
+| 签名 | 线上既有 | 未用生产私钥签名（人工门禁）；已用临时测试密钥验证签名/拒绝篡改/拒绝未签名，测试密钥不在信任链（见 [signing-handoff.md](signing-handoff.md)） |
+| 默认入口 | `install.sh` 新装/`-u`/菜单/cron **不会**探测或切换到 Go | 仓库内已有可交付 RC，但未修改 Bash 默认入口与 bridge 资产地址 |
+| 迁移入口 | 仅显式内部参数 `--internal-bridge-offer`（手动 TTY） | 已迁移后 Bash `-u` 会拒绝并提示由 Go 接管（本轮 Phase 03 VM 复跑覆盖） |
+
+渠道隔离结论不变：Go 通道只读 `etc/idleleo/release/channel.json` 与 `channel=go` 的
+manifest；Bash 用户不会被自动迁移；本 RC 也不能作为 Bash 稳定版的替代品自动下发。

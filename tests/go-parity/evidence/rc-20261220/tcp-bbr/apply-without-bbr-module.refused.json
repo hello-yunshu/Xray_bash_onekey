@@ -1,0 +1,11 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+{
+  "changed": false,
+  "noop": false,
+  "profile": "bbr-fq",
+  "filePath": "/etc/sysctl.d/90-idleleo-tcp.conf",
+  "statePath": "/var/lib/idleleo/tcp/state.json",
+  "applied": []
+}
+不支持的模式：running kernel does not list bbr; apply refused (no kernel replacement)

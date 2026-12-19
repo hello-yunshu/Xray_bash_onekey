@@ -1,0 +1,6 @@
+a89cf2e6d0d8f2d2415f625d1948b1bcd19014ad8afb63022c253bf35e9fc5a9  dist/rc-e4067146c/idleleo-linux-amd64
+b74dc9ef390149c6f10224c1d2d5d7a007ac32a7360b7943b18f6695a91b776f  dist/rc-e4067146c/idleleo-linux-arm64
+01086ba51bdcc035cb835aec7c5fa93d12ac0b04f7fbdb34bb9049192fc70e36  dist/rc-e4067146c/idleleo-recover-linux-amd64
+db63ee7405610a95f045f0c739cafa53bd9f3ddef741a23da98c157a38ecffb7  dist/rc-e4067146c/idleleo-recover-linux-arm64
+d84523f368019629346c5ea4674ca4439ab70ee81c597b5cefae235fb767d7ca  dist/rc-e4067146c/manifest.json
+01eb9c90251943dd47d8f04fdaba933b508857332f8df9700fa9d9cbeb69145c  dist/rc-e4067146c/SHA256SUMS

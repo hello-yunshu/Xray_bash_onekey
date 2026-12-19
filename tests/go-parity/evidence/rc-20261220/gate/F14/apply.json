@@ -1,0 +1,11 @@
+{
+  "action": "applied",
+  "backupPath": "/srv/gate/out/rc-e4067146c/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "idleleo 0.2.0-phase04\uff08Go\uff09",
+  "installPath": "/srv/gate/out/rc-e4067146c/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:58209/manifest.json",
+  "newSha256": "d67757c5a964d533f8ddcbe55526f950e4a1c8b676fb93fc3543e9753fb39038",
+  "newVersion": "0.2.0-phase04\uff08Go\uff09",
+  "platform": "linux-amd64",
+  "schemaVersion": 1
+}

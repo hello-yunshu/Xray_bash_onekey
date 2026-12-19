@@ -1,0 +1,12 @@
+{
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 127.0.0.1\n    port: 8443\n    uuid: 62fda676-f7fb-4abe-bc3a-02a0e87880c6\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: -n0__DmqdAC21ooQrFIVNhJI3DLeY4w8ot2vU5lvKk0\n      short-id: f06b39b6\n",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "127.0.0.1",
+  "mode": "reality",
+  "port": 8443,
+  "shareUri": "vless://62fda676-f7fb-4abe-bc3a-02a0e87880c6@127.0.0.1:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=-n0__DmqdAC21ooQrFIVNhJI3DLeY4w8ot2vU5lvKk0&sid=f06b39b6&type=raw#idleleo-reality",
+  "transport": "raw",
+  "uuid": "62fda676-f7fb-4abe-bc3a-02a0e87880c6",
+  "warnings": []
+}

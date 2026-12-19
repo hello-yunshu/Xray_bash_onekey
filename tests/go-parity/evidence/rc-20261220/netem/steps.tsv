@@ -1,0 +1,10 @@
+PASS	baseline http 200 with token	rc=0 code=200 time=0.013250s bytes=28
+PASS	delay probes all 200	min_time=0.171765s baseline=0.013250s
+PASS	delay measurably increases latency (>0.05s over baseline)	min_time=0.171765s baseline=0.013250s
+PASS	short client timeout is observable under delay	rc=28 code=000 time=0.150774s
+PASS	path recovers after delay removed	rc=0 code=200 time=0.012950s
+PASS	netem loss drops packets on lo	ping_loss=45% ping_rc=0
+PASS	TCP/HTTP still completes under 20% loss (retransmission)	http_ok=5/5
+PASS	origin down is observable as connection failure	rc=7 code=000
+PASS	origin restart restores loopback HTTP 200	rc=0 code=200 time=0.009925s
+PASS	loopback qdisc restored (0% loss)	3 packets transmitted, 3 received, 0% packet loss, time 2043ms rtt min/avg/max/mdev = 0.266/0.354/0.412/0.063 ms 

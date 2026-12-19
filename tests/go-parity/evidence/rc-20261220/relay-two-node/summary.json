@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T18:24:41Z",
+  "topology": "two QEMU guests (node-a origin, node-b relay) over host slirp + loopback forwarder",
+  "relayTarget": "10.0.2.2:19001",
+  "relayUrl": "http://127.0.0.1:18443",
+  "token": "relay-token-1797704650-22265",
+  "steps": {
+    "origin": "PASS",
+    "install": "PASS",
+    "forward": "PASS",
+    "outage": "PASS",
+    "recovery": "PASS",
+    "reload": "PASS"
+  },
+  "failedSteps": 0,
+  "equivalence": {
+    "real": ["two independent kernels", "kernel TCP path", "managed nginx stream relay", "real HTTP bytes"],
+    "substituted": ["public WAN", "public IP", "second datacenter", "hardware NIC"],
+    "notCovered": ["public internet latency/loss", "upstream ISP filtering", "real certificate on the relay"]
+  },
+  "note": "A simulated environment can never be reported as a public-network conclusion."
+}

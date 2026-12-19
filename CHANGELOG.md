@@ -1,5 +1,59 @@
 # CHANGELOG
 
+## 未发布 — Go 管理器 RC 收尾（2026-12-20）
+
+> 状态：**RC 候选，未合并 main、未打 tag、未发 Release、未用生产私钥签名、未切换默认安装渠道**。
+> 产品提交 `e4067146c68209cdecdb0e1487bb92daa69c7261`（分支 `work/go-hardening-parity-20261119`）。
+
+### 修复
+
+- **F01 Reality 端到端验收根因修复（测试框架假设，非产品数据面）**：旧夹具未指定
+  `--target`，默认连接公网 `example.com:443`，隔离 VM 无公网出口导致握手超时/重置。
+  夹具改为自包含本地环境：临时 CA + 本地 TLS 1.3 target（`127.0.0.1:18443`，SNI 记录）+
+  本地 HTTP origin（`127.0.0.1:18080`，命中计数），真实 Xray SOCKS5 客户端访问唯一探针
+  路径，断言 HTTP 200、origin 恰好命中 1 次、access log 与 TLS 握手日志；增加错误
+  publicKey / shortId / serverName 三个负向控制（均被拒绝且 origin 命中 0）。修复后
+  连续三轮 33/0（另有全量门禁一轮 33/0），无公网依赖。
+- **F20 fail2ban 环境依赖与竞态修复**：
+  - Go 管理器 [`internal/deploy/fail2ban.go`](internal/deploy/fail2ban.go) 补齐 journald
+    可读性检查（与 Bash 对齐），并在包内 `jail.d` 已定义 `[sshd]`（Debian 13
+    `defaults-debian.conf`）时复用包定义而非重写 `sshd.local`；
+  - 新增确定性单测 [`internal/deploy/fail2ban_env_test.go`](internal/deploy/fail2ban_env_test.go)
+    覆盖 sshd/ssh 分支、无 active unit、journal 不可读、未安装、已安装未运行、重复安装幂等、
+    包 `[sshd]` 复用、外部 jail 不被覆盖、卸载保留用户配置等 9 类场景；
+  - 夹具按真实环境分支断言，Bash 基线桩掉写操作型 `systemctl`，快照/恢复前停止并等待
+    `fail2ban-server` 退出，S3 改为有界轮询 `ping` 并避免 `fail2ban-client -x start`
+    对运行中 server 重放配置（原会导致 `DuplicateJailException('sshd')`）。VM（有 sshd +
+    systemd）110/0，宿主（无 sshd/无 systemd）111/0，修复后三轮 VM 连续 0 failed。
+- **F23/F24 夹具去除对宿主安装态的顺序依赖**：F23 为 PTY 菜单自备安装态沙箱根，F24 在
+  隔离空根断言 `rc=3` 且零写入。
+- **Rill canonical 同步**：用 `scripts/generate_rill_host_contract.py` 重新生成
+  [`repository_files/rill_integration/HOST_CONTRACT.json`](repository_files/rill_integration/HOST_CONTRACT.json)
+  （修复 `#198` 改动 `install.sh` 后 main 上 `Sync Rill Canonical` 的 release surface
+  摘要过期；`verify_rill_host_contract.py` PASS，待合入 main 后该计划任务转绿）。
+- **Phase 03 迁移 E2E 脚本适配当前严格契约**：只读 `bridge audit/status` 不再传
+  `--container`；TLS 私钥按服务策略设置属组/模式（relay 无 xray unit 时为 0600）；
+  GeoData 夹具补齐 `.sha256sum`；容器专属写确认门禁仅在容器标记存在时断言；已接管后
+  Bash `-u` 的拒绝语义按现行安装器断言；快照基线贴近各步骤。
+
+### 验证
+
+- 门禁 F01–F28（QEMU Debian 13 + systemd）：**PASS 28 / FAIL 0 / BLOCKED 0**（证据
+  `tests/go-parity/evidence/rc-20261220/gate/`；历史 2026-12-18 为 26/2/0，原始证据保留）。
+- L0 功能对等 **83/83 MATCH**；`go test -count=1 ./...` 与 `go test -race -count=1 ./...`
+  均 `rc=0`；`gofmt -l cmd internal tests` 为空；`go vet ./...`、`go mod verify` 通过。
+- 双机中转 6/6、TCP/BBR 事务（apply→冷重启持久化→rollback）、受控 loopback netem
+  延迟/丢包/超时/断连、Phase 03 迁移 E2E（见 `docs/release/RC_ACCEPTANCE.md`）。
+- 发布候选制品 `dist/rc-e4067146c/`：amd64/arm64 主二进制与 recover 二进制、`SHA256SUMS`、
+  未签名 `manifest.json`；已用一次性测试密钥验证签名/拒绝篡改/拒绝未签名（测试密钥不在
+  生产信任链，生产锚点未变），详见 `docs/release/signing-handoff.md`。
+
+### 未发布说明
+
+- 未直接合并 `main`；未推送 tag；未创建 Release；未修改 Bash 默认入口与 bridge 资产；
+  生产签名与公网专项验证（公网 CA、运营商网络、云厂商防火墙、跨地域性能、公网 BBR 收益、
+  公网 Reality 连通性）保持为外部/人工门禁；DNS-01/EAB 明确为未实现能力。
+
 ## 未发布 — Ed25519 发布验签密钥轮换（2026-12-19）
 
 ### 变更
