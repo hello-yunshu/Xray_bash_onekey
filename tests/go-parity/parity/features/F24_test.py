@@ -293,9 +293,19 @@ def main(f):
     if in_container:
         f.check(real.rc == 2, "real root without confirmation exits 2", real.text[:300])
     else:
-        # A real host without installed metadata is a read-only no-op rather
-        # than the container gate; both outcomes are safe and explicit.
-        f.check(real.rc == 0, "real host without metadata is a no-op", real.text[:300])
+        # A root without installed metadata fails closed with the machine
+        # readable "not installed" report and writes nothing. Use an isolated
+        # root so this check cannot depend on (or disturb) a real host install.
+        fresh = work / "no-metadata"
+        fresh.mkdir()
+        (fresh / ".idleleo-phase01-sandbox").write_text("I_ACCEPT_DISPOSABLE_SANDBOX\n")
+        before_fresh = f.tree_digest(fresh)
+        no_meta = f.run([f.go, "--root", str(fresh), "container", "up", "--container", "--json"])
+        f.check(no_meta.rc == 3 and '"schemaVersion": 0' in no_meta.text and "metadata" in no_meta.text,
+                "root without metadata fails closed with rc=3 and a report",
+                no_meta.text[:300])
+        f.check(f.tree_digest(fresh) == before_fresh,
+                "root without metadata is not modified")
     unmarked = work / "unmarked"
     unmarked.mkdir()
     r = f.run([f.go, "--root", unmarked, "container", "up", "--json"])
