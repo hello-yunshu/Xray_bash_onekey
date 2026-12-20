@@ -21,6 +21,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
@@ -54,6 +55,7 @@ type InstallSpec struct {
 	Path             string
 	ServiceName      string
 	UUID             string
+	UUID5            string
 	Email            string
 	Flow             string
 	PrivateKey       string
@@ -99,6 +101,10 @@ type Report struct {
 	UnitPath       string `json:"unitPath"`
 	MetadataPath   string `json:"metadataPath"`
 	ConfigSHA256   string `json:"configSha256"`
+	UUID           string `json:"uuid,omitempty"`
+	IDC            string `json:"idc,omitempty"`
+	ShortID        string `json:"shortId,omitempty"`
+	SpiderX        string `json:"spiderX,omitempty"`
 	ServiceActive  string `json:"serviceActive,omitempty"`
 	ServiceEnabled string `json:"serviceEnabled,omitempty"`
 	Preserved      bool   `json:"preservedConfig"`
@@ -248,7 +254,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			Mode: spec.Mode, Transport: spec.Transport, Port: spec.Port,
 			WSPort: spec.WSPort, GRPCPort: spec.GRPCPort, XHTTPPort: spec.XHTTPPort,
 			Domain: spec.Domain, Target: spec.Target, Path: spec.Path,
-			ServiceName: spec.ServiceName, UUID: spec.UUID, Email: spec.Email,
+			ServiceName: spec.ServiceName, UUID: spec.UUID, UUID5: spec.UUID5, Email: spec.Email,
 			Flow: spec.Flow, PrivateKey: spec.PrivateKey, ShortID: spec.ShortID,
 			CertFile: spec.CertFile, KeyFile: spec.KeyFile, Listen: spec.Listen,
 			PublicPort: spec.PublicPort, AllowNonLoopback: spec.AllowNonLoopback,
@@ -265,7 +271,16 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			configBytes = g.Config
 		}
 		rep.Warnings = append(rep.Warnings, g.Warnings...)
+		rep.UUID, rep.IDC, rep.ShortID, rep.SpiderX = g.UUID, g.IDC, g.ShortID, g.SpiderX
 		generated = &g
+		if rep.Preserved && len(preservedRaw) > 0 {
+			// An adopted runtime keeps its existing user/key material: report the
+			// live primary identity, not the freshly generated one.
+			if primary, inspectErr := xraycfg.InspectPrimary(preservedRaw); inspectErr == nil {
+				rep.UUID, rep.ShortID = primary.UUID, primary.ShortID
+				rep.SpiderX = ""
+			}
+		}
 		if rep.Preserved {
 			// Classify the adopted runtime rather than the freshly generated one.
 			rep.Mode = ""
@@ -411,10 +426,22 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	}
 	logDirMissing := missingDirChain(logDir)
 
+	identityPath, err := paths.Join(store.IdentityFile, true)
+	if err != nil {
+		return Report{}, err
+	}
+	identity, err := store.LoadIdentity(paths)
+	if err != nil {
+		return Report{}, err
+	}
+	// Import Bash's per-user Reality map / UUIDv5 mapping string before deciding
+	// what to write, so a migration or reinstall never drops existing users.
+	identity = store.ImportLegacyIdentity(paths, identity)
+
 	// Capture the previous files and service state before the first mutation.
 	// A failed install or reinstall must be able to return to exactly this
 	// state; if it cannot, the error must say so instead of pretending success.
-	targets := []string{configPath, installedBin, unitPath, metaPath}
+	targets := []string{configPath, installedBin, unitPath, metaPath, identityPath}
 	targets = append(targets, nginxFiles...)
 	backups, err := captureFiles(targets)
 	if err != nil {
@@ -623,7 +650,35 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			Port:          port,
 			Target:        target,
 			ServerNames:   serverNames,
+			IDC:           rep.IDC,
+			SpiderX:       rep.SpiderX,
 		}
+		if identity.IDC != "" {
+			meta.Install.IDC = identity.IDC
+		}
+	}
+	if !rep.Preserved {
+		if identity.IDC == "" {
+			identity.IDC = spec.UUID5
+			if identity.IDC == "" {
+				identity.IDC = rep.IDC
+			}
+		}
+		if rep.UUID != "" && (rep.ShortID != "" || rep.SpiderX != "") {
+			existing := identity.RealityClients[rep.UUID]
+			if existing.ShortIDs == "" {
+				existing.ShortIDs = rep.ShortID
+			}
+			if existing.SpiderXPath == "" {
+				existing.SpiderXPath = rep.SpiderX
+			}
+			identity.SetRealityClient(rep.UUID, existing)
+		}
+	} else if identity.IDC == "" && spec.UUID5 != "" {
+		identity.IDC = spec.UUID5
+	}
+	if err := store.SaveIdentity(paths, identity); err != nil {
+		return fail(err)
 	}
 	metaBytes, _ := json.MarshalIndent(meta, "", "  ")
 	metaBytes = append(metaBytes, '\n')
@@ -640,7 +695,21 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if rep.NginxVerified {
 		rep.Warnings = append(rep.Warnings, "nginx-syntax-verified; routing verified only by the Docker e2e harness")
 	}
+	// T11: a certificate pair that was kept from the operator (not issued by
+	// this manager) is marked user-managed before any renewal can run, matching
+	// Bash ssl_judge_and_install.
+	markCert := func() error {
+		if warning, markErr := markKeptCertificate(paths, spec); markErr != nil {
+			return markErr
+		} else if warning != "" && !containsWarning(rep.Warnings, warning) {
+			rep.Warnings = append(rep.Warnings, warning)
+		}
+		return nil
+	}
 	if spec.NoService || !serviceManaged(paths.Root) {
+		if err := markCert(); err != nil {
+			return fail(err)
+		}
 		if err := journalMarkCommitted(paths, &j); err != nil {
 			return fail(err)
 		}
@@ -665,10 +734,56 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// otherwise race the first listen() on a slow or emulated host. Best effort:
 	// a port that never opens is still reported by the caller's own probe.
 	waitForListener(ctx, 10*time.Second, "127.0.0.1", spec.PublicPort)
+	if err := markCert(); err != nil {
+		return fail(err)
+	}
 	if err := journalMarkCommitted(paths, &j); err != nil {
 		return fail(err)
 	}
 	return rep, nil
+}
+
+// markKeptCertificate blocks native renewal from overwriting an operator
+// supplied certificate pair. A fresh install whose pair is missing is left
+// alone; only an existing pair that lacks both ownership markers is claimed as
+// user-managed (mirrors Bash ssl_judge_and_install keep path).
+func markKeptCertificate(paths host.Paths, spec InstallSpec) (string, error) {
+	certPath, keyPath := spec.CertFile, spec.KeyFile
+	if certPath == "" && (spec.Mode == xraycfg.ModeTLS || spec.Mode == "") {
+		certPath, keyPath = xraycfg.DefaultCertFile, xraycfg.DefaultKeyFile
+	}
+	if certPath == "" || keyPath == "" {
+		return "", nil
+	}
+	rooted := func(p string) string {
+		if filepath.IsAbs(p) {
+			return filepath.Join(paths.Root, p)
+		}
+		return filepath.Join(paths.Root, p)
+	}
+	certHost, keyHost := rooted(certPath), rooted(keyPath)
+	if _, err := os.Stat(certHost); err != nil {
+		return "", nil
+	}
+	if _, err := os.Stat(keyHost); err != nil {
+		return "", nil
+	}
+	if acme.IsUserManaged(certHost) || acme.HasManagedOwnership(certHost) {
+		return "", nil
+	}
+	if err := acme.MarkUserManaged(certHost); err != nil {
+		return "", fmt.Errorf("mark kept certificate %s as user-managed: %w", certPath, err)
+	}
+	return fmt.Sprintf("existing certificate %s kept and marked user-managed; native renewal will not overwrite it", certPath), nil
+}
+
+func containsWarning(warnings []string, target string) bool {
+	for _, w := range warnings {
+		if w == target {
+			return true
+		}
+	}
+	return false
 }
 
 // waitForListener blocks until addr accepts a TCP connection or budget expires.

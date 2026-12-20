@@ -58,6 +58,10 @@ func TestBackupCreateVerifyRestoreRoundTrip(t *testing.T) {
 	}
 
 	code, out, errOut = run(t, "--root", root, "backup", "restore", "--archive", archive)
+	if code != 2 || !strings.Contains(errOut+out, "--yes") {
+		t.Fatalf("restore without --yes must be refused: code=%d out=%q err=%q", code, out, errOut)
+	}
+	code, out, errOut = run(t, "--root", root, "backup", "restore", "--archive", archive, "--yes")
 	if code != 0 {
 		t.Fatalf("restore rc=%d stderr=%s", code, errOut)
 	}

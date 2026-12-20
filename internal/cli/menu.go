@@ -114,7 +114,9 @@ var menuActions = map[string][]menuChoice{
 	"6-updates": {
 		{key: "menu.action.updateStatus", cmd: "update status", mode: "update-status"},
 		{key: "menu.action.updates", cmd: "update check", mode: "update-check"},
+		{key: "menu.action.updateScript", cmd: "update apply --script", mode: "update-script"},
 		{key: "menu.action.updateApply", cmd: "update apply", mode: "update-apply"},
+		{key: "menu.action.scheduleAutoUpdate", cmd: "schedule install --auto-update", mode: "schedule-auto-update"},
 		{ID: "update-channel-configure", key: "menu.action.updateChannelConfigure", cmd: "update configure", mode: "update-channel-configure"},
 	},
 	"6-components": {
@@ -471,8 +473,12 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuUpdateCheck(ctx, scanner, opts, displayCfg)
 			continue
 		}
-		if selected.mode == "update-apply" {
+		if selected.mode == "update-apply" || selected.mode == "update-script" {
 			menuUpdateApply(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "schedule-auto-update" {
+			menuMaintenanceScheduleInstall(ctx, scanner, opts, displayCfg, "auto-update")
 			continue
 		}
 		if selected.mode == "geodata-status" {
@@ -2160,7 +2166,7 @@ func menuActionApplicable(data menuDailyData, action menuChoice) bool {
 
 func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
-	case "submenu", "language", "settings-terminal", "settings-cli", "speedtest", "update-channel-configure", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
+	case "submenu", "language", "settings-terminal", "settings-cli", "speedtest", "update-channel-configure", "update-status", "update-check", "update-apply", "update-script", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
 		return menuDataKnown
 	case "config-edit":
 		// A transport/domain edit only makes sense where a local managed Xray
@@ -2173,7 +2179,7 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		return menuDataNotApplicable
 	case "cert-renew-now", "component-channel-configure", "component-xray", "component-nginx", "geodata-update",
 		"schedule-install", "schedule-remove", "geodata-schedule-install", "geodata-schedule-remove",
-		"cert-schedule-install", "cert-schedule-remove", "backup-recover":
+		"cert-schedule-install", "cert-schedule-remove", "backup-recover", "schedule-auto-update":
 		return menuInstalledManagerState(data)
 	case "logs-follow", "logs-clean", "logs-rotate":
 		return menuInstalledManagerState(data)

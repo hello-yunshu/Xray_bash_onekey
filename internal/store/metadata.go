@@ -69,6 +69,10 @@ type InstallSnapshot struct {
 	Port          int      `json:"port"`
 	Target        string   `json:"target,omitempty"`
 	ServerNames   []string `json:"serverNames,omitempty"`
+	// IDC is the non-secret UUIDv5 mapping string Bash keeps as .idc.
+	IDC string `json:"idc,omitempty"`
+	// SpiderX is the primary client's Reality disguise path.
+	SpiderX string `json:"spiderX,omitempty"`
 }
 
 // LoadMetadata reads and validates metadata without writing.

@@ -21,6 +21,18 @@ var ErrChannelNotConfigured = errors.New("component update channel is not config
 type Channel struct {
 	SchemaVersion int    `json:"schemaVersion"`
 	ManifestURL   string `json:"manifestUrl"`
+	// Components optionally maps a component name to its own signed manifest
+	// URL so a single channel can drive both Xray and Nginx automation (C10).
+	Components map[string]string `json:"components,omitempty"`
+}
+
+// ManifestURLFor returns the configured manifest URL for one component,
+// falling back to the shared ManifestURL when no per-component override exists.
+func (c Channel) ManifestURLFor(component string) string {
+	if u := strings.TrimSpace(c.Components[component]); u != "" {
+		return u
+	}
+	return strings.TrimSpace(c.ManifestURL)
 }
 
 func LoadChannel(root string) (Channel, error) {
@@ -49,8 +61,21 @@ func LoadChannel(root string) (Channel, error) {
 	if ch.SchemaVersion != 1 {
 		return Channel{}, fmt.Errorf("component update channel schema %d is not supported", ch.SchemaVersion)
 	}
-	if err := release.ValidateManifestURL(ch.ManifestURL); err != nil {
-		return Channel{}, fmt.Errorf("component update manifest URL: %w", err)
+	if ch.ManifestURL == "" && len(ch.Components) == 0 {
+		return Channel{}, fmt.Errorf("component update channel has no manifest URL")
+	}
+	if ch.ManifestURL != "" {
+		if err := release.ValidateManifestURL(ch.ManifestURL); err != nil {
+			return Channel{}, fmt.Errorf("component update manifest URL: %w", err)
+		}
+	}
+	for component, u := range ch.Components {
+		if component != KindXray && component != KindNginx {
+			return Channel{}, fmt.Errorf("component update channel has unknown component %q", component)
+		}
+		if err := release.ValidateManifestURL(u); err != nil {
+			return Channel{}, fmt.Errorf("component update manifest URL for %s: %w", component, err)
+		}
 	}
 	return ch, nil
 }
@@ -58,8 +83,18 @@ func LoadChannel(root string) (Channel, error) {
 // ConfigureChannel persists only the component channel URL. It neither
 // downloads a manifest nor changes installed binaries.
 func ConfigureChannel(root, manifestURL string) (Channel, error) {
+	return ConfigureChannelComponent(root, "", manifestURL)
+}
+
+// ConfigureChannelComponent stores a manifest URL either as the shared channel
+// (component empty) or per component, preserving the other component's entry.
+func ConfigureChannelComponent(root, component, manifestURL string) (Channel, error) {
 	if err := release.ValidateManifestURL(manifestURL); err != nil {
 		return Channel{}, err
+	}
+	component = strings.ToLower(strings.TrimSpace(component))
+	if component != "" && component != KindXray && component != KindNginx {
+		return Channel{}, fmt.Errorf("component must be xray or nginx")
 	}
 	paths, err := host.NewPaths(root)
 	if err != nil {
@@ -69,7 +104,22 @@ func ConfigureChannel(root, manifestURL string) (Channel, error) {
 	if err != nil {
 		return Channel{}, err
 	}
-	ch := Channel{SchemaVersion: 1, ManifestURL: strings.TrimSpace(manifestURL)}
+	ch, loadErr := LoadChannel(root)
+	if loadErr != nil {
+		if !errors.Is(loadErr, ErrChannelNotConfigured) {
+			return Channel{}, loadErr
+		}
+		ch = Channel{SchemaVersion: 1}
+	}
+	ch.SchemaVersion = 1
+	if component == "" {
+		ch.ManifestURL = strings.TrimSpace(manifestURL)
+	} else {
+		if ch.Components == nil {
+			ch.Components = map[string]string{}
+		}
+		ch.Components[component] = strings.TrimSpace(manifestURL)
+	}
 	b, err := json.MarshalIndent(ch, "", "  ")
 	if err != nil {
 		return Channel{}, err

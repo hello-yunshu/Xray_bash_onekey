@@ -45,6 +45,7 @@ type config struct {
 
 // Run returns a stable Phase 01 exit code.
 func Run(ctx context.Context, args []string, opts Options) int {
+	args = translateLegacyArgs(args)
 	if opts.Out == nil {
 		opts.Out = os.Stdout
 	}
@@ -255,7 +256,7 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 	case "speedtest":
 		return speedtestCommand(ctx, opts, cfg, args)
 	case "rill":
-		return rillCommand(opts, cfg, args)
+		return rillCommand(ctx, opts, cfg, args)
 	case "recover":
 		return recoverCommand(opts, cfg, args)
 	default:

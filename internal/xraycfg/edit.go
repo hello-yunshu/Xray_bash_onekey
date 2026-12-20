@@ -43,11 +43,14 @@ type EditRequest struct {
 	// XHTTPPathSet distinguishes `--xhttp-path ''` (reject) from an omitted
 	// flag. The Bash menu re-prompts on empty input; silently ignoring the flag
 	// or normalising whitespace to a different path is not equivalent.
-	XHTTPPathSet     bool
-	GRPCServiceName  string
-	Target           string
-	ServerNames      []string
-	UUID             string
+	XHTTPPathSet    bool
+	GRPCServiceName string
+	Target          string
+	ServerNames     []string
+	UUID            string
+	// UUID5 is the Bash-style mapping string (<=30 chars) that derived UUID.
+	// It is persisted in the identity sidecar so the mapping survives migration.
+	UUID5            string
 	WSPort           int
 	GRPCPort         int
 	XHTTPPort        int
@@ -102,6 +105,10 @@ type EditResult struct {
 	KeyFile      string
 	ShortIDs     []string
 	ShortIDLinks []ShortIDLink
+	// OldUUID/NewUUID bracket the primary credential change so callers can move
+	// per-user Reality bindings with the UUID instead of orphaning them.
+	OldUUID string
+	NewUUID string
 	// OldShareURI is the link the clients hold before this patch. A private-key
 	// rotation prints it, writes it to the backup directory and uses it to prove
 	// that a rollback brought the old credential back.
@@ -196,6 +203,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		}, nil
 	}
 	oldPrimaryPort, oldPublicPort := spec.Port, spec.PublicPort
+	oldPrimaryUUID := spec.UUID
 	preservedPorts := map[int]bool{}
 	for _, item := range inbounds {
 		if port := asInt(asMap(item)["port"]); port > 0 {
@@ -300,6 +308,8 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		CertFile:          spec.CertFile,
 		KeyFile:           spec.KeyFile,
 		ShortIDs:          append([]string{}, spec.ShortIDs...),
+		OldUUID:           oldPrimaryUUID,
+		NewUUID:           spec.UUID,
 		OldShareURI:       oldShare,
 		LinkFingerprint:   spec.LinkFingerprint,
 		LinkSpiderX:       spec.LinkSpiderX,
@@ -483,7 +493,7 @@ func editScopeFor(req EditRequest, inbounds, primary int, block bool) (editScope
 			a.exact[fmt.Sprintf("inbounds[%d].listen", i)] = true
 		}
 	}
-	if req.UUID != "" {
+	if req.UUID != "" || req.UUID5 != "" {
 		for i := 0; i < inbounds; i++ {
 			a.exact[fmt.Sprintf("inbounds[%d].settings.clients[0].id", i)] = true
 			// Generate normalises an empty email to the template default, so a
@@ -619,6 +629,20 @@ func applyEditRequest(spec *Spec, base EditDefaults, req EditRequest) ([]string,
 	if req.UUID != "" {
 		spec.UUID = req.UUID
 		changed = append(changed, "uuid")
+	}
+	if req.UUID5 != "" {
+		if len([]rune(req.UUID5)) > 30 {
+			return nil, fmt.Errorf("UUIDv5 mapping string must be at most 30 characters")
+		}
+		derived := UUIDv5Default(req.UUID5)
+		if req.UUID != "" && !strings.EqualFold(req.UUID, derived) {
+			return nil, fmt.Errorf("--uuid does not match UUIDv5(%q)=%s", req.UUID5, derived)
+		}
+		spec.UUID = derived
+		if req.UUID == "" {
+			changed = append(changed, "uuid")
+		}
+		changed = append(changed, "uuidv5")
 	}
 	if req.WSPort != 0 {
 		if !usesWS {

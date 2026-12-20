@@ -4,7 +4,8 @@ Description=Rill Xray Agent bounded auto evaluation (unprivileged oneshot)
 # evaluate the CURRENT root-provided topology projection (autoProduce); every
 # mutation decision is made by the Runtime from the root policy projection and
 # executed by the root apply oneshot. Non-root by design.
-After=local-fs.target
+Requires=rill-xray-agent-runtime.service
+After=local-fs.target rill-xray-agent-runtime.service
 [Service]
 Type=oneshot
 User=rill-xray-agent

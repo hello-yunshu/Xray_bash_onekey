@@ -69,7 +69,7 @@ func TestGenerateTLSRequiresDomainAndLoopback(t *testing.T) {
 }
 
 func TestGenerateXHTTPClashIsExplicit(t *testing.T) {
-	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportXHTTP})
+	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportXHTTP, Path: "/ray/"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -181,7 +181,7 @@ func TestGenerateNoneMultiTransportHonoursListen(t *testing.T) {
 }
 
 func TestGenerateMultiTransportTLSRoutesEachInbound(t *testing.T) {
-	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportMulti, Port: 10080, WSPort: 10080})
+	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportMulti, Port: 10080, WSPort: 10080, Path: "/ray/"})
 	if err != nil {
 		t.Fatal(err)
 	}

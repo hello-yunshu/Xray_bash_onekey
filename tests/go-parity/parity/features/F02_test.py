@@ -147,8 +147,9 @@ def main(f):
     stream = ws_in["streamSettings"]
     f.check(stream["security"] == "none",
             "S1 Nginx terminates TLS; the inbound keeps security=none", stream["security"])
-    f.check(stream["wsSettings"]["path"] == "/ray/", "S1 default ws path",
-            stream["wsSettings"]["path"])
+    ws_path = stream["wsSettings"]["path"]
+    f.check(bool(re.fullmatch(r"/[0-9a-f]{4,15}/", ws_path)),
+            "S1 default ws path is random 4-15 hex (I13)", ws_path)
     f.check(ws_in["settings"]["clients"][0]["email"] == "me@hey.run",
             "S1 primary client email", ws_in["settings"]["clients"][0]["email"])
     rule = ws_cfg["routing"]["rules"][0]
@@ -163,8 +164,8 @@ def main(f):
     f.check(one(params, "type") == "ws", "S1 share type=ws", one(params, "type"))
     f.check(one(params, "sni") == DOMAIN, "S1 share sni", one(params, "sni"))
     f.check(one(params, "host") == DOMAIN, "S1 share host", one(params, "host"))
-    f.check(one(params, "path") == "/ray/", "S1 share path", one(params, "path"))
-    f.check("path=/ray/" in parts.query,
+    f.check(one(params, "path") == ws_path, "S1 share path", one(params, "path"))
+    f.check(f"path={ws_path}" in parts.query,
             "S1 share path is carried verbatim in the query", parts.query[:200])
     f.check(parts.fragment == "idleleo-tls", "S1 share fragment", parts.fragment)
 
@@ -173,7 +174,7 @@ def main(f):
             "S1 Clash proxy is vless/ws", clash[:200])
     f.check("tls: true" in clash and f"servername: {DOMAIN}" in clash,
             "S1 Clash enables TLS with the domain SNI", clash[:300])
-    f.check("path: /ray/" in clash and f"Host: {DOMAIN}" in clash,
+    f.check(f"path: {ws_path}" in clash and f"Host: {DOMAIN}" in clash,
             "S1 Clash ws path/Host", clash[:400])
 
     nginx = ws["nginx"].read_text(encoding="utf-8")
@@ -189,7 +190,7 @@ def main(f):
             "S1 nginx server_name")
     f.check(re.search(r"ssl_protocols\s+TLSv1\.3;", nginx) is not None,
             "S1 nginx pins TLS 1.3")
-    f.check("location /ray/ {" in nginx, "S1 nginx ws location")
+    f.check(f"location {ws_path} {{" in nginx, "S1 nginx ws location")
     f.check("proxy_pass http://xray-ws-server;" in nginx, "S1 nginx ws upstream")
     f.check("location / {\n        return 403;" in nginx,
             "S1 nginx refuses unknown paths")
@@ -336,10 +337,15 @@ def main(f):
                 and nets["grpc"]["listen"] == "127.0.0.1"
                 and nets["xhttp"]["listen"] == "127.0.0.1",
                 "S4 all backends stay on loopback")
-        f.check(nets["ws"]["streamSettings"]["wsSettings"]["path"] == "/ray/",
-                "S4 ws path")
-        f.check(nets["xhttp"]["streamSettings"]["xhttpSettings"]["path"] == "/xhttp/",
-                "S4 xHTTP path")
+        ws_path = nets["ws"]["streamSettings"]["wsSettings"]["path"]
+        xhttp_path = nets["xhttp"]["streamSettings"]["xhttpSettings"]["path"]
+        grpc_service = nets["grpc"]["streamSettings"]["grpcSettings"]["serviceName"]
+        f.check(bool(re.fullmatch(r"/[0-9a-f]{4,15}/", ws_path)),
+                "S4 ws default path is random 4-15 hex", ws_path)
+        f.check(bool(re.fullmatch(r"/[0-9a-f]{4,15}/", xhttp_path)),
+                "S4 xHTTP default path is random 4-15 hex", xhttp_path)
+        f.check(bool(re.fullmatch(r"[0-9a-f]{4,15}", grpc_service)),
+                "S4 gRPC default serviceName is random", grpc_service)
         rule_tags = multi_cfg["routing"]["rules"][0]["inboundTag"]
         f.check(set(rule_tags) == {"VLESS-ws-in", "VLESS-gRPC-in", "VLESS-xhttp-in"},
                 "S4 routing covers all three inbounds", json.dumps(rule_tags))
@@ -351,8 +357,8 @@ def main(f):
                     for w in multi["payload"].get("warnings") or []),
                 "S4 combined transport warning", json.dumps(multi["payload"].get("warnings") or []))
         nginx = multi["nginx"].read_text(encoding="utf-8")
-        for needle in ("location /ray/ {", "location /idleleo-grpc {",
-                       "location /xhttp/ {", "proxy_pass http://xray-ws-server;",
+        for needle in (f"location {ws_path} {{", f"location /{grpc_service} {{",
+                       f"location {xhttp_path} {{", "proxy_pass http://xray-ws-server;",
                        "grpc_pass grpc://xray-grpc-server;",
                        "grpc_pass grpc://xray-xhttp-server;"):
             f.check(needle in nginx, f"S4 nginx contains {needle!r}")

@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"strings"
 	"time"
@@ -253,7 +254,7 @@ func (a *App) changeUser(ctx context.Context, override string, inbound int, add 
 			view = v
 			return out, nil
 		}
-		out, v, err := xraycfg.RemoveUser(raw, inbound, ident)
+		out, v, err := xraycfg.RemoveUser(raw, inbound, ident, spec.ShortID)
 		if err != nil {
 			return nil, err
 		}
@@ -311,6 +312,70 @@ func (a *App) EnableXrayAPI(ctx context.Context, override string, port int, vali
 		},
 		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
 		Service:   runtime.CommandService{Path: servicePath},
+		Journal:   change.Journal{Path: a.Paths.JournalFile()},
+		LockPath:  a.Paths.LockFile(),
+		Fault:     fault,
+		Finalize:  a.refreshRuntimeSHA,
+	})
+	return entry, changed, err
+}
+
+// SetStats enables, disables or repairs traffic accounting through the same
+// transactional change pipeline as every other runtime config edit.
+func (a *App) SetStats(ctx context.Context, override, action, listen, validatorPath, servicePath, fault string, containerAck bool) (change.Entry, bool, error) {
+	if err := a.beginSystemChange(fault, containerAck); err != nil {
+		return change.Entry{}, false, err
+	}
+	if a.Paths.Root == "/" {
+		if err := a.requireManagerMetadata(); err != nil {
+			return change.Entry{}, false, err
+		}
+	}
+	path, err := store.ResolveRuntimePath(a.Paths, override)
+	if err != nil {
+		return change.Entry{}, false, err
+	}
+	if err := a.requireChangeBaseline(path); err != nil {
+		return change.Entry{}, false, err
+	}
+	changed := false
+	var svc runtime.ServiceApplier = runtime.CommandService{Path: servicePath}
+	if servicePath == "systemd:xray" {
+		svc = runtime.NewSystemdXrayService()
+	}
+	entry, err := change.Apply(ctx, change.Request{
+		Target: path,
+		Mutate: func(raw []byte) ([]byte, error) {
+			var doc map[string]any
+			if err := json.Unmarshal(raw, &doc); err != nil {
+				return nil, err
+			}
+			var (
+				out  map[string]any
+				c    bool
+				mErr error
+			)
+			switch action {
+			case "enable":
+				out, c, mErr = xraycfg.EnableStats(doc, listen)
+			case "repair-listen":
+				out, c, mErr = xraycfg.EnsureStatsListen(doc, listen)
+			case "disable":
+				out, c, mErr = xraycfg.DisableStats(doc)
+			default:
+				return nil, fmt.Errorf("unsupported stats action %q", action)
+			}
+			if mErr != nil {
+				return nil, mErr
+			}
+			changed = c
+			if !c {
+				return raw, nil
+			}
+			return xraycfg.EncodeConfigJSON(out)
+		},
+		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
+		Service:   svc,
 		Journal:   change.Journal{Path: a.Paths.JournalFile()},
 		LockPath:  a.Paths.LockFile(),
 		Fault:     fault,

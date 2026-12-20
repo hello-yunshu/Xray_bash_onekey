@@ -161,7 +161,7 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 	// reachable entry and result page; the migration group exposes one ladder
 	// page plus the read-only repair preview and legacy audit.
 	wantRoutes := map[string]map[string]string{
-		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply", "update configure": "update-channel-configure"},
+		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply", "update apply --script": "update-script", "schedule install --auto-update": "schedule-auto-update", "update configure": "update-channel-configure"},
 		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status", "schedule install": "geodata-schedule-install", "schedule remove": "geodata-schedule-remove"},
 		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore", "backup recover": "backup-recover"},
 		"6-migration":  {"repair --dry-run": "repair-preview", "bridge audit": "bridge-audit", "": "migration"},
@@ -263,7 +263,7 @@ func TestMenuReleaseChannelConfigurationUsesCoreAndDefaultNo(t *testing.T) {
 			root := menuInstalledTestRoot(t)
 			markSandbox(t, root)
 			manifestURL := "https://releases.example.test/manager/manifest.json?token=fixture-secret"
-			input := "6\n1\n4\n" + manifestURL + "\n" + tc.confirm + "0\n0\n0\n"
+			input := "6\n1\n6\n" + manifestURL + "\n" + tc.confirm + "0\n0\n0\n"
 			var out, errOut bytes.Buffer
 			code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
 				In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,

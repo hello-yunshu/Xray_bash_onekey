@@ -34,6 +34,7 @@ import (
 	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/geodata"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
@@ -280,19 +281,23 @@ type InstallOptions struct {
 	ACMEDirectory string
 	ACMEEmail     string
 	AlertWebhook  string
+	// SkipLegacyCronTakeover leaves retained legacy auto_update/ssl_update
+	// lines in place (activation keeps them until the operator opts in).
+	SkipLegacyCronTakeover bool
 }
 
 // InstallReport confirms what was written and enabled.
 type InstallReport struct {
-	SchemaVersion    int      `json:"schemaVersion"`
-	ConfigPath       string   `json:"configPath"`
-	ServicePath      string   `json:"servicePath"`
-	TimerPath        string   `json:"timerPath"`
-	AlertServicePath string   `json:"alertServicePath"`
-	IntervalSeconds  int      `json:"intervalSeconds"`
-	Jobs             []string `json:"jobs"`
-	DegradedJobs     []string `json:"degradedJobs"`
-	Systemd          string   `json:"systemd"`
+	SchemaVersion     int      `json:"schemaVersion"`
+	ConfigPath        string   `json:"configPath"`
+	ServicePath       string   `json:"servicePath"`
+	TimerPath         string   `json:"timerPath"`
+	AlertServicePath  string   `json:"alertServicePath"`
+	IntervalSeconds   int      `json:"intervalSeconds"`
+	Jobs              []string `json:"jobs"`
+	DegradedJobs      []string `json:"degradedJobs"`
+	Systemd           string   `json:"systemd"`
+	LegacyCronRemoved []string `json:"legacyCronRemoved,omitempty"`
 }
 
 // Install writes the schedule config plus the systemd service/timer and starts
@@ -377,6 +382,15 @@ WantedBy=timers.target
 	}
 	report.ServicePath, report.TimerPath = servicePath, timerPath
 	report.AlertServicePath = alertServicePath
+	// Go owns auto-update/cert/geodata now; remove legacy Bash cron lines so
+	// they cannot race the managed timer (W03/C10).
+	if !opts.SkipLegacyCronTakeover {
+		removed, err := takeOverLegacyCron(opts.Root)
+		if err != nil {
+			return report, err
+		}
+		report.LegacyCronRemoved = removed
+	}
 
 	if opts.Root == "/" {
 		if err := systemctl(ctx, "daemon-reload"); err != nil {
@@ -498,6 +512,58 @@ func Run(ctx context.Context, opts RunOptions) (Report, error) {
 	return report, nil
 }
 
+var legacyCronMarkers = []string{"auto_update.sh", "ssl_update.sh", "geo_update.sh", "xray_stats.sh", "traffic_blocker.sh"}
+
+func takeOverLegacyCron(root string) ([]string, error) {
+	var removed []string
+	for _, rel := range []string{"var/spool/cron/crontabs/root", "var/spool/cron/root"} {
+		p := path(root, rel)
+		st, err := os.Stat(p)
+		if err != nil {
+			if os.IsNotExist(err) {
+				continue
+			}
+			return removed, err
+		}
+		if !st.Mode().IsRegular() {
+			continue
+		}
+		body, err := os.ReadFile(p)
+		if err != nil {
+			return removed, err
+		}
+		lines := strings.Split(string(body), "\n")
+		kept := make([]string, 0, len(lines))
+		changed := false
+		for _, line := range lines {
+			drop := false
+			for _, marker := range legacyCronMarkers {
+				if strings.Contains(line, marker) {
+					drop = true
+					break
+				}
+			}
+			if drop {
+				changed = true
+				removed = append(removed, rel+": "+strings.TrimSpace(line))
+				continue
+			}
+			kept = append(kept, line)
+		}
+		if !changed {
+			continue
+		}
+		out := strings.TrimRight(strings.Join(kept, "\n"), "\n")
+		if out != "" {
+			out += "\n"
+		}
+		if err := writeAtomic(p, []byte(out), 0o600); err != nil {
+			return removed, err
+		}
+	}
+	return removed, nil
+}
+
 func isKnownJob(job string) bool {
 	for _, j := range Jobs {
 		if j == job {
@@ -514,7 +580,66 @@ func pathsFor(root string) host.Paths {
 
 func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) JobResult {
 	rep := release.AutoUpdate(ctx, root, lock)
-	return JobResult{Job: "auto-update", Result: rep.Action, At: at, Detail: rep.Detail}
+	parts := []string{"manager=" + rep.Action + ": " + rep.Detail}
+	result := rep.Action
+	anyConfigured := rep.Configured
+	upgradeFailed := func(detail string) {
+		if result == "ok" || result == "degraded" || result == "skipped" {
+			result = "failed"
+		}
+		if detail != "" {
+			parts = append(parts, detail)
+		}
+	}
+	ch, chErr := componentupdate.LoadChannel(root)
+	if chErr == nil {
+		for _, component := range []string{componentupdate.KindXray, componentupdate.KindNginx} {
+			url := ch.ManifestURLFor(component)
+			if url == "" {
+				parts = append(parts, component+"=unconfigured")
+				continue
+			}
+			manifest, loadErr := componentupdate.LoadManifest(ctx, url)
+			if loadErr != nil {
+				parts = append(parts, component+"=failed: "+loadErr.Error())
+				if !errors.Is(loadErr, componentupdate.ErrComponentMismatch) {
+					upgradeFailed("")
+				}
+				continue
+			}
+			if manifest.Component != component {
+				// Legacy single-URL channel: only the component named by the
+				// signed manifest is updated automatically; the other stays on
+				// its manual entry (never silently a downgrade/mismatch).
+				parts = append(parts, component+"=skipped (manifest is "+manifest.Component+")")
+				continue
+			}
+			anyConfigured = true
+			crep, applyErr := componentupdate.ApplyWithLock(ctx, componentupdate.Spec{
+				Root: root, Component: component, ManifestSource: url,
+			}, lock)
+			if applyErr != nil {
+				if errors.Is(applyErr, componentupdate.ErrDowngrade) {
+					parts = append(parts, component+"=skipped: "+applyErr.Error())
+				} else {
+					parts = append(parts, component+"=failed: "+applyErr.Error())
+					upgradeFailed("")
+				}
+				continue
+			}
+			parts = append(parts, component+"="+crep.Action+" "+crep.PreviousVersion+"->"+crep.NewVersion)
+		}
+	} else if !errors.Is(chErr, componentupdate.ErrChannelNotConfigured) {
+		parts = append(parts, "components=failed: "+chErr.Error())
+		upgradeFailed("")
+	}
+	if !anyConfigured {
+		result = "degraded"
+		parts = append(parts, "no Go or component release channel configured; automatic Go/Xray/Nginx updates are disabled (explicit product degradation)")
+	} else if result == "degraded" {
+		result = "ok"
+	}
+	return JobResult{Job: "auto-update", Result: result, At: at, Detail: strings.Join(parts, "; ")}
 }
 
 // certObservation is the external-renewal contract: the certificate file that

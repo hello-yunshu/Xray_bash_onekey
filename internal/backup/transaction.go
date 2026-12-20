@@ -38,6 +38,13 @@ type restoreFile struct {
 	NewSHA256 string `json:"newSha256"`
 	Mode      uint32 `json:"mode"`
 	Snapshot  string `json:"snapshot,omitempty"`
+	// Symlink entries and stale-file pruning keep the restore journal able to
+	// roll back every mutation.
+	Type    string `json:"type,omitempty"`
+	Link    string `json:"link,omitempty"`
+	OldType string `json:"oldType,omitempty"`
+	OldLink string `json:"oldLink,omitempty"`
+	Delete  bool   `json:"delete,omitempty"`
 }
 
 type restoreRecord struct {
@@ -134,14 +141,41 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 		Root: root, Archive: rep.Archive, ArchiveSHA256: rep.ArchiveSHA256,
 		PreBackup: rep.PreBackup, StartedAt: opts.Now.Format(time.RFC3339),
 	}
-	for i, e := range manifest.Entries {
+	backed := map[string]bool{}
+	snapshotIndex := 0
+	for _, e := range manifest.Entries {
+		backed[e.Path] = true
 		dst, err := securePath(root, e.Path, true)
 		if err != nil {
 			_ = os.RemoveAll(snapDir)
 			return rep, err
 		}
-		file := restoreFile{Path: e.Path, NewSHA256: e.SHA256, Mode: e.Mode}
+		file := restoreFile{Path: e.Path, NewSHA256: e.SHA256, Mode: e.Mode, Type: e.Type, Link: e.Link}
 		fi, statErr := os.Lstat(dst)
+		if e.Type == "symlink" {
+			switch {
+			case statErr == nil:
+				if fi.Mode()&os.ModeSymlink == 0 {
+					_ = os.RemoveAll(snapDir)
+					return rep, fmt.Errorf("refusing to replace non-symlink with symlink: %s", dst)
+				}
+				old, rerr := os.Readlink(dst)
+				if rerr != nil {
+					_ = os.RemoveAll(snapDir)
+					return rep, rerr
+				}
+				file.HadOld = true
+				file.OldType = "symlink"
+				file.OldLink = old
+				file.OldMode = 0o777
+			case errors.Is(statErr, os.ErrNotExist):
+			default:
+				_ = os.RemoveAll(snapDir)
+				return rep, statErr
+			}
+			rec.Files = append(rec.Files, file)
+			continue
+		}
 		switch {
 		case statErr == nil:
 			if !fi.Mode().IsRegular() {
@@ -161,7 +195,8 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 				file.OldUID = int(st.Uid)
 				file.OldGID = int(st.Gid)
 			}
-			file.Snapshot = fmt.Sprintf("%03d", i)
+			file.Snapshot = fmt.Sprintf("%03d", snapshotIndex)
+			snapshotIndex++
 			if err := writeFileSync(filepath.Join(snapDir, file.Snapshot), body, 0o600); err != nil {
 				_ = os.RemoveAll(snapDir)
 				return rep, err
@@ -171,6 +206,50 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 		default:
 			_ = os.RemoveAll(snapDir)
 			return rep, statErr
+		}
+		rec.Files = append(rec.Files, file)
+	}
+	// Cross-mode cleanup: remove script-owned files absent from the archive,
+	// recording snapshots so a failed restore can roll them back.
+	for _, rel := range pruneCandidates {
+		if backed[rel] {
+			continue
+		}
+		dst, err := securePath(root, rel, true)
+		if err != nil {
+			_ = os.RemoveAll(snapDir)
+			return rep, err
+		}
+		fi, statErr := os.Lstat(dst)
+		if errors.Is(statErr, os.ErrNotExist) {
+			continue
+		}
+		if statErr != nil {
+			_ = os.RemoveAll(snapDir)
+			return rep, statErr
+		}
+		if !fi.Mode().IsRegular() {
+			continue
+		}
+		body, mode, err := readNoFollow(dst)
+		if err != nil {
+			_ = os.RemoveAll(snapDir)
+			return rep, err
+		}
+		sum := sha256.Sum256(body)
+		file := restoreFile{
+			Path: rel, HadOld: true, Delete: true,
+			OldSHA256: hex.EncodeToString(sum[:]), OldMode: uint32(mode),
+			Snapshot: fmt.Sprintf("%03d", snapshotIndex),
+		}
+		snapshotIndex++
+		if st, ok := fi.Sys().(*syscall.Stat_t); ok {
+			file.OldUID = int(st.Uid)
+			file.OldGID = int(st.Gid)
+		}
+		if err := writeFileSync(filepath.Join(snapDir, file.Snapshot), body, 0o600); err != nil {
+			_ = os.RemoveAll(snapDir)
+			return rep, err
 		}
 		rec.Files = append(rec.Files, file)
 	}
@@ -191,7 +270,9 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 		if err := applyRestoreFile(root, stage, &rec.Files[i]); err != nil {
 			return restoreFailed(root, &rec, rep, err)
 		}
-		rep.Restored = append(rep.Restored, rec.Files[i].Path)
+		if !rec.Files[i].Delete {
+			rep.Restored = append(rep.Restored, rec.Files[i].Path)
+		}
 		if i == 0 {
 			restoreFault(root, "after-first-file")
 		}
@@ -231,11 +312,31 @@ func applyRestoreFile(root, stage string, f *restoreFile) error {
 	if err != nil {
 		return err
 	}
+	if f.Delete {
+		if err := os.Remove(dst); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		syncDir(filepath.Dir(dst))
+		return nil
+	}
+	if f.Type == "symlink" {
+		if !managedSymlinks[f.Path] || !safeSymlinkTarget(f.Link) {
+			return fmt.Errorf("refusing to restore disallowed symlink: %s", f.Path)
+		}
+		if err := os.Remove(dst); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		if err := os.Symlink(f.Link, dst); err != nil {
+			return err
+		}
+		syncDir(filepath.Dir(dst))
+		return nil
+	}
 	src := filepath.Join(stage, filepath.FromSlash(f.Path))
 	if err := renameRestoreFile(src, dst); err != nil {
 		return err
 	}
-	if err := chmodRestoreFile(dst, os.FileMode(f.Mode)); err != nil {
+	if err := chmodRestoreFile(dst, permissionFloor(f.Path, os.FileMode(f.Mode))); err != nil {
 		return err
 	}
 	// Ownership comes from the target host, never from source metadata. The
@@ -269,6 +370,25 @@ func rollbackRestore(root string, rec *restoreRecord) error {
 	snapDir := restoreSnapshotDir(root, rec.ID)
 	for i := len(rec.Files) - 1; i >= 0; i-- {
 		f := rec.Files[i]
+		if f.Type == "symlink" {
+			if _, err := secureMkdirAll(root, filepath.Dir(f.Path), 0o750); err != nil {
+				return err
+			}
+			dst, err := securePath(root, f.Path, true)
+			if err != nil {
+				return err
+			}
+			if err := os.Remove(dst); err != nil && !errors.Is(err, os.ErrNotExist) {
+				return err
+			}
+			if f.HadOld && f.OldType == "symlink" {
+				if err := os.Symlink(f.OldLink, dst); err != nil {
+					return err
+				}
+			}
+			syncDir(filepath.Dir(dst))
+			continue
+		}
 		if f.HadOld {
 			body, err := os.ReadFile(filepath.Join(snapDir, f.Snapshot))
 			if err != nil {
@@ -381,6 +501,38 @@ func Recover(ctx context.Context, root string, opts RecoverOptions) (RecoverRepo
 // Certificates belong to the managed Nginx worker group when that front is
 // installed, because the 0640 key mode is only safe with that exact group; all
 // other managed files stay with the Xray service group.
+// permissionFloor re-hardens restored files so an archive can never make
+// private key material or config world-readable/writable (G13). It never adds
+// permissions; it only removes bits above the per-path ceiling.
+func permissionFloor(rel string, mode os.FileMode) os.FileMode {
+	clean := filepath.ToSlash(filepath.Clean(rel))
+	mode &= 0o777
+	mode &^= 0o002 // never world-writable
+	capTo := func(max os.FileMode) {
+		mode &= max
+	}
+	switch {
+	case strings.HasPrefix(clean, "etc/idleleo/cert/"):
+		capTo(0o640)
+	case strings.HasPrefix(clean, "etc/idleleo/conf/"),
+		strings.HasPrefix(clean, "etc/idleleo/v1/"),
+		strings.HasPrefix(clean, "etc/idleleo/info/"),
+		strings.HasPrefix(clean, "etc/idleleo/alerts/"):
+		capTo(0o600)
+	case strings.HasPrefix(clean, "etc/idleleo/acme/"),
+		strings.HasPrefix(clean, "root/.acme.sh/"):
+		capTo(0o600)
+	case clean == "var/spool/cron/crontabs/root" || clean == "var/spool/cron/root":
+		capTo(0o600)
+	case strings.HasPrefix(clean, "etc/systemd/system/"):
+		capTo(0o644)
+		mode &^= 0o111
+	case strings.HasPrefix(clean, "etc/idleleo/scripts/"):
+		capTo(0o750)
+	}
+	return mode
+}
+
 func restoreGroupID(rel string) (int, bool) {
 	rel = filepath.ToSlash(rel)
 	if rel == "etc/idleleo/cert" || strings.HasPrefix(rel, "etc/idleleo/cert/") {
