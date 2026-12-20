@@ -1,6 +1,6 @@
 {
   "boundedAutoAllowed": false,
-  "candidate": "1.0.0",
+  "candidate": "1.0.1",
   "localLearningEnabled": false,
   "localOnly": true,
   "maximumConcurrentConnections": 32,
