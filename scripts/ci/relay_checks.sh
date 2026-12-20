@@ -165,6 +165,7 @@ echo "PASS relay switched to standby origin and doctor followed"
 # ---------------------------------------------------------------------------
 EDIT3=$(relay_json xray config edit --relay-target origin:9003 --relay-listen-port 18443 --yes --container || true)
 echo "$EDIT3"
+sleep 1
 if curl --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18443/ >/tmp/relay-dead.out 2>/tmp/relay-dead.err; then
     echo "FAIL request to dead relay backend unexpectedly succeeded" >&2
     exit 1
