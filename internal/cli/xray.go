@@ -170,6 +170,13 @@ func xrayAdopt(opts Options, cfg config, args []string, from string) int {
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 	}
+	warnings := []string{"values preserved; use 'idleleo xray user add/remove' for edits"}
+	if repaired, changed, repairErr := xraycfg.EnsureMinClientVer(adopted); repairErr != nil {
+		return fail(opts, cfg, &change.UsageError{Msg: repairErr.Error()})
+	} else if changed {
+		adopted = repaired
+		warnings = append(warnings, "added missing Reality minClientVer 1.0.0; existing values were preserved")
+	}
 	if err := os.WriteFile(out, adopted, 0o600); err != nil {
 		return fail(opts, cfg, err)
 	}
@@ -182,7 +189,7 @@ func xrayAdopt(opts Options, cfg config, args []string, from string) int {
 		"config":   out,
 		"sha256":   store.HashBytes(adopted),
 		"bytes":    len(adopted),
-		"warnings": []string{"values preserved; use 'idleleo xray user add/remove' for edits"},
+		"warnings": warnings,
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	if cfg.json {

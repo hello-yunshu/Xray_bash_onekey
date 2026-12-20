@@ -1160,3 +1160,46 @@ func TestAdoptFrontPortFallsBackToMetadata(t *testing.T) {
 		t.Fatalf("live managed front port = %d, want 9443", live.PublicPort)
 	}
 }
+
+func TestPurgeRemovesTrafficBlockerStateAndBlockBackups(t *testing.T) {
+	root := sandbox(t)
+	stubManagedNginx(t, nil, nil)
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "tls",
+		Port: 8443, Domain: "example.com", NoService: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	statePath := filepath.Join(root, blockStateRel)
+	if err := os.MkdirAll(filepath.Dir(statePath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, []byte(`{"domains":["ads.example"]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	backup := filepath.Join(root, editBackupRel, "block-20261220T000000Z")
+	if err := os.MkdirAll(backup, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(backup, "config.json"), []byte(`{}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	report, err := Uninstall(context.Background(), UninstallSpec{Root: root, Purge: true})
+	if err != nil {
+		t.Fatalf("uninstall purge failed: %v", err)
+	}
+	for _, rel := range []string{blockStateRel, filepath.Join(editBackupRel, "block-20261220T000000Z")} {
+		if _, statErr := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(statErr) {
+			t.Fatalf("purge left block residue %s (stat err=%v, report=%+v)", rel, statErr, report)
+		}
+	}
+	found := false
+	for _, removed := range report.Removed {
+		if removed == blockStateRel || removed == editBackupRel {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("purge report did not mention block cleanup: %+v", report.Removed)
+	}
+}

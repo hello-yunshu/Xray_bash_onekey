@@ -22947,6 +22947,230 @@
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "3e4cea38b4f555c5ac65979205868115500ae0df8c6fa32bcd5889e25debbce5"
+    },
+    "cli.help.command": {
+      "source": "Usage: idleleo %s\nAvailable flags: %s\nThis help makes no changes.\n",
+      "context": "Go CLI per-command help: usage line and whitelisted flags; never executes the command.",
+      "translations": {
+        "en": "Usage: idleleo %s\nAvailable flags: %s\nThis help makes no changes.\n",
+        "zh": "用法：idleleo %s\n可用参数：%s\n此帮助不会做任何更改。\n",
+        "fr": "Utilisation : idleleo %s\nOptions disponibles : %s\nCette aide n’effectue aucune modification.\n",
+        "fa": "روش استفاده: idleleo %s\nگزینه‌های موجود: %s\nاین راهنما هیچ تغییری ایجاد نمی‌کند.\n",
+        "ru": "Использование: idleleo %s\nДоступные параметры: %s\nЭта справка ничего не изменяет.\n",
+        "ko": "사용법: idleleo %s\n사용 가능한 옵션: %s\n이 도움말은 아무것도 변경하지 않습니다.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a6e56bf73b0ed3d588fa45c4ade1c775534bf564716cd653cc183277bf6ec986"
+    },
+    "cli.xtls.removed": {
+      "source": "XTLS mode was removed and is no longer installable.\nStep failed: legacy entry -4/--install-xtls.\nCause: Xray 26.x no longer supports XTLS.\nImpact: nothing was changed; no rollback was needed.\nNext step: remove any legacy XTLS configuration and reinstall with 'idleleo xray install --mode reality' or '--mode tls'.\n",
+      "context": "Go CLI legacy -4/--install-xtls refusal: states failed step, cause, impact, rollback and next step.",
+      "translations": {
+        "en": "XTLS mode was removed and is no longer installable.\nStep failed: legacy entry -4/--install-xtls.\nCause: Xray 26.x no longer supports XTLS.\nImpact: nothing was changed; no rollback was needed.\nNext step: remove any legacy XTLS configuration and reinstall with 'idleleo xray install --mode reality' or '--mode tls'.\n",
+        "zh": "XTLS 模式已移除，无法再安装。\n失败步骤：旧入口 -4/--install-xtls。\n原因：Xray 26.x 已不再支持 XTLS。\n影响：未做任何更改，无需回滚。\n下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。\n",
+        "fr": "Le mode XTLS a été supprimé et ne peut plus être installé.\nÉtape échouée : ancienne entrée -4/--install-xtls.\nCause : Xray 26.x ne prend plus en charge XTLS.\nImpact : aucune modification ; aucun retour arrière nécessaire.\nÉtape suivante : supprimez l’ancienne configuration XTLS puis réinstallez avec 'idleleo xray install --mode reality' ou '--mode tls'.\n",
+        "fa": "حالت XTLS حذف شده و دیگر قابل نصب نیست.\nمرحله ناموفق: ورودی قدیمی -4/--install-xtls.\nعلت: Xray 26.x دیگر از XTLS پشتیبانی نمی‌کند.\nاثر: هیچ تغییری ایجاد نشد؛ نیازی به بازگردانی نبود.\nگام بعدی: پیکربندی قدیمی XTLS را حذف کنید و با 'idleleo xray install --mode reality' یا '--mode tls' دوباره نصب کنید.\n",
+        "ru": "Режим XTLS удалён и больше не поддерживается установкой.\nНеудавшийся шаг: старый вход -4/--install-xtls.\nПричина: Xray 26.x больше не поддерживает XTLS.\nВлияние: ничего не изменено; откат не требуется.\nДалее: удалите старую конфигурацию XTLS и переустановите через 'idleleo xray install --mode reality' или '--mode tls'.\n",
+        "ko": "XTLS 모드는 제거되어 더 이상 설치할 수 없습니다.\n실패 단계: 이전 진입점 -4/--install-xtls.\n원인: Xray 26.x는 더 이상 XTLS를 지원하지 않습니다.\n영향: 아무것도 변경되지 않았으며 롤백이 필요 없습니다.\n다음 단계: 기존 XTLS 구성을 제거한 뒤 'idleleo xray install --mode reality' 또는 '--mode tls'로 다시 설치하세요.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6369bc48e4ec72dfaa81b0e61d8632e9d1c82d978375f70121ef6d770fd649b5"
+    },
+    "menu.install.type.realityBalanceSecondary": {
+      "source": "Reality balance secondary (Reality backend only)",
+      "context": "Go CLI menu: install type option for a reality-balance secondary node.",
+      "translations": {
+        "en": "Reality balance secondary (Reality backend only)",
+        "zh": "Reality 负载均衡次级节点（仅 Reality 后端）",
+        "fr": "Équilibrage Reality secondaire (backend Reality uniquement)",
+        "fa": "گره ثانویه تعادل Reality (فقط بک‌اند Reality)",
+        "ru": "Вторичный узел балансировки Reality (только бэкенд Reality)",
+        "ko": "Reality 부하 분산 보조 노드(Reality 백엔드 전용)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7131789b8f34f50a6b3fd45abe1b4fcd646315c2d7f34b01cd9f4c3de747f53"
+    },
+    "menu.category.relay": {
+      "source": "Relay node",
+      "context": "Go CLI menu: breadcrumb/category label for the dedicated relay menu.",
+      "translations": {
+        "en": "Relay node",
+        "zh": "中转节点",
+        "fr": "Nœud relais",
+        "fa": "گره رله",
+        "ru": "Ретрансляционный узел",
+        "ko": "릴레이 노드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "85445ec074a7b9a25f6dbd9411b89f544e1d5493ed144e08145b7edb6061782e"
+    },
+    "menu.relay.menu.info": {
+      "source": "View relay details",
+      "context": "Go CLI relay menu action: show listener, backend and forwarding state.",
+      "translations": {
+        "en": "View relay details",
+        "zh": "查看中转信息",
+        "fr": "Voir les détails du relais",
+        "fa": "مشاهده جزئیات رله",
+        "ru": "Просмотреть сведения о ретрансляторе",
+        "ko": "릴레이 정보 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ea99d3286f5c61199f4d544904005209c564b1ee5be25e37eeda49f9d606aa03"
+    },
+    "menu.relay.menu.test": {
+      "source": "Test backend and service health",
+      "context": "Go CLI relay menu action: run diagnostics/backend test.",
+      "translations": {
+        "en": "Test backend and service health",
+        "zh": "测试后端与服务健康",
+        "fr": "Tester le backend et l’état des services",
+        "fa": "آزمایش بک‌اند و سلامت سرویس",
+        "ru": "Проверить бэкенд и состояние служб",
+        "ko": "백엔드 및 서비스 상태 테스트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2715562a993366b6c70bbefcf2cab0241556f06cce01e503cd8ff92ca6a65e5e"
+    },
+    "menu.home.rillHealthy": {
+      "source": "Rill: running",
+      "context": "Go CLI home status block: Rill observation is active and fresh.",
+      "translations": {
+        "en": "Rill: running",
+        "zh": "Rill：运行中",
+        "fr": "Rill : en cours",
+        "fa": "Rill: در حال اجرا",
+        "ru": "Rill: работает",
+        "ko": "Rill: 실행 중"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "70b461ca28c35effa53c80e7d4ffdcda0383022ba44ae5ace436d741cf65182b"
+    },
+    "menu.home.rillDegraded": {
+      "source": "Rill: installed, health not confirmed",
+      "context": "Go CLI home status block: Rill installed but not confirmed healthy.",
+      "translations": {
+        "en": "Rill: installed, health not confirmed",
+        "zh": "Rill：已安装，健康状态未确认",
+        "fr": "Rill : installé, état non confirmé",
+        "fa": "Rill: نصب‌شده، سلامت تأیید نشده",
+        "ru": "Rill: установлен, состояние не подтверждено",
+        "ko": "Rill: 설치됨, 상태 미확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "627c1b5009081a94a0a4501f84b6c00bfa2e3d957e7ddad1e2f39b5a60acceee"
+    },
+    "menu.home.rillMissing": {
+      "source": "Rill: not installed",
+      "context": "Go CLI home status block: Rill is not installed.",
+      "translations": {
+        "en": "Rill: not installed",
+        "zh": "Rill：未安装",
+        "fr": "Rill : non installé",
+        "fa": "Rill: نصب نشده",
+        "ru": "Rill: не установлен",
+        "ko": "Rill: 설치되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b63de48090f2b8e5d98f6948f2c889fa6c7bc6669d8bf909a8753219a50b0166"
+    },
+    "menu.home.rillMLInstalled": {
+      "source": "RillML: installed",
+      "context": "Go CLI home status block: RillML runtime directory exists.",
+      "translations": {
+        "en": "RillML: installed",
+        "zh": "RillML：已安装",
+        "fr": "RillML : installé",
+        "fa": "RillML: نصب‌شده",
+        "ru": "RillML: установлен",
+        "ko": "RillML: 설치됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a8c1f3b29dd58779e0eee273d43fcfd26e0910343b1b2935a4aa09c4f689692d"
+    },
+    "menu.home.rillMLMissing": {
+      "source": "RillML: not installed",
+      "context": "Go CLI home status block: RillML runtime directory is absent.",
+      "translations": {
+        "en": "RillML: not installed",
+        "zh": "RillML：未安装",
+        "fr": "RillML : non installé",
+        "fa": "RillML: نصب نشده",
+        "ru": "RillML: не установлен",
+        "ko": "RillML: 설치되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c18796eb55de20cf849884879856e9a07b138b57712dd92c01799840f33d01bb"
+    },
+    "menu.home.localConnUp": {
+      "source": "Local connectivity: reachable",
+      "context": "Go CLI home status block: local TCP connect to the public port succeeded.",
+      "translations": {
+        "en": "Local connectivity: reachable",
+        "zh": "本地连通：可达",
+        "fr": "Connectivité locale : joignable",
+        "fa": "اتصال محلی: قابل دسترسی",
+        "ru": "Локальная связность: доступна",
+        "ko": "로컬 연결: 도달 가능"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ad45accefc3996699d0c3e0e8ccc5cbfd67b16fcee647e9ab01393a898634a64"
+    },
+    "menu.home.localConnDown": {
+      "source": "Local connectivity: unreachable",
+      "context": "Go CLI home status block: local TCP connect to the public port failed.",
+      "translations": {
+        "en": "Local connectivity: unreachable",
+        "zh": "本地连通：不可达",
+        "fr": "Connectivité locale : injoignable",
+        "fa": "اتصال محلی: غیرقابل دسترسی",
+        "ru": "Локальная связность: недоступна",
+        "ko": "로컬 연결: 도달 불가"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "28cf9de8ff4788c1ba60210f5c9f6ec16b6eb4c74316449eab146b3eb863af23"
+    },
+    "menu.home.localConnUnverified": {
+      "source": "Local connectivity: unverified",
+      "context": "Go CLI home status block: public port unknown so local connectivity was not tested.",
+      "translations": {
+        "en": "Local connectivity: unverified",
+        "zh": "本地连通：未验证",
+        "fr": "Connectivité locale : non vérifiée",
+        "fa": "اتصال محلی: تأیید نشده",
+        "ru": "Локальная связность: не проверена",
+        "ko": "로컬 연결: 미확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b69307a31ecdf5e45a8830fab5d47b82d5c2500c62259620f2d9c58be8b8b1a3"
+    },
+    "menu.install.balance.secondaryTask": {
+      "source": "Reality balance secondary node",
+      "context": "Go CLI menu: breadcrumb for reality-balance secondary install.",
+      "translations": {
+        "en": "Reality balance secondary node",
+        "zh": "Reality 负载均衡次级节点",
+        "fr": "Nœud secondaire d’équilibrage Reality",
+        "fa": "گره ثانویه تعادل Reality",
+        "ru": "Вторичный узел балансировки Reality",
+        "ko": "Reality 부하 분산 보조 노드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3f123df57ce0ab8fafcfda21e4c3493c0750b88b6f50270f0d93c572278e9409"
+    },
+    "menu.install.cert.scheduleWarning": {
+      "source": "Warning: multiple certificate renewal schedulers were found; review and remove duplicates.",
+      "context": "Go CLI TLS menu: renewal scheduler assertion found duplicate schedulers.",
+      "translations": {
+        "en": "Warning: multiple certificate renewal schedulers were found; review and remove duplicates.",
+        "zh": "警告：检测到多条证书续期调度，请检查并清理重复项。",
+        "fr": "Avertissement : plusieurs planificateurs de renouvellement du certificat ont été trouvés ; vérifiez et supprimez les doublons.",
+        "fa": "هشدار: چند زمان‌بند تمدید گواهی پیدا شد؛ موارد تکراری را بررسی و حذف کنید.",
+        "ru": "Предупреждение: найдено несколько планировщиков продления сертификата; проверьте и удалите дубликаты.",
+        "ko": "경고: 여러 인증서 갱신 스케줄러가 발견되었습니다. 중복 항목을 확인해 제거하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "33588150bb0879cd29f90c590cbcfd76d3acc7da60e6fd8b834b53e6469390da"
     }
   },
   "translationAcceptance": {

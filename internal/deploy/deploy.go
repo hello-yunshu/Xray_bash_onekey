@@ -236,6 +236,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	var generated *xraycfg.Generated
 	if spec.KeepConfig {
 		if existing, readErr := os.ReadFile(configPath); readErr == nil {
+			if err := xraycfg.RejectLegacyXTLS(existing); err != nil {
+				return Report{}, err
+			}
 			configBytes = existing
 			preservedRaw = existing
 			rep.Preserved = true
@@ -307,6 +310,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		freedomState = state
 	}
 	rep.FreedomAllowRule = freedomState
+	minClientPatched := false
+	if rep.Preserved {
+		updated, changed, minErr := xraycfg.EnsureMinClientVer(configBytes)
+		if minErr != nil {
+			return Report{}, minErr
+		}
+		if changed {
+			configBytes = updated
+			minClientPatched = true
+		}
+	}
 	if rep.Mode == "" {
 		mode, transport, _ := classifyConfig(configBytes)
 		rep.Mode, rep.Transport = promoteFrontMode(paths, mode, transport)
@@ -514,7 +528,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// exact previous bytes where a manual rollback can find them even after the
 	// transaction journal is removed on commit. A fresh install has nothing to
 	// preserve and writes no migration backup.
-	migrated := freedomState == xraycfg.FreedomRuleAdded && rep.Preserved
+	migrated := (freedomState == xraycfg.FreedomRuleAdded || minClientPatched) && rep.Preserved
 	if migrated {
 		dir, dirErr := newMigrationBackupDir(paths)
 		if dirErr != nil {
@@ -539,9 +553,16 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// and has a switch to opt out.
 	if adoptDetected || (rep.Preserved && migrated) {
 		if migrated {
-			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
-				"existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
-				configPath, rep.BackupDir))
+			msg := ""
+			if freedomState == xraycfg.FreedomRuleAdded {
+				msg = fmt.Sprintf("existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out", configPath, rep.BackupDir)
+				if minClientPatched {
+					msg = strings.Replace(msg, "; --no-freedom-allow-rule opts out", "; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out", 1)
+				}
+			} else {
+				msg = fmt.Sprintf("existing runtime config %s migrated: added missing Reality minClientVer 1.0.0 (existing values were preserved); previous bytes are kept in %s", configPath, rep.BackupDir)
+			}
+			rep.Warnings = append(rep.Warnings, msg)
 		} else {
 			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
 				"existing runtime config %s adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly", configPath))
@@ -1048,9 +1069,12 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		rep.Warnings = append(rep.Warnings, ngRep.Warnings...)
 	}
 	if spec.Purge {
-		for _, rel := range []string{configRel, nginxDirRel, logDirRel} {
+		for _, rel := range []string{configRel, blockStateRel, nginxDirRel, logDirRel, editBackupRel} {
 			p, joinErr := joinDir(paths, rel)
 			if joinErr != nil {
+				if os.IsNotExist(joinErr) {
+					continue
+				}
 				continue
 			}
 			if err := os.RemoveAll(p); err == nil {

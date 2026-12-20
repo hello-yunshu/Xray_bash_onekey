@@ -74,6 +74,8 @@ func translateLegacyHead(head string, rest []string) []string {
 		return legacyPairReplacement([]string{"fail2ban", "trust", "add"}, rest)
 	case "--fail2ban-trust-del":
 		return legacyPairReplacement([]string{"fail2ban", "trust", "del"}, rest)
+	case "-tb", "--traffic-blocker":
+		return replacement("xray", "block", "status")
 	case "--stats":
 		return replacement("stats")
 	case "--stats-reset":
@@ -135,7 +137,7 @@ func isLegacyAlias(head string) bool {
 		"-xa", "--xray-access", "--access-log", "-xe", "--xray-error", "--error-log",
 		"-c", "--clean-logs", "-f", "--set-fail2ban", "--fail2ban-list",
 		"--fail2ban-unban", "--fail2ban-trust-add", "--fail2ban-trust-del",
-		"--stats", "--stats-reset", "--stats-watch", "--backup", "--restore", "--purge", "--uninstall",
+		"-tb", "--traffic-blocker", "--stats", "--stats-reset", "--stats-watch", "--backup", "--restore", "--purge", "--uninstall",
 		"--rill-agent-status", "--rill-agent-install", "--rill-agent-uninstall",
 		"--rill-agent-diagnose", "--rill-agent-timeline", "--rill-agent-verify",
 		"--rill-agent-safe-disable":

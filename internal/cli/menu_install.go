@@ -14,6 +14,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
@@ -39,15 +40,23 @@ type menuInstallChoice struct {
 	listen string
 	// autoCert selects native ACME issuance for TLS installs.
 	autoCert bool
+	// role is the reality-balance role (primary or secondary).
+	role string
 }
 
 var (
 	menuInstallReality = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
 	menuInstallTLSX    = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
 	menuInstallBalance = menuInstallChoice{
-		mode: "reality-balance", transport: "raw",
+		mode: "reality-balance", transport: "raw", role: "primary",
 		label:         "menu.install.type.realityBalancePrimary",
 		breadcrumbKey: "menu.install.balance.task",
+		camouflage:    true,
+	}
+	menuInstallBalanceSecondary = menuInstallChoice{
+		mode: "reality-balance", transport: "raw", role: "secondary",
+		label:         "menu.install.type.realityBalanceSecondary",
+		breadcrumbKey: "menu.install.balance.secondaryTask",
 		camouflage:    true,
 	}
 	menuInstallDispatch         = menuDispatchJSONErr
@@ -357,7 +366,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		}
 	}
 	backend := ""
-	if choice.mode == "reality-balance" {
+	if choice.mode == "reality-balance" && choice.role != "secondary" {
 		backend, ok = menuInstallReadOptionalBackend(ctx, scanner, opts, cfg, choice.breadcrumbKey)
 		if !ok {
 			return
@@ -406,8 +415,12 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		args = append(args, "--cert", certPath, "--cert-key", keyPath)
 	}
 	if choice.mode == "reality-balance" {
-		args = append(args, "--role", "primary")
-		if backend != "" {
+		role := choice.role
+		if role == "" {
+			role = "primary"
+		}
+		args = append(args, "--role", role)
+		if role != "secondary" && backend != "" {
 			args = append(args, "--backend", backend)
 		}
 	}
@@ -543,6 +556,7 @@ func menuInstallChooseReality(ctx context.Context, scanner *bufio.Scanner, opts 
 		"menu.install.reality.transport",
 		"menu.install.reality.transportNginx",
 		"menu.install.type.realityBalancePrimary",
+		"menu.install.type.realityBalanceSecondary",
 	}
 	choices := map[string]string{}
 	rows := make([]menuRow, 0, len(keys))
@@ -576,6 +590,8 @@ func menuInstallChooseReality(ctx context.Context, scanner *bufio.Scanner, opts 
 			return menuInstallChoice{}, false
 		}
 		return menuInstallChoice{mode: "reality-nginx", transport: transport, label: value, camouflage: true}, true
+	case "menu.install.type.realityBalanceSecondary":
+		return menuInstallBalanceSecondary, true
 	default:
 		return menuInstallBalance, true
 	}
@@ -679,6 +695,26 @@ func menuInstallChooseCertificate(ctx context.Context, scanner *bufio.Scanner, o
 			menuInstallRenderFailure(ctx, scanner, opts, cfg, "menu.install.title.proxy", code,
 				errors.New(menuInstallReportError(raw, errRaw)))
 			return "", "", false
+		}
+		// A certificate issued by this flow must have a renewal scheduler that
+		// fires within 30 days (Bash assert_cert_renewal_scheduler).
+		schedArgs := []string{"cert", "auto-update", "--domain", domain,
+			"--webroot", "/var/www/html",
+			"--cert-out", "/etc/idleleo/cert/xray.crt",
+			"--key-out", "/etc/idleleo/cert/xray.key", "--json"}
+		schedCode, schedRaw, schedErr := menuInstallDispatch(ctx, opts, cfg, "xray", schedArgs)
+		if schedCode != 0 {
+			menuInstallRenderFailure(ctx, scanner, opts, cfg, "menu.install.title.proxy", schedCode,
+				errors.New(menuInstallReportError(schedRaw, schedErr)))
+			return "", "", false
+		}
+		if cfg.root == "/" {
+			if assertRep, assertErr := schedule.AssertCertRenewalScheduler(cfg.root); assertErr != nil {
+				menuInstallRenderFailure(ctx, scanner, opts, cfg, "menu.install.title.proxy", 1, assertErr)
+				return "", "", false
+			} else if len(assertRep.Warnings) > 0 {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.cert.scheduleWarning"))
+			}
 		}
 		return "/etc/idleleo/cert/xray.crt", "/etc/idleleo/cert/xray.key", true
 	case "menu.install.cert.existing":

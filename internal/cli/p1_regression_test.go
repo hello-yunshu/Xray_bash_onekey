@@ -322,12 +322,19 @@ func TestMenuProtocolAndRealitySchemesCoverAllOptions(t *testing.T) {
 			t.Fatalf("protocol option %d = %q ok=%t, want %q", i+1, got, ok, want)
 		}
 	}
-	// Reality submenu exposes all five schemes; option 5 maps to balance.
+	// Reality submenu exposes all six schemes (five Bash schemes plus the balance secondary role); option 5 maps to balance primary.
 	var out strings.Builder
 	opts := Options{In: strings.NewReader("5\n"), Out: &out}
 	choice, ok := menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
-	if !ok || choice.mode != "reality-balance" {
+	if !ok || choice.mode != "reality-balance" || choice.role != "primary" {
 		t.Fatalf("reality option 5 = %+v ok=%t", choice, ok)
+	}
+	// Option 6 = Reality balance secondary node.
+	out.Reset()
+	opts = Options{In: strings.NewReader("6\n"), Out: &out}
+	choice, ok = menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality-balance" || choice.role != "secondary" || !choice.camouflage {
+		t.Fatalf("reality option 6 = %+v ok=%t out=%q", choice, ok, out.String())
 	}
 	// Option 4 = Reality + transport + Nginx, then protocol 4 (ws+xhttp).
 	out.Reset()
@@ -390,7 +397,7 @@ func TestMenuInstallTypeOrderingAndCertificateModes(t *testing.T) {
 	defer func() { menuInstallDispatch = oldDispatch }()
 	var got []string
 	menuInstallDispatch = func(_ context.Context, _ Options, _ config, verb string, args []string) (int, []byte, []byte) {
-		got = append([]string{verb}, args...)
+		got = append(got, append([]string{verb}, args...)...)
 		return 0, []byte(`{"ok":true}`), nil
 	}
 	out.Reset()
@@ -400,7 +407,7 @@ func TestMenuInstallTypeOrderingAndCertificateModes(t *testing.T) {
 		t.Fatalf("auto cert = %q/%q ok=%t out=%q", certPath, keyPath, ok, out.String())
 	}
 	joined := strings.Join(got, " ")
-	for _, want := range []string{"xray cert issue", "--domain example.com", "--standalone", "--production", "--json"} {
+	for _, want := range []string{"xray cert issue", "--domain example.com", "--standalone", "--production", "--json", "xray cert auto-update"} {
 		if !strings.Contains(joined, want) {
 			t.Fatalf("auto cert dispatch missing %q: %s", want, joined)
 		}

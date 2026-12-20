@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -126,6 +127,12 @@ func Run(ctx context.Context, args []string, opts Options) int {
 		}
 		return 2
 	}
+	// The legacy XTLS entry is refused with a dedicated page naming the failed
+	// step, cause, impact and next step instead of a generic usage reply.
+	if cmd == "xray" && len(rest) >= 3 && rest[0] == "install" && flagValue(rest[1:], "--mode") == "xtls-removed" {
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.xtls.removed"))
+		return 1
+	}
 	// Subcommand help must never fall through to command execution; without
 	// this, `xray generate --help` was parsed as a generation request.
 	for _, arg := range rest {
@@ -139,9 +146,9 @@ func Run(ctx context.Context, args []string, opts Options) int {
 	return dispatch(ctx, opts, cfg, cmd, rest)
 }
 
-// printCommandHelp provides concise, task-specific safety and argument guidance
-// for common commands. Commands without a dedicated page retain the full
-// localized catalog help instead of receiving guessed option details.
+// printCommandHelp provides task-specific usage and the exact flag vocabulary
+// for every command, container and nested subcommand. It never executes the
+// command and never guesses flags: the table is derived from commandFlags.
 func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 	key := ""
 	switch cmd {
@@ -154,11 +161,83 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 			key = "cli.help.xray.logs.clean"
 		}
 	}
-	if key == "" {
-		return false
+	if key != "" {
+		fmt.Fprint(opts.Out, i18n.T(lang, key))
+		return true
 	}
-	fmt.Fprint(opts.Out, i18n.T(lang, key))
+	path := commandHelpPath(cmd, args)
+	spec, ok := commandFlags[path]
+	if !ok {
+		// Container commands (xray, xray user, backup, fail2ban, ...) list their
+		// real child commands so the operator can discover the next word.
+		var children []string
+		seen := map[string]bool{}
+		prefix := path + " "
+		for candidate := range commandFlags {
+			if !strings.HasPrefix(candidate, prefix) {
+				continue
+			}
+			child := strings.SplitN(strings.TrimPrefix(candidate, prefix), " ", 2)[0]
+			if child != "" && !seen[child] {
+				seen[child] = true
+				children = append(children, child)
+			}
+		}
+		if len(children) == 0 {
+			return false
+		}
+		sort.Strings(children)
+		usageLine := path + " <subcommand> [options]"
+		fmt.Fprint(opts.Out, i18n.T(lang, "cli.help.command", usageLine, strings.Join(children, " ")))
+		return true
+	}
+	flags := make([]string, 0, len(spec.values)+len(spec.bools)+1)
+	for _, v := range spec.values {
+		flags = append(flags, "--"+v+" VALUE")
+	}
+	for _, b := range spec.bools {
+		if b != "help" {
+			flags = append(flags, "--"+b)
+		}
+	}
+	flags = append(flags, "--help")
+	sort.Strings(flags)
+	usageLine := path + " [options]"
+	fmt.Fprint(opts.Out, i18n.T(lang, "cli.help.command", usageLine, strings.Join(flags, " ")))
 	return true
+}
+
+// commandHelpPath resolves the longest known command path from the tokens
+// before the help flag, e.g. ["user","list","--help"] -> "xray user list".
+func commandHelpPath(cmd string, args []string) string {
+	path := cmd
+	for _, arg := range args {
+		if strings.HasPrefix(arg, "-") {
+			break
+		}
+		if _, ok := commandFlags[path+" "+arg]; ok {
+			path += " " + arg
+			continue
+		}
+		// A nested action (e.g. "xray logs clean") only matches once the full
+		// two-word path exists; try extending even when the intermediate word
+		// is not itself a command table key.
+		if hasCommandPrefix(commandFlags, path+" "+arg+" ") {
+			path += " " + arg
+			continue
+		}
+		break
+	}
+	return path
+}
+
+func hasCommandPrefix(flags map[string]flagSpec, prefix string) bool {
+	for key := range flags {
+		if strings.HasPrefix(key, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {
