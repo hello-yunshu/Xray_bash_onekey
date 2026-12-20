@@ -1,6 +1,6 @@
 {
   "schema": "pre-release-audit-parity-matrix-v1",
-  "fixCommit": "001adb04",
+  "fixCommit": "985e3b12",
   "columns": [
     "编号",
     "分类",
@@ -917,8 +917,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/race-blocker.txt；evidence/go-test.txt",
       "严重级别": "P1",
-      "修复提交": "001adb04",
-      "复测结果": "已验证通过（001adb04，原生宿主实测，非 VM/systemd）：真实 nginx 1.26.3（Debian stream 动态模块）+ xray 26.11.9 + 候选二进制 sandbox root 执行 reality-nginx；deploy verifyNginx 真实 nginx -t 通过（nginxVerified=true, validatorExit=0, rc=0）；修复 streamModule 读取 stderr/load_module 顺序；证据 evidence/p1-native-nginx-verification.log；VM 三系统矩阵见 13 L-02",
+      "修复提交": "985e3b12",
+      "复测结果": "已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：真实 nginx 1.26.3（Debian stream 动态模块）+ xray 26.11.9 + 候选二进制 sandbox root 执行 reality-nginx；deploy verifyNginx 真实 nginx -t 通过（nginxVerified=true, validatorExit=0, rc=0）；修复 streamModule 读取 stderr/load_module 顺序；证据 evidence/p1-native-nginx-verification.log；VM 三系统矩阵见 13 L-02",
       "基线来源": "A+B",
       "Go独有": "否"
     },
@@ -977,8 +977,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/race-blocker.txt；evidence/fixture-F02.out",
       "严重级别": "P1",
-      "修复提交": "001adb04",
-      "复测结果": "已验证通过（001adb04，原生宿主实测，非 VM/systemd）：reality-nginx + transport=xhttp 真实 nginx -t 通过（nginxVerified=true, validatorExit=0, rc=0），xray -test 通过；N05 实流验证同源 stream map；证据 evidence/p1-native-nginx-verification.log；VM 矩阵未执行见 13 L-02",
+      "修复提交": "985e3b12",
+      "复测结果": "已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：reality-nginx + transport=xhttp 真实 nginx -t 通过（nginxVerified=true, validatorExit=0, rc=0），xray -test 通过；N05 实流验证同源 stream map；证据 evidence/p1-native-nginx-verification.log；VM 矩阵未执行见 13 L-02",
       "基线来源": "A+B",
       "Go独有": "否"
     },
@@ -997,8 +997,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/race-blocker.txt；evidence/go-test.txt",
       "严重级别": "P1",
-      "修复提交": "001adb04",
-      "复测结果": "已验证通过（001adb04，原生宿主实测，非 VM/systemd）：reality-balance --role primary --backend 127.0.0.2:9444 真实 nginx -t（nginxVerified=true, validatorExit=0, rc=0）；真实 nginx stream 路由 example.com → 127.0.0.2:9444 TLS 握手成功、未知 SNI 被 03-isolate 拒绝(alert 112)；证据 evidence/p1-native-nginx-verification.log 与手工原始输出日志",
+      "修复提交": "985e3b12",
+      "复测结果": "已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：reality-balance --role primary --backend 127.0.0.2:9444 真实 nginx -t（nginxVerified=true, validatorExit=0, rc=0）；真实 nginx stream 路由 example.com → 127.0.0.2:9444 TLS 握手成功、未知 SNI 被 03-isolate 拒绝(alert 112)；证据 evidence/p1-native-nginx-verification.log 与手工原始输出日志",
       "基线来源": "A+B",
       "Go独有": "否"
     },
@@ -1017,8 +1017,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/race-blocker.txt；evidence/go-test.txt",
       "严重级别": "P1",
-      "修复提交": "001adb04",
-      "复测结果": "已验证通过（001adb04，原生宿主实测，非 VM/systemd）：reality-balance --role secondary 生成配置 xray -test 通过（validatorExit=0）；启动真实 xray 26.11.9 进程监听 127.0.0.1:8443 成功；证据 evidence/p1-native-nginx-verification.log（N01/I06 段）",
+      "修复提交": "985e3b12",
+      "复测结果": "已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：reality-balance --role secondary 生成配置 xray -test 通过（validatorExit=0）；启动真实 xray 26.11.9 进程监听 127.0.0.1:8443 成功；证据 evidence/p1-native-nginx-verification.log（N01/I06 段）",
       "基线来源": "A+B",
       "Go独有": "否"
     },
@@ -1677,8 +1677,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/race-blocker.txt；evidence/go-test.txt",
       "严重级别": "P1",
-      "修复提交": "001adb04",
-      "复测结果": "已验证通过（001adb04，原生宿主实测，非 VM/systemd）：用真实 nginx 二进制构造离线预编译 artifact cache（manifest SHA256/binary_sha256/版本），IDLELEO_NGINX_CACHE 引导安装到 sandbox usr/local/nginx，真实 nginx -t 通过（nginxManaged=true, nginxVerified=true, validatorExit=0）；4 条合成 nginx.conf 警告见日志；证据 evidence/p1-native-nginx-verification.log",
+      "修复提交": "985e3b12",
+      "复测结果": "已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：用真实 nginx 二进制构造离线预编译 artifact cache（manifest SHA256/binary_sha256/版本），IDLELEO_NGINX_CACHE 引导安装到 sandbox usr/local/nginx，真实 nginx -t 通过（nginxManaged=true, nginxVerified=true, validatorExit=0）；4 条合成 nginx.conf 警告见日志；证据 evidence/p1-native-nginx-verification.log",
       "基线来源": "A+BR",
       "Go独有": "否"
     },
@@ -1757,8 +1757,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/race-blocker.txt；evidence/fixture-notes.md",
       "严重级别": "P1",
-      "修复提交": "001adb04",
-      "复测结果": "已验证通过（001adb04，原生宿主实测，非 VM/systemd）：真实 nginx 启动生成的 Reality stream map 配置，已知 SNI example.com TLSv1.3 握手成功（CONNECTION ESTABLISHED + CN=example.com），未知 SNI evil.example 被拒绝（TLS alert 112 unrecognized name）并写入 sni_error.log；证据 evidence/p1-native-nginx-verification.log",
+      "修复提交": "985e3b12",
+      "复测结果": "已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：真实 nginx 启动生成的 Reality stream map 配置，已知 SNI example.com TLSv1.3 握手成功（CONNECTION ESTABLISHED + CN=example.com），未知 SNI evil.example 被拒绝（TLS alert 112 unrecognized name）并写入 sni_error.log；证据 evidence/p1-native-nginx-verification.log",
       "基线来源": "A+B",
       "Go独有": "否"
     },

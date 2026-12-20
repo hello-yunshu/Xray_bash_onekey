@@ -132,12 +132,12 @@
 
 ---
 
-# P1 复验轮（2026-12-20，本地提交 `001adb04`）
+# P1 复验轮（2026-12-20，本地提交 `985e3b12`）
 
 > 目标：对本 env 受限的 6 个 P1（I01/I04/I05/I06/N01/N05）在真实 nginx + 真实 xray 上做原生实测；用户要求的 QEMU/KVM 三系统/arm64 虚机矩阵因本会话缺少 QEMU/镜像/systemd/Docker 未能执行，明确记录阻断，不把宿主原生实测说成虚机实测。
 > 先修复真实 nginx 暴露的两处部署缺陷（`internal/deploy/deploy.go`）：`streamModule` 只读 `nginx -V` 的 stdout，而 Debian/Ubuntu 将 configure arguments 打到 stderr，导致未加载 stream 模块；`load_module` 被写在 `events{}` 之后触发 nginx "load_module directive is specified too late"。修复后新增 `TestStreamModuleProbeReadsNginxVersionFromStderr`、`TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents`。
 > 复现脚本：`scripts/verify_p1_nginx_native.sh`（原生宿主）、`scripts/verify_p1_virtual_env.sh`（虚机矩阵探测/阻断记录）。
-> 最终二进制：`/tmp/idleleo-p2` SHA256 `c68f249427a40bcf959e18d82d8f44b1e5818052ecd2383733efa32e75388cd8`；xray `/tmp/xraybin/xray` v26.11.9 SHA256 `e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`；nginx `/usr/sbin/nginx` 1.26.3（Debian trixie，stream 动态模块 `/usr/lib/nginx/modules/ngx_stream_module.so`）。
+> 最终二进制：`/tmp/idleleo-p2` SHA256 `5eeec6c179fbc043d4e5545e817b2e15e9fc047caf88bdb61eaa0cab7280cfba`（P2 代码提交 `6b40e41d` 时中间二进制为 `9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e`；最终 HEAD `985e3b12` 复核全部证据使用最终二进制）；xray `/tmp/xraybin/xray` v26.11.9 SHA256 `e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`；nginx `/usr/sbin/nginx` 1.26.3（Debian trixie，stream 动态模块 `/usr/lib/nginx/modules/ngx_stream_module.so`）。
 
 | P1 条目 | 验证方式 | 命令/证据 | 结论 |
 |---|---|---|---|

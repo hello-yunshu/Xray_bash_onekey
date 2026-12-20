@@ -2,7 +2,7 @@
 
 > 全部数字由脚本从 `04-FEATURE-PARITY-MATRIX.csv` 自动解析计算（`recompute_stats.py`），**不存在手写统计**。
 > 统计文件：`05-FEATURE-PARITY-STATS.json`；逐项数据：`04-FEATURE-PARITY-MATRIX.csv` / `.json`。
-> 本轮 P1 修复提交：`41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）；P2 安全修复提交：`6b40e41db01e7ed2473b1352ae2a6528a857d4e3`（`6b40e41d`）；P1 原生实测/部署修复提交：`001adb04ec6b65443dc12239f0b566da8c2fc5e3`（`001adb04`）；最终候选二进制 `/tmp/idleleo-p2` SHA256 `c68f249427a40bcf959e18d82d8f44b1e5818052ecd2383733efa32e75388cd8`。
+> 本轮 P1 修复提交：`41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）；P2 安全修复提交：`6b40e41db01e7ed2473b1352ae2a6528a857d4e3`（`6b40e41d`）；P1 原生实测/部署修复提交：`985e3b12df877646f55c7886fa89e4fde9bed006`（`985e3b12`）；最终候选二进制 `/tmp/idleleo-p2` SHA256 `5eeec6c179fbc043d4e5545e817b2e15e9fc047caf88bdb61eaa0cab7280cfba`。
 
 ## 1. 总览
 

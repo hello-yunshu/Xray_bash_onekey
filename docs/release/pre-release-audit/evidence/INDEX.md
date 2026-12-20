@@ -29,3 +29,12 @@
 - 本目录随 git 提交固定并与 `04/05/12/13/14` 中的提交 SHA/二进制 SHA 绑定；运行环境无只读挂载/透明日志服务，因此“不可篡改”依赖 git 历史 + `CHECKSUMS.sha256` 复核，而非硬件/远端存证。
 - 历史证据目录 `tests/go-parity/evidence/rc-final-20261220/` 绑定旧提交且 `checksums.sha256` 缺 65 个文件；本轮未复用其作为当前候选通过依据（详见 11）。
 - 未验证/环境受限项见 `13-REMAINING-LIMITATIONS.md`；本索引不对未运行项提供“通过”证据。
+
+
+## P2 / P1 复验补充证据（HEAD 985e3b12）
+
+- `p2-fix-tests.txt` / `final-fix-tests.txt`：P2 与 P1 定向回归测试 verbose 输出（19 PASS/0 FAIL）。
+- `p1-native-nginx-verification.log`：原生宿主真 nginx 1.26.3 + 真 xray 26.11.9 复验 I01/I04/I05/I06/N01/N05（`ALL P1 NATIVE NGINX CHECKS PASSED`）。
+- `p1-virtual-env-blocked.txt`：QEMU/KVM 虚机矩阵探测结果（`STATUS: BLOCKED`，缺 qemu/镜像/systemd/Docker；未伪造）。
+- `final-hashes.txt`：最终 HEAD/二进制/verification 工具哈希与 diffstat。
+- `fixture-F02/F03/F06/F07/F16.out`、`ux-full.json`、`go-test.txt`、`go-vet.txt`、`gofmt.txt`、`i18n-gates.txt`、`i18n-audit.json` 已按最终二进制复核刷新。

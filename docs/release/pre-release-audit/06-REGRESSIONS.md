@@ -156,7 +156,7 @@
 - 回归（REGRESSION）仍为 0；P1 未解决仍为 7（6 UNVERIFIED + R10 PARTIAL）。
 
 
-## 10. P1 复验轮（`001adb04`）
+## 10. P1 复验轮（`985e3b12`）
 
 - 原 6 个 UNVERIFIED P1（I01/I04/I05/I06/N01/N05）已原生日志实测通过（真 nginx + 真 xray，sandbox root，非 VM/systemd），详见 `12` P1 复验轮；P1 未关闭仅剩 R10（PARTIAL，上游合并顺序）。
 - 虚机三系统/arm64/Docker/Pebble/fail2ban 等 guest 级验证仍阻断（`13 §9`、`evidence/p1-virtual-env-blocked.txt`），不计通过。REGRESSION 仍 0。
