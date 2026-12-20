@@ -1,0 +1,8 @@
+127.0.0.1 - - [21/Dec/2026 04:49:12] code 404, message File not found
+127.0.0.1 - - [21/Dec/2026 04:49:12] "GET /.well-known/acme-challenge/probe HTTP/1.1" 404 -
+::1 - - [21/Dec/2026 04:49:12] "GET /.well-known/acme-challenge/VBydExby2xvmVwgr12cCHvIeWOiXU5FOMpmfYiTkXGs HTTP/1.1" 200 -
+::1 - - [21/Dec/2026 04:49:12] "GET /.well-known/acme-challenge/VBydExby2xvmVwgr12cCHvIeWOiXU5FOMpmfYiTkXGs HTTP/1.1" 200 -
+::1 - - [21/Dec/2026 04:49:12] "GET /.well-known/acme-challenge/VBydExby2xvmVwgr12cCHvIeWOiXU5FOMpmfYiTkXGs HTTP/1.1" 200 -
+::1 - - [21/Dec/2026 04:49:19] "GET /.well-known/acme-challenge/FsOBHBd3bhfSs3eygp8iSSwld2bNRFW7Dw34Q8zxNq8 HTTP/1.1" 200 -
+::1 - - [21/Dec/2026 04:49:19] "GET /.well-known/acme-challenge/FsOBHBd3bhfSs3eygp8iSSwld2bNRFW7Dw34Q8zxNq8 HTTP/1.1" 200 -
+::1 - - [21/Dec/2026 04:49:19] "GET /.well-known/acme-challenge/FsOBHBd3bhfSs3eygp8iSSwld2bNRFW7Dw34Q8zxNq8 HTTP/1.1" 200 -

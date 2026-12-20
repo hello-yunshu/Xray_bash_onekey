@@ -1,0 +1,11 @@
+PASS	origin_reachable_from_srv	http://8.8.4.4:8080/token via srv netns
+PASS	ext06_reality_clean_200_origin_hit	rc=0 http=5.698540 body=token_match
+PASS	ext06_reality_wrong_pubkey_rejected	rc=56 (client failed to handshake)
+PASS	ext02_operatorA_8ms_0.1loss_100m	ok rc=0 meta=200 0.733890 body=xtoken-1797800436-14327
+PASS	ext02_operatorB_80ms_2loss_20m	ok rc=0 meta=200 0.923055 body=xtoken-1797800436-14327
+PASS	ext02_operatorC_150ms_5loss_10m	ok rc=0 meta=200 1.176161 body=xtoken-1797800436-14327
+PASS	ext03_firewall_closed_port_blocked	curl rc=28 under INPUT DROP tcp/8443
+PASS	ext03_firewall_reopened_restored	ok after removing DROP rule
+PASS	ext04_cross_site_iperf3_25ms	iperf3 rc=0, ping: rtt min/avg/max/mdev = 25.181/25.242/25.422/0.090 ms
+PASS	ext05_bbr_vs_cubic_measured	cubic=6.658011656823167Mbps bbr=5.613674982121407Mbps (emulated bottleneck 50mbit/30ms/1% loss)
+SUMMARY pass=10 fail=0

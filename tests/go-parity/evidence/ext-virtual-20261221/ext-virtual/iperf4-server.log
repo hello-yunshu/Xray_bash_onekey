@@ -1,0 +1,17 @@
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.77.10.2, port 43302
+[  5] local 10.77.10.1 port 5201 connected to 10.77.10.2 port 43306
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  1.00 MBytes  8.38 Mbits/sec                  
+[  5]   1.00-2.00   sec  1.12 MBytes  9.44 Mbits/sec                  
+[  5]   2.00-3.00   sec  1.12 MBytes  9.44 Mbits/sec                  
+[  5]   3.00-4.00   sec  1.25 MBytes  10.5 Mbits/sec                  
+[  5]   4.00-5.00   sec  1.12 MBytes  9.44 Mbits/sec                  
+[  5]   5.00-6.00   sec  1.12 MBytes  9.44 Mbits/sec                  
+[  5]   6.00-6.41   sec   512 KBytes  10.3 Mbits/sec                  
+iperf3: interrupt - the server has terminated by signal Terminated(15)
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-6.41   sec  7.25 MBytes  9.49 Mbits/sec                  receiver

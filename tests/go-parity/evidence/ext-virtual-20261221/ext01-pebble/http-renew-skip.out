@@ -1,0 +1,12 @@
+{
+  "domain": "acme.local",
+  "directoryUrl": "https://127.0.0.1:14000/dir",
+  "accountUrl": "",
+  "orderUrl": "",
+  "certificateFile": "/tmp/idleleo-pebble.guAhZ9/http.crt",
+  "keyFile": "/tmp/idleleo-pebble.guAhZ9/http.key",
+  "notAfter": "2027-03-20T20:49:17Z",
+  "issued": false,
+  "skipped": true,
+  "reason": "certificate valid until 2027-03-20T20:49:17Z; renew window 24h0m0s not reached"
+}

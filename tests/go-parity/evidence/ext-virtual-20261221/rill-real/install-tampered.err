@@ -1,0 +1,1 @@
+Rill install trust check failed: SHA-256 mismatch for /tmp/xray-ext/work/tampered.tar.gz: got 7cd12f648af34f986a6666fa3a1481f533dbbdf96244f8cadcf2e9f0125af4a3 want 2c2cb8c3e688e642561b5c3ff15aff6417eb46bc1921f3a104f8b7629f67c580

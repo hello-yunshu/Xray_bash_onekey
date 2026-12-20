@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "virtual_external_network_equivalence",
+  "date": "2026-12-21",
+  "host": "192.168.3.223 (Ubuntu, kernel 7.0.0-48, sudo, 6 vCPU)",
+  "tool": {
+    "xray": "Xray 26.11.9 (real binary, cert-handoff-round26-codex/build/xray)",
+    "idleleo": "0.2.0-phase04 (dist/rc-1c05b26a8 signed build)"
+  },
+  "topology": {
+    "netns": [
+      "xv-cli 10.77.10.2",
+      "xv-srv 10.77.10.1/203.0.113.1/10.77.20.2",
+      "xv-org 203.0.113.2"
+    ],
+    "wan_emulation": "veth + tc netem (delay/loss/rate)",
+    "firewall_emulation": "iptables INPUT DROP on tcp/8443",
+    "reality_target": "www.microsoft.com:443 via host NAT (internet egress from .223)"
+  },
+  "boundaries": [
+    "NOT a public VPS/ISP/cloud-policy measurement; single host namespaces share one kernel.",
+    "EXT-01 real-CA part is substituted by local Pebble ACME (see ../ext01-pebble, 51/0).",
+    "Reality target uses real public TLS site through host NAT; origin is a local HTTP server in xv-org."
+  ],
+  "checks": {
+    "passed": 10,
+    "failed": 0,
+    "steps": [
+      {
+        "status": "PASS",
+        "name": "origin_reachable_from_srv",
+        "detail": "http://8.8.4.4:8080/token via srv netns"
+      },
+      {
+        "status": "PASS",
+        "name": "ext06_reality_clean_200_origin_hit",
+        "detail": "rc=0 http=5.698540 body=token_match"
+      },
+      {
+        "status": "PASS",
+        "name": "ext06_reality_wrong_pubkey_rejected",
+        "detail": "rc=56 (client failed to handshake)"
+      },
+      {
+        "status": "PASS",
+        "name": "ext02_operatorA_8ms_0.1loss_100m",
+        "detail": "ok rc=0 meta=200 0.733890 body=xtoken-1797800436-14327"
+      },
+      {
+        "status": "PASS",
+        "name": "ext02_operatorB_80ms_2loss_20m",
+        "detail": "ok rc=0 meta=200 0.923055 body=xtoken-1797800436-14327"
+      },
+      {
+        "status": "PASS",
+        "name": "ext02_operatorC_150ms_5loss_10m",
+        "detail": "ok rc=0 meta=200 1.176161 body=xtoken-1797800436-14327"
+      },
+      {
+        "status": "PASS",
+        "name": "ext03_firewall_closed_port_blocked",
+        "detail": "curl rc=28 under INPUT DROP tcp/8443"
+      },
+      {
+        "status": "PASS",
+        "name": "ext03_firewall_reopened_restored",
+        "detail": "ok after removing DROP rule"
+      },
+      {
+        "status": "PASS",
+        "name": "ext04_cross_site_iperf3_25ms",
+        "detail": "iperf3 rc=0, ping: rtt min/avg/max/mdev = 25.181/25.242/25.422/0.090 ms"
+      },
+      {
+        "status": "PASS",
+        "name": "ext05_bbr_vs_cubic_measured",
+        "detail": "cubic=6.658011656823167Mbps bbr=5.613674982121407Mbps (emulated bottleneck 50mbit/30ms/1% loss)"
+      }
+    ]
+  }
+}

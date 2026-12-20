@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "action": "install",
+  "root": "/tmp/xray-ext/work/rill-real-sandbox",
+  "state": "installed",
+  "upgrade": false,
+  "bundleSha256": "2c2cb8c3e688e642561b5c3ff15aff6417eb46bc1921f3a104f8b7629f67c580",
+  "helperSha256": "886208283522e996706ab2a83ce9d46cbddfebbc286bae9bba524efee0c6bf7d"
+}
