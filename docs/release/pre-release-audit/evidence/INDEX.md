@@ -1,8 +1,8 @@
 # 证据索引（Evidence Index）
 
-> 统一口径：本轮证据由本地审计分支 `audit/pre-release-20261220` 的代码/测试修复提交 `41db2b30bc4d2f2f0adbb563d27540e0bcf18594` 产生；最终候选二进制 `/tmp/idleleo-p1` SHA256 `e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93`。
+> 统一口径：本轮证据由本地审计分支 `audit/pre-release-20261220` 的实现修复提交 `41db2b30bc4d2f2f0adbb563d27540e0bcf18594` + 测试稳定性提交 `be628ecbd4e4018abefc20975df0982805bd90d6` 产生；最终候选二进制 `/tmp/idleleo-p1` SHA256 `728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673`。
 > 证据类型区分：`真实沙箱运行`（隔离 `--root`、真实 Go 二进制、真实 Xray `-test`）、`夹具运行`（root，部分为提取函数/模拟依赖）、`单测/静态`、`环境受限未验证`。原始输出位于本目录，随文档/证据提交固定；本目录文件校验和见 `CHECKSUMS.sha256`。未将大二进制/敏感数据/临时根目录提交入仓（仅记录哈希与原始命令/输出）。
-> 说明：`prefix-probes.txt`、`scenario.json/.txt`、`pty-firstrun.txt`、`perf.json`、`fixture-notes.md`、`fixture-selected-summary.txt`、`fixture-Fxx-result.json`、`review-issues.md`、`independent-review.md` 等为上一轮（`17453135c`）历史证据，保留用于对照；本轮以带 `# commit: 41db2b30…` 头的文件及 `04/05/12/13/14` 为准。
+> 说明：`prefix-probes.txt`、`scenario.json/.txt`、`pty-firstrun.txt`、`perf.json`、`fixture-notes.md`、`fixture-selected-summary.txt`、`fixture-Fxx-result.json`、`review-issues.md`、`independent-review.md` 等为上一轮（`17453135c`）历史证据，保留用于对照；本轮以带 `# commit: be628ecb…` 头的文件及 `04/05/12/13/14` 为准。
 
 | 文件 | 类型 | 产生命令/方式 | 关键字段/说明 |
 |---|---|---|---|

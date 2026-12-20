@@ -1,7 +1,9 @@
 # 14 — 发布就绪裁决（Release Readiness）
 
 > 裁决对象：本地审计/修复分支 `audit/pre-release-20261220`，基于快照 `56bb9c74`（main `4b69b607`）+ 本轮代码/测试修复提交 `41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）。未改 main、未合并 PR、未发 Release、未推正式 tag、未用生产签名私钥、未改真实生产服务器。
-> 最终候选二进制：`/tmp/idleleo-p1`，SHA256 `e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93`（由 `41db2b30b` 构建；见 `evidence/final-hashes.txt`）。
+> 测试稳定性提交：`be628ecbd4e4018abefc20975df0982805bd90d6`（仅 `internal/legacybridge/bridge_test.go`，不改变非测试 Go 源码与二进制）。
+> 证据复跑提交：`be628ecbd4e4018abefc20975df0982805bd90d6`（gofmt/vet/go test/F02/F03/F07/F06/UX/i18n 均在该提交树重跑；`-buildvcs=false` 二进制哈希与 HEAD 重建一致）。
+> 最终候选二进制：`/tmp/idleleo-p1`，SHA256 `728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673`（由 `41db2b30b` 构建；见 `evidence/final-hashes.txt`）。
 > 统计来源：`05-FEATURE-PARITY-STATS.json`（由 `04-FEATURE-PARITY-MATRIX.csv` 经 `recompute_stats.py` 自动解析，非手写）。
 
 ## 1. 最终裁决：**NO-GO（仍不可发布）**

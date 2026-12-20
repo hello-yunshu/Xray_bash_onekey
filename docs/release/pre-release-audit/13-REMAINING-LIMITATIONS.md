@@ -2,7 +2,7 @@
 
 > 原则：本环境（Linux x86_64 容器，uid=1000 + sudo，**无 gcc/clang、无 Docker/podman、无 nginx、无 qrencode、systemd offline（容器无 PID1 systemd）**，无公网 CA/真实 VPS/arm64 实机/生产签名私钥）无法验证的专项**逐项列此**并标 UNVERIFIED，不伪造通过、不计入矩阵通过数。
 > 条目前标注：`公开/生产专项`、`宿主能力`、`环境工具`、`未修复功能`。解除条件给出复测方法。
-> 本轮对应提交：`41db2b30b`（`audit/pre-release-20261220`）；候选二进制 `/tmp/idleleo-p1` SHA256 `e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93`。
+> 本轮对应提交：`41db2b30b`（`audit/pre-release-20261220`）；候选二进制 `/tmp/idleleo-p1` SHA256 `728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673`。
 
 ## 1. 宿主/服务集成类（本机无法真实运行）
 

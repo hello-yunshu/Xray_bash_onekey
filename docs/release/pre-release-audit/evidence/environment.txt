@@ -22,7 +22,9 @@ mem=
 
 # Round 2 P1 fixes environment notes (2026-12-20T20:59:55.335402+08:00)
 commit=41db2b30bc4d2f2f0adbb563d27540e0bcf18594
-binary=/tmp/idleleo-p1 sha256=e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93
+binary=/tmp/idleleo-p1 sha256=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673
 xray=/tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
 gcc=not found; clang=not found -> go test -race UNVERIFIED (cgo requires a C compiler)
 nginx=not found; docker=not found; systemd offline -> nginx/systemd/Docker/ACME/arm64 data-plane UNVERIFIED
+
+# deterministic binary rebuild (buildvcs=false) hash=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673; evidence recaptured at be628ecbd4e4018abefc20975df0982805bd90d6

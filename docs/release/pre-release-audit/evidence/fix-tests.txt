@@ -1,11 +1,11 @@
-# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
-# timestamp: 2026-12-20T20:59:55.335402+08:00
-# binary: /tmp/idleleo-p1 sha256=e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93
+# commit: be628ecbd4e4018abefc20975df0982805bd90d6
+# timestamp: 2026-12-20T21:09:34.921073+08:00
+# binary: /tmp/idleleo-p1 sha256=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673
 # command: go test -count=1 -v -run '<P1 regression tests>' ./internal/acme ./internal/backup ./internal/cli ./internal/componentupdate ./internal/deploy ./internal/rill ./internal/schedule ./internal/store ./internal/xraycfg
 === RUN   TestIssueRefusesUnmarkedExistingAndUserManaged
 --- PASS: TestIssueRefusesUnmarkedExistingAndUserManaged (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.014s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.012s
 === RUN   TestBackupScopeCoversHostAssetsAndRestoreHardens
 --- PASS: TestBackupScopeCoversHostAssetsAndRestoreHardens (0.07s)
 === RUN   TestVerifyRejectsDisallowedSymlink
@@ -31,7 +31,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.086s
 === RUN   TestMenuNewActionLabelsExistInAllLanguages
 --- PASS: TestMenuNewActionLabelsExistInAllLanguages (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.216s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.207s
 === RUN   TestComponentChannelPerComponentManifestURLs
 --- PASS: TestComponentChannelPerComponentManifestURLs (0.01s)
 PASS
@@ -39,9 +39,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.015s
 === RUN   TestMarkKeptCertificateCreatesUserManagedMarker
 --- PASS: TestMarkKeptCertificateCreatesUserManagedMarker (0.01s)
 === RUN   TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding
---- PASS: TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding (0.77s)
+--- PASS: TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding (0.78s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.789s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.799s
 === RUN   TestInstallVerifiesPinAndSanitizesEnv
 --- PASS: TestInstallVerifiesPinAndSanitizesEnv (0.07s)
 === RUN   TestInstallRejectsTamperedBundleAndHelperAndConflictingSHA
@@ -53,15 +53,15 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.789s
 === RUN   TestRillMLDelegatesToInstalledBinary
 --- PASS: TestRillMLDelegatesToInstalledBinary (0.01s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.145s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.143s
 === RUN   TestTakeOverLegacyCronRemovesProjectLines
 --- PASS: TestTakeOverLegacyCronRemovesProjectLines (0.01s)
 === RUN   TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt
---- PASS: TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt (0.03s)
+--- PASS: TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt (0.02s)
 === RUN   TestAutoUpdateJobReportsExplicitDegradationWithoutChannels
 --- PASS: TestAutoUpdateJobReportsExplicitDegradationWithoutChannels (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.043s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.041s
 === RUN   TestIdentityRoundTripIsPrivateAndImportsLegacy
 --- PASS: TestIdentityRoundTripIsPrivateAndImportsLegacy (0.01s)
 PASS

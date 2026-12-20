@@ -1,7 +1,7 @@
 # fixture: F06
-# timestamp: 2026-12-20T20:59:55.335402+08:00
-# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594 (audit/pre-release-20261220)
-# binary: /tmp/idleleo-p1 sha256=e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93
+# timestamp: 2026-12-20T21:09:34.921073+08:00
+# commit: be628ecbd4e4018abefc20975df0982805bd90d6 (audit/pre-release-20261220)
+# binary: /tmp/idleleo-p1 sha256=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673
 # xray: /tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
 # command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-ev python3 -I tests/go-parity/parity/features/F06_test.py --go-bin /tmp/idleleo-p1 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
 PASS list exits 0: rc=0 
@@ -28,11 +28,11 @@ PASS add leaves the other inbound shortIds alone: ['1111111111111111']
 PASS add changes nothing outside clients/shortIds
 PASS add keeps the config 0640: 0o640
 PASS add leaves no rollback/candidate file: []
-PASS add records a COMMITTED journal entry: [{"id": "1797771361163345957-42560", "state": "COMMITTED", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865", "newSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25a
+PASS add records a COMMITTED journal entry: [{"id": "1797772156670811832-53316", "state": "COMMITTED", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865", "newSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25a
 PASS add without --uuid exits 0: rc=0 
-PASS generated uuid is RFC4122 v5: fff89995-1460-5ac5-b8ce-9a708f170db7
-PASS generated uuid reaches the runtime config: {"email": "dave@example.invalid", "flow": "xtls-rprx-vision", "id": "fff89995-1460-5ac5-b8ce-9a708f170db7", "level": 0}
-PASS generated Reality user sets level=0 and vision flow: {"email": "dave@example.invalid", "flow": "xtls-rprx-vision", "id": "fff89995-1460-5ac5-b8ce-9a708f170db7", "level": 0}
+PASS generated uuid is RFC4122 v5: c2de3ae1-0de7-558d-b564-2f7ff9da571f
+PASS generated uuid reaches the runtime config: {"email": "dave@example.invalid", "flow": "xtls-rprx-vision", "id": "c2de3ae1-0de7-558d-b564-2f7ff9da571f", "level": 0}
+PASS generated Reality user sets level=0 and vision flow: {"email": "dave@example.invalid", "flow": "xtls-rprx-vision", "id": "c2de3ae1-0de7-558d-b564-2f7ff9da571f", "level": 0}
 PASS duplicate email: add exits 2: rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 email already exists at index 1
 
@@ -101,7 +101,7 @@ sandbox marker required: open /tmp/fx-ev/user-work/unmarked/.idleleo-phase01-san
 PASS unmarked add writes nothing
 PASS uuid rotation exits 0: rc=0 
 PASS uuid rotation is COMMITTED: COMMITTED
-PASS uuid rotation records the committed digest: 42bccae6dc56baf8d8ae21468e8d393b1e3cda15b6e700632bdce0d4004370de
+PASS uuid rotation records the committed digest: 2239d048633357543b59b169d3ed0ca7eabe9ed45414040f2a74d2fa553407ea
 PASS uuid rotation matches both inbounds: 2/2
 PASS uuid rotation reports both inbound indices: [0, 1]
 PASS uuid rotation reports the old credential: [{"Inbound": 0, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-222222222222", "email": "alice@example.invalid", "level": 0, "primary": false}}, {"Inbound": 1, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-222222222222", "email": "alice@example.invalid", "level": 0, "primary": false}}]
@@ -135,49 +135,49 @@ PASS invalid --new-uuid exits 2: rc=2 操作被拒绝。请查看下方原始诊
 
 PASS invalid --new-uuid leaves the config untouched
 PASS uuid service failure exits 9: rc=9 {
-  "id": "1797771361630092234-42685",
+  "id": "1797772157158101538-53448",
   "state": "ROLLED_BACK",
   "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a",
-  "newSha256": "cfadb38dd5b13d5a489e04182f70bae
+  "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae",
+  "newSha256": "92ea2146875a5589f48c2e0e8a0080a
 PASS uuid service failure is ROLLED_BACK: ROLLED_BACK
 PASS uuid service failure restores every inbound
 PASS uuid service failure removes the rollback snapshot: []
 PASS uuid scenarios actually rewrote the config
 PASS validator rejection exits 8: rc=8 {
-  "id": "1797771361670680141-42696",
+  "id": "1797772157203123907-53459",
   "state": "REJECTED",
   "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a",
-  "newSha256": "9134f53ff86fc829f82141edb097a664b8
+  "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae",
+  "newSha256": "764041d73518161ce66e0377dd49af4f0c
 PASS validator rejection is REJECTED: REJECTED
 PASS validator rejection records exit 1: 1
 PASS validator rejection leaves the config byte-identical
 PASS validator rejection cleans candidates: []
-PASS validator rejection records REJECTED: [{"id": "1797771361670680141-42696", "state": "REJECTED", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a", "newSha256": "9134f53ff86fc829f82141edb097a664b8dcf2e49bf36f
+PASS validator rejection records REJECTED: [{"id": "1797772157203123907-53459", "state": "REJECTED", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae", "newSha256": "764041d73518161ce66e0377dd49af4f0c3ce53e8fe665
 PASS injected write failure exits 13: rc=13 {
-  "id": "1797771361709600550-42708",
+  "id": "1797772157239573764-53470",
   "state": "FAILED",
   "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a",
-  "newSha256": "e38e7e74465ee49abe9ed0452c6ed85bb680
+  "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae",
+  "newSha256": "c196e48fbf76155b8fbd0802c4b86fca0ea7
 PASS write failure is FAILED: FAILED
 PASS write failure leaves the config byte-identical
-PASS write failure records FAILED: [{"id": "1797771361709600550-42708", "state": "FAILED", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a", "newSha256": "e38e7e74465ee49abe9ed0452c6ed85bb68061065b2e6e12
+PASS write failure records FAILED: [{"id": "1797772157239573764-53470", "state": "FAILED", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae", "newSha256": "c196e48fbf76155b8fbd0802c4b86fca0ea7bbe56ab2b165
 PASS injected service failure exits 9: rc=9 {
-  "id": "1797771361744332813-42717",
+  "id": "1797772157272900161-53477",
   "state": "ROLLED_BACK",
   "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a",
-  "newSha256": "6092d95a014e553fd0f42e8834fd244
+  "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae",
+  "newSha256": "7e0aa0079c3cd58ee9e850770d91775
 PASS service failure is ROLLED_BACK: ROLLED_BACK
 PASS service failure restores the config byte-identical
 PASS service failure removes the rollback snapshot: []
-PASS service failure records ROLLED_BACK: [{"id": "1797771361744332813-42717", "state": "ROLLED_BACK", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "e12d232fa1394aae9d7b801d9d65e4eb2d247ceb69ed833c3aeebc486950398a", "newSha256": "6092d95a014e553fd0f42e8834fd244b12dc9a68621
+PASS service failure records ROLLED_BACK: [{"id": "1797772157272900161-53477", "state": "ROLLED_BACK", "target": "/tmp/fx-ev/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "266a81103121deae8664a29bb2788a247153918c437c72b9b662c6d3597795ae", "newSha256": "7e0aa0079c3cd58ee9e850770d91775e92710a4c0ea
 PASS unknown fault injector exits 2: rc=2 {
   "id": "",
   "state": "",
@@ -192,7 +192,7 @@ unknown fault injector
 PASS unknown fault injector writes nothing
 PASS remove by email exits 0: rc=0 
 PASS remove entry is COMMITTED: COMMITTED
-PASS remove reports the removed uuid: fff89995-1460-5ac5-b8ce-9a708f170db7
+PASS remove reports the removed uuid: c2de3ae1-0de7-558d-b564-2f7ff9da571f
 PASS remove deletes exactly the requested user: ['aaaaaaaa-1111-4111-8111-111111111111', 'bbbbbbbb-2222-4222-8222-333333333333', 'cccccccc-3333-4333-8333-333333333333']
 PASS remove by uuid exits 0: rc=0 
 PASS remove by uuid deletes exactly that client: [{"email": "primary@example.invalid", "id": "aaaaaaaa-1111-4111-8111-111111111111", "level": 0}, {"email": "carol@example.invalid", "flow": "xtls-rprx-vision", "id": "cccccccc-3333-4333-8333-333333333333", "level": 2}]
@@ -263,4 +263,4 @@ PASS multi-user refusal explains the limit: 操作被拒绝。请查看下方原
 
 PASS refused UUIDv5 reset leaves the config untouched
 PASS the final config still matches the original skeleton
-== F06: 135 passed, 0 failed, 1.04s ==
+== F06: 135 passed, 0 failed, 1.1s ==

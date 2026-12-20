@@ -2,7 +2,9 @@
 
 > 分支：`audit/pre-release-20261220`（基于 main `4b69b607` / 快照 `56bb9c74`；未改 main、未合并 PR、未发 Release、未推正式 tag、未用生产签名私钥、未改生产服务器）。
 > 代码/测试/证据配置修复提交：`41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）。
-> 最终候选二进制：`/tmp/idleleo-p1`，SHA256 `e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93`（由 `41db2b30b` 的 Go 源以 `CGO_ENABLED=0 go build -trimpath` 构建；哈希见 `evidence/final-hashes.txt`）。
+> 测试稳定性提交：`be628ecbd4e4018abefc20975df0982805bd90d6`（仅 `internal/legacybridge/bridge_test.go`，不改变非测试 Go 源码与二进制）。
+> 证据复跑提交：`be628ecbd4e4018abefc20975df0982805bd90d6`（gofmt/vet/go test/F02/F03/F07/F06/UX/i18n 均在该提交树重跑；`-buildvcs=false` 二进制哈希与 HEAD 重建一致）。
+> 最终候选二进制：`/tmp/idleleo-p1`，SHA256 `728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673`（由 `41db2b30b` 的 Go 源以 `CGO_ENABLED=0 go build -trimpath -buildvcs=false` 构建；哈希见 `evidence/final-hashes.txt`）。
 > 验证用 Xray：`/tmp/xraybin/xray`（v26.11.9，SHA256 `e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`）。
 
 ## 1. 修复总览（45 个 P1：38 修复关闭 / 6 环境受限 UNVERIFIED / 1 上游顺序阻断 PARTIAL）

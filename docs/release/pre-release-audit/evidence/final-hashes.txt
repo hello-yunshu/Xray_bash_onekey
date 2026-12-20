@@ -1,8 +1,9 @@
-# final candidate hashes (generated 2026-12-20T21:02:19.916205+08:00)
+# final candidate hashes (generated 2026-12-20T21:09:34.921073+08:00)
 # local audit/fix branch: audit/pre-release-20261220
-# fix commit (code+tests+fixtures+contract): 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
-# binary built with: CGO_ENABLED=0 go build -trimpath -o /tmp/idleleo-p1 ./cmd/idleleo
-e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93  /tmp/idleleo-p1
+# implementation commit (code+tests+fixtures+contract): 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
+# test-stability commit: be628ecbd4e4018abefc20975df0982805bd90d6
+# binary built with: CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /tmp/idleleo-p1 ./cmd/idleleo
+728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673  /tmp/idleleo-p1
 
 ## Go candidate worktree files
 588e3ee58975aff728a650af98b4165d326aa92861a992320e0b5f3fef280ac8  install.sh
@@ -16,62 +17,88 @@ ec48ffda9ad3839539d40f1a3331a06379f695466cb3259e77e65d9c61bc22f0  repository_fil
 76bdceab883a13b284d1cc1425c72fc7b478f996ddc6c2f86b4d24974ee27c3a  docker/Dockerfile
 691fdd82b17b2887aac531c16aab1f5eb68a04ac93cce4f172944e9fa9d9b9a4  docker-compose.yml
 
-## Go candidate commit stat (vs parent 56bb9c74)
-41db2b30 fix(go): resolve pre-release P1 parity, safety and migration gaps
-
+## Go candidate diff stat (vs parent 56bb9c74)
  assets/rill-xray-agent-xray-bundle.tar.gz          |  Bin 46106442 -> 7972040 bytes
- i18n/go/catalog_keys.json                          |   75 ++
- i18n/go/user_messages.json                         |  542 +++++++++-
+ .../pre-release-audit/04-FEATURE-PARITY-MATRIX.csv |  368 +-
+ .../04-FEATURE-PARITY-MATRIX.json                  | 7368 ++++++++++----------
+ .../pre-release-audit/05-FEATURE-PARITY-MATRIX.md  |  178 +-
+ .../pre-release-audit/05-FEATURE-PARITY-STATS.json |   46 +-
+ docs/release/pre-release-audit/06-REGRESSIONS.md   |  240 +-
+ docs/release/pre-release-audit/07-UX-I18N-AUDIT.md |    7 +
+ .../pre-release-audit/12-FIXES-AND-RETEST.md       |  111 +-
+ .../pre-release-audit/13-REMAINING-LIMITATIONS.md  |   79 +-
+ .../pre-release-audit/14-RELEASE-READINESS.md      |  149 +-
+ .../pre-release-audit/evidence/CHECKSUMS.sha256    |   28 +-
+ docs/release/pre-release-audit/evidence/INDEX.md   |   39 +-
+ .../pre-release-audit/evidence/environment.txt     |    7 +
+ .../pre-release-audit/evidence/final-hashes.txt    |  128 +-
+ .../pre-release-audit/evidence/fix-tests.txt       |  178 +-
+ .../pre-release-audit/evidence/fixture-F02.out     |   75 +-
+ .../pre-release-audit/evidence/fixture-F03.out     |  141 +-
+ .../pre-release-audit/evidence/fixture-F06.out     |  266 +
+ .../pre-release-audit/evidence/fixture-F07.out     |   95 +-
+ .../release/pre-release-audit/evidence/go-test.txt |   62 +-
+ docs/release/pre-release-audit/evidence/go-vet.txt |    6 +-
+ docs/release/pre-release-audit/evidence/gofmt.txt  |   10 +-
+ .../pre-release-audit/evidence/i18n-audit.json     |  121 +-
+ .../pre-release-audit/evidence/i18n-gates.txt      |   21 +
+ .../pre-release-audit/evidence/race-blocker.txt    |   20 +
+ .../pre-release-audit/evidence/rill-contract.txt   |   44 +
+ .../pre-release-audit/evidence/ux-full.json        | 5656 +++++++--------
+ docs/release/pre-release-audit/recompute_stats.py  |    2 +-
+ i18n/go/catalog_keys.json                          |   75 +
+ i18n/go/user_messages.json                         |  542 +-
  internal/acme/acme.go                              |   27 +
  internal/acme/p1_regression_test.go                |   44 +
  internal/app/app.go                                |   67 +-
- internal/backup/backup.go                          |  196 +++-
- internal/backup/p1_regression_test.go              |  176 ++++
- internal/backup/transaction.go                     |  162 ++-
+ internal/backup/backup.go                          |  196 +-
+ internal/backup/p1_regression_test.go              |  176 +
+ internal/backup/transaction.go                     |  162 +-
  internal/cli/backup.go                             |    4 +
  internal/cli/backup_test.go                        |    4 +
- internal/cli/cert.go                               |  283 ++++++
+ internal/cli/cert.go                               |  283 +
  internal/cli/cli.go                                |    3 +-
  internal/cli/flags.go                              |   33 +-
- internal/cli/legacy.go                             |  145 +++
+ internal/cli/legacy.go                             |  145 +
  internal/cli/menu.go                               |   12 +-
  internal/cli/menu_config_edit.go                   |   27 +-
- internal/cli/menu_install.go                       |  228 ++++-
+ internal/cli/menu_install.go                       |  228 +-
  internal/cli/menu_install_input_test.go            |    8 +-
  internal/cli/menu_maintenance_tasks.go             |    2 +-
- internal/cli/menu_rill_status.go                   |  174 +++-
- internal/cli/menu_stats.go                         |   63 ++
+ internal/cli/menu_rill_status.go                   |  174 +-
+ internal/cli/menu_stats.go                         |   63 +
  internal/cli/menu_test.go                          |    4 +-
- internal/cli/p1_regression_test.go                 |  439 ++++++++
- internal/cli/rill.go                               |  184 +++-
+ internal/cli/p1_regression_test.go                 |  439 ++
+ internal/cli/rill.go                               |  184 +-
  internal/cli/stats.go                              |    8 +
- internal/cli/stats_toggle.go                       |  141 +++
+ internal/cli/stats_toggle.go                       |  141 +
  internal/cli/update.go                             |    5 +-
- internal/cli/xray.go                               |  193 +++-
+ internal/cli/xray.go                               |  193 +-
  internal/cli/xrayedit.go                           |   20 +
  internal/componentupdate/channel.go                |   56 +-
  internal/componentupdate/channel_test.go           |    3 +-
  internal/componentupdate/p1_regression_test.go     |   37 +
- internal/deploy/deploy.go                          |  119 ++-
+ internal/deploy/deploy.go                          |  119 +-
  internal/deploy/edit.go                            |   45 +
- internal/deploy/p1_regression_test.go              |  109 ++
- internal/i18n/catalog.json                         | 1050 ++++++++++++++++++++
+ internal/deploy/p1_regression_test.go              |  109 +
+ internal/i18n/catalog.json                         | 1050 +++
  internal/legacybridge/bridge.go                    |   76 +-
+ internal/legacybridge/bridge_test.go               |    5 +
  internal/legacybridge/metadata.go                  |    3 +
- internal/rill/rill.go                              |  697 +++++++++++++
- internal/rill/rill_test.go                         |  261 +++++
- internal/schedule/p1_regression_test.go            |   88 ++
- internal/schedule/schedule.go                      |  145 ++-
- internal/store/identity.go                         |  230 +++++
- internal/store/identity_test.go                    |   75 ++
+ internal/rill/rill.go                              |  697 ++
+ internal/rill/rill_test.go                         |  261 +
+ internal/schedule/p1_regression_test.go            |   88 +
+ internal/schedule/schedule.go                      |  145 +-
+ internal/store/identity.go                         |  230 +
+ internal/store/identity_test.go                    |   75 +
  internal/store/metadata.go                         |    4 +
  internal/xraycfg/edit.go                           |   36 +-
- internal/xraycfg/p1_regression_test.go             |  223 +++++
+ internal/xraycfg/p1_regression_test.go             |  223 +
  internal/xraycfg/reality_edit_test.go              |    4 +-
  internal/xraycfg/share.go                          |   14 +
- internal/xraycfg/stats.go                          |  218 ++++
- internal/xraycfg/users.go                          |  122 ++-
- internal/xraycfg/xraycfg.go                        |  212 +++-
+ internal/xraycfg/stats.go                          |  218 +
+ internal/xraycfg/users.go                          |  122 +-
+ internal/xraycfg/xraycfg.go                        |  212 +-
  internal/xraycfg/xraycfg_test.go                   |    4 +-
  .../rill_integration/HOST_CONTRACT.json            |    4 +-
  .../rill_integration/RILL_CANONICAL_PIN.json       |   12 +-
@@ -85,7 +112,7 @@ ec48ffda9ad3839539d40f1a3331a06379f695466cb3259e77e65d9c61bc22f0  repository_fil
  tests/go-parity/parity/features/F03_test.py        |   54 +-
  tests/go-parity/parity/features/F06_test.py        |  104 +-
  tests/go-parity/parity/features/F07_test.py        |   22 +-
- 66 files changed, 7178 insertions(+), 205 deletions(-)
+ 94 files changed, 15065 insertions(+), 7768 deletions(-)
 
 ## Upstream references consulted (read-only; no PR merged)
 main=4b69b607cc29bbd19b1a24530283a36d1da7742c
