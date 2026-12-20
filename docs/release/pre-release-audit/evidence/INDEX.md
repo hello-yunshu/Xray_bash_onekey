@@ -38,3 +38,18 @@
 - `p1-virtual-env-blocked.txt`：QEMU/KVM 虚机矩阵探测结果（`STATUS: BLOCKED`，缺 qemu/镜像/systemd/Docker；未伪造）。
 - `final-hashes.txt`：最终 HEAD/二进制/verification 工具哈希与 diffstat。
 - `fixture-F02/F03/F06/F07/F16.out`、`ux-full.json`、`go-test.txt`、`go-vet.txt`、`gofmt.txt`、`i18n-gates.txt`、`i18n-audit.json` 已按最终二进制复核刷新。
+
+## 未验证项补齐轮补充证据（2026-12-20，HEAD 4d0ec907）
+
+- `local-unverified-verification.log`：本地隔离根实测日志（离线 managed-Nginx cache + 真实 Xray v26.11.9），**32 PASS / 0 FAIL**（含 SETUP 2 项），覆盖 30 个原 UNVERIFIED 矩阵行：C07 C08 C09 C11 C12 C18 C20 C21 C23 I09 U08 U10 P03 N02 N09 T07 T09 T12 T13 T14 S17 G03 G07 G09 G11 G15 W04 W05 W06 W17。
+- `ci-audit-verify-runs.txt`：GitHub Actions 6 类真实 run 汇总（run ID/URL/commit/结论、每类断言、镜像固定版本/digest、失败迭代修正记录、仍阻断项）。
+  - systemd 50645574809（debian-12/ubuntu-24.04/centos-stream-9，systemd PID1）success
+  - network 50645574799（firewall+fail2ban 真实拦截/清理）success
+  - bbr 50645574823（真实内核 BBR/fq 持久化/回滚）success
+  - relay 50645574829（双容器中转/主备/异常节点/重启恢复）success
+  - arm64 50645574802（qemu-aarch64-static 用户态 + qemu-system-aarch64 TCG 整机模拟）success
+  - docker 50645574793（真实 build/entrypoint/容器生命周期/compose up-down）success
+- `audit-go-test.txt`：定向回归 `go test -count=1 ./internal/cli ./internal/nginx ./internal/deploy ./internal/schedule ./internal/acme` 全部 ok（配合 legacy --purge、schedule install flags、install.sh 相对路径修复）。
+- `final-hashes.txt`：更新为最终候选二进制 SHA256、代码提交 `4d0ec907`、最终 CI run 与剩余 UNVERIFIED 列表。
+- 仍 UNVERIFIED（不计通过）：T02（公网 ACME/域名/CA）、W02（生产签名发布通道/密钥/资产）、W08/W09/W13/W14/W16（真实 Rill runtime/bundle/kit/systemd 资产）；详见 `13-REMAINING-LIMITATIONS.md` §10.3。
+

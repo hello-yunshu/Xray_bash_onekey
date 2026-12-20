@@ -58,3 +58,25 @@ diffstat b5445b56..HEAD:
  scripts/verify_p1_virtual_env.sh                   |   53 +
  tests/go-parity/parity/features/F16_test.py        |   52 +-
  46 files changed, 3886 insertions(+), 1505 deletions(-)
+
+## 2026-12-20 未验证项补齐轮（本地隔离根 + GitHub Actions）
+code_commit: 4d0ec907226086d5b75959a83a4362da7983e87c (4d0ec907)
+previous_p1_commit: 985e3b12df877646f55c7886fa89e4fde9bed006 (985e3b12)
+binary: /tmp/idleleo-p2 sha256=1f2792dc095212613ab14e7ec43191d57d787fc0d10b2fa290cd414c9f7cd6dd
+binary_build: CGO_ENABLED=0 go build -mod=vendor -trimpath -o /tmp/idleleo-p2 ./cmd/idleleo
+binary_source_note: module stamp records 630b730e6fca; `git diff --name-only 630b730e..4d0ec907 -- '*.go' install.sh` is empty (0 changed Go/install files), so this binary matches final code commit 4d0ec907 Go source.
+verification_xray: /tmp/xraybin/xray v26.11.9 sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+verification_xray_arm64: Xray-linux-arm64-v8a v26.11.9 zip sha256=64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be
+verification_nginx_local: /usr/sbin/nginx 1.26.3 stream module /usr/lib/nginx/modules/ngx_stream_module.so
+local_unverified_log: evidence/local-unverified-verification.log (32 PASS / 0 FAIL; 30 matrix rows + 2 SETUP)
+targeted_go_test: evidence/audit-go-test.txt (cli/nginx/deploy/schedule/acme all ok)
+ci_audit_verify_runs (all on code commit 4d0ec907):
+  audit-verify-systemd: 50645574809 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574809 success (debian-12/ubuntu-24.04/centos-stream-9)
+  audit-verify-network: 50645574799 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574799 success (firewall+fail2ban)
+  audit-verify-bbr: 50645574823 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574823 success
+  audit-verify-relay: 50645574829 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574829 success
+  audit-verify-arm64: 50645574802 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574802 success (arm64-user + arm64-full-vm TCG emulation)
+  audit-verify-docker: 50645574793 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574793 success
+remaining_unverified_ids: T02 W02 W08 W09 W13 W14 W16 (blocked reasons in 13-REMAINING-LIMITATIONS.md §10.3)
+p1_reverify_native_log: evidence/p1-native-nginx-verification.log (ALL P1 NATIVE NGINX CHECKS PASSED)
+p1_virtual_env_probe: evidence/p1-virtual-env-blocked.txt (STATUS: BLOCKED, rc=3; superseded for systemd/docker/arm64 by GitHub Actions runs above, still no local KVM)
