@@ -1,0 +1,11 @@
+{
+  "log": {"loglevel": "warning"},
+  "inbounds": [{
+    "listen": "0.0.0.0", "port": 8443, "protocol": "vless",
+    "settings": {"clients": [{"id": "b831381d-6324-4d53-ad4f-8cda48b30811", "flow": "xtls-rprx-vision"}], "decryption": "none"},
+    "streamSettings": {"network": "tcp", "security": "reality",
+      "realitySettings": {"show": false, "dest": "www.microsoft.com:443", "xver": 0,
+        "serverNames": ["www.microsoft.com"], "privateKey": "cDOATFFcuQQjo3uEd_Tf3noSl1ST3UFvlpfaxktxsXc", "shortIds": ["0a1b2c3d"]}}
+  }],
+  "outbounds": [{"protocol": "freedom", "tag": "direct"}]
+}

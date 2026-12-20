@@ -18,25 +18,26 @@
 | 第二环境 | QEMU TCG 虚拟机 node-a：Debian 13、systemd、root；用于双机 relay 的 origin、netem 与 BBR apply/reboot/rollback |
 | 宿主 | Debian 13 宿主（无 systemd、无 sshd、PID1=tini、fail2ban 1.1.0）：静态/竞态/L0 与无 sshd 回归 |
 | 嵌套 Docker 环境 | 本任务宿主无 `CAP_SYS_ADMIN`（无法运行 docker daemon）；Docker daemon 运行在 QEMU Debian 13 VM 内（TCG，无桥接 iptables，容器使用 `--network host`）。Ubuntu 24.04、Pebble、产品镜像均在该环境真实执行；镜像拉取经可达镜像源，受限网络构建 Xray 安装器时临时传入 `-p` 代理（不改仓库 `docker/Dockerfile`） |
-| 真实 VPS / 公网 | **未使用**；真实公网 CA、运营商网络、云厂商公网防火墙、跨地域性能、公网 BBR 收益、公网 Reality 连通性全部登记为 P2 `DEFERRED` |
+| 真实 VPS / 公网 | **未使用**；P2 外部专项已按维护者 2026-12-21 授权在虚拟环境（netns + tc netem + iptables + 本地 Pebble ACME）做等价验证（见 §2、`ext-virtual-20261221/`）；真实公网复核仍未执行 |
 | 虚拟化差异 | QEMU TCG 比物理机慢；网络是 slirp NAT 或宿主回环隧道；不代表真实网卡/云网络 |
 
-## 2. 外部专项验证（P2，允许延期）
+## 2. 外部专项验证（P2；2026-12-21 虚拟环境等价，非真实公网）
 
-以下项目**没有**为了 RC 收尾而伪造，全部在 RC_ACCEPTANCE 中登记为 `DEFERRED`：
+以下项目**没有**为了 RC 收尾而伪造。维护者 2026-12-21 授权用虚拟环境替代真实环境后，已在带 sudo 的
+Ubuntu 测试主机完成等价验证（证据 `tests/go-parity/evidence/ext-virtual-20261221/`）；真实公网复核仍未执行：
 
-| 编号 | 项目 | 缺什么 | 解锁条件 |
+| 编号 | 项目 | 虚拟环境等价验证（2026-12-21） | 仍需真实环境的部分 |
 |---|---|---|---|
-| EXT-01 | 真实公网 CA 签发与续签 | 可解析域名 + 可达 ACME 目录 | 在隔离 VPS 上 `idleleo xray cert issue/renew`，保存订单、证书链与到期时间 |
-| EXT-02 | 真实运营商网络兼容性 | 多运营商网络 | 不同运营商出口下复跑部署与连接测试 |
-| EXT-03 | 不同云厂商公网防火墙行为 | 云厂商安全组/防火墙 | 在各云主机验证端口放行、NAT 与回程 |
-| EXT-04 | 跨地域网络性能 | 跨地域双端主机 | `iperf3` 双向 + 真实 RTT/丢包记录 |
-| EXT-05 | 实际公网 BBR 吞吐收益 | 两端公网主机 + 真实瓶颈链路 | cubic/bbr 各 3 轮对照，不能用回环结果代替 |
-| EXT-06 | 真实公网 Reality 连通性 | 公网客户端/服务端 | 公网双端真实握手与 HTTP 回源；本地等价证据见 F01 |
+| EXT-01 | 真实公网 CA 签发与续签 | 本地 Pebble ACME 51/0（EAB 必需、HTTP-01、DNS-01 通配符、续期/失败路径；非公网 CA） | 真实域名与公网 CA 签发/续期、公网 DNS 传播 |
+| EXT-02 | 真实运营商网络兼容性 | 3 组 `tc netem` 线路档案（8ms/0.1% ~ 150ms/5%）均握手 200 | 真实多运营商线路 |
+| EXT-03 | 不同云厂商公网防火墙 | `iptables INPUT DROP tcp/8443` 阻断 rc=28，恢复后 200 | 真实云安全组/回程 |
+| EXT-04 | 跨地域网络性能 | 双命名空间 + netem 25ms：iperf3 rc=0，RTT avg 25.242ms | 真实跨地域双端主机 |
+| EXT-05 | 实际公网 BBR 吞吐收益 | 50mbit/30ms/1% 丢包对照：cubic 6.66 Mbps vs bbr 5.61 Mbps（未显示 BBR 增益） | 真实公网瓶颈链路 3 轮对照 |
+| EXT-06 | 真实公网 Reality 连通性 | netns 双端真实 Xray：200 且 token 命中；错 pubkey rc=56 拒绝 | 公网双端主机 |
 
 **DNS-01、EAB 已实现并通过本地 Pebble 真实 ACME 协议验证**（P1-16，`ACME_LOCAL_PEBBLE`，
-51/0）；它们不再是 `NOT_IMPLEMENTED`。但**真实公网 CA、真实域名与公网 DNS 传播**仍属
-外部专项 EXT-01（`DEFERRED`），不能用 Pebble 结果冒充公网验收。
+51/0）；它们不再是 `NOT_IMPLEMENTED`。但**真实公网 CA、真实域名与公网 DNS 传播**仍未验证
+（EXT-01 目前只有 Pebble 等价证据），不能用 Pebble 结果冒充公网验收。
 DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任意 DNS/API）与 `rfc2136`
 （动态更新，支持 TSIG）；未内置 Cloudflare/AliDNS 等商业 API SDK；不自动跟随
 `_acme-challenge` 的 CNAME 委托（可由钩子自行处理）。
@@ -76,7 +77,7 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
 
 | 能力 | 现状 | 影响 / 解锁条件 |
 |---|---|---|
-| Rill 管理 | `idleleo rill status` 保持只读投影；新增 `verify/diagnose/timeline/mode/route-stage/auto status|confirm|revoke/fuse-ack` 转发到原生 manager；`install` 按 Canonical Pin 或不可变 Release SHA256SUMS 校验 bundle/helper 后调用官方安装器；`uninstall` 委派已安装卸载脚本（两阶段）+ `--purge` | 需要在已安装原生 manager/bundle 的环境中运行；无网络/无 bundle 时需显式提供 `--bundle`+pin。单测 `internal/cli/rill_test.go` 与 F22 覆盖；真实 Rill 资产未在本轮安装（发布资产不在本仓库） |
+| Rill 管理 | `idleleo rill status` 保持只读投影；新增 `verify/diagnose/timeline/mode/route-stage/auto status|confirm|revoke/fuse-ack` 转发到原生 manager；`install` 按 Canonical Pin 或不可变 Release SHA256SUMS 校验 bundle/helper 后调用官方安装器；`uninstall` 委派已安装卸载脚本（两阶段）+ `--purge` | 需要在已安装原生 manager/bundle 的环境中运行；无网络/无 bundle 时需显式提供 `--bundle`+pin。单测 `internal/cli/rill_test.go` 与 F22 覆盖；2026-12-21 已在虚拟宿主沙箱根用真实 Rill v1.0.1 资产完成安装/官方校验/升级与篡改、缺 pin 拒绝（`ext-virtual-20261221/rill-real/`）；沙箱内 `uninstall` rc=8（需真实 Xray 运行时与 root），未做系统级部署 |
 | `stats --reset` | 新增 `idleleo stats --reset --yes [--json] [--pattern]`：先 `-reset=true` 再 `-reset=false` 复核；未带 `--yes` 退出 1 且零调用；`--watch` 互斥 | 统计查询自身会计入 `api-in`；其他 inbound 计数归零，见 F15 `reset-contract.json` |
 | Docker 真实镜像 | 镜像由 `docker/Dockerfile` 在 QEMU VM 的 Docker 中真实构建（ID `bf8cf480…`），并在容器内完成 entrypoint → install → container up → keep-config 升级 → 重启自启 → uninstall → container down 全链路（39/0） | 镜像内验证覆盖 Debian 12 基础镜像 + 真实 xray/nginx；宿主硬件 Docker 未用。`/etc/idleleo/conf`、`/var/log/xray` 为 `VOLUME`，purge 后目录保留（文件已删），uninstall 会给出说明性警告 |
 | arm64 运行验证 | 使用 `qemu-aarch64-static` 在宿主 x86_64 上**用户态模拟**执行最终 arm64 主程序与 recover：version/help/rill status/cert status/stats 路径/backup；输出明确标注为模拟 | **不等同于 arm64 实机**；未验证 arm64 内核/硬件差异与 arm64 Xray 数据面 |
@@ -106,14 +107,15 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
   exit 12，证据 `tcp-bbr/apply-without-bbr-module.refused.json`）→ 加载模块后 apply 成功 →
   冷重启（`systemctl reboot`）后仍为 `bbr/fq` 且受管文件 `/etc/sysctl.d/90-idleleo-tcp.conf`
   存在 → `tcp rollback` 恢复 `cubic/fq_codel` 并删除受管文件与 state。真实内核 sysctl
-  持久化/回滚已覆盖。**未在公网瓶颈链路上测量吞吐收益**（公网收益为 EXT-05）；历史回环
-  对照（2026-12-18，非本轮）差异 <3%，不可当作公网结论。
+  持久化/回滚已覆盖。**未在公网瓶颈链路上测量吞吐收益**；2026-12-21 虚拟瓶颈（50mbit/30ms/1%
+  丢包）对照仅测得 cubic 6.66 Mbps、bbr 5.61 Mbps（未出现 BBR 增益），不构成公网结论；
+  历史回环对照（2026-12-18，非本轮）差异 <3%，同样不可当作公网结论。
 - **网络异常**：`tests/go-parity/parity/scripts/run_netem_impairment.sh` 在隔离 VM 的 `lo`
   上使用 `tc netem` 实测：50ms 延迟（RTT 0.013s→0.172s）、400ms 延迟下短超时 rc=28、
   20% egress 丢包（ping 观测 45% 丢包，HTTP 5/5 经重传成功）、断连 rc=7 后恢复 200、
   清理后 0% 丢包（10 passed / 0 failed，`tests/go-parity/evidence/rc-20261220/netem/`）；
   另有双机 relay 后端中断/恢复/reload、F13/F14/F12 下载截断、F01 负向/旧失败日志。
-  真实公网延迟/丢包与 ISP 过滤仍是 P2。
+  真实公网延迟/丢包与 ISP 过滤仍未验证（虚拟环境等价见 §2）。
 - **双机中转**：两台 QEMU 独立内核 + 真实 TCP + 受管 nginx stream 中转 + 真实 HTTP 字节；
   共享宿主 CPU/回环转发，不是公网 WAN。
 
@@ -163,7 +165,7 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
 | `release-candidate-gate` / `generate-review-artifact` | PR #201 上 `skipping`（按设计） | 仅当发布工作流以 `workflow_call` 传入 `candidate_commit` 时运行；不是失败 |
 | `publish-shell-version.yml` | 已恢复 `push main`（paths: install.sh）+ `workflow_dispatch` | 未打 tag、未发版；Bash 仍在 `v3.3.6` |
 | `publish-go-bridge.yml` | 仅 `workflow_dispatch`，本轮**未触发** | 按决定不发 Go 正式版；不伪造桥接资产 |
-| 证据与忽略 | `tests/go-parity/evidence/rc-final-20261220/` 新增生产签名证据（`manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`，仅公钥与日志）；`checksums.sha256` 已重算 | 证据目录不含私钥；历史有效证据保留 |
+| 证据与忽略 | `tests/go-parity/evidence/rc-final-20261220/` 新增生产签名证据（`manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`，仅公钥与日志）；`checksums.sha256` 已重算；2026-12-21 新增 `tests/go-parity/evidence/ext-virtual-20261221/`（虚拟外部专项与 Rill 真实资产） | 证据目录不含私钥；历史有效证据保留 |
 | 其他 | `docs/plans/`、`.workbuddy/` 保持未跟踪；根目录临时文件不入库 | 证据目录与 dist 制品按既有模式提交 |
 
 ## 11. 历史清理与未决事项
@@ -172,7 +174,7 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
 - PR #201 已转正并合并入 `main`；`release-candidate-gate` / `generate-review-artifact`
   在 PR 上按设计 `skipping`（仅发布工作流传入 `candidate_commit` 时运行），不是失败。
 - 仍未执行：Go 正式发布（tag / Release / `publish-go-bridge.yml` / 切换默认渠道）；
-  公网专项 EXT-01..06 的真实环境复核；arm64 实机复核。
+  公网专项 EXT-01..06 的真实公网复核（虚拟等价已完成，非真实公网）；arm64 实机复核。
 - 旧文档 `BASH_VERSION_3_3_5_ASSESSMENT.md`、`FEATURE_PARITY_RESULTS.md` 第 1 节起、
   `gate-inventory.md` 第 0–8 节为历史记录；当前口径以本文件、RC_ACCEPTANCE、
   GO_RELEASE_CANDIDATE 为准。

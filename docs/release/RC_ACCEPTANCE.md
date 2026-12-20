@@ -9,7 +9,7 @@
   `88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c`（`vcs.modified=false`）
 - RC 发布制品：`dist/rc-1c05b26a8/`（生产私钥已签名，`manifest.json` SHA-256
   `ea4ea78d91bdabe8a91f45cb1b8f7076d30ddd7ee774cd0395d0f270885a02cc`；清单见 `SHA256SUMS` / `manifest.json`）
-- 证据根：`tests/go-parity/evidence/rc-final-20261220/`（下表 `evidence/` 相对该目录）
+- 证据根：`tests/go-parity/evidence/rc-final-20261220/`（下表 `evidence/` 相对该目录）；2026-12-21 虚拟环境外部专项与 Rill 真实资产证据：`tests/go-parity/evidence/ext-virtual-20261221/`
 - 上一轮证据（`e4067146c`）保留在 `tests/go-parity/evidence/rc-20261220/`，不覆盖
 - 主环境：QEMU Debian 13 (trixie) + systemd 257 + root + xray 26.10.31 + nginx 1.26.3 +
   fail2ban 1.1.0；第二 VM：Debian 13（relay origin、netem、BBR 重启持久化）；宿主 Debian 13
@@ -108,24 +108,33 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | P1-15 | Docker 真实镜像构建/运行 | `tests/go-parity/phase04/run_docker_product_cycle.sh`（真实 `docker/Dockerfile` 构建，镜像 ID `bf8cf480…`；entrypoint start → install → container up → 升级 → 重启自启 → 停止 → 卸载 → container down） | QEMU VM 内 Docker（Debian 12 镜像） | 39/0：镜像路径/入口/安装/运行/端口/重复 up/升级保留配置/重启自启/卸载停服关端口/幂等 down | `p1-15-docker-image/`（39/0） | `1c05b26a8` | **PASS** |
 | P1-16 | Pebble ACME（签发/续签/失败/EAB/DNS-01） | `tests/go-parity/acme/run_pebble_local.sh`（Pebble + challtestsrv 容器） | QEMU VM 内 Docker，`ACME_LOCAL_PEBBLE`（非公网 CA） | 51/0：EAB 缺失/错误拒绝；HTTP-01 与 DNS-01 通配符签发/续期跳过/强制续期/hook 失败保留旧证书对；链与 SAN 校验 | `p1-16-pebble/`（51/0、`summary.json`） | `1c05b26a8` | **PASS** |
 
-## 4. P2 外部专项验证（允许延期，不计入通过）
+## 4. P2 外部专项验证（2026-12-21 按授权以虚拟环境等价完成）
+
+> 维护者 2026-12-21 授权：外部专项可用虚拟环境替代真实环境执行。本轮在带 sudo 的 Ubuntu 测试主机上，
+> 用网络命名空间 + `veth` + `tc netem` + `iptables` + 本地 Pebble ACME + 真实 Xray 26.11.9 完成等价验证，
+> 证据见 `tests/go-parity/evidence/ext-virtual-20261221/`（`ext01-pebble/` 51/0、`ext-virtual/` 10/0）。
+> 下表 `PASS（虚拟环境等价）` **不是真实公网验收**：真实 VPS、运营商线路、云厂商安全组、公网瓶颈链路仍未使用。
 
 | 编号 | 项目 | 验收目标 | 执行命令（拿到环境后） | 测试环境 | 成功判据 | 证据路径（待生成） | 提交 | 结果 |
 |---|---|---|---|---|---|---|---|---|
-| EXT-01 | 真实公网 CA 签发与续签（含公网 DNS-01/EAB） | 公网 CA 真实签发/续期 | `idleleo xray cert issue --domain <domain> --webroot <dir>` / DNS-01 `exec|rfc2136` / `renew` | 隔离 VPS + 可解析域名 + 公网 ACME | 订单/证书链/续期成功且 reload 正常 | 待建 | `1c05b26a8` | **DEFERRED** |
-| EXT-02 | 运营商网络兼容性 | 多运营商出口可用性 | 各运营商网络部署并拨测 | 真实多运营商线路 | 不同线路握手/访问成功 | 待建 | `1c05b26a8` | **DEFERRED** |
-| EXT-03 | 云厂商公网防火墙行为 | 不同云安全组/防火墙行为 | 各云主机按同一脚本部署并验证端口 | 主流云厂商实例 | 端口放行/回程/规则无异常 | 待建 | `1c05b26a8` | **DEFERRED** |
-| EXT-04 | 跨地域网络性能 | 跨地域吞吐/时延 | `iperf3` 双向 + 延迟/丢包记录 | 跨地域双端主机 | 数据可追溯、无异常中断 | 待建 | `1c05b26a8` | **DEFERRED** |
-| EXT-05 | 实际公网 BBR 吞吐收益 | cubic vs bbr 公网对照 | 两端公网主机各跑 3 轮 `iperf3` + `tc qdisc` 对照 | 有瓶颈的公网链路 | 同链路同条件下对比 | 待建 | `1c05b26a8` | **DEFERRED** |
-| EXT-06 | 真实公网 Reality 连通性 | 公网双端 Reality 握手 | 公网服务端 + 公网客户端 SOCKS5 访问源站 | 公网双端 | 200 且原站命中，负向拒绝 | 待建 | `1c05b26a8` | **DEFERRED** |
+| EXT-01 | 真实公网 CA 签发与续签（含公网 DNS-01/EAB） | 公网 CA 真实签发/续期 | `idleleo xray cert issue --domain <domain> --webroot <dir>` / DNS-01 `exec|rfc2136` / `renew` | 虚拟：Ubuntu + Pebble 本地 ACME（非公网 CA） | 订单/证书链/续期成功且 reload 正常 | `ext-virtual-20261221/ext01-pebble/`（51/0） | `1c05b26a8` | **PASS（虚拟环境等价：Pebble 本地 ACME；非公网 CA）** |
+| EXT-02 | 运营商网络兼容性 | 多运营商出口可用性 | 各运营商网络部署并拨测 | 虚拟：3 组 `tc netem` 线路档案 | 不同线路握手/访问成功 | `ext-virtual-20261221/ext-virtual/`（三组档案均 200） | `1c05b26a8` | **PASS（虚拟环境等价：tc netem 三组线路）** |
+| EXT-03 | 云厂商公网防火墙行为 | 不同云安全组/防火墙行为 | 各云主机按同一脚本部署并验证端口 | 虚拟：`iptables INPUT DROP tcp/8443` | 端口放行/回程/规则无异常 | `ext-virtual-20261221/ext-virtual/`（阻断 rc=28 → 恢复 200） | `1c05b26a8` | **PASS（虚拟环境等价：iptables 阻断/恢复）** |
+| EXT-04 | 跨地域网络性能 | 跨地域吞吐/时延 | `iperf3` 双向 + 延迟/丢包记录 | 虚拟：双命名空间 + netem 25ms | 数据可追溯、无异常中断 | `ext-virtual-20261221/ext-virtual/`（iperf3 rc=0，RTT avg 25.242ms） | `1c05b26a8` | **PASS（虚拟环境等价：netem 跨站点 25ms）** |
+| EXT-05 | 实际公网 BBR 吞吐收益 | cubic vs bbr 公网对照 | 两端公网主机各跑 3 轮 `iperf3` + `tc qdisc` 对照 | 虚拟：50mbit/30ms/1% 瓶颈 | 同链路同条件下对比 | `ext-virtual-20261221/ext-virtual/`（cubic 6.66 vs bbr 5.61 Mbps） | `1c05b26a8` | **PASS（虚拟环境等价，仅测量；未显示 BBR 增益）** |
+| EXT-06 | 真实公网 Reality 连通性 | 公网双端 Reality 握手 | 公网服务端 + 公网客户端 SOCKS5 访问源站 | 虚拟：netns 双端 + 真实公网 TLS dest | 200 且原站命中，负向拒绝 | `ext-virtual-20261221/ext-virtual/`（200 token 命中；错 pubkey rc=56） | `1c05b26a8` | **PASS（虚拟环境等价）** |
+
+> 虚拟环境边界：各命名空间共享同一内核，非真实网卡、云网络或运营商策略；Reality 的 dest
+> （www.microsoft.com:443）经宿主 NAT 为真实公网 TLS，但源站是本地 HTTP；Pebble 非公网 CA；
+> EXT-05 仅为虚拟瓶颈下的对照测量，不构成公网 BBR 收益结论。真实公网复核保留为后续可选动作。
 
 ## 5. 已补齐能力（原 NI-01..04 → 已实现）
 
 | 编号 | 能力 | 实现与命令面 | 测试 / 门禁映射 | 证据 | 结果 |
 |---|---|---|---|---|---|
-| NI-01 | ACME DNS-01 | `xray cert issue|renew --challenge dns-01`；`--dns-provider exec`（`present|cleanup FQDN VALUE` 钩子）或 `rfc2136`（`--dns-nameserver/--dns-zone/--dns-tsig-*`）；通配符；`--dns-resolver/--dns-propagation-timeout/--dns-polling-interval/--dns-skip-propagation-check` | `internal/acme/dns_test.go`（校验、exec、RFC2136 TSIG 签名/错误密钥、摘要）；F12 dry-run；P1-16 Pebble 51/0 | `p1-16-pebble/`、`regression/go-test.log`、`gate/F12/` | **PASS**（公网 EXT-01 延期；无内置商业 SDK，已记录 KNOWN_LIMITATIONS） |
-| NI-02 | ACME EAB | `--eab-kid/--eab-hmac` 或 `IDLELEO_ACME_EAB_*`；lego `RegisterWithExternalAccountBinding`；CA 要求 EAB 缺失时给出可操作提示；HMAC 不进入日志/审计/干跑输出 | `internal/acme/dns_test.go`（假 ACME 服务验证 JWS/EAB HMAC、错误拒绝、账户复用）；CLI 测试；P1-16 Pebble EAB 正向/缺失/错误 | `p1-16-pebble/`、`gate/F12/`、`regression/go-test.log` | **PASS**（公网 EXT-01 延期） |
-| NI-03 | Rill 管理命令 | `rill status` 保持只读投影；新增 `verify/diagnose/timeline/mode/route-stage/auto status|confirm|revoke/fuse-ack`（转发原生 manager，写操作需 root/门禁）；`install`（pin 或 Release SHA256SUMS 校验 bundle/helper、原生 helper 解包、官方安装器、自动/显式升级、--yes）；`uninstall [--purge] --yes`（委派已安装两阶段卸载脚本） | `internal/rill/rill_test.go`、`internal/cli/rill_test.go`（转发/门禁/信任失败/helper 解包/Release 下载与篡改/升级/卸载确认/失败）；F22 扩展（9 条转发、6/非法参数/缺失/信任/卸载 no-op） | `gate/F22/`、`regression/go-test.log` | **PASS**（真实 Rill 发布资产不在本仓库，未安装真资产） |
+| NI-01 | ACME DNS-01 | `xray cert issue|renew --challenge dns-01`；`--dns-provider exec`（`present|cleanup FQDN VALUE` 钩子）或 `rfc2136`（`--dns-nameserver/--dns-zone/--dns-tsig-*`）；通配符；`--dns-resolver/--dns-propagation-timeout/--dns-polling-interval/--dns-skip-propagation-check` | `internal/acme/dns_test.go`（校验、exec、RFC2136 TSIG 签名/错误密钥、摘要）；F12 dry-run；P1-16 Pebble 51/0 | `p1-16-pebble/`、`regression/go-test.log`、`gate/F12/` | **PASS**（真实公网 EXT-01 未验证，仅虚拟等价见 §4；无内置商业 SDK，已记录 KNOWN_LIMITATIONS） |
+| NI-02 | ACME EAB | `--eab-kid/--eab-hmac` 或 `IDLELEO_ACME_EAB_*`；lego `RegisterWithExternalAccountBinding`；CA 要求 EAB 缺失时给出可操作提示；HMAC 不进入日志/审计/干跑输出 | `internal/acme/dns_test.go`（假 ACME 服务验证 JWS/EAB HMAC、错误拒绝、账户复用）；CLI 测试；P1-16 Pebble EAB 正向/缺失/错误 | `p1-16-pebble/`、`gate/F12/`、`regression/go-test.log` | **PASS**（真实公网 EXT-01 未验证，仅虚拟等价见 §4） |
+| NI-03 | Rill 管理命令 | `rill status` 保持只读投影；新增 `verify/diagnose/timeline/mode/route-stage/auto status|confirm|revoke/fuse-ack`（转发原生 manager，写操作需 root/门禁）；`install`（pin 或 Release SHA256SUMS 校验 bundle/helper、原生 helper 解包、官方安装器、自动/显式升级、--yes）；`uninstall [--purge] --yes`（委派已安装两阶段卸载脚本） | `internal/rill/rill_test.go`、`internal/cli/rill_test.go`（转发/门禁/信任失败/helper 解包/Release 下载与篡改/升级/卸载确认/失败）；F22 扩展（9 条转发、6/非法参数/缺失/信任/卸载 no-op） | `gate/F22/`、`regression/go-test.log` | **PASS**（2026-12-21 在虚拟宿主沙箱根用真实 Rill v1.0.1 资产完成安装/官方校验/升级与篡改、缺 pin 拒绝，见 `ext-virtual-20261221/rill-real/`；沙箱内 `uninstall` 需真实 Xray 运行时故 rc=8 保留诊断数据，卸载逻辑由 F22 单测覆盖） |
 | NI-04 | `stats --reset` | `stats --reset --yes [--pattern] [--json]`：先 `-reset=true` 再 `-reset=false` 复核；缺 `--yes` 退出 1 且零调用；`--watch` 互斥；`--yes` 无 `--reset` 退出 2；JSON 含 `reset:true` 与复核 `stat` | `internal/cli/stats_test.go`（确认/互斥/顺序/失败不二次查询/JSON/零副作用）；F15 扩展（真实 StatsService 清零、重复幂等、根树字节不变、Bash 契约映射） | `gate/F15/`（`reset-contract.json`）、`regression/go-test.log` | **PASS** |
 
 ## 6. 无需公网资源的自动化验收体系（能力对照）
@@ -138,9 +147,9 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | 证书续签 | F12 本地签发→更新→部署→reload/失败回滚；Pebble 续期；外部续约 DER 指纹契约 | **PASS**：`gate/F12/`、`p1-16-pebble/` |
 | DNS | F17 真实 UDP DNS 查询与策略生成；Pebble 使用本地 challtestsrv DNS（A/TXT）与自定义 resolver | **PASS**：`gate/F17/`、`p1-16-pebble/` |
 | Nginx | F04/F05/F09/F10/F12/F14 真实 `nginx -t`/stream/reload；双机 relay | **PASS**：`gate/`、`relay-two-node/` |
-| 防火墙 | F17 隔离 VM ip4/ip6 规则命令生成/应用/回滚（iptables shim，不改写真 netfilter） | **PASS（命令/回滚层）**；真实云防火墙 EXT-03 DEFERRED |
+| 防火墙 | F17 隔离 VM ip4/ip6 规则命令生成/应用/回滚（iptables shim，不改写真 netfilter） | **PASS（命令/回滚层）**；EXT-03 虚拟环境等价见 §4（非真实云防火墙） |
 | 中转节点 | 两台 QEMU 独立内核 + 受管 nginx stream + 宿主 SSH 转发；转发/中断/恢复/reload 6 步 | **PASS**：`relay-two-node/`（6/6） |
-| BBR | VM `tcp apply bbr-fq --confirm`（先验证缺模块拒绝）→ 冷重启持久化 → `tcp rollback` | **PASS**：`tcp-bbr/`（公网收益 EXT-05 DEFERRED） |
+| BBR | VM `tcp apply bbr-fq --confirm`（先验证缺模块拒绝）→ 冷重启持久化 → `tcp rollback` | **PASS**：`tcp-bbr/`（EXT-05 仅虚拟链路对照，见 §4） |
 | 网络异常 | `run_netem_impairment.sh`：lo 延迟/20% 丢包/短超时/断连/清理；relay 中断恢复 | **PASS**：`netem/`（10/10）、`relay-two-node/` |
 | systemd | QEMU Debian 13 systemd 257：F11/F14/F20/F21 + Phase 03；Ubuntu 24.04 容器真实 systemd | **PASS**：`gate/`、`phase03/`、`p1-02-ubuntu2404/` |
 | Docker | VM 内真实构建 `docker/Dockerfile` 并运行产品镜像全链路 | **PASS**：`p1-15-docker-image/`（39/0） |
@@ -157,13 +166,13 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | 原始 28 项功能门禁（保留旧映射） | 28 | **28** | 0 | 0 | 0 | 0 |
 | P0 功能正确性 | 17 | **17** | 0 | 0 | 0 | 0 |
 | P1 发布质量 | 16 | **16** | 0 | 0 | 0 | 0 |
-| P2 外部专项 | 6 | 0 | 0 | 0 | **6** | 0 |
+| P2 外部专项 | 6 | **6（虚拟环境等价）** | 0 | 0 | 0 | 0 |
 | 原 NI-01..04 能力补齐 | 4 | **4** | 0 | 0 | 0 | 0 |
 
 > `BLOCKED` / `DEFERRED` 均未计入通过数。2026-12-21 复核：P1-12 的 GitHub Actions
 > 已真实完成（PR #201 检查 31 pass / 2 按设计 skipping），P1-11 已由持钥人用生产
 > 单密钥完成签名并通过生产锚点 preflight；因此 P1 为 **16/16 PASS**。P2 外部专项
-> 仍为 DEFERRED。P1-04 明确标记为 QEMU 模拟，不等同 arm64 实机。
+> 已按授权在虚拟环境等价验证 6/6（非真实公网，见 §4）。P1-04 明确标记为 QEMU 模拟，不等同 arm64 实机。
 
 ### 7.2 正式生产发布口径
 
@@ -180,12 +189,12 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 
 | 问题 | 结论 |
 |---|---|
-| 是否可作为 RC 交付 | **是**（28/28 门禁 PASS；P0 17/17；P1 16/16 PASS；无 FAIL / BLOCKED；P2 6 项 DEFERRED 逐项登记） |
+| 是否可作为 RC 交付 | **是**（28/28 门禁 PASS；P0 17/17；P1 16/16 PASS；无 FAIL / BLOCKED；P2 6/6 虚拟环境等价 PASS，非真实公网） |
 | 是否满足正式发布前置门禁 | **是**（生产私钥签名 + 生产锚点 preflight `rc=0`；受保护 CI 发布资格已产出；main 同步修复已转绿） |
 | 是否已发 Go 正式版 | **否（按决定不发布）**（未打 tag、未发 Release、未上传桥接资产、未切换默认渠道） |
 | 是否可替代现有 Bash 稳定版 | **否**（Bash 冻结在 v3.3.6 为默认渠道；Go RC 未发布、未切换默认入口） |
-| 仍需人工执行的最小操作集 | ① 如后续决定正式发布：维护者执行 `publish-go-bridge.yml` 产出版本/Release；② 需要时在 arm64 实机复核 P1-04；③ 公网专项 EXT-01..06 的真实环境复核 |
+| 仍需人工执行的最小操作集 | ① 如后续决定正式发布：维护者执行 `publish-go-bridge.yml` 产出版本/Release；② 需要时在 arm64 实机复核 P1-04；③ 需要时做公网专项 EXT-01..06 的真实公网复核（虚拟等价已完成） |
 
-剩余风险（均已登记、未伪造）：真实公网 CA/运营商/云防火墙/跨地域性能未验证；arm64 仅 QEMU
+剩余风险（均已登记、未伪造）：真实公网 CA/运营商/云防火墙/跨地域性能未在真实公网验证（仅虚拟环境等价，见 §4）；arm64 仅 QEMU
 用户态模拟；Docker/Pebble/Ubuntu 容器运行在 QEMU TCG 嵌套 Docker 中（非宿主硬件 Docker）；
-镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；Rill 真实发布资产未在本轮安装。
+镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；Rill 真实 v1.0.1 资产已在沙箱根完成安装/校验/升级，未做系统级部署且沙箱 uninstall 未完成。

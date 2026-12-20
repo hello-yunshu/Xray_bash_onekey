@@ -1,0 +1,12 @@
+{
+  "domain": "acme.local",
+  "directoryUrl": "https://127.0.0.1:14000/dir",
+  "accountUrl": "https://127.0.0.1:14000/my-account/1105e994a62d6de9",
+  "orderUrl": "",
+  "certificateFile": "/tmp/idleleo-pebble.guAhZ9/http.crt",
+  "keyFile": "/tmp/idleleo-pebble.guAhZ9/http.key",
+  "notAfter": "2027-03-20T20:49:21Z",
+  "serial": "1cf407520b6da48",
+  "issued": true,
+  "skipped": false
+}

@@ -1,0 +1,12 @@
+{
+  "log": {"loglevel": "warning"},
+  "inbounds": [{"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"udp": false}}],
+  "outbounds": [{
+    "protocol": "vless",
+    "settings": {"vnext": [{"address": "10.77.10.1", "port": 8443,
+      "users": [{"id": "b831381d-6324-4d53-ad4f-8cda48b30811", "encryption": "none", "flow": "xtls-rprx-vision"}]}]},
+    "streamSettings": {"network": "tcp", "security": "reality",
+      "realitySettings": {"serverName": "www.microsoft.com", "fingerprint": "chrome",
+        "publicKey": "cF_3shCvPIhf_bw_vtNlM92asfuqwoAdW45OiPdaogw", "shortId": "0a1b2c3d", "spiderX": "/"}}
+  }]
+}

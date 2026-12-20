@@ -1,0 +1,14 @@
+{
+  "rill": {
+    "installed": true,
+    "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+    "configPath": "etc/rill-xray-agent/config.json",
+    "configSha256": "4e876d7415f060039b9d45a41157743375f93eb2a74a733c1434ce367e082f54",
+    "observationAgeSeconds": 0,
+    "status": "installed-unobserved",
+    "mode": "observe-only",
+    "enabled": true,
+    "warning": "no xray-observation.json yet"
+  },
+  "schemaVersion": 1
+}

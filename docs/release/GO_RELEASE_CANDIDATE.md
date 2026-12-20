@@ -2,6 +2,7 @@
 
 > 更新：2026-12-21（门禁复核：生产签名完成、CI 转绿、PR #201 转正合并；产品提交 `1c05b26a8`）。
 > 2026-12-20 第二轮收尾的记录与上一轮 `e4067146c` 的 RC 文档/证据保留在原处，历史说明见 git 历史。
+> 2026-12-21 补充：P2 外部专项 EXT-01..06 已按维护者授权以虚拟环境等价验证（非真实公网）；Rill 真实 v1.0.1 资产已在沙箱根完成安装/校验/升级，证据 `tests/go-parity/evidence/ext-virtual-20261221/`。
 
 | 项目 | 值 |
 |---|---|
@@ -9,7 +10,7 @@
 | 分支 | `work/go-hardening-parity-20261119`（PR #201，2026-12-21 转正并合并入 main） |
 | 版本字符串 | `0.2.0-phase04`（`idleleo --version`） |
 | 制品目录 | [`dist/rc-1c05b26a8/`](../../dist/rc-1c05b26a8/) |
-| 证据目录 | [`tests/go-parity/evidence/rc-final-20261220/`](../../tests/go-parity/evidence/rc-final-20261220/) |
+| 证据目录 | [`tests/go-parity/evidence/rc-final-20261220/`](../../tests/go-parity/evidence/rc-final-20261220/)；补充 [`ext-virtual-20261221/`](../../tests/go-parity/evidence/ext-virtual-20261221/) |
 | VM 验收二进制（源码同提交构建，带 VCS 戳） | `/srv/gate/bin/idleleo-final`，SHA-256 `88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c`（`vcs.modified=false`） |
 | 构建工具链 | Go `go1.27.4`，`linux/amd64`，`CGO_ENABLED=0`（本地工具链路径不写入文档） |
 
@@ -72,6 +73,8 @@ sha256sum -c SHA256SUMS
 | 生产私钥签名 `dist/rc-1c05b26a8/manifest.json` | **PASS**：生产锚点 preflight `rc=0`；篡改 `rc=1`；指纹 `de1375e3…` | `p1-11-signing/manifest.signed.production.json`、`production-signing.log` |
 | i18n 延迟加载优化（启动/内存/并发） | 机器命令启动 −62%~−71%、RSS −37%~−38%、并行 2.18×~3.62× | `optimization/startup-memory.json` |
 | CI（push + PR #201，2026-12-21 复核） | **PASS**：PR #201 检查 31 pass / 2 按设计 skipping；Go 相关 8 个工作流全部 success；main `Sync Rill Canonical` success | PR #201、`KNOWN_LIMITATIONS.md` §10 |
+| P2 外部专项 EXT-01..06（虚拟环境等价，非真实公网） | **6/6 PASS**：Pebble 51/0、虚拟外网 10/0（Reality/线路/profile/防火墙/iperf3/BBR 对照） | `ext-virtual-20261221/` |
+| Rill 真实 v1.0.1 资产（沙箱根） | 安装/官方校验/升级/篡改与缺 pin 拒绝 PASS；沙箱 uninstall rc=8 | `ext-virtual-20261221/rill-real/` |
 
 本轮补齐能力（原 NI-01..04）：**DNS-01、EAB、Rill 管理命令、`stats --reset`** 均已实现并
 通过 Go 单测/F12/F15/F22/P1-16 覆盖，详见 [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 第 5 节。
@@ -86,12 +89,13 @@ sha256sum -c SHA256SUMS
    `production-signing.log`）。
 2. PR #201 已转正并通过受保护 CI 检查（31 pass / 2 按设计 skipping），合并入 `main`；
    `main` 的 `Sync Rill Canonical` 已恢复 success。
+3. P2 外部专项已按授权以虚拟环境等价验证（EXT-01..06 6/6，非真实公网）；Rill 真实 v1.0.1 资产已在沙箱根完成安装/校验/升级（`ext-virtual-20261221/`）。
 
 未执行（按决定不发 Go 正式版）：
 
-3. 未打 tag、未发 Release、未执行 `publish-go-bridge.yml`、未上传桥接资产、未切换默认渠道；
+4. 未打 tag、未发 Release、未执行 `publish-go-bridge.yml`、未上传桥接资产、未切换默认渠道；
    Bash 仍冻结在 `v3.3.6` 为默认安装/更新渠道。
-4. 如后续决定正式发布：由维护者确认 tag/Release 命名空间后执行 `publish-go-bridge.yml`；
-   需要时在真实 arm64 设备复核 P1-04，并完成公网专项 EXT-01..06。
+5. 如后续决定正式发布：由维护者确认 tag/Release 命名空间后执行 `publish-go-bridge.yml`；
+   需要时在真实 arm64 设备复核 P1-04；公网专项 EXT-01..06 已完成虚拟环境等价验证，真实公网复核按需执行。
 
 当前状态：**可作为 RC 交付、正式发布前置门禁已满足，但 Go 正式版未发布，不替代 Bash v3.3.6 稳定版。**
