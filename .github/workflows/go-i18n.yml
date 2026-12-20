@@ -114,7 +114,7 @@ jobs:
           key: go-i18n-${{ runner.os }}-${{ steps.cache-key.outputs.hash }}-${{ github.run_id }}
       - name: Validate candidate translations
         run: python i18n/tools/translate_go.py --check
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: go-i18n-review-candidate
           path: |
