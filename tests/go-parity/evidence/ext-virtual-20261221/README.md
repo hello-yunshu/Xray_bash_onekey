@@ -59,6 +59,6 @@
 
 ## 脱敏与清理
 
-- 本目录不含私钥或口令；`webroot-http.log` 中 `::ffff:127.0.0.1` 已归一化为 `127.0.0.1`，
+- 本目录不含私钥或口令；`webroot-http.log` 中 IPv4-mapped 回环地址已归一化为 `127.0.0.1`，
   `check_evidence_hygiene.py` 扫描 0 命中。
 - 测试主机上的临时安装树、篡改包未入库。
