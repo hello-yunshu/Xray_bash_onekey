@@ -1,0 +1,13 @@
+{
+  "domain": "*.acme.local",
+  "directoryUrl": "https://127.0.0.1:14000/dir",
+  "accountUrl": "https://127.0.0.1:14000/my-account/21ca2c1b1ac97d1d",
+  "orderUrl": "",
+  "certificateFile": "/tmp/idleleo-pebble.sIy0Rx/dns.crt",
+  "keyFile": "/tmp/idleleo-pebble.sIy0Rx/dns.key",
+  "notAfter": "2027-03-19T20:26:14Z",
+  "serial": "757c12c7e883f4c",
+  "issued": true,
+  "skipped": false,
+  "reloaded": true
+}

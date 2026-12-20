@@ -1,0 +1,10 @@
+{
+  "bashRepo": "",
+  "elapsedSeconds": 64.5,
+  "failed": 4,
+  "fixture": "F01",
+  "goBin": "/home/qa/idleleo-dev",
+  "goBinSha256": "7780577fdf5e47ee6bcf675d2a07000e5aede085483d2f66e81db7dbb3b0a823",
+  "hostMachine": "x86_64",
+  "passed": 19
+}

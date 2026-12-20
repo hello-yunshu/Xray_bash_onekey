@@ -1,0 +1,85 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+kernel=6.12.122+deb13-cloud-amd64
+available=reno cubic bbr
+sysctl cc=bbr qdisc=fq
+conf:
+# Managed by Xray_bash_onekey (Go): idleleo tcp
+# Profile: bbr-fq
+# Rollback: idleleo tcp rollback
+# Do not edit; use the idleleo CLI so rollback stays accurate.
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+status:
+{
+  "supported": true,
+  "goos": "linux",
+  "kernelRelease": "6.12.122+deb13-cloud-amd64",
+  "availableCongestion": [
+    "reno",
+    "cubic",
+    "bbr"
+  ],
+  "current": {
+    "net.core.default_qdisc": "fq",
+    "net.ipv4.tcp_congestion_control": "bbr"
+  },
+  "managedFile": {
+    "path": "/etc/sysctl.d/90-idleleo-tcp.conf",
+    "exists": true,
+    "owned": true,
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "sha256": "5ce4959f226928fcfe0d04055e09354a7a8dc1054140feee9507c2a5788f7183",
+    "values": {
+      "net.core.default_qdisc": "fq",
+      "net.ipv4.tcp_congestion_control": "bbr"
+    }
+  },
+  "statePath": "/var/lib/idleleo/tcp/state.json",
+  "state": {
+    "version": 1,
+    "profile": "bbr-fq",
+    "filePath": "/etc/sysctl.d/90-idleleo-tcp.conf",
+    "statePath": "/var/lib/idleleo/tcp/state.json",
+    "fileExisted": false,
+    "fileMode": 0,
+    "fileUid": 0,
+    "fileGid": 0,
+    "targetHash": "5ce4959f226928fcfe0d04055e09354a7a8dc1054140feee9507c2a5788f7183",
+    "appliedHash": "5ce4959f226928fcfe0d04055e09354a7a8dc1054140feee9507c2a5788f7183",
+    "oldValues": {
+      "net.core.default_qdisc": "fq_codel",
+      "net.ipv4.tcp_congestion_control": "cubic"
+    },
+    "newValues": {
+      "net.core.default_qdisc": "fq",
+      "net.ipv4.tcp_congestion_control": "bbr"
+    },
+    "appliedKeys": [
+      "net.core.default_qdisc",
+      "net.ipv4.tcp_congestion_control"
+    ],
+    "pending": false,
+    "createdAtUtc": "2026-12-19T18:25:02Z"
+  },
+  "sources": [
+    {
+      "path": "/etc/sysctl.d/90-idleleo-tcp.conf",
+      "name": "90-idleleo-tcp.conf",
+      "ours": true,
+      "values": {
+        "net.core.default_qdisc": "fq",
+        "net.ipv4.tcp_congestion_control": "bbr"
+      },
+      "priority": 0
+    }
+  ],
+  "effective": {
+    "net.core.default_qdisc": "fq",
+    "net.ipv4.tcp_congestion_control": "bbr"
+  },
+  "conflicts": [],
+  "warnings": []
+}

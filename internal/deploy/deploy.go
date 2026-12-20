@@ -21,6 +21,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/container"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
@@ -858,6 +859,14 @@ func streamModule(ctx context.Context, bin string) string {
 	return ""
 }
 
+// Seams for the systemd-free product container path used by Uninstall.
+var (
+	uninstallDirectContainer = func(root string) bool {
+		return root == "/" && container.DetectMode(root) == container.ModeDirect
+	}
+	uninstallContainerDown = container.Down
+)
+
 // Uninstall stops and removes the Go-managed resources. Config is kept unless
 // purge is requested, so a reinstall can preserve user customisations.
 func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error) {
@@ -877,15 +886,32 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		return UninstallReport{}, err
 	}
 	rep := UninstallReport{Warnings: []string{}}
-	// Preflight the managed front before removing anything. If Nginx cannot be
-	// stopped, abort here: deleting Xray first would leave the host with Xray
-	// gone while Nginx keeps serving.
-	if err := preflightManagedStop(ctx, paths.Root); err != nil {
+	// In the systemd-free product container the services are owned by the Go
+	// container runtime (pid files under /run/idleleo), not systemd. Stop those
+	// direct processes through container.Down; otherwise the unit path lookup
+	// below would call a non-systemd systemctl shim and leave Xray listening
+	// after its config and binary were removed.
+	directRoot := uninstallDirectContainer(paths.Root)
+	if directRoot {
+		down, downErr := uninstallContainerDown(ctx, container.Spec{
+			Root:                 paths.Root,
+			AllowContainerWrites: spec.AllowContainerWrites,
+		})
+		if downErr != nil {
+			rep.Warnings = append(rep.Warnings, "container service stop failed: "+downErr.Error())
+		} else if len(down.Stopped) > 0 {
+			rep.ServiceStopped = true
+		}
+		rep.Warnings = append(rep.Warnings, down.Warnings...)
+	} else if err := preflightManagedStop(ctx, paths.Root); err != nil {
+		// Preflight the managed front before removing anything. If Nginx cannot
+		// be stopped, abort here: deleting Xray first would leave the host with
+		// Xray gone while Nginx keeps serving.
 		return rep, err
 	}
 	unitPath, _ := paths.Join(unitRel, false)
 	if _, statErr := os.Stat(unitPath); statErr == nil {
-		if paths.Root == "/" {
+		if paths.Root == "/" && !directRoot {
 			if err := service(ctx, "stop", "xray"); err == nil {
 				rep.ServiceStopped = true
 			} else {
@@ -920,8 +946,9 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 	// is removed by default so a reinstall starts clean; --keep-nginx-conf
 	// opts out.
 	ngRep, ngErr := nginx.Uninstall(ctx, nginx.UninstallSpec{
-		Root:     paths.Root,
-		KeepConf: spec.KeepNginxConf && !spec.Purge,
+		Root:      paths.Root,
+		KeepConf:  spec.KeepNginxConf && !spec.Purge,
+		NoService: directRoot,
 	})
 	if ngErr != nil {
 		rep.Warnings = append(rep.Warnings, ngErr.Error())

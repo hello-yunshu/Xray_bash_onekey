@@ -1,0 +1,18 @@
+{
+  "removed": [
+    "etc/systemd/system/xray.service",
+    "usr/local/bin/xray",
+    "etc/idleleo/v1/metadata.json",
+    "etc/systemd/system/nginx.service",
+    "usr/local/nginx",
+    "etc/idleleo/conf/nginx",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/conf/nginx"
+  ],
+  "serviceStopped": true,
+  "serviceDisabled": false,
+  "configPreserved": false,
+  "warnings": [
+    "purge removal was incomplete; verify retained configuration/log directories before considering uninstall complete"
+  ]
+}

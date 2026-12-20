@@ -1,0 +1,5 @@
+time=2026-12-19T20:26:05.471Z level=INFO msg="Obtaining bundled SAN certificate." domains=acme.local
+time=2026-12-19T20:26:05.554Z level=INFO msg="Use solver." domain=acme.local type=http-01
+time=2026-12-19T20:26:05.554Z level=INFO msg="http01: Trying to solve HTTP-01." domain=acme.local
+time=2026-12-19T20:26:05.564Z level=INFO msg="Deactivating authorization." url=https://127.0.0.1:14000/authZ/AaiCjHHf19MR5mUbuWRw_xu7qN0_oHwlBHq45klFHfw
+操作失败：resolver: one or more domains had a problem: [acme.local: http01: error presenting token (acme.local): mkdir /tmp/idleleo-pebble.sIy0Rx/webroot-file: not a directory]

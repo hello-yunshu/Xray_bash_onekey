@@ -1,0 +1,23 @@
+{
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "configSha256": "a1c6b3e79da5ff283270e65d3f0711b99c25be1649c65993470cfcc734249213",
+  "freedomAllowRule": "added",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "mode": "reality",
+  "nginxManaged": false,
+  "nginxVerified": false,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "preservedConfig": false,
+  "serviceActive": "active",
+  "serviceEnabled": "enabled",
+  "tls": "Reality",
+  "transport": "raw",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "validatorExit": 0,
+  "warnings": []
+}

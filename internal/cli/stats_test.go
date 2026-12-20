@@ -81,6 +81,135 @@ func TestStatsListen(t *testing.T) {
 	}
 }
 
+func TestStatsResetRequiresConfirmationAndRejectsWatch(t *testing.T) {
+	root := t.TempDir()
+	confDir := filepath.Join(root, "etc", "idleleo", "conf", "xray")
+	if err := os.MkdirAll(confDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(confDir, "config.json"), []byte(`{"api":{"listen":"127.0.0.1:10085"}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	previous := statsQuery
+	t.Cleanup(func() { statsQuery = previous })
+	calls := 0
+	statsQuery = func(context.Context, host.ExecSpec) (host.ExecResult, error) {
+		calls++
+		return host.ExecResult{Stdout: `{"stat":[]}`}, nil
+	}
+
+	var out, errOut bytes.Buffer
+	rc := Run(context.Background(), []string{"--root", root, "--lang", "en", "stats", "--reset"}, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if rc != 1 {
+		t.Fatalf("reset without --yes rc=%d stderr=%s want 1", rc, errOut.String())
+	}
+	if calls != 0 {
+		t.Fatalf("reset without --yes issued %d stats query calls, want 0", calls)
+	}
+	if !strings.Contains(errOut.String(), "--yes") {
+		t.Fatalf("confirmation message does not explain --yes: %q", errOut.String())
+	}
+
+	for _, args := range [][]string{
+		{"stats", "--reset", "--watch"},
+		{"stats", "--yes"},
+		{"stats", "--reset", "--yes", "--watch"},
+	} {
+		out.Reset()
+		errOut.Reset()
+		rc = Run(context.Background(), append([]string{"--root", root, "--lang", "en"}, args...), Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+		if rc != 2 {
+			t.Fatalf("%v rc=%d stderr=%s want 2", args, rc, errOut.String())
+		}
+	}
+	if calls != 0 {
+		t.Fatalf("invalid reset invocations issued %d stats query calls, want 0", calls)
+	}
+}
+
+func TestStatsResetQueriesResetThenReportsPostResetCounters(t *testing.T) {
+	root := t.TempDir()
+	confDir := filepath.Join(root, "etc", "idleleo", "conf", "xray")
+	if err := os.MkdirAll(confDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(confDir, "config.json"), []byte(`{"api":{"listen":"127.0.0.1:10085"}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	previous := statsQuery
+	t.Cleanup(func() { statsQuery = previous })
+	var calls [][]string
+	statsQuery = func(_ context.Context, spec host.ExecSpec) (host.ExecResult, error) {
+		calls = append(calls, append([]string{}, spec.Args...))
+		if strings.Contains(strings.Join(spec.Args, " "), "-reset=true") {
+			return host.ExecResult{Stdout: `{"stat":[{"name":"inbound>>>vless>>>traffic>>>uplink","value":4096}]}`}, nil
+		}
+		return host.ExecResult{Stdout: `{"stat":[{"name":"inbound>>>vless>>>traffic>>>uplink"}]}`}, nil
+	}
+
+	var out, errOut bytes.Buffer
+	rc := Run(context.Background(), []string{"--root", root, "--lang", "en", "stats", "--reset", "--yes"}, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if rc != 0 {
+		t.Fatalf("rc=%d stderr=%s", rc, errOut.String())
+	}
+	if len(calls) != 2 {
+		t.Fatalf("stats reset made %d calls, want 2: %v", len(calls), calls)
+	}
+	if !strings.Contains(strings.Join(calls[0], " "), "-reset=true") || !strings.Contains(strings.Join(calls[1], " "), "-reset=false") {
+		t.Fatalf("unexpected stats query order: %v", calls)
+	}
+	if !strings.Contains(out.String(), "reset=true") || !strings.Contains(out.String(), "inbound>>>vless>>>traffic>>>uplink=0") {
+		t.Fatalf("reset output missing marker or post-reset counter: %q", out.String())
+	}
+
+	out.Reset()
+	errOut.Reset()
+	calls = nil
+	rc = Run(context.Background(), []string{"--root", root, "--lang", "en", "stats", "--reset", "--yes", "--json", "--pattern", "inbound>>>vless"}, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if rc != 0 {
+		t.Fatalf("json rc=%d stderr=%s", rc, errOut.String())
+	}
+	if len(calls) != 2 || !strings.Contains(strings.Join(calls[0], " "), "inbound>>>vless") {
+		t.Fatalf("unexpected reset json calls: %v", calls)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(out.Bytes(), &got); err != nil {
+		t.Fatalf("reset JSON is not valid: %v\n%s", err, out.String())
+	}
+	if got["reset"] != true {
+		t.Fatalf("reset JSON reset = %v, want true", got["reset"])
+	}
+	if _, ok := got["stat"]; !ok {
+		t.Fatalf("reset JSON missing stat array: %s", out.String())
+	}
+}
+
+func TestStatsResetFailsWithoutSecondQueryWhenResetFails(t *testing.T) {
+	root := t.TempDir()
+	confDir := filepath.Join(root, "etc", "idleleo", "conf", "xray")
+	if err := os.MkdirAll(confDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(confDir, "config.json"), []byte(`{"api":{"listen":"127.0.0.1:10085"}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	previous := statsQuery
+	t.Cleanup(func() { statsQuery = previous })
+	calls := 0
+	statsQuery = func(context.Context, host.ExecSpec) (host.ExecResult, error) {
+		calls++
+		return host.ExecResult{ExitCode: 1, Stderr: "api unreachable"}, nil
+	}
+	var out, errOut bytes.Buffer
+	rc := Run(context.Background(), []string{"--root", root, "--lang", "en", "stats", "--reset", "--yes"}, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if rc != 8 {
+		t.Fatalf("rc=%d stderr=%s want 8", rc, errOut.String())
+	}
+	if calls != 1 {
+		t.Fatalf("failed reset issued %d calls, want 1", calls)
+	}
+}
+
 func TestCounterValue(t *testing.T) {
 	tests := []struct {
 		name  string

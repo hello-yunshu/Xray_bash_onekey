@@ -1,0 +1,13 @@
+{
+  "architecture": "amd64",
+  "cmd": [
+    "idleleo"
+  ],
+  "created": "2026-12-19T20:04:31.882086727Z",
+  "entrypoint": [
+    "/docker-entrypoint.sh"
+  ],
+  "id": "sha256:bf8cf4802894744db77301e14e605b076e930a999b041fb0f010bd57df42ab3b",
+  "os": "linux",
+  "size": 379158623
+}

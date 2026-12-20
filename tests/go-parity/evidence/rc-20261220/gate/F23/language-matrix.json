@@ -1,0 +1,159 @@
+{
+  "completeCatalogs": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "enHelpSha256": "c646c1a9a7fe5792c689a30045cda1b68b0d1fc41e5b542add2f5fcb3b3a141f",
+  "enVersion": "idleleo 0.2.0-phase04 (Go)\n",
+  "fallbackLanguages": [],
+  "invalidLanguages": {
+    "ZH": {
+      "rc": 2,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    },
+    "de": {
+      "rc": 2,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    },
+    "zh_CN": {
+      "rc": 2,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    }
+  },
+  "languages": {
+    "en": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": true,
+        "stdoutSha256": "c646c1a9a7fe5792c689a30045cda1b68b0d1fc41e5b542add2f5fcb3b3a141f"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.2.0-phase04 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "fa": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "f44f13cafb6762faad1b4262e02e030b5239a474e22643ea9df7a1b59570240b"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.2.0-phase04 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "fr": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "1ea79f4440e91e713755974fc6150abc279bd7120f29c55a8cd4fcd3d8e788f3"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.2.0-phase04 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "ko": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "c146760661bd8ae2b77da5c53c3d4f42e492be7ffb09d513563e29e6c7605b59"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.2.0-phase04 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "ru": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "4d8591eca1b8d9f2147f20b37ec55940f19be4d8ad63bc7da9f1e295feb3e5b3"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.2.0-phase04 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "zh": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "102e5711635e6e16277c792fad7325cb785b10429a58499b435cdb187a630d95"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.2.0-phase04\uff08Go\uff09\n",
+        "stdoutEqualsEn": false
+      }
+    }
+  },
+  "preValidation": {
+    "deHelp": {
+      "rc": 0,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    },
+    "deVersion": {
+      "rc": 0,
+      "stderr": "",
+      "stdout": "idleleo 0.2.0-phase04 (Go)\n"
+    },
+    "frVersion": {
+      "rc": 0,
+      "stderr": "",
+      "stdoutEqualsEnVersion": true
+    }
+  },
+  "supportedLanguages": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ]
+}

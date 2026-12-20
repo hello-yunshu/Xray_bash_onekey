@@ -8,6 +8,7 @@ import (
 	"crypto/tls"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -102,7 +103,22 @@ func newLegoClient(ctx context.Context, cfg Config) (*lego.Client, string, error
 		return nil, "", err
 	}
 	if user.reg == nil {
-		account, err := client.Registration.Register(ctx, registration.RegisterOptions{TermsOfServiceAgreed: true})
+		var account *legoacme.ExtendedAccount
+		if cfg.EABKid != "" || cfg.EABHMAC != "" {
+			if err := validateEAB(cfg); err != nil {
+				return nil, "", err
+			}
+			account, err = client.Registration.RegisterWithExternalAccountBinding(ctx, registration.RegisterEABOptions{
+				TermsOfServiceAgreed: true,
+				Kid:                  cfg.EABKid,
+				HmacEncoded:          cfg.EABHMAC,
+			})
+		} else {
+			account, err = client.Registration.Register(ctx, registration.RegisterOptions{TermsOfServiceAgreed: true})
+			if err != nil && isExternalAccountRequired(err) {
+				err = fmt.Errorf("%w (this CA requires external account binding; pass --eab-kid and --eab-hmac or set IDLELEO_ACME_EAB_KID/IDLELEO_ACME_EAB_HMAC)", err)
+			}
+		}
 		if err != nil {
 			return nil, "", err
 		}
@@ -114,10 +130,26 @@ func newLegoClient(ctx context.Context, cfg Config) (*lego.Client, string, error
 			return nil, "", err
 		}
 	}
-	if err := client.Challenge.SetHTTP01Provider(&webrootProvider{root: cfg.Webroot}); err != nil {
-		return nil, "", err
+	switch cfg.challengeType() {
+	case DNS01Challenge:
+		provider, err := newDNSProvider(cfg)
+		if err != nil {
+			return nil, "", err
+		}
+		if err := client.Challenge.SetDNS01Provider(provider, dnsChallengeOptions(cfg)...); err != nil {
+			return nil, "", err
+		}
+	default:
+		if err := client.Challenge.SetHTTP01Provider(&webrootProvider{root: cfg.Webroot}); err != nil {
+			return nil, "", err
+		}
 	}
 	return client, user.reg.Location, nil
+}
+
+func isExternalAccountRequired(err error) bool {
+	var problem *legoacme.ProblemDetails
+	return errors.As(err, &problem) && problem.Type == legoacme.ExternalAccountRequiredErrorType
 }
 
 // obtainWithLego runs the ACME order through lego and returns the issued chain

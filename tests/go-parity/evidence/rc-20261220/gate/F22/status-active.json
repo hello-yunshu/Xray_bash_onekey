@@ -1,0 +1,12 @@
+{
+  "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+  "configPath": "etc/rill-xray-agent/config.json",
+  "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+  "enabled": true,
+  "installed": true,
+  "mode": "normal",
+  "observationAgeSeconds": 30,
+  "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+  "observationSha256": "2eab4ca914930e791e53bb15d17266eb5f9a2f9f2a22dd59a2946029de2905d1",
+  "status": "active"
+}

@@ -162,6 +162,25 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         with self.assertRaises(TranslationError):
             translate_go.validate_translation("Xray", "Xray\u202e", "fr")
 
+    def test_cert_help_translations_preserve_all_tsig_protected_flags(self):
+        catalog = translate_go.load_catalog(translate_go.CATALOG)
+        entry = catalog["messages"]["cli.help.cert"]
+        source = entry["source"]
+        expected = [
+            "--dns-tsig-key",
+            "--dns-tsig-secret",
+            "--dns-tsig-algorithm",
+        ]
+        for lang in translate_go.LANGUAGES:
+            translated = entry["translations"][lang]
+            with self.subTest(lang=lang):
+                self.assertEqual(
+                    translate_go.protected_tokens(source),
+                    translate_go.protected_tokens(translated),
+                )
+                for flag in expected:
+                    self.assertIn(flag, translated)
+
     def test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked(self):
         source = "corrupt state: %s\n"
         translated = translate_go.preserve_boundary_newlines(source, "配置损坏：%s")

@@ -1,0 +1,35 @@
+# Production-key manifest signing run (2026-12-21, local machine, single-key policy)
+# Private key location is NOT recorded here; the key never left the operator machine.
+signer tool: scripts/sign_json_ed25519.sh (Ed25519, openssl pkeyutl -sign -rawin)
+canonical form: jq -cS 'del(.signature)' with no trailing newline
+
+production public key fingerprint (DER SHA-256):
+de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524
+anchor in internal/release/signature.go: MATCH
+same key fingerprint as install.sh metadata anchor (single Ed25519 key policy): YES
+
+$ sha256sum -c dist/rc-1c05b26a8/SHA256SUMS
+idleleo-linux-amd64: OK
+idleleo-linux-arm64: OK
+idleleo-recover-linux-amd64: OK
+idleleo-recover-linux-arm64: OK
+
+$ preflight_manifest_signature.sh manifest.unsigned.json internal/release/signature.go
+preflight: manifest has no signature                         (rc=1, expected)
+
+$ sign_json_ed25519.sh manifest.unsigned.json <production-key> signature
+(emits manifest with "signature": "ed25519:..."; 64-byte Ed25519 signature)
+
+$ openssl pkeyutl -verify -pubin -inkey production-pub.pem -rawin ...
+Signature Verified Successfully
+
+$ preflight_manifest_signature.sh manifest.signed.json internal/release/signature.go
+preflight: manifest carries a valid ed25519 signature        (rc=0)
+
+$ jq '.assets["linux-amd64"].size += 1' -> preflight (negative control)
+preflight: manifest signature does not verify against the signature.go trust anchor   (rc=1, expected)
+
+signed manifest sha256 (dist/rc-1c05b26a8/manifest.json):
+ea4ea78d91bdabe8a91f45cb1b8f7076d30ddd7ee774cd0395d0f270885a02cc
+signature:
+ed25519:67I9XxWlhuRWJTAb2jLf0dfsZbhWHaUer1y8XPx1CuGIzQgvsLPGCvZncVat28J/2xw5d8eFkrjeZf9BYv6eDw==

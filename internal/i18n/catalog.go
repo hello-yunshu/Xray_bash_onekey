@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"sync"
+	"sync/atomic"
 	"unicode/utf8"
 )
 
@@ -30,27 +32,39 @@ var languages = []string{"zh", "en", "fr", "fa", "ru", "ko"}
 var canonical catalogDocument
 var builtIn map[string]map[string]string
 
-func init() {
-	if !utf8.Valid(catalogJSON) {
-		panic("embedded i18n catalog is not valid UTF-8")
-	}
-	if err := json.Unmarshal(catalogJSON, &canonical); err != nil {
-		panic(fmt.Sprintf("decode embedded i18n catalog: %v", err))
-	}
-	builtIn = make(map[string]map[string]string, len(languages))
-	for _, lang := range languages {
-		builtIn[lang] = make(map[string]string, len(canonical.Messages))
-	}
-	for key, message := range canonical.Messages {
+// The embedded catalog is ~1.4 MB of JSON. Parsing it eagerly cost ~12 ms and
+// ~2.3 MB of allocations on every invocation, including machine-readable
+// commands that never print a localized string. Load it on first use instead.
+var (
+	loadOnce sync.Once
+	loaded   atomic.Bool
+)
+
+func ensureCatalog() {
+	loadOnce.Do(func() {
+		if !utf8.Valid(catalogJSON) {
+			panic("embedded i18n catalog is not valid UTF-8")
+		}
+		if err := json.Unmarshal(catalogJSON, &canonical); err != nil {
+			panic(fmt.Sprintf("decode embedded i18n catalog: %v", err))
+		}
+		builtIn = make(map[string]map[string]string, len(languages))
 		for _, lang := range languages {
-			if value, ok := message.Translations[lang]; ok {
-				builtIn[lang][key] = value
+			builtIn[lang] = make(map[string]string, len(canonical.Messages))
+		}
+		for key, message := range canonical.Messages {
+			for _, lang := range languages {
+				if value, ok := message.Translations[lang]; ok {
+					builtIn[lang][key] = value
+				}
 			}
 		}
-	}
+		loaded.Store(true)
+	})
 }
 
 func catalog(lang string) map[string]string {
+	ensureCatalog()
 	if messages := builtIn[lang]; messages != nil {
 		return messages
 	}
@@ -59,6 +73,7 @@ func catalog(lang string) map[string]string {
 
 // MessageKeys returns a stable, sorted view used by offline catalog checks.
 func MessageKeys() []string {
+	ensureCatalog()
 	keys := make([]string, 0, len(canonical.Messages))
 	for key := range canonical.Messages {
 		keys = append(keys, key)

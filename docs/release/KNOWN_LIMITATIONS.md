@@ -1,165 +1,178 @@
-# Phase 04 — 显式降级与已知限制
+# Go 管理器 RC — 已知限制、未实现能力与外部专项
 
-> 原则：做不到的写清楚“是什么、为什么、对产品意味着什么、解锁条件是什么”，
-> 不把容器证据写成真实 VPS 证据。以下每一项都**没有**被本轮绕过或伪造。
+> 更新：2026-12-20（第二轮 RC 收尾），产品提交
+> `1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`），
+> 证据根 `tests/go-parity/evidence/rc-final-20261220/`。上一轮 `e4067146c` 的证据保留在
+> `tests/go-parity/evidence/rc-20261220/`。
+>
+> 原则：做不到的写清楚“是什么、为什么、影响、解锁条件”，不把隔离 VM / 本地 CA /
+> 模拟网络写成真实公网结果。统一门禁编号、证据路径与状态见
+> [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md)；[gate-inventory.md](gate-inventory.md)
+> 保留 2026-12-18 的历史清点与 F01/F20 修复记录。
 
-## 1. 证据等级
+## 1. 本轮证据等级与环境边界
 
 | 项 | 事实 |
 |---|---|
-| 全部验收环境 | 固定 digest 容器（`CONTAINER_VERIFIED`） |
-| 真实 VPS | **未使用、未修改** |
-| 真实 ACME（公网 CA） | **不纳入本轮**（无公网域名/CA）；本地 CA（Pebble）已验证，见第 3 节 |
-| 结论措辞 | 任何文档不得写“真实 VPS 已验证” |
+| 主验收环境 | QEMU TCG 虚拟机：Debian 13 (trixie)、systemd 257、root、4 vCPU、xray 26.10.31、nginx 1.26.3、fail2ban 1.1.0 |
+| 第二环境 | QEMU TCG 虚拟机 node-a：Debian 13、systemd、root；用于双机 relay 的 origin、netem 与 BBR apply/reboot/rollback |
+| 宿主 | Debian 13 宿主（无 systemd、无 sshd、PID1=tini、fail2ban 1.1.0）：静态/竞态/L0 与无 sshd 回归 |
+| 嵌套 Docker 环境 | 本任务宿主无 `CAP_SYS_ADMIN`（无法运行 docker daemon）；Docker daemon 运行在 QEMU Debian 13 VM 内（TCG，无桥接 iptables，容器使用 `--network host`）。Ubuntu 24.04、Pebble、产品镜像均在该环境真实执行；镜像拉取经可达镜像源，受限网络构建 Xray 安装器时临时传入 `-p` 代理（不改仓库 `docker/Dockerfile`） |
+| 真实 VPS / 公网 | **未使用**；真实公网 CA、运营商网络、云厂商公网防火墙、跨地域性能、公网 BBR 收益、公网 Reality 连通性全部登记为 P2 `DEFERRED` |
+| 虚拟化差异 | QEMU TCG 比物理机慢；网络是 slirp NAT 或宿主回环隧道；不代表真实网卡/云网络 |
 
-**用户影响**：容器级结果可以证明代码路径与 systemd/HTTP/文件系统行为，但**不能**
-证明特定发行版内核、云厂商镜像、真实 DNS/防火墙、宿主重启后的行为。
+## 2. 外部专项验证（P2，允许延期）
 
-**解锁条件**：在隔离测试 VPS 上按 `04_验收发布与回退.md` 第 2 节矩阵重跑同一 E2E，
-并保存命令、时间戳、commit 与原始日志。
+以下项目**没有**为了 RC 收尾而伪造，全部在 RC_ACCEPTANCE 中登记为 `DEFERRED`：
 
-## 2. 自动更新通道
+| 编号 | 项目 | 缺什么 | 解锁条件 |
+|---|---|---|---|
+| EXT-01 | 真实公网 CA 签发与续签 | 可解析域名 + 可达 ACME 目录 | 在隔离 VPS 上 `idleleo xray cert issue/renew`，保存订单、证书链与到期时间 |
+| EXT-02 | 真实运营商网络兼容性 | 多运营商网络 | 不同运营商出口下复跑部署与连接测试 |
+| EXT-03 | 不同云厂商公网防火墙行为 | 云厂商安全组/防火墙 | 在各云主机验证端口放行、NAT 与回程 |
+| EXT-04 | 跨地域网络性能 | 跨地域双端主机 | `iperf3` 双向 + 真实 RTT/丢包记录 |
+| EXT-05 | 实际公网 BBR 吞吐收益 | 两端公网主机 + 真实瓶颈链路 | cubic/bbr 各 3 轮对照，不能用回环结果代替 |
+| EXT-06 | 真实公网 Reality 连通性 | 公网客户端/服务端 | 公网双端真实握手与 HTTP 回源；本地等价证据见 F01 |
 
-| 项 | 内容 |
-|---|---|
-| 是什么 | Go 自更新通道已实现，但**必须显式配置** manifest URL 才会运行 |
-| 为什么 | 本轮没有发布 Go Release，也没有官方 manifest URL；不猜测来源是安全要求 |
-| 产品影响 | 未配置时 Go 管理器自身不会自动升级（每轮记录 `degraded`）；但迁移**不会删除**旧的 `auto_update.sh` cron，Xray/Nginx 的自动更新仍由旧脚本继续执行，直到 Go 有等价执行器后再交接。证书同理，`ssl_update.sh` cron 保留 |
-| 解锁条件 | 28 项门禁全绿 + 受保护 CI 出包 + 正式发布 manifest + 固定 URL/SHA 校验 |
+**DNS-01、EAB 已实现并通过本地 Pebble 真实 ACME 协议验证**（P1-16，`ACME_LOCAL_PEBBLE`，
+51/0）；它们不再是 `NOT_IMPLEMENTED`。但**真实公网 CA、真实域名与公网 DNS 传播**仍属
+外部专项 EXT-01（`DEFERRED`），不能用 Pebble 结果冒充公网验收。
+DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任意 DNS/API）与 `rfc2136`
+（动态更新，支持 TSIG）；未内置 Cloudflare/AliDNS 等商业 API SDK；不自动跟随
+`_acme-challenge` 的 CNAME 委托（可由钩子自行处理）。
 
-已实现的安全边界（不是降级）：错误 SHA、截断下载、非 ELF、降级、磁盘满、健康检查失败
-都保留旧二进制；恢复失败输出 `RECOVERY_REQUIRED`（exit 10）。
+## 3. 自动更新与发布通道
 
-## 3. 证书：ACME / 外部续约契约
+- Go 自更新通道（`idleleo update status|check|apply|configure`）已实现，但**必须显式配置**
+  manifest URL；未配置时每轮 job 记录 `degraded`，不会猜测地址。
+- Go RC `0.2.0-phase04` **未发布**：未打 tag、未发 Release、未上传 bridge 清单、未切换默认
+  安装渠道。Bash `v3.3.6` 仍是默认安装/更新渠道；`publish-shell-version.yml` 的 push 触发器
+  已在 main 恢复（#199 只改工作流文件，未触发 Release、未打新 tag）。
+- `publish-go-bridge.yml` 仍为 `workflow_dispatch`，且受 `check_release_gate.py` 约束；
+  正式发布前还需生产私钥签名与受保护 CI 结论。
+- 错误 SHA、截断下载、非 ELF、降级、磁盘满、健康检查失败都会保留旧二进制；恢复失败输出
+  `RECOVERY_REQUIRED`（exit 10）。
 
-| 项 | 内容 |
-|---|---|
-| 是什么 | 已实现基于 **lego v5.6.0 库模式**（vendor，离线可构建）的 ACME v2 客户端，入口 `idleleo xray cert issue\|renew`；账户、订单、JWS/nonce、HTTP-01、CSR、finalize、证书下载由 lego 承担，证书对原子替换（temp+fsync+rename）、证书 0644 / 私钥 0600、webroot token 校验与 reload 回滚仍在本仓库；本轮在 **Pebble 本地 CA** 上真实验证签发、窗口内跳过、强制续期。`--reload-command` 失败恢复整对旧证书且旧对仍通过链/SAN/私钥匹配校验。负面覆盖 webroot 失效、reload 失败、只读目标、CA 拒绝域名。另保留“外部续约后状态契约”：DER 指纹变化才 `restart xray` / `reload nginx`，未变化不重启，私钥 world-readable 拒绝 reload，<30 天未变化记录 `degraded` |
-| 为什么 | 本轮没有真实域名与可达的公网 CA；不伪造证书，也不调用公网 CA |
-| 产品影响 | **本地 CA 已验证签发/续期事务与负面用例，公网 CA 未验证**。DNS-01、EAB、真实域名，以及 Bash 的 `idleleo-nginx` 组/重启语义未验收。S7-4 起 `install.sh` 与 `ssl_update.sh` 默认走 `idleleo xray cert issue\|renew`（native），不再下载 `get.acme.sh`；`IDLELEO_ACME_LEGACY=1` 可回退一版，`/root/.acme.sh` 保留不删。旧 cron 仍是触发点，但调用的是 native 续签；公网 CA 上的真实续签仍是未验收项 |
-| 解锁条件 | 真实域名 + 可达公网 CA 的隔离环境；补 DNS-01/EAB；把 `cert-renew` 接入 scheduler 并重跑正面/负面 E2E |
+## 4. 证书 / ACME
 
-## 4. Rill 管理命令
+- 原生实现基于 **lego v5.6.0**（vendor，离线可构建），入口 `idleleo xray cert issue|renew`；
+  HTTP-01/webroot、账户/订单、原子证书替换（temp+fsync+rename）、证书 0644 / 私钥 0600、
+  webroot token 校验、reload 失败恢复旧证书对均已实现。
+- 新增 **DNS-01**（`--challenge dns-01`，通配符域名，`--dns-provider exec|rfc2136`，
+  可选 `--dns-resolver`、传播超时/轮询、RFC2136 TSIG）与 **EAB**
+  （`--eab-kid/--eab-hmac` 或 `IDLELEO_ACME_EAB_KID/HMAC`；敏感值不会进入日志/帮助输出）。
+  CLI 单测 `internal/acme/dns_test.go`、`internal/cli/cert_test.go`；F12 增加 DNS-01+EAB
+  只读 dry-run 与非法参数断言；P1-16 在 Pebble 容器（要求 EAB）中真实签发/续期/失败
+  路径 51 项全通过（HTTP-01、DNS-01 通配符、EAB 缺失/错误拒绝、旧证书对保留）。
+- F12 仍使用进程内 ACME v2 CA 覆盖 HTTP-01、窗口跳过、强制续期、reload 回滚与负面用例。
+- **未验收**：真实公网 CA/域名（EXT-01）、商业 DNS API 内置 provider、CNAME 委托自动跟随、
+  Bash 的 `idleleo-nginx` 组/重启语义。保留的外部续约状态契约（DER 指纹变化才重启/重载、
+  私钥 world-readable 拒绝、<30 天未变化记录 degraded）已在本地验证。
 
-| 项 | 内容 |
-|---|---|
-| 是什么 | 只有只读 `idleleo rill status`（installed / status / enabled / mode / observationAge / warning） |
-| 为什么 | Rill 安装、诊断、授权、两阶段卸载涉及外部组件与权限模型，本轮未迁移 |
-| 产品影响 | 用户**不能通过 Go 管理器安装/授权/卸载 Rill**；只能查看状态。已迁移的机器上旧 Bash 不在正常控制路径，因此这些操作暂时只能人工执行或依赖既有 Rill 资产 |
-| 解锁条件 | 完成 F22 的安装/诊断/授权/卸载命令，并在容器内验证幂等与回滚 |
+## 5. 能力现状与剩余限制（第二轮后 `NOT_IMPLEMENTED` 为 0）
 
-只读状态复用 legacybridge 的审计投影，不复制 Rill 内容、不写 Rill 状态。
+> 原 NI-01..04（DNS-01、EAB、Rill 管理、`stats --reset`）已在第二轮补齐（见
+> `RC_ACCEPTANCE.md` 第 5 节）；下表记录各能力当前边界与验证范围。
 
-## 5. 服务类 CLI 的范围
-
-| 项 | 内容 |
-|---|---|
-| 是什么 | `service status/start/stop/restart/reload/logs` 仅允许 `xray`、`nginx`、`idleleo-schedule.timer` |
-| 为什么 | 防止 Go 管理器越界操作宿主任意 unit；容器内真实 root 写入要求 `--container` + 环境变量 + 容器标记，真机 root 放行但写入前必须记录审计日志 |
-| 产品影响 | 不能管理第三方服务；真机 root 可用，但每次系统写入会在 `/var/log/idleleo/system-writes.log` 留痕（`mode=host`），审计不可写时命令拒绝执行 |
-| 解锁条件 | 明确的产品需求与权限模型；当前按最小权限原则保留 |
-
-### 5.1 `xray share` 的 inbound 选择
-
-`--inbound N` 按运行时配置 `inbounds` 数组下标选择。`xray api enable` 会把 `dokodemo-door` 管理 inbound
-放在 index 0（api-first）。未传 `--inbound` 时默认选择首个 VLESS 代理 inbound；**显式 `--inbound 0`
-保持字面索引 0**，如果 index 0 不是 VLESS，命令会报 `inbound 0 is not VLESS`，需要显式指定代理
-inbound 的下标（例如 `--inbound 1`）。
-
-## 6. 仍未迁移的功能（用户会失去的旧能力）
-
-| 功能 | 影响 | 解锁条件 |
+| 能力 | 现状 | 影响 / 解锁条件 |
 |---|---|---|
-| Xray/Nginx 更新（F13） | 不能通过 Go 更新 Xray/Nginx；Go 自更新只更新自身 | 实现下载事务、SHA、降级拒绝、失败注入 |
-| Fail2ban（F20） | 无 Go 实现；D1 安全差异（不得删第三方 jail）待落地 | 实现自有边界 + 第三方 jail 保留 |
-| 自定义 routing/DNS/outbounds 编辑 | 只在迁移审计中保护，未提供编辑命令 | 安全编辑或明确拒绝方案 |
-| Docker 产品交付（F24） | 本轮 Docker 只是测试环境 | 真实镜像、entrypoint、volumes、fake-systemctl |
-| 多发行版 / RPM / SELinux | 只跑 Ubuntu 24.04 容器 | Debian 12/13、CentOS Stream 10、Rocky/Alma、SELinux Enforcing |
-| 真实 amd64 硬件 | 只有 amd64 容器执行 | 真实 amd64 主机/云实例 |
-| `stats reset`（F15） | 一次性查询、`--json` 与 `stats --watch` 已实现；重置计数仍需 `xray api statsquery -reset` | 实现 reset 并与 Bash 契约差分 |
-| 六语言完整文案（F23） | fr/fa/ru/ko 回退英文 | 逐条与 Bash 文案差分 |
-| Reality primary/secondary（F04） | 部分实现（容器级）：真实 Nginx + 双 Xray 后端 e2e 已过 | 双节点真实负载均衡与故障切换验收 |
+| Rill 管理 | `idleleo rill status` 保持只读投影；新增 `verify/diagnose/timeline/mode/route-stage/auto status|confirm|revoke/fuse-ack` 转发到原生 manager；`install` 按 Canonical Pin 或不可变 Release SHA256SUMS 校验 bundle/helper 后调用官方安装器；`uninstall` 委派已安装卸载脚本（两阶段）+ `--purge` | 需要在已安装原生 manager/bundle 的环境中运行；无网络/无 bundle 时需显式提供 `--bundle`+pin。单测 `internal/cli/rill_test.go` 与 F22 覆盖；真实 Rill 资产未在本轮安装（发布资产不在本仓库） |
+| `stats --reset` | 新增 `idleleo stats --reset --yes [--json] [--pattern]`：先 `-reset=true` 再 `-reset=false` 复核；未带 `--yes` 退出 1 且零调用；`--watch` 互斥 | 统计查询自身会计入 `api-in`；其他 inbound 计数归零，见 F15 `reset-contract.json` |
+| Docker 真实镜像 | 镜像由 `docker/Dockerfile` 在 QEMU VM 的 Docker 中真实构建（ID `bf8cf480…`），并在容器内完成 entrypoint → install → container up → keep-config 升级 → 重启自启 → uninstall → container down 全链路（39/0） | 镜像内验证覆盖 Debian 12 基础镜像 + 真实 xray/nginx；宿主硬件 Docker 未用。`/etc/idleleo/conf`、`/var/log/xray` 为 `VOLUME`，purge 后目录保留（文件已删），uninstall 会给出说明性警告 |
+| arm64 运行验证 | 使用 `qemu-aarch64-static` 在宿主 x86_64 上**用户态模拟**执行最终 arm64 主程序与 recover：version/help/rill status/cert status/stats 路径/backup；输出明确标注为模拟 | **不等同于 arm64 实机**；未验证 arm64 内核/硬件差异与 arm64 Xray 数据面 |
+| 发行版覆盖 | Debian 13（VM + 宿主）实测；Ubuntu 24.04（真实 systemd 容器）完成 install→keep-config 升级→uninstall 闭环（30/0）；RPM/SELinux、CentOS/Rocky/Alma、Alpine 未验证 | 不宣称支持未测发行版；需对应矩阵与 SELinux Enforcing 验证 |
+| 公网 Gateway / 自定义 routing 编辑 | 迁移审计中保护自定义 routing/DNS/outbounds，未提供安全编辑命令 | 编辑需走 `idleleo xray config edit` 已支持的字段或人工维护；其余保持受保护 |
+| 多用户/模式切换 | 支持字段见 CLI 契约；模式切换只复用主用户 UUID/email | 其他用户不自动迁移，属既有 Bash 契约 |
 
-`backup create/verify/restore/recover`（F19）、`xray uninstall --purge`（F27）与
-路由层流量阻断 `xray block status/apply/off`（F21，含 ads/private-ip/bittorrent/
-country/custom 开关、`xray -test` 校验、事务化重启与 `config edit` 保留）**已迁移**，
-不再属于本节；备份归档的路径白名单、恶意归档拒绝、模式恢复与故障注入证据见
-`docs/release/MIGRATION_E2E_RESULTS.md` 与对应轮次的审计证据目录。
+`backup create/verify/restore/recover`（F19）、`xray uninstall --purge`（F27）、
+`xray block status/apply/off`（F21）、`xray cert issue|renew`（F12）、`fail2ban`（F20）、
+`tcp`（F25）、`update xray|nginx`（F13/F14）、多语言六套文案（F23）均已迁移并由 28 项门禁覆盖。
 
-## 7. 发布门禁相关限制
+## 6. 服务类 CLI、权限与审计边界
 
-| 项 | 内容 |
-|---|---|
-| 是什么 | `check_release_gate.py` 返回 exit 2：28 pending、22 个功能缺少可执行测试 |
-| 为什么 | 本轮只做实现与容器证据，未编写/伪造 28 个 L1–L3 执行器；改 JSON 状态被明确禁止。当前只有 F01/F05/F11/F26/F27/F28 有执行器 |
-| 产品影响 | **不能发布、不能合并 `main`、不能打 tag**；Go 资产只是候选 |
-| 解锁条件 | 28 个真实 feature test + 受保护 CI 绿色 + 独立 VM/systemd 等强制 job |
+- `service status/start/stop/restart/reload/logs` 仅允许 `xray`、`nginx`、
+  `idleleo-schedule.timer`；非法 unit 返回 exit 2。
+- 容器内 root 写入需要 `--container` + `IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY`
+  + 容器标记；真机 root 放行，但每次写入先追加到 `/var/log/idleleo/system-writes.log`
+  （mode/uid/pid/argv，0600），审计不可写则拒绝。
+- `xray share --inbound N` 使用字面下标；`xray api enable` 的 dokodemo-door inbound 位于
+  index 0 时不传 `--inbound` 默认选首个 VLESS inbound；显式 `--inbound 0` 会报错并提示下标。
+- 私有记忆/密钥边界：证据目录不包含 PEM 私钥；F01 `config-redacted.json` 已脱敏；
+  私钥签名交接只存放公钥、命令与测试签名副本（测试私钥仅存在于本机 `/tmp` 并销毁）。
 
-另：`go-release-qualification.yml` 已按真实布局修正（`--native-go-dir current`、
-`--require-package github.com/hello-yunshu/Xray_bash_onekey/internal/service`）；
-本地按同一参数实测门禁 `exit 2`（28 PENDING + 22 missing tests）。该工作流仍**零 run**：
-`workflow_dispatch` 只对默认分支可见，它目前只存在于 `develop/go-native`。
-`baseline_commit` 与 `PIN` 已随 2026-11-11 历史重写从 `0fa7052e…` 更新为 `3b2a5045…`
-（v3.3.6 的 `install.sh` 字节未变），见 `docs/go/HISTORY_REWRITE_2026-11-11.md`。
+## 7. 网络与 BBR 测试的范围
 
-phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `install.sh` 因 S1 改动
-与 v3.3.6 基线不同，C12.1 仍为 FAIL；这是预期状态，不要为了变绿去改基线。
+- **BBR/TCP**：VM 内 `tcp apply --profile bbr-fq --confirm`（内核未加载 `tcp_bbr` 时按设计拒绝：
+  exit 12，证据 `tcp-bbr/apply-without-bbr-module.refused.json`）→ 加载模块后 apply 成功 →
+  冷重启（`systemctl reboot`）后仍为 `bbr/fq` 且受管文件 `/etc/sysctl.d/90-idleleo-tcp.conf`
+  存在 → `tcp rollback` 恢复 `cubic/fq_codel` 并删除受管文件与 state。真实内核 sysctl
+  持久化/回滚已覆盖。**未在公网瓶颈链路上测量吞吐收益**（公网收益为 EXT-05）；历史回环
+  对照（2026-12-18，非本轮）差异 <3%，不可当作公网结论。
+- **网络异常**：`tests/go-parity/parity/scripts/run_netem_impairment.sh` 在隔离 VM 的 `lo`
+  上使用 `tc netem` 实测：50ms 延迟（RTT 0.013s→0.172s）、400ms 延迟下短超时 rc=28、
+  20% egress 丢包（ping 观测 45% 丢包，HTTP 5/5 经重传成功）、断连 rc=7 后恢复 200、
+  清理后 0% 丢包（10 passed / 0 failed，`tests/go-parity/evidence/rc-20261220/netem/`）；
+  另有双机 relay 后端中断/恢复/reload、F13/F14/F12 下载截断、F01 负向/旧失败日志。
+  真实公网延迟/丢包与 ISP 过滤仍是 P2。
+- **双机中转**：两台 QEMU 独立内核 + 真实 TCP + 受管 nginx stream 中转 + 真实 HTTP 字节；
+  共享宿主 CPU/回环转发，不是公网 WAN。
 
 ## 8. Xray 26.11 Freedom 默认（产品默认，不是降级）
 
-| 项 | 内容 |
-|---|---|
-| 是什么 | Xray 26.11 起对 VLESS 系 inbound 默认阻断私网/保留地址（0.0.0.0/8、10/8、127/8、169.254/16、172.16/12、192.168/16、::1、fc00::/7 等）。管理器在写入运行时配置时给 `freedom` outbound 补 `settings.finalRules=[{"action":"allow"}]`，恢复 26.10 及以前的“可访问局域网/回环目标”行为 |
-| 为什么 | 不加这条规则，升级引擎后内网面板、局域网后端、回环健康检查会全部静默失败；这是升级阻断，不是可选项缺失 |
-| 生效范围 | `xray install`（全新安装**和** `--keep-config`/既有配置默认采用路径）与 `xray config edit`（任何会重写运行时配置的编辑）都生效；`xray generate` 仍与 Bash 逐字节一致，规则只在写盘层加 |
-| 透明度 | JSON 报告含 `freedomAllowRule`（`added`/`present`/`absent`/`not-applicable`/`disabled`；`absent` 表示旧配置仍无 `finalRules`，用于无变更编辑，不会把“未迁移”报成“已存在”）；迁移既有配置时额外输出 warning、`backupDir`，并把改写前的原始字节保存到 `<root>/etc/idleleo/backup/migrate-<UTC>/config.json` + `manifest.json`；若安装回滚，该备份目录会随迁移一起删除 |
-| 关闭方式 | `xray install --no-freedom-allow-rule`、`xray config edit --no-freedom-allow-rule`：保持 26.11 的严格默认，管理器不写这条规则 |
-| 事务与幂等 | 保留配置的迁移走 install 事务（journal 先落盘再写），服务启动失败会回滚到迁移前的精确字节；已有 `finalRules` 的配置再次安装/编辑返回 `present`，不重复追加、不产生新备份 |
-| 证据 | 单元/回归：`TestKeepConfigUpgradeAddsFreedomAllowRule`、`TestKeepConfigMigrationRollsBackOnServiceFailure`、`TestEditMigratesLegacyConfigFreedomRule`、`TestKeepConfigNoFreedomAllowRuleOptsOut`、`TestEditKeepsAuxiliaryInboundOrder`；VM 数据面证据见 Round160 证据目录 |
+- Xray 26.11 起对 VLESS 系 inbound 默认阻断私网/保留地址。管理器在写入运行时配置时给
+  `freedom` outbound 补 `settings.finalRules=[{"action":"allow"}]`，恢复旧行为的局域网/回环可达。
+- 生效范围：`xray install`（全新安装与 `--keep-config`/既有配置默认采用路径）与
+  `xray config edit` 会重写运行时配置的编辑；`xray generate` 保持与 Bash 逐字节一致。
+- `freedomAllowRule` 报告值：`added` / `present` / `absent` / `not-applicable` / `disabled`；
+  迁移既有配置时输出 warning、`backupDir` 并保存原始字节到
+  `<root>/etc/idleleo/backup/migrate-<UTC>/`，安装回滚时随迁移删除。
+- 关闭方式：`xray install --no-freedom-allow-rule`、`xray config edit --no-freedom-allow-rule`。
+- 证据：`TestKeepConfigUpgradeAddsFreedomAllowRule`、
+  `TestKeepConfigMigrationRollsBackOnServiceFailure`、`TestEditMigratesLegacyConfigFreedomRule`、
+  `TestKeepConfigNoFreedomAllowRuleOptsOut`、`TestEditKeepsAuxiliaryInboundOrder` 等。
 
-## 9. CI 状态
+## 9. 签名与信任根（单密钥策略）
 
-| 项 | 内容 |
-|---|---|
-| Round160 当前状态 | 最终产品 HEAD `4932a32bc`：32 checks = 30 success / 2 skipped / 0 failure；逐提交归属以 [Round160 报告](../go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round160-20261218.md) 与 `evidence-index-round160-20261218.json` 为准 |
-| 关键节点的真实归属 | `71297f458` 是 30 success / 1 skipped / 1 cancelled（`release-candidate-gate` cancelled），不是全绿；`2d759711b` 与 `868e98d9c` 没有 CI run；F08 红灯属于 `4c2e9425a` 与 `e565440a` |
-| 旧红灯 run | `42048259341`，head `4752f77`（重写后为 `945bc76`），job `Stats Readout (ubuntu:24.04)`；根因是旧 readiness 在慢 runner 上过早判定 API 就绪，现由 47/0 容器复现覆盖 |
-| 发布门禁 | `go-release-qualification.yml` 仍零 run（`workflow_dispatch` 只在默认分支可见）；28 项 PENDING 未闭环，不能发布、不能合并 `main`、不能打 tag |
-| 未完成 | 未创建 PR；`publish-go-bridge.yml` 仍受 28 项 PENDING 门禁阻断 |
-| `main` 与保护 | `main` 于 2026-11-11 强推到重写后的 `6f291fa`；ruleset `15353378` 的 `deletion` / `non_fast_forward` / `pull_request` / `required_status_checks` 四条规则保持不变 |
-| 仍暴露的 pull ref | `--mirror` clone 里 `4851375` 仍含旧用户名，仅由 `refs/pull/114..116` 可达，需 GitHub Support 清理 |
-| 影响 | 不能以“CI 已绿”为依据发布 |
+- `install.sh` 的版本元数据锚点与 `internal/release/signature.go` 的 manifest 锚点共用同一把
+  Ed25519 公钥；DER SHA-256 指纹
+  `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`。
+- `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 必须保存同一把私钥；
+  一次轮换必须同时更新两个 CI Secret。
+- 单密钥泄露影响两条发布链；拆分双密钥需另行评估迁移。
+- 本轮 RC 已用生产私钥（单密钥 Ed25519）完成签名：`dist/rc-1c05b26a8/manifest.json` 携带
+  `signature` 字段，生产锚点 preflight `rc=0`，篡改/未签名负向校验 `rc=1`（2026-12-21）。
+  证据见 [signing-handoff.md](signing-handoff.md) 第 4 节与
+  `tests/go-parity/evidence/rc-final-20261220/p1-11-signing/`（仅公钥与日志，不含私钥）。
+- `IDLELEO_RELEASE_PUBKEY_FILE` 只作测试/应急覆盖，生产默认使用内置锚点。
 
-## 10. 安全与运维边界
+## 10. CI 与仓库工程卫生（2026-12-21 复核）
 
-- 不修改真实 VPS；容器内真实 root 写入仍要求双确认，真机 root 放行但强制写审计日志。
-- 不执行浮动远程脚本（D3）；不复刻 `rm -f jail.d/*.local`（D1）。
-- 不默认禁用 SELinux / 改全局 limits（D2）。
-- 旧 XTLS 只读识别并阻断（D4）。
-- 不收集遥测；日志中不写入私钥。
-- `--backup` 归档包含证书私钥与 `/root/.acme.sh` 的账户态（`account.conf`、`ca/`，含账户私钥）；归档写为 `0600`，必须按密钥文件保管，不要上传或外传。
-- `.workbuddy/`、`docs/plans/` 保持未跟踪。
+> 2026-12-21 复核：PR #201 的 GitHub Actions 已真实完成——**31 项检查 pass、2 项按设计
+> skipping**（`release-candidate-gate` 仅由发布工作流传入 `candidate_commit` 时运行；
+> `generate-review-artifact` 同类），Go preview qualification、Go production parity release
+> qualification、Go parity stage gate、Go real-root change acceptance (container)、Go CLI
+> catalog、Test Install、Privacy Guard、OPS-18 real host BBR acceptance 全部 `success`；
+> `main` 的 `Sync Rill Canonical` 于 2026-12-21 04:16（+0800）`success`。当前无 queued /
+> in_progress 运行。P1-12 由 `BLOCKED` 更新为 **PASS**（不伪造任何未执行的 job）。
 
-## 11. S6/S7：信任根、helper 校验与入口退役（2026-11-12）
-
-| 项 | 现状 | 仍未解决 |
+| 工作流 / 事项 | 当前事实 | 说明 |
 |---|---|---|
-| 版本元数据签名（S6-3） | `install.sh` 在 `load_versions` 前用 Ed25519 验 `metadata_signature`；切点为 `versions_signature_required_from="3.6.0"`：低于切点允许无签名但告警，≥ 3.6.0 缺签名即 `exit 1`；依赖 OpenSSL 3（无 `-rawin` 时 fail-closed）。`publish-shell-version.yml` 在写完 JSON、上传前 fail-closed 签名，并带 preflight 复核 | **仓库 Secret 必须配置 `IDLELEO_VERSIONS_ED25519_KEY`（与 `install.sh` 内置公钥配对的私钥）**；Secret 缺失时 workflow 直接红、拒绝无签名发布，因此若不配置，到 3.6.0 仍会断。生产版本 JSON 由独立的 API 仓库生成，该仓库尚未调用 `scripts/sign_json_ed25519.sh` |
-| helper 校验（S6-2） | `release-manifest.json` 的 `helperScripts` 提供每个 helper 的 sha256，`download_script_file` 第 4 参数强制校验；切点由独立的 `helper_sha_required_from="3.4.0"` 控制（不随版本签名切点后移而放宽），≥ 3.4.0 未声明校验值的 helper 直接拒绝；已存在的 helper 也会重算 sha256，不一致则重下、失败返回非 0 | manifest 本身由发布流水线生成，人工改 manifest 不做兜底；manifest 的“生成→签名”链路见 S7-5 |
-| TCP 入口（S6-1/S7-2） | `bbr_boost_sh` 默认调用 `idleleo tcp status`（失败回落 `tcp plan`），`--apply` 走 `tcp apply --profile bbr-fq --confirm`；不再下载 `Linux-NetSpeed/master/tcp.sh` | `--legacy` 只能使用本机已存在的 `tcp.sh`，不再提供下载；内核/发行版覆盖仍以容器为准 |
-| speedtest（S7-1/S7-3） | 新增 `idleleo speedtest`（默认 Cloudflare 测速端点，`--json` 输出），菜单 33 改为调用它；不再下载 `superspeed.sh` | 只测下行吞吐；没有多节点/上行/延迟分解 |
-| acme.sh 退役（S7-4） | 签发、续签、状态展示、卸载清理、备份全部改为 native `idleleo xray cert issue\|renew`；`ssl_update.sh` cron 保留但调用 native；卸载只删 `acme.sh --cron` 行与 `*_ecc` 目录，**保留 `/root/.acme.sh`**；`IDLELEO_ACME_LEGACY=1` 可回退一版 | 公网 CA 上的真实签发/续签仍未验收；下一版删除 `/root/.acme.sh` 前需要一次真实域名迁移演练 |
-| manifest 验签（S7-5） | `internal/release` 对 Go 发布通道的 manifest 做 Ed25519 验签，canonical 形式与 `jq -cS 'del(.signature)'` 逐字节一致；缺签名、坏前缀、截断、篡改全部 fail-closed；调用方 `Apply`/`fetchManifest` 已由篡改集成测试覆盖（只测 `VerifyManifest` 的短路不再成立）。`publish-go-bridge.yml` 在发布前 fail-closed 签名 `manifest.json`，签名缺失或前缀不是 `ed25519:` 时发布 job 失败 | 候选项刷新（重建签名 manifest 并落盘）仍要等 release gate 变绿、28 项退出 PENDING 后才能由受保护流水线产出；`IDLELEO_RELEASE_PUBKEY_FILE` 仅用于测试/运维覆盖 |
-| 单密钥风险（2026-12-19 轮换） | 版本元数据锚点 `install.sh` 的 `shell_versions_pubkey_pem` 与 Go manifest 锚点 `internal/release/signature.go` 的 `releasePublicKeyPEM` 共用同一把 Ed25519 公钥（指纹 `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`）；`IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 必须保存同一把私钥 | 单密钥同时保护两条发布链，泄露影响面大于双密钥；**一次轮换必须同时更新两个 CI Secret**，否则另一条流水线会在签名或 preflight 阶段失败；后续如需拆分双密钥需另行评估迁移 |
-| 发布分支策略（2026-12-19） | 正式发布按仓库发布自动化约定从 `main` 触发：`publish-shell-version.yml` 自动触发为 push `main`（`install.sh` 变更）或 `workflow_dispatch`，`publish-go-bridge.yml` 仅 `workflow_dispatch` | 轮换提交 `9e6220757` 目前仅在 `work/go-hardening-parity-20261119`；PR #182 的目标分支 `develop/go-native` 仍为旧锚点，`main` 尚未包含验签链。在该提交进入 `develop/go-native` / `main` 之前，不得从这些分支执行依赖新锚点的生产发布；发布前必须确认目标分支已包含该轮换提交且两个 CI Secret 已同步 |
-| 插件化（S6-4） | 本轮明确不做 | 单独立项后再评估 |
+| `main`：`Sync Rill Canonical` | **success**（2026-12-21 04:16，schedule） | 合入 `HOST_CONTRACT.json` 修复后已转绿（此前 2026-12-19 failure） |
+| Go preview / parity-stage / real-root / release-qualification / CLI catalog | PR #201 在 `7f8a847aa` 上全部 `success`（2026-12-21 04:07） | 与 PR 检查记录一致；此前 2026-12-20 的 pending/queued 是暂时性 runner 排队 |
+| Test Install / Privacy Guard / OPS-18 BBR | PR #201 / push 分支均 `success` | Test Install 矩阵含 5 种模式与 6 个容器发行版 |
+| `release-candidate-gate` / `generate-review-artifact` | PR #201 上 `skipping`（按设计） | 仅当发布工作流以 `workflow_call` 传入 `candidate_commit` 时运行；不是失败 |
+| `publish-shell-version.yml` | 已恢复 `push main`（paths: install.sh）+ `workflow_dispatch` | 未打 tag、未发版；Bash 仍在 `v3.3.6` |
+| `publish-go-bridge.yml` | 仅 `workflow_dispatch`，本轮**未触发** | 按决定不发 Go 正式版；不伪造桥接资产 |
+| 证据与忽略 | `tests/go-parity/evidence/rc-final-20261220/` 新增生产签名证据（`manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`，仅公钥与日志）；`checksums.sha256` 已重算 | 证据目录不含私钥；历史有效证据保留 |
+| 其他 | `docs/plans/`、`.workbuddy/` 保持未跟踪；根目录临时文件不入库 | 证据目录与 dist 制品按既有模式提交 |
 
-- **单密钥策略（轮换提交 `9e6220`，2026-12-18）**：`install.sh` 的 versions 元数据锚点与
-  `internal/release` 的 release manifest 锚点已指向同一把 Ed25519 公钥（SHA-256/DER 指纹
-  `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`）。代价是
-  `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 必须同时轮换：只更新
-  其中一个，另一条通道会因公钥不匹配而验签失败（fail-closed，不会放出未签名产物）。
-  恢复“两把独立密钥”需要同时改两个锚点并重新签发，属于下一轮决策，本轮不拆。
+## 11. 历史清理与未决事项
 
-
-补充：F12 仍为 `PENDING_GO_IMPLEMENTATION`。本环境没有真实公网域名、可达的公网 CA、DNS-01 与 EAB，无法签发可信证书；28 项账本一条未改，也没有为了“收尾”放宽 `check_release_gate.py` 的判据。
+- `main` 的 `Sync Rill Canonical` 已转绿（2026-12-21，schedule success）。
+- PR #201 已转正并合并入 `main`；`release-candidate-gate` / `generate-review-artifact`
+  在 PR 上按设计 `skipping`（仅发布工作流传入 `candidate_commit` 时运行），不是失败。
+- 仍未执行：Go 正式发布（tag / Release / `publish-go-bridge.yml` / 切换默认渠道）；
+  公网专项 EXT-01..06 的真实环境复核；arm64 实机复核。
+- 旧文档 `BASH_VERSION_3_3_5_ASSESSMENT.md`、`FEATURE_PARITY_RESULTS.md` 第 1 节起、
+  `gate-inventory.md` 第 0–8 节为历史记录；当前口径以本文件、RC_ACCEPTANCE、
+  GO_RELEASE_CANDIDATE 为准。

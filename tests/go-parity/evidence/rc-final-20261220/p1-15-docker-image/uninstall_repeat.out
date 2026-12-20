@@ -1,0 +1,12 @@
+{
+  "removed": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/conf/nginx"
+  ],
+  "serviceStopped": false,
+  "serviceDisabled": false,
+  "configPreserved": false,
+  "warnings": [
+    "purge removal was incomplete; verify retained configuration/log directories before considering uninstall complete"
+  ]
+}

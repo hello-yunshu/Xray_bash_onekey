@@ -2,6 +2,12 @@
 
 > 证据等级：`CONTAINER_VERIFIED`。**不是真实 VPS**，也没有在真实重启后验证。
 > 真实 VPS 按 2026-11-06 用户授权不作为本轮阻塞项，但不得写成已验证。
+>
+> **2026-12-20 第二轮 RC 收尾复跑**：在产品提交 `1c05b26a8` 上于 QEMU Debian 13 VM
+> （真实 systemd 257 / xray / nginx / crontab，固定 Bash oracle `3b2a5045…`）重跑
+> Phase 03 E2E：**218 passed, 0 failed, rc=0**，证据
+> `tests/go-parity/evidence/rc-final-20261220/phase03/final-vm-218-passed.log`。
+> 下文第 1 节起保留历史容器 E2E（201/201）与 macOS/OrbStack 环境记录。
 
 ## 1. 环境
 
@@ -98,3 +104,42 @@ PASS read-only commands wrote nothing under /etc/idleleo
 | 真实断电/重启后的自动恢复 | **未做** | 容器内无真实内核重启；journal 恢复逻辑只在同进程生命周期内验证 |
 | 迁移后 Bash 备份被 cron 再启动 | **已覆盖（容器）** | 移除 `geo_update.sh`/`xray_stats.sh`，保留 `auto_update.sh`/`ssl_update.sh`；用户 cron 保留 |
 | 已接管后 Go 二进制被替换/损坏 | **部分覆盖** | 更新失败保留旧二进制；未覆盖人工删除后的自愈 |
+
+## 6. 2026-12-20 RC 复核（当前提交 `e4067146c` 在 QEMU Debian 13 上复跑）
+
+> 环境差异：本轮在隔离 QEMU Debian 13 (trixie) + systemd 257 上以真实 root、真实
+> xray 26.10.31、nginx 1.26.3、crontab 复跑 Phase 03 E2E（非 docker 容器）。脚本使用固定
+> Bash oracle `3b2a5045…`（`install.sh a8e4d850…`）与**当前提交源码构建**的
+> `idleleo 0.2.0-phase04` / `idleleo-recover`。
+
+**最终结果：`218 passed, 0 failed`，`rc=0`**（日志
+`tests/go-parity/evidence/rc-20261220/phase03/final-vm-218-passed.log`）。
+
+覆盖内容与原 Phase 03 相同：只读审计 → prepare（含自定义 nginx 片段确认、加密/证书/用户
+保护）→ validate（真实 `xray -test` + `nginx -t`）→ activate（entry/journal/cron 转换）→
+COMMITTED 后拒绝重复迁移与隐式逆向 → 6 个受控故障点（`--fault` exit 70）独立恢复 →
+disk full/下载截断零改动 → release `latest/download` 本地固定 origin → 原生 scheduler
+真实 systemd timer 触发 GeoData（校验 `.sha256sum`）/stats/auto-update/cert-renew →
+corrupt journal/lock/共享锁 → M01/M02/M03/M16 迁移门禁（非 TTY/auto_update/`-u --yes`
+0 请求、拒绝保持状态、显式 TTY 同意恰好下载 2 个固定资产并 `COMMITTED`）→ 迁移后
+Bash `-u` 由 Go 接管并拒绝二次改写 → 全量重装 bootstrap 保持 Go 入口 → P1-1 `--yes`
+不触发 Go offer。
+
+**本轮定位并修正的夹具过期项（不涉及产品行为放宽）**（前两轮日志保留：
+`vm-run1-stale-fixture-8fails.log`、`vm-run2-relay-only-1fail.log`）：
+
+1. `bridge audit/status` 是只读命令，当前严格 flag 校验不再接受 `--container`：包装器
+   对只读子命令不再追加该参数；
+2. 非 root xray unit 的私钥策略为 `0640 root:xray`，relay（无 xray unit）为 `0600`：
+   `make_cert` 按是否存在 xray unit 设置，仍保留后续故意破坏权限的 permissions 场景；
+3. `geodata.Fetch` 会校验 `<asset>.sha256sum`：本地 GeoData origin 补齐校验文件；
+4. 容器专属“缺少写确认”门禁只在存在 `/.dockerenv` 或 `/run/containerenv` 时断言
+   （真机 root 写入按设计放行并审计，容器证据仍由历史容器运行与 `internal/host` 单测覆盖）；
+5. M03 拒绝/M05 同意步骤改为与**紧邻前一步**的状态比较（`Bash -u --yes` 自身可能刷新文件）；
+6. 已 `COMMITTED` 后 Bash `-u auto_update` 的现行语义是**拒绝执行并提示 Go 接管**，
+   不再期望刷新 Bash 脚本；断言改为“拒绝 + 脚本版本不变 + Go 入口/COMMITTED/0 bridge 请求”。
+
+**与历史容器证据的关系**：历史 Ubuntu 24.04 固定 digest 容器结果 201/201 仍保留在
+[PHASE_03_REPORT.md](../go/PHASE_03_REPORT.md) 与旧证据目录；本轮 VM 结果是对当前提交的
+同脚本复核。由于本机无 docker daemon，未重新运行容器版本；Ubuntu 24.04 复核登记为
+RC_ACCEPTANCE P1-02 `DEFERRED`。

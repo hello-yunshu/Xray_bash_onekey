@@ -97,6 +97,16 @@ make_cert() {
             -addext "subjectAltName=DNS:legacy.example" \
             -keyout /etc/idleleo/cert/privkey.pem -out /etc/idleleo/cert/cert.pem >/dev/null 2>&1
     fi
+    # A non-root xray unit needs group read access to the key (0640 root:xray); a
+    # relay has no xray unit, so the audit policy expects owner-only 0600. The
+    # permissions scenario below deliberately breaks this to test audit/fix.
+    if [[ -f /etc/systemd/system/xray.service ]]; then
+        chown root:xray /etc/idleleo/cert/privkey.pem 2>/dev/null || true
+        chmod 0640 /etc/idleleo/cert/privkey.pem
+    else
+        chown root:root /etc/idleleo/cert/privkey.pem 2>/dev/null || true
+        chmod 0600 /etc/idleleo/cert/privkey.pem
+    fi
 }
 
 setup_nginx() {
@@ -222,7 +232,14 @@ CRON
     echo "setup[$fx] tls=$tls role=${role:-node} xray=$(active xray) nginx=$(active nginx)"
 }
 
-bridge() { "$BIN" bridge "$@" --container; }
+# Read-only subcommands (audit/status) do not take the write-grant flag; the
+# CLI rejects unknown flags instead of silently ignoring them.
+bridge() {
+    case "${1:-}" in
+        audit|status) "$BIN" bridge "$@" ;;
+        *) "$BIN" bridge "$@" --container ;;
+    esac
+}
 
 # ---------------------------------------------------------------- asset server
 write_asset_server() {
@@ -240,6 +257,8 @@ write_asset_server() {
     mkdir -p /work/assets/geo
     printf 'GEOIP-FIXTURE-%s\n' "$(date +%s)" >/work/assets/geo/geoip.dat
     printf 'GEOSITE-FIXTURE\n' >/work/assets/geo/geosite.dat
+    # geodata.Fetch verifies each asset against its release .sha256sum file.
+    (cd /work/assets/geo && sha256sum geoip.dat >geoip.dat.sha256sum && sha256sum geosite.dat >geosite.dat.sha256sum)
     # A fixed local "latest/download" layout: the exact GitHub release path.
     mkdir -p /work/assets/latest/download
     cp "$BIN" /work/assets/latest/download/idleleo
@@ -1097,6 +1116,11 @@ tty_run '' "env XRAY_VERSIONS_FILE=/work/versions.json bash /etc/idleleo/install
 rc=$?
 [[ "$(requests)" == "0" ]] && ok "M02: real Bash -u --yes makes 0 asset requests" || bad "M02: requests=$(requests) exit=$rc"
 [[ "$(readlink "$ENTRY")" == "/etc/idleleo/install.sh" ]] && ok "M02: -u --yes did not switch the entry" || bad "M02: entry $(readlink "$ENTRY")"
+# The Bash -u run may legitimately refresh files; M03/M05 must prove that the
+# refusal/consent paths themselves leave the post-update state untouched.
+entry_before=$(readlink "$ENTRY")
+cron_before=$(sha "$CRON")
+rt_before=$(sha /etc/idleleo/conf/xray/config.json)
 
 # M03: explicit manual TTY, operator answers no -> zero requests.
 reset_requests
@@ -1108,11 +1132,17 @@ grep -q '已取消' /tmp/offer.out && ok "M03: refusal is reported to the operat
     && ok "M03: refusal left entry, cron and runtime unchanged" || bad "M03: refusal changed state"
 
 # Without the explicit write acknowledgement the offer must refuse before download.
-reset_requests
-tty_run 'y\n' "env -u IDLELEO_ALLOW_SYSTEM_WRITES bash /etc/idleleo/install.sh --internal-bridge-offer" >/tmp/offer.out 2>&1
-rc=$?
-[[ "$(requests)" == "0" ]] && ok "gate: missing container write ack makes 0 asset requests" || bad "gate: requests=$(requests)"
-grep -q '未设置 IDLELEO_ALLOW_SYSTEM_WRITES' /tmp/offer.out && ok "gate: missing write ack is reported" || bad "gate: write ack message missing"
+# This gate only applies inside a container; a real root host is allowed to write
+# (and is audited) by design.
+if [[ -f /.dockerenv || -f /run/.containerenv ]]; then
+    reset_requests
+    tty_run 'y\n' "env -u IDLELEO_ALLOW_SYSTEM_WRITES bash /etc/idleleo/install.sh --internal-bridge-offer" >/tmp/offer.out 2>&1
+    rc=$?
+    [[ "$(requests)" == "0" ]] && ok "gate: missing container write ack makes 0 asset requests" || bad "gate: requests=$(requests)"
+    grep -q '未设置 IDLELEO_ALLOW_SYSTEM_WRITES' /tmp/offer.out && ok "gate: missing write ack is reported" || bad "gate: write ack message missing"
+else
+    echo "INFO gate: missing write-ack is container-only; real root host allows audited writes"
+fi
 
 # Missing manifest: the offer reports skip and downloads nothing. The override
 # keeps the lookup offline instead of hitting the real API origin.
@@ -1139,13 +1169,14 @@ rc=$?
 [[ "$(readlink "$ENTRY")" == "$entry_before" ]] && ok "manifest: refusal after fetch left the entry unchanged" || bad "manifest: entry changed"
 
 # Real manual TTY consent: exactly two asset downloads and a committed switch.
+rt_consent_before=$(sha /etc/idleleo/conf/xray/config.json)
 reset_requests
 tty_run 'y\ny\n' "bash /etc/idleleo/install.sh --internal-bridge-offer" >/tmp/offer.out 2>&1
 rc=$?
 [[ $rc -eq 0 && "$(requests)" == "2" ]] && ok "M03/M05: TTY consent downloads exactly 2 pinned assets" || { bad "offer: exit=$rc requests=$(requests)"; tail -20 /tmp/offer.out; }
 [[ "$(readlink "$ENTRY")" == "$GOENTRY" ]] && ok "M03/M05: consented TTY offer switched the entry" || bad "offer: entry $(readlink "$ENTRY")"
 [[ "$(journal_state)" == "COMMITTED" ]] && ok "offer: journal COMMITTED" || bad "offer: journal $(journal_state)"
-[[ "$(sha /etc/idleleo/conf/xray/config.json)" == "$rt_before" ]] && ok "offer: runtime config unchanged through Bash consent path" || bad "offer: runtime changed"
+[[ "$(sha /etc/idleleo/conf/xray/config.json)" == "$rt_consent_before" ]] && ok "offer: runtime config unchanged through Bash consent path" || bad "offer: runtime changed"
 
 # M14: the real Bash -u path uses XRAY_VERSIONS_FILE metadata only. The local
 # versions file has no Go asset field, so an automatic update cannot discover
@@ -1192,8 +1223,11 @@ printf '{"shell_online_version":"%s","shell_release_sha256":"%s","xray_online_ve
 reset_requests
 env XRAY_QUALIFICATION_MODE=1 SHELL_RELEASE_BASE_OVERRIDE=https://127.0.0.1:18443 XRAY_VERSIONS_FILE=/work/versions.json bash /etc/idleleo/install.sh -u auto_update >/tmp/auto-update.out 2>&1
 rc=$?
-[[ "$(sed -n 's/^shell_version="\([0-9.]*\)"$/\1/p' /etc/idleleo/install.sh)" == "$CANDIDATE_VERSION" ]] \
-    && ok "retained cron: auto_update refreshed the Bash script" || { bad "retained cron: Bash refresh failed (rc=$rc)"; tail -20 /tmp/auto-update.out; }
+# While Go owns the install, Bash refuses configuration/update/reinstall (-u)
+# instead of writing a second state. The refresh must be refused, not performed.
+[[ "$(sed -n 's/^shell_version="\([0-9.]*\)"$/\1/p' /etc/idleleo/install.sh)" == "$SHELL_VERSION" ]] \
+    && ok "retained cron: Bash -u refused while the Go manager owns the install" || { bad "retained cron: Bash script changed (rc=$rc)"; tail -20 /tmp/auto-update.out; }
+grep -q 'Go 原生管理器接管' /tmp/auto-update.out && ok "retained cron: refusal names the Go manager handover" || bad "retained cron: refusal message missing"
 [[ "$(readlink "$ENTRY")" == "$GOENTRY" ]] && ok "retained cron: auto_update kept the Go entry" || bad "retained cron: entry became $(readlink "$ENTRY")"
 [[ "$(journal_state)" == "COMMITTED" ]] && ok "retained cron: journal stayed COMMITTED" || bad "retained cron: journal=$(journal_state)"
 [[ "$(bridge_requests)" == "0" ]] && ok "retained cron: auto_update made 0 bridge requests" || bad "retained cron: bridge requests=$(bridge_requests)"

@@ -1,0 +1,15 @@
+{
+  "certificateFile": "/srv/gate/out/rc-e4067146c/F12/acme-work/standalone/xray.crt",
+  "domain": "example.com",
+  "due": true,
+  "elapsedDays": 0,
+  "expired": false,
+  "keyFile": "/srv/gate/out/rc-e4067146c/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-19T17:24:15Z",
+  "notBefore": "2026-12-19T17:24:15Z",
+  "reason": "certificate is user-managed; renewal is external",
+  "remainingDays": 89,
+  "renewAt": "2026-12-19T16:24:15Z",
+  "renewBefore": "2161h0m0s",
+  "userManaged": true
+}

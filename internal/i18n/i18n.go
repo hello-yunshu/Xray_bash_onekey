@@ -17,6 +17,7 @@ func Complete(lang string) bool {
 	if !Supported(lang) {
 		return false
 	}
+	ensureCatalog()
 	for _, key := range MessageKeys() {
 		if _, ok := builtIn[lang][key]; !ok {
 			return false
@@ -26,9 +27,18 @@ func Complete(lang string) bool {
 }
 
 // FallbackNotice is retained for compatibility. All advertised catalogs are
-// complete; unknown languages do not produce a user-facing fallback notice.
+// complete (enforced by the catalog tests); unknown languages do not produce a
+// fallback notice. When the catalog has not been loaded yet, a supported
+// language needs no notice, which keeps machine-readable commands from paying
+// the catalog parse cost.
 func FallbackNotice(lang string) string {
-	if !Supported(lang) || Complete(lang) {
+	if !Supported(lang) {
+		return ""
+	}
+	if !loaded.Load() {
+		return ""
+	}
+	if Complete(lang) {
 		return ""
 	}
 	return T("en", "lang_incomplete", lang)
@@ -36,6 +46,7 @@ func FallbackNotice(lang string) string {
 
 // T returns a localized message, falling back to English and then the key.
 func T(lang, key string, args ...any) string {
+	ensureCatalog()
 	msg, ok := catalog(lang)[key]
 	if !ok {
 		msg, ok = builtIn["en"][key]
@@ -52,6 +63,7 @@ func T(lang, key string, args ...any) string {
 // ValidateCatalog checks the embedded document's required metadata, locales,
 // message coverage, Unicode content, and Go fmt argument contracts.
 func ValidateCatalog() error {
+	ensureCatalog()
 	if canonical.SchemaVersion != 1 || canonical.SourceLanguage != "en" {
 		return fmt.Errorf("unsupported catalog schema/source: %d/%q", canonical.SchemaVersion, canonical.SourceLanguage)
 	}

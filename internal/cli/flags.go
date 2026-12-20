@@ -89,6 +89,16 @@ var installSpecValues = []string{
 	"server-names", "cert", "cert-key",
 }
 
+// certSpecValues are the ACME issuance/renewal flags shared by issue and renew.
+var certSpecValues = []string{
+	"domain", "webroot", "cert-out", "key-out", "directory", "account-dir",
+	"account-key", "state", "cert-group", "renew-before", "ca-cert", "email",
+	"reload-command", "challenge", "dns-provider", "dns-hook", "dns-nameserver",
+	"dns-zone", "dns-tsig-key", "dns-tsig-secret", "dns-tsig-algorithm",
+	"dns-resolver", "dns-propagation-timeout", "dns-polling-interval",
+	"eab-kid", "eab-hmac",
+}
+
 // commandFlags is the whitelist used to reject misspelled flags instead of
 // silently ignoring them. Keys are the exact command paths that own flags.
 var commandFlags = map[string]flagSpec{
@@ -157,11 +167,11 @@ var commandFlags = map[string]flagSpec{
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-uuid", "path", "fault"},
 		"container", "dry-run", "managed-systemd"),
 	"xray cert issue": specOf(
-		[]string{"domain", "webroot", "cert-out", "key-out", "directory", "account-dir", "account-key", "state", "cert-group", "renew-before", "ca-cert", "email", "reload-command"},
-		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force"),
+		certSpecValues,
+		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force", "dns-skip-propagation-check"),
 	"xray cert renew": specOf(
-		[]string{"domain", "webroot", "cert-out", "key-out", "directory", "account-dir", "account-key", "state", "cert-group", "renew-before", "ca-cert", "email", "reload-command"},
-		"production", "insecure-skip-verify", "takeover", "force", "dry-run"),
+		certSpecValues,
+		"production", "insecure-skip-verify", "takeover", "force", "dry-run", "dns-skip-propagation-check"),
 
 	"bridge audit":      specOf(nil, "summary"),
 	"ops summary":       specOf(nil),
@@ -191,7 +201,7 @@ var commandFlags = map[string]flagSpec{
 	"update configure": specOf([]string{"manifest-url", "install-path"}, "container"),
 	"update apply":     specOf([]string{"manifest-url"}, "container"),
 
-	"stats": specOf([]string{"path", "pattern", "timeout", "interval", "samples"}, "watch"),
+	"stats": specOf([]string{"path", "pattern", "timeout", "interval", "samples"}, "watch", "reset", "yes"),
 
 	"service status":  specOf([]string{"unit"}),
 	"service start":   specOf([]string{"unit"}, "container"),
@@ -217,8 +227,21 @@ var commandFlags = map[string]flagSpec{
 	"tcp apply":    specOf([]string{"profile"}, "confirm"),
 	"tcp rollback": specOf(nil),
 
-	"speedtest":   specOf([]string{"server", "bytes", "samples", "timeout"}),
-	"rill status": specOf(nil),
+	"speedtest":         specOf([]string{"server", "bytes", "samples", "timeout"}),
+	"rill status":       specOf(nil),
+	"rill verify":       specOf(nil),
+	"rill diagnose":     specOf(nil),
+	"rill timeline":     specOf(nil),
+	"rill fuse-ack":     specOf(nil, "container"),
+	"rill mode":         specOf(nil, "container"),
+	"rill route-stage":  specOf(nil, "container"),
+	"rill auto status":  specOf(nil),
+	"rill auto confirm": specOf(nil, "container"),
+	"rill auto revoke":  specOf(nil, "container"),
+	"rill install": specOf(
+		[]string{"bundle", "bundle-sha256", "helper", "helper-sha256", "pin", "release-version", "release-base-url"},
+		"yes", "upgrade", "container"),
+	"rill uninstall": specOf(nil, "purge", "yes", "container"),
 
 	"doctor":         specOf([]string{"probe-url", "probe-expect"}, "deep", "client-probe"),
 	"repair":         specOf(nil, "dry-run", "fix-lock", "container"),

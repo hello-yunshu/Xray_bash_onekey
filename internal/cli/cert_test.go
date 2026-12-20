@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 )
@@ -26,6 +27,9 @@ func TestCertStatusIsReadOnlyAndReportsMissing(t *testing.T) {
 	}
 	if !report.Certificate.Missing || report.Renewal.Alert || report.Renewal.Timer != "not-installed" {
 		t.Fatalf("status report = %+v, want missing cert and no renewal timer", report)
+	}
+	if report.KeyPresent {
+		t.Fatal("status reported keyPresent=true although no key file exists")
 	}
 	entries, err := os.ReadDir(root)
 	if err != nil {
@@ -70,6 +74,96 @@ func TestCertDefaultsToStaging(t *testing.T) {
 	spec := captureCertSpec(t)
 	if spec.DirectoryURL != acme.StagingDirectory {
 		t.Fatalf("directory=%q", spec.DirectoryURL)
+	}
+}
+
+func TestCertDNS01AndEABConfigWiring(t *testing.T) {
+	origIssue, origRenew, origPreflight := acmeIssueFn, acmeRenewFn, acmePreflightFn
+	t.Cleanup(func() { acmeIssueFn, acmeRenewFn, acmePreflightFn = origIssue, origRenew, origPreflight })
+	var captured acme.Config
+	stub := func(_ context.Context, spec acme.Config) (acme.Result, error) {
+		captured = spec
+		return acme.Result{Domain: spec.Domain, Issued: true}, nil
+	}
+	acmeIssueFn, acmeRenewFn = stub, stub
+	acmePreflightFn = func(context.Context, acme.Config) error { return nil }
+
+	secret := "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY"
+	var out, errOut bytes.Buffer
+	code := xrayCert(context.Background(), Options{Out: &out, Err: &errOut}, config{root: "/", lang: "en"},
+		[]string{"issue", "--domain", "*.example.com", "--challenge", "dns-01",
+			"--dns-provider", "rfc2136", "--dns-nameserver", "127.0.0.1:5353", "--dns-zone", "example.com",
+			"--dns-tsig-key", "acme", "--dns-tsig-secret", secret, "--dns-tsig-algorithm", "hmac-sha256",
+			"--dns-resolver", "127.0.0.1:5353", "--dns-propagation-timeout", "45s", "--dns-polling-interval", "500ms",
+			"--dns-skip-propagation-check",
+			"--eab-kid", "kid-1", "--eab-hmac", secret,
+			"--cert-out", "/tmp/xray.crt", "--key-out", "/tmp/xray.key",
+			"--directory", "https://ca.example/dir"})
+	if code != 0 {
+		t.Fatalf("code=%d out=%s err=%s", code, out.String(), errOut.String())
+	}
+	if captured.Challenge != acme.DNS01Challenge || captured.DNSProvider != acme.DNSProviderRFC2136 ||
+		captured.DNSNameserver != "127.0.0.1:5353" || captured.DNSZone != "example.com" ||
+		captured.DNSTSIGKey != "acme" || captured.DNSTSIGSecret != secret || captured.DNSResolver != "127.0.0.1:5353" ||
+		!captured.DNSSkipPropagationCheck || captured.DNSPropagationTimeout != 45*time.Second ||
+		captured.DNSPollingInterval != 500*time.Millisecond || captured.EABKid != "kid-1" || captured.EABHMAC != secret {
+		t.Fatalf("captured DNS/EAB spec = %+v", captured)
+	}
+	if strings.Contains(out.String(), secret) || strings.Contains(errOut.String(), secret) {
+		t.Fatalf("secret leaked in cert output: out=%q err=%q", out.String(), errOut.String())
+	}
+
+	// Environment variables are the recommended carrier for secrets and mirror
+	// the CLI flags.
+	t.Setenv("IDLELEO_ACME_DNS_HOOK", "/bin/true")
+	t.Setenv("IDLELEO_ACME_DNS_PROVIDER", "exec")
+	t.Setenv("IDLELEO_ACME_EAB_KID", "env-kid")
+	t.Setenv("IDLELEO_ACME_EAB_HMAC", secret)
+	out.Reset()
+	errOut.Reset()
+	code = xrayCert(context.Background(), Options{Out: &out, Err: &errOut}, config{root: "/", lang: "en"},
+		[]string{"issue", "--domain", "*.example.com", "--challenge", "dns-01",
+			"--cert-out", "/tmp/xray.crt", "--key-out", "/tmp/xray.key", "--directory", "https://ca.example/dir"})
+	if code != 0 {
+		t.Fatalf("env code=%d out=%s err=%s", code, out.String(), errOut.String())
+	}
+	if captured.DNSProvider != acme.DNSProviderExec || captured.DNSHook != "/bin/true" ||
+		captured.EABKid != "env-kid" || captured.EABHMAC != secret {
+		t.Fatalf("env captured spec = %+v", captured)
+	}
+}
+
+func TestCertDNS01DryRunOutput(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := xrayCert(context.Background(), Options{Out: &out, Err: &errOut}, config{root: "/", lang: "en"},
+		[]string{"renew", "--domain", "*.example.com", "--challenge", "dns-01",
+			"--dns-provider", "exec", "--dns-hook", "/bin/true", "--eab-kid", "kid-1", "--eab-hmac", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY",
+			"--cert-out", "/tmp/idleleo-missing-dns.crt", "--key-out", "/tmp/idleleo-missing-dns.key",
+			"--directory", "https://ca.example/dir", "--dry-run"})
+	if code != 0 {
+		t.Fatalf("code=%d out=%s err=%s", code, out.String(), errOut.String())
+	}
+	got := out.String()
+	for _, want := range []string{"challenge: dns-01 (exec hook /bin/true)", "eab: kid=kid-1 (hmac configured)", "directory: https://ca.example/dir"} {
+		if !strings.Contains(got, want) {
+			t.Fatalf("dry-run output missing %q:\n%s", want, got)
+		}
+	}
+	if strings.Contains(got, "http-01") || strings.Contains(got, "MDEyMzQ1") {
+		t.Fatalf("dry-run leaked HTTP-01 or EAB HMAC:\n%s", got)
+	}
+}
+
+func TestCertInvalidChallengeAndDNSDurations(t *testing.T) {
+	for _, args := range [][]string{
+		{"issue", "--domain", "example.com", "--webroot", "/tmp/web", "--cert-out", "/tmp/c", "--key-out", "/tmp/k", "--challenge", "bogus"},
+		{"issue", "--domain", "*.example.com", "--challenge", "dns-01", "--dns-provider", "exec", "--dns-hook", "/bin/true", "--cert-out", "/tmp/c", "--key-out", "/tmp/k", "--dns-propagation-timeout", "nope"},
+		{"issue", "--domain", "*.example.com", "--challenge", "dns-01", "--dns-provider", "exec", "--dns-hook", "/bin/true", "--cert-out", "/tmp/c", "--key-out", "/tmp/k", "--dns-polling-interval", "0s"},
+	} {
+		var out, errOut bytes.Buffer
+		if code := xrayCert(context.Background(), Options{Out: &out, Err: &errOut}, config{root: "/", lang: "en"}, args); code != 2 {
+			t.Fatalf("%v code=%d err=%s, want 2", args, code, errOut.String())
+		}
 	}
 }
 

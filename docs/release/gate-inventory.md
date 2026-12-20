@@ -11,6 +11,29 @@
 > `internal/release/signature.go` 注释、docs、dist 与 `run_gate_inventory.py` 的 F17 分类，
 > 无产品逻辑改动（已用 `git diff --stat 2f25ba361..HEAD` 核对）。
 
+> **2026-12-20 RC 复验更新**：上一轮产品提交 `e4067146c` 上 28 项全部 **PASS（28 / FAIL 0 /
+> BLOCKED 0）**，证据 `tests/go-parity/evidence/rc-20261220/gate/`。
+>
+> **2026-12-20 第二轮收尾（最终）**：产品提交 `1c05b26a831fc9781aadf2a791ef3b5522304c37`
+> 上 28 项再次干净顺序单次重跑 **PASS（28 / FAIL 0 / BLOCKED 0）**，证据
+> `tests/go-parity/evidence/rc-final-20261220/gate/`（`summary.json`：
+> `productCommit=1c05b26a8…`、VM 二进制 `88c683fb…`、`vcs.modified=false`、固定 Bash oracle
+> `3b2a5045…`）。下文第 0–8 节保留 2026-12-18 的历史清点与原始失败记录（26 PASS / 2 FAIL）；
+> F01/F20 的根因、修复与连续复验证据见第 9 节。新旧验收口径的统一矩阵与 P1/P2 专项见
+> [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 与 [RC_AUDIT_OPTIMIZATION.md](RC_AUDIT_OPTIMIZATION.md)。
+
+### 第二轮追加专项（与 28 项门禁独立补充）
+
+| 专项 | 结果 | 证据（`rc-final-20261220/`） |
+|---|---|---|
+| P1-02 Ubuntu 24.04（真实 systemd 容器）安装→升级→卸载 | 30/0 PASS | `p1-02-ubuntu2404/` |
+| P1-04 arm64（`qemu-aarch64-static` 模拟，非实机） | PASS（标注模拟） | `p1-04-arm64/` |
+| P1-15 真实 Docker 产品镜像构建/运行 | 39/0 PASS | `p1-15-docker-image/` |
+| P1-16 Pebble ACME（EAB/HTTP-01/DNS-01 通配符/续期/失败） | 51/0 PASS | `p1-16-pebble/` |
+| P1-11 临时测试密钥签名/篡改拒绝（生产签名仍人工 DEFERRED） | PASS（临时流程） | `p1-11-signing/` |
+| L0 / relay / netem / BBR / Phase 03 | 83/83；6/6；10/10；apply/reboot/rollback；218/0 | `l0/`、`relay-two-node/`、`netem/`、`tcp-bbr/`、`phase03/` |
+| 优化前后对比 | 机器命令启动 −62%~−71%、RSS −37%~−38%、并行 2.18×~3.62× | `optimization/startup-memory.json` |
+
 ## 0. 结论
 
 | 指标 | 数量 |
@@ -200,3 +223,141 @@ python3 tests/go-parity/parity/scripts/check_release_gate.py \
 
 这两项之外，28 项中 26 项 PASS、0 BLOCKED；L0 83/83、双机 relay 6/6、TCP/BBR 事务链全通。
 签名与外部资源按第 4 节交给用户/运维执行，不属于本侧可自动化部分。
+
+## 9. 2026-12-20 RC 最终复验（F01 / F20 闭环）
+
+### 9.1 绑定与环境
+
+| 项 | 值 |
+|---|---|
+| 分支 | `work/go-hardening-parity-20261119` |
+| 产品提交 | `e4067146c68209cdecdb0e1487bb92daa69c7261` |
+| VM 验收二进制 | `/srv/gate/bin/idleleo`，SHA-256 `d67757c5a964d533f8ddcbe55526f950e4a1c8b676fb93fc3543e9753fb39038`（`vcs.modified=false`） |
+| Bash oracle | `3b2a5045fec4535e189a0b25ca27dc534945bab5` / `install.sh a8e4d850…358c` |
+| 执行环境 | QEMU Debian 13 (trixie)，systemd 257，root，4 vCPU，xray 26.10.31，nginx 1.26.3，fail2ban 1.1.0 |
+| 证据 | `tests/go-parity/evidence/rc-20261220/gate/`（`summary.md/json`、逐项原始输出；全量清单 `checksums.vm-full.sha256`） |
+
+**结果：`PASS=28 FAIL=0 BLOCKED=0`**。各门禁退出码均为 `0`，没有 `BLOCKED`、没有跳过。
+判据仍未被修改：本轮对 `tests/go-parity/parity/scripts/check_release_gate.py` 与
+`tests/go-parity/parity/cases/feature_contracts.json` 无改动（26 `VERIFIED_GO_PARITY` +
+2 `APPROVED_SAFE_DIVERGENCE`）。`run_gate_inventory.py` 只产出证据，不授予发布权限。
+
+### 9.2 F01 Reality 根因、修复与证据
+
+**根因（测试框架/隔离环境假设，而非产品数据面缺陷）**
+
+- 旧夹具 `xray install --mode reality --domain example.com` 未传 `--target`，生成的目标
+  回落为 `example.com:443`。隔离 VM 没有公网出口，Reality 服务端向目标握手的连接在
+  DNS/TCP/TLS 阶段超时（`curl --socks5-hostname` 三次均在 15s 后超时；历史版本报
+  Connection reset/超时），因此不是 Go 配置生成或 Xray 数据面故障。
+- 复现证据：`tests/go-parity/evidence/rc-20261220/f01-root-cause/`（旧夹具运行日志：
+  `curl (28) Operation timed out after 15002ms`，`fixture-result.json` 19 passed / 4 failed）。
+- 同一 VM 内手工客户端访问本地 HTTP 源站返回 200 只能证明本地 HTTP 可达，不能证明
+  Reality 目标可用，故旧结论“数据面本身通”是误判。
+
+**修复（自包含、无公网依赖的端到端）**
+
+`tests/go-parity/parity/features/F01_test.py` 改为自带本地环境：
+
+1. 在 `/tmp/f01-pki-*` 生成临时 CA + 服务器证书（SAN `example.com`、`127.0.0.1`），
+   CA 仅临时安装到系统信任并在退出时恢复；
+2. 启动本地 TLS 1.3 目标 `127.0.0.1:18443`（记录 SNI 与握手结果）和本地 HTTP 源站
+   `127.0.0.1:18080`（记录命中路径与次数）；
+3. 安装命令显式指定 `--target 127.0.0.1:18443 --port 8443`，仍执行真实 `idleleo xray
+   install --mode reality --container --json`、真实 systemd 启动与 `xray -test`；
+4. 客户端使用真实 Xray SOCKS5（`127.0.0.1:10808`）访问唯一探针路径
+   `/f01-probe-<token>`，断言：HTTP 200 且响应体正确；HTTP 源站日志**恰好命中 1 次**
+   且路径为探针路径；服务端 access log 出现 `127.0.0.1:18080`；TLS 目标日志出现
+   `tls handshake ok` 且 SNI=`example.com`；客户端日志包含入站记录——证明流量确实经过
+   被测 Reality 服务与目标，而不是直接访问源站；
+5. 负向控制（`negative-controls.json`）：错误 publicKey、错误 shortId、错误 serverName
+   都必须被拒绝（`curl rc=56 / status=000`），且源站命中数为 0。
+
+**稳定性证据**
+
+- 全量门禁中的 F01：`33 passed, 0 failed, 48.58s`（`rc-20261220/gate/F01/`）；
+- 修复后连续三轮：`f01-stability/r1` 33/0/48.01s、`r2` 33/0/43.24s、`r3` 33/0/44.99s；
+- 每轮均保存 `handshake-evidence.json`、`negative-controls.json`、`config-redacted.json`
+  （私钥已脱敏）、`client.log`、`target-tls.log`、`origin-http.log`。
+
+**范围声明**：以上是隔离 QEMU VM + 本地 CA/目标/源站的真实 Xray 端到端握手，不是公网
+Reality 连通性验证；公网专项登记为 P2 `DEFERRED`（见 RC_ACCEPTANCE.md）。
+
+### 9.3 F20 fail2ban 根因、修复与双环境覆盖
+
+旧门禁有两个独立问题：
+
+1. **环境假设**：旧夹具断言“环境必须无 sshd unit/journal”，但 VM 与宿主都自带 sshd，
+   且 Debian 13 的 `/etc/fail2ban/jail.d/defaults-debian.conf` 已启用 `[sshd]`。
+2. **测试竞态**：Bash 基线直接调用真实 `systemctl restart fail2ban` 并写
+   `Restart=on-failure` drop-in；随后夹具对 `/etc/fail2ban` 执行 `rmtree+copytree`，与
+   systemd 启动/自动重启冲突（日志出现 `Found no accessible config files`）。Go 重启后
+   夹具在 daemon 尚未监听时调用 `fail2ban-client -x start`，把第二份配置流强制发给
+   已运行的 server，触发 `DuplicateJailException('sshd')` 并留下 0 个 jail。
+
+**修复内容**
+
+- 产品代码 [`internal/deploy/fail2ban.go`](../../internal/deploy/fail2ban.go)：
+  - 与 Bash 对齐：sshd jail 需要“存在 active ssh/sshd unit **且** journald 可读”，新增
+    `sshJournalReadable` 检查（systemd 不可读 SSH 日志时跳过并给出原因）；
+  - 若包内 `jail.d` 已有 `[sshd]`（Debian `defaults-debian.conf`），复用包定义并返回
+    `sshd jail already defined in …; reusing the package definition`，不重复写
+    `sshd.local`。
+- 单测 [`internal/deploy/fail2ban_env_test.go`](../../internal/deploy/fail2ban_env_test.go)
+  （9 类确定性场景，见 9.4）。
+- 夹具 [`tests/go-parity/parity/features/F20_test.py`](../../tests/go-parity/parity/features/F20_test.py)：
+  - 按真实环境计算 `sshdEnvironment` 并分支断言，不再要求用户提供无 sshd 服务器；
+  - Bash 基线只桩掉写操作型 `systemctl`（`daemon-reload/enable/restart`），
+    `is-active/is-enabled` 仍真实执行；
+  - 快照/恢复前先停止并等待 `fail2ban-server` 退出；去掉会污染运行态的重启；
+  - S3 改为有界轮询 `fail2ban-client ping`，必要时 `systemctl start fail2ban` 或普通
+    `fail2ban-client start`，永不使用 `-x start` 强制重放配置；
+  - 原有断言（5 个 jail、ban/unban、trust IPv4/IPv6、jail 开关、卸载保留外部配置、
+    幂等）全部保留，并新增“daemon 就绪”证据；Bash/Go 对比中 `sshd.local` 的分支差异
+    记为 `approved-difference`（Bash 写重复 `[sshd]`，Go 复用包定义）。
+
+**实测证据**
+
+| 环境 | 结果 | 证据 |
+|---|---|---|
+| VM：`ssh` unit active、journal 可读、`defaults-debian.conf` 含 `[sshd]` | **110 passed / 0 failed**（75.4s） | `rc-20261220/gate/F20/`（`observed.json.sshdEnvironment`：`activeUnit=ssh, journalReadable=true, packageDefinition=…defaults-debian.conf, goWritesSSHDJail=false`） |
+| 宿主：无 sshd、无 systemd（PID1 非 systemd）、fail2ban 1.1.0 | **111 passed / 0 failed**（10.2s） | `rc-20261220/f20-host/`（`activeUnit=""`, `sshdJailExpected=false`, `goWritesSSHDJail=false`） |
+| VM 连续稳定性 | 修复后 3 次连续 `--only F20` 均 0 failed（`f20-v2` 74.44s / `r2` 75.51s / `r3` 75.3s）；最终版夹具再经全量门禁 75.41s | `rc-20261220/f20-vm-stability/{f20-v2,f20-r2,f20-r3}/`、`rc-20261220/gate/F20/` |
+
+**新旧判据对应（未削弱）**
+
+| 旧判据（2026-12-18） | 现行判据（2026-12-20） |
+|---|---|
+| 要求环境无 sshd 才 PASS（VM 因自带 sshd 必 FAIL） | 按真实环境分支：有 sshd+journal→期望 Go 写 sshd.local（或复用包 `[sshd]`）；无 sshd→跳过并带原因。所有分支都必须 rc=0 且无失败断言 |
+| 5 个 jail 必须出现在 status 中 | 保留；按环境期望 `JAILS (+ sshd)`（有 sshd 或包定义 `[sshd]` 时） |
+| Bash/Go 文件逐字节一致 | 保留 8 个文件逐字节比较；`sshd.local` 在“有 sshd + 包 `[sshd]`”环境记 `approved-difference` 并给出原因；其他文件仍必须一致 |
+| sandbox/foreign 文件保护、卸载只删 manifest 文件 | 保留；新增 `TestFail2banForeignSSHDJailIsNotClobbered`、`TestFail2banUninstallPreservesOperatorConfigWithSSHD` |
+
+### 9.4 F20 环境独立单测矩阵（无 sshd/无 systemd 依赖）
+
+命令：`go test -count=1 ./internal/deploy -run Fail2ban -v`
+（完整输出 `tests/go-parity/evidence/rc-20261220/regression/fail2ban-unit.log`，全部 PASS）
+
+| 场景 | 覆盖测试 |
+|---|---|
+| 存在 sshd 服务（`sshd` 或 `ssh` unit active + journal 可读）写出 sshd jail | `TestFail2banSSHMatrix` 子用例 1、2 |
+| 不存在 sshd 服务（即使有 SSH 日志文件）跳过 sshd jail | `TestFail2banSSHMatrix` 子用例 3 |
+| 存在 SSH 日志但服务未运行 / journal 不可读 | `TestFail2banSSHMatrix` 子用例 3、4（`sshJournalReadable=false`） |
+| 不存在 SSH 日志 / journal 不可读 | `TestFail2banSSHMatrix` 子用例 4 |
+| fail2ban 未安装 | `TestFail2banNotInstalledState`（`Installed=false`，提示安装命令） |
+| fail2ban 已安装但未运行 | `TestFail2banInstalledButNotRunning`（报错并保留可审计 warning） |
+| 重复执行配置幂等 | `TestFail2banRepeatInstallIsIdempotent`（树摘要与 manifest 不变、不重复条目） |
+| 配置异常安全恢复 | `TestFail2banInstalledButNotRunning`（restart 失败时显式 warning、文件已落盘可诊断） |
+| 卸载保留非本工具用户配置 | `TestFail2banUninstallPreservesOperatorConfigWithSSHD`、`TestFail2banForeignSSHDJailIsNotClobbered` |
+| 包内 `[sshd]` 复用（Debian 13 fail2ban 1.1） | `TestFail2banReusesPackageSSHDJail` |
+| sandbox 根不触碰 systemd/journal | `TestFail2banSandboxRootSkipsSystemdJournal` |
+
+以上为**单元/接缝测试**（不依赖真实 sshd、systemd、宿主服务）；VM/宿主的 F20 夹具是
+**真实系统集成测试**，两类证据分别保存、互不冒充。整个过程没有卸载、禁用或修改宿主 SSH。
+
+### 9.5 28 项门禁结果映射（历史 → 当前）
+
+历史 2026-12-18：F01/F20 `FAIL`，其余 26 项 `PASS`，`BLOCKED=0`（原始输出保留在
+`tests/go-parity/evidence/gate-inventory-20261218/`）。当前 2026-12-20：
+F01–F28 **全部 PASS**，`FAIL=0`、`BLOCKED=0`。逐项对应与 RC 口径统计见
+[RC_ACCEPTANCE.md](RC_ACCEPTANCE.md)。

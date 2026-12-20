@@ -1,0 +1,45 @@
+{
+  "base": {
+    "configSha256": "b6cf3f4c52820c894ef735882da41723d7abdefd2336bfad782b86c8abbda238",
+    "listen": "0.0.0.0",
+    "port": 18443,
+    "serverNames": [
+      "example.com"
+    ],
+    "target": "example.com:443"
+  },
+  "edits": {
+    "port": {
+      "configSha256": "8046eaf0e2030fcc760d1413e4e0d6e03693a299da74a5363e2cda5008c814d6",
+      "from": 18443,
+      "shareUriPort": 19443,
+      "to": 19443
+    },
+    "rejectedCandidate": {
+      "configSha256": "b6cf3f4c52820c894ef735882da41723d7abdefd2336bfad782b86c8abbda238",
+      "rc": 1
+    },
+    "targetServerNames": {
+      "configSha256": "598d16fcba9c8f678b433344b84064f036acd5c6eb5e0e1e840216eaa108ce76",
+      "serverNames": [
+        "a.example.com",
+        "b.example.com"
+      ],
+      "target": "other.example.org:8443"
+    }
+  },
+  "sniGuard": {
+    "decoy": "refused: needs pre-existing decoy artifacts",
+    "isolate": {
+      "denyPort": 9403,
+      "fragments": [
+        "03-isolate.conf",
+        "127.0.0.1.realityServers",
+        "example.com.serverNames"
+      ]
+    },
+    "reject": {
+      "denyPort": 9404
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-19T20:21:02Z",
+      "detail": "statsquery exit 1: failed to dial 127.0.0.1:46097",
+      "job": "stats-collect",
+      "result": "failed"
+    }
+  ],
+  "root": "/tmp/final-gate-clean/F15/stats-work/schedule-root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-19T20:21:02Z"
+}

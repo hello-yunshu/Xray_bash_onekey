@@ -392,9 +392,38 @@ def main(f):
             "no-TTY fr uses its localized notice without fallback", repr(no_tty_fr.err))
 
     # ---- 5) 45-column PTY --------------------------------------------------
+    # The category menu is the installed-state home. Prepare a deterministic
+    # installed sandbox root so this check does not depend on whether an earlier
+    # fixture happened to leave /etc/idleleo metadata on the host.
+    menu_root = work / "installed-menu"
+    (menu_root / "etc/idleleo/v1").mkdir(parents=True, exist_ok=True)
+    (menu_root / ".idleleo-phase01-sandbox").write_text("I_ACCEPT_DISPOSABLE_SANDBOX\n", encoding="utf-8")
+    menu_config = json.dumps({
+        "inbounds": [{"tag": "main", "port": 443, "protocol": "vless",
+                      "settings": {"clients": []},
+                      "streamSettings": {"network": "ws", "security": "none"}}],
+        "outbounds": [{"protocol": "freedom", "tag": "direct"}],
+    }, separators=(",", ":")).encode("utf-8")
+    (menu_root / "etc/idleleo/conf/xray").mkdir(parents=True, exist_ok=True)
+    (menu_root / "etc/idleleo/conf/xray/config.json").write_bytes(menu_config)
+    menu_meta = {
+        "schemaVersion": 1, "activeEngine": "xray", "role": "node", "tls": "None",
+        "transport": "ws", "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+        "runtimeSha256": hashlib.sha256(menu_config).hexdigest(),
+        "ownedResources": ["usr/local/bin/xray", "etc/idleleo/conf/xray/config.json"],
+        "updatedAt": "2026-12-20T00:00:00Z",
+    }
+    (menu_root / "etc/idleleo/v1/metadata.json").write_text(
+        json.dumps(menu_meta, separators=(",", ":")), encoding="utf-8")
+    for rel in ("usr/local/bin/xray", "usr/local/bin/idleleo"):
+        path = menu_root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("test binary\n", encoding="utf-8")
+        path.chmod(0o755)
+
     tty = {"columns": 45, "rows": 40, "languages": {}}
     for lang in SUPPORTED:
-        rc, out = run_pty(f, lang)
+        rc, out = run_pty(f, lang, command_args=("--root", str(menu_root)))
         category_one = catalog_message(lang, "menu.category.1")
         exit_label = catalog_message(lang, "menu.exit")
         tty["languages"][lang] = {

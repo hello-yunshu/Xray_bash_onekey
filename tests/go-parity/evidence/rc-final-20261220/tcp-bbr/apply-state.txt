@@ -1,0 +1,9 @@
+bbr
+fq
+-rw-r--r-- 1 root root 228 Dec 19 20:10 /etc/sysctl.d/90-idleleo-tcp.conf
+# Managed by Xray_bash_onekey (Go): idleleo tcp
+# Profile: bbr-fq
+# Rollback: idleleo tcp rollback
+# Do not edit; use the idleleo CLI so rollback stays accurate.
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr

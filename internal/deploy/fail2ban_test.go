@@ -21,9 +21,10 @@ type fail2banStub struct {
 
 func stubFail2ban(t *testing.T, stub *fail2banStub, ip string) *fail2banStub {
 	t.Helper()
-	oldLook, oldRun, oldIP := lookPathFail2ban, runFail2ban, sshClientIP
+	oldLook, oldRun, oldIP, oldJournal := lookPathFail2ban, runFail2ban, sshClientIP, sshJournalReadable
 	lookPathFail2ban = func() (string, error) { return "/usr/bin/fail2ban-client", nil }
 	sshClientIP = func() string { return ip }
+	sshJournalReadable = func(context.Context, string) bool { return true }
 	runFail2ban = func(_ context.Context, _ string, args ...string) (host.ExecResult, error) {
 		stub.calls = append(stub.calls, strings.Join(args, " "))
 		switch {
@@ -69,7 +70,7 @@ func stubFail2ban(t *testing.T, stub *fail2banStub, ip string) *fail2banStub {
 		return host.ExecResult{}, nil
 	}
 	t.Cleanup(func() {
-		lookPathFail2ban, runFail2ban, sshClientIP = oldLook, oldRun, oldIP
+		lookPathFail2ban, runFail2ban, sshClientIP, sshJournalReadable = oldLook, oldRun, oldIP, oldJournal
 	})
 	return stub
 }

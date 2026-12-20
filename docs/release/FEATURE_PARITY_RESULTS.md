@@ -1,6 +1,26 @@
 # Phase 04 — F01–F28 功能迁移结果
 
-> 本文件只记录**证据变化**，不改变授权账本。
+> **2026-12-20 当前状态（以下第 1 节起的“28 PENDING / 0 签收 / 缺执行器”均为 2026-11
+> 历史快照，不再代表当前树）**：
+>
+> - `tests/go-parity/parity/cases/feature_contracts.json` 当前为
+>   **26 × `VERIFIED_GO_PARITY` + 2 × `APPROVED_SAFE_DIVERGENCE`（F20、F25）**，
+>   没有 PENDING 项；28 个 `tests/go-parity/parity/features/Fxx_test.py` 全部存在且
+>   非空壳。
+> - 当前产品提交 `1c05b26a831fc9781aadf2a791ef3b5522304c37`（第二轮收尾）在真实 QEMU
+>   Debian 13 + systemd 上再次干净顺序重跑：**28/28 PASS（FAIL 0 / BLOCKED 0）**，证据
+>   `tests/go-parity/evidence/rc-final-20261220/gate/`；上一轮 `e4067146c` 证据保留在
+>   `tests/go-parity/evidence/rc-20261220/gate/`（旧 2026-12-18 结果 26 PASS / 2 FAIL
+>   保留在 `tests/go-parity/evidence/gate-inventory-20261218/` 与
+>   [gate-inventory.md](gate-inventory.md) 第 0–8 节）。
+> - 能力补齐（仅 Go，Bash 冻结）：ACME DNS-01、EAB、Rill 管理命令、`stats --reset`
+>   已实现并由 Go 单测 + F12/F15/F22 + P1-16 Pebble 覆盖；详见
+>   [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 第 5 节与 [RC_AUDIT_OPTIMIZATION.md](RC_AUDIT_OPTIMIZATION.md)。
+> - F01/F20 的根因、修复与连续复验见 [gate-inventory.md](gate-inventory.md) 第 9 节；
+>   新旧口径统一映射与 P0/P1/P2 统计见 [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md)。
+> - 发布授权仍由受保护 CI 的 `check_release_gate.py` 判定，本文件不授予发布权限。
+>
+> 本文件第 1 节起保留历史记录，不改变授权账本。
 > `tests/go-parity/parity/cases/feature_contracts.json` 仍为 **28 ×
 > `PENDING_GO_IMPLEMENTATION`**，`evidence=null`；**没有**因为夹具或容器通过而升格。
 > 状态标签含义见 [FUNCTION_PARITY.md](../go/FUNCTION_PARITY.md) 第 1 节。

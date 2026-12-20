@@ -1,0 +1,12 @@
+{
+  "accountUrl": "",
+  "certificateFile": "/tmp/final-gate-clean/F12/acme-work/standalone/xray.crt",
+  "directoryUrl": "https://127.0.0.1:46619/directory",
+  "domain": "example.com",
+  "issued": false,
+  "keyFile": "/tmp/final-gate-clean/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-19T20:19:57Z",
+  "orderUrl": "",
+  "reason": "certificate valid until 2027-03-19T20:19:57Z; renew window 720h0m0s not reached",
+  "skipped": true
+}

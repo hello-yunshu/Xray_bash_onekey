@@ -1,0 +1,12 @@
+schemaVersion: 1
+channel: go
+version: 0.2.0-phase04
+sourceCommit: 1c05b26a831fc9781aadf2a791ef3b5522304c37
+goVersion: go1.27.4
+signature present: False
+linux-amd64: idleleo-linux-amd64 size=15343776 sha_ok=True size_ok=True -> OK
+linux-arm64: idleleo-linux-arm64 size=13959328 sha_ok=True size_ok=True -> OK
+SHA256SUMS covers all four artifacts: True
+amd64 version output: idleleo 0.2.0-phase04（Go）
+version contains manifest version: True
+ALL_OK: True

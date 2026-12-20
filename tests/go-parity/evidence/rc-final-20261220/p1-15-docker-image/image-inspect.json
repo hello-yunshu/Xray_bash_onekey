@@ -1,0 +1,107 @@
+[
+    {
+        "Id": "sha256:bf8cf4802894744db77301e14e605b076e930a999b041fb0f010bd57df42ab3b",
+        "RepoTags": [
+            "idleleo-product:p1"
+        ],
+        "RepoDigests": [],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-19T20:04:31.882086727Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "443/tcp": {},
+                "80/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": [
+                "idleleo"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "test ! -f /etc/idleleo/conf/xray/config.json || pgrep -f \"/usr/local/bin/xray\" > /dev/null 2>&1 || exit 1"
+                ],
+                "Interval": 30000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 10000000000,
+                "Retries": 3
+            },
+            "ArgsEscaped": true,
+            "Image": "",
+            "Volumes": {
+                "/etc/idleleo/cert": {},
+                "/etc/idleleo/conf": {},
+                "/etc/idleleo/info": {},
+                "/root/.acme.sh": {},
+                "/var/log/xray": {}
+            },
+            "WorkingDir": "/etc/idleleo",
+            "Entrypoint": [
+                "/docker-entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "org.opencontainers.image.description": "Xray management image with a systemd-free Go container entry",
+                "org.opencontainers.image.title": "idleleo"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 379158623,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/fsmbspy4lwh5hyd3cxc9szasj/diff:/var/lib/docker/overlay2/rij4idsx60m3ve3gqfkhflka7/diff:/var/lib/docker/overlay2/y36feup8yz6tcqec3cze44tdu/diff:/var/lib/docker/overlay2/2xgtwodfalbmwgs4cdyljyp5j/diff:/var/lib/docker/overlay2/1j1yw5yp9hubol2si7j58d5tx/diff:/var/lib/docker/overlay2/dh5i1xgca9rf0mgcilaem3gaq/diff:/var/lib/docker/overlay2/7bd7q2sd9hzr4sxxdbawqjdn3/diff:/var/lib/docker/overlay2/r8smjnmsslgxwqds654gp1cit/diff:/var/lib/docker/overlay2/2ijsrq08w15n3zhbsc6sz2k11/diff:/var/lib/docker/overlay2/vi22huk72f4n0lb9ko7zj9t2s/diff:/var/lib/docker/overlay2/0dmffipxbc22lzia86b21skfg/diff:/var/lib/docker/overlay2/389s6cv513nl5lkq0flvckq0j/diff:/var/lib/docker/overlay2/mwcfvwh46xudp4e9p10f99bzv/diff:/var/lib/docker/overlay2/stx21kjasd2cmc7wqjtyjb3s0/diff:/var/lib/docker/overlay2/k4afn23f9esl42essoxtkm8r6/diff:/var/lib/docker/overlay2/s5nved0j6al9b5701valkvwxj/diff:/var/lib/docker/overlay2/km0cpzy18vulre9hgpk6k0ea4/diff:/var/lib/docker/overlay2/0ex8p0zbstd3l1wcwhvdsx6b5/diff:/var/lib/docker/overlay2/zfhfr53f8fcld1u23ygz2rkqx/diff:/var/lib/docker/overlay2/xtszo7502nhx2zot6mmyobi53/diff:/var/lib/docker/overlay2/79seikecfzltpfxfibuwttngx/diff:/var/lib/docker/overlay2/11d81373d5874826c9b65bec23b9e2318e5820a8168e5d1c9e75729015d12c0b/diff",
+                "MergedDir": "/var/lib/docker/overlay2/rqz3n7q5owd87o5553wepm3ch/merged",
+                "UpperDir": "/var/lib/docker/overlay2/rqz3n7q5owd87o5553wepm3ch/diff",
+                "WorkDir": "/var/lib/docker/overlay2/rqz3n7q5owd87o5553wepm3ch/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2",
+                "sha256:d1e3906b9b2dacd261514cd1936d44a2d5be989b3d328243ad4f7acef1e4be56",
+                "sha256:10434b9f63f2a693aa413fbff2aa4a5e83096eb35eac0faebbaccbb6c432be3a",
+                "sha256:6031b32fba0d2d99d0ffb1766e85aa1d6194486e3f59e3ea4a11d6db8a6f6e73",
+                "sha256:48f50ce4093f3b5925bf3c17b1b8e91f579178cc7b32f2376d44f746dffcdbb6",
+                "sha256:3dd473501a770524b9f51fa8deeb57fd0b43486463e08a6d1ba3019350a3e346",
+                "sha256:07b3f20e60b86aa90fc42c2efec54d9bced8b9476c106ed50f6855d5bdcfdcc9",
+                "sha256:e41dbba2b195d98e70ddfe1e3ac97f77fea78d570e94921563760e5ef20a932f",
+                "sha256:c8e02ba4aaa5f62874b385d434faddb731271fc4e973c8a8c844ab81adfacddc",
+                "sha256:fbbc50473de3174fa08b00b74a46a40c587d0ef3241014a26d43771f93c39bac",
+                "sha256:6604e68501e6f1d5a70e6f473d61ebf59632802b44c8dd55ea10c075a62324ce",
+                "sha256:c4c486e4cecaf3c08b30244dd4ba2fc20a2e6cee8d656d5480a7ef7cdb3d8b1b",
+                "sha256:7b290e7df430aefe14346c8980d91c7716f1582b5eeae1c2f750bcace0a96d3b",
+                "sha256:731e002a021c50e1f574f74403faf5ef8f759b6480c05f1f884a86994da6c1be",
+                "sha256:db9e609ee4b9288c33adab690e56ef92c173067237f8be5c8a383906ae7212d7",
+                "sha256:8b37bef48d2134d0977af79a33a74b462ea802bff930917600401a64656ce4eb",
+                "sha256:d12baba16c704f9db65ab2632698388d1ec7d1539a0662eaa33c4c65a75a6f4c",
+                "sha256:cdb591acecd8955752119c7049d1616ee761aa8036a22545e1146af81e79f3c4",
+                "sha256:02eb42f810b3b63fb1c7e7ac3e50a0d3ec447ef76a3c690a02ac0f7916bf174b",
+                "sha256:1a0632753b1dee7ebb59b2aee0af7ae1e233e9de39ac90026769c19d2051466c",
+                "sha256:321b6720fc8ab7131183e8685af91307f7e7918bb79ff08c8ccb546c82045ddb",
+                "sha256:e8ed285ab314931696223ece31dca05bfcc572424fafea0cf8361fd35cfe9e51",
+                "sha256:7722bbd39fb747e9c4bf72a9a8ed227dcc575ffb800927b30ed7cd7a751e21a8"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-19T20:04:33.513844239Z"
+        }
+    }
+]

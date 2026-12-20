@@ -148,9 +148,14 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 		key = "cli.help.stats"
 	case "update":
 		key = "cli.help.update"
+	case "rill":
+		key = "cli.help.rill"
 	case "xray":
 		if len(args) >= 2 && args[0] == "logs" && args[1] == "clean" {
 			key = "cli.help.xray.logs.clean"
+		}
+		if len(args) >= 1 && args[0] == "cert" {
+			key = "cli.help.cert"
 		}
 	}
 	if key == "" {
@@ -255,7 +260,7 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 	case "speedtest":
 		return speedtestCommand(ctx, opts, cfg, args)
 	case "rill":
-		return rillCommand(opts, cfg, args)
+		return rillCommand(ctx, opts, cfg, args)
 	case "recover":
 		return recoverCommand(opts, cfg, args)
 	default:

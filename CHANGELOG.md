@@ -1,5 +1,112 @@
 # CHANGELOG
 
+## 未发布 — Go 管理器 RC 第二轮收尾（2026-12-20）
+
+> 状态：**RC 候选，未合并 main、未打 tag、未发 Release、未用生产私钥签名、未切换默认安装渠道**。
+> 产品提交 `1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`，
+> 草稿 PR #201）。Bash 冻结在 `v3.3.6`：`install.sh`、`scripts/` 与 `shell_version` 未改。
+> 制品 `dist/rc-1c05b26a8/`；证据 `tests/go-parity/evidence/rc-final-20261220/`。
+
+### 新增（仅 Go 管理器）
+
+- **ACME DNS-01**：`idleleo xray cert issue|renew --challenge dns-01`，支持通配符域名；
+  内置 `exec` 钩子（`present|cleanup FQDN VALUE`）与 `rfc2136` 动态更新（可选 TSIG、
+  自动/SOA 发现 zone）；支持自定义 `--dns-resolver`、传播超时/轮询与
+  `--dns-skip-propagation-check`。失败/成功均原子保留旧证书对。
+- **ACME EAB**：`--eab-kid/--eab-hmac` 或 `IDLELEO_ACME_EAB_KID/HMAC`；lego
+  `RegisterWithExternalAccountBinding`；CA 要求 EAB 而缺失时给出可操作提示；HMAC 不进入
+  日志、审计参数或 dry-run 输出；EAB HMAC 校验对齐 lego（仅 base64url）。
+- **Rill 管理命令**：`idleleo rill verify|diagnose|timeline|mode|route-stage|
+  auto status|confirm|revoke|fuse-ack` 转发原生 manager；`install` 按 Canonical Pin 或
+  不可变 Release SHA256SUMS 校验 bundle/helper、原生 helper 解包、官方安装器、自动/显式
+  升级与 `--yes`；`uninstall [--purge] --yes` 委派已安装两阶段卸载脚本。写操作沿用 root
+  与容器写入门禁。
+- **`stats --reset`**：`idleleo stats --reset --yes [--pattern] [--json]`，先 `-reset=true`
+  清零再 `-reset=false` 复核；缺 `--yes` 退出 1 且零查询；与 `--watch` 互斥；JSON 加
+  `reset:true`。
+- **P1 自动化夹具**：`tests/go-parity/acme/run_pebble_local.sh`（Pebble + challtestsrv，
+  EAB/HTTP-01/DNS-01/续期/失败）、`tests/go-parity/phase04/run_ubuntu2404_cycle.sh`、
+  `tests/go-parity/phase04/run_docker_product_cycle.sh`、
+  `tests/go-parity/parity/scripts/bench_cli_startup.py`。
+
+### 修复 / 优化
+
+- **卸载停止容器运行时**：systemd-free 产品容器中 `xray uninstall` 先经
+  `container.Down` 停止 Go 管理的 xray/nginx 并跳过 systemctl shim，避免配置删除后进程
+  仍监听端口；`nginx.Uninstall` 直连模式传 `NoService`。
+- **`xray cert status`**：缺失私钥不再误报 `keyPresent=true`（显式 `Lstat` 普通文件）。
+- **Rill Release 下载**：增加 512 MiB 上限与部分文件清理。
+- **i18n 延迟加载**：1.4 MB 目录不再在 `init` 解析；机器命令启动 −62%~−71%、最大 RSS
+  −37%~−38%、并行 16/32 次分别提速 3.62×/2.18×（`optimization/startup-memory.json`）。
+- **卸载卷语义**：Docker `VOLUME`（`/etc/idleleo/conf`、`/var/log/xray`）目录保留属预期，
+  受管文件已移除；文档记录说明性警告。
+
+### 验证
+
+- 28 项功能门禁（产品提交 `1c05b26a8`，QEMU Debian 13 + systemd，固定 Bash oracle
+  `3b2a5045…`）：**PASS 28 / FAIL 0 / BLOCKED 0**（`rc-final-20261220/gate/`）。
+- P0 17/17 PASS；L0 **83/83**；`gofmt`/`go vet`/`go test`/`go test -race`/`go mod verify`
+  全部通过；amd64+arm64 交叉编译 4 制品。
+- P1-02 Ubuntu 24.04（真实 systemd 容器）30/0；P1-04 arm64 **QEMU 模拟**（非实机）PASS；
+  P1-15 真实 Docker 产品镜像 39/0；P1-16 Pebble ACME 51/0；P1-11 临时测试密钥流程 PASS
+  （生产私钥人工签名仍 DEFERRED）。
+- 双机 relay 6/6、netem 10/10、TCP/BBR apply→重启持久化→rollback、Phase 03 218/0。
+- CI（push + 草稿 PR #201）：9 个相关工作流已触发但持续 pending/queued、无 runner 接单，
+  P1-12 记为 **BLOCKED**；本地同口径全部通过，不伪造 CI 结果；未合并 main、未触发 Release/tag。
+
+## 未发布 — Go 管理器 RC 收尾（2026-12-20）
+
+> 状态：**RC 候选，未合并 main、未打 tag、未发 Release、未用生产私钥签名、未切换默认安装渠道**。
+> 产品提交 `e4067146c68209cdecdb0e1487bb92daa69c7261`（分支 `work/go-hardening-parity-20261119`）。
+
+### 修复
+
+- **F01 Reality 端到端验收根因修复（测试框架假设，非产品数据面）**：旧夹具未指定
+  `--target`，默认连接公网 `example.com:443`，隔离 VM 无公网出口导致握手超时/重置。
+  夹具改为自包含本地环境：临时 CA + 本地 TLS 1.3 target（`127.0.0.1:18443`，SNI 记录）+
+  本地 HTTP origin（`127.0.0.1:18080`，命中计数），真实 Xray SOCKS5 客户端访问唯一探针
+  路径，断言 HTTP 200、origin 恰好命中 1 次、access log 与 TLS 握手日志；增加错误
+  publicKey / shortId / serverName 三个负向控制（均被拒绝且 origin 命中 0）。修复后
+  连续三轮 33/0（另有全量门禁一轮 33/0），无公网依赖。
+- **F20 fail2ban 环境依赖与竞态修复**：
+  - Go 管理器 [`internal/deploy/fail2ban.go`](internal/deploy/fail2ban.go) 补齐 journald
+    可读性检查（与 Bash 对齐），并在包内 `jail.d` 已定义 `[sshd]`（Debian 13
+    `defaults-debian.conf`）时复用包定义而非重写 `sshd.local`；
+  - 新增确定性单测 [`internal/deploy/fail2ban_env_test.go`](internal/deploy/fail2ban_env_test.go)
+    覆盖 sshd/ssh 分支、无 active unit、journal 不可读、未安装、已安装未运行、重复安装幂等、
+    包 `[sshd]` 复用、外部 jail 不被覆盖、卸载保留用户配置等 9 类场景；
+  - 夹具按真实环境分支断言，Bash 基线桩掉写操作型 `systemctl`，快照/恢复前停止并等待
+    `fail2ban-server` 退出，S3 改为有界轮询 `ping` 并避免 `fail2ban-client -x start`
+    对运行中 server 重放配置（原会导致 `DuplicateJailException('sshd')`）。VM（有 sshd +
+    systemd）110/0，宿主（无 sshd/无 systemd）111/0，修复后三轮 VM 连续 0 failed。
+- **F23/F24 夹具去除对宿主安装态的顺序依赖**：F23 为 PTY 菜单自备安装态沙箱根，F24 在
+  隔离空根断言 `rc=3` 且零写入。
+- **Rill canonical 同步**：用 `scripts/generate_rill_host_contract.py` 重新生成
+  [`repository_files/rill_integration/HOST_CONTRACT.json`](repository_files/rill_integration/HOST_CONTRACT.json)
+  （修复 `#198` 改动 `install.sh` 后 main 上 `Sync Rill Canonical` 的 release surface
+  摘要过期；`verify_rill_host_contract.py` PASS，待合入 main 后该计划任务转绿）。
+- **Phase 03 迁移 E2E 脚本适配当前严格契约**：只读 `bridge audit/status` 不再传
+  `--container`；TLS 私钥按服务策略设置属组/模式（relay 无 xray unit 时为 0600）；
+  GeoData 夹具补齐 `.sha256sum`；容器专属写确认门禁仅在容器标记存在时断言；已接管后
+  Bash `-u` 的拒绝语义按现行安装器断言；快照基线贴近各步骤。
+
+### 验证
+
+- 门禁 F01–F28（QEMU Debian 13 + systemd）：**PASS 28 / FAIL 0 / BLOCKED 0**（证据
+  `tests/go-parity/evidence/rc-20261220/gate/`；历史 2026-12-18 为 26/2/0，原始证据保留）。
+- L0 功能对等 **83/83 MATCH**；`go test -count=1 ./...` 与 `go test -race -count=1 ./...`
+  均 `rc=0`；`gofmt -l cmd internal tests` 为空；`go vet ./...`、`go mod verify` 通过。
+- 双机中转 6/6、TCP/BBR 事务（apply→冷重启持久化→rollback）、受控 loopback netem
+  延迟/丢包/超时/断连、Phase 03 迁移 E2E（见 `docs/release/RC_ACCEPTANCE.md`）。
+- 发布候选制品 `dist/rc-e4067146c/`：amd64/arm64 主二进制与 recover 二进制、`SHA256SUMS`、
+  未签名 `manifest.json`；已用一次性测试密钥验证签名/拒绝篡改/拒绝未签名（测试密钥不在
+  生产信任链，生产锚点未变），详见 `docs/release/signing-handoff.md`。
+
+### 未发布说明
+
+- 未直接合并 `main`；未推送 tag；未创建 Release；未修改 Bash 默认入口与 bridge 资产；
+  生产签名与公网专项验证（公网 CA、运营商网络、云厂商防火墙、跨地域性能、公网 BBR 收益、
+  公网 Reality 连通性）保持为外部/人工门禁；DNS-01/EAB 明确为未实现能力。
 ## 3.3.7 — 2026-12-19
 
 - Rill Xray Agent 使用 RillML 1.10.0 的签名索引。原生安装程序覆盖 x86_64、aarch64 和 arm 三种 Linux musl 目标，宿主契约与辅助程序校验逻辑保持一致。

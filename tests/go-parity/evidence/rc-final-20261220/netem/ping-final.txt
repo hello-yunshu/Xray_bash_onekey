@@ -1,0 +1,8 @@
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.213 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.347 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.365 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2042ms
+rtt min/avg/max/mdev = 0.213/0.308/0.365/0.067 ms

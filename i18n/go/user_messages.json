@@ -8128,6 +8128,354 @@
       "literal": "freedom-allow-rule=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line naming the 26.11 Freedom allow default for an edit; parsed by scripts and asserted by tests, so translating it would break that contract."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "domain is required",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "unsupported ACME challenge %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "domain, cert file and key file are required",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "rfc2136 could not discover the zone for %s; pass --dns-zone",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "DNS propagation timeout and polling interval must be positive",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "--dns-provider exec requires --dns-hook (or IDLELEO_ACME_DNS_HOOK)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s must be a regular executable file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "--dns-provider rfc2136 requires --dns-nameserver (or IDLELEO_ACME_DNS_NAMESERVER)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "unsupported RFC2136 TSIG algorithm %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "--dns-tsig-key requires --dns-tsig-secret (or IDLELEO_ACME_DNS_TSIG_SECRET)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "--dns-tsig-secret requires --dns-tsig-key",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "--eab-kid and --eab-hmac must be provided together",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "EAB kid and HMAC must not contain whitespace",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/lego.go",
+      "literal": "%w (this CA requires external account binding; pass --eab-kid and --eab-hmac or set IDLELEO_ACME_EAB_KID/IDLELEO_ACME_EAB_HMAC)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "--dns-propagation-timeout must be a duration such as 60s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "--dns-polling-interval must be a positive duration such as 2s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "--challenge must be http-01 or dns-01",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "installed=false",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "reset=true",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "Rill pin %s must be a regular non-symlink file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "Rill pin %s is unexpectedly large",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "Rill pin %s has no valid bundleSha256",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "Rill pin %s has an invalid helper digest for %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "%s must be a regular non-symlink file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "expected SHA-256 digest is not valid",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "bundle %s is not a regular file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "bundle member %s is not a regular file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "bundle member %s has an unsupported size",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "verified Rill bundle does not contain %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "malformed SHA256SUMS line",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "SHA256SUMS must list %s exactly once (found %d)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "release version %q is not canonical (X.Y.Z)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "release version %s predates the native Rill helper floor %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "unsupported ACME challenge %q (supported: http-01, dns-01)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s failed: %w: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "rfc2136 update %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "rfc2136 update %s: empty response",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "rfc2136 update %s failed: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "rfc2136 update %s: server response was not TSIG signed",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "rfc2136 discover zone for %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s is unavailable: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "invalid RFC2136 nameserver %q: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "--dns-tsig-secret must be base64 encoded: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "unsupported DNS provider %q (supported: exec, rfc2136)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "EAB HMAC is not valid base64url/base64: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "challenge: dns-01 (%s)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "eab: kid=%s (hmac configured)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "download %s: unexpected HTTP status %d",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "rill install: state=installed upgrade=%t bundleSha256=%s helperSha256=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "rill uninstall: state=removed purged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "read Rill pin %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "decode Rill pin %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "SHA-256 mismatch for %s: got %s want %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "open bundle archive: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "read bundle archive: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/rill.go",
+      "literal": "extract bundle member %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "download %s exceeds %d bytes",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
   ],
   "dynamicKeyAllowlist": [

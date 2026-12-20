@@ -1,0 +1,12 @@
+{
+  "accountUrl": "https://127.0.0.1:46619/acct/1",
+  "certificateFile": "/tmp/final-gate-clean/F12/acme-work/standalone/xray.crt",
+  "directoryUrl": "https://127.0.0.1:46619/directory",
+  "domain": "example.com",
+  "issued": true,
+  "keyFile": "/tmp/final-gate-clean/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-19T20:19:57Z",
+  "orderUrl": "",
+  "serial": "d01ae356e5cbd07",
+  "skipped": false
+}

@@ -530,6 +530,36 @@ def main(f):
             f.check(pre.get("renewBefore") == "720h0m0s", "dry-run echoes the renew window")
         f.check(f.tree_digest(standalone) == before, "dry-run wrote nothing")
 
+        # 1b) DNS-01 wildcard and EAB dry-run/argument validation remains
+        # read-only and never prints the EAB HMAC. The full DNS-01 + EAB
+        # issuance/renewal/failure protocol path runs against Pebble in
+        # tests/go-parity/acme/run_pebble_local.sh (P1-16).
+        eab_secret = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY"
+        dns_dry = f.run([
+            f.go, "xray", "cert", "renew", "--domain", "*.example.com",
+            "--challenge", "dns-01", "--dns-provider", "exec", "--dns-hook", "/bin/true",
+            "--eab-kid", "kid-1", "--eab-hmac", eab_secret,
+            "--cert-out", str(base / "dns-missing.crt"), "--key-out", str(base / "dns-missing.key"),
+            "--directory", "https://ca.example/dir", "--dry-run",
+        ], timeout=60)
+        f.check(dns_dry.rc == 0, "dns-01 + EAB dry-run exits 0", f"rc={dns_dry.rc} {dns_dry.err[:200]}")
+        f.check("challenge: dns-01 (exec hook /bin/true)" in dns_dry.out,
+                "dns-01 dry-run reports the exec challenge", dns_dry.out[:240])
+        f.check("eab: kid=kid-1 (hmac configured)" in dns_dry.out,
+                "dry-run reports configured EAB without the HMAC", dns_dry.out[:240])
+        f.check("http-01" not in dns_dry.out and eab_secret not in (dns_dry.out + dns_dry.err),
+                "dry-run leaks neither http-01 nor the EAB HMAC", dns_dry.out[:240])
+        f.write_json("dns-eab-dry-run.json", {
+            "exit": dns_dry.rc, "stdout": dns_dry.out.strip(), "stderr": dns_dry.err.strip(),
+        })
+        bad_challenge = f.run([
+            f.go, "xray", "cert", "issue", "--domain", "*.example.com",
+            "--challenge", "bogus", "--cert-out", str(base / "bad.crt"),
+            "--key-out", str(base / "bad.key"), "--directory", "https://ca.example/dir",
+        ], timeout=30)
+        f.check(bad_challenge.rc == 2, "unknown challenge is refused with exit 2",
+                f"rc={bad_challenge.rc} {bad_challenge.err[:160]}")
+
         # 2) real issuance against the local CA.
         issue = run_cert(f, "issue", "example.com", webroot, cert, key, common)
         f.check(issue.rc == 0, "local CA issuance exit 0", f"rc={issue.rc} {issue.err[:400]}")

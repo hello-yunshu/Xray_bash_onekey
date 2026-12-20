@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "inContainer": true,
+  "mode": "direct",
+  "xray": {
+    "required": true,
+    "config": true,
+    "pidFile": "/run/idleleo/container-xray.pid",
+    "pid": 198,
+    "alive": true,
+    "source": "direct"
+  },
+  "nginx": {
+    "required": true,
+    "config": true,
+    "pidFile": "/run/idleleo/container-nginx.pid",
+    "pid": 279,
+    "alive": false,
+    "source": "direct"
+  },
+  "warnings": [
+    "nginx pid file is stale"
+  ]
+}
