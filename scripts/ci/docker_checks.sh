@@ -15,6 +15,7 @@ cleanup() {
     set +e
     docker compose -p audit-compose -f "$repo/docker-compose.yml" down -v >/dev/null 2>&1
     docker rm -f audit-docker audit-docker-entry audit-docker-default audit-docker-cmd >/dev/null 2>&1
+    docker volume rm audit-conf audit-cert audit-info audit-v1 audit-acme audit-alerts audit-schedule audit-backup audit-state audit-logs audit-acmesh >/dev/null 2>&1
     rm -rf /tmp/audit-docker
 }
 trap cleanup EXIT
@@ -85,7 +86,11 @@ echo "PASS R01 image runtime layout, versions metadata, symlinks and state direc
 # R02: entrypoint modes and systemd-free Go container lifecycle
 # ---------------------------------------------------------------------------
 log "R02 status before configuration"
-docker run -d --name audit-docker --cap-add NET_ADMIN -p 18444:18444 \
+VOLARGS=(-v audit-conf:/etc/idleleo/conf -v audit-cert:/etc/idleleo/cert -v audit-info:/etc/idleleo/info
+    -v audit-v1:/etc/idleleo/v1 -v audit-acme:/etc/idleleo/acme -v audit-alerts:/etc/idleleo/alerts
+    -v audit-schedule:/etc/idleleo/schedule -v audit-backup:/etc/idleleo/backup
+    -v audit-state:/var/lib/idleleo -v audit-logs:/var/log/xray -v audit-acmesh:/root/.acme.sh)
+docker run -d --name audit-docker --cap-add NET_ADMIN -p 18444:18444 "${VOLARGS[@]}" \
     --entrypoint /bin/bash "$image" -c 'sleep infinity' >/dev/null
 
 STATUS0=$(docker exec audit-docker /opt/idleleo/bin/idleleo --root / --lang en --json container status)
@@ -196,16 +201,16 @@ echo "PASS R02 container down stops xray and is idempotent"
 # killed service, SIGTERM stops cleanly; arbitrary command is exec'd.
 # ---------------------------------------------------------------------------
 log "R02 entrypoint start mode + watchdog + graceful stop"
-docker commit audit-docker idleleo-audit:configured >/dev/null
 docker rm -f audit-docker >/dev/null
-docker run -d --name audit-docker-entry --cap-add NET_ADMIN -p 18444:18444 \
-    idleleo-audit:configured start >/dev/null
+docker run -d --name audit-docker-entry --cap-add NET_ADMIN -p 18444:18444 "${VOLARGS[@]}" \
+    "$image" start >/dev/null
 WAITED=0
 for i in $(seq 1 30); do
     docker logs audit-docker-entry > /tmp/audit-docker/entry-start.log 2>&1 || true
     if grep -q 'Services started. Daemon mode.' /tmp/audit-docker/entry-start.log; then WAITED=1; break; fi
     sleep 1
 done
+cat /tmp/audit-docker/entry-start.log || true
 [ "$WAITED" = "1" ]
 cat /tmp/audit-docker/entry-start.log
 grep -q 'Starting managed services (Go container mode)' /tmp/audit-docker/entry-start.log

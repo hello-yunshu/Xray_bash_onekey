@@ -30,9 +30,12 @@ fi
 
 cat > "$stage/nginx/conf/nginx.conf" <<EOF
 ${module_line}
+pid /usr/local/nginx/logs/nginx.pid;
+error_log /usr/local/nginx/logs/error.log;
 worker_processes 1;
 events { worker_connections 128; }
 http {
+    access_log /usr/local/nginx/logs/access.log;
     server {
         listen 127.0.0.1:18099;
         server_name _;
