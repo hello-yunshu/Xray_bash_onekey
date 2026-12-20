@@ -51,6 +51,7 @@ echo "PASS R01 image entrypoint/cmd/healthcheck/ports/volume metadata"
 
 docker run --rm --entrypoint /bin/bash "$image" -c '
 set -euo pipefail
+trap "echo LAYOUT_FAIL line \$LINENO" ERR
 /opt/idleleo/bin/idleleo --lang en --version | grep -q .
 /usr/local/bin/xray version | head -n 1
 /usr/local/nginx/sbin/nginx -v
@@ -63,7 +64,10 @@ test -x /etc/idleleo/install.sh
 test -L /usr/bin/idleleo
 test "$(readlink /usr/bin/idleleo)" = /etc/idleleo/install.sh
 test "$(readlink /usr/local/etc/xray/config.json)" = /etc/idleleo/conf/xray/config.json
+test -L /usr/local/share/xray
 test "$(readlink /usr/local/share/xray)" = /etc/idleleo/share/xray
+test -f /usr/local/share/xray/geoip.dat
+test -f /usr/local/share/xray/geosite.dat
 test -x /usr/local/bin/systemctl
 test -x /docker-entrypoint.sh
 for d in conf cert info logs tmp v1 acme alerts schedule backup; do

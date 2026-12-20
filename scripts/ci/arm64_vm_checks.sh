@@ -9,7 +9,7 @@ xray_arm64=${2:?usage: arm64_vm_checks.sh <idleleo-arm64> <xray-arm64> [outdir]}
 outdir=${3:-$PWD}
 
 IMAGE_VERSION="20261217-2695"
-IMAGE_NAME="debian-12-genericcloud-arm64.qcow2"
+IMAGE_NAME="debian-12-genericcloud-arm64-${IMAGE_VERSION}.qcow2"
 IMAGE_URL="https://cloud.debian.org/images/cloud/bookworm/${IMAGE_VERSION}/${IMAGE_NAME}"
 SUMS_URL="https://cloud.debian.org/images/cloud/bookworm/${IMAGE_VERSION}/SHA512SUMS"
 
@@ -132,7 +132,7 @@ PY
 assert "arm64 xray.service active" test "$(run_vm systemctl is-active xray.service)" = active
 run_vm "ss -ltn | grep -q :8443"
 echo "PASS arm64 port 8443 listening"
-XVER=$(run_vm "/usr/local/bin/xray version" | head -1)
+XVER=$(run_vm "/usr/local/bin/xray version" | sed -n "1p")
 echo "guest xray: $XVER"
 assert "arm64 guest xray version" grep -qi Xray <<<"$XVER"
 

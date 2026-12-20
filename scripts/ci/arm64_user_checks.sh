@@ -27,7 +27,7 @@ assert "reality config has realitySettings" grep -q '"realitySettings"' "$WORK/r
 assert "reality config serverNames" grep -q '"example.com"' "$WORK/reality.json"
 assert "generated config mode 600" bash -c '[ "$(stat -c %a "'"$WORK"'/reality.json")" = 600 ]'
 
-XRAY_VER=$(q "$xray_arm64" version | head -1)
+XRAY_VER=$(q "$xray_arm64" version | sed -n "1p")
 echo "arm64 xray: $XRAY_VER"
 assert "arm64 xray version output" grep -qi 'Xray' <<<"$XRAY_VER"
 q "$xray_arm64" run -test -config "$WORK/reality.json" > /tmp/arm64-xray-test.log 2>&1

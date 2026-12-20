@@ -59,8 +59,21 @@ server {
 EOF
 nginx -t && systemctl enable --now nginx'
 assert "origin nginx active" bash -c '[ "$(docker exec audit-origin systemctl is-active nginx)" = active ]'
-docker exec audit-origin curl -fsS --max-time 3 http://127.0.0.1:9001/ | grep -q origin-primary
-docker exec audit-origin curl -fsS --max-time 3 http://127.0.0.1:9002/ | grep -q origin-standby
+wait_origin() { # port pattern
+    for _ in $(seq 1 40); do
+        if docker exec audit-origin curl -fsS --max-time 2 "http://127.0.0.1:$1/" 2>/dev/null | grep -q "$2"; then
+            return 0
+        fi
+        sleep 0.25
+    done
+    echo "origin endpoint :$1 did not serve $2" >&2
+    docker exec audit-origin ss -ltnp >&2 || true
+    docker exec audit-origin nginx -T >&2 || true
+    docker exec audit-origin tail -n 100 /var/log/nginx/error.log >&2 || true
+    return 1
+}
+wait_origin 9001 origin-primary
+wait_origin 9002 origin-standby
 echo "PASS origin primary/standby endpoints serve distinct bodies"
 
 # ---------------------------------------------------------------------------

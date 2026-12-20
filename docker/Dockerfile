@@ -110,7 +110,6 @@ COPY i18n/languages/ /etc/idleleo/languages/
 
 RUN ln -sf /etc/idleleo/install.sh /usr/bin/idleleo && \
     ln -sf /etc/idleleo/conf/xray/config.json /usr/local/etc/xray/config.json && \
-    ln -sf /etc/idleleo/share/xray /usr/local/share/xray && \
     chmod +x /etc/idleleo/install.sh /etc/idleleo/scripts/auto_update.sh \
     /etc/idleleo/scripts/fail2ban_manager.sh \
     /etc/idleleo/scripts/file_manager.sh /etc/idleleo/scripts/traffic_blocker.sh \
@@ -120,7 +119,12 @@ RUN ln -sf /etc/idleleo/install.sh /usr/bin/idleleo && \
     /etc/idleleo/tmp /etc/idleleo/share/xray /etc/idleleo/scripts \
     /etc/idleleo/v1 /etc/idleleo/acme /etc/idleleo/alerts \
     /etc/idleleo/schedule /etc/idleleo/backup /var/lib/idleleo \
-    /var/log/xray /root/.acme.sh
+    /var/log/xray /root/.acme.sh && \
+    if [ -d /usr/local/share/xray ] && [ ! -L /usr/local/share/xray ]; then \
+        cp -a /usr/local/share/xray/. /etc/idleleo/share/xray/ && \
+        rm -rf /usr/local/share/xray; \
+    fi && \
+    ln -sfn /etc/idleleo/share/xray /usr/local/share/xray
 
 RUN mkdir -p /etc/systemd/system && \
     printf '[Unit]\nDescription=Xray Service\n[Service]\nType=simple\nExecStart=/usr/local/bin/xray run -config /usr/local/etc/xray/config.json\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/xray.service && \

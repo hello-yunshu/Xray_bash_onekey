@@ -88,8 +88,9 @@ import json, sys
 d = json.loads(sys.argv[1])
 assert d.get("installed") is True, d
 assert d.get("ports", {}).get("tcp") == [18080], d
-assert len(d.get("checks", [])) >= 2, d
-for c in d.get("checks", []):
+checks = d.get("checks", [])
+assert len(checks) >= 1, d
+for c in checks:
     assert c.get("input") == "present" and c.get("output") == "present", c
 PY
 

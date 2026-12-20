@@ -76,8 +76,9 @@ echo "PASS baseline client traffic reaches host:80"
 
 # S09: append matching sni_error log lines; fail2ban must detect and really ban.
 sleep 1
+NOW_TS=$(LC_ALL=C date -u +'%d/%b/%Y:%H:%M:%S +0000')
 for i in 1 2 3 4 5 6; do
-    printf '198.51.100.88 [20/Dec/2026:14:00:0%s +0000] "evil.example" TLSv1.3 1\n' "$i" >> /usr/local/nginx/logs/sni_error.log
+    printf '198.51.100.88 [%s] "evil.example" TLSv1.3 1\n' "$NOW_TS" >> /usr/local/nginx/logs/sni_error.log
 done
 BANNED=0
 for i in $(seq 1 40); do

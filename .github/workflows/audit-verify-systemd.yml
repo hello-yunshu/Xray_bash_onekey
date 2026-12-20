@@ -65,7 +65,7 @@ jobs:
           ENV DEBIAN_FRONTEND=noninteractive
           RUN apt-get update && apt-get install -y --no-install-recommends \
               systemd systemd-sysv dbus nginx-light libnginx-mod-stream logrotate \
-              curl openssl ca-certificates iproute2 procps passwd hostname \
+              curl openssl ca-certificates iproute2 procps passwd hostname python3 \
               && rm -rf /var/lib/apt/lists/*
           STOPSIGNAL SIGRTMIN+3
           CMD ["/lib/systemd/systemd"]
@@ -77,7 +77,7 @@ jobs:
           ENV DEBIAN_FRONTEND=noninteractive
           RUN apt-get update && apt-get install -y --no-install-recommends \
               systemd systemd-sysv dbus nginx libnginx-mod-stream logrotate \
-              curl openssl ca-certificates iproute2 procps passwd hostname \
+              curl openssl ca-certificates iproute2 procps passwd hostname python3 \
               && rm -rf /var/lib/apt/lists/*
           STOPSIGNAL SIGRTMIN+3
           CMD ["/sbin/init"]
@@ -87,8 +87,8 @@ jobs:
               cat > ci-image/Dockerfile <<'EOF'
           FROM quay.io/centos/centos@sha256:b33c02027732769fe042ef2c4b9ae7ba3f60bd9c04cc4bc0bae4ab99b25c9da9
           RUN dnf install -y --setopt=install_weak_deps=False \
-              systemd dbus nginx nginx-mod-stream logrotate curl openssl ca-certificates \
-              iproute procps-ng shadow-utils util-linux \
+              systemd dbus nginx nginx-mod-stream logrotate openssl ca-certificates \
+              iproute procps-ng shadow-utils util-linux python3 \
               && dnf clean all
           STOPSIGNAL SIGRTMIN+3
           CMD ["/sbin/init"]
