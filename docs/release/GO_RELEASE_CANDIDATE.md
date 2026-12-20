@@ -76,6 +76,7 @@ sha256sum -c SHA256SUMS
 | P2 外部专项 EXT-01..06（虚拟环境等价，非真实公网） | **6/6 PASS**：Pebble 51/0、虚拟外网 10/0（Reality/线路/profile/防火墙/iperf3/BBR 对照） | `ext-virtual-20261221/` |
 | Rill 真实 v1.0.1 资产（沙箱根） | 安装/官方校验/升级/篡改与缺 pin 拒绝 PASS；沙箱 uninstall rc=8 | `ext-virtual-20261221/rill-real/` |
 | P3-04 独立 VM 闭环（安装→热加删→repair→重启→client-probe→备份/恢复） | **PASS**（QEMU VM Debian 13 + systemd 257，虚拟环境） | `p3-04-vm-20261221/` |
+| 多版本 Xray 矩阵（arm64，v26.11.9/v26.10.31/v26.10.21） | **PASS**：三版 config 解析 + 部署 + 真实客户端请求 | `tests/e2e-diff/evidence/versions-20261221/` |
 
 本轮补齐能力（原 NI-01..04）：**DNS-01、EAB、Rill 管理命令、`stats --reset`** 均已实现并
 通过 Go 单测/F12/F15/F22/P1-16 覆盖，详见 [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 第 5 节。

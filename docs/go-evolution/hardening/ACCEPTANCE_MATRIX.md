@@ -35,7 +35,7 @@
 | T11 | M8 纯 Bash ACME | `BLOCKED` | 镜像无 `acme.sh` 且无外部 ACME 端点；驱动输出 `status=BLOCKED`、rc=3 | `HYBRID_BASH_GO` 有历史证据，不等于纯 Bash |
 | T12 | 接管/迁移对等 | `LOCAL_RUN` PARTIAL | `a56a448d`：`run_r1_upgrade.sh` R1/R2 85 PASS / 1 INJ FAIL（Nginx 下载 partial file）；`43ceb680`：`E2E_RUN_ID=20261119-inj E2E_PATHS=inj E2E_ONLY=M4` 26/26 PASS | 容器内旧安装；2026-12-21 P3-04 独立 VM 仅覆盖全新安装，接管/迁移到独立 VM 未执行 |
 | T13 | doctor 证据分级与真实客户端探针 | `LOCAL_RUN` PASS | `911f91d2`/`de43a36b`；raw/ws/grpc/xhttp 四条 P3 各 62/62、`E13b` rc=0；`20261119-m10relay2` relay `relay-probe=ok`、rc=0、`REAL_CLIENT_PASS` | relay 证明转发而非 VLESS；证书链/外部 origin 见 limitations |
-| T14 | update preflight readiness | `LOCAL_RUN` PASS | `04d06cf4`；`go test ./internal/componentupdate` rc=0；`not-run` → `compatible=false`、`readiness=unverified` | 真实多版本二进制矩阵未执行 |
+| T14 | update preflight readiness | `LOCAL_RUN` PASS | `04d06cf4`；`go test ./internal/componentupdate` rc=0；`not-run` → `compatible=false`、`readiness=unverified` | 2026-12-21 已执行 `run_xray_versions.sh`：v26.10.21/v26.10.31/v26.11.9（arm64）均 config PASS + deploy/真实客户端 PASS，证据 `tests/e2e-diff/evidence/versions-20261221/` |
 | T15 | hot-user 持久化/崩溃/移除回归 | `LOCAL_RUN` PASS | `de43a36b`；`E2E_RUN_ID=20261119-p3raw2` 及 ws/grpc/xhttp 变体各 62/62，driver_rc=0 | 容器内真实 systemd/Xray/nginx/TLS origin |
 | T16 | 全量回归 | `LOCAL_RUN` PASS | `4ab08050`；`gofmt -l cmd internal tests` 无输出；`go vet ./...` rc=0；`go build ./...` rc=0；`go test -count=1 ./...` rc=0（25 个包 `ok`，0 FAIL） | 同一 SHA 上真实 CI 六项 success |
 

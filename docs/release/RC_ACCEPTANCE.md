@@ -156,6 +156,7 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | Ubuntu 24.04 | Ubuntu 24.04.5 + systemd 容器安装/升级/卸载 | **PASS**：`p1-02-ubuntu2404/`（30/0） |
 | arm64 | QEMU user-mode **模拟**执行最终 arm64 制品 | **PASS（模拟）**：`p1-04-arm64/` |
 | 独立 VM 边界（P3-04） | QEMU 虚拟机（Debian 13 + systemd 257 + TCG）：安装 → 热加/热删 → repair → 重启 → doctor --client-probe → 备份/恢复 | **PASS（虚拟环境）**：`p3-04-vm-20261221/` |
+| 多版本 Xray 兼容 | `run_xray_versions.sh`：3 个真实发行版（arm64）`xray -test` 配置解析 + 真实部署 + 客户端请求 | **PASS**：`tests/e2e-diff/evidence/versions-20261221/` |
 | Bash 迁移 | Phase 03 E2E（VM 复跑，固定 Bash oracle `3b2a5045…`）：`218 passed, 0 failed, rc=0` | **PASS**：`phase03/final-vm-218-passed.log` |
 
 ## 7. 两类口径统计
