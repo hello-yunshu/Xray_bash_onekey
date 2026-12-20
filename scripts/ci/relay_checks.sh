@@ -124,7 +124,7 @@ fetch_local() { # url
 BODY1=$(fetch_local http://127.0.0.1:18443/)
 echo "relay body: $BODY1"
 grep -q origin-primary <<<"$BODY1"
-DOCTOR1=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-primary --container)
+DOCTOR1=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-primary)
 echo "$DOCTOR1"
 python3 - "$DOCTOR1" <<'PY'
 import json, sys
@@ -149,7 +149,7 @@ sleep 1
 BODY2=$(fetch_local http://127.0.0.1:18443/)
 echo "relay body after failover: $BODY2"
 grep -q origin-standby <<<"$BODY2"
-DOCTOR2=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby --container)
+DOCTOR2=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby)
 python3 - "$DOCTOR2" <<'PY'
 import json, sys
 d = json.loads(sys.argv[1])
@@ -170,7 +170,7 @@ if curl --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18443/ >/tmp/relay-dead
     exit 1
 fi
 set +e
-DOCTOR3=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby --container)
+DOCTOR3=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby)
 DOCTOR3_RC=$?
 set -e
 echo "doctor rc=$DOCTOR3_RC"
@@ -206,7 +206,7 @@ for i in $(seq 1 15); do
 done
 echo "relay body after restart: $BODY4"
 grep -q origin-standby <<<"$BODY4"
-DOCTOR4=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby --container)
+DOCTOR4=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby)
 python3 - "$DOCTOR4" <<'PY'
 import json, sys
 d = json.loads(sys.argv[1])
