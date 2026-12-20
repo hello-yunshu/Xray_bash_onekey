@@ -43,6 +43,26 @@ on:
         description: 'Skill repo ref (branch/tag/sha)'
         required: false
         default: 'main'
+      candidate_commit:
+        description: 'Optional candidate SHA for release qualification gate'
+        required: false
+        default: ''
+        type: string
+      canonical_commit:
+        description: 'Optional rill-xray-agent canonical commit for release qualification gate'
+        required: false
+        default: ''
+        type: string
+      canonical_digest:
+        description: 'Optional canonical digest for release qualification gate'
+        required: false
+        default: ''
+        type: string
+      canonical_bundle_sha256:
+        description: 'Optional canonical bundle SHA-256 for release qualification gate'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   # A main push also starts Release Xray, which calls this workflow. Keep
@@ -744,6 +764,9 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
         run: scripts/checkout_external_repo.sh "hello-yunshu/rill-xray-agent" "${{ inputs.canonical_commit }}" ".release-canonical"
 
+      - name: Install canonical gate dependencies
+        run: python3 -m pip install --quiet jsonschema
+
       - name: Verify exact release qualification subject
         id: subject
         env:
@@ -755,7 +778,7 @@ jobs:
           set -euo pipefail
           actual_candidate=$(git rev-parse HEAD)
           [[ "$actual_candidate" == "$EXPECTED_CANDIDATE" ]]
-          python3 .release-canonical/scripts/run_python_tests.py
+          python3 .release-canonical/scripts/run_all_checks.py
           python3 .release-canonical/scripts/build_canonical_manifest.py --check
           python3 .release-canonical/scripts/verify_no_build_gate.py --root .release-canonical
           python3 .release-canonical/integrations/xray_bash_onekey/tools/verify_xray_payload.py \
