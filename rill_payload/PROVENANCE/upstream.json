@@ -1,19 +1,19 @@
 {
   "rillMl": {
     "repository": "hello-yunshu/rill-ml",
-    "reviewedCommit": "621ed42bf6a4ea29b19f45a5dfa75f50f68173a9",
-    "version": "1.5.3"
+    "reviewedCommit": "9dc3dabb75883d13185e70b8f05d2a22b2c7b5fc",
+    "version": "1.10.0"
   },
   "schemaVersion": 1,
   "xray": {
-    "hostContractDigest": "04d5c7f083c48b358eec82cbc7b24dac026da603aba4779c667ee35802c6da49",
+    "hostContractDigest": "01fa937cb435aca135e0e93bb892a55ffe07bdc41871f111aad868f63840a000",
     "hostContractSchema": 2,
     "hostContractSemanticVersion": 2,
     "releaseRule": "The reviewed host-owned install.sh surface is identified by the independently verified Host Contract digest; full commit and blob values remain audit metadata only.",
     "repository": "hello-yunshu/Xray_bash_onekey",
-    "reviewedAt": "2026-12-17T18:17:53+00:00",
-    "reviewedCommit": "c8c34da3bfe0338deb5fc46f66cb3f551c21294c",
-    "reviewedInstallScriptBlob": "388f9506b1156fafe68530a68d209485e8de2a79",
+    "reviewedAt": "2026-12-19T10:18:50+00:00",
+    "reviewedCommit": "1b9ea57cc1e7ac8f2463a675c2d9099c4ee61a30",
+    "reviewedInstallScriptBlob": "09afc7df76e3a16ffd4c56c571be3aeada8c13c4",
     "reviewedInstallScriptPath": "install.sh",
     "schemaVersion": 1
   }

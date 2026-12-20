@@ -94,7 +94,11 @@ install -d -m 0750 \
   "$(root /etc/systemd/system)" \
   "$(root /var/spool/rill-xray-agent-apply)"
 
-exec 9>"$(root /run/rill-xray-agent/install.lock)"
+# The lock lives directly under /run (root-owned, not writable by the service
+# account). Keeping it inside /run/rill-xray-agent would let the service user
+# replace it with a symlink and would also be unlinked by systemd's
+# RuntimeDirectory cleanup on every Runtime restart.
+exec 9>"$(root /run/rill-xray-agent-install.lock)"
 flock -n 9 || { echo 'Rill 安装/升级事务正在运行' >&2; exit 75; }
 TXN_ROOT="$(root /var/lib/rill-xray-agent-root/transactions)"
 TXN_DIR=$(mktemp -d "$TXN_ROOT/.upgrade-XXXXXX")
@@ -238,17 +242,18 @@ MANAGED_PATHS=(/opt/rill-xray-agent/PROVENANCE /opt/rill-xray-agent/bin /opt/ril
 for unit in "$SOURCE"/../systemd/*; do [[ -f "$unit" ]] && MANAGED_PATHS+=("/etc/systemd/system/$(basename "$unit")"); done
 
 restore_upgrade() {
+    local txn_dir=${1:-$TXN_DIR} backup_dir=${2:-$BACKUP_DIR}
     local path saved unit enabled active mode="$SAVED_MODE"
-    [[ -n "$mode" || ! -r "$TXN_DIR/saved-mode" ]] || mode=$(< "$TXN_DIR/saved-mode")
+    if [[ -n "$mode" || ! -r "$txn_dir/saved-mode" ]]; then :; else mode=$(< "$txn_dir/saved-mode") || return 1; fi
     for path in "${MANAGED_PATHS[@]}"; do
-        saved="$BACKUP_DIR$path"
+        saved="$backup_dir$path"
         if [[ -d "$(root "$path")" && ! -L "$(root "$path")" ]]; then
-            rm -rf -- "$(root "$path")"
+            rm -rf -- "$(root "$path")" || return 1
         else
-            rm -f -- "$(root "$path")"
+            rm -f -- "$(root "$path")" || return 1
         fi
         if [[ -e "$saved" || -L "$saved" ]]; then
-            install -d -m 0755 "$(dirname "$(root "$path")")"
+            install -d -m 0755 "$(dirname "$(root "$path")")" || return 1
             local restore_src="$saved" base
             base=$(basename "$path")
             # Accept backups produced by the old overlapping MANAGED_PATHS
@@ -257,19 +262,24 @@ restore_upgrade() {
             if [[ -d "$saved/$base" && ! -L "$saved/$base" ]]; then
                 restore_src="$saved/$base"
             fi
-            cp -a -- "$restore_src" "$(root "$path")"
+            # restore_upgrade is called from conditionals, where bash
+            # suppresses errexit inside the function; propagate every copy
+            # failure explicitly so a partial restore is never reported as
+            # success.
+            cp -a -- "$restore_src" "$(root "$path")" || return 1
         fi
     done
     # Drop-in directories are shared with operator-owned overrides: restore
     # only removes an empty directory left behind by our own file.
     for unit in "${UNIT_DROPINS[@]}"; do rmdir "$(root "/etc/systemd/system/$unit.d")" 2>/dev/null || true; done
     [[ -z "$DESTDIR" ]] || return 0
+    [[ -r "$backup_dir/unit-state" ]] || return 1
     systemctl daemon-reload || return 1
     while read -r unit enabled active; do
         [[ -n "$unit" ]] || continue
         if [[ "$enabled" == enabled ]]; then systemctl enable "$unit" || return 1; elif [[ "$enabled" == disabled ]]; then systemctl disable "$unit" || return 1; fi
         if [[ "$active" == active ]]; then systemctl restart "$unit" || return 1; else systemctl stop "$unit" || return 1; fi
-    done < "$BACKUP_DIR/unit-state"
+    done < "$backup_dir/unit-state"
     # shellcheck disable=SC1090
     source "$(root /etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh)"
     rxa_apply_auto_revoke || return 1
@@ -279,7 +289,17 @@ restore_upgrade() {
 for previous in "$TXN_ROOT"/.upgrade-*; do
     [[ -d "$previous" && "$previous" != "$TXN_DIR" ]] || continue
     if [[ -f "$previous/committed" ]]; then rm -rf -- "$previous"
-    elif [[ -f "$previous/prepared" ]]; then TXN_DIR="$previous"; BACKUP_DIR="$previous/backup"; restore_upgrade || { echo "升级恢复失败，材料保留于 $previous" >&2; exit 1; }; rm -rf -- "$previous"; fi
+    elif [[ -f "$previous/prepared" ]]; then
+        # Recover the interrupted transaction without replacing the current
+        # TXN_DIR/BACKUP_DIR: overwriting them made the EXIT trap delete the
+        # recovery materials on failure and orphaned the new transaction dir.
+        if restore_upgrade "$previous" "$previous/backup"; then
+            rm -rf -- "$previous"
+        else
+            echo "升级恢复失败，材料保留于 $previous" >&2
+            exit 1
+        fi
+    fi
 done
 if ((UPGRADE)); then
     mkdir -p "$BACKUP_DIR"
@@ -300,7 +320,7 @@ if ((UPGRADE)); then
     rollback_on_error() {
         local rc=$?; trap - ERR EXIT INT TERM
         if ((rc == 0 && COMMITTED)); then rm -rf -- "$TXN_DIR"; return 0; fi
-        if restore_upgrade; then rm -rf -- "$TXN_DIR"; else echo "恢复失败，恢复材料保留于 $TXN_DIR" >&2; fi
+        if restore_upgrade "$TXN_DIR" "$BACKUP_DIR"; then rm -rf -- "$TXN_DIR"; else echo "恢复失败，恢复材料保留于 $TXN_DIR" >&2; fi
         exit "$rc"
     }
     trap rollback_on_error ERR EXIT INT TERM
@@ -517,7 +537,10 @@ if (( ! verified )); then
     echo 'Rill Xray AI 运维助手安装校验失败：实际状态与目标工作模式不一致' >&2
     exit 1
 fi
-if (( ! UPGRADE )); then
+if (( ! UPGRADE )) && [[ "$(rxa_get mode)" != safe-disabled ]]; then
+    # A retained config from an ordinary uninstall may be safe-disabled; that
+    # mode intentionally keeps the agent/observer units off, so only the
+    # normal/observe-only fresh install requires the full active unit set.
     for unit in rill-xray-agent-runtime.service rill-xray-agent-agent.service rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer rill-xray-agent-apply.path rill-xray-agent-auto-evaluate.path; do
         systemctl is-enabled --quiet "$unit" || { echo "服务未启用: $unit" >&2; exit 1; }
         systemctl is-active --quiet "$unit" || { echo "服务未运行: $unit" >&2; exit 1; }

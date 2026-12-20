@@ -1,6 +1,6 @@
 {
   "boundedAutoAllowed": false,
-  "candidate": "1.0.0",
+  "candidate": "1.0.1",
   "localLearningEnabled": false,
   "localOnly": true,
   "maximumConcurrentConnections": 32,
@@ -25,7 +25,7 @@
   "userLevelStatistics": false,
   "xrayIntegration": {
     "enabled": false,
-    "hostContractDigest": "04d5c7f083c48b358eec82cbc7b24dac026da603aba4779c667ee35802c6da49",
+    "hostContractDigest": "01fa937cb435aca135e0e93bb892a55ffe07bdc41871f111aad868f63840a000",
     "hostContractSchema": 2,
     "hostContractSemanticVersion": 2,
     "observeOnly": true,
