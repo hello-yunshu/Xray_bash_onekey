@@ -106,10 +106,6 @@ assert "relay nginx.service active" bash -c '[ "$(docker exec audit-relay system
 docker exec audit-relay grep -q 'proxy_pass origin:9001' /etc/idleleo/conf/nginx/relay-stream.conf
 echo "PASS relay installed with systemd service and stream fragment"
 
-# Forwarding through published port and through doctor's real HTTP probe.
-BODY1=$(fetch_local http://127.0.0.1:18443/)
-echo "relay body: $BODY1"
-grep -q origin-primary <<<"$BODY1"
 RELAY_ENV="IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY"
 relay_json() { # description command...
     local desc=$1; shift
@@ -123,6 +119,11 @@ fetch_local() { # url
     fi
     printf '%s' "$body"
 }
+
+# Forwarding through published port and through doctor's real HTTP probe.
+BODY1=$(fetch_local http://127.0.0.1:18443/)
+echo "relay body: $BODY1"
+grep -q origin-primary <<<"$BODY1"
 DOCTOR1=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-primary --container)
 echo "$DOCTOR1"
 python3 - "$DOCTOR1" <<'PY'
