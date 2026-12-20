@@ -1,0 +1,85 @@
+name: audit-verify-relay
+
+# Verification only for audit/pre-release-20261220. Two systemd containers on
+# one Docker network: an origin serving primary/standby endpoints and a
+# managed relay. Verifies forwarding, failover edit, abnormal-node doctor
+# failure and recovery across a full container restart.
+# No release, tag or main-branch mutation is performed here.
+on:
+  push:
+    branches:
+      - audit/pre-release-20261220
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GOFLAGS: -mod=vendor
+  XRAY_VERSION: "26.11.9"
+  XRAY_SHA256: "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d"
+
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build static idleleo and fetch pinned Xray
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CGO_ENABLED=0 go build -mod=vendor -trimpath -o dist/idleleo ./cmd/idleleo
+          curl -fsSL --retry 3 -o /tmp/xray.zip \
+            "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-64.zip"
+          unzip -q -o /tmp/xray.zip xray -d dist
+          echo "${XRAY_SHA256}  dist/xray" | sha256sum -c -
+          chmod 0755 dist/idleleo dist/xray
+      - name: Run two-container relay verification
+        run: |
+          set -euo pipefail
+          sudo bash scripts/ci/relay_checks.sh "$PWD/dist/idleleo" "$PWD/dist/xray" "$PWD" 2>&1 | tee relay.log
+      - name: Collect relay container diagnostics
+        if: always()
+        run: |
+          set +e
+          {
+            echo "--- docker ps -a"
+            docker ps -a
+            echo "--- docker network"
+            docker network inspect audit-relay-net
+            echo "--- origin logs"
+            docker logs audit-origin
+            echo "--- origin nginx status"
+            docker exec audit-origin systemctl --no-pager status nginx
+            echo "--- origin nginx config"
+            docker exec audit-origin cat /etc/nginx/conf.d/zz-audit-origin.conf
+            echo "--- relay logs"
+            docker logs audit-relay
+            echo "--- relay nginx status"
+            docker exec audit-relay systemctl --no-pager status nginx
+            echo "--- relay stream config"
+            docker exec audit-relay cat /etc/idleleo/conf/nginx/relay-stream.conf
+            echo "--- relay journal"
+            docker exec audit-relay journalctl -b --no-pager -u nginx.service
+          } > relay-diagnostics.log 2>&1
+          docker rm -f audit-origin audit-relay >/dev/null 2>&1
+          docker network rm audit-relay-net >/dev/null 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-relay
+          path: |
+            relay.log
+            relay-diagnostics.log
+          if-no-files-found: warn

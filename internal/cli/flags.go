@@ -178,8 +178,8 @@ var commandFlags = map[string]flagSpec{
 	"metadata export": specOf([]string{"out"}),
 
 	"schedule install": specOf(
-		[]string{"interval", "geodata-url", "cert-domain", "cert-webroot", "cert-file", "cert-key-file", "acme-directory", "acme-email", "alert-webhook"},
-		"container", "auto-update"),
+		[]string{"interval", "geodata-url", "cert-domain", "cert-webroot", "cert-out", "cert-key-out", "acme-directory", "acme-email", "alert-webhook"},
+		"container", "auto-update", "acme-production"),
 	"schedule install-legacy": specOf(
 		[]string{"interval", "acme-directory", "geodata-url", "cert-domain", "cert-webroot", "cert-out", "cert-key-out", "acme-email", "alert-webhook"},
 		"acme-production", "container"),

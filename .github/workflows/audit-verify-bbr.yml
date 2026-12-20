@@ -1,0 +1,74 @@
+name: audit-verify-bbr
+
+# Verification only for audit/pre-release-20261220. Exercises the managed BBR
+# switch, sysctl boot replay persistence and rollback on the runner kernel.
+# No release, tag or main-branch mutation is performed here.
+on:
+  push:
+    branches:
+      - audit/pre-release-20261220
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GOFLAGS: -mod=vendor
+
+jobs:
+  bbr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build static idleleo
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CGO_ENABLED=0 go build -mod=vendor -trimpath -o dist/idleleo ./cmd/idleleo
+          chmod 0755 dist/idleleo
+      - name: Show runner kernel and baseline congestion control
+        run: |
+          set -euo pipefail
+          uname -a
+          cat /proc/sys/net/ipv4/tcp_available_congestion_control || true
+          cat /proc/sys/net/ipv4/tcp_congestion_control || true
+          cat /proc/sys/net/core/default_qdisc || true
+      - name: Run real BBR apply/persistence/rollback checks
+        run: |
+          set -euo pipefail
+          sudo bash scripts/ci/bbr_checks.sh "$PWD/dist/idleleo" 2>&1 | tee bbr.log
+      - name: Collect BBR diagnostics
+        if: always()
+        run: |
+          set +e
+          {
+            echo "--- runtime"
+            cat /proc/sys/net/ipv4/tcp_available_congestion_control
+            cat /proc/sys/net/ipv4/tcp_congestion_control
+            cat /proc/sys/net/core/default_qdisc
+            echo "--- managed sysctl"
+            ls -l /etc/sysctl.d/90-idleleo-tcp.conf
+            cat /etc/sysctl.d/90-idleleo-tcp.conf
+            echo "--- state"
+            ls -l /var/lib/idleleo/tcp/
+            cat /var/lib/idleleo/tcp/state.json
+          } > bbr-diagnostics.log 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-bbr
+          path: |
+            bbr.log
+            bbr-diagnostics.log
+          if-no-files-found: warn

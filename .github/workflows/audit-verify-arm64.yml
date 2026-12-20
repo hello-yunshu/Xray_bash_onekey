@@ -1,0 +1,120 @@
+name: audit-verify-arm64
+
+# Verification only for audit/pre-release-20261220.
+#   user-mode: QEMU linux-user (qemu-aarch64-static) runs the arm64 CLI to
+#              generate and validate configs.
+#   full-vm  : qemu-system-aarch64 (TCG, no KVM on hosted runners) boots the
+#              pinned Debian 12 arm64 genericcloud image, installs Xray as a
+#              real systemd service and runs a real client probe.
+# The full-vm job is explicitly emulated arm64, not physical hardware.
+# No release, tag or main-branch mutation is performed here.
+on:
+  push:
+    branches:
+      - audit/pre-release-20261220
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GOFLAGS: -mod=vendor
+  XRAY_VERSION: "26.11.9"
+  XRAY_ARM64_SHA256: "64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be"
+
+jobs:
+  arm64-user:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build arm64 binaries
+        run: |
+          set -euo pipefail
+          mkdir -p dist-arm64
+          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -mod=vendor -trimpath \
+            -o dist-arm64/idleleo-arm64 ./cmd/idleleo
+          curl -fsSL --retry 3 -o /tmp/xray-arm64.zip \
+            "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-arm64-v8a.zip"
+          echo "${XRAY_ARM64_SHA256}  /tmp/xray-arm64.zip" | sha256sum -c -
+          unzip -q -o /tmp/xray-arm64.zip xray -d dist-arm64
+          mv dist-arm64/xray dist-arm64/xray-arm64
+          chmod 0755 dist-arm64/idleleo-arm64 dist-arm64/xray-arm64
+      - name: Install QEMU user emulation
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-user-static file python3
+          qemu-aarch64-static --version | head -n 1
+      - name: Run arm64 user-mode checks
+        run: |
+          set -euo pipefail
+          bash scripts/ci/arm64_user_checks.sh \
+            "$PWD/dist-arm64/idleleo-arm64" "$PWD/dist-arm64/xray-arm64" 2>&1 | tee arm64-user.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-arm64-user
+          path: |
+            arm64-user.log
+            arm64-file.txt
+            arm64-xray-file.txt
+            arm64-xray-test.log
+          if-no-files-found: warn
+
+  arm64-full-vm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build arm64 binaries
+        run: |
+          set -euo pipefail
+          mkdir -p dist-arm64
+          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -mod=vendor -trimpath \
+            -o dist-arm64/idleleo-arm64 ./cmd/idleleo
+          curl -fsSL --retry 3 -o /tmp/xray-arm64.zip \
+            "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-arm64-v8a.zip"
+          echo "${XRAY_ARM64_SHA256}  /tmp/xray-arm64.zip" | sha256sum -c -
+          unzip -q -o /tmp/xray-arm64.zip xray -d dist-arm64
+          mv dist-arm64/xray dist-arm64/xray-arm64
+          chmod 0755 dist-arm64/idleleo-arm64 dist-arm64/xray-arm64
+      - name: Install QEMU system emulation and cloud image tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qemu-system-arm qemu-efi-aarch64 qemu-utils cloud-image-utils \
+            openssh-client python3 curl
+          qemu-system-aarch64 --version | head -n 1
+      - name: Boot pinned Debian arm64 cloud image and run checks (TCG)
+        run: |
+          set -euo pipefail
+          mkdir -p arm64-vm-evidence
+          bash scripts/ci/arm64_vm_checks.sh \
+            "$PWD/dist-arm64/idleleo-arm64" "$PWD/dist-arm64/xray-arm64" \
+            "$PWD/arm64-vm-evidence" 2>&1 | tee arm64-vm.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-arm64-full-vm
+          path: |
+            arm64-vm.log
+            arm64-vm-evidence/
+          if-no-files-found: warn

@@ -7,7 +7,7 @@ COPY cmd ./cmd
 COPY internal ./internal
 RUN CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo
 
-FROM debian:bookworm-slim
+FROM debian:bookworm-20261218-slim
 
 LABEL org.opencontainers.image.title="idleleo" \
       org.opencontainers.image.description="Xray management image with a systemd-free Go container entry"
@@ -118,6 +118,8 @@ RUN ln -sf /etc/idleleo/install.sh /usr/bin/idleleo && \
     mkdir -p /etc/idleleo/conf/xray /etc/idleleo/conf/nginx \
     /etc/idleleo/cert /etc/idleleo/info /etc/idleleo/logs \
     /etc/idleleo/tmp /etc/idleleo/share/xray /etc/idleleo/scripts \
+    /etc/idleleo/v1 /etc/idleleo/acme /etc/idleleo/alerts \
+    /etc/idleleo/schedule /etc/idleleo/backup /var/lib/idleleo \
     /var/log/xray /root/.acme.sh
 
 RUN mkdir -p /etc/systemd/system && \
@@ -134,7 +136,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 EXPOSE 443 80
 
-VOLUME ["/etc/idleleo/conf", "/etc/idleleo/cert", "/etc/idleleo/info", "/var/log/xray", "/root/.acme.sh"]
+VOLUME ["/etc/idleleo/conf", "/etc/idleleo/cert", "/etc/idleleo/info", "/etc/idleleo/v1", "/etc/idleleo/acme", "/etc/idleleo/alerts", "/etc/idleleo/schedule", "/etc/idleleo/backup", "/var/lib/idleleo", "/var/log/xray", "/root/.acme.sh"]
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["idleleo"]

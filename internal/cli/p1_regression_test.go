@@ -51,6 +51,8 @@ func TestLegacyFlagAliasesTranslate(t *testing.T) {
 		{[]string{"--rill-agent-verify"}, []string{"rill", "verify"}},
 		{[]string{"--rill-agent-safe-disable"}, []string{"rill", "mode", "safe-disabled"}},
 		{[]string{"--restore"}, []string{"backup", "restore"}},
+		{[]string{"--purge"}, []string{"xray", "uninstall", "--purge"}},
+		{[]string{"--uninstall"}, []string{"xray", "uninstall"}},
 	}
 	for _, tc := range cases {
 		if got := translateLegacyArgs(tc.in); !reflect.DeepEqual(got, tc.want) {
@@ -59,6 +61,9 @@ func TestLegacyFlagAliasesTranslate(t *testing.T) {
 	}
 	if got := translateLegacyArgs([]string{"xray", "generate"}); !reflect.DeepEqual(got, []string{"xray", "generate"}) {
 		t.Fatalf("non-legacy args changed: %v", got)
+	}
+	if got := translateLegacyArgs([]string{"xray", "uninstall", "--purge", "--container"}); !reflect.DeepEqual(got, []string{"xray", "uninstall", "--purge", "--container"}) {
+		t.Fatalf("subcommand flag was translated as a legacy alias: %v", got)
 	}
 }
 

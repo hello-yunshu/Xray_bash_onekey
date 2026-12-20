@@ -8,12 +8,18 @@ import "strings"
 func translateLegacyArgs(args []string) []string {
 	for i := 0; i < len(args); i++ {
 		a := args[i]
-		if a == "--root" || a == "--lang" {
+		switch a {
+		case "--root", "--lang":
 			i++
+			continue
+		case "--json", "--help", "-h", "--version":
 			continue
 		}
 		if !isLegacyAlias(a) {
-			continue
+			// Only the command position is translated. A flag with the same
+			// spelling inside a native subcommand (for example
+			// "xray uninstall --purge") belongs to that subcommand.
+			return args
 		}
 		mapped := translateLegacyHead(a, args[i+1:])
 		out := append([]string{}, args[:i]...)
@@ -93,7 +99,9 @@ func translateLegacyHead(head string, rest []string) []string {
 		return replacement("backup", "create")
 	case "--restore":
 		return replacement("backup", "restore")
-	case "--purge", "--uninstall":
+	case "--purge":
+		return replacement("xray", "uninstall", "--purge")
+	case "--uninstall":
 		return replacement("xray", "uninstall")
 	case "--rill-agent-status":
 		return replacement("rill", "status")

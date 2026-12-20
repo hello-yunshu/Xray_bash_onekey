@@ -1,0 +1,149 @@
+name: audit-verify-systemd
+
+# Verification only for audit/pre-release-20261220. Pushing the audit branch
+# triggers it; workflow_dispatch is the manual fallback. No release, tag or
+# main-branch mutation is performed here.
+on:
+  push:
+    branches:
+      - audit/pre-release-20261220
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GOFLAGS: -mod=vendor
+  XRAY_VERSION: "26.11.9"
+  XRAY_SHA256: "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d"
+
+jobs:
+  systemd-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: debian-12
+            distro: debian
+          - name: ubuntu-24.04
+            distro: ubuntu
+          - name: centos-stream-9
+            distro: centos
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build static idleleo and fetch pinned Xray
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CGO_ENABLED=0 go build -mod=vendor -trimpath -o dist/idleleo ./cmd/idleleo
+          curl -fsSL --retry 3 -o /tmp/xray.zip \
+            "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-64.zip"
+          unzip -q -o /tmp/xray.zip xray -d dist
+          echo "${XRAY_SHA256}  dist/xray" | sha256sum -c -
+          chmod 0755 dist/idleleo dist/xray
+          file dist/idleleo
+      - name: Build systemd container image
+        run: |
+          set -euo pipefail
+          mkdir -p ci-image
+          case "${{ matrix.distro }}" in
+            debian)
+              cat > ci-image/Dockerfile <<'EOF'
+          FROM debian:bookworm-20261218-slim
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update && apt-get install -y --no-install-recommends \
+              systemd systemd-sysv dbus nginx-light libnginx-mod-stream logrotate \
+              curl openssl ca-certificates iproute2 procps passwd hostname \
+              && rm -rf /var/lib/apt/lists/*
+          STOPSIGNAL SIGRTMIN+3
+          CMD ["/lib/systemd/systemd"]
+          EOF
+              ;;
+            ubuntu)
+              cat > ci-image/Dockerfile <<'EOF'
+          FROM ubuntu:noble-20261214
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update && apt-get install -y --no-install-recommends \
+              systemd systemd-sysv dbus nginx libnginx-mod-stream logrotate \
+              curl openssl ca-certificates iproute2 procps passwd hostname \
+              && rm -rf /var/lib/apt/lists/*
+          STOPSIGNAL SIGRTMIN+3
+          CMD ["/sbin/init"]
+          EOF
+              ;;
+            centos)
+              cat > ci-image/Dockerfile <<'EOF'
+          FROM quay.io/centos/centos@sha256:b33c02027732769fe042ef2c4b9ae7ba3f60bd9c04cc4bc0bae4ab99b25c9da9
+          RUN dnf install -y --setopt=install_weak_deps=False \
+              systemd dbus nginx nginx-mod-stream logrotate curl openssl ca-certificates \
+              iproute procps-ng shadow-utils util-linux \
+              && dnf clean all
+          STOPSIGNAL SIGRTMIN+3
+          CMD ["/sbin/init"]
+          EOF
+              ;;
+          esac
+          docker build -t "audit-systemd:${{ matrix.name }}" -f ci-image/Dockerfile .
+      - name: Start privileged systemd container
+        run: |
+          set -euo pipefail
+          docker run -d --name audit-systemd \
+            --privileged --cgroupns=host \
+            -v /sys/fs/cgroup:/sys/fs/cgroup:rw \
+            --tmpfs /run --tmpfs /run/lock \
+            "audit-systemd:${{ matrix.name }}"
+          for i in $(seq 1 60); do
+            state=$(docker exec audit-systemd systemctl is-system-running 2>/dev/null || true)
+            echo "systemd state: ${state:-starting}"
+            case "$state" in running|degraded) exit 0 ;; esac
+            sleep 1
+          done
+          docker logs audit-systemd || true
+          exit 1
+      - name: Install managed services and assert systemd lifecycle
+        run: |
+          set -euo pipefail
+          docker cp dist/idleleo audit-systemd:/root/idleleo
+          docker cp dist/xray audit-systemd:/root/xray
+          docker cp scripts/ci audit-systemd:/root/ci
+          docker exec audit-systemd bash /root/ci/build_nginx_cache.sh /root/nginx-cache /usr/sbin/nginx
+          set -o pipefail
+          docker exec audit-systemd bash /root/ci/systemd_container_checks.sh install \
+            /root/idleleo /root/xray /root/nginx-cache 2>&1 | tee "systemd-install-${{ matrix.name }}.log"
+      - name: Restart container and assert boot recovery and timers
+        run: |
+          set -euo pipefail
+          docker restart audit-systemd
+          for i in $(seq 1 60); do
+            state=$(docker exec audit-systemd systemctl is-system-running 2>/dev/null || true)
+            case "$state" in running|degraded) break ;; esac
+            sleep 1
+          done
+          docker exec audit-systemd bash /root/ci/systemd_container_checks.sh post-restart \
+            /root/idleleo /root/xray /root/nginx-cache 2>&1 | tee "systemd-post-restart-${{ matrix.name }}.log"
+          docker exec audit-systemd journalctl -b -u xray.service -u nginx.service \
+            -u idleleo-schedule.timer -u logrotate.timer --no-pager > "systemd-journal-${{ matrix.name }}.log" 2>&1 || true
+      - name: Collect container diagnostics
+        if: always()
+        run: |
+          docker logs audit-systemd > "systemd-container-${{ matrix.name }}.log" 2>&1 || true
+          docker rm -f audit-systemd >/dev/null 2>&1 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-systemd-${{ matrix.name }}
+          path: |
+            systemd-*.log
+          if-no-files-found: warn
