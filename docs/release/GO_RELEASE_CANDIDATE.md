@@ -1,12 +1,12 @@
 # Go 管理器 Release Candidate 说明（第二轮收尾）
 
-> 更新：2026-12-20（第二轮收尾，产品提交 `1c05b26a8`）。上一轮 `e4067146c` 的 RC 文档与
-> 证据保留在 `tests/go-parity/evidence/rc-20261220/`，历史说明见 git 历史。
+> 更新：2026-12-21（门禁复核：生产签名完成、CI 转绿、PR #201 转正合并；产品提交 `1c05b26a8`）。
+> 2026-12-20 第二轮收尾的记录与上一轮 `e4067146c` 的 RC 文档/证据保留在原处，历史说明见 git 历史。
 
 | 项目 | 值 |
 |---|---|
 | 候选提交（构建时 HEAD，`sourceCommit`） | `1c05b26a831fc9781aadf2a791ef3b5522304c37` |
-| 分支 | `work/go-hardening-parity-20261119`（草稿 PR #201，不合并 main） |
+| 分支 | `work/go-hardening-parity-20261119`（PR #201，2026-12-21 转正并合并入 main） |
 | 版本字符串 | `0.2.0-phase04`（`idleleo --version`） |
 | 制品目录 | [`dist/rc-1c05b26a8/`](../../dist/rc-1c05b26a8/) |
 | 证据目录 | [`tests/go-parity/evidence/rc-final-20261220/`](../../tests/go-parity/evidence/rc-final-20261220/) |
@@ -38,10 +38,14 @@ sha256sum -c SHA256SUMS
 - 4 个制品：`idleleo-linux-amd64`、`idleleo-linux-arm64`、`idleleo-recover-linux-amd64`、
   `idleleo-recover-linux-arm64`；SHA-256 与 size 记录在 `manifest.json` 与 `SHA256SUMS`。
 - `manifest.json` 一致：`sourceCommit=1c05b26a831fc9781aadf2a791ef3b5522304c37`、
-  `version=0.2.0-phase04`、无 `signature` 字段（未签名 RC，不得按正式版发布）。
-- 逐字段校验与临时测试密钥验签/篡改拒绝见
+  `version=0.2.0-phase04`、`channel=go`；**已用生产单密钥 Ed25519 签名**（`signature` 字段存在，
+  `ed25519:` 前缀；生产公钥指纹 `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`，
+  与 `internal/release/signature.go` 及 `install.sh` 元数据锚点一致）；签名后 manifest SHA-256
+  `ea4ea78d91bdabe8a91f45cb1b8f7076d30ddd7ee774cd0395d0f270885a02cc`，生产锚点 preflight `rc=0`。
+- 逐字段校验、临时测试密钥流程与生产签名证据见
   `tests/go-parity/evidence/rc-final-20261220/p1-11-signing/manifest-consistency.txt`、
-  `signing.log`（生产锚点拒绝测试签名；临时密钥不在生产信任链）。
+  `signing.log`、`manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`
+  （仅公钥与日志，不含私钥）。
 - 说明：`packaging/build-go-release.sh` 使用 `-buildvcs=false` 生成发布制品；独立的 VM
   验收二进制以同提交干净克隆 + `-trimpath -s -w`（默认 buildvcs）构建，`go version -m`
   显示 `vcs.revision=1c05b26a8…`、`vcs.modified=false`，用于门禁来源核验。
@@ -65,20 +69,29 @@ sha256sum -c SHA256SUMS
 | TCP/BBR 事务（缺模块拒绝 → apply → 冷重启持久化 → rollback） | 全部符合预期 | `tcp-bbr/` |
 | Bash → Go 迁移 E2E（Phase 03，VM 复跑） | **218 passed, 0 failed, rc=0** | `phase03/final-vm-218-passed.log` |
 | 临时测试密钥签名 / 篡改拒绝 / 未签名拒绝 / 生产锚点拒绝 | 全部符合预期 | `p1-11-signing/` |
+| 生产私钥签名 `dist/rc-1c05b26a8/manifest.json` | **PASS**：生产锚点 preflight `rc=0`；篡改 `rc=1`；指纹 `de1375e3…` | `p1-11-signing/manifest.signed.production.json`、`production-signing.log` |
 | i18n 延迟加载优化（启动/内存/并发） | 机器命令启动 −62%~−71%、RSS −37%~−38%、并行 2.18×~3.62× | `optimization/startup-memory.json` |
-| CI（push + 草稿 PR #201） | **BLOCKED**：9 个工作流已触发但持续 pending/queued 无 runner 接单（>3 分钟）；不伪造通过；本地同口径全部通过 | PR #201、`KNOWN_LIMITATIONS.md` §10 |
+| CI（push + PR #201，2026-12-21 复核） | **PASS**：PR #201 检查 31 pass / 2 按设计 skipping；Go 相关 8 个工作流全部 success；main `Sync Rill Canonical` success | PR #201、`KNOWN_LIMITATIONS.md` §10 |
 
 本轮补齐能力（原 NI-01..04）：**DNS-01、EAB、Rill 管理命令、`stats --reset`** 均已实现并
 通过 Go 单测/F12/F15/F22/P1-16 覆盖，详见 [RC_ACCEPTANCE.md](RC_ACCEPTANCE.md) 第 5 节。
 全量审计新发现与优化证据见 [RC_AUDIT_OPTIMIZATION.md](RC_AUDIT_OPTIMIZATION.md)。
 
-## 3. 发布前仍需人工执行的最小操作
+## 3. 门禁完成状态与发布前仍需人工执行的最小操作
 
-1. 持生产私钥按 [signing-handoff.md](signing-handoff.md) 签署本轮 `dist/rc-1c05b26a8/manifest.json`
-   并通过生产锚点 preflight（P1-11 人工门禁；本轮只用临时密钥验证流程）。
-2. 审阅并合并 PR #201（或按团队流程交付）；合并后由受保护 CI 的
-   `check_release_gate.py` 给出发布资格，并恢复 main 的 `Sync Rill Canonical`。
-3. 维护者确认 tag/Release 命名空间，再执行 `publish-go-bridge.yml` / Go Release 流程。
-4. 需要时在真实 arm64 设备复核 P1-04，并完成公网专项 EXT-01..06。
+已完成（2026-12-21）：
 
-在以上完成前：**可作为 RC 交付，不可正式发布，不替代 Bash v3.3.6 稳定版。**
+1. 已由持钥人用生产单密钥按 [signing-handoff.md](signing-handoff.md) 第 2 节签署 `dist/rc-1c05b26a8/manifest.json`，
+   并通过生产锚点 preflight（P1-11；证据 `p1-11-signing/manifest.signed.production.json`、
+   `production-signing.log`）。
+2. PR #201 已转正并通过受保护 CI 检查（31 pass / 2 按设计 skipping），合并入 `main`；
+   `main` 的 `Sync Rill Canonical` 已恢复 success。
+
+未执行（按决定不发 Go 正式版）：
+
+3. 未打 tag、未发 Release、未执行 `publish-go-bridge.yml`、未上传桥接资产、未切换默认渠道；
+   Bash 仍冻结在 `v3.3.6` 为默认安装/更新渠道。
+4. 如后续决定正式发布：由维护者确认 tag/Release 命名空间后执行 `publish-go-bridge.yml`；
+   需要时在真实 arm64 设备复核 P1-04，并完成公网专项 EXT-01..06。
+
+当前状态：**可作为 RC 交付、正式发布前置门禁已满足，但 Go 正式版未发布，不替代 Bash v3.3.6 稳定版。**

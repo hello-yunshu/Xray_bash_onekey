@@ -3,11 +3,12 @@
 本文件统一记录本轮 RC 收尾的三级验收口径（P0 / P1 / P2）、旧 28 项门禁映射、外部专项
 延期清单与两类统计口径。所有结果绑定同一产品提交：
 
-- 分支：`work/go-hardening-parity-20261119`（草稿 PR #201，不合并 main）
-- 产品提交：`1c05b26a831fc9781aadf2a791ef3b5522304c37`
+- 分支：`work/go-hardening-parity-20261119`（PR #201，2026-12-21 转正并合并入 main；未打 tag、未发 Release）
+- 产品提交：`1c05b26a831fc9781aadf2a791ef3b5522304c37`（后续仅文档/证据/签名提交）
 - VM 验收二进制：`/srv/gate/bin/idleleo-final`，SHA-256
   `88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c`（`vcs.modified=false`）
-- RC 发布制品：`dist/rc-1c05b26a8/`（未签名；清单见 `SHA256SUMS` / `manifest.json`）
+- RC 发布制品：`dist/rc-1c05b26a8/`（生产私钥已签名，`manifest.json` SHA-256
+  `ea4ea78d91bdabe8a91f45cb1b8f7076d30ddd7ee774cd0395d0f270885a02cc`；清单见 `SHA256SUMS` / `manifest.json`）
 - 证据根：`tests/go-parity/evidence/rc-final-20261220/`（下表 `evidence/` 相对该目录）
 - 上一轮证据（`e4067146c`）保留在 `tests/go-parity/evidence/rc-20261220/`，不覆盖
 - 主环境：QEMU Debian 13 (trixie) + systemd 257 + root + xray 26.10.31 + nginx 1.26.3 +
@@ -100,8 +101,8 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | P1-08 | 权限与敏感数据保护 | 证据私钥扫描、F01 脱敏、F20 保留外部配置、root 写入门禁单测、EAB/TSIG 脱敏、Privacy Guard | 宿主 + VM + CI | 证据无 PEM 私钥；临时签名私钥只在 `/tmp`；未授权写入拒绝；Privacy Guard CI 结果见最终报告 | `gate/F01/`、`gate/F20/`、`p1-11-signing/`、CI | `1c05b26a8` | **PASS** |
 | P1-09 | 安装包完整性 | `sha256sum -c SHA256SUMS`、manifest 逐字段比对、`file` 架构检查 | 宿主 | 4 个二进制 SHA/size 一致；manifest 与制品一致；未签名 | `p1-11-signing/manifest-consistency.txt`、`signing.log` | `1c05b26a8` | **PASS** |
 | P1-10 | 更新及签名验证机制 | F13/F14 + `go test ./internal/release/...` + 临时测试密钥 preflight/篡改/未签名（size/sha/version 三类篡改 + OpenSSL 直接验签） | 本地回环 origin + OpenSSL 3 + Go | 测试锚点有效签名通过；生产锚点拒绝测试签名；未签名/篡改全部拒绝 | `gate/F13/`、`gate/F14/`、`p1-11-signing/signing.log`、`release-signature-unit.log` | `1c05b26a8` | **PASS** |
-| P1-11 | 生产私钥签名（正式发布人工门禁） | 按 [signing-handoff.md](signing-handoff.md) 第 2 节由持钥人执行 | 用户本机 | 未执行生产签名；本轮仅用 `/tmp` 临时密钥验证流程，生产锚点拒绝测试签名 | `p1-11-signing/`（临时密钥流程）、`signing-handoff.md` | `1c05b26a8` | **DEFERRED（人工门禁）** |
-| P1-12 | CI 稳定性 / 预合并验证 | 推送分支并创建草稿 PR #201；核对 GitHub Actions（push + pull_request） | GitHub Actions | 9 个工作流已触发但持续 pending/queued（>3 分钟无 runner 接单，含 Go preview/release qualification/real-root/stage gate/CLI catalog、Privacy Guard、Test Install、Rill Xray Agent）；无法在 GitHub 侧完成实跑 | PR #201 运行记录、`docs/release/KNOWN_LIMITATIONS.md` §10 | `f9d63f790` | **BLOCKED**（GitHub runner 未调度；本地同口径 28/28、go test/race 等已通过；不合并 main） |
+| P1-11 | 生产私钥签名（正式发布人工门禁） | 按 [signing-handoff.md](signing-handoff.md) 第 2 节由持钥人执行（单密钥 Ed25519） | 持钥人本机 | 生产锚点 preflight `rc=0`；未签名/篡改 `rc=1`；公钥指纹 `de1375e3…` 与 `signature.go` 锚点一致 | `p1-11-signing/manifest.signed.production.json`、`production-signing.log`、`production-pub.pem` | `1c05b26a8` | **PASS**（2026-12-21 生产私钥签名完成） |
+| P1-12 | CI 稳定性 / 预合并验证 | 推送分支并通过 PR #201 触发 GitHub Actions（push + pull_request）；2026-12-21 复核 | GitHub Actions | PR #201 检查 31 pass / 2 skipping（`release-candidate-gate`、`generate-review-artifact` 按设计跳过）；Go preview、parity-stage、real-root、release-qualification、CLI catalog、Test Install、Privacy Guard 全部 success；`main` 的 `Sync Rill Canonical` 2026-12-21 04:16 success | PR #201 运行记录、`docs/release/KNOWN_LIMITATIONS.md` §10 | `7f8a847aa` | **PASS** |
 | P1-13 | 发布文档一致性 | 核对 `docs/release/`、README、CHANGELOG 与代码 | 仓库 | 版本/制品/门禁/渠道/限制描述与当前代码一致 | 本文件、`GO_RELEASE_CANDIDATE.md`、`KNOWN_LIMITATIONS.md`、`signing-handoff.md`、`gate-inventory.md`、`RC_AUDIT_OPTIMIZATION.md`、`BASH_GO_RELEASE_CHANNELS.md`、`CHANGELOG.md`、`README.md` | `1c05b26a8` | **PASS** |
 | P1-14 | RC 制品与当前代码一致 | `manifest.json.sourceCommit=1c05b26a8…`；`git diff` 产品路径；二进制 `--version` | 仓库 | 变更后仅文档/证据提交不触碰 `internal/`、`cmd/`、`packaging/`、`scripts/`、`install.sh`；制品版本 `0.2.0-phase04` | `p1-11-signing/manifest-consistency.txt`、`regression/build-go-release.log` | `1c05b26a8` | **PASS** |
 | P1-15 | Docker 真实镜像构建/运行 | `tests/go-parity/phase04/run_docker_product_cycle.sh`（真实 `docker/Dockerfile` 构建，镜像 ID `bf8cf480…`；entrypoint start → install → container up → 升级 → 重启自启 → 停止 → 卸载 → container down） | QEMU VM 内 Docker（Debian 12 镜像） | 39/0：镜像路径/入口/安装/运行/端口/重复 up/升级保留配置/重启自启/卸载停服关端口/幂等 down | `p1-15-docker-image/`（39/0） | `1c05b26a8` | **PASS** |
@@ -155,38 +156,36 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 |---|---|---|---|---|---|---|
 | 原始 28 项功能门禁（保留旧映射） | 28 | **28** | 0 | 0 | 0 | 0 |
 | P0 功能正确性 | 17 | **17** | 0 | 0 | 0 | 0 |
-| P1 发布质量 | 16 | **14** | 0 | **1**（P1-12 PR CI 排队无 runner 接单） | **1**（P1-11 生产私钥人工门禁） | 0 |
+| P1 发布质量 | 16 | **16** | 0 | 0 | 0 | 0 |
 | P2 外部专项 | 6 | 0 | 0 | 0 | **6** | 0 |
 | 原 NI-01..04 能力补齐 | 4 | **4** | 0 | 0 | 0 | 0 |
 
-> `BLOCKED` / `DEFERRED` 均未计入通过数。P1-12 已在草稿 PR #201 上触发全部 9 个相关
-> 工作流，但 GitHub Actions 持续处于 pending/queued、无 runner 调度，无法伪造或强行
-> 判定为通过；本地同口径（28 门禁、`go test`/`-race`、`gofmt`/`vet`、P1 专项）已全部
-> 通过。P1-04 明确标记为 QEMU 模拟，不等同 arm64 实机。
+> `BLOCKED` / `DEFERRED` 均未计入通过数。2026-12-21 复核：P1-12 的 GitHub Actions
+> 已真实完成（PR #201 检查 31 pass / 2 按设计 skipping），P1-11 已由持钥人用生产
+> 单密钥完成签名并通过生产锚点 preflight；因此 P1 为 **16/16 PASS**。P2 外部专项
+> 仍为 DEFERRED。P1-04 明确标记为 QEMU 模拟，不等同 arm64 实机。
 
 ### 7.2 正式生产发布口径
 
 正式发布在 RC 口径之外还需要：
 
-1. 生产私钥签名 `manifest.json` 且生产锚点 preflight `rc=0`（P1-11，人工，**未完成**）；
-2. 在受保护 CI runner 内由 `check_release_gate.py` 给出发布资格（本地运行按设计返回
-   `RELEASE BLOCKED ... rc=3`，只允许 CI 判定）；
-3. `main` 的 `Sync Rill Canonical` 恢复绿色（需合入分支修复）；
-4. 维护者决定 tag/Release 命名空间并执行 `publish-go-bridge.yml`（未执行）。
+1. 生产私钥签名 `manifest.json` 且生产锚点 preflight `rc=0`（P1-11，**已完成**，2026-12-21，单密钥 Ed25519，指纹 `de1375e3…`）；
+2. 在受保护 CI runner 内由 `check_release_gate.py` 给出发布资格（**已满足**：PR #201 检查 31 pass / 2 按设计 skipping，Go 相关工作流全部 success）；
+3. `main` 的 `Sync Rill Canonical` 恢复绿色（**已完成**：2026-12-21 04:16 schedule 运行 success）；
+4. 维护者决定 tag/Release 命名空间并执行 `publish-go-bridge.yml`（**未执行**；按决定不发 Go 正式版）。
 
-结论：**正式生产发布口径未满足**；RC 口径满足（见第 8 节）。
+结论：**正式发布的前置门禁已满足**；`publish-go-bridge.yml` / tag / Release 按决定未执行，Go 正式版仍未发布。
 
 ## 8. 结论与仍需人工执行的最小操作集合
 
 | 问题 | 结论 |
 |---|---|
-| 是否可作为 RC 交付 | **是**（28/28 门禁 PASS；P0 17/17；P1 14 PASS / 1 BLOCKED（PR CI 无 runner 调度）/ 1 DEFERRED（生产私钥人工门禁）；无 FAIL；阻塞/延期项逐项登记） |
-| 是否可正式发布 | **否**（生产私钥签名 + 受保护 CI 发布资格 + main 同步修复未完成） |
+| 是否可作为 RC 交付 | **是**（28/28 门禁 PASS；P0 17/17；P1 16/16 PASS；无 FAIL / BLOCKED；P2 6 项 DEFERRED 逐项登记） |
+| 是否满足正式发布前置门禁 | **是**（生产私钥签名 + 生产锚点 preflight `rc=0`；受保护 CI 发布资格已产出；main 同步修复已转绿） |
+| 是否已发 Go 正式版 | **否（按决定不发布）**（未打 tag、未发 Release、未上传桥接资产、未切换默认渠道） |
 | 是否可替代现有 Bash 稳定版 | **否**（Bash 冻结在 v3.3.6 为默认渠道；Go RC 未发布、未切换默认入口） |
-| 仍需人工执行的最小操作集 | ① 持生产私钥按 [signing-handoff.md](signing-handoff.md) 签名并通过生产 preflight；② 审阅并合并 PR #201（或按流程交付）使受保护 CI 产出发布资格；③ 维护者确认 tag/Release/桥接发布；④ 需要时在 arm64 实机复核 P1-04；⑤ 公网专项 EXT-01..06 |
+| 仍需人工执行的最小操作集 | ① 如后续决定正式发布：维护者执行 `publish-go-bridge.yml` 产出版本/Release；② 需要时在 arm64 实机复核 P1-04；③ 公网专项 EXT-01..06 的真实环境复核 |
 
-剩余风险（均已登记、未伪造）：P1-12 的 GitHub Actions 工作流在 PR #201 上排队但无 runner
-接单，需 CI 恢复后复跑确认；真实公网 CA/运营商/云防火墙/跨地域性能未验证；arm64 仅 QEMU
+剩余风险（均已登记、未伪造）：真实公网 CA/运营商/云防火墙/跨地域性能未验证；arm64 仅 QEMU
 用户态模拟；Docker/Pebble/Ubuntu 容器运行在 QEMU TCG 嵌套 Docker 中（非宿主硬件 Docker）；
-镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；`main` 的 `Sync Rill Canonical` 在合入前
-仍红；Rill 真实发布资产未在本轮安装。
+镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；Rill 真实发布资产未在本轮安装。

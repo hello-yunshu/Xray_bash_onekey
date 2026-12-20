@@ -139,38 +139,40 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
 - `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 必须保存同一把私钥；
   一次轮换必须同时更新两个 CI Secret。
 - 单密钥泄露影响两条发布链；拆分双密钥需另行评估迁移。
-- 本轮 RC 未用生产私钥签名；临时测试密钥验证结果见
-  [signing-handoff.md](signing-handoff.md) 第 4 节，临时公钥不在生产信任链。
+- 本轮 RC 已用生产私钥（单密钥 Ed25519）完成签名：`dist/rc-1c05b26a8/manifest.json` 携带
+  `signature` 字段，生产锚点 preflight `rc=0`，篡改/未签名负向校验 `rc=1`（2026-12-21）。
+  证据见 [signing-handoff.md](signing-handoff.md) 第 4 节与
+  `tests/go-parity/evidence/rc-final-20261220/p1-11-signing/`（仅公钥与日志，不含私钥）。
 - `IDLELEO_RELEASE_PUBKEY_FILE` 只作测试/应急覆盖，生产默认使用内置锚点。
 
-## 10. CI 与仓库工程卫生（2026-12-20 第二轮核对）
+## 10. CI 与仓库工程卫生（2026-12-21 复核）
 
-> 第二轮收尾已推送产品提交 `1c05b26a8` 与文档/证据提交 `f9d63f790`，并创建**草稿 PR #201**
-> （`https://github.com/hello-yunshu/Xray_bash_onekey/pull/201`），使 Go 专用工作流在
-> `pull_request` 上真实触发（不合并 main、不打 tag、不发 Release）。**实跑状态**：全部 9 个
-> 相关工作流持续处于 `pending`/`queued`，超过 3 分钟无 runner 调度/启动；因此 P1-12 记为
-> **BLOCKED（GitHub runner 未调度）**，不伪造 CI 通过。本地同口径（28 门禁、`go test`/`-race`、
-> `gofmt`/`vet`、P1-02/04/15/16 等）均已通过；runner 恢复后在 PR #201 重跑即可复核。
+> 2026-12-21 复核：PR #201 的 GitHub Actions 已真实完成——**31 项检查 pass、2 项按设计
+> skipping**（`release-candidate-gate` 仅由发布工作流传入 `candidate_commit` 时运行；
+> `generate-review-artifact` 同类），Go preview qualification、Go production parity release
+> qualification、Go parity stage gate、Go real-root change acceptance (container)、Go CLI
+> catalog、Test Install、Privacy Guard、OPS-18 real host BBR acceptance 全部 `success`；
+> `main` 的 `Sync Rill Canonical` 于 2026-12-21 04:16（+0800）`success`。当前无 queued /
+> in_progress 运行。P1-12 由 `BLOCKED` 更新为 **PASS**（不伪造任何未执行的 job）。
 
 | 工作流 / 事项 | 当前事实 | 说明 |
 |---|---|---|
-| `main` `4b69b607c`：Test Install / Privacy Guard | success（2026-12-18） | 合并 #199 后的 main 推送运行 |
-| `main`：Rill Xray Agent | `c0006395a` success；`4b69b607c` 无触发 | 路径过滤只对 install.sh/rill 相关文件触发 |
-| `main`：`Sync Rill Canonical` | **failure**（2026-12-19 多轮，整点计划） | 根因：#198 改 `install.sh` 后 `HOST_CONTRACT.json` 的 release surface 摘要过期；本分支已用 `scripts/generate_rill_host_contract.py` 重算并 `verify_rill_host_contract.py` PASS，**需合入 main 后转绿** |
-| Go preview / parity-stage / real-root / release-qualification / CLI catalog | 草稿 PR #201 已触发 `pull_request`（Go preview qualification、Go production parity release qualification、Go parity stage gate、Go real-root change acceptance (container)、Go CLI catalog）；同时触发 Privacy Guard、Test Install、Rill Xray Agent | **9 个工作流均为 pending/queued（无 runner 接单），P1-12 BLOCKED**；本地同口径证据为 `run_gate_inventory.py` 28/28、`go test/-race`、P1-02/15 等。未合并 main、未发布；runner 恢复后重跑 PR #201 复核 |
-| `publish-shell-version.yml` | 已恢复 `push main`（paths: install.sh）+ `workflow_dispatch` | #199 合并不触发 Release；未打 tag/未发版 |
-| `publish-go-bridge.yml` | 仅 `workflow_dispatch`，门禁未在发布 CI 放行 | 不手动触发、不伪造桥接资产 |
-| `Ops-18` BBR 工作流 | 触发分支 `work/go-hardening-parity-20261119`、路径相关；本机无 docker | 本地 VM 已做同路径 apply/重启/rollback 证据 |
-| 证据与忽略 | 第二轮新增 `tests/go-parity/evidence/rc-final-20261220/`（约 3.6 MB，511 个文件，仅文本/JSON/日志/公开证书与公钥，无 PEM 私钥；`checksums.sha256`）；门禁夹具临时 work 目录（含临时私钥与 15MB+ 二进制）已清理不入库；历史 `rc-20261220/` 保留 | `.gitignore` 已忽略 `__pycache__`、`tests/go-parity/.cache/`、preview 的每项根目录、证据私钥 `*.key`/`tls-key.pem`；本轮不删除任何历史有效证据或用户文件；`dist/rc-1c05b26a8/` 与证据按既有模式提交 |
+| `main`：`Sync Rill Canonical` | **success**（2026-12-21 04:16，schedule） | 合入 `HOST_CONTRACT.json` 修复后已转绿（此前 2026-12-19 failure） |
+| Go preview / parity-stage / real-root / release-qualification / CLI catalog | PR #201 在 `7f8a847aa` 上全部 `success`（2026-12-21 04:07） | 与 PR 检查记录一致；此前 2026-12-20 的 pending/queued 是暂时性 runner 排队 |
+| Test Install / Privacy Guard / OPS-18 BBR | PR #201 / push 分支均 `success` | Test Install 矩阵含 5 种模式与 6 个容器发行版 |
+| `release-candidate-gate` / `generate-review-artifact` | PR #201 上 `skipping`（按设计） | 仅当发布工作流以 `workflow_call` 传入 `candidate_commit` 时运行；不是失败 |
+| `publish-shell-version.yml` | 已恢复 `push main`（paths: install.sh）+ `workflow_dispatch` | 未打 tag、未发版；Bash 仍在 `v3.3.6` |
+| `publish-go-bridge.yml` | 仅 `workflow_dispatch`，本轮**未触发** | 按决定不发 Go 正式版；不伪造桥接资产 |
+| 证据与忽略 | `tests/go-parity/evidence/rc-final-20261220/` 新增生产签名证据（`manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`，仅公钥与日志）；`checksums.sha256` 已重算 | 证据目录不含私钥；历史有效证据保留 |
 | 其他 | `docs/plans/`、`.workbuddy/` 保持未跟踪；根目录临时文件不入库 | 证据目录与 dist 制品按既有模式提交 |
 
 ## 11. 历史清理与未决事项
 
-- `main` 的 `Sync Rill Canonical` 需要合入本分支的 `HOST_CONTRACT.json` 修复后才能转绿；
-  本轮不直接合并 `main`。
-- 第二轮草稿 PR #201 已创建（仅用于预合并 CI 验证；不合并 main）；Go 专用工作流在 PR 上
-  已触发，但 GitHub Actions 持续 pending/queued、无 runner 调度，P1-12 保持 **BLOCKED**；
-  runner 恢复后需在 PR #201 查看/重跑，不把未执行的 CI 写成通过。
+- `main` 的 `Sync Rill Canonical` 已转绿（2026-12-21，schedule success）。
+- PR #201 已转正并合并入 `main`；`release-candidate-gate` / `generate-review-artifact`
+  在 PR 上按设计 `skipping`（仅发布工作流传入 `candidate_commit` 时运行），不是失败。
+- 仍未执行：Go 正式发布（tag / Release / `publish-go-bridge.yml` / 切换默认渠道）；
+  公网专项 EXT-01..06 的真实环境复核；arm64 实机复核。
 - 旧文档 `BASH_VERSION_3_3_5_ASSESSMENT.md`、`FEATURE_PARITY_RESULTS.md` 第 1 节起、
   `gate-inventory.md` 第 0–8 节为历史记录；当前口径以本文件、RC_ACCEPTANCE、
   GO_RELEASE_CANDIDATE 为准。

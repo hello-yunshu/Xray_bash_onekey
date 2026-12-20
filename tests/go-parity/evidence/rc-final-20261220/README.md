@@ -5,7 +5,7 @@
 VM 验收二进制：`/srv/gate/bin/idleleo-final`，SHA-256
 `88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c`
 （同提交干净克隆构建，`go version -m` 显示 `vcs.revision=1c05b26a8…`、`vcs.modified=false`）
-制品：`dist/rc-1c05b26a8/`（未签名 RC）
+制品：`dist/rc-1c05b26a8/`（已生产私钥签名，2026-12-21；manifest SHA-256 `ea4ea78d…`）
 Bash oracle：固定提交 `3b2a5045fec4535e189a0b25ca27dc534945bab5`（`install.sh` SHA-256
 `a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c`）；Bash 冻结在 `v3.3.6`。
 
@@ -21,7 +21,7 @@ Bash oracle：固定提交 `3b2a5045fec4535e189a0b25ca27dc534945bab5`（`install
 | `p1-04-arm64/` | `qemu-aarch64-static` 用户态**模拟**执行最终 arm64 主程序/recover（version/help/rill status/cert status/stats 路径/backup/recover help）；`arm64-run.log`、`artifacts.sha256`、`file.txt` | **PASS（模拟，非 arm64 实机）** |
 | `p1-15-docker-image/` | QEMU VM 内 Docker 真实构建 `docker/Dockerfile` 产品镜像（ID `bf8cf480…`）：entrypoint `start` → `container up` → install（Reality、`--no-service`）→ 端口/进程 → 重复 up → `--keep-config` 升级 → `docker restart` 自启 → `uninstall --purge` 停服关端口 → `container down`（幂等） | **39/0 PASS** |
 | `p1-16-pebble/` | QEMU VM 内 Docker 运行 Pebble + challtestsrv（要求 EAB）：EAB 缺失/错误拒绝；HTTP-01 与 DNS-01 通配符签发/续期跳过/强制续期/hook 失败保留旧证书对；链/SAN/权限校验；`summary.json`、`run.log`、容器日志 | **51/0 PASS**（`ACME_LOCAL_PEBBLE`，非公网 CA） |
-| `p1-11-signing/` | 临时测试密钥（仅 `/tmp`）签名流程：制品校验、manifest 一致性、未签名/生产锚点拒绝、测试锚点通过、size/sha/version 三类篡改拒绝、OpenSSL 直接验签、`internal/release` 单测；只有公钥与日志 | **PASS（临时流程）**；生产私钥签名仍 **DEFERRED/人工** |
+| `p1-11-signing/` | 临时测试密钥流程与**生产私钥签名**（2026-12-21，单密钥 Ed25519，公钥指纹 `de1375e3…`）：制品校验、manifest 一致性、未签名/生产锚点拒绝测试签名、size/sha/version 三类篡改拒绝、OpenSSL 直接验签、`internal/release` 单测；生产锚点 preflight `rc=0`；`manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`（仅公钥与日志） | **PASS**（传签名流程 + 生产签名均完成） |
 | `relay-two-node/` | 两台 QEMU VM + 宿主 SSH 转发：origin 本地读、受管 relay 安装、真实 HTTP 200、后端中断可见、恢复、reload 后监听不丢 | **6/6，`failedSteps=0`** |
 | `netem/` | VM2 loopback `tc netem`：50ms 延迟、20% 丢包、短超时、断连与恢复、qdisc 清理 | **10 passed / 0 failed** |
 | `tcp-bbr/` | VM2：缺 `tcp_bbr` 模块拒绝 → `modprobe` → `tcp apply bbr-fq --confirm` → 冷重启持久化 → `tcp rollback`（当前值与 sysctl 文件清理） | PASS（apply/reboot/rollback 全链路） |

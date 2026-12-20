@@ -15,5 +15,6 @@
   "goVersion": "go1.27.4",
   "schemaVersion": 1,
   "sourceCommit": "1c05b26a831fc9781aadf2a791ef3b5522304c37",
-  "version": "0.2.0-phase04"
+  "version": "0.2.0-phase04",
+  "signature": "ed25519:67I9XxWlhuRWJTAb2jLf0dfsZbhWHaUer1y8XPx1CuGIzQgvsLPGCvZncVat28J/2xw5d8eFkrjeZf9BYv6eDw=="
 }

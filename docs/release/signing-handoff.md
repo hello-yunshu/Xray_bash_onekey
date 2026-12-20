@@ -1,9 +1,17 @@
-# 发布签名交接（Ed25519，本机执行）
+# 发布签名交接（Ed25519，单密钥，本机执行）——2026-12-21 已执行生产签名
+
+> **状态：已执行**。2026-12-21 由持钥人在本机用生产单密钥（公钥指纹
+> `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`，与 `internal/release/signature.go`
+> 及 `install.sh` 元数据锚点同一把）签署 `dist/rc-1c05b26a8/manifest.json`，生产锚点 preflight `rc=0`，
+> 未签名/篡改负向校验 `rc=1`。证据：`tests/go-parity/evidence/rc-final-20261220/p1-11-signing/`
+> 下的 `manifest.signed.production.json`、`production-signing.log`、`production-pub.pem`（不含私钥）。
+> 签名后 manifest SHA-256：`ea4ea78d91bdabe8a91f45cb1b8f7076d30ddd7ee774cd0395d0f270885a02cc`（640 字节）。
+> 本文档第 2 节保留为操作手册原文；**Go 正式版仍未发布**（未打 tag、未发 Release、未执行 `publish-go-bridge.yml`）。
 
 本文件把生产签名这一步交给持有生产私钥的人执行。仓库里的门禁、脚本、阈值没有任何改动；
 本文件不包含生产私钥，也不假装生产签名已经完成。本轮对应第二轮 RC 收尾（2026-12-20）。
 
-- 待签制品包：`dist/rc-1c05b26a8/`
+- 已签制品包：`dist/rc-1c05b26a8/`
 - 产品提交：`1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`）
 - 版本：`0.2.0-phase04`；通道：`channel=go`；构建 Go：`go1.27.4`
 - 生产信任锚点：`internal/release/signature.go` 的 `releasePublicKeyPEM`，与 `install.sh`
@@ -23,7 +31,7 @@
 | `idleleo-linux-arm64` | 发布二进制（交叉编译） | `b63ea99c01c8c920134ac9a12ce607a6ce267594b4613f5b306399f8d89ffd98` | 13959328 |
 | `idleleo-recover-linux-amd64` | 恢复器二进制 | `4cabe46ff388ff2691ca2adbf95aef75885ce4bb413af1d1a94d8cb75b3bd749` | 6058144 |
 | `idleleo-recover-linux-arm64` | 恢复器二进制（交叉编译） | `4b4c44db8ce8328896b87c8a63adb542beccbf2545fe9e810d4a557805a647e3` | 5701792 |
-| `manifest.json` | **未签名**发布 manifest（待生产签名） | `d374b87a13201b25490f744c0d54289b4e3134bff5d4846b817e9cf57d0c50c5` | 525 |
+| `manifest.json` | **已生产签名**发布 manifest（2026-12-21） | `ea4ea78d91bdabe8a91f45cb1b8f7076d30ddd7ee774cd0395d0f270885a02cc` | 640 |
 | `SHA256SUMS` | 四个二进制的摘要清单 | `17460e83f0cd6753213cfeba01dedb53daf042ab3cda42b71aedfb75ae205f01` | 360 |
 
 `manifest.json` 内容（`signature` 字段尚不存在）：
