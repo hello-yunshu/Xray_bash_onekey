@@ -1,0 +1,53 @@
+command: targeted P2/P1 regression tests (verbose)
+commit: 001adb04ec6b65443dc12239f0b566da8c2fc5e3
+binary: /tmp/idleleo-p2 sha256=c68f249427a40bcf959e18d82d8f44b1e5818052ecd2383733efa32e75388cd8
+timestamp: 2026-12-20T21:46:20+08:00
+=== RUN   TestSubcommandHelpIsNotExecuted
+--- PASS: TestSubcommandHelpIsNotExecuted (0.00s)
+=== RUN   TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries
+--- PASS: TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries (0.01s)
+=== RUN   TestMenuInstallTypeOrderingAndCertificateModes
+--- PASS: TestMenuInstallTypeOrderingAndCertificateModes (0.00s)
+=== RUN   TestSubcommandHelpPrintsUsageAndFlagTablesWithoutExecuting
+--- PASS: TestSubcommandHelpPrintsUsageAndFlagTablesWithoutExecuting (0.02s)
+=== RUN   TestLegacyXTLSFlagReportsDedicatedRemovalReason
+--- PASS: TestLegacyXTLSFlagReportsDedicatedRemovalReason (0.00s)
+=== RUN   TestLegacyTrafficBlockerFlagMapsToBlockStatus
+--- PASS: TestLegacyTrafficBlockerFlagMapsToBlockStatus (0.00s)
+=== RUN   TestMenuRealityBalanceSecondaryChoice
+--- PASS: TestMenuRealityBalanceSecondaryChoice (0.00s)
+=== RUN   TestMenuHomeStatusExtrasReportsRillRillMLAndLocalPort
+--- PASS: TestMenuHomeStatusExtrasReportsRillRillMLAndLocalPort (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.118s
+=== RUN   TestAdoptRuntimeRejectsLegacyXTLSWithActionableError
+--- PASS: TestAdoptRuntimeRejectsLegacyXTLSWithActionableError (0.00s)
+=== RUN   TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting
+--- PASS: TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.020s
+=== RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups
+--- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.07s)
+=== RUN   TestStreamModuleProbeReadsNginxVersionFromStderr
+--- PASS: TestStreamModuleProbeReadsNginxVersionFromStderr (0.01s)
+=== RUN   TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents
+--- PASS: TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents (0.04s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.147s
+=== RUN   TestResolveVersionPinsCustomPathAndMetadataPreservesKeys
+--- PASS: TestResolveVersionPinsCustomPathAndMetadataPreservesKeys (0.01s)
+=== RUN   TestValidateStagedRunsXrayTestWithStagedAssets
+--- PASS: TestValidateStagedRunsXrayTestWithStagedAssets (0.02s)
+=== RUN   TestMigrateLegacyDirMovesAndLinksWithBackupOnConflict
+--- PASS: TestMigrateLegacyDirMovesAndLinksWithBackupOnConflict (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.065s
+=== RUN   TestAssertCertRenewalSchedulerStatesAndFailures
+--- PASS: TestAssertCertRenewalSchedulerStatesAndFailures (0.01s)
+=== RUN   TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure
+--- PASS: TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure (0.04s)
+=== RUN   TestGeodataJobMigratesLegacyDirectoryBeforeRefresh
+--- PASS: TestGeodataJobMigratesLegacyDirectoryBeforeRefresh (0.03s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.098s
+targeted_exit=0

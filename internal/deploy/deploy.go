@@ -976,6 +976,11 @@ var moduleProbeTimeout = host.DefaultTimeout
 // it. The probe goes through host.Run so it gets the fixed PATH, a hard timeout
 // and the same redaction as every other external command.
 func streamModule(ctx context.Context, bin string) string {
+	if !filepath.IsAbs(bin) {
+		// Never resolve "nginx" through the caller or host PATH; managed and
+		// external probes always pass an absolute binary path.
+		return ""
+	}
 	res, err := host.Run(ctx, host.ExecSpec{
 		Path: bin, Args: []string{"-V"}, Timeout: moduleProbeTimeout,
 	})

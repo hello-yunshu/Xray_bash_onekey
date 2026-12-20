@@ -102,3 +102,11 @@
 - P2 统计：p2Open `97 → 83`（实际差异未关闭 `94 → 80`；另 3 项 GO05/06/07 为 FULL_BETTER 但修复提交列为 `-`）；FULL_EQUIVALENT `67 → 81`，PARTIAL `42 → 29`，MISSING `5 → 4`；`recompute_stats.py` 断言一致。其余 80 项按原因分类见 `13 §8`，均未标修复。
 - P1 仍 7 项未关闭（6 UNVERIFIED + R10 PARTIAL）；UNVERIFIED 56 项不计通过；整体裁决维持 **NO-GO**。
 - 候选二进制：`/tmp/idleleo-p2` SHA256 `9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e`；未合 main、未推 tag、未发 Release。
+
+
+## P1 复验轮状态（2026-12-20，`001adb04`）
+
+- 6 个原 UNVERIFIED P1（I01/I04/I05/I06/N01/N05）原生宿主实测通过（真实 nginx 1.26.3 + 真 xray 26.11.9；非 VM/systemd），修复了 Debian stream 模块探测与 load_module 顺序两处真实缺陷；脚本 `scripts/verify_p1_nginx_native.sh` 全绿（`ALL P1 NATIVE NGINX CHECKS PASSED`）。
+- 虚机矩阵（QEMU/KVM Debian/Ubuntu/CentOS + arm64 + Pebble/dnsmasq/Docker + 双虚机）**未完成/阻断**：本会话缺少 qemu/镜像/systemd/Docker，探测见 `evidence/p1-virtual-env-blocked.txt`；未将模拟或宿主实测冒充虚机/系统级验证。
+- 统计：FULL_EQUIVALENT `87`、FULL_BETTER `13`、PARTIAL `29`、MISSING `4`、UNVERIFIED `50`（56→50）、验证通过行 `100/183`（54.6%）；P1 未关闭 `7 → 1`（仅 R10 PARTIAL）；p2Open `97 → 83`（实际差异 80，另 3 项为 FULL_BETTER Go 增强修复提交列为 `-`）；p3Open `9`；`recompute_stats.py` 断言一致。
+- 最终候选二进制 `/tmp/idleleo-p2` SHA256 `c68f249427a40bcf959e18d82d8f44b1e5818052ecd2383733efa32e75388cd8`（由最终 Go 源 `001adb04` 构建）；整体裁决仍为 **NO-GO**（50 项 UNVERIFIED + 1 项 P1 R10 + 未完成虚机/系统级验证）。未合 main、未推 tag、未发 Release。

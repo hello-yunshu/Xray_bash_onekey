@@ -128,3 +128,24 @@
 | P1 未关闭 | 7 | 7（6 UNVERIFIED + R10 PARTIAL） |
 
 > 其余 80 项 P2 差异未关闭，按原因分类见 `13 §8`：50 项 UNVERIFIED 环境受限 + 30 项需真实 systemd/nginx/公网/数据或需产品取舍；均未标为已修复。
+
+
+---
+
+# P1 复验轮（2026-12-20，本地提交 `001adb04`）
+
+> 目标：对本 env 受限的 6 个 P1（I01/I04/I05/I06/N01/N05）在真实 nginx + 真实 xray 上做原生实测；用户要求的 QEMU/KVM 三系统/arm64 虚机矩阵因本会话缺少 QEMU/镜像/systemd/Docker 未能执行，明确记录阻断，不把宿主原生实测说成虚机实测。
+> 先修复真实 nginx 暴露的两处部署缺陷（`internal/deploy/deploy.go`）：`streamModule` 只读 `nginx -V` 的 stdout，而 Debian/Ubuntu 将 configure arguments 打到 stderr，导致未加载 stream 模块；`load_module` 被写在 `events{}` 之后触发 nginx "load_module directive is specified too late"。修复后新增 `TestStreamModuleProbeReadsNginxVersionFromStderr`、`TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents`。
+> 复现脚本：`scripts/verify_p1_nginx_native.sh`（原生宿主）、`scripts/verify_p1_virtual_env.sh`（虚机矩阵探测/阻断记录）。
+> 最终二进制：`/tmp/idleleo-p2` SHA256 `c68f249427a40bcf959e18d82d8f44b1e5818052ecd2383733efa32e75388cd8`；xray `/tmp/xraybin/xray` v26.11.9 SHA256 `e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`；nginx `/usr/sbin/nginx` 1.26.3（Debian trixie，stream 动态模块 `/usr/lib/nginx/modules/ngx_stream_module.so`）。
+
+| P1 条目 | 验证方式 | 命令/证据 | 结论 |
+|---|---|---|---|
+| I01 reality_nginx | 原生宿主实测（真实 nginx -t + 真实 xray -test；非 VM/systemd） | `scripts/verify_p1_nginx_native.sh`；`RESULT I01 rc=0 nginxRequired=True nginxVerified=True validatorExit=0 mode=reality-nginx transport=raw`；`evidence/p1-native-nginx-verification.log` | 通过（原生；systemd 服务单元由 13 L-01 另计） |
+| I04 reality_transport_nginx | 原生宿主实测（transport=xhttp，真实 nginx -t + xray -test） | 同上：`RESULT I04 rc=0 nginxRequired=True nginxVerified=True validatorExit=0 mode=reality-nginx transport=xhttp` | 通过（原生） |
+| I05 reality_balance_primary | 原生宿主实测（role=primary backend=127.0.0.2:9444，真实 nginx -t + stream 路由） | 同上 install；另真实 nginx 运行配置：已知 SNI example.com 经上游 127.0.0.2:9444 TLS 握手成功（CONNECTION ESTABLISHED/CN=example.com），未知 SNI 拒绝；`evidence/p1-native-nginx-verification.log` | 通过（原生；非双机，后端为同机 127.0.0.2 回环） |
+| I06 reality_balance_secondary | 原生宿主实测（真实 xray -test + 真实 xray 进程监听） | 同上：`RESULT I06 rc=0 nginxRequired=False nginxVerified=False validatorExit=0`；`RESULT I06 real xray process listening on 8443` | 通过（原生；无 nginx 为设计预期，secondary 仅 Reality 后端） |
+| N01 安装自定义预编译 Nginx | 原生宿主实测（离线 artifact cache 含真实 nginx 二进制、SHA256/binary_sha256/版本，managed 安装后真实 nginx -t） | 同上：`RESULT N01 rc=0 nginxVerified=True nginxManaged=True validatorExit=0 warnings=4`（4 条警告源于脚本合成的极简 nginx.conf 无完整 http/server_tokens 锚点，非安装失败）；`evidence/p1-native-nginx-verification.log` | 通过（原生；离线缓存模拟发布资产，未走公网下载） |
+| N05 Reality Nginx stream 模板 | 原生宿主实测（真实 nginx 运行生成的 stream map + isolate；openssl s_client 探测 SNI） | 同上：`RESULT N05 known_sni_handshake=1 unknown_sni_reject=1`；已知 SNI TLSv1.3 CONNECTION ESTABLISHED/CN=example.com，未知 SNI `tlsv1 unrecognized name ... alert 112`，`sni_error.log` 记录 evil.example | 通过（原生） |
+
+**虚机矩阵阻断（不伪造）**：`scripts/verify_p1_virtual_env.sh probe` → `STATUS: BLOCKED`；本会话 `/dev/kvm` 缺失、qemu-system-x86_64/qemu-system-aarch64/qemu-img/cloud-localds/genisoimage/docker/systemd-nspawn/dnsmasq/pebble 均未安装、无 Debian/Ubuntu/CentOS Stream/arm64 云镜像、systemd NOT_RUNNING_OFFLINE（原始输出见 `evidence/p1-virtual-env-blocked.txt`）。因此 Debian/Ubuntu/CentOS Stream 三系统 guest、arm64 数据面、Docker-in-guest、Pebble ACME、dnsmasq、双虚机中转、guest 内 fail2ban/netfilter/BBR 均**未验证**，保持 13 中相应限制；未将其标为通过。

@@ -154,3 +154,9 @@
 - P2 已关闭 14 项（C01/C06/M02/M05/M19/C16/P10/T10/G01/G02/G04/G16/S15/M01），逐项修复/测试见 `12-FIXES-AND-RETEST.md` P2 章节。
 - P2 未关闭 80 项（p2Open 公式 83 含 3 项 FULL_BETTER）：50 项环境受限 UNVERIFIED + 30 项需真实 nginx/systemd/数据或产品取舍，分类见 `13 §8`。
 - 回归（REGRESSION）仍为 0；P1 未解决仍为 7（6 UNVERIFIED + R10 PARTIAL）。
+
+
+## 10. P1 复验轮（`001adb04`）
+
+- 原 6 个 UNVERIFIED P1（I01/I04/I05/I06/N01/N05）已原生日志实测通过（真 nginx + 真 xray，sandbox root，非 VM/systemd），详见 `12` P1 复验轮；P1 未关闭仅剩 R10（PARTIAL，上游合并顺序）。
+- 虚机三系统/arm64/Docker/Pebble/fail2ban 等 guest 级验证仍阻断（`13 §9`、`evidence/p1-virtual-env-blocked.txt`），不计通过。REGRESSION 仍 0。

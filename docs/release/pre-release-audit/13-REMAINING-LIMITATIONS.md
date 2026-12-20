@@ -80,3 +80,12 @@
 4. **依赖真实完整 GeoData/fixture 数据（2 项）**：`S13`（四类规则中清理缺陷已随 S15 修复；完整规则集需真实 geosite.dat 验证）、`S14`（Go 接受任意 2 位 ISO 国家代码；F21 固定夹具 geosite 仅含 cn，其他预设需真实完整 geosite.dat + xray -test）。不计已修复。
 5. **外部依赖/产品取舍（4 项）**：`M12`/`M16`/`C22`/`G10`（iftop 端口实时流量；iftop 未安装且属外部工具取舍；统计采样已存在）。
 6. **范围/兼容/产品取舍（13 项）**：`P04`（逐 inbound 追加模式，与当前重生成策略取舍）、`P11`（模式切换复用旧 email/UUID 语义）、`U09`/`T05`（域名探测/多校验）、`T06`（公网 IP 自动检测需公网探测）、`P09`（联动修改扩展）、`C24`（隐藏参数名兼容）、`I12`（Reality 前置/均衡引导决策）、`G08`（xHTTP Clash 渲染需 Clash 内核能力取舍）、`G14`（Rill 两阶段卸载 intent 与完整卸载编排）、`W01`（默认自更新通道信任/URL 取舍）、`R07`（签名 Go Release 资产属发布边界）、`R12`（持久化 schema 与真实 Bash 迁移字段，需真迁移环境）。
+
+
+## 9. P1 复验后的状态（`001adb04`）
+
+- 6 个原 UNVERIFIED P1（I01/I04/I05/I06/N01/N05）已用**原生宿主真 nginx 1.26.3 + 真 xray 26.11.9**验证通过（sandbox root，无 systemd 服务）；详见 `12-FIXES-AND-RETEST.md` P1 复验轮与 `evidence/p1-native-nginx-verification.log`。仍**未执行**用户要求的 QEMU/KVM 虚机矩阵：
+  - 阻断：本会话无 `/dev/kvm`、无 qemu-system-x86_64/qemu-system-aarch64/qemu-img/cloud-localds/genisoimage/docker/systemd-nspawn/dnsmasq/pebble、无 Debian/Ubuntu/CentOS Stream/arm64 云镜像，systemd NOT_RUNNING_OFFLINE；原始探测见 `evidence/p1-virtual-env-blocked.txt`，复现脚本 `scripts/verify_p1_virtual_env.sh`（probe 返回 rc=3 BLOCKED）。
+  - 因此下列仍为 UNVERIFIED（不计通过）：Debian/Ubuntu/CentOS Stream guest 内 systemd 服务管理与 nginx reload、Docker-in-guest、arm64 QEMU 数据面、Pebble 本地 ACME、dnsmasq、双虚机/网络命名空间中转、guest 内 fail2ban/netfilter/BBR。
+- P1 未关闭仅剩 **R10**（PARTIAL：上游 PR #202/#200 资产 pin 顺序，产品/上游取舍）。
+- 原 L-02（nginx 真实部署）降级为“已原生验证 6 项配置/数据面路径；guest/systemd 与跨发行版矩阵仍未验证”；L-01/L-03 等 systemd/fail2ban guest 限制不变。
