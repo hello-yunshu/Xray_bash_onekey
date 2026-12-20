@@ -57,7 +57,7 @@ server {
     location / { default_type text/plain; return 200 "origin-standby"; }
 }
 EOF
-nginx -t && systemctl enable --now nginx'
+nginx -t && systemctl enable nginx && systemctl restart nginx'
 assert "origin nginx active" bash -c '[ "$(docker exec audit-origin systemctl is-active nginx)" = active ]'
 wait_origin() { # port pattern
     for _ in $(seq 1 40); do

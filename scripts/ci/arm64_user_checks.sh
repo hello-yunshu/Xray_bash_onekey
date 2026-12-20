@@ -30,7 +30,15 @@ assert "generated config mode 600" bash -c '[ "$(stat -c %a "'"$WORK"'/reality.j
 XRAY_VER=$(q "$xray_arm64" version | sed -n "1p")
 echo "arm64 xray: $XRAY_VER"
 assert "arm64 xray version output" grep -qi 'Xray' <<<"$XRAY_VER"
-q "$xray_arm64" run -test -config "$WORK/reality.json" > /tmp/arm64-xray-test.log 2>&1
+python3 - "$WORK/reality.json" "$WORK/reality-test.json" <<'PYLOG'
+import json, sys
+d = json.load(open(sys.argv[1]))
+log = d.setdefault("log", {})
+log["access"] = sys.argv[2].replace("reality-test.json", "access.log")
+log["error"] = sys.argv[2].replace("reality-test.json", "error.log")
+open(sys.argv[2], "w").write(json.dumps(d))
+PYLOG
+q "$xray_arm64" run -test -config "$WORK/reality-test.json" > /tmp/arm64-xray-test.log 2>&1
 cat /tmp/arm64-xray-test.log | tail -5
 assert "arm64 xray -test accepts generated config" grep -q 'Configuration OK' /tmp/arm64-xray-test.log
 

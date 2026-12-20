@@ -196,9 +196,10 @@ echo "PASS R02 container down stops xray and is idempotent"
 # killed service, SIGTERM stops cleanly; arbitrary command is exec'd.
 # ---------------------------------------------------------------------------
 log "R02 entrypoint start mode + watchdog + graceful stop"
+docker commit audit-docker idleleo-audit:configured >/dev/null
 docker rm -f audit-docker >/dev/null
 docker run -d --name audit-docker-entry --cap-add NET_ADMIN -p 18444:18444 \
-    "$image" start >/dev/null
+    idleleo-audit:configured start >/dev/null
 WAITED=0
 for i in $(seq 1 30); do
     if docker logs audit-docker-entry 2>&1 | grep -q 'Services started. Daemon mode.'; then WAITED=1; break; fi

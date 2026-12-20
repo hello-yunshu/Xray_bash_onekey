@@ -142,8 +142,8 @@ assert "managed state cleared" bash -c "python3 -c 'import json; d=json.load(ope
 iptables-save > /tmp/av-iptables-after.txt
 ip6tables-save > /tmp/av-ip6tables-after.txt
 # Ignore counter lines when comparing; rule structure must match baseline.
-iptables-save -c >/dev/null 2>&1 || true
-diff -u <(grep -v '^#' /tmp/av-iptables-baseline.txt) <(grep -v '^#' /tmp/av-iptables-after.txt)
-diff -u <(grep -v '^#' /tmp/av-ip6tables-baseline.txt) <(grep -v '^#' /tmp/av-ip6tables-after.txt)
+normalize_rules() { grep -v '^#' "$1" | sed -E 's/\[[0-9]+:[0-9]+\]/[0:0]/g'; }
+diff -u <(normalize_rules /tmp/av-iptables-baseline.txt) <(normalize_rules /tmp/av-iptables-after.txt)
+diff -u <(normalize_rules /tmp/av-ip6tables-baseline.txt) <(normalize_rules /tmp/av-ip6tables-after.txt)
 echo "PASS managed firewall revert restored baseline ruleset"
 echo "FIREWALL_CHECKS_OK"
