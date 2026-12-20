@@ -107,11 +107,21 @@ docker exec audit-relay grep -q 'proxy_pass origin:9001' /etc/idleleo/conf/nginx
 echo "PASS relay installed with systemd service and stream fragment"
 
 # Forwarding through published port and through doctor's real HTTP probe.
-curl -fsS --max-time 5 http://127.0.0.1:18443/ | grep -q origin-primary
+BODY1=$(fetch_local http://127.0.0.1:18443/)
+echo "relay body: $BODY1"
+grep -q origin-primary <<<"$BODY1"
 RELAY_ENV="IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY"
 relay_json() { # description command...
     local desc=$1; shift
     docker exec -e "$RELAY_ENV" audit-relay /usr/bin/idleleo --root / --json --lang en "$@"
+}
+fetch_local() { # url
+    local body
+    if ! body=$(curl --noproxy '*' -fsS --max-time 5 "$1" 2>&1); then
+        echo "curl $1 failed: $body" >&2
+        return 1
+    fi
+    printf '%s' "$body"
 }
 DOCTOR1=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-primary --container)
 echo "$DOCTOR1"
@@ -135,7 +145,9 @@ d = json.loads(sys.argv[1])
 assert not d.get("noChanges", False), d
 PY
 sleep 1
-curl -fsS --max-time 5 http://127.0.0.1:18443/ | grep -q origin-standby
+BODY2=$(fetch_local http://127.0.0.1:18443/)
+echo "relay body after failover: $BODY2"
+grep -q origin-standby <<<"$BODY2"
 DOCTOR2=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby --container)
 python3 - "$DOCTOR2" <<'PY'
 import json, sys
@@ -152,7 +164,7 @@ echo "PASS relay switched to standby origin and doctor followed"
 # ---------------------------------------------------------------------------
 EDIT3=$(relay_json xray config edit --relay-target origin:9003 --relay-listen-port 18443 --yes --container || true)
 echo "$EDIT3"
-if curl -fsS --max-time 2 http://127.0.0.1:18443/ >/tmp/relay-dead.out 2>/tmp/relay-dead.err; then
+if curl --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18443/ >/tmp/relay-dead.out 2>/tmp/relay-dead.err; then
     echo "FAIL request to dead relay backend unexpectedly succeeded" >&2
     exit 1
 fi
@@ -186,11 +198,13 @@ for i in $(seq 1 30); do
 done
 assert "relay nginx.service active after restart" bash -c '[ "$(docker exec audit-relay systemctl is-active nginx.service)" = active ]'
 assert "relay nginx.service enabled after restart" bash -c '[ "$(docker exec audit-relay systemctl is-enabled nginx.service)" = enabled ]'
+BODY4=""
 for i in $(seq 1 15); do
-    if curl -fsS --max-time 3 http://127.0.0.1:18443/ 2>/dev/null | grep -q origin-standby; then break; fi
+    if BODY4=$(fetch_local http://127.0.0.1:18443/ 2>/dev/null) && grep -q origin-standby <<<"$BODY4"; then break; fi
     sleep 1
 done
-curl -fsS --max-time 5 http://127.0.0.1:18443/ | grep -q origin-standby
+echo "relay body after restart: $BODY4"
+grep -q origin-standby <<<"$BODY4"
 DOCTOR4=$(relay_json doctor --client-probe --probe-url http://127.0.0.1:18443/ --probe-expect origin-standby --container)
 python3 - "$DOCTOR4" <<'PY'
 import json, sys

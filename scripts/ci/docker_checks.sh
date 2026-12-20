@@ -314,7 +314,8 @@ import json, sys
 d = json.load(open(sys.argv[1]))[0]
 hc = d["HostConfig"]
 assert hc["NetworkMode"] == "host", hc["NetworkMode"]
-assert "NET_ADMIN" in hc.get("CapAdd", []), hc.get("CapAdd")
+caps = set(hc.get("CapAdd", []))
+assert caps & {"NET_ADMIN", "CAP_NET_ADMIN"}, hc.get("CapAdd")
 assert hc.get("Memory") == 512 * 1024 * 1024, hc.get("Memory")
 assert hc.get("NanoCpus") == 2_000_000_000, hc.get("NanoCpus")
 assert hc.get("LogConfig", {}).get("Config", {}).get("max-size") == "10m", hc.get("LogConfig")
