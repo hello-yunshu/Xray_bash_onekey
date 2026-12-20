@@ -1,0 +1,12 @@
+hostname=p3vm
+Linux p3vm 6.12.122+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION_ID="13"
+systemd 257 (257.13-1~deb13u1)
+nproc=2
+               total        used        free      shared  buff/cache   available
+Mem:            1469         236        1206           0         158        1232
+virt=qemu
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+idleleo 0.2.0-phase04（Go）
+36d8e4d8-de38-42bb-8ab6-c3be61fbdff9

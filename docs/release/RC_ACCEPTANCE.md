@@ -155,6 +155,7 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 | Docker | VM 内真实构建 `docker/Dockerfile` 并运行产品镜像全链路 | **PASS**：`p1-15-docker-image/`（39/0） |
 | Ubuntu 24.04 | Ubuntu 24.04.5 + systemd 容器安装/升级/卸载 | **PASS**：`p1-02-ubuntu2404/`（30/0） |
 | arm64 | QEMU user-mode **模拟**执行最终 arm64 制品 | **PASS（模拟）**：`p1-04-arm64/` |
+| 独立 VM 边界（P3-04） | QEMU 虚拟机（Debian 13 + systemd 257 + TCG）：安装 → 热加/热删 → repair → 重启 → doctor --client-probe → 备份/恢复 | **PASS（虚拟环境）**：`p3-04-vm-20261221/` |
 | Bash 迁移 | Phase 03 E2E（VM 复跑，固定 Bash oracle `3b2a5045…`）：`218 passed, 0 failed, rc=0` | **PASS**：`phase03/final-vm-218-passed.log` |
 
 ## 7. 两类口径统计
@@ -197,4 +198,4 @@ F01/F20 根因与历史记录见 [gate-inventory.md](gate-inventory.md) 第 9 �
 
 剩余风险（均已登记、未伪造）：真实公网 CA/运营商/云防火墙/跨地域性能未在真实公网验证（仅虚拟环境等价，见 §4）；arm64 仅 QEMU
 用户态模拟；Docker/Pebble/Ubuntu 容器运行在 QEMU TCG 嵌套 Docker 中（非宿主硬件 Docker）；
-镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；Rill 真实 v1.0.1 资产已在沙箱根完成安装/校验/升级，未做系统级部署且沙箱 uninstall 未完成。
+镜像 `VOLUME` 目录在 purge 后保留（受管文件已删）；Rill 真实 v1.0.1 资产已在沙箱根完成安装/校验/升级，未做系统级部署且沙箱 uninstall 未完成；P3-04 独立 VM 仅覆盖优雅重启与单机备份/恢复，未覆盖硬断电与接管/迁移。

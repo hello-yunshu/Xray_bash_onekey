@@ -81,6 +81,7 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
 | `stats --reset` | 新增 `idleleo stats --reset --yes [--json] [--pattern]`：先 `-reset=true` 再 `-reset=false` 复核；未带 `--yes` 退出 1 且零调用；`--watch` 互斥 | 统计查询自身会计入 `api-in`；其他 inbound 计数归零，见 F15 `reset-contract.json` |
 | Docker 真实镜像 | 镜像由 `docker/Dockerfile` 在 QEMU VM 的 Docker 中真实构建（ID `bf8cf480…`），并在容器内完成 entrypoint → install → container up → keep-config 升级 → 重启自启 → uninstall → container down 全链路（39/0） | 镜像内验证覆盖 Debian 12 基础镜像 + 真实 xray/nginx；宿主硬件 Docker 未用。`/etc/idleleo/conf`、`/var/log/xray` 为 `VOLUME`，purge 后目录保留（文件已删），uninstall 会给出说明性警告 |
 | arm64 运行验证 | 使用 `qemu-aarch64-static` 在宿主 x86_64 上**用户态模拟**执行最终 arm64 主程序与 recover：version/help/rill status/cert status/stats 路径/backup；输出明确标注为模拟 | **不等同于 arm64 实机**；未验证 arm64 内核/硬件差异与 arm64 Xray 数据面 |
+| 独立 VM 边界（P3-04） | 2026-12-21 在独立 QEMU 虚拟机（Debian 13、systemd 257、TCG）对 RC 制品执行 安装 → 热加/热删 → repair → 重启 → doctor --client-probe → 备份/恢复，全部通过（证据 `p3-04-vm-20261221/`） | 非真实 VPS；单台 VM；未测硬断电与接管/迁移 |
 | 发行版覆盖 | Debian 13（VM + 宿主）实测；Ubuntu 24.04（真实 systemd 容器）完成 install→keep-config 升级→uninstall 闭环（30/0）；RPM/SELinux、CentOS/Rocky/Alma、Alpine 未验证 | 不宣称支持未测发行版；需对应矩阵与 SELinux Enforcing 验证 |
 | 公网 Gateway / 自定义 routing 编辑 | 迁移审计中保护自定义 routing/DNS/outbounds，未提供安全编辑命令 | 编辑需走 `idleleo xray config edit` 已支持的字段或人工维护；其余保持受保护 |
 | 多用户/模式切换 | 支持字段见 CLI 契约；模式切换只复用主用户 UUID/email | 其他用户不自动迁移，属既有 Bash 契约 |

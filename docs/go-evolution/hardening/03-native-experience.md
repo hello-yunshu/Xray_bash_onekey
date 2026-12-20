@@ -158,9 +158,25 @@ E2E_RUN_ID=20261119-p3xhttp2 E2E_TRANSPORT=xhttp bash tests/e2e-diff/run_p3_hot.
 - 真实 VPS 的生产变更：`BLOCKED`（任务书禁止）。
 - 发布前必须在独立 VM 至少执行一次：安装 → 热加/热删 → repair → 重启 → doctor `--client-probe` → 备份/恢复，并保留与本次相同粒度的证据。
 
+### 2026-12-21 独立 VM 复跑（RC 制品 `1c05b26a8`）
+
+- 环境：独立 QEMU 虚拟机，Debian 13 (trixie)，内核 `6.12.122+deb13-cloud-amd64`，systemd 257，`virt=qemu`；
+  宿主嵌套 KVM 引导不稳定，使用 TCG 模拟。客户机为独立内核与 systemd，非容器。
+- 执行序列（除 repair 前负向 doctor rc=1 外全部 rc=0）：
+  1. 安装 Reality：`xray install` rc=0，xray active/enabled，config 640 root:xray；
+  2. 热加 `p3vm-alice`：COMMITTED，配置 SHA `8b98624f… → 41e9f6d4…`；
+  3. 热删 `p3vm-alice`：COMMITTED，SHA 还原 `8b98624f…`；
+  4. repair：破坏权限后 doctor rc=1（`service-access` fail）→ `repair` rc=0（10 actions）→ doctor rc=0；
+  5. 重启：`systemctl reboot`，boot_id `2ff4611d… → 36d8e4d8…`，xray active/enabled，配置与权限保持；
+  6. `doctor --deep --client-probe`：rc=0，`REAL_CLIENT_PASS`（真实 Xray 客户端回源 HTTP 200）；
+  7. 备份/恢复：`backup create/verify` rc=0 → 加 `p3vm-dave` → `backup restore` rc=0，
+     用户回退、配置 SHA 回到 `8b98624f…`、服务 active，恢复后 `--client-probe` 再次 `REAL_CLIENT_PASS`。
+- 证据：`tests/go-parity/evidence/p3-04-vm-20261221/`（README、00–08 输出、checksums）。
+- 边界：TCG 虚拟机非真实 VPS；单台 VM；未做硬断电（T03）与旧安装接管/迁移到独立 VM（T12）。
+
 ## P3 验收结论
 
 - 代码层：P3-01/P3-02 已实现并有单元测试；P3-03 在本 SHA 上 raw/ws/grpc/xhttp 四条传输各 62/62 真实通过。
 - 探针层：Reality 四条 Xray 传输的 `--client-probe` 均为 `REAL_CLIENT_PASS`；relay 以真实 HTTP 穿过 Nginx Stream 达到 `REAL_CLIENT_PASS`，并在 limitation 中明确它不是 VLESS 会话。
-- 证据层：`LOCAL_RUN`（容器内真实 systemd/Xray/nginx/TLS origin）已具备；真实 CI 为 `CI_RUN` PASS（PR #182 @ `4f12543e`）；独立 VM 与生产 VPS 仍为 `BLOCKED`。
-- 发布结论：P3 不改变 `NO-GO` 的最终发布判断；真实 CI 已复跑通过，仍需完成 P3-04 的真实 VM 验收与 P2 的 OPS 全量双端证据。
+- 证据层：`LOCAL_RUN`（容器内真实 systemd/Xray/nginx/TLS origin）已具备；真实 CI 为 `CI_RUN` PASS（PR #182 @ `4f12543e`）；独立 VM 序列已于 2026-12-21 在 RC 制品 `1c05b26a8` 上复跑通过（`tests/go-parity/evidence/p3-04-vm-20261221/`）；生产 VPS 仍为 `BLOCKED`。
+- 发布结论：P3 不改变 `NO-GO` 的最终发布判断；真实 CI 已复跑通过，P3-04 独立 VM 序列已由虚拟环境复跑补齐（不含硬断电与接管迁移）；P2 的 OPS 全量双端证据仍未补齐。
