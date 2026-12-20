@@ -13,6 +13,7 @@ cache=${4:?cache-dir}
 export IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
+trap 'echo "SYSTEMD_CHECK_FAIL line $LINENO (phase=$phase)" >&2' ERR
 assert() { # description command...
     local desc=$1; shift
     if "$@"; then
@@ -56,10 +57,14 @@ if [ "$phase" = "install" ]; then
         -keyout /etc/idleleo/cert/xray.key -out /etc/idleleo/cert/xray.crt >/dev/null 2>&1
     chmod 600 /etc/idleleo/cert/xray.key
 
-    idleleo --root / --json --lang en xray install \
+    if ! idleleo --root / --json --lang en xray install \
         --mode reality-nginx --domain example.com --port 8443 --public-port 8443 \
         --listen 127.0.0.1 --binary /root/xray --container \
-        >/tmp/install.json 2>/tmp/install.err
+        >/tmp/install.json 2>/tmp/install.err; then
+        echo "FAIL xray install failed" >&2
+        cat /tmp/install.json /tmp/install.err >&2
+        exit 1
+    fi
     cat /tmp/install.json
     grep -q '"nginxVerified": true' /tmp/install.json
 

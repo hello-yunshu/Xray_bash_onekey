@@ -31,7 +31,7 @@ FROM ubuntu:noble-20261214
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     systemd systemd-sysv dbus nginx libnginx-mod-stream logrotate curl openssl \
-    ca-certificates iproute2 procps \
+    ca-certificates iproute2 procps python3 \
     && rm -rf /var/lib/apt/lists/*
 STOPSIGNAL SIGRTMIN+3
 CMD ["/sbin/init"]

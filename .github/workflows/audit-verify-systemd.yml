@@ -139,6 +139,7 @@ jobs:
         if: always()
         run: |
           docker logs audit-systemd > "systemd-container-${{ matrix.name }}.log" 2>&1 || true
+          docker exec audit-systemd sh -c 'cat /tmp/install.json /tmp/install.err /tmp/rotate.json /tmp/schedule.json /tmp/cert-renew.json 2>/dev/null' > "systemd-install-output-${{ matrix.name }}.log" 2>&1 || true
           docker rm -f audit-systemd >/dev/null 2>&1 || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()

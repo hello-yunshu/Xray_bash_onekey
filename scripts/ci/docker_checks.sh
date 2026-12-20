@@ -202,11 +202,12 @@ docker run -d --name audit-docker-entry --cap-add NET_ADMIN -p 18444:18444 \
     idleleo-audit:configured start >/dev/null
 WAITED=0
 for i in $(seq 1 30); do
-    if docker logs audit-docker-entry 2>&1 | grep -q 'Services started. Daemon mode.'; then WAITED=1; break; fi
+    docker logs audit-docker-entry > /tmp/audit-docker/entry-start.log 2>&1 || true
+    if grep -q 'Services started. Daemon mode.' /tmp/audit-docker/entry-start.log; then WAITED=1; break; fi
     sleep 1
 done
 [ "$WAITED" = "1" ]
-docker logs audit-docker-entry 2>&1 | tee /tmp/audit-docker/entry-start.log
+cat /tmp/audit-docker/entry-start.log
 grep -q 'Starting managed services (Go container mode)' /tmp/audit-docker/entry-start.log
 assert "entrypoint started xray from persisted config" bash -c '
 for i in $(seq 1 15); do
@@ -220,19 +221,22 @@ log "R02 watchdog restart after killing xray"
 docker exec audit-docker-entry pkill -9 -f '/usr/local/bin/xray run' || true
 RESTARTED=0
 for i in $(seq 1 50); do
-    if docker logs audit-docker-entry 2>&1 | grep -q '\[watchdog\] Xray not running, restarting'; then RESTARTED=1; break; fi
+    docker logs audit-docker-entry > /tmp/audit-docker/entry-watchdog.log 2>&1 || true
+    if grep -q '\[watchdog\] Xray not running, restarting' /tmp/audit-docker/entry-watchdog.log; then RESTARTED=1; break; fi
     sleep 1
 done
 [ "$RESTARTED" = "1" ]
+ALIVE=0
 for i in $(seq 1 15); do
-    if docker exec audit-docker-entry /opt/idleleo/bin/idleleo --root / --lang en --json container status | grep -q '"alive": true'; then break; fi
+    docker exec audit-docker-entry /opt/idleleo/bin/idleleo --root / --lang en --json container status > /tmp/audit-docker/status-after-watchdog.json 2>/dev/null || true
+    if grep -q '"alive": true' /tmp/audit-docker/status-after-watchdog.json; then ALIVE=1; break; fi
     sleep 0.5
 done
-docker exec audit-docker-entry /opt/idleleo/bin/idleleo --root / --lang en --json container status | grep -q '"alive": true'
+[ "$ALIVE" = "1" ]
 echo "PASS R02 watchdog noticed dead xray and restarted it"
 
 docker stop -t 45 audit-docker-entry >/dev/null
-docker logs audit-docker-entry 2>&1 | tee /tmp/audit-docker/entry-stop.log
+docker logs audit-docker-entry > /tmp/audit-docker/entry-stop.log 2>&1 || true
 grep -q 'Stopping services' /tmp/audit-docker/entry-stop.log
 grep -q 'Services stopped' /tmp/audit-docker/entry-stop.log
 echo "PASS R02 SIGTERM stopped managed services cleanly"
@@ -247,10 +251,11 @@ log "R02 default idleleo mode with no config enters install script and daemon mo
 docker run -d --name audit-docker-default -i "$image" >/dev/null
 WAITED=0
 for i in $(seq 1 20); do
-    if docker logs audit-docker-default 2>&1 | grep -q 'No config found. Launching install script.'; then WAITED=1; break; fi
+    docker logs audit-docker-default > /tmp/audit-docker/entry-default.log 2>&1 || true
+    if grep -q 'No config found. Launching install script.' /tmp/audit-docker/entry-default.log; then WAITED=1; break; fi
     sleep 1
 done
-docker logs audit-docker-default 2>&1 | tee /tmp/audit-docker/entry-default.log
+cat /tmp/audit-docker/entry-default.log
 [ "$WAITED" = "1" ]
 docker rm -f audit-docker-default >/dev/null
 echo "PASS R02 default idleleo entrypoint entered installer on empty conf"

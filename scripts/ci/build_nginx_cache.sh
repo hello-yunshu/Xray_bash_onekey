@@ -50,11 +50,11 @@ tarp = os.path.join(base, "xray-nginx-custom-x86.tar.gz")
 data = open(tarp, "rb").read()
 binb = open(binp, "rb").read()
 sha = lambda b: hashlib.sha256(b).hexdigest()
-vers = {"nginx_build": "ci-cache", "nginx": "", "openssl": "", "jemalloc": "", "pcre2": "", "zlib": ""}
-m = {"schema_version": 1, "tag": "vci-cache", "generated_at": "2026-12-20T00:00:00Z", "versions": vers,
+vers = {"nginx_build": "2026.10.15.7679", "nginx": "1.26.3", "openssl": "", "jemalloc": "", "pcre2": "", "zlib": ""}
+m = {"schema_version": 1, "tag": "v2026.10.15.7679", "generated_at": "2026-12-20T00:00:00Z", "versions": vers,
      "assets": [{"arch": "x86", "filename": "xray-nginx-custom-x86.tar.gz", "sha256": sha(data), "size_bytes": len(data),
                  "binary_sha256": sha(binb), "link_mode": "glibc", "versions": vers}]}
-open(os.path.join(base, "versions.json"), "w").write(json.dumps({"nginx_build_online_version": "ci-cache"}))
+open(os.path.join(base, "versions.json"), "w").write(json.dumps({"nginx_build_online_version": "2026.10.15.7679"}))
 open(os.path.join(base, "release-manifest.json"), "w").write(json.dumps(m))
 PY
 echo "nginx cache ready: $cache"
