@@ -85,7 +85,7 @@ if [ "$phase" = "install" ]; then
     assert_mode_owner /etc/idleleo/cert/xray.crt 640 root idleleo-nginx
     assert_mode_owner /etc/idleleo/cert/xray.key 640 root idleleo-nginx
     assert_mode_owner /usr/local/nginx/logs 750 idleleo-nginx idleleo-nginx
-    assert_mode_owner /var/log/xray 750 idleleo-nginx idleleo-nginx
+    assert_mode_owner /var/log/xray 750 xray xray
 
     # G11/C11: logrotate enable activates the timer and real rotation runs.
     idleleo --root / --json --lang en xray logs rotate enable --container >/tmp/rotate.json

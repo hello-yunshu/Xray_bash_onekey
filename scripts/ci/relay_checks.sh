@@ -89,6 +89,9 @@ docker cp "$idleleo" audit-relay:/root/idleleo
 docker cp "$xray_bin" audit-relay:/root/xray
 docker cp "$repo/scripts/ci" audit-relay:/root/ci
 docker exec audit-relay bash /root/ci/build_nginx_cache.sh /root/nginx-cache /usr/sbin/nginx
+# Distro nginx has /run/nginx.pid compiled in while the managed unit runs
+# `nginx -s reload` without -c; redirect that default pid lookup to the managed pid.
+docker exec audit-relay ln -sfn /usr/local/nginx/logs/nginx.pid /run/nginx.pid
 docker exec -e IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY audit-relay bash -c \
     'install -m 0755 /root/idleleo /usr/bin/idleleo && IDLELEO_NGINX_CACHE=/root/nginx-cache /usr/bin/idleleo --root / --json --lang en xray install --role relay --target origin:9001 --listen 0.0.0.0 --listen-port 18443 --container' \
     > /tmp/relay-install.json
