@@ -1,0 +1,8 @@
+SSH_AFTER_REBOOT
+running
+36d8e4d8-de38-42bb-8ab6-c3be61fbdff9
+ 21:22:32 up 1 min,  1 user,  load average: 5.07, 1.52, 0.53
+active
+enabled
+640 root:xray /etc/idleleo/conf/xray/config.json
+me@hey.run

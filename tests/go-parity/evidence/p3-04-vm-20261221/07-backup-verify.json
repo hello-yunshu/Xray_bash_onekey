@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-20T21:22:53Z",
+  "includeGeodata": false,
+  "sourceArch": "amd64",
+  "sourceVersion": "0.2.0-phase04",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts"
+  ],
+  "restoreLimits": [
+    "only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets",
+    "regular files only; symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "mode": 416,
+      "size": 1820,
+      "sha256": "8b98624fd22ca8760563ceaf98934f72206647469fa5aba00326eff11a172401"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "mode": 384,
+      "size": 618,
+      "sha256": "167e91d88ee3dbe722c794ced34dc02390cba45012a488065181b50e298bdc95"
+    }
+  ]
+}
