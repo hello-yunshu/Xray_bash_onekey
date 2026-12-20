@@ -1,0 +1,21 @@
+# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
+# timestamp: 2026-12-20T20:59:55.335402+08:00
+$ python3 i18n/tools/translate_go.py --check
+Go catalog validated: 1639 messages
+catalog_exit=0
+
+$ python3 i18n/tools/check_go_user_messages.py
+Go user-message source scan passed (157 product Go sources)
+user_messages_exit=0
+
+$ LC_ALL=C python3 -m unittest discover -s i18n/tests -q
+Go catalog error: simulated provider failure
+Go catalog error: simulated provider failure
+Go catalog generated: 2 messages
+Go catalog generated: 2 messages
+Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+----------------------------------------------------------------------
+Ran 56 tests in 4.019s
+
+OK
+py_exit=0

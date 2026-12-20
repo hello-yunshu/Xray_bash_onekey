@@ -63,3 +63,10 @@
 - 通过项：6 语言渲染完整、无截断/溢出/ANSI 残留/替换符；CJK/西里尔/韩文宽度处理正确；RTL 文本内容完整；no_color/ascii fallback 可用；翻译目录 100% 无缺失、无占位符错误；技术术语保留。
 - 未完全通过项：交互菜单可达性/安装向导能力（P1，阻断）、破坏性确认一致性（P1/P2）、帮助自说明（P1/P2）、旧参数迁移提示（P1/P2）；视觉像素级检查与 bidi 重排未验证（环境无桌面/截图对比，见 13）。
 - 本轮 UX 改进：40 列菜单溢出修复（en/fr/ru 节点屏），已用 216 例矩阵回归验证。
+
+## 8. 本轮 P1 修复后复测更新（提交 `41db2b30b`，二进制 `/tmp/idleleo-p1`）
+
+- PTY UX 矩阵用 `41db2b30b` 二进制重跑：**216 例，0 溢出 / 0 替换符 / 0 格式残留；特殊终端 0 溢出**（`evidence/ux-full.json` 已更新；脚本为 6 语言×6 尺寸×6 屏 PTY 检查，宽度计算忽略 Unicode Mn/Me/Cf）。
+- i18n catalog 从 1582 条增长到 **1639 条 × 6 语言 = 9834 单元**：新增 stats/Rill/RillML/更新/安装向导/UUIDv5/错误提示等 key，全部 6 语言补齐；审计结果 **0 缺失 / 0 空值 / 0 格式错误 / 0 sourceHash 错误 / 0 未解析 key**（`evidence/i18n-audit.json`、`evidence/i18n-gates.txt`）。
+- 仓库自带的 i18n 门禁全部通过：`python3 i18n/tools/translate_go.py --check`（1639 messages validated）、`python3 i18n/tools/check_go_user_messages.py`（157 product Go sources passed）、`LC_ALL=C python3 -m unittest discover -s i18n/tests -q`（56 tests OK）。
+- 说明：`07` 前 7 节为上一轮（1582 条 / `17453135c`）历史记录；本轮数字以本节与 `evidence/i18n-audit.json`、`evidence/ux-full.json` 为准。

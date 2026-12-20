@@ -38,7 +38,7 @@ stats = {
     "goParityAchieved": by_result_bash.get("FULL_EQUIVALENT", 0) + by_result_bash.get("FULL_BETTER", 0),
     "verifiedRows": by_result.get("FULL_EQUIVALENT", 0) + by_result.get("FULL_BETTER", 0),
     "fixed": sum(1 for r in rows if r["修复提交"] != "-"),
-    "partialFixed": sum(1 for r in rows if r["修复提交"] == "-" and "17453135c" in r["复测结果"]),
+    "partialFixed": sum(1 for r in rows if r["修复提交"] == "-" and "41db2b30b" in r["复测结果"]),
     "retested": sum(1 for r in rows if r["结果"] != "UNVERIFIED"),
     "p1Open": len(p1_open),
     "p1OpenMissing": sum(1 for r in p1_open if r["结果"] == "MISSING"),

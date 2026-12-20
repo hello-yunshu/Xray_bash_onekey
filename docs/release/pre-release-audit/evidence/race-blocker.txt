@@ -1,0 +1,20 @@
+# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
+# timestamp: 2026-12-20T20:59:55.335402+08:00
+# status: UNVERIFIED (environment blocker)
+$ go test -race -count=1 ./internal/xraycfg
+go: -race requires cgo; enable cgo by setting CGO_ENABLED=1
+--- CGO_ENABLED=1
+# runtime/cgo
+cgo: C compiler "gcc" not found: exec: "gcc": executable file not found in $PATH
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg [build failed]
+FAIL
+--- toolchain
+go version go1.27.4 linux/amd64
+0
+gcc
+gcc: not found
+clang: not found
+nginx: not found
+/usr/bin/systemctl
+docker: not found
+x86_64

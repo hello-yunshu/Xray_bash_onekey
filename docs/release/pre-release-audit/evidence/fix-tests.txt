@@ -1,102 +1,86 @@
-# targeted regression tests for audit fixes at 17453135c8331ce985564912f43a2d1f00a09e6b
-# timestamp: 2026-12-20T18:16:56+08:00
-=== RUN   TestEditShortIDAppendKeepsOldClients
---- PASS: TestEditShortIDAppendKeepsOldClients (0.00s)
-=== RUN   TestEditShortIDLinksUseTheExplicitHost
---- PASS: TestEditShortIDLinksUseTheExplicitHost (0.00s)
-=== RUN   TestEditShortIDEmptyClearsExplicitly
---- PASS: TestEditShortIDEmptyClearsExplicitly (0.00s)
-=== RUN   TestEditShortIDAutoIsSeparateFromClear
---- PASS: TestEditShortIDAutoIsSeparateFromClear (0.00s)
-=== RUN   TestEditShortIDRemove
---- PASS: TestEditShortIDRemove (0.00s)
-=== RUN   TestValidShortIDAcceptsEmptyAndHex
---- PASS: TestValidShortIDAcceptsEmptyAndHex (0.00s)
-=== RUN   TestApplyShareMetadataDefaultsKeepsRealityExtraInboundsPlain
---- PASS: TestApplyShareMetadataDefaultsKeepsRealityExtraInboundsPlain (0.00s)
-=== RUN   TestApplyShareMetadataDefaultsNginxTLSAppliesToAllInbounds
---- PASS: TestApplyShareMetadataDefaultsNginxTLSAppliesToAllInbounds (0.00s)
-=== RUN   TestApplyShareMetadataDefaultsNoneOnlyPortMatchesPrimary
---- PASS: TestApplyShareMetadataDefaultsNoneOnlyPortMatchesPrimary (0.00s)
-=== RUN   TestRemoveUserKeepsUnattributableShortIDs
---- PASS: TestRemoveUserKeepsUnattributableShortIDs (0.00s)
-=== RUN   TestGenerateWSXHTTPTLS
---- PASS: TestGenerateWSXHTTPTLS (0.00s)
-=== RUN   TestGenerateWSXHTTPNoneAndReality
---- PASS: TestGenerateWSXHTTPNoneAndReality (0.00s)
-=== RUN   TestGenerateRejectsInvalidListenAddress
---- PASS: TestGenerateRejectsInvalidListenAddress (0.00s)
-=== RUN   TestNewShortIDMatchesBashShape
---- PASS: TestNewShortIDMatchesBashShape (0.00s)
-=== RUN   TestTransportFromNetworksRecognizesWSXHTTP
---- PASS: TestTransportFromNetworksRecognizesWSXHTTP (0.00s)
-=== RUN   TestGenerateRequiresCertAndKeyTogether
---- PASS: TestGenerateRequiresCertAndKeyTogether (0.00s)
+# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
+# timestamp: 2026-12-20T20:59:55.335402+08:00
+# binary: /tmp/idleleo-p1 sha256=e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93
+# command: go test -count=1 -v -run '<P1 regression tests>' ./internal/acme ./internal/backup ./internal/cli ./internal/componentupdate ./internal/deploy ./internal/rill ./internal/schedule ./internal/store ./internal/xraycfg
+=== RUN   TestIssueRefusesUnmarkedExistingAndUserManaged
+--- PASS: TestIssueRefusesUnmarkedExistingAndUserManaged (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.021s
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations/reality_raw
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations/reality_ws
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations/reality_ws+xhttp
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations/reality_multi
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations/none_ws+xhttp
-=== RUN   TestClassifyConfigRecognizesBashTransportCombinations/none_multi
---- PASS: TestClassifyConfigRecognizesBashTransportCombinations (0.00s)
-    --- PASS: TestClassifyConfigRecognizesBashTransportCombinations/reality_raw (0.00s)
-    --- PASS: TestClassifyConfigRecognizesBashTransportCombinations/reality_ws (0.00s)
-    --- PASS: TestClassifyConfigRecognizesBashTransportCombinations/reality_ws+xhttp (0.00s)
-    --- PASS: TestClassifyConfigRecognizesBashTransportCombinations/reality_multi (0.00s)
-    --- PASS: TestClassifyConfigRecognizesBashTransportCombinations/none_ws+xhttp (0.00s)
-    --- PASS: TestClassifyConfigRecognizesBashTransportCombinations/none_multi (0.00s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.014s
+=== RUN   TestBackupScopeCoversHostAssetsAndRestoreHardens
+--- PASS: TestBackupScopeCoversHostAssetsAndRestoreHardens (0.07s)
+=== RUN   TestVerifyRejectsDisallowedSymlink
+--- PASS: TestVerifyRejectsDisallowedSymlink (0.01s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.019s
-=== RUN   TestCreateIncludesACMEAccountAndScheduleState
---- PASS: TestCreateIncludesACMEAccountAndScheduleState (0.02s)
-=== RUN   TestMoveRestoreFileFallsBackAcrossFilesystems
---- PASS: TestMoveRestoreFileFallsBackAcrossFilesystems (0.00s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.086s
+=== RUN   TestLegacyFlagAliasesTranslate
+--- PASS: TestLegacyFlagAliasesTranslate (0.00s)
+=== RUN   TestConfigEditUUID5DerivesAndValidates
+--- PASS: TestConfigEditUUID5DerivesAndValidates (0.00s)
+=== RUN   TestMenuConfigEditOffersUUID5Mapping
+--- PASS: TestMenuConfigEditOffersUUID5Mapping (0.00s)
+=== RUN   TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair
+--- PASS: TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair (0.10s)
+=== RUN   TestCertAutoUpdateInstallsThirtyDayScheduleAndCleansLegacyCron
+--- PASS: TestCertAutoUpdateInstallsThirtyDayScheduleAndCleansLegacyCron (0.02s)
+=== RUN   TestStatsEnableDisableAndRepairCLI
+--- PASS: TestStatsEnableDisableAndRepairCLI (0.06s)
+=== RUN   TestMenuProtocolAndRealitySchemesCoverAllOptions
+--- PASS: TestMenuProtocolAndRealitySchemesCoverAllOptions (0.00s)
+=== RUN   TestMenuInstallTypeOrderingAndCertificateModes
+--- PASS: TestMenuInstallTypeOrderingAndCertificateModes (0.00s)
+=== RUN   TestMenuNewActionLabelsExistInAllLanguages
+--- PASS: TestMenuNewActionLabelsExistInAllLanguages (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.028s
-=== RUN   TestDoubleDashStopsFlagScanning
---- PASS: TestDoubleDashStopsFlagScanning (0.00s)
-=== RUN   TestMenuRealityShortIDsListHidesShareURIs
---- PASS: TestMenuRealityShortIDsListHidesShareURIs (0.02s)
-=== RUN   TestMenuRealityShortIDsAutoAddConfirmationAndArgs
-=== RUN   TestMenuRealityShortIDsAutoAddConfirmationAndArgs/default_no
-=== RUN   TestMenuRealityShortIDsAutoAddConfirmationAndArgs/confirmed
---- PASS: TestMenuRealityShortIDsAutoAddConfirmationAndArgs (0.00s)
-    --- PASS: TestMenuRealityShortIDsAutoAddConfirmationAndArgs/default_no (0.00s)
-    --- PASS: TestMenuRealityShortIDsAutoAddConfirmationAndArgs/confirmed (0.00s)
-=== RUN   TestMenuRealityShortIDsRemoveSelectedID
-=== RUN   TestMenuRealityShortIDsRemoveSelectedID/typed_confirmation_removes_selected_object_only
-=== RUN   TestMenuRealityShortIDsRemoveSelectedID/zero_cancels_typed_confirmation_without_apply
-=== RUN   TestMenuRealityShortIDsRemoveSelectedID/wrong_typed_value_retries_locally_without_apply
-=== RUN   TestMenuRealityShortIDsRemoveSelectedID/invalid_object_number_retries_and_cannot_reach_remove_without_valid_selection
---- PASS: TestMenuRealityShortIDsRemoveSelectedID (0.00s)
-    --- PASS: TestMenuRealityShortIDsRemoveSelectedID/typed_confirmation_removes_selected_object_only (0.00s)
-    --- PASS: TestMenuRealityShortIDsRemoveSelectedID/zero_cancels_typed_confirmation_without_apply (0.00s)
-    --- PASS: TestMenuRealityShortIDsRemoveSelectedID/wrong_typed_value_retries_locally_without_apply (0.00s)
-    --- PASS: TestMenuRealityShortIDsRemoveSelectedID/invalid_object_number_retries_and_cannot_reach_remove_without_valid_selection (0.00s)
-=== RUN   TestMenuRealityLastShortIDWarningAndCancel
---- PASS: TestMenuRealityLastShortIDWarningAndCancel (0.00s)
-=== RUN   TestMenuRealityShortIDSuccessCopyDistinguishesProbe
-=== RUN   TestMenuRealityShortIDSuccessCopyDistinguishesProbe/committed_only
-=== RUN   TestMenuRealityShortIDSuccessCopyDistinguishesProbe/successful_probe
---- PASS: TestMenuRealityShortIDSuccessCopyDistinguishesProbe (0.00s)
-    --- PASS: TestMenuRealityShortIDSuccessCopyDistinguishesProbe/committed_only (0.00s)
-    --- PASS: TestMenuRealityShortIDSuccessCopyDistinguishesProbe/successful_probe (0.00s)
-=== RUN   TestRealityShortIDsFieldAppearsOnlyForReality
---- PASS: TestRealityShortIDsFieldAppearsOnlyForReality (0.00s)
-=== RUN   TestXrayShareMetadataKeepsSelectedUser
---- PASS: TestXrayShareMetadataKeepsSelectedUser (0.01s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.216s
+=== RUN   TestComponentChannelPerComponentManifestURLs
+--- PASS: TestComponentChannelPerComponentManifestURLs (0.01s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.072s
-=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff
-=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/retain_without_Go_account_handoff
-=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/remove_only_after_Go_account_handoff
---- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff (0.01s)
-    --- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/retain_without_Go_account_handoff (0.00s)
-    --- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/remove_only_after_Go_account_handoff (0.00s)
-=== RUN   TestRollbackRemovesOnlyIdentityBoundStagedCertAccount
---- PASS: TestRollbackRemovesOnlyIdentityBoundStagedCertAccount (0.01s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.015s
+=== RUN   TestMarkKeptCertificateCreatesUserManagedMarker
+--- PASS: TestMarkKeptCertificateCreatesUserManagedMarker (0.01s)
+=== RUN   TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding
+--- PASS: TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding (0.77s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	0.032s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.789s
+=== RUN   TestInstallVerifiesPinAndSanitizesEnv
+--- PASS: TestInstallVerifiesPinAndSanitizesEnv (0.07s)
+=== RUN   TestInstallRejectsTamperedBundleAndHelperAndConflictingSHA
+--- PASS: TestInstallRejectsTamperedBundleAndHelperAndConflictingSHA (0.01s)
+=== RUN   TestUninstallTwoPhaseAndPurge
+--- PASS: TestUninstallTwoPhaseAndPurge (0.05s)
+=== RUN   TestPrepareUninstallFailsClosedOnCorruptConfig
+--- PASS: TestPrepareUninstallFailsClosedOnCorruptConfig (0.00s)
+=== RUN   TestRillMLDelegatesToInstalledBinary
+--- PASS: TestRillMLDelegatesToInstalledBinary (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.145s
+=== RUN   TestTakeOverLegacyCronRemovesProjectLines
+--- PASS: TestTakeOverLegacyCronRemovesProjectLines (0.01s)
+=== RUN   TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt
+--- PASS: TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt (0.03s)
+=== RUN   TestAutoUpdateJobReportsExplicitDegradationWithoutChannels
+--- PASS: TestAutoUpdateJobReportsExplicitDegradationWithoutChannels (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.043s
+=== RUN   TestIdentityRoundTripIsPrivateAndImportsLegacy
+--- PASS: TestIdentityRoundTripIsPrivateAndImportsLegacy (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.015s
+=== RUN   TestUUIDv5DefaultMatchesRFC4122Vector
+--- PASS: TestUUIDv5DefaultMatchesRFC4122Vector (0.00s)
+=== RUN   TestGenerateUUIDv5AndIDC
+--- PASS: TestGenerateUUIDv5AndIDC (0.00s)
+=== RUN   TestGenerateRandomDefaultPaths
+--- PASS: TestGenerateRandomDefaultPaths (0.00s)
+=== RUN   TestGenerateRejectsInvalidListenAndLoneCert
+--- PASS: TestGenerateRejectsInvalidListenAndLoneCert (0.00s)
+=== RUN   TestGenerateWSXHTTP
+--- PASS: TestGenerateWSXHTTP (0.00s)
+=== RUN   TestNewShortIDIs16Hex
+--- PASS: TestNewShortIDIs16Hex (0.00s)
+=== RUN   TestRemoveUserRemovesBoundShortID
+--- PASS: TestRemoveUserRemovesBoundShortID (0.00s)
+=== RUN   TestStatsEnableRepairDisable
+--- PASS: TestStatsEnableRepairDisable (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.009s

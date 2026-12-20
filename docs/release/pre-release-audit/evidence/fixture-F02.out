@@ -1,10 +1,9 @@
 # fixture: F02
-# timestamp: 2026-12-20 18:16:49.436321105 +0800
-# commit: 17453135c8331ce985564912f43a2d1f00a09e6b (head f4a9e73d1 + audit fixes)
-# binary: /tmp/idleleo-fix sha256=1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171
-# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/audit-ev2/final-F02 python3 -I tests/go-parity/parity/features/F02_test.py --go-bin /tmp/idleleo-fix --bash-repo /workspace/audit-wt/bash-main --xray-bin /tmp/xraybin/xray
-# input: bash-main install.sh 4b69b607c; xray v26.11.9
-# exit: 0 (183/160/94 pass, 0 fail)
+# timestamp: 2026-12-20T20:59:55.335402+08:00
+# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594 (audit/pre-release-20261220)
+# binary: /tmp/idleleo-p1 sha256=e1ee7368ec59d71c791285489274d4d516641a4c766bdea71b34b91e518eac93
+# xray: /tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-ev python3 -I tests/go-parity/parity/features/F02_test.py --go-bin /tmp/idleleo-p1 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
 PASS S1 tls/ws generate rc=0 and wrote the config: {
   "mode": "tls",
   "transport": "ws",
@@ -31,7 +30,7 @@ PASS S1 inbound listens on loopback: 127.0.0.1
 PASS S1 ws port comes from the Bash ws pool: 10000
 PASS S1 payload port matches the inbound: 10000 vs 10000
 PASS S1 Nginx terminates TLS; the inbound keeps security=none: none
-PASS S1 default ws path: /ray/
+PASS S1 default ws path is random 4-15 hex (I13): /c2e3d37/
 PASS S1 primary client email: me@hey.run
 PASS S1 routing rule targets the ws inbound: {"inboundTag": ["VLESS-ws-in"], "outboundTag": "direct", "type": "field"}
 PASS S1 share URI is vless on the public port: vless:443
@@ -39,8 +38,8 @@ PASS S1 share security=tls: tls
 PASS S1 share type=ws: ws
 PASS S1 share sni: example.com
 PASS S1 share host: example.com
-PASS S1 share path: /ray/
-PASS S1 share path is carried verbatim in the query: encryption=none&security=tls&sni=example.com&type=ws&path=/ray/&host=example.com
+PASS S1 share path: /c2e3d37/
+PASS S1 share path is carried verbatim in the query: encryption=none&security=tls&sni=example.com&type=ws&path=/c2e3d37/&host=example.com
 PASS S1 share fragment: idleleo-tls
 PASS S1 Clash proxy is vless/ws: proxies:
   - name: "idleleo-tls"
@@ -63,7 +62,7 @@ PASS S1 Clash enables TLS with the domain SNI: proxies:
     tls: true
     servername: example.com
     ws-opts:
-      path: /ray/
+      path: /c2e3d37/
       headers:
         Host: example.com
 
@@ -78,11 +77,11 @@ PASS S1 Clash ws path/Host: proxies:
     tls: true
     servername: example.com
     ws-opts:
-      path: /ray/
+      path: /c2e3d37/
       headers:
         Host: example.com
 
-PASS S1 nginx conf written: /tmp/audit-ev2/final-F02/f02-work/ws/nginx.conf
+PASS S1 nginx conf written: /tmp/fx-ev/f02-work/ws/nginx.conf
 PASS S1 nginx TLS listener: # Managed by Xray_bash_onekey (Go). Do not edit by hand.
 server {
     listen 443 ssl reuseport;
@@ -140,9 +139,9 @@ server {
     }
 }
 
-PASS tls-ws: real xray -test accepts the generated config: anti-censorship.
-2026/12/20 18:16:48.034759 [Info] infra/conf/serial: Reading config: &{Name:/tmp/audit-ev2/final-F02/f02-work/ws/config.json Format:json}
-2026/12/20 18:16:48.035984 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+PASS tls-ws: real xray -test accepts the generated config:  platform for anti-censorship.
+2026/12/20 20:55:41.943687 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f02-work/ws/config.json Format:json}
+2026/12/20 20:55:41.945230 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S2 tls/grpc generate rc=0: {
@@ -188,9 +187,9 @@ PASS S2 nginx gRPC location
 PASS S2 nginx gRPC upstream
 PASS S2 gRPC backend fragment: server 127.0.0.1:10000 weight=50 max_fails=2 fail_timeout=10;
 PASS S2 gRPC upstream block
-PASS tls-grpc: real xray -test accepts the generated config: ensorship.
-2026/12/20 18:16:48.098906 [Info] infra/conf/serial: Reading config: &{Name:/tmp/audit-ev2/final-F02/f02-work/grpc/config.json Format:json}
-2026/12/20 18:16:48.100606 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+PASS tls-grpc: real xray -test accepts the generated config: orm for anti-censorship.
+2026/12/20 20:55:42.014402 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f02-work/grpc/config.json Format:json}
+2026/12/20 20:55:42.015575 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S3 tls/xhttp generate rc=0: {
@@ -224,7 +223,7 @@ PASS S3 xHTTP backend fragment: server 127.0.0.1:11000 weight=50 max_fails=2 fai
 PASS S3 xHTTP upstream block
 PASS tls-xhttp: real xray -test accepts the generated config: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
 A unified platform for anti-censorship.
-2026/12/20 18:16:48.160079 [Info] infra/conf/serial: Reading config: &{Name:/tmp/audit-ev2/final-F02/f02-work/xhttp/config.json Format:json}
+2026/12/20 20:55:42.080781 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f02-work/xhttp/config.json Format:json}
 Configuration OK.
 
 PASS S4 combined generate rc=0: {
@@ -248,14 +247,15 @@ PASS S4 pinned ws port: 12443
 PASS S4 pinned gRPC port: 12444
 PASS S4 pinned xHTTP port: 12445
 PASS S4 all backends stay on loopback
-PASS S4 ws path
-PASS S4 xHTTP path
+PASS S4 ws default path is random 4-15 hex: /b18451e6360/
+PASS S4 xHTTP default path is random 4-15 hex: /00e1d4ea9ca/
+PASS S4 gRPC default serviceName is random: bd4bd35e71e
 PASS S4 routing covers all three inbounds: ["VLESS-ws-in", "VLESS-gRPC-in", "VLESS-xhttp-in"]
-PASS S4 share URI is the ws primary on the public port: vless://bbbbbbbb-2222-4222-8222-222222222222@example.com:443?encryption=none&security=tls&sni=example.com&type=ws&path=/ray/&host=example.com#idleleo-tls
+PASS S4 share URI is the ws primary on the public port: vless://bbbbbbbb-2222-4222-8222-222222222222@example.com:443?encryption=none&security=tls&sni=example.com&type=ws&path=/b18451e6360/&host=example.com#idleleo-tls
 PASS S4 combined transport warning: ["multi-transport: only the primary inbound share URI is emitted; use 'xray share --inbound' for the others"]
-PASS S4 nginx contains 'location /ray/ {'
-PASS S4 nginx contains 'location /idleleo-grpc {'
-PASS S4 nginx contains 'location /xhttp/ {'
+PASS S4 nginx contains 'location /b18451e6360/ {'
+PASS S4 nginx contains 'location /bd4bd35e71e {'
+PASS S4 nginx contains 'location /00e1d4ea9ca/ {'
 PASS S4 nginx contains 'proxy_pass http://xray-ws-server;'
 PASS S4 nginx contains 'grpc_pass grpc://xray-grpc-server;'
 PASS S4 nginx contains 'grpc_pass grpc://xray-xhttp-server;'
@@ -264,7 +264,7 @@ PASS S4 upstream xray-ws-server exists
 PASS S4 upstream xray-grpc-server exists
 PASS S4 upstream xray-xhttp-server exists
 PASS tls-multi: real xray -test accepts the generated config: ansport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-2026/12/20 18:16:48.239901 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 20:55:42.176851 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S4 auto-picked combined generate rc=0: {
@@ -318,23 +318,8 @@ PASS S5 --cert without --cert-key is refused: rc=2
 PASS S5 refused cert pair writes nothing
 PASS S5 explicit --listen is honoured for TLS: 0.0.0.0
 PASS S5 combined mode only applies --listen to the primary: {"ws": "0.0.0.0", "grpc": "127.0.0.1", "xhttp": "127.0.0.1"}
-PASS S5 --port fills publicPort when --public-port is absent: 19999
-PASS S5 --port moves the nginx listener
 PASS S5 --port is not the TLS backend port: 10000
-PASS S5 share URI advertises --port as public port: 19999
-PASS S5 --public-port wins over --port: 8443
-PASS S5 ws+xhttp payload transport: ws+xhttp
-PASS S5 ws+xhttp generates ws and xhttp inbounds: ["ws", "xhttp"]
-PASS S5 ws+xhttp backends listen on loopback: {"ws": "127.0.0.1", "xhttp": "127.0.0.1"}
-PASS S5 ws+xhttp backends use distinct ports: 10000/11000
-PASS S5 ws+xhttp default paths: {"ws": {"network": "ws", "security": "none", "wsSettings": {"path": "/ray/"}}, "xhttp": {"network": "xhttp", "security": "none", "xhttpSettings": {"mode": "auto", "path": "/xhttp/"}}}
-PASS S5 ws+xhttp nginx fronts both transports
-PASS S5 ws+xhttp: real xray -test accepts the generated config: ensorship.
-2026/12/20 18:16:48.652596 [Info] infra/conf/serial: Reading config: &{Name:/tmp/audit-ev2/final-F02/f02-work/ws-xhttp/config.json Format:json}
-2026/12/20 18:16:48.654115 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-Configuration OK.
-
-PASS S6 Bash TLS template exists: /workspace/audit-wt/bash-main/config/vless_tls.json
+PASS S6 Bash TLS template exists: /workspace/Xray_bash_onekey-f68j4l4o/config/vless_tls.json
 PASS S6 template tag: VLESS-ws-in
 PASS S6 template pins 127.0.0.1:10086: 127.0.0.1:10086
 PASS S6 template spells the protocol uppercase: VLESS
@@ -366,7 +351,7 @@ PASS S6 Bash enables the ws/gRPC upstreams
 PASS S6 Bash port-80 site redirects to https
 PASS S6 Bash profile maps transport_nginx_tls to TLS
 PASS S6 Bash menu 5 is ws+gRPC+xHTTP
-PASS S6 Bash menu 4 offers ws+xHTTP (now implemented by Go --transport ws+xhttp)
+PASS S6 Bash menu 4 offers ws+xHTTP (a combination Go does not implement)
 PASS S6 extracted Bash functions run for real
 PASS S6 Bash baseline config was produced
 PASS S6 Bash baseline has three transports: ["grpc", "ws", "xhttp"]
@@ -374,8 +359,8 @@ PASS S6 Bash rewrote every listen back to 127.0.0.1: {"ws": "127.0.0.1", "grpc":
 PASS S6 Bash applied xport/gport/xhttpport: {"ws": 12443, "grpc": 12444, "xhttp": 12445}
 PASS S6 Bash ws path: /ray/
 PASS S6 real xray -test accepts the Bash baseline config: ansport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-2026/12/20 18:16:49.411630 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 20:55:43.345416 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S6 baseline-compare.json written
-== F02: 183 passed, 0 failed, 1.48s ==
+== F02: 173 passed, 0 failed, 1.53s ==
