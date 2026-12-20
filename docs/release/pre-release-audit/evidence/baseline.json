@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-20T17:53:13+08:00",
+  "repo": "hello-yunshu/Xray_bash_onekey",
+  "baselines": {
+    "A_stable_bash": {
+      "tag": "v3.3.6",
+      "commit": "fc0db5a9ec1edef921eb8821eba5a15310fc6a88",
+      "date": "2026-11-07T15:48:13+08:00",
+      "install_sh_sha256_prefix": "a8e4d850da402953",
+      "shell_version": "3.3.6"
+    },
+    "B_dev_bash": {
+      "main_commit": "4b69b607cc29bbd19b1a24530283a36d1da7742c",
+      "date": "2026-12-19T05:58:14+08:00",
+      "install_sh_sha256_prefix": "588e3ee58975aff7",
+      "shell_version": "3.3.6",
+      "post_release_install_sh_changed_lines": 1480,
+      "open_pr200": {
+        "title": "Release 3.3.7 with RillML 1.10 support",
+        "head": "e9a8fc7a5a517698bf8bb6923423db6cbf9b5a1d",
+        "branch": "codex/rill-1.10",
+        "shell_version": "3.3.7",
+        "install_sh_sha256_prefix": "9341cd58e5656fe6",
+        "state": "open"
+      },
+      "open_pr202": {
+        "title": "chore(rill): sync canonical 1.0.1 (e41f6fc) and refresh host contract",
+        "head": "9837611f7c0641d17d9789526b90f993a6fe4b96",
+        "branch": "chore/rill-canonical-1.0.1-20261220",
+        "state": "open"
+      }
+    },
+    "C_go_candidate": {
+      "pr": 201,
+      "draft": true,
+      "state": "open",
+      "branch": "work/go-hardening-parity-20261119",
+      "head": "f4a9e73d11168db06bdf080adccdfbf833aaf720",
+      "base_main": "4b69b607cc29bbd19b1a24530283a36d1da7742c",
+      "date": "2026-12-20T14:24:05+08:00",
+      "files_changed": 928,
+      "additions": 43780,
+      "deletions": 643,
+      "install_sh_sha256_prefix": "588e3ee58975aff7",
+      "go_mod": "go 1.27.4",
+      "git_describe_like": "v3.3.6-2-g4b69b607 (+ PR 201 commits)"
+    }
+  },
+  "merged_prs": [
+    {
+      "number": 198,
+      "state": "closed",
+      "merged": "2026-12-18T21:15:07Z",
+      "note": "Go hardening parity mega-PR imported into main"
+    },
+    {
+      "number": 199,
+      "state": "closed",
+      "merged": "2026-12-18T21:58:15Z",
+      "note": "restore publish-shell-version trigger"
+    }
+  ],
+  "ci_at_capture": {
+    "candidate_head_f4a9e73d1": {
+      "runs": [
+        "Test Install",
+        "Privacy Guard",
+        "Go CLI catalog",
+        "Go real-root change acceptance (container)",
+        "Rill Xray Agent",
+        "Go production parity release qualification",
+        "Go parity stage gate",
+        "Go preview qualification (NOT FOR RELEASE)"
+      ],
+      "conclusion": "all success",
+      "createdAt": "2026-12-20T06:24:23Z"
+    },
+    "main_head_4b69b607c": {
+      "Sync Rill Canonical": "failure (repeated since 2026-12-19T06:58:48Z; PR #202 pending)",
+      "Cleanup Workflow Runs": "success"
+    }
+  },
+  "environment": {
+    "go": "go1.27.4 linux/amd64",
+    "python": "3.13.5",
+    "node": "v22.23.4",
+    "bash": "5.2.37",
+    "docker": "absent",
+    "systemd": "offline",
+    "nginx": "absent",
+    "qrencode": "absent",
+    "sudo_nopass": "yes",
+    "uid": 1000,
+    "cpus": 5,
+    "os": "Debian 13 trixie x86_64"
+  },
+  "baseline_notes": [
+    "Team runtime profile lists Go 1.23 but candidate go.mod requires Go 1.27.4 and CI uses 1.27.4; audited with go1.27.4, needs baseline approval if GC toolchain baseline is required.",
+    "Main install.sh (588e3ee5) differs from v3.3.6 (a8e4d850) by 1480 lines (Bash bridge after PR #198: Go metadata read-only guard, native ACME routing, Rill native payload, cert ownership).",
+    "v3.3.6 release assets: install.sh, release-manifest.json, rill-xray-agent-xray-bundle.tar.gz, SHA256SUMS, xray_stats.sh (no Go binary asset)."
+  ]
+}

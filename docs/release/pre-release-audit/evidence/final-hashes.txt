@@ -1,0 +1,53 @@
+# final candidate hashes (generated 2026-12-20T18:16:58+08:00)
+# local audit/fix branch: audit/pre-release-20261220
+# fix commit (code+tests): 17453135c8331ce985564912f43a2d1f00a09e6b
+1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171  /tmp/idleleo-fix
+1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171  /tmp/idleleo-fix2
+
+## Go candidate worktree files
+588e3ee58975aff728a650af98b4165d326aa92861a992320e0b5f3fef280ac8  install.sh
+9baa01505441ba19c6263cff3d8315bd032fce210ca6d35b6aa6620900c16390  go.mod
+f2abc6a459b544ce2f71601b766a77dad88c7c950a352e3b0cd646f30df2b535  internal/i18n/catalog.json
+fde23e50cfc25dae91e9892500b00782be22f84b1848e4f737f3247c99241511  repository_files/rill_integration/RILL_CANONICAL_PIN.json
+847bac47e586a5fadb983b9e96745f8630ffcd920a5e2c965ab165147d9b8280  repository_files/rill_integration/HOST_CONTRACT.json
+d8d09d2620486afa9fa2c660ad4fdffcdb28d35809083c64e52f8000849796ce  assets/rill-xray-agent-xray-bundle.tar.gz
+e26c4cc245bea092fa08458377ecc3cb2ac62d2559aef255d25453068793a5cb  docker/Dockerfile
+5bb0c6e4ece2def64369b5f70aea5ea2e925231d2a1e76cce05fb00881640b10  docker-compose.yml
+
+## Go candidate touched files
+17453135c fix(go): repair pre-release audit parity and safety findings
+ docker-compose.yml                          |  12 ++
+ docker/Dockerfile                           |   4 +-
+ internal/backup/backup.go                   |   4 +-
+ internal/backup/backup_test.go              |  73 ++++++++++++
+ internal/backup/transaction.go              |  51 ++++++++-
+ internal/cli/backup.go                      |  10 +-
+ internal/cli/cli.go                         |   8 ++
+ internal/cli/flags_double_dash_test.go      |  18 +++
+ internal/cli/menu.go                        |   8 +-
+ internal/cli/xray.go                        |  30 +----
+ internal/deploy/classify_test.go            |  45 ++++++++
+ internal/deploy/deploy.go                   |  53 ++++++++-
+ internal/legacybridge/bridge.go             |   8 +-
+ internal/legacybridge/bridge_test.go        |   4 +-
+ internal/xraycfg/edit.go                    |  23 ++--
+ internal/xraycfg/reality_edit_test.go       |   4 +-
+ internal/xraycfg/share.go                   |  65 +++++++++++
+ internal/xraycfg/share_metadata_test.go     | 100 +++++++++++++++++
+ internal/xraycfg/xraycfg.go                 |  99 ++++++++++++-----
+ internal/xraycfg/xraycfg_test.go            | 165 ++++++++++++++++++++++++++++
+ tests/go-parity/parity/features/F02_test.py |  69 +++++++++---
+ tests/go-parity/parity/features/F03_test.py |  25 ++---
+ tests/go-parity/parity/features/F07_test.py |  17 ++-
+ 23 files changed, 778 insertions(+), 117 deletions(-)
+
+## Bash baselines
+/workspace/audit-wt/bash-v336 fc0db5a9ec1edef921eb8821eba5a15310fc6a88 install.sh=a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c
+/workspace/audit-wt/bash-main 4b69b607cc29bbd19b1a24530283a36d1da7742c install.sh=588e3ee58975aff728a650af98b4165d326aa92861a992320e0b5f3fef280ac8
+/workspace/audit-wt/rill-110 e9a8fc7a5a517698bf8bb6923423db6cbf9b5a1d install.sh=9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22
+/workspace/audit-wt/rill-canonical 9837611f7c0641d17d9789526b90f993a6fe4b96 install.sh=588e3ee58975aff728a650af98b4165d326aa92861a992320e0b5f3fef280ac8
+
+## Xray test binary
+e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /tmp/xraybin/xray
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.

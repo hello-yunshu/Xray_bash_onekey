@@ -1,0 +1,50 @@
+{
+  "xray generate": {
+    "rc": 0,
+    "bytes": 725,
+    "hasFlags": true,
+    "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+  },
+  "backup": {
+    "rc": 0,
+    "bytes": 725,
+    "hasFlags": true,
+    "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+  },
+  "xray cert": {
+    "rc": 0,
+    "bytes": 583,
+    "hasFlags": false,
+    "firstLine": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）"
+  },
+  "rill": {
+    "rc": 0,
+    "bytes": 510,
+    "hasFlags": false,
+    "firstLine": "用法：idleleo rill <命令> [选项]"
+  },
+  "stats": {
+    "rc": 0,
+    "bytes": 350,
+    "hasFlags": false,
+    "firstLine": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]"
+  },
+  "update": {
+    "rc": 0,
+    "bytes": 281,
+    "hasFlags": false,
+    "firstLine": "用法：idleleo update [子命令] [选项]"
+  },
+  "xray user": {
+    "rc": 0,
+    "bytes": 725,
+    "hasFlags": true,
+    "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+  },
+  "xray install": {
+    "rc": 0,
+    "bytes": 725,
+    "hasFlags": true,
+    "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+  }
+}

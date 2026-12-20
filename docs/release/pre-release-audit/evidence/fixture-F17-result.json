@@ -1,0 +1,10 @@
+{
+  "bashRepo": "/workspace/audit-wt/bash-main",
+  "elapsedSeconds": 9.95,
+  "failed": 0,
+  "fixture": "F17",
+  "goBin": "/tmp/idleleo-fix",
+  "goBinSha256": "75189a19d3688b7b5410ebc5afbe32cd6db5182f14ccc2e6a407b0915f026d06",
+  "hostMachine": "x86_64",
+  "passed": 113
+}

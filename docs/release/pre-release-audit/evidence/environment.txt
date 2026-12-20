@@ -1,0 +1,21 @@
+date=2026-12-20T17:29:40+08:00
+host=Linux team-10-5xpl4 6.18.5 #1 SMP Wed Jan 28 20:01:07 UTC 2026 x86_64 GNU/Linux
+os=PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+go=go version go1.27.4 linux/amd64
+gofmt=usage: gofmt [flags] [path ...]
+bash=GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+python=Python 3.13.5
+node=v22.23.4
+uid=1000
+sudo_nopass=yes
+docker=absent
+podman=absent
+systemd=offline
+xray=absent
+nginx=absent
+qrencode=absent
+openssl=OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+jq=jq-1.7
+hyperfine=absent
+cpus=5
+mem=

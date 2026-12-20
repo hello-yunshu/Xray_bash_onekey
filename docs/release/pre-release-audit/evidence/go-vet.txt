@@ -1,0 +1,4 @@
+# command: go vet ./...
+# commit: 17453135c8331ce985564912f43a2d1f00a09e6b
+# timestamp: 2026-12-20T18:16:17+08:00
+vet exit code: 0

@@ -1,0 +1,122 @@
+{
+  "catalog": "internal/i18n/catalog.json",
+  "messageCount": 1582,
+  "languages": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "missingCount": 0,
+  "emptyCount": 0,
+  "missing": [],
+  "empty": [],
+  "rawKeyCount": 0,
+  "rawKeySample": [],
+  "placeholderMismatchNonPositional": 0,
+  "placeholderMismatchNonPositionalSample": [],
+  "positionalOrProseEquivalentCount": 0,
+  "positionalOrProseEquivalentSample": [],
+  "identicalToSourceCount": {
+    "zh": 8,
+    "fr": 17,
+    "fa": 11,
+    "ru": 15,
+    "ko": 14
+  },
+  "identicalToSourceSample": {
+    "zh": [
+      "menu.nginx",
+      "menu.xray",
+      "menu.port.result.arrow",
+      "menu.network.firewall.status.ruleLine",
+      "menu.users.compact.uuid",
+      "menu.doctor.area.nginx",
+      "menu.stats.otherCounter",
+      "menu.bridge.findingLine"
+    ],
+    "fr": [
+      "menu.breadcrumb",
+      "menu.certStatus.durationMinutes",
+      "menu.nginx",
+      "menu.port",
+      "menu.transport",
+      "menu.xray",
+      "version",
+      "menu.component.versions",
+      "menu.port.result.arrow",
+      "menu.port.breadcrumb",
+      "menu.ia.services",
+      "menu.network.firewall.status.ruleLine"
+    ],
+    "fa": [
+      "version",
+      "menu.backup.result.sha256",
+      "menu.port.result.arrow",
+      "menu.label.separator",
+      "menu.label.pair",
+      "menu.network.firewall.status.ruleLine",
+      "menu.users.compact.uuid",
+      "menu.doctor.area.nginx",
+      "menu.stats.otherCounter",
+      "menu.bridge.findingLine",
+      "menu.network.block.status.geo"
+    ],
+    "ru": [
+      "menu.nginx",
+      "menu.xray",
+      "version",
+      "menu.backup.result.sha256",
+      "menu.install.artifact.source",
+      "menu.port.result.arrow",
+      "menu.label.separator",
+      "menu.label.pair",
+      "menu.tcp.plan.change",
+      "menu.network.firewall.status.ruleLine",
+      "menu.users.compact.uuid",
+      "menu.doctor.area.nginx"
+    ],
+    "ko": [
+      "menu.nginx",
+      "menu.xray",
+      "version",
+      "menu.backup.result.sha256",
+      "menu.port.result.arrow",
+      "menu.label.separator",
+      "menu.label.pair",
+      "menu.tcp.plan.change",
+      "menu.network.firewall.status.ruleLine",
+      "menu.users.compact.uuid",
+      "menu.doctor.area.nginx",
+      "menu.stats.otherCounter"
+    ]
+  },
+  "note": "No missing/empty translations, no raw keys, no non-equivalent format verbs. 5 menu.node.inboundLine translations use explicit argument indexes (%[n]s) equivalent to source sequential order; help/cli.help.rill translate or omit the prose <command>. Technical terms (nginx/xray/version/sha256/arrow) intentionally identical across languages.",
+  "positionalVerbEquivalentCount": 17,
+  "positionalVerbEquivalentSample": [
+    "menu.network.balance.removeConfirm:en",
+    "menu.network.balance.removeConfirm:zh",
+    "menu.network.balance.removeConfirm:fr",
+    "menu.network.balance.removeConfirm:fa",
+    "menu.network.balance.removeConfirm:ru",
+    "menu.network.balance.removeConfirm:ko",
+    "menu.node.inboundLine:zh",
+    "menu.node.inboundLine:fr",
+    "menu.node.inboundLine:fa",
+    "menu.node.inboundLine:ru"
+  ],
+  "prosePlaceholderTranslatedOrOmittedCount": 9,
+  "prosePlaceholderVariationSample": [
+    "help:fr",
+    "help:ko",
+    "help:ru",
+    "help:zh",
+    "cli.help.rill:zh",
+    "cli.help.rill:fr",
+    "cli.help.rill:fa",
+    "cli.help.rill:ru",
+    "cli.help.rill:ko"
+  ]
+}
