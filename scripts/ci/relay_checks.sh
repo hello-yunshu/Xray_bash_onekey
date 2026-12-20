@@ -107,8 +107,7 @@ docker exec audit-relay grep -q 'proxy_pass origin:9001' /etc/idleleo/conf/nginx
 echo "PASS relay installed with systemd service and stream fragment"
 
 RELAY_ENV="IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY"
-relay_json() { # description command...
-    local desc=$1; shift
+relay_json() { # command...
     docker exec -e "$RELAY_ENV" audit-relay /usr/bin/idleleo --root / --json --lang en "$@"
 }
 fetch_local() { # url
