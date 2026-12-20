@@ -2,7 +2,7 @@
 
 > 全部数字由脚本从 `04-FEATURE-PARITY-MATRIX.csv` 自动解析计算（`recompute_stats.py`），**不存在手写统计**。
 > 统计文件：`05-FEATURE-PARITY-STATS.json`；逐项数据：`04-FEATURE-PARITY-MATRIX.csv` / `.json`。
-> 本轮 P1 修复提交：`41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`audit/pre-release-20261220` 本地提交）；候选二进制 `/tmp/idleleo-p1` SHA256 `728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673`。
+> 本轮 P1 修复提交：`41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）；P2 安全修复提交：`6b40e41db01e7ed2473b1352ae2a6528a857d4e3`（`6b40e41d`，`audit/pre-release-20261220` 本地提交）；候选二进制 `/tmp/idleleo-p2` SHA256 `9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e`。
 
 ## 1. 总览
 
@@ -11,22 +11,24 @@
 | 矩阵总行数 | 183 | Bash 基准 171 + Go 独有 12 |
 | Bash 基准功能项（Go 对照行） | 171 | `Go独有=否` |
 | Go 独有新增功能 | 12 | `Go独有=是`（GO01–GO12） |
-| Go 验证项（FULL_EQUIVALENT + FULL_BETTER） | 80 | 结果列统计 |
-| Bash 功能达到等价/更优 | 68 | `Go独有=否` 且结果 ∈ (FULL_EQUIVALENT / FULL_BETTER) |
-| FULL_EQUIVALENT | 67 | 结果枚举 |
+| Go 验证项（FULL_EQUIVALENT + FULL_BETTER） | 94 | 结果列统计 |
+| Bash 功能达到等价/更优 | 82 | `Go独有=否` 且结果 ∈ (FULL_EQUIVALENT / FULL_BETTER) |
+| FULL_EQUIVALENT | 81 | 结果枚举 |
 | FULL_BETTER | 13 | 结果枚举（含 12 Go-only 增强项） |
-| PARTIAL | 42 | 结果枚举 |
-| MISSING | 5 | 结果枚举 |
+| PARTIAL | 29 | 结果枚举 |
+| MISSING | 4 | 结果枚举 |
 | REGRESSION | 0 | 结果枚举（本轮已全部关闭） |
 | UNVERIFIED | 56 | 结果枚举（环境/权限受限，见 13） |
 | NOT_APPLICABLE | 0 | 结果枚举 |
 | INTENTIONAL_DIFFERENCE | 0 | 结果枚举 |
-| 完全关闭条目（修复提交列非空） | 47 | 修复提交列非空（结果均为 FULL_EQUIVALENT/FULL_BETTER） |
-| 部分修复条目（仍非 FULL 且修复提交列为 -） | 5 | P2 部分修复 4 项（M01/P04/R01/R03）+ P1 R10 1 项，复测结果注明 41db2b30b |
+| 完全关闭条目（修复提交列非空） | 61 | 修复提交列非空（结果均为 FULL_EQUIVALENT/FULL_BETTER） |
+| 部分修复条目（仍非 FULL 且修复提交列为 -） | 5 | P2 部分修复 4 项（P04/R01/R03 + 1）+ P1 R10，复测结果注明 41db2b30b/6b40e41d |
 | 复测覆盖条目（结果≠UNVERIFIED，含未修复确认项） | 127 | 结果枚举非 UNVERIFIED |
 | 未验证条目（结果=UNVERIFIED） | 56 | 结果枚举 |
 | P0 / P1 / P2 / P3 | 0 / 45 / 99 / 9 | 严重级别列 |
 | **未解决 P1（修复提交=-）** | 7 | P1 且修复提交为空；其中 PARTIAL 1（R10 上游 PR 合并顺序）、UNVERIFIED 6（环境受限）、MISSING 0、REGRESSION 0 |
+| **未解决 P2（修复提交=-）** | 83 | P2 且修复提交为空（修复前 97；本轮关闭 14；其余见 13 §P2-分类） |
+| **未解决 P3（修复提交=-）** | 9 | 仅登记，不扩大范围 |
 
 ### 结果枚举与计数规则
 
@@ -43,15 +45,15 @@
 
 | 分类 | 行数 | FULL_EQUIVALENT | FULL_BETTER | PARTIAL | MISSING | REGRESSION | UNVERIFIED | P1 未关闭 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 菜单与导航 | 20 | 13 | 0 | 7 | 0 | 0 | 0 | 0 |
-| CLI 参数与入口 | 24 | 9 | 0 | 6 | 0 | 0 | 9 | 0 |
+| 菜单与导航 | 20 | 17 | 0 | 3 | 0 | 0 | 0 | 0 |
+| CLI 参数与入口 | 24 | 12 | 0 | 3 | 0 | 0 | 9 | 0 |
 | 安装模式 | 14 | 8 | 0 | 1 | 0 | 0 | 5 | 4 |
 | 用户管理 | 13 | 10 | 0 | 1 | 0 | 0 | 2 | 0 |
-| 连接参数 | 11 | 6 | 0 | 4 | 0 | 0 | 1 | 0 |
+| 连接参数 | 11 | 7 | 0 | 3 | 0 | 0 | 1 | 0 |
 | Nginx/SNI | 13 | 2 | 0 | 5 | 1 | 0 | 5 | 2 |
-| 证书/ACME | 14 | 4 | 1 | 3 | 0 | 0 | 6 | 0 |
-| 网络与安全 | 17 | 0 | 0 | 5 | 2 | 0 | 10 | 0 |
-| 数据与备份 | 16 | 4 | 0 | 5 | 2 | 0 | 5 | 0 |
+| 证书/ACME | 14 | 5 | 1 | 2 | 0 | 0 | 6 | 0 |
+| 网络与安全 | 17 | 1 | 0 | 4 | 2 | 0 | 10 | 0 |
+| 数据与备份 | 16 | 8 | 0 | 2 | 1 | 0 | 5 | 0 |
 | 更新与 Rill | 17 | 6 | 0 | 1 | 0 | 0 | 10 | 0 |
 | 平台与交付 | 12 | 5 | 0 | 4 | 0 | 0 | 3 | 1 |
 | Go 新增能力 | 12 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |

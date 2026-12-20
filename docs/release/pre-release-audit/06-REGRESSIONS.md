@@ -147,3 +147,10 @@
 
 - 本轮原 45 个 P1 中 **38 项修复关闭**，**6 项环境受限保持 UNVERIFIED**，**1 项 R10 因上游 PR 合并顺序保持 PARTIAL**；原 2 项 REGRESSION（G12/W03）已关闭。
 - 按任务书标准：P1 未全部修复/正式接受、关键环境验证缺失时**不得宣布可发布**；最终裁决见 `14-RELEASE-READINESS.md`。
+
+
+## 9. P2 修复轮（`6b40e41d`）
+
+- P2 已关闭 14 项（C01/C06/M02/M05/M19/C16/P10/T10/G01/G02/G04/G16/S15/M01），逐项修复/测试见 `12-FIXES-AND-RETEST.md` P2 章节。
+- P2 未关闭 80 项（p2Open 公式 83 含 3 项 FULL_BETTER）：50 项环境受限 UNVERIFIED + 30 项需真实 nginx/systemd/数据或产品取舍，分类见 `13 §8`。
+- 回归（REGRESSION）仍为 0；P1 未解决仍为 7（6 UNVERIFIED + R10 PARTIAL）。

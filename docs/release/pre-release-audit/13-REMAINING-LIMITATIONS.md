@@ -68,3 +68,15 @@
 
 - L-01–L-17、L-31 标 UNVERIFIED，**不计入通过**；解除前不能声明对应功能已验收。
 - L-18（R10）保持 PARTIAL/P1 未关闭；L-19（6 个 P1）保持 UNVERIFIED 未关闭。因此矩阵中 **P1 未解决仍为 7 项**（6 UNVERIFIED + 1 PARTIAL），与 `05-FEATURE-PARITY-STATS.json` 一致；`14-RELEASE-READINESS.md` 据此维持 **NO-GO**（或维护者书面接受风险并补齐环境验证后方可 GO WITH CONDITIONS）。
+
+
+## 8. P2 未关闭项分类（2026-12-20，`6b40e41d` 后）
+
+> P2 未关闭 80 项（p2Open 公式 83 项另含 GO05/GO06/GO07 三个 FULL_BETTER Go 增强但修复提交列为 `-`，不算差异缺口）。以下均**未标为已修复**，按不能安全本地修复的原因分类：
+
+1. **环境受限 UNVERIFIED（50 项）**：`C07 C08 C09 C11 C12 C18 C20 C21 C23 I09 U08 U10 P03 N02 N03 N09 T02 T07 T09 T12 T13 T14 S01 S02 S03 S05 S06 S09 S10 S12 S16 S17 G03 G07 G09 G11 G15 W02 W04 W06 W05 W08 W09 W13 W14 W16 W17 R01 R02 R03`。原因：需要真实 systemd/nginx/公网 ACME/netfilter/BBR/Docker/arm64/Rill 运行时/Bash 迁移，详见 L-01–L-13；本机无这些能力。
+2. **需真实 Nginx 验证（6 项）**：`N06`（自定义 80 重定向）、`N07`（SNI Guard decoy 策略；`xray guard set --policy decoy` 代码/单测已有生成逻辑，但安装期策略与真实 nginx reload/stream 未验证）、`N08`（decoy 伪装站自签证书/index 生成逻辑已存在，真实 nginx 未验证）、`N12`/`N13`/`M11`（通用 upstream/serverNames 多文件管理 + 可选放行）。按用户规则保持未修复/未验证，解除需 L-02。
+3. **需真实 fail2ban/systemd 或产品取舍（5 项）**：`C15`（旧参数映射与 jail enable/disable 已存在，自定义规则缺）、`S04`（依赖包安装属系统包管理取舍）、`S07`/`S08`（模块启停菜单化/语义取舍）、`S11`（自定义 jail/filter 规则未实现）。解除需 L-03 + 产品确认。
+4. **依赖真实完整 GeoData/fixture 数据（2 项）**：`S13`（四类规则中清理缺陷已随 S15 修复；完整规则集需真实 geosite.dat 验证）、`S14`（Go 接受任意 2 位 ISO 国家代码；F21 固定夹具 geosite 仅含 cn，其他预设需真实完整 geosite.dat + xray -test）。不计已修复。
+5. **外部依赖/产品取舍（4 项）**：`M12`/`M16`/`C22`/`G10`（iftop 端口实时流量；iftop 未安装且属外部工具取舍；统计采样已存在）。
+6. **范围/兼容/产品取舍（13 项）**：`P04`（逐 inbound 追加模式，与当前重生成策略取舍）、`P11`（模式切换复用旧 email/UUID 语义）、`U09`/`T05`（域名探测/多校验）、`T06`（公网 IP 自动检测需公网探测）、`P09`（联动修改扩展）、`C24`（隐藏参数名兼容）、`I12`（Reality 前置/均衡引导决策）、`G08`（xHTTP Clash 渲染需 Clash 内核能力取舍）、`G14`（Rill 两阶段卸载 intent 与完整卸载编排）、`W01`（默认自更新通道信任/URL 取舍）、`R07`（签名 Go Release 资产属发布边界）、`R12`（持久化 schema 与真实 Bash 迁移字段，需真迁移环境）。

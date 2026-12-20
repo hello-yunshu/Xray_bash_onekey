@@ -1,4 +1,4 @@
-# 12 — 本轮修复与复测记录（P1 修复轮）
+# 12 — 本轮修复与复测记录（P1 + P2 修复轮）
 
 > 分支：`audit/pre-release-20261220`（基于 main `4b69b607` / 快照 `56bb9c74`；未改 main、未合并 PR、未发 Release、未推正式 tag、未用生产签名私钥、未改生产服务器）。
 > 代码/测试/证据配置修复提交：`41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）。
@@ -73,3 +73,58 @@
 - **PARTIAL（1 个 P1）**：R10 已同步 #202 canonical 1.0.1 与 HOST_CONTRACT 并通过契约校验，但 #200 RillML 1.10 与 #202 冲突（不同 pin/bundle/installer 版本），需维护者决定上游合并顺序，未擅自合并 PR。
 - **其他环境/生产专项**：真实 systemd/fail2ban/netfilter/BBR/Docker/Rill 运行时/Bash 真实迁移/公网 ACME/arm64 数据面等仍按 `13-REMAINING-LIMITATIONS.md` 标 UNVERIFIED；本轮未将其计入通过。
 - **边界**：本轮仅本地提交（`audit/pre-release-20261220`），未合并 main、未推 tag、未发 Release、未用生产签名私钥、未改真实生产服务器；未改 upstream/vendor/third_party/lockfiles 与 CI 门禁规则；`install.sh` 仅同步 PR #202 的 canonical 接缝内容（如需以最终 main 合并结果为准）。
+
+
+---
+
+# P2 修复轮（2026-12-20，本地提交 `6b40e41d`）
+
+> 范围：仅处理按用户优先级可安全本地修复并补回归测试的 P2 条目；需要真实 systemd/nginx/公网/arm64/真实数据或需产品取舍的 P2 单独归类（见 `13 §8`），不标已修复；P3 仅登记未动。
+> 代码/测试提交：`6b40e41db01e7ed2473b1352ae2a6528a857d4e3`；候选二进制：`/tmp/idleleo-p2` SHA256 `9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e`（`CGO_ENABLED=0 go build -trimpath -buildvcs=false`）。
+
+## P2 已修复并关闭（14 项）
+
+| 优先级 | P2 条目 | 修复内容与修改文件 | 对应回归测试/证据 | 结果 |
+|---|---|---|---|---|
+| 文案与错误提示 | C01 | `internal/cli/cli.go`：所有命令/容器/嵌套子命令 `--help` 由 `commandFlags` 生成用法与完整参数表，不执行、不写文件；新增 6 语言 `cli.help.command` | `TestSubcommandHelpPrintsUsageAndFlagTablesWithoutExecuting`；i18n 1655×6 | FULL_EQUIVALENT |
+| 文案与错误提示 | C06 | `internal/cli/cli.go`：`-4/--install-xtls` 返回 rc=1 专属说明（失败步骤/原因/影响/无需回滚/下一步）；新增 `cli.xtls.removed` 6 语言 | `TestLegacyXTLSFlagReportsDedicatedRemovalReason` | FULL_EQUIVALENT |
+| 文案与错误提示 | G16 | `internal/xraycfg/adopt.go`、`internal/deploy/deploy.go`：保留旧配置前拒绝遗留 XTLS（xtlsSettings/security=xtls/非 vision xtls flow），保留 Reality vision；原因/影响/下一步明确 | `TestAdoptRuntimeRejectsLegacyXTLSWithActionableError`；`TestAdoptRuntimePreservesEveryValue` | FULL_EQUIVALENT |
+| 文案与错误提示 | T10 | `internal/schedule/schedule.go`、`internal/cli/menu_install.go`：新增 `AssertCertRenewalScheduler`（零调度硬失败、多调度警告、旧 ssl_update 30 天窗口校验）；TLS 菜单自动签发后自动写入 cert-renew 并断言 | `TestAssertCertRenewalSchedulerStatesAndFailures`；`TestMenuInstallTypeOrderingAndCertificateModes` | FULL_EQUIVALENT（真实 systemd timer 见 13 L-01） |
+| 菜单与布局 | M02 | `internal/cli/menu.go`、`internal/cli/menu_relay_task.go`：relay 角色主菜单改为独立 8 项精简菜单（含中转信息页），不再显示通用 7 组 | `TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries`；UX 216/0 | FULL_EQUIVALENT |
+| 菜单与布局 | M05 | `internal/cli/menu_install.go`：Reality 菜单第 6 项“均衡次级节点”，传递 `--role secondary`，跳过 backend 提示 | `TestMenuRealityBalanceSecondaryChoice`、`TestMenuProtocolAndRealitySchemesCoverAllOptions` | FULL_EQUIVALENT |
+| 菜单与布局 | M19 | `internal/cli/menu.go`：顶部状态块新增 Rill 健康/RillML 安装态/本地公网端口 TCP 连通性（250ms 本地探测，未知=未验证） | `TestMenuHomeStatusExtrasReportsRillRillMLAndLocalPort`；UX 216/0 | FULL_EQUIVALENT |
+| 菜单与布局 | M01 | P1 M15/M18 + 本轮 M02 后主菜单功能全部可达（7 组为 Go 分组 IA，无功能降级）；UX 216 例 0 溢出 | `evidence/ux-full.json`；`evidence/p2-fix-tests.txt` | FULL_EQUIVALENT |
+| 冗余/边界 | S15 | `internal/deploy/deploy.go`：卸载 purge 清理 `traffic_blocker.json` 与 `block-*` 改写备份 | `TestPurgeRemovesTrafficBlockerStateAndBlockBackups` | FULL_EQUIVALENT |
+| 非关键兼容 | C16 | `internal/cli/legacy.go`：`-tb/--traffic-blocker` 映射为 `xray block status`；国家预设接受任意 2 位 ISO 代码（F21 固定 geosite 数据限制见 13） | `TestLegacyTrafficBlockerFlagMapsToBlockStatus`；`TestPurgeRemovesTrafficBlockerStateAndBlockBackups` | FULL_EQUIVALENT |
+| 数据完整性 | P10 | `internal/xraycfg/adopt.go`、`internal/deploy/deploy.go`、`internal/cli/xray.go`：adopt/保留旧配置自动补缺失 Reality `minClientVer=1.0.0`（不覆盖已有值，写迁移备份并告警） | `TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting`、`TestExistingConfigIsAdoptedByDefault`；F02/F06 | FULL_EQUIVALENT |
+| 数据完整性 | G01 | `internal/geodata/apply.go`、`internal/schedule/schedule.go`：stage 目录 + `xray run -test`（XRAY_LOCATION_ASSET）预校验，失败不落盘；提交/元数据失败恢复旧资产 | `TestValidateStagedRunsXrayTestWithStagedAssets`、`TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure`；F16 96/0 | FULL_EQUIVALENT |
+| 数据完整性 | G02 | `internal/geodata/apply.go`、`internal/schedule/schedule.go`：旧 `/usr/local/share/xray` 合并迁移/冲突备份/软链切换，非普通条目不动旧树 | `TestMigrateLegacyDirMovesAndLinksWithBackupOnConflict`、`TestGeodataJobMigratesLegacyDirectoryBeforeRefresh`；F16 96/0 | FULL_EQUIVALENT |
+| 数据完整性 | G04 | `internal/geodata/apply.go`、`internal/schedule/schedule.go`：解析不可变 release tag（默认 latest 重定向/自定义镜像末段），写 Bash 兼容 `conf/xray/geo_version.json`（保留既有键） | `TestResolveVersionPinsCustomPathAndMetadataPreservesKeys`、`TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure`；F16 96/0 | FULL_EQUIVALENT |
+
+## P2 复测命令与结果
+
+- `gofmt -l internal cmd`：无输出（`evidence/gofmt.txt`）。
+- `go vet ./...`：通过（`evidence/go-vet.txt`）。
+- `go test -count=1 ./...`：全部包通过（`evidence/go-test.txt`，`test_exit=0`）。
+- P2 定向回归：`evidence/p2-fix-tests.txt`（17 PASS/0 FAIL）。
+- F02 **173/0**、F03 **160/0**、F06 **135/0**、F07 **95/0**、F16 **96/0**（`evidence/fixture-Fxx.out`；F21 需真实 systemd，本环境 offline 未能运行，见 13）。
+- UX 216 例：`evidence/ux-full.json`（`cases=216 overflow=0 replacement=0 formatArtifacts=0 special_overflow=0`）。
+- i18n：`evidence/i18n-gates.txt`（catalog 1655 条校验通过；158 product Go sources 扫描通过；i18n 单测 56 项 OK）；`evidence/i18n-audit.json`（1655×6=9930 单元，missing/empty/format/sourceHash 全 0）。
+- `python3 recompute_stats.py`：`MATCHES 05-FEATURE-PARITY-STATS.json`。
+
+## P2 前后统计对比
+
+| 指标 | P2 修复前 | P2 修复后（`6b40e41d`） |
+|---|---:|---:|
+| FULL_EQUIVALENT | 67 | 81 |
+| FULL_BETTER | 13 | 13 |
+| PARTIAL | 42 | 29 |
+| MISSING | 5 | 4 |
+| UNVERIFIED | 56 | 56 |
+| 验证通过行（FE+FB） | 80 | 94 |
+| 完全关闭（修复提交非空） | 47 | 61 |
+| p2Open（修复提交=-） | 97 | 83（其中 3 项 GO05/GO06/GO07 为 FULL_BETTER Go 增强且修复提交列为 -；实际差异未关闭 94→80） |
+| p3Open | 9 | 9（仅登记） |
+| P1 未关闭 | 7 | 7（6 UNVERIFIED + R10 PARTIAL） |
+
+> 其余 80 项 P2 差异未关闭，按原因分类见 `13 §8`：50 项 UNVERIFIED 环境受限 + 30 项需真实 systemd/nginx/公网/数据或需产品取舍；均未标为已修复。

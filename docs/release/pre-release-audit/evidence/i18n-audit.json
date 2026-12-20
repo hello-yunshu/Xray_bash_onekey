@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalog": "internal/i18n/catalog.json",
-  "messageCount": 1639,
+  "messageCount": 1655,
   "languages": [
     "en",
     "zh",
@@ -10,7 +10,7 @@
     "ru",
     "ko"
   ],
-  "cells": 9834,
+  "cells": 9930,
   "missingCount": 0,
   "emptyCount": 0,
   "missing": [],
@@ -19,7 +19,7 @@
   "sourceHashErrorSample": [],
   "formatErrors": 0,
   "formatErrorSample": [],
-  "usedLiteralKeys": 1091,
+  "usedLiteralKeys": 1098,
   "unresolvedSourceKeys": [],
   "ok": true
 }

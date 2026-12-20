@@ -94,3 +94,11 @@
 - [ ] 处理 P2 97 / P3 9 残余项与 11 中历史门禁/证据问题，重建当前 head 全量证据与 CHECKSUMS。
 - [ ] 维护者评审并合并本地审计分支（当前分支 `audit/pre-release-20261220`，提交 `41db2b30b`）由受保护流程产出未签名 RC；持钥人按 `docs/release/signing-handoff.md` 离线签名与 preflight（本轮未使用生产私钥）。
 - [ ] 正式 tag/Release 仅在受保护 CI 与人工门禁通过后执行（本轮未打 tag/未发 Release/未合并 main）。
+
+
+## P2 修复轮状态（2026-12-20，`6b40e41d`）
+
+- P2 安全修复 14 项关闭（C01/C06/M02/M05/M19/C16/P10/T10/G01/G02/G04/G16/S15/M01），均有回归测试/夹具证据；详见 `12-FIXES-AND-RETEST.md` P2 章节与 `evidence/p2-fix-tests.txt`。
+- P2 统计：p2Open `97 → 83`（实际差异未关闭 `94 → 80`；另 3 项 GO05/06/07 为 FULL_BETTER 但修复提交列为 `-`）；FULL_EQUIVALENT `67 → 81`，PARTIAL `42 → 29`，MISSING `5 → 4`；`recompute_stats.py` 断言一致。其余 80 项按原因分类见 `13 §8`，均未标修复。
+- P1 仍 7 项未关闭（6 UNVERIFIED + R10 PARTIAL）；UNVERIFIED 56 项不计通过；整体裁决维持 **NO-GO**。
+- 候选二进制：`/tmp/idleleo-p2` SHA256 `9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e`；未合 main、未推 tag、未发 Release。

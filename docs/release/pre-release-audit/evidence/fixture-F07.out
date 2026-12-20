@@ -1,9 +1,9 @@
 # fixture: F07
-# timestamp: 2026-12-20T21:09:34.921073+08:00
-# commit: be628ecbd4e4018abefc20975df0982805bd90d6 (audit/pre-release-20261220)
-# binary: /tmp/idleleo-p1 sha256=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673
+# timestamp: 2026-12-20T21:36:21+08:00
+# commit: 6b40e41db01e7ed2473b1352ae2a6528a857d4e3
+# binary: /tmp/idleleo-p2 sha256=9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e
 # xray: /tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
-# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-ev python3 -I tests/go-parity/parity/features/F07_test.py --go-bin /tmp/idleleo-p1 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
+# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-p2 python3 -I tests/go-parity/parity/features/F07_test.py --go-bin /tmp/idleleo-p2 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
 PASS generate#1 rc=0: {
   "mode": "reality",
   "transport": "raw",
@@ -13,18 +13,18 @@ PASS generate#1 rc=0: {
   "users": [
     {
       "index": 0,
-      "uuid": "12be40f7-9c29-5c9d-867d-02e542d508ab",
+      "uuid": "3a023eed-c2d8-5ac6-847d-b5700c510644",
    
-PASS generate#1 wrote config: /tmp/fx-ev/f07-work/gen1.json
-PASS generate#2 wrote config: /tmp/fx-ev/f07-work/gen2.json
-PASS auto shortId is 16 lowercase hex (Bash parity): 192ca19f21c3f2cb
-PASS two runs generate different shortId: 192ca19f21c3f2cb != 99e9a2f1b9d76c72
-PASS runtime config shortIds equals generated value: ["192ca19f21c3f2cb"]
+PASS generate#1 wrote config: /tmp/fx-p2/f07-work/gen1.json
+PASS generate#2 wrote config: /tmp/fx-p2/f07-work/gen2.json
+PASS auto shortId is 16 lowercase hex (Bash parity): c4518c1fe538beac
+PASS two runs generate different shortId: c4518c1fe538beac != 22f6f1a4e0f49d54
+PASS runtime config shortIds equals generated value: ["c4518c1fe538beac"]
 PASS JSON shortIds mirrors config
 PASS share URI scheme is vless: vless
 PASS share URI carries the client UUID
 PASS share URI host/port: example.com:8443
-PASS share URI sid equals generated shortId: ['192ca19f21c3f2cb']
+PASS share URI sid equals generated shortId: ['c4518c1fe538beac']
 PASS share URI security=reality
 PASS share URI flow
 PASS share URI default fingerprint is chrome
@@ -78,29 +78,29 @@ PASS empty shortId falls back to auto generation: {
   "users": [
     {
       "index": 0,
-      "uuid": "1a
-PASS empty shortId produced 16-hex value: b61667d01a3f291f
+      "uuid": "89
+PASS empty shortId produced 16-hex value: 292f0df4679b18da
 PASS user add --short-id rc=0: {
   "entry": {
-    "id": "1797772156023232068-53204",
+    "id": "1797773782195274432-69273",
     "state": "COMMITTED",
-    "target": "/tmp/fx-ev/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "target": "/tmp/fx-p2/f07-work/root/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
     "oldSha2
 PASS user add transaction COMMITTED: COMMITTED
 PASS user add returned the new client
-PASS user add appends the shortId: ["192ca19f21c3f2cb", "2222222222222222"]
+PASS user add appends the shortId: ["c4518c1fe538beac", "2222222222222222"]
 PASS user add appends exactly one client: 2
 PASS user add leaves non-user fields unchanged
 PASS user add keeps config mode 0640: 0o640
 PASS user add without --short-id rc=0: {
   "entry": {
-    "id": "1797772156072804086-53216",
+    "id": "1797773782254356519-69285",
     "state": "COMMITTED",
-    "target": "/tmp/fx-ev/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "target": "/tmp/fx-p2/f07-work/root/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
     "oldSha2
-PASS user add without shortId mints a fresh 16-hex sID (U02/U11): ["192ca19f21c3f2cb", "2222222222222222", "efd5bf2851902271"]
+PASS user add without shortId mints a fresh 16-hex sID (U02/U11): ["c4518c1fe538beac", "2222222222222222", "a3d1ae9d371299f6"]
 PASS plain user add appended a client
 PASS duplicate shortId rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 shortId already present
@@ -120,20 +120,20 @@ PASS non-Reality refusal writes nothing
 PASS share rc=0: {
   "mode": "reality",
   "transport": "raw",
-  "uuid": "12be40f7-9c29-5c9d-867d-02e542d508ab",
+  "uuid": "3a023eed-c2d8-5ac6-847d-b5700c510644",
   "email": "me@hey.run",
   "flow": "xtls-rprx-vision",
   "host": "example.com",
   "port": 8443,
   "shareU
-PASS share sid is the first accepted inbound shortId: ['192ca19f21c3f2cb']
+PASS share sid is the first accepted inbound shortId: ['c4518c1fe538beac']
 PASS share has no spx without metadata preference
 PASS share defaults to chrome
 PASS share does not modify the runtime config
 PASS share with link-only metadata rc=0: {
   "mode": "reality",
   "transport": "raw",
-  "uuid": "12be40f7-9c29-5c9d-867d-02e542d508ab",
+  "uuid": "3a023eed-c2d8-5ac6-847d-b5700c510644",
   "email": "me@hey.run",
   "flow": "xtls-rprx-vision",
   "host": "example.com",
@@ -146,7 +146,7 @@ PASS link-only preferences never rewrite the runtime config
 PASS share --user rc=0: {
   "mode": "reality",
   "transport": "raw",
-  "uuid": "8ef76833-0209-592d-8949-740519281efb",
+  "uuid": "dad3a270-94d0-5d73-acc2-bf7a90d1f9d5",
   "email": "sid@example.invalid",
   "flow": "xtls-rprx-vision",
   "host": "example.com",
@@ -159,34 +159,34 @@ PASS share with unknown user rc=1: 操作失败：user "ghost@example.invalid" n
 
 PASS unknown user error is explicit
 PASS unknown user produces no URI
-PASS short-id-list rc=0: short-id="192ca19f21c3f2cb" share: vless://12be40f7-9c29-5c9d-867d-02e542d508ab@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=oJK7UofTXIPtlznk9
+PASS short-id-list rc=0: short-id="c4518c1fe538beac" share: vless://3a023eed-c2d8-5ac6-847d-b5700c510644@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=6t6b3mrXOT5nGVqpp
 PASS short-id-list prints one line per accepted sid: 3 lines / 3 sids
 PASS every listed line is short-id/share shape
 PASS listed shortIds match the config order
-PASS listed link carries sid=192ca19f21c3f2cb
+PASS listed link carries sid=c4518c1fe538beac
 PASS listed link carries sid=2222222222222222
-PASS listed link carries sid=efd5bf2851902271
+PASS listed link carries sid=a3d1ae9d371299f6
 PASS short-id-list writes nothing
 PASS Bash function generate_reality_short_id found in install.sh
-PASS Bash generate_reality_short_id executed: bf8b211315d6cc6e
-40db7b1f1fc97cd0
-c090321da9796d66
+PASS Bash generate_reality_short_id executed: 75a29f700c74e3d7
+2648f20cebffbb97
+329486562dad5f33
 
 PASS Bash generate_reality_short_id produced 3 values: 3
 PASS Bash function generate_spiderx found in install.sh
-PASS Bash generate_spiderx executed: /static/4clmgwo3.js
-/assets/0ev5n9g0.css
-/docs/aruxay5u/index.html
+PASS Bash generate_spiderx executed: /static/98cbkenb.js
+/static/5tte5909.js
+/assets/jdzyy66k.css
 
 PASS Bash generate_spiderx produced 3 values: 3
-PASS Bash auto shortId is 16 hex: bf8b211315d6cc6e
-PASS Bash auto shortId is 16 hex: 40db7b1f1fc97cd0
-PASS Bash auto shortId is 16 hex: c090321da9796d66
-PASS Bash spiderX shape: /static/4clmgwo3.js
-PASS Bash spiderX shape: /assets/0ev5n9g0.css
-PASS Bash spiderX shape: /docs/aruxay5u/index.html
+PASS Bash auto shortId is 16 hex: 75a29f700c74e3d7
+PASS Bash auto shortId is 16 hex: 2648f20cebffbb97
+PASS Bash auto shortId is 16 hex: 329486562dad5f33
+PASS Bash spiderX shape: /static/98cbkenb.js
+PASS Bash spiderX shape: /static/5tte5909.js
+PASS Bash spiderX shape: /assets/jdzyy66k.css
 PASS Bash custom shortId must be exactly 16 hex
 PASS Bash keeps a per-user reality_clients mapping
 PASS Bash URL-quotes spiderX in the link
 PASS Bash reality link template includes target
-== F07: 95 passed, 0 failed, 0.65s ==
+== F07: 95 passed, 0 failed, 0.74s ==

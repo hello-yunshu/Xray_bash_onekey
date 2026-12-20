@@ -1,9 +1,9 @@
 # fixture: F03
-# timestamp: 2026-12-20T21:09:34.921073+08:00
-# commit: be628ecbd4e4018abefc20975df0982805bd90d6 (audit/pre-release-20261220)
-# binary: /tmp/idleleo-p1 sha256=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673
+# timestamp: 2026-12-20T21:36:17+08:00
+# commit: 6b40e41db01e7ed2473b1352ae2a6528a857d4e3
+# binary: /tmp/idleleo-p2 sha256=9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e
 # xray: /tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
-# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-ev python3 -I tests/go-parity/parity/features/F03_test.py --go-bin /tmp/idleleo-p1 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
+# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-p2 python3 -I tests/go-parity/parity/features/F03_test.py --go-bin /tmp/idleleo-p2 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
 PASS S1 none/ws generate rc=0 and wrote the config: {
   "mode": "none",
   "transport": "ws",
@@ -30,13 +30,13 @@ PASS S1 protocol is lowercase vless: vless
 PASS S1 no-TLS inbound keeps the default 10086: 10086
 PASS S1 inbound listens on loopback: 127.0.0.1
 PASS S1 no TLS on the inbound: none
-PASS S1 ws default path is random 4-15 hex (I13): ws//f08808ce46b2825/
+PASS S1 ws default path is random 4-15 hex (I13): ws//90d191da29/
 PASS S1 client UUID is applied: cccccccc-3333-4333-8333-333333333333
 PASS S1 default email: me@hey.run
 PASS S1 routing targets the ws inbound: ["VLESS-ws-in"]
 PASS S1 share URI port is the inbound port: vless/10086
 PASS S1 share security=none: none
-PASS S1 share ws path: ws//f08808ce46b2825/
+PASS S1 share ws path: ws//90d191da29/
 PASS S1 share host follows the loopback listen: 127.0.0.1
 PASS S1 Clash proxy describes ws: proxies:
   - name: "idleleo-none"
@@ -47,7 +47,7 @@ PASS S1 Clash proxy describes ws: proxies:
     network: ws
     udp: true
     ws-opts:
-      path: /f08808ce46b2825/
+      path: /90d191da29/
 
 PASS S1 Clash does not pretend TLS is enabled: proxies:
   - name: "idleleo-none"
@@ -58,12 +58,12 @@ PASS S1 Clash does not pretend TLS is enabled: proxies:
     network: ws
     udp: true
     ws-opts:
-      path: /f08808ce46b2825/
+      path: /90d191da29/
 
 PASS S1 no-TLS mode writes no Nginx artifacts: False/False
 PASS S1 default ws: real xray -test accepts the generated config: m for anti-censorship.
-2026/12/20 21:09:12.709026 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/default-ws/config.json Format:json}
-2026/12/20 21:09:12.710610 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/20 21:36:17.311559 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/default-ws/config.json Format:json}
+2026/12/20 21:36:17.312946 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S2 non-loopback listen without the flag exits 2: rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
@@ -72,9 +72,9 @@ non-loopback listen "0.0.0.0" requires explicit confirmation
 PASS S2 refusal names the explicit confirmation requirement: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 non-loopback listen "0.0.0.0" requires explicit confirmation
 
-PASS S2 guard denial: no runtime config was written: /tmp/fx-ev/f03-work/guard-deny/config.json
-PASS S2 guard denial: no Nginx config was written: /tmp/fx-ev/f03-work/guard-deny/nginx.conf
-PASS S2 guard denial: no Nginx fragments were written: /tmp/fx-ev/f03-work/guard-deny/fragments
+PASS S2 guard denial: no runtime config was written: /tmp/fx-p2/f03-work/guard-deny/config.json
+PASS S2 guard denial: no Nginx config was written: /tmp/fx-p2/f03-work/guard-deny/nginx.conf
+PASS S2 guard denial: no Nginx fragments were written: /tmp/fx-p2/f03-work/guard-deny/fragments
 PASS S2 --allow-non-loopback accepts 0.0.0.0: {
   "mode": "none",
   "transport": "ws",
@@ -94,8 +94,8 @@ PASS S2 --allow-non-loopback accepts 0.0.0.0: {
 PASS S2 accepted non-loopback listen is written literally: 0.0.0.0
 PASS S2 share host follows the accepted listen: 0.0.0.0
 PASS S2 allow 0.0.0.0: real xray -test accepts the generated config:  for anti-censorship.
-2026/12/20 21:09:12.814146 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/guard-allow/config.json Format:json}
-2026/12/20 21:09:12.815834 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/20 21:36:17.423641 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/guard-allow/config.json Format:json}
+2026/12/20 21:36:17.425080 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S2 explicit IPv6 loopback needs no confirmation: {
@@ -118,14 +118,14 @@ PASS S2 ::1 is written as-is: ::1
 PASS S2 IPv6 share authority is bracketed: ::1:10086
 PASS S2 IPv6 share host decodes to ::1: ::1
 PASS S2 ::1: real xray -test accepts the generated config: or anti-censorship.
-2026/12/20 21:09:12.898620 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/ipv6-loopback/config.json Format:json}
-2026/12/20 21:09:12.899940 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/20 21:36:17.512608 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/ipv6-loopback/config.json Format:json}
+2026/12/20 21:36:17.514219 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S2 global IPv6 listen is refused without the flag: rc=2
-PASS S2 ipv6 guard: no runtime config was written: /tmp/fx-ev/f03-work/ipv6-guard/config.json
-PASS S2 ipv6 guard: no Nginx config was written: /tmp/fx-ev/f03-work/ipv6-guard/nginx.conf
-PASS S2 ipv6 guard: no Nginx fragments were written: /tmp/fx-ev/f03-work/ipv6-guard/fragments
+PASS S2 ipv6 guard: no runtime config was written: /tmp/fx-p2/f03-work/ipv6-guard/config.json
+PASS S2 ipv6 guard: no Nginx config was written: /tmp/fx-p2/f03-work/ipv6-guard/nginx.conf
+PASS S2 ipv6 guard: no Nginx fragments were written: /tmp/fx-p2/f03-work/ipv6-guard/fragments
 PASS S2 --allow-non-loopback accepts a global IPv6 listen: {
   "mode": "none",
   "transport": "ws",
@@ -143,8 +143,8 @@ PASS S2 --allow-non-loopback accepts a global IPv6 listen: {
   ],
   "uuid": "cccccccc-3
 PASS S2 2001:db8::1: real xray -test accepts the generated config: m for anti-censorship.
-2026/12/20 21:09:12.990169 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/ipv6-allow/config.json Format:json}
-2026/12/20 21:09:12.991434 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/20 21:36:17.615719 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/ipv6-allow/config.json Format:json}
+2026/12/20 21:36:17.617105 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S2 invalid listen text is rejected at generate time: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
@@ -171,9 +171,9 @@ PASS S3 none/grpc generate succeeds: {
   ],
   "uuid": "cccccccc-3
 PASS S3 gRPC inbound identity: VLESS-gRPC-in/grpc
-PASS S3 gRPC stream settings match Bash (randomised serviceName): {"idle_timeout": 20, "multiMode": true, "serviceName": "8b2e3d071c4653d"}
+PASS S3 gRPC stream settings match Bash (randomised serviceName): {"idle_timeout": 20, "multiMode": true, "serviceName": "b3e0f0514456"}
 PASS S3 gRPC keeps loopback and the primary port: 127.0.0.1:10086
-PASS S3 share carries type=grpc and the service name: grpc/8b2e3d071c4653d
+PASS S3 share carries type=grpc and the service name: grpc/b3e0f0514456
 PASS S3 gRPC Clash proxy is cleartext: proxies:
   - name: "idleleo-none"
     type: vless
@@ -183,11 +183,11 @@ PASS S3 gRPC Clash proxy is cleartext: proxies:
     network: grpc
     udp: true
     grpc-opts:
-      grpc-service-name: 8b2e3d071c4653d
+      grpc-service-name: b3e0f0514456
 
 PASS S3 grpc: real xray -test accepts the generated config: orm for anti-censorship.
-2026/12/20 21:09:13.085485 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/grpc/config.json Format:json}
-2026/12/20 21:09:13.086963 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 21:36:17.733353 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/grpc/config.json Format:json}
+2026/12/20 21:36:17.735147 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S3 none/xhttp generate succeeds: {
@@ -208,12 +208,12 @@ PASS S3 none/xhttp generate succeeds: {
   "uuid": "cccccccc-
 PASS S3 xHTTP inbound identity: VLESS-xhttp-in/xhttp
 PASS S3 xHTTP mode is auto: auto
-PASS S3 standalone xHTTP default path is random 4-15 hex: /b1aa6c447
-PASS S3 share carries type=xhttp and the path: xhttp//b1aa6c447
+PASS S3 standalone xHTTP default path is random 4-15 hex: /a5b7aa70db528
+PASS S3 share carries type=xhttp and the path: xhttp//a5b7aa70db528
 PASS S3 xHTTP refuses to fake a Clash proxy: ["clash-xhttp-unsupported"]
 PASS S3 xhttp: real xray -test accepts the generated config: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
 A unified platform for anti-censorship.
-2026/12/20 21:09:13.158045 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/xhttp/config.json Format:json}
+2026/12/20 21:36:17.808491 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/xhttp/config.json Format:json}
 Configuration OK.
 
 PASS S3 multi pinned generate succeeds: {
@@ -236,11 +236,11 @@ PASS S3 multi has three transports: ["grpc", "ws", "xhttp"]
 PASS S3 multi ws is the primary inbound and uses --port: 12086
 PASS S3 pinned grpc/xhttp ports are honoured: 12444/12445
 PASS S3 default multi keeps every inbound on loopback: {"ws": "127.0.0.1", "grpc": "127.0.0.1", "xhttp": "127.0.0.1"}
-PASS S3 added xHTTP default path is random 4-15 hex: /b4dcdda184f86/
+PASS S3 added xHTTP default path is random 4-15 hex: /e09ee/
 PASS S3 multi warns that only the primary share link is emitted: ["multi-transport: only the primary inbound share URI is emitted; use 'xray share --inbound' for the others"]
 PASS S3 routing covers all three inbounds
 PASS S3 multi pinned: real xray -test accepts the generated config: ansport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-2026/12/20 21:09:13.227661 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 21:36:17.887973 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S3 multi auto generate succeeds: {
@@ -281,43 +281,43 @@ PASS S3 multi accepts an explicit non-loopback listen with the flag: {
   "uuid": "c
 PASS S3 every added transport follows --listen (Bash parity): {"ws": "10.10.0.5", "grpc": "10.10.0.5", "xhttp": "10.10.0.5"}
 PASS S3 multi non-loopback: real xray -test accepts the generated config: ansport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-2026/12/20 21:09:13.322593 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 21:36:17.996927 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S3 grpc-equals-primary exits 2: rc=2
 PASS S3 grpc-equals-primary explains the refusal: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 grpc port 10086 is already used by another inbound
 
-PASS S3 grpc-equals-primary: no runtime config was written: /tmp/fx-ev/f03-work/grpc-equals-primary/config.json
-PASS S3 grpc-equals-primary: no Nginx config was written: /tmp/fx-ev/f03-work/grpc-equals-primary/nginx.conf
-PASS S3 grpc-equals-primary: no Nginx fragments were written: /tmp/fx-ev/f03-work/grpc-equals-primary/fragments
+PASS S3 grpc-equals-primary: no runtime config was written: /tmp/fx-p2/f03-work/grpc-equals-primary/config.json
+PASS S3 grpc-equals-primary: no Nginx config was written: /tmp/fx-p2/f03-work/grpc-equals-primary/nginx.conf
+PASS S3 grpc-equals-primary: no Nginx fragments were written: /tmp/fx-p2/f03-work/grpc-equals-primary/fragments
 PASS S3 xhttp-equals-primary exits 2: rc=2
 PASS S3 xhttp-equals-primary explains the refusal: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 xhttp port 10086 is already used by another inbound
 
-PASS S3 xhttp-equals-primary: no runtime config was written: /tmp/fx-ev/f03-work/xhttp-equals-primary/config.json
-PASS S3 xhttp-equals-primary: no Nginx config was written: /tmp/fx-ev/f03-work/xhttp-equals-primary/nginx.conf
-PASS S3 xhttp-equals-primary: no Nginx fragments were written: /tmp/fx-ev/f03-work/xhttp-equals-primary/fragments
+PASS S3 xhttp-equals-primary: no runtime config was written: /tmp/fx-p2/f03-work/xhttp-equals-primary/config.json
+PASS S3 xhttp-equals-primary: no Nginx config was written: /tmp/fx-p2/f03-work/xhttp-equals-primary/nginx.conf
+PASS S3 xhttp-equals-primary: no Nginx fragments were written: /tmp/fx-p2/f03-work/xhttp-equals-primary/fragments
 PASS S3 grpc-equals-xhttp exits 2: rc=2
 PASS S3 grpc-equals-xhttp explains the refusal: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 xhttp port 12444 is already used by another inbound
 
-PASS S3 grpc-equals-xhttp: no runtime config was written: /tmp/fx-ev/f03-work/grpc-equals-xhttp/config.json
-PASS S3 grpc-equals-xhttp: no Nginx config was written: /tmp/fx-ev/f03-work/grpc-equals-xhttp/nginx.conf
-PASS S3 grpc-equals-xhttp: no Nginx fragments were written: /tmp/fx-ev/f03-work/grpc-equals-xhttp/fragments
+PASS S3 grpc-equals-xhttp: no runtime config was written: /tmp/fx-p2/f03-work/grpc-equals-xhttp/config.json
+PASS S3 grpc-equals-xhttp: no Nginx config was written: /tmp/fx-p2/f03-work/grpc-equals-xhttp/nginx.conf
+PASS S3 grpc-equals-xhttp: no Nginx fragments were written: /tmp/fx-p2/f03-work/grpc-equals-xhttp/fragments
 PASS S3 xhttp-out-of-range exits 2: rc=2
 PASS S3 xhttp-out-of-range explains the refusal: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 xhttp port must be between 1 and 65535
 
-PASS S3 xhttp-out-of-range: no runtime config was written: /tmp/fx-ev/f03-work/xhttp-out-of-range/config.json
-PASS S3 xhttp-out-of-range: no Nginx config was written: /tmp/fx-ev/f03-work/xhttp-out-of-range/nginx.conf
-PASS S3 xhttp-out-of-range: no Nginx fragments were written: /tmp/fx-ev/f03-work/xhttp-out-of-range/fragments
+PASS S3 xhttp-out-of-range: no runtime config was written: /tmp/fx-p2/f03-work/xhttp-out-of-range/config.json
+PASS S3 xhttp-out-of-range: no Nginx config was written: /tmp/fx-p2/f03-work/xhttp-out-of-range/nginx.conf
+PASS S3 xhttp-out-of-range: no Nginx fragments were written: /tmp/fx-p2/f03-work/xhttp-out-of-range/fragments
 PASS S3 raw is not a no-TLS transport: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
 unsupported transport "raw" for mode none
 
-PASS S3 raw: no runtime config was written: /tmp/fx-ev/f03-work/raw/config.json
-PASS S3 raw: no Nginx config was written: /tmp/fx-ev/f03-work/raw/nginx.conf
-PASS S3 raw: no Nginx fragments were written: /tmp/fx-ev/f03-work/raw/fragments
+PASS S3 raw: no runtime config was written: /tmp/fx-p2/f03-work/raw/config.json
+PASS S3 raw: no Nginx config was written: /tmp/fx-p2/f03-work/raw/nginx.conf
+PASS S3 raw: no Nginx fragments were written: /tmp/fx-p2/f03-work/raw/fragments
 PASS S4 --public-port generate succeeds: {
   "mode": "none",
   "transport": "ws",
@@ -346,12 +346,12 @@ PASS S4 Clash uses the public port: proxies:
     network: ws
     udp: true
     ws-opts:
-      path: /151572/
+      path: /e2388411513/
 
 PASS S4 no-TLS mode still writes no Nginx artifacts
 PASS S4 public port: real xray -test accepts the generated config:  for anti-censorship.
-2026/12/20 21:09:13.537366 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/public-port/config.json Format:json}
-2026/12/20 21:09:13.539163 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/20 21:36:18.218701 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/public-port/config.json Format:json}
+2026/12/20 21:36:18.220030 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S5 existing output is refused without --force: rc=2
@@ -421,8 +421,8 @@ PASS S6 Bash falls back to loopback when no address is chosen: 127.0.0.1
 PASS S6 Bash applies xport to the ws inbound: 12443
 PASS S6 Bash ws path: /ray/
 PASS S6 bash single ws: real xray -test accepts the generated config: r anti-censorship.
-2026/12/20 21:09:13.933168 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-ev/f03-work/bash/single-ws/config.json Format:json}
-2026/12/20 21:09:13.934705 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+2026/12/20 21:36:18.642729 [Info] infra/conf/serial: Reading config: &{Name:/tmp/fx-p2/f03-work/bash/single-ws/config.json Format:json}
+2026/12/20 21:36:18.644645 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
 Configuration OK.
 
 PASS S6 multi-loopback: extracted Bash functions run for real
@@ -431,14 +431,14 @@ PASS S6 Bash baseline has three transports: ["grpc", "ws", "xhttp"]
 PASS S6 Bash default multi listens on loopback everywhere: {"ws": "127.0.0.1", "grpc": "127.0.0.1", "xhttp": "127.0.0.1"}
 PASS S6 Bash applies xport/gport/xhttpport: {"ws": 12443, "grpc": 12444, "xhttp": 12445}
 PASS S6 bash multi loopback: real xray -test accepts the generated config: ansport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-2026/12/20 21:09:14.757940 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 21:36:19.462998 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
 PASS S6 multi-nonloopback: extracted Bash functions run for real
 PASS S6 multi-nonloopback Bash config was produced
 PASS S6 Bash rewrites every added transport to the chosen address: {"ws": "10.10.0.5", "grpc": "10.10.0.5", "xhttp": "10.10.0.5"}
 PASS S6 bash multi non-loopback: real xray -test accepts the generated config: ansport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
-2026/12/20 21:09:15.534441 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
+2026/12/20 21:36:20.285079 [Warning] common/errors: The feature gRPC transport (with unnecessary costs, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP stream-up H2 as soon as possible.
 Configuration OK.
 
-== F03: 160 passed, 0 failed, 2.95s ==
+== F03: 160 passed, 0 failed, 3.12s ==

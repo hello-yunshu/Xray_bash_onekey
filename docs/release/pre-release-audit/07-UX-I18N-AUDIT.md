@@ -70,3 +70,9 @@
 - i18n catalog 从 1582 条增长到 **1639 条 × 6 语言 = 9834 单元**：新增 stats/Rill/RillML/更新/安装向导/UUIDv5/错误提示等 key，全部 6 语言补齐；审计结果 **0 缺失 / 0 空值 / 0 格式错误 / 0 sourceHash 错误 / 0 未解析 key**（`evidence/i18n-audit.json`、`evidence/i18n-gates.txt`）。
 - 仓库自带的 i18n 门禁全部通过：`python3 i18n/tools/translate_go.py --check`（1639 messages validated）、`python3 i18n/tools/check_go_user_messages.py`（157 product Go sources passed）、`LC_ALL=C python3 -m unittest discover -s i18n/tests -q`（56 tests OK）。
 - 说明：`07` 前 7 节为上一轮（1582 条 / `17453135c`）历史记录；本轮数字以本节与 `evidence/i18n-audit.json`、`evidence/ux-full.json` 为准。
+
+
+## P2 轮补充（`6b40e41d`）
+
+- 216 例 PTY 矩阵复测 0 溢出/0 替换符/0 格式残留；新增中转精简菜单 8 项、状态块 Rill/RillML/本地连通性行、全部子命令 `--help` 参数表与 XTLS 专属错误说明均通过 6 语言检查。
+- i18n catalog 1655 条×6=9930 单元：missing/empty/formatErrors/sourceHashErrors/unresolvedSourceKeys 全 0；`translate_go.py --check`、`check_go_user_messages.py`（158 sources）、`i18n/tests` 56 项通过。证据 `evidence/i18n-audit.json`、`evidence/i18n-gates.txt`、`evidence/ux-full.json`。
