@@ -230,11 +230,11 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 		default:
 			return xraycfg.EditRequest{}, &change.UsageError{Msg: "--add-transport must be ws, grpc, or xhttp"}
 		}
-		transport = addTransport
 	}
 	req := xraycfg.EditRequest{
 		Listen:           flagValue(args, "--listen"),
 		Transport:        transport,
+		AddTransport:     addTransport,
 		WSPath:           flagValue(args, "--ws-path"),
 		XHTTPPath:        flagValue(args, "--xhttp-path"),
 		XHTTPPathSet:     flagPresent(args, "--xhttp-path"),
