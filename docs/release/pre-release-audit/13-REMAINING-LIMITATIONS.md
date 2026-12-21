@@ -1,6 +1,6 @@
 # 13 — 剩余限制与未验证项（Remaining Limitations）
 
-> **2026-12-22 rc.2 修复轮更新（优先于下文）**：`17-RC2-FIX-ROUND-20261222.md` 记录已关闭缺陷与 vm 真实 `xray 26.11.9` / `nginx 1.18` 证据（Reality/ws/TLS 配置 `xray -test` 均通过；nginx 1.18 不支持 `quic` 参数属环境版本限制）。仍未验证/环境限制：真实公网 ACME、真实 VPS、物理 arm64、真实 systemd root 宿主门禁、生产私钥签名 Release（等待 rc.2 CI）、Nginx 制品仓库清单签名（SEC-01 强制验签要求外部仓库补签）；Rill/acme.sh 脚本对 `bash` 的依赖为文档化外部依赖。
+> **2026-12-22 rc.2 修复轮更新（优先于下文）**：`17-RC2-FIX-ROUND-20261222.md` 记录已关闭缺陷与 vm 真实 `xray 26.11.9` / 项目自带 `nginx 1.30.6`（安装器同源制品，`v2026.10.15.7679`）证据（Reality/ws/TLS 配置 `xray -test` 均通过；TLS+WS Nginx 站点配置用项目 Nginx 1.30.6 `nginx -t` 成功 rc=0，见 `real-nginx-project-1.30.6-evidence.txt`；此前 nginx 1.18 的 `quic` 报错系取证误用发行版旧 Nginx，已更正）。仍未验证/环境限制：真实公网 ACME、真实 VPS、物理 arm64、真实 systemd root 宿主门禁、生产私钥签名 Release（等待 rc.2 CI）、Nginx 制品仓库清单签名（SEC-01 强制验签要求外部仓库补签）；Rill/acme.sh 脚本对 `bash` 的依赖为文档化外部依赖。
 
 
 
