@@ -15,7 +15,7 @@
 | M08 | 配置变更二级菜单 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | M09 | 用户管理三级菜单 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | M10 | 连接配置变更三级菜单 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：连接配置菜单新增 UUIDv5 映射字段（留空自动生成、≤30 校验），映射到 xray config edit --uuid5 并更新 identity sidecar；TestMenuConfigEditOffersUUID5Mapping/TestConfigEditUUID5DerivesAndValidates/TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding |
-| M11 | Nginx 配置三级菜单 | FULL_EQUIVALENT | P2 | f753f700b | 已修复（PR #226 / f753f700b）：xray nginx-files 通用片段管理器；虚拟容器真实 nginx -t 验证 add/list/remove rc0 且配置恢复；三级菜单未新增，功能由 CLI 子命令等价提供（导航差异如实记录） |
+| M11 | Nginx 配置三级菜单 | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：xray nginx-files 通用片段管理器；虚拟容器真实 nginx -t 验证 add/list/remove rc0 且配置恢复；三级菜单未新增，功能由 CLI 子命令等价提供（导航差异如实记录） |
 | M12 | 查看信息三级菜单 | FULL_EQUIVALENT | P2 | bf740a2d7 | 已修复（bf740a2d7）：诊断/信息菜单新增 iftop 实时流量入口（缺 iftop、端口/时长非法、网卡、超时、非TTY/JSON 回滚），日志/统计入口保持；菜单测试通过 |
 | M13 | 服务与证书菜单 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | M14 | 更新向导菜单 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：更新菜单新增 update-script / schedule-auto-update 路由与 actionState；--script 走 Go manager 签名自更新；menu_test 路由通过 |
@@ -32,7 +32,7 @@
 | C05 | --install-relay | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：--install-relay 映射为 xray relay；TestLegacyFlagAliasesTranslate 通过 |
 | C06 | -4/--install-xtls | FULL_EQUIVALENT | P2 | 6b40e41d | 已修复（6b40e41d）：-4/--install-xtls 返回 rc=1 并输出专属说明（失败步骤/原因/影响/无需回滚/下一步）；TestLegacyXTLSFlagReportsDedicatedRemovalReason 通过 |
 | C07 | -5/--add-upstream | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：xray balance add/remove/list 写入真实 upstream fragment，配置与 metadata 更新，nginx -t 通过 |
-| C08 | -6/--add-servernames | FULL_EQUIVALENT | P2 | f753f700b | 已修复（PR #226 / f753f700b）：add-server-name 实际写入 fragment + 真实 nginx -t rc0，remove 完整文件名删除并恢复原文件集；路径穿越拒绝与失败回滚单测通过 |
+| C08 | -6/--add-servernames | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：add-server-name 实际写入 fragment + 真实 nginx -t rc0，remove 完整文件名删除并恢复原文件集；路径穿越拒绝与失败回滚单测通过 |
 | C09 | -sg/--sni-guard | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：xray guard show/reject/isolate 重写 stream fragment 与 deny 9404/9403，nginx -t 通过 |
 | C10 | -au/--auto-update | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：schedule auto-update 聚合 Go manager + Xray + Nginx 组件更新并记录降级；独立安装接管旧 auto_update/ssl_update 等 cron；TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt/TestAutoUpdateJobReportsExplicitDegradationWithoutChannels 通过 |
 | C11 | -c/--clean-logs | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：xray logs clean --yes 截断真实 xray/nginx 日志，缺少 --yes 被拒绝 |
@@ -79,7 +79,7 @@
 | P01 | ws/gRPC/xHTTP 路径 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | P02 | 内部监听端口 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | P03 | 主监听端口与内部端口变更 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：change set-inbound-port COMMITTED 并更新监听端口，config edit --listen 后 xray -test 通过 |
-| P04 | 向现有配置添加传输 inbound | FULL_EQUIVALENT | P2 | 8dababfbb | 已修复（PR #232 / 8dababfbb）：TLS/None 主入站保留、追加生成/share、重复/未知拒绝、apply 成功/重启失败回滚与 xray -test 失败无残留均通过 |
+| P04 | 向现有配置添加传输 inbound | FULL_EQUIVALENT | P2 | e6c477157 | 已修复（PR #232 / e6c477157）：TLS/None 主入站保留、追加生成/share、重复/未知拒绝、apply 成功/重启失败回滚与 xray -test 失败无残留均通过 |
 | P05 | 监听地址修改 | FULL_EQUIVALENT | - | 41db2b30b | 通过：not-an-ip/域名/带 zone 地址 rc=2 且不落盘；F03 160 pass |
 | P06 | Reality serverNames | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | P07 | Reality 密钥（x25519） | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
@@ -92,14 +92,14 @@
 | N03 | Nginx systemd 与权限加固 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：真实 systemd PID1 容器安装 managed nginx/xray，service enabled+active、ExecStartPre nginx -t、端口监听、restart 后自动恢复；3/3 matrix job success（run 50645574809） |
 | N04 | TLS Nginx 模板 | FULL_EQUIVALENT | - | 41db2b30b | TLS 模板生成单测通过；生成阶段强制 --cert/--cert-key 成对（rc=2 零写入） |
 | N05 | Reality Nginx stream 模板 | FULL_EQUIVALENT | P1 | 985e3b12 | 已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：真实 nginx 启动生成的 Reality stream map 配置，已知 SNI example.com TLSv1.3 握手成功（CONNECTION ESTABLISHED + CN=example.com），未知 SNI evil.example 被拒绝（TLS alert 112 unrecognized name）并写入 sni_error.log；证据 evidence/p1-native-nginx-verification.log |
-| N06 | 自定义 Nginx 监听端口/重定向 | FULL_EQUIVALENT | P2 | 5397cbb64 | 已修复（PR #229 / 5397cbb64）：--redirect-port 8080->8085 真实 reload、冲突 8443/占用 8087 拒绝、--fp/--public-port 保留 redirectPort、故障注入回滚、InstallSnapshot.redirectPort 一致；虚拟容器真实 nginx 验证通过 |
-| N07 | SNI Guard 策略三选一 | FULL_EQUIVALENT | P2 | 5397cbb64 | 已修复（PR #229 / 5397cbb64）：虚拟容器真实 nginx isolate(9403)/reject(9404)/decoy(9444 decoy.test 自签+HTML) 切换、清理与再启用均 rc0；修复 decoy webroot 目录校验；curl 返回真实 decoy 页面 |
-| N08 | decoy 伪装站搭建 | FULL_EQUIVALENT | P2 | 5397cbb64 | 已修复（PR #229 / 5397cbb64）：真实 nginx 下生成 03-decoy.conf、decoy.crt/key 与 index.html，https://decoy.test:9444 返回 decoy 页面；切回 isolate/reject 后片段删除、端口释放，再启用成功 |
+| N06 | 自定义 Nginx 监听端口/重定向 | FULL_EQUIVALENT | P2 | 0b00c63ee | 已修复（PR #229 / 0b00c63ee）：--redirect-port 8080->8085 真实 reload、冲突 8443/占用 8087 拒绝、--fp/--public-port 保留 redirectPort、故障注入回滚、InstallSnapshot.redirectPort 一致；虚拟容器真实 nginx 验证通过 |
+| N07 | SNI Guard 策略三选一 | FULL_EQUIVALENT | P2 | 0b00c63ee | 已修复（PR #229 / 0b00c63ee）：虚拟容器真实 nginx isolate(9403)/reject(9404)/decoy(9444 decoy.test 自签+HTML) 切换、清理与再启用均 rc0；修复 decoy webroot 目录校验；curl 返回真实 decoy 页面 |
+| N08 | decoy 伪装站搭建 | FULL_EQUIVALENT | P2 | 0b00c63ee | 已修复（PR #229 / 0b00c63ee）：真实 nginx 下生成 03-decoy.conf、decoy.crt/key 与 index.html，https://decoy.test:9444 返回 decoy 页面；切回 isolate/reject 后片段删除、端口释放，再启用成功 |
 | N09 | SNI Guard 端口冲突检查 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：config edit 使用保留端口 9403 被拒绝且 metadata 不变 |
 | N10 | 重置 SNI Guard 策略 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | N11 | SNI Guard 默认值回填 | PARTIAL | P3 | - | 维持不做（按任务授权保留，待用户最终拍板确认）：SNI Guard 默认值仅在 Bash 每次可变启动时回填；Go 新装/沿用旧配置不写默认回填，guard show/set 与真实 nginx 三策略切换已验证。不影响功能依据：无用户可见功能缺失，迁移/升级时按当前配置显式选择策略即可；不写入隐藏默认值更安全，保持当前默认（详见 15 §2 与 13 §3） |
-| N12 | Nginx upstream 文件管理 | FULL_EQUIVALENT | P2 | f753f700b | 已修复（PR #226 / f753f700b）：.realityServers 列表/写入/删除与路径穿越拒绝；虚拟容器真实 nginx add/list/remove 后 nginx -t rc0；失败回滚单测通过 |
-| N13 | Nginx serverNames 文件管理 | FULL_EQUIVALENT | P2 | f753f700b | 已修复（PR #226 / f753f700b）：add-server-name 写入 .serverNames、remove 完整文件名删除；虚拟容器真实 nginx 配置校验/恢复通过；边界：remove 需完整文件名（fail-closed） |
+| N12 | Nginx upstream 文件管理 | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：.realityServers 列表/写入/删除与路径穿越拒绝；虚拟容器真实 nginx add/list/remove 后 nginx -t rc0；失败回滚单测通过 |
+| N13 | Nginx serverNames 文件管理 | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：add-server-name 写入 .serverNames、remove 完整文件名删除；虚拟容器真实 nginx 配置校验/恢复通过；边界：remove 需完整文件名（fail-closed） |
 | T01 | 已有自定义证书保留/删除 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：安装保留已有自定义证书并自动写 .user-managed；Issue/Renew 拒绝覆盖；TestMarkKeptCertificateCreatesUserManagedMarker/TestIssueRefusesUnmarkedExistingAndUserManaged 通过 |
 | T02 | 原生 ACME 签发（lego） | FULL_EQUIVALENT | P2 | 6832f7e66（revoke）+ 本轮仿真复核 | 已修复（仿真环境，非公网）：Pebble + 自建 CA + 本地 DNS PASS=29 FAIL=0：EAB 缺/错拒绝、HTTP-01 签发/自动/强制续期、拒绝覆盖 custom/user-managed、--takeover、独立 cert revoke/二次 alreadyRevoked、clear dry/apply/幂等、DNS-01 exec 签发 */强制续期 |
 | T03 | legacy acme.sh 回退 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：--legacy-acme-sh/IDLELEO_ACME_LEGACY 缺失时下载引导(get.acme.sh，可用 IDLELEO_ACME_SH_BOOTSTRAP_URL 覆盖)并执行 issue/install-cert，成功后 AdoptManaged；TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair 通过；真实公网 CA 仍见 13 |
@@ -126,8 +126,8 @@
 | S10 | Fail2ban 信任 IP 增删 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：trust add/del 写入 zzz-idleleo-trust.local 且 live ignoreip 同步增减（run 50645574799） |
 | S11 | Fail2ban 自定义规则 | FULL_EQUIVALENT | P2 | bf740a2d7 | 已修复（bf740a2d7）：rules add 与 C 菜单入口、validator 拒绝、写入失败回滚与 i18n 测试通过 |
 | S12 | Fail2ban 服务控制/状态/卸载 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：fail2ban status 显示受管 jail，uninstall 清理 manifest/配置后服务仍 active（run 50645574799） |
-| S13 | 流量拦截菜单（4 规则类） | FULL_EQUIVALENT | P2 | eb09eee52 | 已修复（PR #236 / eb09eee52，虚拟容器）：真实 GeoData（geoip ccffaf79…/geosite 31d02d84…）+ xray 26.11.9 PASS=36 FAIL=0；四类规则/联合规则/order/sniffing/off 恢复基线；geosite:ru 等不存在如实记录，与 Bash 同源 |
-| S14 | 国家/地区拦截 | FULL_EQUIVALENT | P2 | eb09eee52 | 已修复（eb09eee52，虚拟容器）：cn/jp 规范化、c/chn/c1 拒绝、空值拒绝；7 预设仅 cn apply 成功，ru/ir/kp/gb/au/tr/zz fail-closed 且 hash 不变；与 Bash geosite:<cc> 同源限制如实记录 |
+| S13 | 流量拦截菜单（4 规则类） | FULL_EQUIVALENT | P2 | 60de8621c | 已修复（PR #236 / 60de8621c，虚拟容器）：真实 GeoData（geoip ccffaf79…/geosite 31d02d84…）+ xray 26.11.9 PASS=36 FAIL=0；四类规则/联合规则/order/sniffing/off 恢复基线；geosite:ru 等不存在如实记录，与 Bash 同源 |
+| S14 | 国家/地区拦截 | FULL_EQUIVALENT | P2 | 60de8621c | 已修复（60de8621c，虚拟容器）：cn/jp 规范化、c/chn/c1 拒绝、空值拒绝；7 预设仅 cn apply 成功，ru/ir/kp/gb/au/tr/zz fail-closed 且 hash 不变；与 Bash geosite:<cc> 同源限制如实记录 |
 | S15 | 拦截配置改写与回滚 | FULL_EQUIVALENT | P2 | 6b40e41d | 已修复（6b40e41d）：卸载 purge 清理 traffic_blocker.json 与 block-* 改写备份，避免残留；TestPurgeRemovesTrafficBlockerStateAndBlockBackups 通过 |
 | S16 | TCP 加速 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：真实内核 tcp status/plan/apply --confirm 切到 bbr+fq，无 --confirm 拒绝；sysctl -p 重放后保持；rollback 恢复 cubic/fq_codel 并删托管文件，二次 rollback 幂等（run 50644614616） |
 | S17 | 服务器测速 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：对本地真实 HTTP 源测速，bytes=65536*2、samplesMbps/downMbps 字段正确 |
@@ -177,7 +177,7 @@
 | R11 | 环境变量行为开关 | PARTIAL | P3 | - | 维持不做（按任务授权保留，待用户最终拍板确认）：Bash 外壳环境变量（DESTDIR/_TEST_MODE/缓存目录等）为 Bash 实现细节；Go 以 --root/--container/--json/--lang 与显式环境变量替代。不影响功能依据：核心配置/安装/更新/卸载均不依赖这些变量，自动化脚本迁移时改写为参数即可，Go 自有沙箱/隔离根模型更明确（详见 15 §2 与 13 §3） |
 | R12 | 持久化文件与字段 | FULL_EQUIVALENT | P2 | a3acadbf4 | 已修复（a3acadbf4）：legacy bridge 映射 idc/reality_clients/sni_guard（off/on+policy/decoy domain），metadata/identity mode600、sniGuard decoy/decoy.example.invalid、无 secret；R12_OK 容器审计 + 单测通过；真实 Bash 存量主机限制见 13 |
 | GO01 | DNS-01 exec 钩子（--dns-hook/--dns-provider exec） | FULL_BETTER | P3 | a3acadbf4 | 已修复（a3acadbf4，仿真环境）：ACME exec hook 增加 60s 超时与 WaitDelay=1s，覆盖 present/cleanup/超时/失败后清理/诊断透传；单测 PASS，Pebble DNS-01 exec 签发与强制续期 rc0 |
-| GO02 | DNS-01 RFC2136 动态更新（TSIG/zone/resolver） | FULL_BETTER | P3 | 89e3d6492 | 已修复（PR #235 / 89e3d6492，仿真环境）：真实 BIND9 9.18.39 + dnsmasq 2.91 + 本地 Pebble PASS=16 FAIL=0；TSIG hmac-sha256 规范化、自动 zone/TSIG、错误 secret/无 TSIG REFUSED/不支持算法/不可达 resolver 拒绝、显式 zone、dnsmasq SOA REFUSED/NOTIMP 限制、不泄露 secret |
+| GO02 | DNS-01 RFC2136 动态更新（TSIG/zone/resolver） | FULL_BETTER | P3 | 674bbbc0c | 已修复（PR #235 / 674bbbc0c，仿真环境）：真实 BIND9 9.18.39 + dnsmasq 2.91 + 本地 Pebble PASS=16 FAIL=0；TSIG hmac-sha256 规范化、自动 zone/TSIG、错误 secret/无 TSIG REFUSED/不支持算法/不可达 resolver 拒绝、显式 zone、dnsmasq SOA REFUSED/NOTIMP 限制、不泄露 secret |
 | GO03 | ACME EAB（ZeroSSL/私有 CA） | FULL_BETTER | P3 | 已有实现（本轮仿真复测） | 本轮仿真复测通过（仿真环境）：Pebble EAB 缺失/错误 HMAC 均 rc=1 且不生成证书；EAB 正常签发/续期与 DNS-01 exec 路径通过；不宣称真实公网 CA |
 | GO04 | 事务日志/更新锁/崩溃恢复 | FULL_BETTER | P3 | 已有实现（本轮复测） | 本轮通过（增强）；环境限制项见 13 |
 | GO05 | Go 自更新签名通道（Ed25519 清单） | FULL_BETTER | P2 | 已有实现（本轮复测） | 本轮通过（增强）；环境限制项见 13 |

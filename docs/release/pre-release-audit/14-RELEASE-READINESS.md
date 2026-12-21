@@ -1,6 +1,6 @@
 # 14 — 发布就绪裁决（Release Readiness）
 
-更新：2026-12-21（RC 前收尾轮，分支 `fix/rc-remaining-audit` / PR #237，基于 main `aca33d6fc`）。
+更新：2026-12-21（RC 前收尾轮，分支 `fix/rc-remaining-audit` / PR #237，基于 main `d3fec918f`，含 #226 合入）。
 
 ## 0. 当前状态与裁决
 
@@ -20,7 +20,13 @@
   - W01/C23：新增 `internal/cli/legacy_update_consistency_test.go` 覆盖 `-u`/非 TTY/`--allow-major`/错误签名保留旧 binary/退出码；
   - C24：`internal/cli/legacy.go` 新增 8 个隐藏旧参数映射 + p1 回归断言；
   - 证据：新增 `round-20261221-{n06-guard,p04,t02-acme-sim,go02-rfc2136-sim,s13-s14-block,remaining-runtime,static-checks,nginx-files,netcfg-t05-t06}.txt`。
-- 待合并 PR（均 BLOCKED/MERGEABLE，required context `release-gate`）：#226 nginx-files（`f753f700b`）、#229 redirect-port/decoy（`5397cbb64`）、#232 add-transport TLS/None（`8dababfbb`）、#235 GO02 TSIG（`89e3d6492`）、#236 block probe host（`eb09eee52`）、#237 本分支。均在正常 squash 流程中合入；具体合并 commit/run id 见最终收口记录。
+- 已全部合入 main（均经全量 CI 通过后正常 squash 合并，无 admin/绕过）：
+  - #232 add-transport TLS/None：merge `e6c477157`，CI run `50831550722`；
+  - #235 GO02 TSIG hmac-sha256 规范化：merge `674bbbc0c`，CI run `50832689485`；
+  - #236 Reality block probe 缺 host 回滚：merge `60de8621c`，CI run `50833448784`；
+  - #229 TLS redirect-port + SNI Guard decoy webroot：merge `0b00c63ee`，CI run `50844310844`；
+  - #226 nginx-files 通用片段管理器：merge `d3fec918f`，CI run `50851136617`（含 i18n union 冲突解决与重跑）。
+- 本分支 #237（`a3acadbf4` + 文档/矩阵/workflow/合并提交）：待最终推送后全量 CI 与 squash 合并；合并后在最终记录补充 merge commit/run id。
 - 静态与回归验证（Linux 容器 `golang:1.27.4-bookworm`）：`gofmt -l` 无输出、`go vet ./...`、`go build ./...`、`go test ./...`、`go test -race ./...`（无 DATA RACE）全部 rc0；i18n 两门禁 rc0；证据 `evidence/round-20261221-static-checks.txt`。
 - 虚拟容器/仿真审计结论：
   - N06/N07/N08/N12/N13：虚拟容器真实 Nginx 1.30.6 + 真实 Xray 26.11.9 全通过（`round-20261221-n06-guard.txt`、`nginx-files.txt`）。
