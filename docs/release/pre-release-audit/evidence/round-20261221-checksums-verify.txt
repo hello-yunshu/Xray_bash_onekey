@@ -1,0 +1,19 @@
+# 2026-12-21 证据目录 CHECKSUMS.sha256 实际校验
+
+环境：Linux 容器（Ubuntu 24.04 arm64）临时副本；命令：`sha256sum -c CHECKSUMS.sha256`，退出码 `0`。
+说明：校验前 55 个证据文件全部 OK；本文件写入后重新生成 CHECKSUMS.sha256 并再次校验（见最终校验）。
+
+```text
+round-20261221-p2-batch1-2.txt: OK
+round-20261221-p3-and-remaining-code.txt: OK
+round-20261221-remaining-runtime.txt: OK
+round-20261221-s13-s14-block.txt: OK
+round-20261221-static-checks.txt: OK
+round-20261221-t02-acme-sim.txt: OK
+round-20261221-t02-w02-rill.txt: OK
+scenario.json: OK
+scenario.txt: OK
+ux-full.json: OK
+```
+
+结果：PASS（0 failed）；证据目录不含宿主 `/Users/...` 绝对路径。
