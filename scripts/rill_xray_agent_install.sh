@@ -278,7 +278,18 @@ restore_upgrade() {
     while read -r unit enabled active; do
         [[ -n "$unit" ]] || continue
         if [[ "$enabled" == enabled ]]; then systemctl enable "$unit" || return 1; elif [[ "$enabled" == disabled ]]; then systemctl disable "$unit" || return 1; fi
-        if [[ "$active" == active ]]; then systemctl restart "$unit" || return 1; else systemctl stop "$unit" || return 1; fi
+        if [[ "$active" == active ]]; then
+            # A failed upgrade followed by rollback can restart the same unit
+            # several times within systemd's default start-limit window
+            # (StartLimitBurst=5 / 10s). Restarting the Runtime also restarts
+            # the Agent through Requires=, so a rollback on a fast host can
+            # reach that burst and leave the Agent in start-limit-hit; every
+            # later restart then fails and the rollback is reported as failed
+            # even though the files were restored. Clear the rate-limit/failed
+            # state right before each restart so recovery always converges.
+            systemctl reset-failed "$unit" >/dev/null 2>&1 || true
+            systemctl restart "$unit" || return 1
+        else systemctl stop "$unit" || return 1; fi
     done < "$backup_dir/unit-state"
     # shellcheck disable=SC1090
     source "$(root /etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh)"
@@ -427,6 +438,10 @@ if ((UPGRADE)); then
                 rill-xray-agent-xray-observe.path rill-xray-agent-xray-observe.timer \
                 rill-xray-agent-apply.path rill-xray-agent-auto-evaluate.path; do
         if systemctl is-active --quiet "$unit"; then
+            # See restore_upgrade: restarting the Runtime cascades into the
+            # Agent (Requires=), so clear any accumulated start-limit state
+            # before restarting to keep upgrades converging on fast hosts.
+            systemctl reset-failed "$unit" >/dev/null 2>&1 || true
             systemctl restart "$unit"
         fi
     done
