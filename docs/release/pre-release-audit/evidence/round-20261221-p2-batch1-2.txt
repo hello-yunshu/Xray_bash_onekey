@@ -1,0 +1,25 @@
+# P2 第一批与第二批实现审计记录（2026-12-21）
+# 环境：本机 macOS arm64 Go 1.26.2；隔离根 t.TempDir；未使用真实公网/生产环境
+
+[PR #225 已合入 main 6832f7e66，代码 commit 19e45c85e]
+- fail2ban modules / module enable|disable / rules add CLI：单元测试 internal/deploy/fail2ban_modules_test.go 通过；i18n 源扫描通过（161 sources）。
+- xray traffic iftop 封装：internal/cli/traffic_test.go 通过；覆盖 --port 范围、--interface、--duration、iftop 缺失返回码 2。
+- xray cert revoke：internal/acme/acme.go + internal/cli/cert.go 编译通过；独立 Revoke 仿真（Pebble）待补，不计为已闭环。
+- update apply --allow-major：internal/release/release.go ApplyWithOptions + CLI 接线；回归测试待补，不计为已闭环。
+- CI：PR #225 24 项检查通过（GitHub Actions）。
+
+[PR #226 feat(nginx): generic fragment file manager]
+- 新增 internal/deploy/nginxfiles.go + internal/cli/nginxfiles.go：.serverNames、.realityServers、.wsServers、.grpcServers、.xhttpServers 列表/写入/删除。
+- 每次写入/删除过 nginx -t，失败恢复旧内容或删除新文件；成功才 reload；拒绝路径穿越。
+- 本机命令：PATH=/Users/yunshu/sdk/go1.26.2/bin:$PATH go test ./internal/deploy -run TestNginxFiles -count=1 → ok（exit 0）。
+- 本机命令：go build ./... → ok（exit 0）；go vet ./internal/deploy ./internal/cli → ok（exit 0）。
+- 虚拟容器真实 nginx 1.30.9 验证待补，不计为已闭环。
+
+[PR #227 feat(cli): --add-transport]
+- xray config edit 支持 --add-transport ws|grpc|xhttp，与 --transport 互斥；复用 Reality 主入站保留并追加单传输的生成语义。
+- 本机命令：go test ./internal/cli -run 'TestEdit|TestConfigEdit' -count=1 → ok（exit 0）。
+- gofmt -l 无输出；i18n 源扫描通过（163 sources）。
+- 生成/share/apply + TLS 主入站追加的完整仿真审计待补，不计为已闭环。
+
+[结论]
+- 本记录只证明上述代码与单元回归在隔离根通过；T02 全闭环、真实 GeoData/nginx 虚拟容器、Rill 1.10.0 卸载、W01 签名通道、RC 0.3.0-rc.1 均未在本轮完成，保持未关闭。
