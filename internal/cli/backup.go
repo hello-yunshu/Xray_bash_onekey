@@ -11,6 +11,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/backup"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
 )
 
@@ -97,6 +98,9 @@ func backupRestore(ctx context.Context, opts Options, cfg config, paths host.Pat
 	}
 	dryRun := hasFlag(args, "--dry-run")
 	if !dryRun {
+		if !hasFlag(args, "--yes") {
+			return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.backup.restoreNeedsYes")})
+		}
 		if err := host.RequireSystemWrite(paths.Root, hasFlag(args, "--container")); err != nil {
 			return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 		}
