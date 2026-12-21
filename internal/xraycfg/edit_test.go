@@ -948,3 +948,31 @@ func TestEditPreservesFreedomSettings(t *testing.T) {
 		t.Fatalf("the layout layer must not add outbound settings: %v", settings)
 	}
 }
+
+func TestEditAddTransportPreservesPrimaryInbound(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	g, err := Generate(Spec{Mode: ModeNone, Transport: TransportWS, Port: 18087})
+	if err != nil {
+		t.Fatal(err)
+	}
+	edited, res, err := EditRuntime(g.Config, EditDefaults{Mode: ModeNone}, EditRequest{AddTransport: TransportGRPC})
+	if err != nil {
+		t.Fatalf("add-transport grpc: %v", err)
+	}
+	inbounds := editInbounds(t, edited.Config)
+	if len(inbounds) != 2 {
+		t.Fatalf("inbounds=%d, want 2 (primary ws + added grpc)", len(inbounds))
+	}
+	if got := asString(asMap(inbounds[0]["streamSettings"])["network"]); got != TransportWS {
+		t.Fatalf("primary network=%q, want preserved ws", got)
+	}
+	if got := asString(asMap(inbounds[1]["streamSettings"])["network"]); got != TransportGRPC {
+		t.Fatalf("added network=%q, want grpc", got)
+	}
+	if !hasChange(res.Changed, "add-transport") {
+		t.Fatalf("changed=%v, want add-transport", res.Changed)
+	}
+	if _, _, err := EditRuntime(edited.Config, EditDefaults{Mode: ModeNone}, EditRequest{AddTransport: TransportGRPC}); err == nil {
+		t.Fatalf("adding the same transport twice must fail")
+	}
+}

@@ -883,8 +883,17 @@ func blockControlProbe(ctx context.Context, paths host.Paths, raw []byte) (strin
 		return "", err
 	}
 	if base.Mode == xraycfg.ModeReality || base.Mode == xraycfg.ModeRealityNginx || base.Mode == xraycfg.ModeRealityBalance {
+		// Share links for Reality need a dial host, but editBase cannot know a
+		// public address (the runtime only stores SNI serverNames). The probe
+		// dials 127.0.0.1 explicitly and ignores the URI host, so use the local
+		// address when no configured domain is available instead of failing the
+		// control check and rolling back every apply on Reality installs.
+		host := base.Domain
+		if host == "" {
+			host = "127.0.0.1"
+		}
 		info, err := xraycfg.ShareConfig(raw, xraycfg.ShareOptions{
-			InboundIndex: 0, Host: base.Domain, PublicPort: base.PublicPort,
+			InboundIndex: 0, Host: host, PublicPort: base.PublicPort,
 		})
 		if err != nil {
 			return "", err
