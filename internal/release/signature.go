@@ -130,6 +130,13 @@ func decodeSignature(s string) ([]byte, error) {
 func releasePublicKey() (ed25519.PublicKey, error) {
 	pemBytes := []byte(releasePublicKeyPEM)
 	if path := os.Getenv("IDLELEO_RELEASE_PUBKEY_FILE"); path != "" {
+		// The environment override is a test/break-glass hook, not a general
+		// runtime trust-root switch: ignore/refuse it in production binaries
+		// unless both the explicit break-glass flag is set and the caller is
+		// deliberately running a test binary.
+		if !strings.HasSuffix(os.Args[0], ".test") && os.Getenv("IDLELEO_ALLOW_TEST_PUBKEY") != "1" {
+			return nil, errors.New("IDLELEO_RELEASE_PUBKEY_FILE override is refused outside tests (set IDLELEO_ALLOW_TEST_PUBKEY=1 for break-glass)")
+		}
 		b, err := os.ReadFile(path)
 		if err != nil {
 			return nil, fmt.Errorf("read release public key: %w", err)
@@ -149,4 +156,29 @@ func releasePublicKey() (ed25519.PublicKey, error) {
 		return nil, fmt.Errorf("release public key is %T, want ed25519.PublicKey", key)
 	}
 	return pub, nil
+}
+
+// VerifyDetachedEd25519 verifies a raw detached signature ("ed25519:<base64>"
+// or bare base64) over arbitrary bytes with the same embedded release trust
+// anchor used by the JSON release manifest.
+func VerifyDetachedEd25519(data []byte, sigValue string) error {
+	sigValue = strings.TrimSpace(sigValue)
+	if !strings.HasPrefix(sigValue, signaturePrefix) {
+		return fmt.Errorf("unsupported detached signature prefix; want %q", signaturePrefix)
+	}
+	sig, err := decodeSignature(strings.TrimPrefix(sigValue, signaturePrefix))
+	if err != nil {
+		return err
+	}
+	if len(sig) != ed25519.SignatureSize {
+		return fmt.Errorf("detached signature is %d bytes, want %d", len(sig), ed25519.SignatureSize)
+	}
+	pub, err := releasePublicKey()
+	if err != nil {
+		return err
+	}
+	if !ed25519.Verify(pub, data, sig) {
+		return errors.New("detached signature verification failed")
+	}
+	return nil
 }

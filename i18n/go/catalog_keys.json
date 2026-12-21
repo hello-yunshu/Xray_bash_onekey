@@ -154,6 +154,7 @@
     "cli.rill.usage.route",
     "cli.schedule.badInterval",
     "cli.schedule.logWarning",
+    "cli.service.realRootOnly",
     "cli.stats.badTimeout",
     "cli.stats.badjson",
     "cli.stats.failed",

@@ -299,18 +299,28 @@ func TestApplyRollsBackWhenStateWriteFails(t *testing.T) {
 	}
 }
 
-func TestApplyWarnsWhenPersistenceFails(t *testing.T) {
+func TestApplyRollsBackWhenPersistenceFails(t *testing.T) {
 	root, fw := setupFW(t)
+	mustApply(t, root, Spec{New: NewPorts([]int{443}, nil), Mode: "ipv4"})
+	before := len(fw.rules)
 	fw.failOn = "iptables-save"
-	report := mustApply(t, root, Spec{New: NewPorts([]int{443}, nil), Mode: "ipv4"})
+	report, err := Apply(context.Background(), Spec{
+		Root: root, New: NewPorts([]int{8443}, nil), Mode: "ipv4",
+	})
+	if err == nil {
+		t.Fatal("Apply succeeded despite a persistence failure")
+	}
 	if report.Persisted {
 		t.Fatal("report claims persistence succeeded")
 	}
-	if len(report.Warnings) == 0 {
-		t.Fatal("persistence failure produced no warning")
+	if !report.RolledBack {
+		t.Fatal("report did not flag the rollback")
 	}
-	if len(fw.rules) != 2 {
-		t.Fatalf("rules = %d, want 2 runtime rules", len(fw.rules))
+	if len(fw.rules) != before {
+		t.Fatalf("rules = %d, want restored %d", len(fw.rules), before)
+	}
+	if fw.rules["iptables|INPUT -p tcp --dport 8443 -j ACCEPT"] {
+		t.Fatal("new rule survived on runtime after persistence rollback")
 	}
 }
 

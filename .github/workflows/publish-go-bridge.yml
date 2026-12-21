@@ -182,6 +182,12 @@ jobs:
           manifest="$RUNNER_TEMP/go-release/manifest.json"
           [[ -s "$manifest" ]] || { echo "manifest.json was not built" >&2; exit 1; }
           bash scripts/sign_json_ed25519.sh "$manifest" "$key" signature >"$RUNNER_TEMP/manifest.signed.json"
+          # Detached Ed25519 signature over SHA256SUMS so Rill / release-asset
+          # consumers can verify the checksum list without an operator pin.
+          sums="$RUNNER_TEMP/go-release/SHA256SUMS"
+          [[ -s "$sums" ]] || { echo "SHA256SUMS was not built" >&2; rm -f "$key"; exit 1; }
+          sig_b64=$(openssl pkeyutl -sign -inkey "$key" -rawin -in "$sums" | base64 -w0)
+          printf 'ed25519:%s\n' "$sig_b64" >"$RUNNER_TEMP/go-release/SHA256SUMS.sig"
           rm -f "$key"
           mv "$RUNNER_TEMP/manifest.signed.json" "$manifest"
           python3 - "$manifest" <<'PY'
@@ -224,6 +230,7 @@ jobs:
             "$out/idleleo-recover-linux-amd64" \
             "$out/idleleo-recover-linux-arm64" \
             "$out/SHA256SUMS" \
+            "$out/SHA256SUMS.sig" \
             "$out/manifest.json" \
             "$out/bridge-asset-linux-amd64.json" \
             "$out/bridge-asset-linux-arm64.json"

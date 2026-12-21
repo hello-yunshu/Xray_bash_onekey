@@ -231,8 +231,12 @@ func ParseManifest(b []byte) (Manifest, error) {
 		return Manifest{}, errors.New("manifest has no assets")
 	}
 	for key, a := range m.Assets {
-		if key != "linux-amd64" && key != "linux-arm64" {
-			return Manifest{}, fmt.Errorf("manifest asset key %q is not a supported platform", key)
+		if key != "linux-amd64" && key != "linux-arm64" &&
+			key != "linux-amd64-recover" && key != "linux-arm64-recover" {
+			return Manifest{}, fmt.Errorf("manifest asset key %q is not a supported platform or recover binary", key)
+		}
+		if strings.HasSuffix(key, "-recover") && a.Name != "idleleo-recover-"+strings.TrimSuffix(key, "-recover") {
+			return Manifest{}, fmt.Errorf("manifest recover asset %q has unexpected name %q", key, a.Name)
 		}
 		if a.Name == "" {
 			return Manifest{}, fmt.Errorf("manifest asset %q has no name", key)

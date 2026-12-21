@@ -1197,13 +1197,27 @@ func updateIdentityAfterEdit(paths host.Paths, res xraycfg.EditResult, req xrayc
 		return err
 	}
 	if req.UUID5 != "" {
-		if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.Install != nil {
-			meta.Install.IDC = req.UUID5
-			if p, pathErr := paths.Join(paths.ManagerMetadata(), true); pathErr == nil {
-				body, _ := json.MarshalIndent(meta, "", "  ")
-				body = append(body, '\n')
-				_ = writeFileAtomic(p, body, 0o644)
-			}
+		meta, _, metaErr := store.LoadMetadata(paths)
+		if metaErr != nil {
+			return fmt.Errorf("identity updated but metadata mirror could not be loaded: %w", metaErr)
+		}
+		if meta.Install == nil {
+			// No install snapshot exists in this root, so there is no mirror
+			// to keep in sync; the identity sidecar is authoritative.
+			return nil
+		}
+		p, pathErr := paths.Join(paths.ManagerMetadata(), true)
+		if pathErr != nil {
+			return fmt.Errorf("identity updated but metadata mirror path is unavailable: %w", pathErr)
+		}
+		meta.Install.IDC = req.UUID5
+		body, err := json.MarshalIndent(meta, "", "  ")
+		if err != nil {
+			return fmt.Errorf("identity updated but metadata mirror could not be encoded: %w", err)
+		}
+		body = append(body, '\n')
+		if err := writeFileAtomic(p, body, 0o644); err != nil {
+			return fmt.Errorf("identity updated but metadata mirror write failed: %w", err)
 		}
 	}
 	return nil

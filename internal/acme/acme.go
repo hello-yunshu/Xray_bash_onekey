@@ -987,13 +987,52 @@ func writePEM(path, blockType string, der []byte, mode os.FileMode) error {
 	return os.WriteFile(path, buf, mode)
 }
 
+// runReload executes a configured reload command without a shell. The
+// command is a sequence of argv segments joined by "&&"; shell metacharacters,
+// pipelines, redirection, substitution and env-assignment prefixes are
+// rejected. This closes command injection through operator/config input while
+// still supporting the shipped Bash default
+// (chown ... && chmod ... && systemctl restart nginx && systemctl restart xray).
 func runReload(ctx context.Context, command string) error {
-	cmd := exec.CommandContext(ctx, "sh", "-c", command)
-	out, err := cmd.CombinedOutput()
+	segments, err := parseReloadCommand(command)
 	if err != nil {
-		return fmt.Errorf("reload command failed: %v: %s", err, out)
+		return fmt.Errorf("reload command rejected: %w", err)
+	}
+	for _, argv := range segments {
+		cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			return fmt.Errorf("reload command failed (%s): %v: %s", argv[0], err, out)
+		}
 	}
 	return nil
+}
+
+func parseReloadCommand(command string) ([][]string, error) {
+	command = strings.TrimSpace(command)
+	if command == "" {
+		return nil, errors.New("empty reload command")
+	}
+	if strings.ContainsAny(command, "\n\r\x00;|<>`$\\(){}*?!~") {
+		return nil, errors.New("shell metacharacters are not allowed")
+	}
+	var out [][]string
+	for _, raw := range strings.Split(command, "&&") {
+		fields := strings.Fields(raw)
+		if len(fields) == 0 {
+			return nil, errors.New("empty && segment")
+		}
+		base := filepath.Base(fields[0])
+		switch base {
+		case "sh", "bash", "dash", "zsh", "ksh", "fish", "env", "eval", "exec":
+			return nil, fmt.Errorf("shell interpreter %q is not allowed", base)
+		}
+		if strings.Contains(fields[0], "=") {
+			return nil, errors.New("environment assignment is not allowed")
+		}
+		out = append(out, fields)
+	}
+	return out, nil
 }
 
 // RevokeResult reports a certificate revocation against the configured CA.
