@@ -74,6 +74,9 @@ func updateCommand(ctx context.Context, opts Options, cfg config, args []string)
 	case "preflight":
 		return updatePreflightCommand(ctx, opts, cfg, rest)
 	case "apply":
+		// --script keeps the legacy "update shell script" entry usable on a Go
+		// install: the manager binary is the script's native replacement, so the
+		// same signed self-update transaction applies.
 		if err := host.RequireSystemWrite(cfg.root, hasFlag(rest, "--container")); err != nil {
 			fmt.Fprint(opts.Err, err.Error()+"\n")
 			return 2
@@ -124,7 +127,7 @@ func componentChannelCommand(opts Options, cfg config, args []string) int {
 			fmt.Fprintln(opts.Err, err.Error())
 			return 2
 		}
-		ch, err := componentupdate.ConfigureChannel(cfg.root, flagValue(args, "--manifest-url"))
+		ch, err := componentupdate.ConfigureChannelComponent(cfg.root, flagValue(args, "--component"), flagValue(args, "--manifest-url"))
 		if err != nil {
 			fmt.Fprintln(opts.Err, err.Error())
 			return 1

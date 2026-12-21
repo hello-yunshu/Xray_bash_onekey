@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
@@ -24,7 +25,7 @@ func TestComponentChannelConfigureAndLoad(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ch != got || got.ManifestURL != want || got.SchemaVersion != 1 {
+	if !reflect.DeepEqual(ch, got) || got.ManifestURL != want || got.SchemaVersion != 1 {
 		t.Fatalf("unexpected channel: configured=%+v loaded=%+v", ch, got)
 	}
 	path := filepath.Join(root, ChannelRel)

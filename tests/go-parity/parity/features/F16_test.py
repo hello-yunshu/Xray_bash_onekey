@@ -209,8 +209,7 @@ def success_path(f, origin, work):
     legacy = sb / FOREIGN_GEO_REL
     legacy_digest = f.tree_digest(legacy)
     url = origin.base + "/good"
-    expected = (f"geoip.dat={len(GEOIP_GOOD)} bytes geosite.dat={len(GEOSITE_GOOD)} bytes; "
-                "sandbox root, no service reload")
+    size_pair = f"geoip.dat={len(GEOIP_GOOD)} bytes geosite.dat={len(GEOSITE_GOOD)} bytes"
 
     install = install_geo(f, sb, url)
     install_doc = f.json_of(install, "schedule install") or {}
@@ -236,8 +235,11 @@ def success_path(f, origin, work):
     f.check(res1.get("job") == "geodata-refresh", "run reports the geodata job",
             str(res1.get("job")))
     f.check(res1.get("result") == "ok", "geodata run result is ok", str(res1.get("result")))
-    f.check(res1.get("detail") == expected, "detail reports both asset sizes",
-            str(res1.get("detail")))
+    detail1 = str(res1.get("detail"))
+    f.check(size_pair in detail1 and "version=good" in detail1 and detail1.endswith("sandbox root, no service reload"),
+            "detail reports both asset sizes, pinned version and reload state", detail1)
+    f.check("migrated legacy GeoData directory" in detail1,
+            "detail reports the legacy GeoData migration", detail1)
 
     for asset, data in zip(ASSETS, (GEOIP_GOOD, GEOSITE_GOOD)):
         path = target / asset
@@ -264,8 +266,13 @@ def success_path(f, origin, work):
     f.check(any("geodata-refresh" in line and "result=ok" in line for line in log.splitlines()),
             "schedule log records the geodata run", log[:200])
 
-    f.check(f.tree_digest(legacy) == legacy_digest,
-            "foreign /usr/local/share/xray tree is untouched")
+    f.check(legacy.is_symlink() and os.readlink(legacy) == "/etc/idleleo/share/xray",
+            "foreign /usr/local/share/xray is migrated to a managed symlink",
+            str(os.readlink(legacy) if legacy.is_symlink() else legacy))
+    backups = sorted(legacy.parent.glob("xray.legacy-migrate.*"))
+    f.check(len(backups) == 1 and (backups[0] / "geoip.dat").read_bytes() == FOREIGN_GEOIP,
+            "conflicting legacy tree is retained as a backup",
+            str([str(b) for b in backups]))
 
     run2 = run_geo(f, sb)
     doc2 = f.json_of(run2, "second geodata run") or {}
@@ -281,8 +288,11 @@ def success_path(f, origin, work):
     f.check(entries(target) == sorted(ASSETS), "second run leaves no residue",
             str(entries(target)))
 
-    f.check(not list((sb / "etc").rglob("geo_version.json")),
-            "Go writes no geo_version.json metadata")
+    metadata = read_json(sb / "etc/idleleo/conf/xray/geo_version.json")
+    versions = metadata.get("geo_versions") if isinstance(metadata, dict) else None
+    f.check(isinstance(versions, dict) and versions.get("geoip.dat") == "good" and versions.get("geosite.dat") == "good",
+            "Go writes Bash-compatible geo_version.json metadata pinned to the resolved tag",
+            str(metadata)[:200])
 
     f.write_json("success.json", {"install": install_doc, "run": doc1, "secondRun": doc2})
 
@@ -441,26 +451,29 @@ def bash_baseline(f):
                 'release_latest="https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest"',
                 "geo_version_file=",
             ],
-            "goStatus": "different",
-            "note": "Go downloads from releases/latest/download (geodata.DefaultURL): no tag "
-                    "resolution, no version metadata, and no geo_version.json is written.",
+            "goStatus": "aligned",
+            "note": "Go resolves the immutable release tag (GitHub releases/latest redirect or a "
+                    "custom mirror's tag path segment) and writes conf/xray/geo_version.json with "
+                    "geo_versions for geoip.dat/geosite.dat, preserving existing keys.",
         },
         {
             "contract": "Xray run -test pre-validation",
             "text": geo_text,
             "file": script_rel,
             "needles": ["run -test -config"],
-            "goStatus": "missing",
-            "note": "Go never invokes Xray to validate staged assets before installing them.",
+            "goStatus": "aligned",
+            "note": "Go stages both assets in a temp dir, runs 'xray run -test' with "
+                    "XRAY_LOCATION_ASSET pointing at the stage when the binary and runtime config "
+                    "exist, and refuses the commit on failure (assets stay byte-identical).",
         },
         {
             "contract": "stage-and-restore rollback",
             "text": geo_text,
             "file": script_rel,
             "needles": ["stage_dir=$(mktemp -d", "restore_previous"],
-            "goStatus": "missing",
-            "note": "Go relies on verify-before-write: both assets are fetched and verified in "
-                    "memory, then written with writeAtomic; there is no stage dir or restore step.",
+            "goStatus": "aligned",
+            "note": "Go validates before commit and snapshots previous assets plus metadata; any "
+                    "commit or metadata failure restores the previous files byte-identically.",
         },
         {
             "contract": "restart when Xray is active",
@@ -476,9 +489,10 @@ def bash_baseline(f):
             "text": install_text,
             "file": "install.sh",
             "needles": ["manages as a symlink into /etc/idleleo/share/xray"],
-            "goStatus": "missing",
-            "note": "Go writes only etc/idleleo/share/xray; a foreign /usr/local/share/xray tree "
-                    "is neither migrated nor linked (asserted untouched in the success path).",
+            "goStatus": "aligned",
+            "note": "geodata.MigrateLegacyDir merges regular files into etc/idleleo/share/xray, "
+                    "moves the old tree to a backup, links /usr/local/share/xray to the managed "
+                    "path and keeps conflicting backups; non-regular entries leave the old tree untouched.",
         },
     ]
 

@@ -34,6 +34,7 @@ import (
 	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/geodata"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
@@ -280,19 +281,23 @@ type InstallOptions struct {
 	ACMEDirectory string
 	ACMEEmail     string
 	AlertWebhook  string
+	// SkipLegacyCronTakeover leaves retained legacy auto_update/ssl_update
+	// lines in place (activation keeps them until the operator opts in).
+	SkipLegacyCronTakeover bool
 }
 
 // InstallReport confirms what was written and enabled.
 type InstallReport struct {
-	SchemaVersion    int      `json:"schemaVersion"`
-	ConfigPath       string   `json:"configPath"`
-	ServicePath      string   `json:"servicePath"`
-	TimerPath        string   `json:"timerPath"`
-	AlertServicePath string   `json:"alertServicePath"`
-	IntervalSeconds  int      `json:"intervalSeconds"`
-	Jobs             []string `json:"jobs"`
-	DegradedJobs     []string `json:"degradedJobs"`
-	Systemd          string   `json:"systemd"`
+	SchemaVersion     int      `json:"schemaVersion"`
+	ConfigPath        string   `json:"configPath"`
+	ServicePath       string   `json:"servicePath"`
+	TimerPath         string   `json:"timerPath"`
+	AlertServicePath  string   `json:"alertServicePath"`
+	IntervalSeconds   int      `json:"intervalSeconds"`
+	Jobs              []string `json:"jobs"`
+	DegradedJobs      []string `json:"degradedJobs"`
+	Systemd           string   `json:"systemd"`
+	LegacyCronRemoved []string `json:"legacyCronRemoved,omitempty"`
 }
 
 // Install writes the schedule config plus the systemd service/timer and starts
@@ -377,6 +382,15 @@ WantedBy=timers.target
 	}
 	report.ServicePath, report.TimerPath = servicePath, timerPath
 	report.AlertServicePath = alertServicePath
+	// Go owns auto-update/cert/geodata now; remove legacy Bash cron lines so
+	// they cannot race the managed timer (W03/C10).
+	if !opts.SkipLegacyCronTakeover {
+		removed, err := takeOverLegacyCron(opts.Root)
+		if err != nil {
+			return report, err
+		}
+		report.LegacyCronRemoved = removed
+	}
 
 	if opts.Root == "/" {
 		if err := systemctl(ctx, "daemon-reload"); err != nil {
@@ -498,6 +512,58 @@ func Run(ctx context.Context, opts RunOptions) (Report, error) {
 	return report, nil
 }
 
+var legacyCronMarkers = []string{"auto_update.sh", "ssl_update.sh", "geo_update.sh", "xray_stats.sh", "traffic_blocker.sh"}
+
+func takeOverLegacyCron(root string) ([]string, error) {
+	var removed []string
+	for _, rel := range []string{"var/spool/cron/crontabs/root", "var/spool/cron/root"} {
+		p := path(root, rel)
+		st, err := os.Stat(p)
+		if err != nil {
+			if os.IsNotExist(err) {
+				continue
+			}
+			return removed, err
+		}
+		if !st.Mode().IsRegular() {
+			continue
+		}
+		body, err := os.ReadFile(p)
+		if err != nil {
+			return removed, err
+		}
+		lines := strings.Split(string(body), "\n")
+		kept := make([]string, 0, len(lines))
+		changed := false
+		for _, line := range lines {
+			drop := false
+			for _, marker := range legacyCronMarkers {
+				if strings.Contains(line, marker) {
+					drop = true
+					break
+				}
+			}
+			if drop {
+				changed = true
+				removed = append(removed, rel+": "+strings.TrimSpace(line))
+				continue
+			}
+			kept = append(kept, line)
+		}
+		if !changed {
+			continue
+		}
+		out := strings.TrimRight(strings.Join(kept, "\n"), "\n")
+		if out != "" {
+			out += "\n"
+		}
+		if err := writeAtomic(p, []byte(out), 0o600); err != nil {
+			return removed, err
+		}
+	}
+	return removed, nil
+}
+
 func isKnownJob(job string) bool {
 	for _, j := range Jobs {
 		if j == job {
@@ -514,7 +580,66 @@ func pathsFor(root string) host.Paths {
 
 func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) JobResult {
 	rep := release.AutoUpdate(ctx, root, lock)
-	return JobResult{Job: "auto-update", Result: rep.Action, At: at, Detail: rep.Detail}
+	parts := []string{"manager=" + rep.Action + ": " + rep.Detail}
+	result := rep.Action
+	anyConfigured := rep.Configured
+	upgradeFailed := func(detail string) {
+		if result == "ok" || result == "degraded" || result == "skipped" {
+			result = "failed"
+		}
+		if detail != "" {
+			parts = append(parts, detail)
+		}
+	}
+	ch, chErr := componentupdate.LoadChannel(root)
+	if chErr == nil {
+		for _, component := range []string{componentupdate.KindXray, componentupdate.KindNginx} {
+			url := ch.ManifestURLFor(component)
+			if url == "" {
+				parts = append(parts, component+"=unconfigured")
+				continue
+			}
+			manifest, loadErr := componentupdate.LoadManifest(ctx, url)
+			if loadErr != nil {
+				parts = append(parts, component+"=failed: "+loadErr.Error())
+				if !errors.Is(loadErr, componentupdate.ErrComponentMismatch) {
+					upgradeFailed("")
+				}
+				continue
+			}
+			if manifest.Component != component {
+				// Legacy single-URL channel: only the component named by the
+				// signed manifest is updated automatically; the other stays on
+				// its manual entry (never silently a downgrade/mismatch).
+				parts = append(parts, component+"=skipped (manifest is "+manifest.Component+")")
+				continue
+			}
+			anyConfigured = true
+			crep, applyErr := componentupdate.ApplyWithLock(ctx, componentupdate.Spec{
+				Root: root, Component: component, ManifestSource: url,
+			}, lock)
+			if applyErr != nil {
+				if errors.Is(applyErr, componentupdate.ErrDowngrade) {
+					parts = append(parts, component+"=skipped: "+applyErr.Error())
+				} else {
+					parts = append(parts, component+"=failed: "+applyErr.Error())
+					upgradeFailed("")
+				}
+				continue
+			}
+			parts = append(parts, component+"="+crep.Action+" "+crep.PreviousVersion+"->"+crep.NewVersion)
+		}
+	} else if !errors.Is(chErr, componentupdate.ErrChannelNotConfigured) {
+		parts = append(parts, "components=failed: "+chErr.Error())
+		upgradeFailed("")
+	}
+	if !anyConfigured {
+		result = "degraded"
+		parts = append(parts, "no Go or component release channel configured; automatic Go/Xray/Nginx updates are disabled (explicit product degradation)")
+	} else if result == "degraded" {
+		result = "ok"
+	}
+	return JobResult{Job: "auto-update", Result: result, At: at, Detail: strings.Join(parts, "; ")}
 }
 
 // certObservation is the external-renewal contract: the certificate file that
@@ -932,7 +1057,35 @@ func managedCertGroup(certFile string) string {
 	return group
 }
 
+type previousFile struct {
+	data   []byte
+	mode   os.FileMode
+	exists bool
+}
+
+func snapshotFile(path string) previousFile {
+	info, err := os.Lstat(path)
+	if err != nil || !info.Mode().IsRegular() {
+		return previousFile{}
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return previousFile{}
+	}
+	return previousFile{data: raw, mode: info.Mode().Perm(), exists: true}
+}
+
 func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResult {
+	detailPrefix := ""
+	if migrated, changed, err := geodata.MigrateLegacyDir(root); err != nil {
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: "legacy GeoData migration failed: " + err.Error()}
+	} else if changed {
+		detailPrefix = migrated + "; "
+	}
+	version, err := geodata.ResolveVersion(ctx, cfg.GeodataURL)
+	if err != nil {
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
 	// The downloader verifies the release .sha256sum before anything is
 	// written, so a truncated or tampered asset keeps the previous file.
 	payloads, err := geodata.Fetch(ctx, cfg.GeodataURL)
@@ -940,15 +1093,54 @@ func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResu
 		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
 	}
 	dir := path(root, cfg.GeodataDir)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	stage, err := os.MkdirTemp("", "idleo-geodata-stage-")
+	if err != nil {
 		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
 	}
+	defer os.RemoveAll(stage)
 	for _, asset := range geodata.Assets {
-		if err := writeAtomic(filepath.Join(dir, asset), payloads[asset], 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(stage, asset), payloads[asset], 0o644); err != nil {
 			return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
 		}
 	}
-	detail := fmt.Sprintf("geoip.dat=%d bytes geosite.dat=%d bytes", len(payloads["geoip.dat"]), len(payloads["geosite.dat"]))
+	_, validationDetail, err := geodata.ValidateStaged(ctx, root, stage, path(root, RuntimeRel))
+	if err != nil {
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
+	// Keep the previous payloads so a failed commit or metadata write restores
+	// byte-identical assets instead of leaving a half-updated directory.
+	previous := map[string]previousFile{}
+	versionPath := path(root, geodata.VersionRel)
+	previous[versionPath] = snapshotFile(versionPath)
+	for _, asset := range geodata.Assets {
+		previous[filepath.Join(dir, asset)] = snapshotFile(filepath.Join(dir, asset))
+	}
+	restore := func() {
+		for name, snap := range previous {
+			if snap.exists {
+				_ = writeAtomic(name, snap.data, snap.mode)
+			} else {
+				_ = os.Remove(name)
+			}
+		}
+	}
+	for _, asset := range geodata.Assets {
+		if err := writeAtomic(filepath.Join(dir, asset), payloads[asset], 0o644); err != nil {
+			restore()
+			return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+		}
+	}
+	if _, err := geodata.WriteVersionMetadata(root, version); err != nil {
+		restore()
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
+	detail := fmt.Sprintf("%sgeoip.dat=%d bytes geosite.dat=%d bytes version=%s", detailPrefix, len(payloads["geoip.dat"]), len(payloads["geosite.dat"]), version)
+	if validationDetail != "" {
+		detail += "; " + validationDetail
+	}
 	if root == "/" {
 		state := "unknown"
 		if res, err := host.Run(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"is-active", "xray"}, Timeout: 10 * time.Second}); err == nil && res.ExitCode == 0 {
@@ -1238,4 +1430,76 @@ func syncDir(dir string) error {
 	}
 	defer d.Close()
 	return d.Sync()
+}
+
+// CertRenewalAssertion is the result of the post-issuance renewal-scheduler
+// check mirrored from Bash assert_cert_renewal_scheduler.
+type CertRenewalAssertion struct {
+	Entries  []string `json:"entries"`
+	Warnings []string `json:"warnings,omitempty"`
+}
+
+// CertRenewalSchedulerEntries lists schedulers that can renew the certificate:
+// the native idleleo schedule job, legacy ssl_update/acme.sh cron lines and
+// active acme.sh/idleleo schedule timers under the managed root.
+func CertRenewalSchedulerEntries(root string) []string {
+	entries := []string{}
+	if _, statErr := os.Stat(path(root, ConfigRel)); statErr == nil {
+		if cfg, err := LoadConfig(root); err == nil {
+			for _, job := range cfg.Jobs {
+				if job == "cert-renew" {
+					entries = append(entries, "idleleo-schedule: configured (30-day window)")
+					break
+				}
+			}
+		}
+	}
+	cronPaths := []string{filepath.Join(root, "var/spool/cron/crontabs/root")}
+	if matches, _ := filepath.Glob(filepath.Join(root, "etc/cron.d/*")); len(matches) > 0 {
+		cronPaths = append(cronPaths, matches...)
+	}
+	for _, cronPath := range cronPaths {
+		raw, err := os.ReadFile(cronPath)
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(raw), "\n") {
+			line = strings.TrimSpace(line)
+			if line == "" || strings.HasPrefix(line, "#") {
+				continue
+			}
+			switch {
+			case strings.Contains(line, "acme.sh") && strings.Contains(line, "--cron"):
+				entries = append(entries, "acme.sh: "+cronPath)
+			case strings.Contains(line, "ssl_update.sh") || strings.Contains(line, "ssl_update_file"):
+				entries = append(entries, "ssl_update: "+cronPath)
+			case strings.Contains(line, "xray cert renew"):
+				entries = append(entries, "ssl_update: "+cronPath)
+			}
+		}
+	}
+	return entries
+}
+
+// AssertCertRenewalScheduler mirrors Bash's post-issuance assertion: zero
+// renewable schedulers is a hard error, more than one is a warning and a legacy
+// ssl_update/acme.sh scheduler must actually renew within the 30-day window.
+func AssertCertRenewalScheduler(root string) (CertRenewalAssertion, error) {
+	rep := CertRenewalAssertion{Entries: CertRenewalSchedulerEntries(root)}
+	if len(rep.Entries) == 0 {
+		return rep, fmt.Errorf("certificate renewal assertion failed: no renewal scheduler was found. Step: post-issuance renewal check. Cause: no idleleo cert-renew schedule or legacy acme.sh/ssl_update cron exists. Impact: the issued certificate may expire without renewal. Rollback: not applicable (the certificate was issued). Next step: run 'idleleo xray cert auto-update --domain <domain>' or configure acme.sh --cron")
+	}
+	if len(rep.Entries) > 1 {
+		rep.Warnings = append(rep.Warnings, "certificate renewal assertion: multiple renewal schedulers exist; review and remove duplicates")
+		return rep, nil
+	}
+	entry := rep.Entries[0]
+	if strings.HasPrefix(entry, "ssl_update: ") {
+		cronPath := strings.TrimPrefix(entry, "ssl_update: ")
+		raw, err := os.ReadFile(cronPath)
+		if err != nil || !(strings.Contains(string(raw), "xray cert renew") || strings.Contains(string(raw), "acme.sh") && strings.Contains(string(raw), "--cron")) {
+			return rep, fmt.Errorf("certificate renewal assertion failed: legacy scheduler %s does not prove a renewal within 30 days. Step: renewal window check. Cause: the script does not call 'xray cert renew' or 'acme.sh --cron'. Impact: renewal may miss the expiry window. Rollback: not applicable. Next step: run 'idleleo xray cert auto-update --domain <domain>'", cronPath)
+		}
+	}
+	return rep, nil
 }
