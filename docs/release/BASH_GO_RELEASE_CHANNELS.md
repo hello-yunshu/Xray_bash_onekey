@@ -4,9 +4,9 @@
 > `shell_online_version` / `shell_release_sha256`，也不会把 Bash 用户自动切到 Go。
 > 证据等级：`CONTAINER_VERIFIED`。
 >
-> 第二轮 RC 收尾（2026-12-20）后状态不变：Bash 冻结在 `v3.3.6`（未改 `install.sh`/`scripts/`/
-> `shell_version`、未触发 Bash Release）；Go RC 制品 `dist/rc-1c05b26a8/` 未签名、未发布、
-> 未切换默认入口；草稿 PR #201 仅用于 CI 预合并验证。
+> 2026-12-21 更新：Go RC 制品 `dist/rc-1c05b26a8/` 已用生产私钥签名并随 PR #201 合并 main，
+> 但仍未发布、未切换默认入口；Bash `v3.3.7` 已发布为默认渠道。第二轮 RC 收尾（2026-12-20）时
+> 的 `v3.3.6` 冻结状态与本节后续表格保留为历史对照。
 
 ## 1. 两条通道对照
 

@@ -30,7 +30,7 @@
 | P1-04 arm64（`qemu-aarch64-static` 模拟，非实机） | PASS（标注模拟） | `p1-04-arm64/` |
 | P1-15 真实 Docker 产品镜像构建/运行 | 39/0 PASS | `p1-15-docker-image/` |
 | P1-16 Pebble ACME（EAB/HTTP-01/DNS-01 通配符/续期/失败） | 51/0 PASS | `p1-16-pebble/` |
-| P1-11 临时测试密钥签名/篡改拒绝（生产签名仍人工 DEFERRED） | PASS（临时流程） | `p1-11-signing/` |
+| P1-11 临时测试密钥签名/篡改拒绝 + 生产私钥签名（2026-12-21 完成） | PASS | `p1-11-signing/`、`production-signing.log` |
 | L0 / relay / netem / BBR / Phase 03 | 83/83；6/6；10/10；apply/reboot/rollback；218/0 | `l0/`、`relay-two-node/`、`netem/`、`tcp-bbr/`、`phase03/` |
 | 优化前后对比 | 机器命令启动 −62%~−71%、RSS −37%~−38%、并行 2.18×~3.62× | `optimization/startup-memory.json` |
 
@@ -147,7 +147,7 @@ F01、F05、F11、F26、F27、F28。缺的 22 个与当前状态：
 | 公网链路吞吐（BBR 绝对值） | 两端公网主机 + 真实 RTT/丢包 | 用户/运维 | `iperf3` 双向 + `tc qdisc` 对照，cubic/bbr 各 3 轮 |
 | owner 18 屏签收 | 人工逐屏确认 | owner | 按验收清单逐屏签字，附截图与 commit |
 | OPS 重签（release manifest 候选项刷新） | 受保护流水线 + 已配置的 CI secret | 运维/OPS | 28 项全绿后由 `publish-go-bridge.yml` 重新生成并签名，仓库只留模板 |
-| 生产 Ed25519 私钥签名 | 私钥在本机 | **用户本机执行** | 见 `docs/release/signing-handoff.md`：制品清单、逐条签名命令、只凭公钥的验签命令、未签名包 `dist/signing-handoff-2f25ba3/` |
+| 生产 Ed25519 私钥签名 | 私钥在本机 | **已于 2026-12-21 完成** | 见 `docs/release/signing-handoff.md`：制品清单、逐条签名命令、只凭公钥的验签命令；未签名包 `dist/signing-handoff-2f25ba3/` 仅作历史留档 |
 
 签名不再算本侧阻断项：缺的是“用户执行”这一步，不是环境或代码。
 
