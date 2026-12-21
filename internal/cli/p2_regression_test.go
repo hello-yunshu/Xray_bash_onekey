@@ -1,11 +1,17 @@
 package cli
 
 import (
+	"bufio"
 	"bytes"
 	"context"
+	"net"
 	"os"
+	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 func TestSubcommandHelpPrintsUsageAndFlagTablesWithoutExecuting(t *testing.T) {
@@ -70,5 +76,68 @@ func TestLegacyTrafficBlockerFlagMapsToBlockStatus(t *testing.T) {
 		if strings.Join(got, " ") != "xray block status" {
 			t.Fatalf("translate %v = %v", input, got)
 		}
+	}
+}
+
+func TestMenuRealityBalanceSecondaryChoice(t *testing.T) {
+	cfg := config{root: t.TempDir(), lang: "en"}
+	var out strings.Builder
+	opts := Options{In: strings.NewReader("6\n"), Out: &out}
+	choice, ok := menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality-balance" || choice.role != "secondary" || !choice.camouflage {
+		t.Fatalf("reality option 6 = %+v ok=%t out=%q", choice, ok, out.String())
+	}
+	if !strings.Contains(out.String(), "6  "+i18n.T("en", "menu.install.type.realityBalanceSecondary")) {
+		t.Fatalf("secondary option label missing: %q", out.String())
+	}
+	out.Reset()
+	opts = Options{In: strings.NewReader("5\n"), Out: &out}
+	choice, ok = menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.role != "primary" {
+		t.Fatalf("reality option 5 role = %+v ok=%t", choice, ok)
+	}
+}
+
+func TestMenuHomeStatusExtrasReportsRillRillMLAndLocalPort(t *testing.T) {
+	root := t.TempDir()
+	cfg := config{root: root, lang: "en"}
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	port := listener.Addr().(*net.TCPAddr).Port
+	if err := os.MkdirAll(filepath.Join(root, "var/lib/rill-xray-agent-rillml"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	rows := menuHomeStatusExtras(cfg, menuDailyData{PublicPort: menuDataValue[string]{State: menuDataKnown, Value: strconv.Itoa(port)}})
+	joined := ""
+	for _, row := range rows {
+		joined += row.Text + "\n"
+	}
+	for _, want := range []string{
+		i18n.T("en", "menu.home.rillMissing"),
+		i18n.T("en", "menu.home.rillMLInstalled"),
+		i18n.T("en", "menu.home.localConnUp"),
+	} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("status extras missing %q: %q", want, joined)
+		}
+	}
+	_ = listener.Close()
+	rows = menuHomeStatusExtras(cfg, menuDailyData{PublicPort: menuDataValue[string]{State: menuDataKnown, Value: strconv.Itoa(port)}})
+	joined = ""
+	for _, row := range rows {
+		joined += row.Text + "\n"
+	}
+	if !strings.Contains(joined, i18n.T("en", "menu.home.localConnDown")) {
+		t.Errorf("closed local port should report unreachable: %q", joined)
+	}
+	rows = menuHomeStatusExtras(cfg, menuDailyData{PublicPort: menuDataValue[string]{State: menuDataUnknown}})
+	joined = ""
+	for _, row := range rows {
+		joined += row.Text + "\n"
+	}
+	if !strings.Contains(joined, i18n.T("en", "menu.home.localConnUnverified")) {
+		t.Errorf("unknown port should report unverified: %q", joined)
 	}
 }

@@ -130,3 +130,32 @@ func menuRelayEditTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 		data = readMenuDailyData(ctx, cfg.root, cfg.lang)
 	}
 }
+
+// menuRelayInfoTask renders the relay's current listener, backend and Nginx
+// state without reusing the local-Xray node page (a relay has no local Xray).
+func menuRelayInfoTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) {
+	rows := []menuRow{}
+	if data.Relay.State == menuDataKnown {
+		port := menuRelayListenerPort(data.Relay)
+		if port == "" {
+			port = i18n.T(cfg.lang, "menu.unknown")
+		}
+		rows = append(rows,
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relaySummary"), port, sanitizeMenuText(data.Relay.Value.Backend)), Tone: menuToneNormal, Wrap: true, Card: true},
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayListen"), sanitizeMenuText(data.Relay.Value.Listener)), Tone: menuToneMuted, Wrap: true, Card: true},
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayTarget"), sanitizeMenuText(data.Relay.Value.Backend)), Tone: menuToneMuted, Wrap: true, Card: true},
+		)
+	} else {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayConfigMissing"), Tone: menuToneWarning, Wrap: true, Card: true})
+	}
+	nginx := menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)
+	rows = append(rows,
+		menuRow{Text: nginx.Text, Tone: nginx.Tone, Wrap: true, Card: true},
+		menuRow{Text: i18n.T(cfg.lang, "menu.home.relayLocalNA"), Tone: menuToneMuted, Wrap: true, Card: true},
+	)
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{
+		Title:      i18n.T(cfg.lang, "menu.relay.menu.info"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.category.relay"),
+		Summary:    rows,
+	}, nil, "menu.back")
+}

@@ -67,7 +67,7 @@ func TestMenuInstallRealityBalancePrimaryUsesCoreIdentityDefaults(t *testing.T) 
 		return 0, []byte(`{"mode":"reality-balance","transport":"raw","tls":"Reality","serviceActive":"active","serviceEnabled":"enabled"}`), nil
 	}
 	root := t.TempDir()
-	input := strings.NewReader("3\n8443\nwww.example.com\n10.0.0.12:10444\n1\n0\n")
+	input := strings.NewReader("4\n8443\nwww.example.com\n10.0.0.12:10444\n1\n0\n")
 	var out, errOut bytes.Buffer
 	opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
 	cfg := config{lang: "zh", root: root}
@@ -110,7 +110,7 @@ func TestMenuInstallRealityBalanceOptionalBackendCancelHasNoDispatch(t *testing.
 		dispatches++
 		return 0, nil, nil
 	}
-	input := strings.NewReader("3\n8443\nwww.example.com\n0\n")
+	input := strings.NewReader("4\n8443\nwww.example.com\n0\n")
 	var out, errOut bytes.Buffer
 	opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
 	menuInstallProxy(context.Background(), bufio.NewScanner(input), opts, config{lang: "en", root: t.TempDir()})
@@ -136,7 +136,7 @@ func TestMenuInstallProxySuccessResultIsCompleteInSixLanguagesAndNarrowLayout(t 
 			t.Run(lang+"-"+columns, func(t *testing.T) {
 				t.Setenv("COLUMNS", columns)
 				t.Setenv("LINES", "24")
-				input := strings.NewReader("3\n8443\nsni.example.com\n\n1\n0\n")
+				input := strings.NewReader("4\n8443\nsni.example.com\n\n1\n0\n")
 				var out bytes.Buffer
 				opts := Options{In: input, Out: &out, Err: &out}
 				cfg := config{lang: lang, root: t.TempDir()}
@@ -185,7 +185,7 @@ func TestMenuInstallBalanceContextAndCancelledResultRemainUntilReturn(t *testing
 		dispatches++
 		return 0, nil, nil
 	}
-	input := strings.NewReader("3\n8443\nsni.example.com\n\n0\n0\n")
+	input := strings.NewReader("4\n8443\nsni.example.com\n\n0\n0\n")
 	var out bytes.Buffer
 	opts := Options{In: input, Out: &out, Err: &out}
 	cfg := config{lang: "zh", root: t.TempDir()}

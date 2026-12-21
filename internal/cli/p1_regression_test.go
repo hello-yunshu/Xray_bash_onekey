@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"bufio"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -14,6 +16,7 @@ import (
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
@@ -310,5 +313,139 @@ func TestStatsEnableDisableAndRepairCLI(t *testing.T) {
 	}
 	if _, ok := doc["api"]; ok {
 		t.Fatalf("api survived disable: %s", body)
+	}
+}
+
+func TestMenuProtocolAndRealitySchemesCoverAllOptions(t *testing.T) {
+	root := t.TempDir()
+	cfg := config{root: root, lang: "en"}
+	for i, want := range []string{"ws", "grpc", "xhttp", "ws+xhttp", "ws+grpc+xhttp"} {
+		var out strings.Builder
+		opts := Options{In: strings.NewReader(string(rune('1'+i)) + "\n"), Out: &out}
+		got, ok := menuInstallChooseProtocol(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+		if !ok || got != want {
+			t.Fatalf("protocol option %d = %q ok=%t, want %q", i+1, got, ok, want)
+		}
+	}
+	// Reality submenu exposes all six schemes (five Bash schemes plus the balance secondary role); option 5 maps to balance primary.
+	var out strings.Builder
+	opts := Options{In: strings.NewReader("5\n"), Out: &out}
+	choice, ok := menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality-balance" || choice.role != "primary" {
+		t.Fatalf("reality option 5 = %+v ok=%t", choice, ok)
+	}
+	// Option 6 = Reality balance secondary node.
+	out.Reset()
+	opts = Options{In: strings.NewReader("6\n"), Out: &out}
+	choice, ok = menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality-balance" || choice.role != "secondary" || !choice.camouflage {
+		t.Fatalf("reality option 6 = %+v ok=%t out=%q", choice, ok, out.String())
+	}
+	// Option 4 = Reality + transport + Nginx, then protocol 4 (ws+xhttp).
+	out.Reset()
+	opts = Options{In: strings.NewReader("4\n4\n"), Out: &out}
+	choice, ok = menuInstallChooseReality(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality-nginx" || choice.transport != "ws+xhttp" {
+		t.Fatalf("reality option 4 = %+v ok=%t", choice, ok)
+	}
+	// Transport deployment: ONLY requires confirmation, then protocol.
+	out.Reset()
+	opts = Options{In: strings.NewReader("2\n1\n4\n"), Out: &out}
+	choice, ok = menuInstallChooseTransportDeployment(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "none" || !choice.only || choice.transport != "ws+xhttp" {
+		t.Fatalf("only transport = %+v ok=%t out=%q", choice, ok, out.String())
+	}
+	// TLS deployment: option 1 -> protocol xhttp.
+	out.Reset()
+	opts = Options{In: strings.NewReader("1\n3\n"), Out: &out}
+	choice, ok = menuInstallChooseTransportDeployment(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "tls" || choice.transport != "xhttp" || !choice.needs {
+		t.Fatalf("tls transport = %+v ok=%t out=%q", choice, ok, out.String())
+	}
+}
+
+func TestMenuInstallTypeOrderingAndCertificateModes(t *testing.T) {
+	root := t.TempDir()
+	cfg := config{root: root, lang: "en"}
+	// Bash type menu: 1 Reality, 2 transport, 3 relay (plus Go balance as 4).
+	var out strings.Builder
+	opts := Options{In: strings.NewReader("2\n1\n3\n"), Out: &out}
+	choice, ok := menuInstallChooseType(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "tls" || choice.transport != "xhttp" || !choice.needs || !choice.autoCert {
+		t.Fatalf("type 2 transport = %+v ok=%t out=%q", choice, ok, out.String())
+	}
+	out.Reset()
+	opts = Options{In: strings.NewReader("4\n"), Out: &out}
+	choice, ok = menuInstallChooseType(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality-balance" {
+		t.Fatalf("type 4 balance = %+v ok=%t", choice, ok)
+	}
+	out.Reset()
+	opts = Options{In: strings.NewReader("1\n2\n"), Out: &out}
+	choice, ok = menuInstallChooseType(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	if !ok || choice.mode != "reality" || choice.transport != "raw" {
+		t.Fatalf("type 1 standard Reality = %+v ok=%t", choice, ok)
+	}
+	// Output must show relay as option 3 and balance as option 4.
+	out.Reset()
+	opts = Options{In: strings.NewReader("0\n"), Out: &out}
+	_, _ = menuInstallChooseType(context.Background(), bufio.NewScanner(opts.In), opts, cfg)
+	text := out.String()
+	relayAt := strings.Index(text, "3  "+i18n.T("en", "menu.install.type.relay"))
+	balanceAt := strings.Index(text, "4  "+i18n.T("en", "menu.install.type.realityBalancePrimary"))
+	if relayAt < 0 || balanceAt < 0 || relayAt > balanceAt {
+		t.Fatalf("type numbering drift: relayAt=%d balanceAt=%d out=%q", relayAt, balanceAt, text)
+	}
+
+	// Certificate mode 1 issues through `xray cert issue --standalone`.
+	oldDispatch := menuInstallDispatch
+	defer func() { menuInstallDispatch = oldDispatch }()
+	var got []string
+	menuInstallDispatch = func(_ context.Context, _ Options, _ config, verb string, args []string) (int, []byte, []byte) {
+		got = append(got, append([]string{verb}, args...)...)
+		return 0, []byte(`{"ok":true}`), nil
+	}
+	out.Reset()
+	opts = Options{In: strings.NewReader("1\n"), Out: &out}
+	certPath, keyPath, ok := menuInstallChooseCertificate(context.Background(), bufio.NewScanner(opts.In), opts, cfg, "example.com")
+	if !ok || certPath != "/etc/idleleo/cert/xray.crt" || keyPath != "/etc/idleleo/cert/xray.key" {
+		t.Fatalf("auto cert = %q/%q ok=%t out=%q", certPath, keyPath, ok, out.String())
+	}
+	joined := strings.Join(got, " ")
+	for _, want := range []string{"xray cert issue", "--domain example.com", "--standalone", "--production", "--json", "xray cert auto-update"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("auto cert dispatch missing %q: %s", want, joined)
+		}
+	}
+	// Mode 2 keeps operator-provided paths; mode 3 defers certificate setup.
+	out.Reset()
+	opts = Options{In: strings.NewReader("2\n/custom/cert.crt\n/custom/cert.key\n"), Out: &out}
+	certPath, keyPath, ok = menuInstallChooseCertificate(context.Background(), bufio.NewScanner(opts.In), opts, cfg, "example.com")
+	if !ok || certPath != "/custom/cert.crt" || keyPath != "/custom/cert.key" {
+		t.Fatalf("existing cert = %q/%q ok=%t", certPath, keyPath, ok)
+	}
+	out.Reset()
+	opts = Options{In: strings.NewReader("3\n"), Out: &out}
+	certPath, keyPath, ok = menuInstallChooseCertificate(context.Background(), bufio.NewScanner(opts.In), opts, cfg, "example.com")
+	if !ok || certPath != "" || keyPath != "" {
+		t.Fatalf("defer cert = %q/%q ok=%t", certPath, keyPath, ok)
+	}
+}
+
+func TestMenuNewActionLabelsExistInAllLanguages(t *testing.T) {
+	keys := []string{
+		"menu.stats.enableAction", "menu.stats.disableAction", "menu.stats.resetAction",
+		"menu.rill.action.install", "menu.rill.action.uninstall", "menu.rill.action.mode",
+		"menu.rillml.action.install", "menu.action.updateScript", "menu.action.scheduleAutoUpdate",
+		"menu.install.reality.nginx", "menu.install.reality.transportNginx",
+		"menu.install.transport.tls", "menu.install.transport.only",
+		"menu.install.protocol.prompt", "menu.install.cert.auto",
+	}
+	for _, key := range keys {
+		for _, lang := range []string{"en", "zh", "fr", "fa", "ru", "ko"} {
+			if strings.TrimSpace(i18n.T(lang, key)) == "" {
+				t.Fatalf("missing translation %s/%s", lang, key)
+			}
+		}
 	}
 }
