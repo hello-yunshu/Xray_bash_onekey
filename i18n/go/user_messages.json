@@ -9006,6 +9006,85 @@
       "kind": "localized-usage",
       "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
       "catalogKey": "cli.usage.mustBeInteger"
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "fragment name must end with one of %s and contain no path separators",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "invalid nginx fragment base name %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "invalid serverNames upstream %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "upstream fragment content must be a single newline-terminated block",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "upstream fragment content must start with 'server '",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "%w; fragment changes were rolled back",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "invalid nginx fragment name %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/deploy/nginxfiles.go",
+      "literal": "%w; the removed fragment was restored",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary localizes the summary and preserves the causal diagnostic."
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "%s\t%s\t%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable output; no translatable prose."
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "written=%s files=%d\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable output; no translatable prose."
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "removed=%s files=%d\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable output; no translatable prose."
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable output; no translatable prose."
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "--name is required",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.portRange"
     }
   ],
   "dynamicKeyAllowlist": [
