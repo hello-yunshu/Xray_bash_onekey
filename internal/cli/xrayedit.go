@@ -230,11 +230,11 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 		default:
 			return xraycfg.EditRequest{}, &change.UsageError{Msg: "--add-transport must be ws, grpc, or xhttp"}
 		}
-		transport = addTransport
 	}
 	req := xraycfg.EditRequest{
 		Listen:           flagValue(args, "--listen"),
 		Transport:        transport,
+		AddTransport:     addTransport,
 		WSPath:           flagValue(args, "--ws-path"),
 		XHTTPPath:        flagValue(args, "--xhttp-path"),
 		XHTTPPathSet:     flagPresent(args, "--xhttp-path"),
@@ -307,7 +307,7 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 	}
 	realityFlag := req.ShortIDSet || req.ShortIDAuto || req.ShortIDRemove != "" ||
 		req.RotatePrivateKey || req.ListShortIDs || req.LinkFPChanged || req.LinkSpiderXSet
-	if req.Listen == "" && req.Transport == "" && req.WSPath == "" && !req.XHTTPPathSet &&
+	if req.Listen == "" && req.Transport == "" && req.AddTransport == "" && req.WSPath == "" && !req.XHTTPPathSet &&
 		req.GRPCServiceName == "" && req.Target == "" && len(req.ServerNames) == 0 && req.UUID == "" &&
 		req.Domain == "" && req.CertFile == "" && req.KeyFile == "" &&
 		req.Port == 0 && req.PublicPort == 0 && req.RedirectPort == 0 && req.WSPort == 0 && req.GRPCPort == 0 && req.XHTTPPort == 0 &&

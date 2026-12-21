@@ -115,6 +115,9 @@ type Spec struct {
 	// UnknownSNIPolicy selects the Bash SNI guard branch: isolate (default),
 	// reject. decoy requires pre-existing site artifacts and is refused here.
 	UnknownSNIPolicy string
+	// ExtraTransports appends additional transport inbounds after the primary
+	// one without replacing it (used by TLS/None `config edit --add-transport`).
+	ExtraTransports []string
 	// WSPort/GRPCPort/XHTTPPort pin the automatically added transport inbound
 	// ports (Bash asks the same question as "custom ws/gRPC/xHTTP port").
 	// Zero selects a deterministic free port from the Bash pool.
@@ -265,6 +268,20 @@ func Generate(spec Spec) (Generated, error) {
 		default:
 			return Generated{}, fmt.Errorf("unsupported transport %q for mode %s", spec.Transport, spec.Mode)
 		}
+		seenExtra := map[string]bool{spec.Transport: true}
+		for i, extra := range spec.ExtraTransports {
+			extra = strings.ToLower(strings.TrimSpace(extra))
+			switch extra {
+			case TransportWS, TransportGRPC, TransportXHTTP:
+			default:
+				return Generated{}, fmt.Errorf("unsupported added transport %q for mode %s", extra, spec.Mode)
+			}
+			if seenExtra[extra] {
+				return Generated{}, fmt.Errorf("transport %q is already configured", extra)
+			}
+			seenExtra[extra] = true
+			spec.ExtraTransports[i] = extra
+		}
 		g.Transport = spec.Transport
 	default:
 		return Generated{}, fmt.Errorf("unsupported mode %q", spec.Mode)
@@ -395,6 +412,14 @@ func Generate(spec Spec) (Generated, error) {
 		}
 		spec.Path = normalizeXHTTPPath(spec.Path)
 	}
+	for _, extra := range spec.ExtraTransports {
+		if extra == TransportXHTTP {
+			if err := ValidateXHTTPPath(spec.extraXHTTPPath); err != nil {
+				return Generated{}, err
+			}
+			spec.extraXHTTPPath = normalizeXHTTPPath(spec.extraXHTTPPath)
+		}
+	}
 	if spec.ServiceName == "" {
 		// Bash randomises the gRPC service name too (grpc_path_set).
 		segment, err := newRandomPathSegment()
@@ -406,6 +431,13 @@ func Generate(spec Spec) (Generated, error) {
 	if spec.Transport == TransportGRPC || spec.Transport == TransportMulti {
 		if err := ValidateGRPCServiceName(spec.ServiceName); err != nil {
 			return Generated{}, err
+		}
+	}
+	for _, extra := range spec.ExtraTransports {
+		if extra == TransportGRPC {
+			if err := ValidateGRPCServiceName(spec.ServiceName); err != nil {
+				return Generated{}, err
+			}
 		}
 	}
 	if spec.Mode == ModeTLS && spec.Domain == "" {
@@ -813,10 +845,25 @@ func buildInboundDefs(spec Spec, transport string, inboundPort int, picker *port
 					path: spec.Path, serviceName: spec.ServiceName},
 			}, nil
 		}
-		return []inboundDef{{
+		defs := []inboundDef{{
 			tag: inboundTag(transport), transport: transport, port: inboundPort, listen: spec.Listen,
 			email: spec.Email, path: spec.Path, serviceName: spec.ServiceName,
-		}}, nil
+		}}
+		for _, extra := range spec.ExtraTransports {
+			if extra == transport {
+				return nil, fmt.Errorf("transport %q is already configured", extra)
+			}
+			extraPort, err := picker.pick(extra, spec.extraPort(extra))
+			if err != nil {
+				return nil, err
+			}
+			defs = append(defs, inboundDef{
+				tag: inboundTag(extra), transport: extra, port: extraPort, listen: extraListenFor(spec),
+				email: defaultRealityExtraEmail(extra), path: spec.extraTransportPath(extra, spec.Transport),
+				serviceName: spec.ServiceName,
+			})
+		}
+		return defs, nil
 	}
 	reality := spec.Mode == ModeReality || spec.Mode == ModeRealityNginx
 	defs := make([]inboundDef, 0, 4)
@@ -1625,4 +1672,18 @@ func mustJSON(root map[string]any) []byte {
 		panic(err)
 	}
 	return buf.Bytes()
+}
+
+func (s Spec) extraTransportPath(extra, primary string) string {
+	switch extra {
+	case TransportWS:
+		if primary == TransportXHTTP {
+			return defaultPath
+		}
+		return s.Path
+	case TransportXHTTP:
+		return s.extraXHTTPPath
+	default:
+		return ""
+	}
 }

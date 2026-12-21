@@ -43,6 +43,10 @@ type EditRequest struct {
 	PublicPort   int
 	RedirectPort int
 	Transport    string
+	// AddTransport appends a transport inbound while preserving the existing
+	// primary inbound. Reality already keeps its raw inbound; TLS/None now keep
+	// the existing primary and add only the requested transport.
+	AddTransport string
 	WSPath       string
 	XHTTPPath    string
 	// XHTTPPathSet distinguishes `--xhttp-path ''` (reject) from an omitted
@@ -490,7 +494,7 @@ type editScope struct {
 
 func editScopeFor(req EditRequest, inbounds, primary int, block bool) (editScope, error) {
 	a := editScope{exact: map[string]bool{}, block: block}
-	if req.Transport != "" || req.WSPath != "" || req.XHTTPPathSet || req.GRPCServiceName != "" {
+	if req.Transport != "" || req.AddTransport != "" || req.WSPath != "" || req.XHTTPPathSet || req.GRPCServiceName != "" {
 		a.structural = true
 		// The generated routing rules reference inbound tags, so a transport
 		// change legitimately rewrites routing.rules[*].inboundTag.
@@ -564,10 +568,48 @@ func applyEditRequest(spec *Spec, base EditDefaults, req EditRequest) ([]string,
 	usesGRPC := spec.Transport == TransportGRPC || spec.Transport == TransportMulti
 	if req.Transport != "" {
 		spec.Transport = req.Transport
+		spec.ExtraTransports = nil
 		changed = append(changed, "transport")
 		usesWS = spec.Transport == TransportWS || spec.Transport == TransportMulti
 		usesXHTTP = spec.Transport == TransportXHTTP || spec.Transport == TransportMulti
 		usesGRPC = spec.Transport == TransportGRPC || spec.Transport == TransportMulti
+	}
+	if req.AddTransport != "" {
+		add := strings.ToLower(strings.TrimSpace(req.AddTransport))
+		switch add {
+		case TransportWS, TransportGRPC, TransportXHTTP:
+		default:
+			return nil, fmt.Errorf("--add-transport must be ws, grpc, or xhttp")
+		}
+		if reality {
+			// Reality produces the raw primary plus one appended transport.
+			spec.ExtraTransports = nil
+			spec.Transport = add
+			changed = append(changed, "add-transport")
+			usesWS = add == TransportWS
+			usesXHTTP = add == TransportXHTTP
+			usesGRPC = add == TransportGRPC
+		} else {
+			if spec.Transport == add {
+				return nil, fmt.Errorf("transport %q is already the primary transport", add)
+			}
+			for _, existing := range spec.ExtraTransports {
+				if existing == add {
+					return nil, fmt.Errorf("transport %q is already configured", add)
+				}
+			}
+			spec.ExtraTransports = append(spec.ExtraTransports, add)
+			changed = append(changed, "add-transport")
+			if add == TransportWS {
+				usesWS = true
+			}
+			if add == TransportXHTTP {
+				usesXHTTP = true
+			}
+			if add == TransportGRPC {
+				usesGRPC = true
+			}
+		}
 	}
 	if req.Listen != "" {
 		if nginxFront {
@@ -935,15 +977,44 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 			}
 		}
 	}
+	realityMode := spec.Mode == ModeReality || spec.Mode == ModeRealityNginx || spec.Mode == ModeRealityBalance
 	var err error
-	spec.Transport, err = transportFromNetworks(spec.Mode, networks)
-	if err != nil {
-		return Spec{}, false, err
+	unique := make([]string, 0, len(networks))
+	for _, n := range networks {
+		dup := false
+		for _, u := range unique {
+			if u == n {
+				dup = true
+			}
+		}
+		if !dup {
+			unique = append(unique, n)
+		}
+	}
+	if !realityMode && len(unique) > 1 && !(len(unique) == 2 && (unique[0] == TransportWS && unique[1] == TransportXHTTP || unique[0] == TransportXHTTP && unique[1] == TransportWS)) {
+		spec.Transport = unique[0]
+		spec.ExtraTransports = append([]string(nil), unique[1:]...)
+	} else {
+		spec.Transport, err = transportFromNetworks(spec.Mode, networks)
+		if err != nil {
+			return Spec{}, false, err
+		}
 	}
 	if wsPath != "" {
 		spec.Path = wsPath
 	} else if xhttpPath != "" && spec.Transport != TransportMulti {
 		spec.Path = xhttpPath
+	}
+	if xhttpPath != "" {
+		hasExtraXHTTP := false
+		for _, extra := range spec.ExtraTransports {
+			if extra == TransportXHTTP {
+				hasExtraXHTTP = true
+			}
+		}
+		if hasExtraXHTTP {
+			spec.extraXHTTPPath = xhttpPath
+		}
 	}
 	spec.UUID = uuid
 	spec.Email = email

@@ -193,6 +193,24 @@ func (cfg Config) challengeType() string {
 	return cfg.Challenge
 }
 
+// normalizeTSIGAlgorithm accepts operator input with or without the trailing
+// dot and in any letter case, returning the canonical wire name understood by
+// miekg/dns. The CLI documents "hmac-sha256" while the library constant is
+// "hmac-sha256.", so both spellings must reach the same provider.
+func normalizeTSIGAlgorithm(raw string) (string, error) {
+	input := strings.ToLower(strings.TrimSpace(raw))
+	if input == "" {
+		return dns.HmacSHA256, nil
+	}
+	for _, candidate := range []string{dns.HmacSHA256, dns.HmacSHA512, dns.HmacSHA1, dns.HmacMD5} {
+		canonical := strings.ToLower(candidate)
+		if input == canonical || input == strings.TrimSuffix(canonical, ".") {
+			return candidate, nil
+		}
+	}
+	return "", fmt.Errorf("unsupported RFC2136 TSIG algorithm %q", raw)
+}
+
 // newDNSProvider validates the provider settings and returns the challenge
 // provider. Validation happens before any network or ACME account action.
 func newDNSProvider(cfg Config) (challenge.Provider, error) {
@@ -232,14 +250,9 @@ func newDNSProvider(cfg Config) (challenge.Provider, error) {
 		if _, _, err := net.SplitHostPort(server); err != nil {
 			return nil, fmt.Errorf("invalid RFC2136 nameserver %q: %w", cfg.DNSNameserver, err)
 		}
-		alg := cfg.DNSTSIGAlgorithm
-		if alg == "" {
-			alg = dns.HmacSHA256
-		}
-		switch strings.ToLower(alg) {
-		case strings.ToLower(dns.HmacSHA256), strings.ToLower(dns.HmacSHA512), strings.ToLower(dns.HmacSHA1), strings.ToLower(dns.HmacMD5):
-		default:
-			return nil, fmt.Errorf("unsupported RFC2136 TSIG algorithm %q", cfg.DNSTSIGAlgorithm)
+		alg, err := normalizeTSIGAlgorithm(cfg.DNSTSIGAlgorithm)
+		if err != nil {
+			return nil, err
 		}
 		if cfg.DNSTSIGKey != "" {
 			if cfg.DNSTSIGSecret == "" {
