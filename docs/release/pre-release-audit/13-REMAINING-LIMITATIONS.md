@@ -1,6 +1,6 @@
 # 13 — 剩余限制与未验证项（Remaining Limitations）
 
-> 更新时间：2026-12-21（RC 前收尾轮，分支 `fix/rc-remaining-audit` / PR #237，基线 main `aca33d6fc`）。
+> 更新时间：2026-12-21（RC 预发布完成轮，main `82ecb1ac7` + 最终文档/证据/矩阵同步提交；RC run `50865502795` 已成功发布 `go-v0.3.0-rc.1` 预发布，stable 仍 NO-GO）。
 > 口径：本文件只列**真实未验证/环境条件/设计边界/用户豁免**项；仿真/虚拟环境验证结论已在证据和 15 中明确标注，不冒充真实公网或物理宿主。矩阵 `UNVERIFIED=0` 表示每条均已复测或明确豁免，不等于真实公网数据面全部跑过。
 > 证据：`evidence/round-20261221-*.txt`；证据内容不含宿主 `宿主用户目录` 路径，校验见 `evidence/CHECKSUMS.sha256`。
 
@@ -11,7 +11,7 @@
 | T02 ACME 全闭环、GO03 EAB | `round-20261221-t02-acme-sim.txt` | **仿真环境** Pebble + 自建 CA + 本地 DNS：EAB 缺/错拒绝、HTTP-01 签发/自动续期/强制续期、拒绝覆盖 custom/user-managed、`--takeover`、独立 `cert revoke`/二次 `alreadyRevoked`、`clear` dry/apply/幂等、DNS-01 exec `*.acme.test` 签发/强制续期；PASS=29 FAIL=0 | 无真实公网域名/公共 CA/公网 80/443 入站；用户已确认真实公网类外部项豁免，不阻塞 RC。真实公网 CA 需隔离 VPS + 可解析域名另行复测。 |
 | GO01 DNS-01 exec 超时/清理 | `round-20261221-t02-acme-sim.txt`、`round-20261221-remaining-runtime.txt` | exec hook 60s 超时、`WaitDelay=1s`、present/cleanup/失败清理/诊断透传；Pebble DNS-01 exec 路径 rc0 | 本地钩子与 Pebble 仿真，不调用真实 DNS 服务商 API。 |
 | GO02 RFC2136 TSIG/zone/resolver | `round-20261221-go02-rfc2136-sim.txt` | **仿真环境**（虚拟容器）真实 BIND9 9.18.39 + 真实 dnsmasq 2.91 + 本地 Pebble：自动 zone/TSIG、错误 secret、无 TSIG REFUSED、不支持算法、不可达 resolver/nameserver、显式 zone、不泄露 secret；PR #235 修复 `hmac-sha256` 规范化；PASS=16 FAIL=0 | dnsmasq 不支持 RFC2136 SOA 查询（REFUSED/NOTIMP），Go 明确报错并提示 `--dns-zone`，但 dnsmasq 作为权威服务器仍不支持更新（rc=1）；真实 BIND 路径通过。真实公网权威 DNS 未测试。 |
-| W01 签名脚本自更新 | `round-20261221-remaining-runtime.txt` | 本地临时 Ed25519 密钥签发 manifest（未入库、用后清理）：channel configure、apply rc0 SHA/state 校验、健康失败回滚 rc1、篡改签名拒签 rc1、无频道 rc3 | 使用测试公钥/临时密钥，不等于生产签名私钥通道；生产 secret 与内嵌公钥匹配性由 RC 流水线 `publish-go-bridge.yml` fail-closed 校验（见 §4）。 |
+| W01 签名脚本自更新 | `round-20261221-remaining-runtime.txt`、`round-20261221-rc-release.txt` | 本地临时 Ed25519 密钥签发 manifest（未入库、用后清理）：channel configure、apply rc0 SHA/state 校验、健康失败回滚 rc1、篡改签名拒签 rc1、无频道 rc3；生产签名通道已由 RC run `50865502795` fail-closed 校验且与内嵌公钥匹配 | 本地测试用临时密钥不等于生产私钥；生产签名仅在 RC 发布流水线真实执行并校验（见 §4）。 |
 
 ## 2. 虚拟容器真实资产验证（非公网/非物理宿主）
 
@@ -33,16 +33,18 @@
 | T05/T06 真实公网 DNS/外部 IP | `round-20261221-netcfg-t05-t06.txt` 本地单测 PASS（Validate 13 组、Classify、LocalPublicIPs 类型、netcfg apply/rollback） | 未调用真实公网 DNS 解析或外部公网 IP 探测服务（隐私/环境豁免）；不宣称真实公网解析通过。 |
 | S04 Fail2ban 依赖安装 | CI network run 50645574799 真实 jail/封禁/解封/trust/卸载通过；Go 配置/启动/回滚逻辑完整 | Go 不执行 `apt` 安装依赖，缺包时输出明确系统安装提示（安全边界），不算未修复；新机需先自行安装 fail2ban。 |
 | 真实公网数据面/双机/物理 arm64 | 本地/虚拟容器 + CI QEMU TCG（arm64 整机模拟）验证配置与部分服务；公网握手/VLESS/Reality 真实客户端/CDN/netem 弱网未测 | 无公网节点/物理 arm64/双公网主机；属用户豁免的真实公网类范围，不阻塞 RC，不影响本地/托管配置等价性结论。 |
-| 生产签名私钥长期托管 | 用户确认不再作为阻塞；`internal/release/signature.go` 内嵌公钥；RC 流水线要求 `IDLELEO_RELEASE_ED25519_KEY` 并 fail-closed | 若 GitHub secret 与内嵌公钥不匹配，RC 发布必须 fail-closed 记录失败，不伪造通过；长期托管方式由用户后续决定。 |
+| 生产签名私钥长期托管 | 用户确认不再作为阻塞；`internal/release/signature.go` 内嵌公钥；RC run `50865502795` 已实测 secret 与内嵌公钥匹配并签发有效 manifest 签名 | 长期托管方式由用户后续决定；若后续轮换 secret 与内嵌公钥不匹配，RC 流水线仍 fail-closed，不伪造通过。 |
 | R10 上游 Rill canonical 资产 | main 已并入 #200/#202，pin/bundle/HOST_CONTRACT 一致，P1Open=0 | 无剩余 R10 阻断。 |
-| 真实 Nginx/证书/GeoData 公网生产资产 | 本轮虚拟容器真实 Nginx 1.30.6 / Xray 26.11.9 / Loyalsoldier GeoData 已实测 | 未在生产 VPS 上运行真实公网证书与流量；在 RC 试运行阶段继续收集。 |
+| 真实 Nginx/证书/GeoData 公网生产资产 | 本轮虚拟容器真实 Nginx 1.30.6 / Xray 26.11.9 / Loyalsoldier GeoData 已实测；RC gate 使用真实 Loyalsoldier GeoData | 未在生产 VPS 上运行真实公网证书与流量；真实公网证书/数据面仍按用户豁免记录，不宣称公网实测。 |
 
 ## 4. RC 发布链路限制与 fail-closed
 
 - `publish-go-bridge.yml` 仅 `workflow_dispatch` 手动触发；rc 渠道传 `channel=rc`，实际版本形如 `0.3.0-rc.1`，创建 `go-v<version>` **预发布** Release（`--prerelease`），不覆盖 API 仓库稳定 bridge 清单（`if inputs.channel != 'rc'` 才发布稳定 manifest），不改 Bash v3.3.7 默认入口，不创建 Go 正式 tag/Release。
 - Phase 04 release gate 必须真实运行：F01–F28 feature ledger 全部 `VERIFIED_GO_PARITY`/`APPROVED_SAFE_DIVERGENCE`，执行 L0 差分与全部 fixture；任何 fixture 失败/环境不满足均 exit 2 fail-closed。**不允许跳过/降低断言**。
-- 生产签名步骤要求 `IDLELEO_RELEASE_ED25519_KEY` 存在、为 Ed25519 私钥、能对 manifest 签名且与仓库内嵌公钥匹配；不匹配或缺失即失败，不发布。最终 RC 实测结果见 `14-RELEASE-READINESS.md` 及 RC 证据文件。
-- 本轮发现的历史 RC 阻塞：此前 run 50810587525 在 `ubuntu-24.04` 非 root 运行 F01–F06/F09–F22/F25–F28 fixture 时返回 `UNSUPPORTED_ENVIRONMENT: fixture must run as root` 而 gate exit 2；该失败属于 CI 运行身份前置条件，不应通过删除/跳过断言解决。本轮在分支修复 workflow 以 root 运行 release gate 后复测，结果记录在 14。
+- 生产签名步骤要求 `IDLELEO_RELEASE_ED25519_KEY` 存在、为 Ed25519 私钥、能对 manifest 签名且与仓库内嵌公钥匹配；不匹配或缺失即失败，不发布。**实测结果**：run `50865502795` 签名成功且 fail-closed 验证输出 `preflight: manifest carries a valid ed25519 signature`（rc0）。
+- **RC 最终实测结果（run `50865502795`，main `82ecb1ac7`）**：Phase 04 gate 以 root 运行，F01–F28 全 PASS；构建、生产签名/验签、预发布 Release `go-v0.3.0-rc.1`（`prerelease=true`）全部成功；`SHA256SUMS` 4/4 OK；rc 渠道跳过 API 仓库发布步骤，稳定 bridge 清单未覆盖；未创建 Go 正式 tag/Release；Bash v3.3.7 默认入口未改。证据 `evidence/round-20261221-rc-release.txt`。
+- 历史 RC 阻塞及修复（均 fail-closed 未产生 tag/Release，不写成通过）：`50810587525` 非 root gate exit 2（改为 root 运行并透传 CI 身份，#238）；`50857362569` sudo env 丢 CI 身份 exit 3（#238）；`50859688365` 缺真实依赖/GeoData/rootless 权限/Bash baseline 不可读，14 fixtures 失败（#239/#240）；`50863519643` 仅 F15/F21 失败（#240）。所有修复未删除/跳过断言。
+- 临时资源清理：远端仅 `main` + `audit/pre-release-20261220`，本地仅 `main`，无旧 worktree/分支/陈旧 PR refs，临时日志/下载资产/容器网络/测试密钥已清理；证据 `evidence/round-20261221-cleanup.txt`。
 
 ## 5. 静态检查与回归环境限制
 

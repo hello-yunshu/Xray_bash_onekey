@@ -71,7 +71,7 @@
 | 文件 | 类型 | 环境标注 | 关键字段/说明 |
 |---|---|---|---|
 | `round-20261221-n06-guard.txt` | 虚拟容器运行 | **虚拟容器 + 真实资产** | 真实 Nginx 1.30.6 + 真实 Xray 26.11.9：N06 自定义 `--redirect-port 8080→8085` reload、冲突 8443/占用 8087 拒绝、`--fp/--public-port` 保留 redirectPort、故障注入回滚、`InstallSnapshot.redirectPort` 一致；N07/N08 isolate(9403)/reject(9404)/decoy(9444 decoy.test 自签+真实 HTML)/清理/再启用 rc0；修复 decoy webroot 目录校验。 |
-| `round-20261221-p04.txt` | 隔离根单测审计 | 本地隔离根（PR #232 分支） | `--add-transport` TLS/None 保留主入站并追加 ws/grpc/xhttp、Reality 保留 raw 主入站、重复/未知拒绝、share 默认主入站、apply 成功/重启失败回滚、xray -test 失败无残留；当前 main 不含 #232 测试，证据引用 PR #232 独立测试。 |
+| `round-20261221-p04.txt` | 隔离根单测审计 | 本地隔离根（PR #232 分支；已合入 main `e6c477157`） | `--add-transport` TLS/None 保留主入站并追加 ws/grpc/xhttp、Reality 保留 raw 主入站、重复/未知拒绝、share 默认主入站、apply 成功/重启失败回滚、xray -test 失败无残留；PR #232 已正常合并（CI run 50831550722）。 |
 | `round-20261221-t02-acme-sim.txt` | 仿真环境运行 | **仿真环境（非公网）** | Pebble + 自建 CA + 本地 DNS：PASS=29 FAIL=0；EAB 缺/错拒绝、HTTP-01 签发/自动/强制续期、拒绝覆盖 custom/user-managed、`--takeover`、独立 `cert revoke`/二次 `alreadyRevoked`、`clear` dry/apply/幂等、DNS-01 exec `*.acme.test` 签发/强制续期；含 GO01 超时/清理。 |
 | `round-20261221-go02-rfc2136-sim.txt` | 仿真环境运行 | **仿真环境（虚拟容器）** | 真实 BIND9 9.18.39 + 真实 dnsmasq 2.91 + 本地 Pebble：PASS=16 FAIL=0；PR #235 `hmac-sha256` 规范化；自动 zone/TSIG、错误 secret、无 TSIG REFUSED、不支持算法、不可达 resolver/nameserver、显式 zone、dnsmasq SOA REFUSED/NOTIMP 限制、不泄露 secret。 |
 | `round-20261221-s13-s14-block.txt` | 虚拟容器运行 | **虚拟容器 + 真实资产** | 真实 Loyalsoldier GeoData（geoip sha256 `ccffaf79…` / geosite `31d02d84…`）+ 真实 Xray 26.11.9：PASS=36 FAIL=0；geoip/geosite:cn/category-ads-all/private、四类规则、cn/jp 规范化、7 预设（仅 cn apply 成功，ru/ir/kp/gb/au/tr/zz fail-closed 且 hash 不变）、联合规则/order/domainStrategy/sniffing/off 基线；PR #236 修复 Reality probe 缺 host 回滚；非 cn geosite 不存在与 Bash 同源限制如实记录。 |
@@ -81,5 +81,13 @@
 | `round-20261221-checksums-verify.txt` | 证据完整性校验 | Linux 容器临时副本 | `sha256sum -c CHECKSUMS.sha256` rc0，全部证据文件 OK；写入后重新生成并再次校验；无宿主绝对路径。 |
 | `round-20261221-netcfg-t05-t06.txt` | 本地单测 | 本地隔离根（真实公网 DNS/IP 豁免） | `go test -count=1 -v ./internal/netcfg` rc0：Validate 13 组表驱动 + Classify literal/顺序 + LocalPublicIPs 类型/空结果 + lookup/family/policy/apply/rollback；不宣称真实公网解析。 |
 
-> 本轮矩阵统计（`recompute_stats.py`）：total 183；FULL_EQUIVALENT 167 / FULL_BETTER 13 / PARTIAL 3（R07 待 RC 实测、N11/R11 维持不做待用户拍板）/ MISSING 0 / UNVERIFIED 0；p0Open 0、p1Open 0、p2Open 0、p3Open 2；`MATCHES`。
-> 未关闭项：PR #237 最终 CI/合并、RC 预发布流水线实测（含生产签名 fail-closed）、临时资源清理、用户对正式版与 N11/R11 拍板。（#226/#228/#229/#230/#231/#232/#233/#234/#235/#236 已全部正常 squash 合入 main。）
+> 本轮矩阵统计（`recompute_stats.py`）：total 183；FULL_EQUIVALENT 167 / FULL_BETTER 13 / PARTIAL 3（R07 RC 预发布已实测成功但 stable 边界按用户决策未执行；N11/R11 维持不做待用户拍板）/ MISSING 0 / UNVERIFIED 0；p0Open 0、p1Open 0、p2Open 0、p3Open 2；`MATCHES`。
+> 未关闭项：用户对正式版（stable 当前 NO-GO）与 N11/R11 是否维持不做拍板。（#226/#228/#229/#230/#231/#232/#233/#234/#235/#236/#237/#238/#239/#240 均已正常 squash 合入 main；RC 预发布 `go-v0.3.0-rc.1` 已通过真实 run 50865502795 发布。）
+
+## 2026-12-21 RC 预发布与最终收尾证据
+
+| 文件 | 类型 | 环境标注 | 关键字段/说明 |
+|---|---|---|---|
+| `round-20261221-rc-release.txt` | 真实 CI 发布审计 | **真实 GitHub Actions ubuntu-24.04 + 真实生产签名 secret（值不记录）+ 真实公开预发布 Release** | run `50865502795`（main `82ecb1ac7`）success；F01–F28 全 PASS；生产 Ed25519 签名/验签 PASS；`SHA256SUMS` 4/4 OK；`go-v0.3.0-rc.1` `prerelease=true`；API 稳定 bridge 清单未覆盖；无 Go 正式 tag/Release；Bash v3.3.7 默认入口未改。历史失败 run 如实记录。 |
+| `round-20261221-cleanup.txt` | 清理证据 | 本地工作副本 + GitHub 远端 | 远端仅 `main` + `audit/pre-release-20261220`；本地仅 `main`；旧 worktree/分支/131 条 stale PR refs 删除；临时日志/下载资产/容器网络/测试密钥已清理；工作树干净；仅 `go-v0.3.0-rc.1` 标签。 |
+| `round-20261221-checksums-verify.txt` | 证据完整性校验 | 最终证据集 | `sha256sum -c CHECKSUMS.sha256` rc0，58 个证据文件全部 OK；不含宿主绝对路径。 |

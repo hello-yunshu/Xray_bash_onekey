@@ -1,0 +1,59 @@
+# 2026-12-21 RC 预发布全链路实测证据（真实 GitHub Actions + 真实生产签名）
+
+环境标注：**真实 GitHub Actions ubuntu-24.04 runner / 真实公开 GitHub Release / 真实生产签名 secret（密钥值不记录、不入库）**；Phase 04 gate 内的 fixture 为既有隔离根/容器化测试，真实资产版本与校验值见下。
+
+## 1. 触发与结果
+
+- 触发命令：`gh workflow run publish-go-bridge.yml --ref main -f version=0.3.0-rc.1 -f channel=rc`
+- Workflow run：`50865502795`，URL `https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50865502795`
+- 运行提交：`82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7`（main，PR #240 合并后）
+- 结果：`completed success`，job `publish` 17/17 步骤完成（步骤 13 `Publish per-arch manifests to the API repository` 按 rc 条件跳过）。
+- 步骤结论：
+  1. Validate version input: success
+  2. checkout current / legacy: success
+  3. setup-go 1.27.4（vendored `GOFLAGS=-mod=vendor`）: success
+  4. Install real gate dependencies: success
+  5. Phase 04 release gate: success
+  6. Build pinned binaries and per-arch bridge manifests: success
+  7. Sign the Go release manifest (fail closed): success
+  8. Verify the Go release manifest signature (fail closed): success
+  9. Create the immutable Go release: success
+  10. Publish per-arch manifests to the API repository: **skipped（rc 条件 `inputs.channel != 'rc'`）**
+
+## 2. Phase 04 release gate（真实 runner + root）
+
+- 依赖安装 step 安装真实 Ubuntu 24.04 包：`nginx`、`libnginx-mod-stream`、`qrencode`、`fail2ban`、`unzip`；停用系统 nginx 服务避免占用 80 端口。
+- 真实 Xray `v26.11.9` Linux-64：`Xray-linux-64.zip`，二进制 sha256 `e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`（安装到 `/opt/xray/xray`，透传 `IDLELEO_XRAY_BIN`）。
+- 真实 Loyalsoldier GeoData（`v2ray-rules-dat` latest，2026-12-21 下载并校验）：
+  - `geoip.dat` sha256 `ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef`（16,694,876 bytes）
+  - `geosite.dat` sha256 `31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602`（11,869,720 bytes）
+  - 安装到 `/opt/idleleo-geodata/{geoip.dat,geosite.dat}`，透传 `IDLELEO_GEO_DIR`。
+- Bash baseline 来自 legacy checkout 的只读副本 `/opt/parity-legacy`（`chmod -R a+rX`，脚本内容未修改，fixture 断言未修改）。
+- gate 以 root 运行但显式透传 `GITHUB_ACTIONS=true`、`GITHUB_SHA`、`GIT_CONFIG_COUNT=1/safe.directory=*`，保留 CI 身份校验；未删除/跳过任何 fixture 或断言。
+- 夹具汇总（log 实际输出）：`F01 PASS` 至 `F28 PASS` 全部 28 项通过；gate 输出：
+  `RELEASE FUNCTIONAL QUALIFICATION PASS — still requires independent VM/systemd, multi-distro and protected publishing gate`
+- 本轮修复提交：#238（sudo 透传 CI 身份）、#239（真实依赖安装 + rootless fixture 临时根可遍历）、#240（固定真实 GeoData + 可读 Bash baseline）。
+- 历史失败 run（均 fail-closed、未产生 tag/Release）：`50810587525`（非 root gate exit 2）、`50857362569`（CI 身份缺失 exit 3）、`50859688365`（14 个 fixture 失败）、`50863519643`（仅 F15/F21 失败）。不将历史失败写成通过。
+
+## 3. 生产签名与 SHA 校验
+
+- Sign 步骤产物检查：`manifest signature: present`。
+- Verify 步骤（fail-closed 校验 secret 与 `internal/release/signature.go` 内嵌公钥匹配）：`preflight: manifest carries a valid ed25519 signature`（exit 0）。
+- 发布后独立下载校验（下载目录为临时目录，用后已删除）：
+  - `manifest.json` 字段：`version=0.3.0-rc.1`、`sourceCommit=82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7`、`goVersion=go1.27.4`、`channel=go`、`signature=ed25519:…`。
+  - `shasum -a 256 -c SHA256SUMS`：4/4 OK（exit 0）：
+    - `idleleo-linux-amd64` `bfbe878ce2354e9340a081986fd134e582463fb81bf729f8311f1281b4c0367f`（16,289,952 bytes）
+    - `idleleo-linux-arm64` `2ee93408e8d52c76bf45fe81f76ccc8a6d67ddc41d3c33bbb3c31446addb4a2a`（14,876,832 bytes）
+    - `idleleo-recover-linux-amd64` `34579bc7e6b2561da59962352f82afdcde1f0c3f62980e96b1d4a4b5adfaf8b2`（6,066,336 bytes）
+    - `idleleo-recover-linux-arm64` `851446e33321f645195051acb2ff9fa991955a99521acb4869a1caeddb9d5083`（5,701,792 bytes）
+  - OpenSSL 3.5.10 本地重跑 `scripts/preflight_manifest_signature.sh manifest.json internal/release/signature.go`：`preflight: manifest carries a valid ed25519 signature`（exit 0）。
+  - 下载的 `idleleo-linux-amd64` 在 Linux 容器冒烟：`idleleo 0.3.0-rc.1（Go）`，`--version` rc=0、`--help` rc=0。
+  - `bridge-asset-linux-amd64.json` / `bridge-asset-linux-arm64.json` 的 `version=0.3.0-rc.1`、`sourceCommit=82ecb1ac…`、URL 指向 `go-v0.3.0-rc.1` 资产，SHA/size 与 `SHA256SUMS` 一致。
+
+## 4. 预发布 Release 与边界确认
+
+- Release：`go-v0.3.0-rc.1`，名称 `Go manager v0.3.0-rc.1 (rc)`，**`isPrerelease=true`、`isDraft=false`**，target `82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7`，发布时间 `2026-12-21T18:10:52Z`，URL `https://github.com/hello-yunshu/Xray_bash_onekey/releases/tag/go-v0.3.0-rc.1`；8 个资产齐全。
+- Go tag 列表（`git ls-remote --tags origin 'refs/tags/go-*'`）：仅 `refs/tags/go-v0.3.0-rc.1`；**未创建任何 Go 正式 tag / 正式 Release**。
+- API 仓库稳定 bridge 清单：步骤 13 在 rc 渠道被条件跳过；`hello-yunshu/Xray_bash_onekey_api` main 仍为 `494c26e7678d34746d5a5587026c801f6df1ab84`（2026-12-21T08:00:27Z，`Merge pull request #46 … shell-3.3.7…`），未被 rc 覆盖。
+- 默认入口：Bash `v3.3.7` 仍为默认入口（仓库 Bash 版本/tag `v3.3.7` 未变更）。
+- 未关闭项：**stable 正式版仍为 NO-GO**，是否批准正式版由用户拍板；N11/R11 是否维持“不做”由用户拍板；RC 成功不等同于宣布 GO。
