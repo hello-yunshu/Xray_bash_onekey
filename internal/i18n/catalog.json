@@ -23423,6 +23423,146 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "33588150bb0879cd29f90c590cbcfd76d3acc7da60e6fd8b834b53e6469390da"
+    },
+    "menu.action.trafficIftop": {
+      "source": "Live port traffic (iftop)",
+      "context": "Diagnostics menu: live per-port traffic using iftop",
+      "translations": {
+        "en": "Live port traffic (iftop)",
+        "zh": "实时端口流量 (iftop)",
+        "fr": "Trafic en direct par port (iftop)",
+        "fa": "ترافیک زنده پورت (iftop)",
+        "ru": "Трафик по портам в реальном времени (iftop)",
+        "ko": "실시간 포트 트래픽 (iftop)"
+      },
+      "sourceHash": "83c3efb0b9fef49bc3f4a1585c6fadb8a158f773e41380d2e7fb7082899ad899",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.iftop.port": {
+      "source": "Port (1-65535):",
+      "context": "iftop menu prompt: TCP port to filter",
+      "translations": {
+        "en": "Port (1-65535):",
+        "zh": "端口 (1-65535)：",
+        "fr": "Port (1-65535) :",
+        "fa": "پورت (1-65535):",
+        "ru": "Порт (1-65535):",
+        "ko": "포트 (1-65535):"
+      },
+      "sourceHash": "615c5d6a5a112d41eb4bc89b17d04979cfbb4e0c32300cc5a496460f33b5930c",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.iftop.interface": {
+      "source": "Interface (optional):",
+      "context": "iftop menu prompt: optional network interface",
+      "translations": {
+        "en": "Interface (optional):",
+        "zh": "网卡（可选）：",
+        "fr": "Interface (facultatif) :",
+        "fa": "رابط (اختیاری):",
+        "ru": "Интерфейс (необязательно):",
+        "ko": "인터페이스 (선택):"
+      },
+      "sourceHash": "e05b6b7b52125abebe9b68afa063a4d290fae38d7ced970ef9b74e35a4b46f2c",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.iftop.duration": {
+      "source": "Duration seconds (1-3600):",
+      "context": "iftop menu prompt: capture duration seconds",
+      "translations": {
+        "en": "Duration seconds (1-3600):",
+        "zh": "时长秒数 (1-3600)：",
+        "fr": "Durée en secondes (1-3600) :",
+        "fa": "مدت زمان به ثانیه (1-3600):",
+        "ru": "Длительность, сек (1-3600):",
+        "ko": "시간(초, 1-3600):"
+      },
+      "sourceHash": "844b51817ea379c2141d415c310b3da8cec5ce152ed1fb00a1d641fc954d12a3",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.modules.action": {
+      "source": "Modules (list/toggle)",
+      "context": "fail2ban status options: list and enable/disable modules",
+      "translations": {
+        "en": "Modules (list/toggle)",
+        "zh": "模块（列表/启停）",
+        "fr": "Modules (liste/activer)",
+        "fa": "ماژول‌ها (فهرست/فعال‌سازی)",
+        "ru": "Модули (список/вкл-выкл)",
+        "ko": "모듈 (목록/전환)"
+      },
+      "sourceHash": "85717b95a69d51f0fdfe96d663d5d5c60d3bc16706b31c7cb5fdaabff6b8e677",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.rules.action": {
+      "source": "Add custom rule",
+      "context": "fail2ban status options: add a custom rule",
+      "translations": {
+        "en": "Add custom rule",
+        "zh": "添加自定义规则",
+        "fr": "Ajouter une règle personnalisée",
+        "fa": "افزودن قانون سفارشی",
+        "ru": "Добавить пользовательское правило",
+        "ko": "사용자 지정 규칙 추가"
+      },
+      "sourceHash": "560cf28c1a02c2ec5504a864596e330e03555bb3dbe94c418cda5f74ae8af12a",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.module.name": {
+      "source": "Module name:",
+      "context": "fail2ban menu prompt: module name",
+      "translations": {
+        "en": "Module name:",
+        "zh": "模块名称：",
+        "fr": "Nom du module :",
+        "fa": "نام ماژول:",
+        "ru": "Имя модуля:",
+        "ko": "모듈 이름:"
+      },
+      "sourceHash": "a63d992f446f617ea73bb09c775ae6a70af07ae01f750d1627530e9bd5e0603e",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.rule.name": {
+      "source": "Rule name:",
+      "context": "fail2ban menu prompt: custom rule name",
+      "translations": {
+        "en": "Rule name:",
+        "zh": "规则名称：",
+        "fr": "Nom de la règle :",
+        "fa": "نام قانون:",
+        "ru": "Имя правила:",
+        "ko": "규칙 이름:"
+      },
+      "sourceHash": "0cf9c23639a7b863c25ac4872eb69e614bb9e4751fc4b7d1ce5042dcb196ccf9",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.rule.filter": {
+      "source": "Filter name:",
+      "context": "fail2ban menu prompt: filter name",
+      "translations": {
+        "en": "Filter name:",
+        "zh": "过滤器名称：",
+        "fr": "Nom du filtre :",
+        "fa": "نام فیلتر:",
+        "ru": "Имя фильтра:",
+        "ko": "필터 이름:"
+      },
+      "sourceHash": "1884b6bd5a13dee644ed6a0097c186dc73097ab136a14ea23165a8f7d91efca6",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.rule.logpath": {
+      "source": "Log path:",
+      "context": "fail2ban menu prompt: log path",
+      "translations": {
+        "en": "Log path:",
+        "zh": "日志路径：",
+        "fr": "Chemin du journal :",
+        "fa": "مسیر گزارش:",
+        "ru": "Путь к журналу:",
+        "ko": "로그 경로:"
+      },
+      "sourceHash": "049d22b511b98176e9ce5bdc0da511a89d13d5407f69b67efbe40091344ed4d0",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

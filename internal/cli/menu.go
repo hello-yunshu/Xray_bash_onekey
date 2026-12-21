@@ -104,6 +104,7 @@ var menuActions = map[string][]menuChoice{
 		{ID: "service-reload", key: "menu.action.serviceReload", cmd: "service reload", mode: "service-reload"},
 		{ID: "service-logs", key: "menu.action.serviceLogs", cmd: "service logs", mode: "service-logs"},
 		{ID: "logs-rotate", key: "menu.action.logsRotate", cmd: "xray logs rotate", mode: "logs-rotate"},
+		{ID: "traffic-iftop", key: "menu.action.trafficIftop", cmd: "xray traffic", mode: "traffic-iftop"},
 	},
 	"6": {
 		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},
@@ -586,6 +587,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "traffic-sample" {
 			menuTrafficSample(ctx, scanner, opts, displayCfg, rest)
+			continue
+		}
+		if selected.mode == "traffic-iftop" {
+			menuTrafficIftop(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
