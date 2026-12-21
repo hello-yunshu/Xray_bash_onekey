@@ -21,5 +21,10 @@
 - gofmt -l 无输出；i18n 源扫描通过（163 sources）。
 - 生成/share/apply + TLS 主入站追加的完整仿真审计待补，不计为已闭环。
 
+[PR #229 feat(tls): custom nginx redirect port]
+- TLS 模式新增 --redirect-port（默认 80），01-xray-80.conf 生成自定义 listen，校验 1..65535 及与 PublicPort 冲突；InstallSnapshot 落盘 redirectPort。
+- 本机命令：go test ./internal/xraycfg -run TestTLSRedirectPort -count=1 → ok（exit 0）；go test ./internal/cli -run 'TestEdit|TestConfigEdit' → ok；i18n 源扫描通过。
+- 虚拟 nginx reload/回滚验证待补，保持 PARTIAL。
+
 [结论]
 - 本记录只证明上述代码与单元回归在隔离根通过；T02 全闭环、真实 GeoData/nginx 虚拟容器、Rill 1.10.0 卸载、W01 签名通道、RC 0.3.0-rc.1 均未在本轮完成，保持未关闭。
