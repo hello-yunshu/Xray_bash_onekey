@@ -423,7 +423,6 @@ func TestMenuLocalConfigActionsAreDisabledWithoutLocalXray(t *testing.T) {
 		root func(*testing.T) string
 	}{
 		{name: "not installed", root: func(*testing.T) string { return t.TempDir() }},
-		{name: "relay", root: menuDailyRelayFixture},
 	} {
 		for _, actionIndex := range []int{1, 3} { // show and config inspect
 			t.Run(fmt.Sprintf("%s/action-%d", tc.name, actionIndex), func(t *testing.T) {
@@ -447,6 +446,57 @@ func TestMenuLocalConfigActionsAreDisabledWithoutLocalXray(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries(t *testing.T) {
+	root := menuDailyRelayFixture(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("relay menu exit=%d stderr=%q", code, errOut.String())
+	}
+	text := out.String()
+	if !strings.Contains(text, i18n.T("en", "menu.home.relayLocalNA")) {
+		t.Errorf("relay home lacks the one explicit local-user applicability note: %q", text)
+	}
+	for _, want := range []string{
+		"1  " + i18n.T("en", "menu.relay.menu.info"),
+		"2  " + i18n.T("en", "menu.action.relayEdit"),
+		"3  " + i18n.T("en", "menu.action.services"),
+		"4  " + i18n.T("en", "menu.action.updates"),
+		"5  " + i18n.T("en", "menu.relay.menu.test"),
+		"6  " + i18n.T("en", "menu.action.serviceLogs"),
+		"7  " + i18n.T("en", "menu.action.language"),
+		"8  " + i18n.T("en", "menu.action.uninstall"),
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("relay compact menu is missing %q: %q", want, text)
+		}
+	}
+	if strings.Contains(text, i18n.T("en", "menu.category.2")) || strings.Contains(text, i18n.T("en", "menu.category.1")) {
+		t.Errorf("relay home still shows general category IA: %q", text)
+	}
+	if !strings.Contains(text, Version) {
+		t.Errorf("relay home version should be inline with its title: %q", text)
+	}
+	if !strings.Contains(text, i18n.T("en", "menu.relay.menu.info")) {
+		t.Errorf("relay info entry did not render: %q", text)
+	}
+	// A numeric choice that belongs to the general seven-category menu (for
+	// example 9) must be rejected instead of running local-node actions.
+	out.Reset()
+	errOut.Reset()
+	code = Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("9\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("relay invalid choice exit=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Errorf("relay menu accepted a non-relay numeric action: stderr=%q", errOut.String())
 	}
 }
 
@@ -3167,34 +3217,6 @@ func TestUninstalledHomeRejectsInstalledOnlyNumericCategories(t *testing.T) {
 	}
 	if !strings.Contains(errOut.String(), i18n.T("en", "menu.notApplicable")) {
 		t.Fatalf("numeric category rejection should explain non-applicability: %q", errOut.String())
-	}
-}
-
-func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
-	var out, errOut bytes.Buffer
-	code := Run(context.Background(), []string{"--root", menuDailyRelayFixture(t), "--lang", "en"}, Options{
-		In: strings.NewReader("2\n0\n"), Out: &out, Err: &errOut, TTY: true,
-	})
-	if code != 0 {
-		t.Fatalf("relay menu exit=%d stderr=%q", code, errOut.String())
-	}
-	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayLocalNA")) {
-		t.Errorf("relay home lacks the one explicit local-user applicability note: %q", out.String())
-	}
-	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+")") || strings.Contains(out.String(), "[x]") {
-		t.Errorf("relay home must retain the visibly disabled Users category: %q", out.String())
-	}
-	if !strings.Contains(out.String(), Version) {
-		t.Errorf("relay home version should be inline with its title: %q", out.String())
-	}
-	if !strings.Contains(out.String(), "D  "+i18n.T("en", "menu.port.result.runDiagnostics")) {
-		t.Errorf("relay home must expose the available diagnostics next step: %q", out.String())
-	}
-	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayLocalNA")) {
-		t.Errorf("relay home must state that local Xray and users are not applicable: %q", out.String())
-	}
-	if !strings.Contains(menuComparableText(errOut.String()), menuComparableText(i18n.T("en", "menu.notApplicable"))) {
-		t.Errorf("relay user-management route was not blocked: stderr=%q", errOut.String())
 	}
 }
 

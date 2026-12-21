@@ -14,6 +14,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
@@ -33,15 +34,29 @@ type menuInstallChoice struct {
 	// camouflage marks Reality: the value is the SNI the node imitates, not a
 	// domain the operator owns, so it gets a safe default and different copy.
 	camouflage bool
+	// only marks the transport ONLY topology (mode none, loopback default).
+	only bool
+	// listen is the optional explicit listen address for ONLY installs.
+	listen string
+	// autoCert selects native ACME issuance for TLS installs.
+	autoCert bool
+	// role is the reality-balance role (primary or secondary).
+	role string
 }
 
 var (
 	menuInstallReality = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
 	menuInstallTLSX    = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
 	menuInstallBalance = menuInstallChoice{
-		mode: "reality-balance", transport: "raw",
+		mode: "reality-balance", transport: "raw", role: "primary",
 		label:         "menu.install.type.realityBalancePrimary",
 		breadcrumbKey: "menu.install.balance.task",
+		camouflage:    true,
+	}
+	menuInstallBalanceSecondary = menuInstallChoice{
+		mode: "reality-balance", transport: "raw", role: "secondary",
+		label:         "menu.install.type.realityBalanceSecondary",
+		breadcrumbKey: "menu.install.balance.secondaryTask",
 		camouflage:    true,
 	}
 	menuInstallDispatch         = menuDispatchJSONErr
@@ -336,8 +351,22 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 			return
 		}
 	}
+	if choice.only {
+		listen, ok := menuInstallReadListen(ctx, scanner, opts, cfg)
+		if !ok {
+			return
+		}
+		choice.listen = listen
+	}
+	certPath, keyPath := "", ""
+	if choice.needs {
+		certPath, keyPath, ok = menuInstallChooseCertificate(ctx, scanner, opts, cfg, domain)
+		if !ok {
+			return
+		}
+	}
 	backend := ""
-	if choice.mode == "reality-balance" {
+	if choice.mode == "reality-balance" && choice.role != "secondary" {
 		backend, ok = menuInstallReadOptionalBackend(ctx, scanner, opts, cfg, choice.breadcrumbKey)
 		if !ok {
 			return
@@ -376,9 +405,22 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	if domain != "" {
 		args = append(args, "--domain", domain)
 	}
+	if choice.only && choice.listen != "" {
+		args = append(args, "--listen", choice.listen)
+		if strings.TrimSpace(choice.listen) != "127.0.0.1" && strings.TrimSpace(choice.listen) != "::1" {
+			args = append(args, "--allow-non-loopback")
+		}
+	}
+	if certPath != "" {
+		args = append(args, "--cert", certPath, "--cert-key", keyPath)
+	}
 	if choice.mode == "reality-balance" {
-		args = append(args, "--role", "primary")
-		if backend != "" {
+		role := choice.role
+		if role == "" {
+			role = "primary"
+		}
+		args = append(args, "--role", role)
+		if role != "secondary" && backend != "" {
 			args = append(args, "--backend", backend)
 		}
 	}
@@ -477,27 +519,233 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	choices := map[string]string{
 		"1": menuInstallReality.label,
 		"2": menuInstallTLSX.label,
-		"3": menuInstallBalance.label,
+		"3": "menu.install.type.relay",
+		"4": menuInstallBalance.label,
 	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.install.type.heading"),
 		i18n.T(cfg.lang, "menu.install.type.prompt"), []menuRow{
-			{Text: "1  " + i18n.T(cfg.lang, menuInstallReality.label)},
-			{Text: "2  " + i18n.T(cfg.lang, menuInstallTLSX.label)},
-			{Text: "3  " + i18n.T(cfg.lang, "menu.install.type.realityBalancePrimary")},
+			{Text: "1  " + i18n.T(cfg.lang, menuInstallReality.label) + " · " + i18n.T(cfg.lang, "menu.install.type.realitySub")},
+			{Text: "2  " + i18n.T(cfg.lang, menuInstallTLSX.label) + " · " + i18n.T(cfg.lang, "menu.install.type.transportSub")},
+			{Text: "3  " + i18n.T(cfg.lang, "menu.install.type.relay")},
+			{Text: "4  " + i18n.T(cfg.lang, "menu.install.type.realityBalancePrimary")},
 		})
 	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.type.prompt"), choices)
 	if !ok {
 		return menuInstallChoice{}, false
 	}
-	if value == menuInstallTLSX.label {
-		return menuInstallTLSX, true
+	switch value {
+	case menuInstallTLSX.label:
+		return menuInstallChooseTransportDeployment(ctx, scanner, opts, cfg)
+	case menuInstallBalance.label:
+		return menuInstallBalance, true
+	case "menu.install.type.relay":
+		menuInstallRelay(ctx, scanner, opts, cfg)
+		return menuInstallChoice{}, false
+	default:
+		return menuInstallChooseReality(ctx, scanner, opts, cfg)
 	}
-	if value == menuInstallBalance.label {
+}
+
+func menuInstallChooseReality(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (menuInstallChoice, bool) {
+	// Bash menu_install_reality: five deployment schemes (M04).
+	keys := []string{
+		"menu.install.reality.nginx",
+		"menu.install.reality.standard",
+		"menu.install.reality.transport",
+		"menu.install.reality.transportNginx",
+		"menu.install.type.realityBalancePrimary",
+		"menu.install.type.realityBalanceSecondary",
+	}
+	choices := map[string]string{}
+	rows := make([]menuRow, 0, len(keys))
+	for i, key := range keys {
+		idx := strconv.Itoa(i + 1)
+		choices[idx] = key
+		rows = append(rows, menuRow{Text: idx + "  " + i18n.T(cfg.lang, key)})
+	}
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.install.reality.heading"),
+		i18n.T(cfg.lang, "menu.install.type.prompt"), rows)
+	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.type.prompt"), choices)
+	if !ok {
+		return menuInstallChoice{}, false
+	}
+	switch value {
+	case "menu.install.reality.nginx":
+		return menuInstallChoice{mode: "reality-nginx", transport: "raw", label: value, camouflage: true}, true
+	case "menu.install.reality.standard":
+		return menuInstallChoice{mode: "reality", transport: "raw", label: value, camouflage: true}, true
+	case "menu.install.reality.transport":
+		transport, ok := menuInstallChooseProtocol(ctx, scanner, opts, cfg)
+		if !ok {
+			return menuInstallChoice{}, false
+		}
+		return menuInstallChoice{mode: "reality", transport: transport, label: value, camouflage: true}, true
+	case "menu.install.reality.transportNginx":
+		transport, ok := menuInstallChooseProtocol(ctx, scanner, opts, cfg)
+		if !ok {
+			return menuInstallChoice{}, false
+		}
+		return menuInstallChoice{mode: "reality-nginx", transport: transport, label: value, camouflage: true}, true
+	case "menu.install.type.realityBalanceSecondary":
+		return menuInstallBalanceSecondary, true
+	default:
 		return menuInstallBalance, true
 	}
-	return menuInstallReality, true
+}
+
+func menuInstallChooseTransportDeployment(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (menuInstallChoice, bool) {
+	choices := map[string]string{"1": "menu.install.transport.tls", "2": "menu.install.transport.only"}
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.install.transport.heading"),
+		i18n.T(cfg.lang, "menu.install.type.prompt"), []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.install.transport.tls")},
+			{Text: "2  " + i18n.T(cfg.lang, "menu.install.transport.only")},
+		})
+	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.type.prompt"), choices)
+	if !ok {
+		return menuInstallChoice{}, false
+	}
+	if value == "menu.install.transport.only" {
+		rows := menuRillConfirmRows(cfg.lang, "menu.install.only.warning")
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true})
+		if !menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
+			Title:   i18n.T(cfg.lang, "menu.install.transport.heading"),
+			Summary: rows,
+			Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
+		}) {
+			return menuInstallChoice{}, false
+		}
+		transport, ok := menuInstallChooseProtocol(ctx, scanner, opts, cfg)
+		if !ok {
+			return menuInstallChoice{}, false
+		}
+		return menuInstallChoice{mode: "none", transport: transport, label: "menu.install.transport.only", only: true}, true
+	}
+	transport, ok := menuInstallChooseProtocol(ctx, scanner, opts, cfg)
+	if !ok {
+		return menuInstallChoice{}, false
+	}
+	return menuInstallChoice{mode: "tls", transport: transport, label: "menu.install.type.tls", needs: true, autoCert: true}, true
+}
+
+// menuInstallChooseProtocol implements the Bash fourth-level 5 transports (M07).
+func menuInstallChooseProtocol(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	transports := map[string]string{"1": "ws", "2": "grpc", "3": "xhttp", "4": "ws+xhttp", "5": "ws+grpc+xhttp"}
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.install.protocol.heading"),
+		i18n.T(cfg.lang, "menu.install.protocol.prompt"), []menuRow{
+			{Text: "1  ws"},
+			{Text: "2  gRPC"},
+			{Text: "3  xHTTP"},
+			{Text: "4  ws+xHTTP"},
+			{Text: "5  ws+gRPC+xHTTP"},
+		})
+	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.protocol.prompt"), transports)
+	if !ok {
+		return "", false
+	}
+	return value, true
+}
+
+func menuInstallReadListen(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	return menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+		"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.listen.breadcrumb"),
+		"menu.install.listenPrompt", "127.0.0.1", func(value string) string {
+			value = strings.TrimSpace(value)
+			if net.ParseIP(value) == nil {
+				return i18n.T(cfg.lang, "menu.install.invalidListen")
+			}
+			return ""
+		})
+}
+
+// menuInstallChooseCertificate lets TLS installs either issue a native ACME
+// certificate (Bash first-install behaviour) or point at an existing pair.
+func menuInstallChooseCertificate(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, domain string) (string, string, bool) {
+	choices := map[string]string{"1": "menu.install.cert.auto", "2": "menu.install.cert.existing", "3": "menu.install.cert.defer"}
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.install.cert.heading"),
+		i18n.T(cfg.lang, "menu.install.type.prompt"), []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.install.cert.auto")},
+			{Text: "2  " + i18n.T(cfg.lang, "menu.install.cert.existing")},
+			{Text: "3  " + i18n.T(cfg.lang, "menu.install.cert.defer")},
+		})
+	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.type.prompt"), choices)
+	if !ok {
+		return "", "", false
+	}
+	switch value {
+	case "menu.install.cert.auto":
+		args := []string{
+			"issue", "--domain", domain,
+			"--webroot", "/var/www/html",
+			"--cert-out", "/etc/idleleo/cert/xray.crt",
+			"--key-out", "/etc/idleleo/cert/xray.key",
+			"--production", "--standalone", "--json",
+		}
+		code, raw, errRaw := menuInstallDispatch(ctx, opts, cfg, "xray", append([]string{"cert"}, args...))
+		if code != 0 {
+			menuInstallRenderFailure(ctx, scanner, opts, cfg, "menu.install.title.proxy", code,
+				errors.New(menuInstallReportError(raw, errRaw)))
+			return "", "", false
+		}
+		// A certificate issued by this flow must have a renewal scheduler that
+		// fires within 30 days (Bash assert_cert_renewal_scheduler).
+		schedArgs := []string{"cert", "auto-update", "--domain", domain,
+			"--webroot", "/var/www/html",
+			"--cert-out", "/etc/idleleo/cert/xray.crt",
+			"--key-out", "/etc/idleleo/cert/xray.key", "--json"}
+		schedCode, schedRaw, schedErr := menuInstallDispatch(ctx, opts, cfg, "xray", schedArgs)
+		if schedCode != 0 {
+			menuInstallRenderFailure(ctx, scanner, opts, cfg, "menu.install.title.proxy", schedCode,
+				errors.New(menuInstallReportError(schedRaw, schedErr)))
+			return "", "", false
+		}
+		if cfg.root == "/" {
+			if assertRep, assertErr := schedule.AssertCertRenewalScheduler(cfg.root); assertErr != nil {
+				menuInstallRenderFailure(ctx, scanner, opts, cfg, "menu.install.title.proxy", 1, assertErr)
+				return "", "", false
+			} else if len(assertRep.Warnings) > 0 {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.cert.scheduleWarning"))
+			}
+		}
+		return "/etc/idleleo/cert/xray.crt", "/etc/idleleo/cert/xray.key", true
+	case "menu.install.cert.existing":
+		certPath, ok := menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+			"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.cert.existing"),
+			"menu.install.certPathPrompt", "", func(value string) string {
+				value = strings.TrimSpace(value)
+				if !strings.HasPrefix(value, "/") {
+					return i18n.T(cfg.lang, "menu.install.invalidCertPath")
+				}
+				return ""
+			})
+		if !ok {
+			return "", "", false
+		}
+		keyPath, ok := menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+			"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.cert.existing"),
+			"menu.install.keyPathPrompt", "", func(value string) string {
+				value = strings.TrimSpace(value)
+				if !strings.HasPrefix(value, "/") {
+					return i18n.T(cfg.lang, "menu.install.invalidCertPath")
+				}
+				return ""
+			})
+		if !ok {
+			return "", "", false
+		}
+		return strings.TrimSpace(certPath), strings.TrimSpace(keyPath), true
+	default:
+		return "", "", true
+	}
 }
 
 func menuInstallReadPort(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (int, bool) {

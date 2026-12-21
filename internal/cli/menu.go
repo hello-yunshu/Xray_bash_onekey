@@ -11,6 +11,7 @@ import (
 	"io"
 	"net"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -250,6 +251,37 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 						fmt.Fprintln(opts.Out)
 					}
 					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					continue
+				default:
+					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.invalid"))
+					continue
+				}
+			}
+			if menuRoleIsRelay(data) {
+				switch strings.ToLower(choice) {
+				case "1":
+					menuRelayInfoTask(ctx, scanner, opts, displayCfg, data)
+					continue
+				case "2":
+					menuRelayEditTask(ctx, scanner, opts, displayCfg, data)
+					continue
+				case "3":
+					menuServiceStatusPage(ctx, scanner, opts, displayCfg)
+					continue
+				case "4":
+					menuUpdateCheck(ctx, scanner, opts, displayCfg)
+					continue
+				case "5", "d":
+					menuDoctorTask(ctx, scanner, opts, displayCfg)
+					continue
+				case "6":
+					menuServiceLogsTask(ctx, scanner, opts, displayCfg)
+					continue
+				case "7", "l":
+					cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
+					continue
+				case "8":
+					menuUninstallTask(ctx, scanner, opts, displayCfg)
 					continue
 				default:
 					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.invalid"))
@@ -1553,6 +1585,7 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 			}
 		}
 		summaryRows = append(summaryRows, menuHomeConnectionFacts(cfg.lang, caps.Columns, wideFacts, data)...)
+		summaryRows = append(summaryRows, menuHomeStatusExtras(cfg, data)...)
 	}
 	// Keep health rows and connection facts in one aligned panel without
 	// applying a service's health color to an unrelated port or protocol.
@@ -1675,11 +1708,24 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 		card[i].Card = true
 	}
 	page.Summary = append(page.Summary, card...)
-	disabled := map[string]bool{"2": true}
-	page.Sections = append(page.Sections,
-		menuSection{SeparatorBefore: true, Rows: []menuRow{{Text: "D  " + i18n.T(cfg.lang, "menu.port.result.runDiagnostics"), Tone: menuToneAction}}},
-		menuSection{Rows: menuCategoryRows(cfg.lang, disabled)},
-	)
+	// Relay nodes get a compact main menu instead of the seven general
+	// categories: only operations that apply to an Nginx stream forwarder are
+	// listed, numbered the same way as the Bash relay menu.
+	keys := []string{
+		"menu.relay.menu.info",
+		"menu.action.relayEdit",
+		"menu.action.services",
+		"menu.action.updates",
+		"menu.relay.menu.test",
+		"menu.action.serviceLogs",
+		"menu.action.language",
+		"menu.action.uninstall",
+	}
+	actions := make([]menuRow, 0, len(keys))
+	for i, key := range keys {
+		actions = append(actions, menuRow{Text: fmt.Sprintf("%d  %s", i+1, i18n.T(cfg.lang, key)), Tone: menuToneAction})
+	}
+	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: actions})
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
 
@@ -1718,6 +1764,39 @@ func menuHomeConnectionFacts(lang string, columns int, wideFacts bool, data menu
 	case hasCert:
 		rows = append(rows, certRow)
 	}
+	return rows
+}
+
+// menuHomeStatusExtras summarizes Rill health, RillML presence and whether the
+// local public port accepts a TCP connection. The probe is bounded and local;
+// an unknown port is reported as unverified rather than healthy.
+func menuHomeStatusExtras(cfg config, data menuDailyData) []menuRow {
+	rows := make([]menuRow, 0, 3)
+	rillKey, rillTone := "menu.home.rillMissing", menuToneMuted
+	if info := menuRillStatus(cfg.root); info.Installed {
+		if info.Status == "active" {
+			rillKey, rillTone = "menu.home.rillHealthy", menuToneNormal
+		} else {
+			rillKey, rillTone = "menu.home.rillDegraded", menuToneWarning
+		}
+	}
+	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, rillKey), Tone: rillTone})
+	rillMLKey, rillMLTone := "menu.home.rillMLMissing", menuToneMuted
+	if info, err := os.Stat(filepath.Join(cfg.root, "var/lib/rill-xray-agent-rillml")); err == nil && info.IsDir() {
+		rillMLKey, rillMLTone = "menu.home.rillMLInstalled", menuToneNormal
+	}
+	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, rillMLKey), Tone: rillMLTone})
+	connKey, connTone := "menu.home.localConnUnverified", menuToneMuted
+	if data.PublicPort.State == menuDataKnown {
+		if port, err := strconv.Atoi(strings.TrimSpace(data.PublicPort.Value)); err == nil && port > 0 && port <= 65535 {
+			connKey, connTone = "menu.home.localConnDown", menuToneWarning
+			if conn, err := net.DialTimeout("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(port)), 250*time.Millisecond); err == nil {
+				_ = conn.Close()
+				connKey, connTone = "menu.home.localConnUp", menuToneNormal
+			}
+		}
+	}
+	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, connKey), Tone: connTone})
 	return rows
 }
 
