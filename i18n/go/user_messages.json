@@ -1,26 +1,5 @@
 {
-  "dynamicKeyAllowlist": [
-    {
-      "prefix": "menu.category.",
-      "reason": "Menu category labels are built from the page id (menu.category.1..6); the scanner sees only the prefix."
-    },
-    {
-      "prefix": "menu.upstream.",
-      "reason": "Upstream profile labels are built from the profile key returned by app state."
-    },
-    {
-      "prefix": "menu.policy.",
-      "reason": "Policy labels are built from the policy value entered by the operator."
-    },
-    {
-      "prefix": "menu.maintenance.cert.state.",
-      "reason": "Certificate state labels are selected from the validated status values missing/user-managed/due/not-due/unknown; all five suffixes exist in the catalog and are exercised by status rendering."
-    },
-    {
-      "prefix": "menu.doctor.area.",
-      "reason": "Doctor area labels are selected by the stable typed check ID. All 18 current IDs have explicit six-language catalog entries and menu_doctor_test.go verifies them; unknown future IDs fall back to the raw ID rather than a missing catalog key."
-    }
-  ],
+  "schemaVersion": 1,
   "locales": [
     "zh",
     "en",
@@ -28,6 +7,40 @@
     "fa",
     "ru",
     "ko"
+  ],
+  "sources": [
+    "internal/cli/backup.go",
+    "internal/cli/balance.go",
+    "internal/cli/bridge.go",
+    "internal/cli/cert.go",
+    "internal/cli/cli.go",
+    "internal/cli/componentupdate.go",
+    "internal/cli/container.go",
+    "internal/cli/doctor.go",
+    "internal/cli/fail2ban.go",
+    "internal/cli/flags.go",
+    "internal/cli/guard.go",
+    "internal/cli/language.go",
+    "internal/cli/menu.go",
+    "internal/cli/menu_daily_data.go",
+    "internal/cli/menu_install.go",
+    "internal/cli/menu_terminal.go",
+    "internal/cli/metadata.go",
+    "internal/cli/net.go",
+    "internal/cli/nginxtls.go",
+    "internal/cli/ops.go",
+    "internal/cli/repair.go",
+    "internal/cli/rill.go",
+    "internal/cli/schedule.go",
+    "internal/cli/service.go",
+    "internal/cli/speedtest.go",
+    "internal/cli/stats.go",
+    "internal/cli/tcp.go",
+    "internal/cli/update.go",
+    "internal/cli/xray.go",
+    "internal/cli/xrayblock.go",
+    "internal/cli/xrayedit.go",
+    "internal/cli/xraylogs.go"
   ],
   "rawOutputAllowlist": [
     {
@@ -9045,39 +9058,26 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
   ],
-  "schemaVersion": 1,
-  "sources": [
-    "internal/cli/backup.go",
-    "internal/cli/balance.go",
-    "internal/cli/bridge.go",
-    "internal/cli/cert.go",
-    "internal/cli/cli.go",
-    "internal/cli/componentupdate.go",
-    "internal/cli/container.go",
-    "internal/cli/doctor.go",
-    "internal/cli/fail2ban.go",
-    "internal/cli/flags.go",
-    "internal/cli/guard.go",
-    "internal/cli/language.go",
-    "internal/cli/menu.go",
-    "internal/cli/menu_daily_data.go",
-    "internal/cli/menu_install.go",
-    "internal/cli/menu_terminal.go",
-    "internal/cli/metadata.go",
-    "internal/cli/net.go",
-    "internal/cli/nginxtls.go",
-    "internal/cli/ops.go",
-    "internal/cli/repair.go",
-    "internal/cli/rill.go",
-    "internal/cli/schedule.go",
-    "internal/cli/service.go",
-    "internal/cli/speedtest.go",
-    "internal/cli/stats.go",
-    "internal/cli/tcp.go",
-    "internal/cli/update.go",
-    "internal/cli/xray.go",
-    "internal/cli/xrayblock.go",
-    "internal/cli/xrayedit.go",
-    "internal/cli/xraylogs.go"
+  "dynamicKeyAllowlist": [
+    {
+      "prefix": "menu.category.",
+      "reason": "Menu category labels are built from the page id (menu.category.1..6); the scanner sees only the prefix."
+    },
+    {
+      "prefix": "menu.upstream.",
+      "reason": "Upstream profile labels are built from the profile key returned by app state."
+    },
+    {
+      "prefix": "menu.policy.",
+      "reason": "Policy labels are built from the policy value entered by the operator."
+    },
+    {
+      "prefix": "menu.maintenance.cert.state.",
+      "reason": "Certificate state labels are selected from the validated status values missing/user-managed/due/not-due/unknown; all five suffixes exist in the catalog and are exercised by status rendering."
+    },
+    {
+      "prefix": "menu.doctor.area.",
+      "reason": "Doctor area labels are selected by the stable typed check ID. All 18 current IDs have explicit six-language catalog entries and menu_doctor_test.go verifies them; unknown future IDs fall back to the raw ID rather than a missing catalog key."
+    }
   ]
 }
