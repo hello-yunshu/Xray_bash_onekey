@@ -132,7 +132,7 @@ var commandFlags = map[string]flagSpec{
 	"xray cert clear":  specOf([]string{"expected-plan-sha256"}, "include-plan-sha256", "yes", "dry-run", "container"),
 	"xray cert status": specOf([]string{"cert", "key"}),
 	"xray config edit": specOf(
-		[]string{"path", "listen", "port", "public-port", "redirect-port", "transport", "ws-path", "xhttp-path",
+		[]string{"path", "listen", "port", "public-port", "redirect-port", "transport", "add-transport", "ws-path", "xhttp-path",
 			"grpc-service-name", "target", "server-names", "uuid", "uuid5", "ws-port", "grpc-port", "xhttp-port",
 			"domain", "cert", "cert-key", "relay-target", "relay-listen-port", "host",
 			"short-id", "short-id-remove", "fp", "spx", "confirm-reality-rotation"},
