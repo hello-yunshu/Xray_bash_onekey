@@ -46,11 +46,11 @@ DNS-01 当前内置 provider 为 `exec`（自定义钩子脚本，可对接任�
 
 - Go 自更新通道（`idleleo update status|check|apply|configure`）已实现，但**必须显式配置**
   manifest URL；未配置时每轮 job 记录 `degraded`，不会猜测地址。
-- Go RC `0.2.0-phase04` **未发布**：未打 tag、未发 Release、未上传 bridge 清单、未切换默认
-  安装渠道。Bash `v3.3.6` 仍是默认安装/更新渠道；`publish-shell-version.yml` 的 push 触发器
-  已在 main 恢复（#199 只改工作流文件，未触发 Release、未打新 tag）。
+- Go RC `0.2.0-phase04` **未发布**：已用生产私钥签名并合并 main（2026-12-21），但未打 Go tag、
+  未发 Release、未上传 bridge 清单、未切换默认安装渠道。Bash `v3.3.7` 已发布为默认
+  安装/更新渠道（2026-12-21）。
 - `publish-go-bridge.yml` 仍为 `workflow_dispatch`，且受 `check_release_gate.py` 约束；
-  正式发布前还需生产私钥签名与受保护 CI 结论。
+  生产私钥签名与受保护 CI 结论已完成，是否发布 Go 正式版仍由维护者决定。
 - 错误 SHA、截断下载、非 ELF、降级、磁盘满、健康检查失败都会保留旧二进制；恢复失败输出
   `RECOVERY_REQUIRED`（exit 10）。
 

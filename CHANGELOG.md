@@ -2,9 +2,10 @@
 
 ## 未发布 — Go 管理器 RC 第二轮收尾（2026-12-20）
 
-> 状态：**RC 候选，未合并 main、未打 tag、未发 Release、未用生产私钥签名、未切换默认安装渠道**。
+> 状态：**RC 候选，已合并 main（PR #201，2026-12-21）、已用生产私钥完成签名（2026-12-21）；
+> 未打 Go tag、未发 Go Release、未切换默认安装渠道**。
 > 产品提交 `1c05b26a831fc9781aadf2a791ef3b5522304c37`（分支 `work/go-hardening-parity-20261119`，
-> 草稿 PR #201）。Bash 冻结在 `v3.3.6`：`install.sh`、`scripts/` 与 `shell_version` 未改。
+> PR #201）。该轮记录时 Bash 基线为 `v3.3.6`；Bash `v3.3.7` 已于 2026-12-21 发布。
 > 制品 `dist/rc-1c05b26a8/`；证据 `tests/go-parity/evidence/rc-final-20261220/`。
 
 ### 新增（仅 Go 管理器）

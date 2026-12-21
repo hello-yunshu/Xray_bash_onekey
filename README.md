@@ -176,8 +176,8 @@ idleleo --update --yes --allow-major  # 跨发布序列，需显式解除限制
 - 新装、`-u`、全量重装、菜单、`auto_update` 与 cron 都不会探测、提示或下载任何 Go 相关资产，也不会向 bridge 清单发起请求。
 - 清单地址保持不存在时，迁移入口不会出现；普通用户看不到任何 Go 选项。
 - 唯一入口是显式的 `--internal-bridge-offer`，仅用于维护者验证，不面向普通用户。
-- Go RC 尚未用生产私钥签名、未打 tag、未发 Release；正式发布与默认渠道切换需另行人工确认。
-  在此之前请继续使用现有的 Bash 管理脚本（`v3.3.6`）。
+- Go RC 已用生产私钥完成签名（2026-12-21，指纹 `de1375e3…`）并合并 main（PR #201），但尚未打 tag、未发 Release；正式发布与默认渠道切换需另行人工确认。
+  在此之前请继续使用现有的 Bash 管理脚本（当前 `v3.3.7`）。
 - 验收状态与外部延期项见 `docs/release/RC_ACCEPTANCE.md`、`docs/release/GO_RELEASE_CANDIDATE.md`。
 
 ## 重配置
