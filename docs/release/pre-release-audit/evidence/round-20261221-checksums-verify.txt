@@ -16,4 +16,4 @@ scenario.txt: OK
 ux-full.json: OK
 ```
 
-结果：PASS（0 failed）；证据目录不含宿主 `/Users/...` 绝对路径。
+结果：PASS（0 failed）；证据目录不含宿主 `宿主用户目录` 绝对路径。
