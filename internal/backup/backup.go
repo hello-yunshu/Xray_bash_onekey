@@ -38,24 +38,71 @@ const (
 
 const SchemaVersion = 1
 
-// managedDirs are the only trees an archive may contain and a restore may
-// touch. Geodata is opt-in because it is large and reproducible.
+// managedDirs are the trees an archive may contain and a restore may touch.
+// Geodata is opt-in because it is large and reproducible. The external trees
+// mirror Bash backup_directories: Nginx, systemd units/drop-ins, root crontab,
+// legacy acme.sh state and helper scripts.
 var managedDirs = []string{
 	"etc/idleleo/conf",
 	"etc/idleleo/cert",
 	"etc/idleleo/v1",
 	"etc/idleleo/info",
 	"etc/idleleo/alerts",
+	"etc/idleleo/acme",
+	"etc/idleleo/schedule",
+	"etc/idleleo/scripts",
+	"usr/local/nginx",
+	"etc/systemd/system/xray.service.d",
+	"etc/systemd/system/fail2ban.service.d",
+	"etc/systemd/system/logrotate.service.d",
+	"root/.acme.sh",
+}
+
+// managedFiles are individual files (and the one managed symlink) included in
+// the backup scope.
+var managedFiles = []string{
+	"usr/local/bin/xray",
+	"opt/idleleo/bin/idleleo",
+	"etc/systemd/system/xray.service",
+	"etc/systemd/system/nginx.service",
+	"etc/systemd/system/idleleo-schedule.service",
+	"etc/systemd/system/idleleo-schedule.timer",
+	"etc/systemd/system/idleleo-alert.service",
+	"var/spool/cron/crontabs/root",
+	"var/spool/cron/root",
+	"usr/local/share/xray",
+}
+
+// managedSymlinks is the allowlist of paths whose symlink (not target) is
+// archived. Bash keeps /usr/local/share/xray as a link to the managed share
+// tree; restoring it must recreate the link rather than dereference it.
+var managedSymlinks = map[string]bool{
+	"usr/local/share/xray": true,
+}
+
+// pruneCandidates are script-owned files that a cross-mode restore removes
+// when the archive does not contain them (Bash restore_directories behaviour).
+var pruneCandidates = []string{
+	"etc/idleleo/conf/nginx/00-xray.conf",
+	"etc/idleleo/conf/nginx/01-xray-80.conf",
+	"etc/idleleo/conf/nginx/02-xray-server.conf",
+	"etc/idleleo/conf/nginx/03-isolate.conf",
+	"etc/idleleo/conf/nginx/03-decoy.conf",
+	"etc/idleleo/conf/nginx/relay-stream.conf",
+	"etc/idleleo/conf/xray/config.json",
+	"etc/idleleo/conf/xray/status_config.json",
 }
 
 const geodataDir = "etc/idleleo/share/xray"
 
-// Entry is one archived regular file.
+// Entry is one archived file or managed symlink.
 type Entry struct {
 	Path   string `json:"path"`
 	Mode   uint32 `json:"mode"`
 	Size   int64  `json:"size"`
 	SHA256 string `json:"sha256"`
+	Type   string `json:"type,omitempty"`
+	Link   string `json:"link,omitempty"`
 }
 
 // Manifest is stored inside the archive and is the verification anchor. The
@@ -103,8 +150,8 @@ type CreateOptions struct {
 }
 
 var restoreLimits = []string{
-	"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets",
-	"regular files only; symlinks, devices and path escapes are rejected",
+	"only manager-owned state, Nginx, xray binary, systemd units/drop-ins, root crontab and legacy acme.sh trees",
+	"regular files and the managed share symlink only; other symlinks, devices and path escapes are rejected",
 	"the whole archive must expand to at most 4 GiB",
 	"the staged xray config must pass the managed validator before any swap",
 }
@@ -162,9 +209,19 @@ func Create(ctx context.Context, root, archive string, opts CreateOptions) (Repo
 			}
 			return Report{}, err
 		}
-		if _, err := os.Lstat(dir); errors.Is(err, os.ErrNotExist) {
+		fi, lerr := os.Lstat(dir)
+		if errors.Is(lerr, os.ErrNotExist) {
 			skipped = append(skipped, rel+" (absent)")
 			continue
+		}
+		if lerr != nil {
+			return Report{}, lerr
+		}
+		if fi.Mode()&os.ModeSymlink != 0 {
+			return Report{}, fmt.Errorf("managed directory %s is a symlink", rel)
+		}
+		if !fi.IsDir() {
+			return Report{}, fmt.Errorf("managed tree %s is not a directory", rel)
 		}
 		err = filepath.WalkDir(dir, func(path string, d os.DirEntry, walkErr error) error {
 			if walkErr != nil {
@@ -200,12 +257,52 @@ func Create(ctx context.Context, root, archive string, opts CreateOptions) (Repo
 			return Report{}, err
 		}
 	}
+	for _, rel := range managedFiles {
+		full := filepath.Join(absRoot, filepath.FromSlash(rel))
+		fi, lerr := os.Lstat(full)
+		if errors.Is(lerr, os.ErrNotExist) {
+			skipped = append(skipped, rel+" (absent)")
+			continue
+		}
+		if lerr != nil {
+			return Report{}, lerr
+		}
+		if fi.Mode()&os.ModeSymlink != 0 {
+			if !managedSymlinks[rel] {
+				return Report{}, fmt.Errorf("managed file %s is an unexpected symlink", rel)
+			}
+			target, rerr := os.Readlink(full)
+			if rerr != nil {
+				return Report{}, rerr
+			}
+			if !safeSymlinkTarget(target) {
+				skipped = append(skipped, rel+" (symlink target outside managed trees)")
+				continue
+			}
+			entries = append(entries, Entry{Path: rel, Type: "symlink", Link: target, Mode: 0o777})
+			continue
+		}
+		if !fi.Mode().IsRegular() {
+			skipped = append(skipped, rel+" (not a regular file)")
+			continue
+		}
+		entries = append(entries, Entry{Path: rel, Mode: uint32(fi.Mode().Perm()), Size: fi.Size()})
+	}
 	sort.Slice(entries, func(i, j int) bool { return entries[i].Path < entries[j].Path })
 
 	gz := gzip.NewWriter(tmp)
 	tw := tar.NewWriter(gz)
 	now := opts.Now
 	for i := range entries {
+		if entries[i].Type == "symlink" {
+			sum := sha256.Sum256([]byte(entries[i].Link))
+			entries[i].Size = 0
+			entries[i].SHA256 = hex.EncodeToString(sum[:])
+			if err := writeTarSymlink(tw, entries[i].Path, entries[i].Link, now); err != nil {
+				return Report{}, err
+			}
+			continue
+		}
 		body, mode, err := readNoFollow(filepath.Join(absRoot, filepath.FromSlash(entries[i].Path)))
 		if err != nil {
 			return Report{}, err
@@ -227,7 +324,7 @@ func Create(ctx context.Context, root, archive string, opts CreateOptions) (Repo
 		IncludeGeo:       opts.IncludeGeodata,
 		SourceArch:       opts.SourceArch,
 		SourceVersion:    opts.SourceVersion,
-		ManagedResources: append(append([]string{}, managedDirs...), maybeGeo(opts.IncludeGeodata)...),
+		ManagedResources: append(append(append([]string{}, managedDirs...), managedFiles...), maybeGeo(opts.IncludeGeodata)...),
 		RestoreLimits:    restoreLimits,
 		Entries:          entries,
 		Skipped:          skipped,
@@ -294,6 +391,31 @@ func writeTar(tw *tar.Writer, name string, mode uint32, now time.Time, body []by
 	return err
 }
 
+func writeTarSymlink(tw *tar.Writer, name, target string, now time.Time) error {
+	hdr := &tar.Header{Name: name, Mode: 0o777, ModTime: now, Typeflag: tar.TypeSymlink, Linkname: target}
+	return tw.WriteHeader(hdr)
+}
+
+// safeSymlinkTarget allows only absolute targets inside the manager-owned
+// trees or relative targets without parent traversal.
+func safeSymlinkTarget(target string) bool {
+	if target == "" {
+		return false
+	}
+	if strings.HasPrefix(target, "/") {
+		clean := filepath.ToSlash(filepath.Clean(target))
+		for _, rel := range append(append([]string{}, managedDirs...), "etc/idleleo/share/xray", "usr/local/nginx", "usr/local/bin/xray") {
+			if clean == "/"+rel || strings.HasPrefix(clean, "/"+rel+"/") {
+				return true
+			}
+		}
+		// Bash may point the share link at the versioned install directory.
+		return strings.HasPrefix(clean, "/usr/local/share/xray")
+	}
+	clean := filepath.ToSlash(filepath.Clean(target))
+	return clean != ".." && !strings.HasPrefix(clean, "../") && !strings.HasPrefix(clean, "/")
+}
+
 func digestFile(path string) (string, int64, error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -344,8 +466,22 @@ func Verify(archive string) (Manifest, error) {
 		if !safeEntryName(hdr.Name) {
 			return Manifest{}, fmt.Errorf("archive entry escapes the managed tree: %q", hdr.Name)
 		}
-		if hdr.Typeflag != tar.TypeReg {
-			return Manifest{}, fmt.Errorf("archive entry is not a regular file: %q", hdr.Name)
+		if hdr.Typeflag != tar.TypeReg && hdr.Typeflag != tar.TypeSymlink {
+			return Manifest{}, fmt.Errorf("archive entry is not a regular file or managed symlink: %q", hdr.Name)
+		}
+		if hdr.Typeflag == tar.TypeSymlink {
+			if !managedSymlinks[hdr.Name] || !safeSymlinkTarget(hdr.Linkname) {
+				return Manifest{}, fmt.Errorf("archive contains a disallowed symlink: %q -> %q", hdr.Name, hdr.Linkname)
+			}
+			if hdr.Size != 0 {
+				return Manifest{}, fmt.Errorf("symlink entry has a body: %q", hdr.Name)
+			}
+			if _, dup := seen[hdr.Name]; dup {
+				return Manifest{}, fmt.Errorf("archive contains a duplicate entry: %s", hdr.Name)
+			}
+			sum := sha256.Sum256([]byte(hdr.Linkname))
+			seen[hdr.Name] = Entry{Path: hdr.Name, Mode: 0o777, Size: 0, SHA256: hex.EncodeToString(sum[:]), Type: "symlink", Link: hdr.Linkname}
+			continue
 		}
 		if hdr.Size < 0 || hdr.Size > maxManagedFileBytes {
 			return Manifest{}, fmt.Errorf("archive entry has an invalid size: %q", hdr.Name)
@@ -424,6 +560,12 @@ func Verify(archive string) (Manifest, error) {
 		if got.Mode != want.Mode&0o777 {
 			return Manifest{}, fmt.Errorf("archive mode does not match its manifest: %s", want.Path)
 		}
+		if got.Type != want.Type || got.Link != want.Link {
+			return Manifest{}, fmt.Errorf("archive type does not match its manifest: %s", want.Path)
+		}
+		if want.Type == "symlink" && !managedSymlinks[want.Path] {
+			return Manifest{}, fmt.Errorf("manifest declares a disallowed symlink: %s", want.Path)
+		}
 	}
 	for name := range seen {
 		if !declared[name] {
@@ -443,6 +585,11 @@ func safeEntryName(name string) bool {
 	}
 	for _, rel := range managedDirs {
 		if strings.HasPrefix(clean, rel+"/") {
+			return true
+		}
+	}
+	for _, rel := range managedFiles {
+		if clean == rel {
 			return true
 		}
 	}
@@ -482,6 +629,21 @@ func Restore(ctx context.Context, root, archive string, opts RestoreOptions) (Re
 			fi, statErr := os.Lstat(dst)
 			switch {
 			case statErr == nil:
+				if e.Type == "symlink" {
+					if fi.Mode()&os.ModeSymlink == 0 {
+						return rep, fmt.Errorf("refusing to replace non-symlink %s with a symlink", dst)
+					}
+					target, rerr := os.Readlink(dst)
+					if rerr != nil {
+						return rep, rerr
+					}
+					if target == e.Link {
+						action = "unchanged"
+					} else {
+						action = "replace"
+					}
+					break
+				}
 				if !fi.Mode().IsRegular() {
 					return rep, fmt.Errorf("refusing to inspect a non-regular file: %s", dst)
 				}
@@ -595,18 +757,30 @@ func extract(ctx context.Context, archive, stage string) error {
 		if hdr.Name == "manifest.json" {
 			continue
 		}
-		if !safeEntryName(hdr.Name) || hdr.Typeflag != tar.TypeReg {
+		if !safeEntryName(hdr.Name) || (hdr.Typeflag != tar.TypeReg && hdr.Typeflag != tar.TypeSymlink) {
 			return fmt.Errorf("refusing archive entry %q", hdr.Name)
 		}
 		if seen[hdr.Name] {
 			return fmt.Errorf("refusing duplicate archive entry %q", hdr.Name)
 		}
 		seen[hdr.Name] = true
+		dst := filepath.Join(stage, filepath.FromSlash(hdr.Name))
+		if hdr.Typeflag == tar.TypeSymlink {
+			if !managedSymlinks[hdr.Name] || !safeSymlinkTarget(hdr.Linkname) {
+				return fmt.Errorf("refusing archive symlink %q", hdr.Name)
+			}
+			if err := os.MkdirAll(filepath.Dir(dst), 0o700); err != nil {
+				return err
+			}
+			if err := os.Symlink(hdr.Linkname, dst); err != nil {
+				return err
+			}
+			continue
+		}
 		total += hdr.Size
 		if total > 4<<30 {
 			return errors.New("archive expands beyond 4 GiB")
 		}
-		dst := filepath.Join(stage, filepath.FromSlash(hdr.Name))
 		if err := os.MkdirAll(filepath.Dir(dst), 0o700); err != nil {
 			return err
 		}

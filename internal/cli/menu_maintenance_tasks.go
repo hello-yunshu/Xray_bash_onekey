@@ -145,7 +145,7 @@ func menuBackupRestoreTask(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		return true
 	}
 
-	restoreArgs := []string{"restore", "--archive", archive, "--json"}
+	restoreArgs := []string{"restore", "--archive", archive, "--json", "--yes"}
 	if cfg.root != "/" || host.InContainer() {
 		restoreArgs = append(restoreArgs, "--container")
 	}

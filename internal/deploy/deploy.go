@@ -1096,9 +1096,12 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		rep.Warnings = append(rep.Warnings, ngRep.Warnings...)
 	}
 	if spec.Purge {
-		for _, rel := range []string{configRel, nginxDirRel, logDirRel} {
+		for _, rel := range []string{configRel, blockStateRel, nginxDirRel, logDirRel, editBackupRel} {
 			p, joinErr := joinDir(paths, rel)
 			if joinErr != nil {
+				if os.IsNotExist(joinErr) {
+					continue
+				}
 				continue
 			}
 			if err := os.RemoveAll(p); err == nil {
