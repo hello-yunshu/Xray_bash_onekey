@@ -129,3 +129,11 @@
 - 本轮新增验证（仿真/虚拟环境均标注）：T02 Pebble 仿真；W02 单密钥签名发布闭环仿真；W08/W09/W13/W14/W16 真实 Rill 1.10.0 资产在 arm64 systemd 容器通过；真实 nginx 1.30.9 + 真实 xray 26.11.9 + 真实 GeoData 验证见 `evidence/round-20261221-*.txt`。
 - 仍需用户决策：①是否正式发布 Go 版（当前禁止，Bash v3.3.7 仍为默认入口）；②生产签名私钥长期托管方式（当前单密钥策略）；③会改变功能范围的取舍项：P11（模式切换复用旧值）、G14（Rill 两阶段卸载/RillML 卸载范围）、W01（默认自更新通道信任/URL）、R07（签名 Go Release 资产准备）。
 - 离 GO 最低条件：合并 PR 并保持全套门禁绿；在具备 gcc/clang 环境跑 `CGO_ENABLED=1 go test -race -count=1 ./...`；补真实公网 ACME/真实域名 T02、真实公网数据面与 R12 Bash 存量迁移验证、N07 托管 Nginx decoy 全产物验证；由用户决定上述 4 项并确定发布 Go 正式版；之后才能评估 GO WITH CONDITIONS。
+
+
+## 2026-12-21 P2 继续实现批次（PR #226/#227/#229）
+
+- 已提交待合入：Nginx 通用片段管理器（#226）、`--add-transport`（#227）、TLS 自定义重定向端口（#229）；证据 `evidence/round-20261221-p2-batch1-2.txt`，`recompute_stats.py` MATCHES。
+- 已触发 RC `0.3.0-rc.1` run `50810587525`，在 Phase 04 release gate 因矩阵仍有 PARTIAL/PENDING 被 fail-closed 阻断，未生成 RC Release；这符合“不伪造通过”的边界。
+- 仍未完成：fail2ban/iftop 菜单、I12 提示、P04 完整生成/share/apply 审计、T02 Pebble revoke/clear/takeover 重跑、S13/S14 虚拟容器 GeoData、R12、G14、W01、N07/N08 虚拟 nginx、C23/U09/P09/G08/C24、GO01–GO03；13/15 与最终清理同步中。
+- 裁决仍为 **NO-GO**；未创建 Go 正式 tag/Release，Bash v3.3.7 仍为默认入口。
