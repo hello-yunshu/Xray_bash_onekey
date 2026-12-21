@@ -924,6 +924,51 @@ func TestRewriteConfigIsExplicitAndReported(t *testing.T) {
 	}
 }
 
+// TestRewriteConfigReusesIdentityFromExistingRuntime covers P11: switching
+// modes with --rewrite-config keeps the existing email/UUID and transport
+// path unless the caller explicitly overrides them.
+func TestRewriteConfigReusesIdentityFromExistingRuntime(t *testing.T) {
+	const oldUUID = "11111111-1111-4111-8111-111111111111"
+	seed := `{"inbounds":[{"port":10085,"protocol":"vless","settings":{"clients":[{"id":"` + oldUUID + `","email":"old@example.com"}]},"streamSettings":{"network":"ws","wsSettings":{"path":"/old-path/"}}}],"outbounds":[]}` + "\n"
+	for _, tc := range []struct {
+		name      string
+		override  bool
+		wantUUID  string
+		wantEmail string
+		wantPath  string
+	}{
+		{"reuses-existing", false, oldUUID, "old@example.com", "/old-path/"},
+		{"explicit-values-win", true, "22222222-2222-4222-8222-222222222222", "new@example.com", "/new-path/"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := sandbox(t)
+			cfgPath := filepath.Join(root, configRel)
+			if err := os.MkdirAll(filepath.Dir(cfgPath), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(cfgPath, []byte(seed), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			spec := InstallSpec{
+				Root: root, SourceBinary: stubXray(t), Mode: "none", Transport: "ws", Port: 10086,
+				RewriteConfig: true, NoService: true,
+			}
+			if tc.override {
+				spec.UUID, spec.Email, spec.Path = tc.wantUUID, tc.wantEmail, tc.wantPath
+			}
+			if _, err := Install(context.Background(), spec); err != nil {
+				t.Fatalf("rewrite failed: %v", err)
+			}
+			got := readFile(t, cfgPath)
+			for _, want := range []string{tc.wantUUID, tc.wantEmail, tc.wantPath} {
+				if !strings.Contains(got, want) {
+					t.Fatalf("rewritten config lost %q: %s", want, got)
+				}
+			}
+		})
+	}
+}
+
 // TestWriteMigrationBackupRemovesPartialDirectory proves a failed config or
 // manifest write does not leave a half-written migrate-<UTC>/ directory behind.
 func TestWriteMigrationBackupRemovesPartialDirectory(t *testing.T) {

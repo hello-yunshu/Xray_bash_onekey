@@ -1,0 +1,17 @@
+# 2026-12-21 P11 reuse + race check (container; simulation/CI environment)
+P11 commit: 68cb216ad
+Command: docker run --rm -v <repo-root>:/src ... golang:1.27.4-bookworm
+  sh -c 'gofmt -l internal/deploy/deploy.go internal/deploy/deploy_test.go; go vet ./internal/deploy && go test -count=1 ./internal/deploy ./internal/cli'
+Result:
+  gofmt: no output (clean)
+  go vet ./internal/deploy: exit 0
+  ok github.com/hello-yunshu/Xray_bash_onekey/internal/deploy 13.939s
+  ok github.com/hello-yunshu/Xray_bash_onekey/internal/cli 2.203s
+Race (earlier on main dc71061b9, Docker golang:1.27.4-bookworm, gcc 12.2.0):
+  go test -race -count=1 ./...  -> exit 0, no DATA RACE
+P11 regression:
+  TestRewriteConfigReusesIdentityFromExistingRuntime PASS (reuses old email/UUID/path; explicit values win)
+recompute_stats.py after matrix update:
+  MATCHES 05-FEATURE-PARITY-STATS.json
+  FULL_EQUIVALENT 136 / FULL_BETTER 13 / PARTIAL 30 / MISSING 4 / p1Open 0 / p2Open 82 / p3Open 9 / verifiedRows 149 / fixed 69
+Note: 本文件记录的是本地容器环境验证，不是公网/物理宿主验证。

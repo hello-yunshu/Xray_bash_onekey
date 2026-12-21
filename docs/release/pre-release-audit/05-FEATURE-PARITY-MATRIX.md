@@ -1,7 +1,7 @@
 # 05 — 功能等价矩阵（Feature Parity Matrix）
 
 > 由 `04-FEATURE-PARITY-MATRIX.csv` 生成；统计见 `05-FEATURE-PARITY-STATS.json`（`recompute_stats.py` 校验 MATCHES）。
-> 总计 183 行：FULL_EQUIVALENT 135 / FULL_BETTER 13 / PARTIAL 31 / MISSING 4 / UNVERIFIED 0。
+> 总计 183 行：FULL_EQUIVALENT 136 / FULL_BETTER 13 / PARTIAL 30 / MISSING 4 / UNVERIFIED 0。
 
 | 编号 | 功能名称 | 结果 | 严重级别 | 修复提交 | 复测结果 |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@
 | P08 | UUID/email 修改 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | P09 | target/serverNames/privateKey/shortIds 联动修改 | PARTIAL | P2 | - | 未修复：差异仍存在（本轮复审确认） |
 | P10 | minClientVer 自动修复 | FULL_EQUIVALENT | P2 | 6b40e41d | 已修复（6b40e41d）：adopt/保留旧配置时自动为缺失 minClientVer 的 Reality 客户端补 1.0.0（不覆盖已有值，写入迁移备份并告警）；TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting/TestExistingConfigIsAdoptedByDefault 通过 |
-| P11 | 模式切换复用旧值 | PARTIAL | P2 | - | 未修复：差异仍存在（本轮复审确认） |
+| P11 | 模式切换复用旧值 | FULL_EQUIVALENT | P2 | 68cb216ad | 已修复（68cb216ad）：--rewrite-config 模式切换复用旧 email/UUID/ws|grpc|xhttp path/serviceName，显式 --uuid/--email/--path 优先；TestRewriteConfigReusesIdentityFromExistingRuntime 通过 |
 | N01 | 安装自定义预编译 Nginx | FULL_EQUIVALENT | P1 | 985e3b12 | 已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：用真实 nginx 二进制构造离线预编译 artifact cache（manifest SHA256/binary_sha256/版本），IDLELEO_NGINX_CACHE 引导安装到 sandbox usr/local/nginx，真实 nginx -t 通过（nginxManaged=true, nginxVerified=true, validatorExit=0）；4 条合成 nginx.conf 警告见日志；证据 evidence/p1-native-nginx-verification.log |
 | N02 | Nginx 更新与三层回滚 | FULL_EQUIVALENT | P2 | - | 实测通过：legacy -n 映射 update nginx，验签/下载、版本不匹配回滚且配置保留；生产签名通道见 W02 |
 | N03 | Nginx systemd 与权限加固 | FULL_EQUIVALENT | P2 | - | 实测通过：真实 systemd PID1 容器安装 managed nginx/xray，service enabled+active、ExecStartPre nginx -t、端口监听、restart 后自动恢复；3/3 matrix job success（run 50645574809） |

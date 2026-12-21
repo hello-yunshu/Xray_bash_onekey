@@ -250,6 +250,15 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		// would silently move back to 443 on a --keep-config reinstall.
 		adoptFrontPort(&spec, paths)
 	}
+	if spec.RewriteConfig && !spec.KeepConfig {
+		// Mode switching with --rewrite-config rebuilds the runtime for the new
+		// mode, but Bash keeps the operator identity across the switch. Reuse the
+		// existing primary email/UUID and transport path/serviceName unless the
+		// caller supplied an explicit replacement on the command line.
+		if existing, readErr := os.ReadFile(configPath); readErr == nil {
+			reuseRewriteIdentity(&spec, existing)
+		}
+	}
 	// Generate even when the runtime config is preserved: Nginx-front modes need
 	// fresh fragments for verification, and a preserved config must not block
 	// the reinstall (Bash rewrites its fragments on every run as well).
@@ -1770,6 +1779,70 @@ func adoptRuntimeSettings(spec *InstallSpec, raw []byte) {
 		case "xhttp":
 			if spec.XHTTPPort == 0 {
 				spec.XHTTPPort = port
+			}
+		}
+	}
+}
+
+// reuseRewriteIdentity carries the existing primary user email/UUID and the
+// transport path/serviceName across an explicit --rewrite-config mode switch.
+// Values already provided in the spec always win; malformed or empty fields
+// are simply skipped so a corrupt legacy config cannot block a rewrite.
+func reuseRewriteIdentity(spec *InstallSpec, raw []byte) {
+	var doc struct {
+		Inbounds []struct {
+			StreamSettings struct {
+				Network    string `json:"network"`
+				WSSettings struct {
+					Path string `json:"path"`
+				} `json:"wsSettings"`
+				GRPCSettings struct {
+					ServiceName string `json:"serviceName"`
+				} `json:"grpcSettings"`
+				XHTTPSettings struct {
+					Path string `json:"path"`
+				} `json:"xhttpSettings"`
+			} `json:"streamSettings"`
+			Settings struct {
+				Clients []struct {
+					ID    string `json:"id"`
+					Email string `json:"email"`
+				} `json:"clients"`
+			} `json:"settings"`
+		} `json:"inbounds"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return
+	}
+	for _, in := range doc.Inbounds {
+		if spec.UUID == "" {
+			for _, c := range in.Settings.Clients {
+				if c.ID != "" {
+					spec.UUID = c.ID
+					break
+				}
+			}
+		}
+		if spec.Email == "" {
+			for _, c := range in.Settings.Clients {
+				if c.Email != "" {
+					spec.Email = c.Email
+					break
+				}
+			}
+		}
+		switch in.StreamSettings.Network {
+		case "ws":
+			if spec.Path == "" {
+				spec.Path = in.StreamSettings.WSSettings.Path
+			}
+		case "grpc":
+			if spec.ServiceName == "" {
+				spec.ServiceName = in.StreamSettings.GRPCSettings.ServiceName
+			}
+		case "xhttp":
+			if spec.Path == "" {
+				spec.Path = in.StreamSettings.XHTTPSettings.Path
 			}
 		}
 	}
