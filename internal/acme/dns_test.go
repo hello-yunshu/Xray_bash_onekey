@@ -547,3 +547,41 @@ func TestEABLoginUsesPersistedAccountWithoutRebinding(t *testing.T) {
 		t.Fatalf("persisted account triggered another registration: %v", *seen)
 	}
 }
+
+func TestNewDNSProviderNormalizesTSIGAlgorithm(t *testing.T) {
+	base := Config{
+		DNSProvider:      DNSProviderRFC2136,
+		DNSNameserver:    "127.0.0.1:53",
+		DNSTSIGKey:       "acme-update.",
+		DNSTSIGSecret:    base64.StdEncoding.EncodeToString([]byte("0123456789abcdef0123456789abcdef")),
+		DNSTSIGAlgorithm: "",
+	}
+	cases := []struct {
+		in   string
+		want string
+	}{
+		{"", dns.HmacSHA256},
+		{"hmac-sha256", dns.HmacSHA256},
+		{"HMAC-SHA256.", dns.HmacSHA256},
+		{" hmac-sha512 ", dns.HmacSHA512},
+		{"hmac-sha1", dns.HmacSHA1},
+		{"HMAC-MD5.SIG-ALG.REG.INT.", dns.HmacMD5},
+	}
+	for _, tc := range cases {
+		cfg := base
+		cfg.DNSTSIGAlgorithm = tc.in
+		p, err := newDNSProvider(cfg)
+		if err != nil {
+			t.Fatalf("algorithm %q rejected: %v", tc.in, err)
+		}
+		rfc, ok := p.(*rfc2136Provider)
+		if !ok || rfc.tsigAlgorithm != tc.want {
+			t.Fatalf("algorithm %q normalized to %#v, want %q", tc.in, p, tc.want)
+		}
+	}
+	cfg := base
+	cfg.DNSTSIGAlgorithm = "hmac-sha999"
+	if _, err := newDNSProvider(cfg); err == nil || !strings.Contains(err.Error(), "unsupported RFC2136 TSIG algorithm") {
+		t.Fatalf("invalid algorithm error = %v", err)
+	}
+}
