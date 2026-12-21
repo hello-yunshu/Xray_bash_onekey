@@ -83,7 +83,7 @@ func specOf(values []string, bools ...string) flagSpec {
 // `xray generate`.
 var installSpecValues = []string{
 	"mode", "transport", "domain", "target", "path", "service-name",
-	"uuid", "email", "flow", "private-key", "private-key-file", "short-id", "role",
+	"uuid", "uuid5", "email", "flow", "private-key", "private-key-file", "short-id", "role",
 	"unknown-sni-policy", "backend", "listen", "port", "public-port",
 	"ws-port", "grpc-port", "xhttp-port",
 	"server-names", "cert", "cert-key",
@@ -133,7 +133,7 @@ var commandFlags = map[string]flagSpec{
 	"xray cert status": specOf([]string{"cert", "key"}),
 	"xray config edit": specOf(
 		[]string{"path", "listen", "port", "public-port", "transport", "ws-path", "xhttp-path",
-			"grpc-service-name", "target", "server-names", "uuid", "ws-port", "grpc-port", "xhttp-port",
+			"grpc-service-name", "target", "server-names", "uuid", "uuid5", "ws-port", "grpc-port", "xhttp-port",
 			"domain", "cert", "cert-key", "relay-target", "relay-listen-port", "host",
 			"short-id", "short-id-remove", "fp", "spx", "confirm-reality-rotation"},
 		"dry-run", "no-restart", "no-probe", "yes", "rewrite-config", "container", "allow-non-loopback",
@@ -164,14 +164,15 @@ var commandFlags = map[string]flagSpec{
 		[]string{"sandbox", "path", "validator", "service", "api-port", "fault", "xray", "api-server"},
 		"container"),
 	"xray user uuid": specOf(
-		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-uuid", "path", "fault"},
+		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-uuid", "uuid5", "path", "fault"},
 		"container", "dry-run", "managed-systemd"),
 	"xray cert issue": specOf(
 		certSpecValues,
-		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force", "dns-skip-propagation-check"),
+		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force", "dns-skip-propagation-check", "standalone", "legacy-acme-sh"),
+	"xray cert auto-update": specOf([]string{"domain", "webroot", "cert-out", "key-out"}, "container"),
 	"xray cert renew": specOf(
 		certSpecValues,
-		"production", "insecure-skip-verify", "takeover", "force", "dry-run", "dns-skip-propagation-check"),
+		"production", "insecure-skip-verify", "takeover", "force", "dry-run", "dns-skip-propagation-check", "standalone", "legacy-acme-sh"),
 
 	"bridge audit":      specOf(nil, "summary"),
 	"ops summary":       specOf(nil),
@@ -187,6 +188,9 @@ var commandFlags = map[string]flagSpec{
 	"metadata export": specOf([]string{"out"}),
 
 	"schedule install": specOf(
+		[]string{"interval", "geodata-url", "cert-domain", "cert-webroot", "cert-out", "cert-key-out", "acme-directory", "acme-email", "alert-webhook"},
+		"container", "auto-update", "acme-production"),
+	"schedule install-legacy": specOf(
 		[]string{"interval", "acme-directory", "geodata-url", "cert-domain", "cert-webroot", "cert-out", "cert-key-out", "acme-email", "alert-webhook"},
 		"acme-production", "container"),
 	"schedule remove": specOf(nil, "container"),
@@ -195,13 +199,13 @@ var commandFlags = map[string]flagSpec{
 	"schedule status": specOf(nil),
 
 	"update status":    specOf(nil),
-	"update component": specOf([]string{"manifest-url"}, "container"),
+	"update component": specOf([]string{"manifest-url", "component"}, "container"),
 	"update check":     specOf([]string{"manifest-url"}),
 	"update preflight": specOf([]string{"manifest", "component"}),
 	"update configure": specOf([]string{"manifest-url", "install-path"}, "container"),
-	"update apply":     specOf([]string{"manifest-url"}, "container"),
+	"update apply":     specOf([]string{"manifest-url"}, "container", "script", "yes", "allow-major"),
 
-	"stats": specOf([]string{"path", "pattern", "timeout", "interval", "samples"}, "watch", "reset", "yes"),
+	"stats": specOf([]string{"path", "pattern", "timeout", "interval", "samples", "sandbox", "validator", "service", "listen"}, "watch", "reset", "yes", "container", "managed-systemd"),
 
 	"service status":  specOf([]string{"unit"}),
 	"service start":   specOf([]string{"unit"}, "container"),
@@ -228,26 +232,27 @@ var commandFlags = map[string]flagSpec{
 	"tcp rollback": specOf(nil),
 
 	"speedtest":         specOf([]string{"server", "bytes", "samples", "timeout"}),
-	"rill status":       specOf(nil),
-	"rill verify":       specOf(nil),
-	"rill diagnose":     specOf(nil),
-	"rill timeline":     specOf(nil),
-	"rill fuse-ack":     specOf(nil, "container"),
-	"rill mode":         specOf(nil, "container"),
-	"rill route-stage":  specOf(nil, "container"),
+	"rill status":       specOf([]string{"sandbox"}),
+	"rill verify":       specOf([]string{"sandbox"}),
+	"rill diagnose":     specOf([]string{"sandbox"}),
+	"rill timeline":     specOf([]string{"sandbox"}),
+	"rill rillml":       specOf([]string{"sandbox"}),
+	"rill fuse-ack":     specOf([]string{"sandbox"}, "container"),
+	"rill mode":         specOf([]string{"sandbox"}, "container"),
+	"rill route-stage":  specOf([]string{"sandbox"}, "container"),
 	"rill auto status":  specOf(nil),
 	"rill auto confirm": specOf(nil, "container"),
 	"rill auto revoke":  specOf(nil, "container"),
 	"rill install": specOf(
-		[]string{"bundle", "bundle-sha256", "helper", "helper-sha256", "pin", "release-version", "release-base-url"},
+		[]string{"bundle", "bundle-sha256", "helper", "helper-sha256", "pin", "release-version", "release-base-url", "sandbox"},
 		"yes", "upgrade", "container"),
-	"rill uninstall": specOf(nil, "purge", "yes", "container"),
+	"rill uninstall": specOf([]string{"sandbox"}, "purge", "yes", "container"),
 
 	"doctor":         specOf([]string{"probe-url", "probe-expect"}, "deep", "client-probe"),
 	"repair":         specOf(nil, "dry-run", "fix-lock", "container"),
 	"backup create":  specOf([]string{"out"}, "include-geodata", "container"),
 	"backup verify":  specOf([]string{"archive"}),
-	"backup restore": specOf([]string{"archive"}, "no-pre-backup", "dry-run", "container"),
+	"backup restore": specOf([]string{"archive"}, "no-pre-backup", "dry-run", "container", "yes"),
 	"backup recover": specOf(nil, "json", "container", "dry-run"),
 }
 
