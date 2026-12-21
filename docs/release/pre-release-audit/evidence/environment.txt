@@ -1,0 +1,30 @@
+date=2026-12-20T17:29:40+08:00
+host=Linux team-10-5xpl4 6.18.5 #1 SMP Wed Jan 28 20:01:07 UTC 2026 x86_64 GNU/Linux
+os=PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+go=go version go1.27.4 linux/amd64
+gofmt=usage: gofmt [flags] [path ...]
+bash=GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+python=Python 3.13.5
+node=v22.23.4
+uid=1000
+sudo_nopass=yes
+docker=absent
+podman=absent
+systemd=offline
+xray=absent
+nginx=absent
+qrencode=absent
+openssl=OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+jq=jq-1.7
+hyperfine=absent
+cpus=5
+mem=
+
+# Round 2 P1 fixes environment notes (2026-12-20T20:59:55.335402+08:00)
+commit=41db2b30bc4d2f2f0adbb563d27540e0bcf18594
+binary=/tmp/idleleo-p1 sha256=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673
+xray=/tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+gcc=not found; clang=not found -> go test -race UNVERIFIED (cgo requires a C compiler)
+nginx=not found; docker=not found; systemd offline -> nginx/systemd/Docker/ACME/arm64 data-plane UNVERIFIED
+
+# deterministic binary rebuild (buildvcs=false) hash=728d2f2ecb45b6f51354baf34f594978158bc4abb73006a7465bd6cf9cd17673; evidence recaptured at be628ecbd4e4018abefc20975df0982805bd90d6

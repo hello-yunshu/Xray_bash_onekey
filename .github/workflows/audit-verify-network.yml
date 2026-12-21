@@ -1,0 +1,127 @@
+name: audit-verify-network
+
+# Verification only for audit/pre-release-20261220. Real nftables/iptables and
+# fail2ban interception on the ephemeral ubuntu-24.04 runner. No release, tag
+# or main-branch mutation is performed here.
+on:
+  push:
+    branches:
+      - audit/pre-release-20261220
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GOFLAGS: -mod=vendor
+
+jobs:
+  firewall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build static idleleo
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CGO_ENABLED=0 go build -mod=vendor -trimpath -o dist/idleleo ./cmd/idleleo
+          chmod 0755 dist/idleleo
+      - name: Install netfilter tooling
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nftables iptables iproute2 python3 curl
+          sudo nft --version
+          sudo iptables -V
+      - name: Run real nftables and managed firewall checks
+        run: |
+          set -euo pipefail
+          sudo bash scripts/ci/firewall_checks.sh "$PWD/dist/idleleo" 2>&1 | tee firewall.log
+      - name: Collect firewall diagnostics
+        if: always()
+        run: |
+          set +e
+          {
+            echo "--- nft ruleset"
+            sudo nft list ruleset
+            echo "--- iptables-save"
+            sudo iptables-save
+            echo "--- ip6tables-save"
+            sudo ip6tables-save
+            echo "--- managed state files"
+            sudo cat /etc/idleleo/managed_ports.json /etc/idleleo/managed_families.json
+          } > firewall-diagnostics.log 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-network-firewall
+          path: |
+            firewall.log
+            firewall-diagnostics.log
+          if-no-files-found: warn
+
+  fail2ban:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build static idleleo
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CGO_ENABLED=0 go build -mod=vendor -trimpath -o dist/idleleo ./cmd/idleleo
+          chmod 0755 dist/idleleo
+      - name: Install fail2ban
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fail2ban iptables iproute2 python3 curl
+          fail2ban-client --version
+      - name: Run real fail2ban ban/unban/trust cleanup checks
+        run: |
+          set -euo pipefail
+          sudo bash scripts/ci/fail2ban_checks.sh "$PWD/dist/idleleo" 2>&1 | tee fail2ban.log
+      - name: Collect fail2ban diagnostics
+        if: always()
+        run: |
+          set +e
+          {
+            echo "--- service"
+            systemctl status fail2ban --no-pager
+            echo "--- jails"
+            sudo fail2ban-client status || true
+            for j in nginx-no-host nginx-badbots nginx-botsearch nginx-tls-error; do
+              sudo fail2ban-client status "$j" || true
+            done
+            echo "--- config"
+            sudo find /etc/fail2ban/jail.d /etc/fail2ban/filter.d -maxdepth 1 -type f -printf '%p\n' | sort
+            sudo tail -n 300 /var/log/fail2ban.log
+            echo "--- chains"
+            sudo iptables -S
+            sudo nft list ruleset
+          } > fail2ban-diagnostics.log 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-network-fail2ban
+          path: |
+            fail2ban.log
+            fail2ban-diagnostics.log
+          if-no-files-found: warn

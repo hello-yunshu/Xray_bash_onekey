@@ -1,0 +1,61 @@
+name: audit-verify-docker
+
+# Verification only for audit/pre-release-20261220. Builds docker/Dockerfile,
+# exercises the entrypoint and Go container lifecycle, and runs
+# docker-compose.yml on the ephemeral ubuntu-24.04 runner.
+# No release, tag or main-branch mutation is performed here.
+on:
+  push:
+    branches:
+      - audit/pre-release-20261220
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Run Docker build, entrypoint and compose checks
+        run: |
+          set -euo pipefail
+          bash scripts/ci/docker_checks.sh "$PWD" idleleo-audit:audit 2>&1 | tee docker.log
+      - name: Collect Docker diagnostics
+        if: always()
+        run: |
+          set +e
+          {
+            echo "--- docker version"
+            docker version
+            docker compose version
+            echo "--- docker images"
+            docker images
+            echo "--- docker ps -a"
+            docker ps -a
+            echo "--- image inspect"
+            docker image inspect idleleo-audit:audit
+            echo "--- entrypoint start log"
+            docker logs audit-docker-entry
+            echo "--- entrypoint default log"
+            docker logs audit-docker-default
+            echo "--- compose container inspect"
+            docker inspect xray-onekey
+          } > docker-diagnostics.log 2>&1
+          rm -rf /tmp/audit-docker
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: audit-verify-docker
+          path: |
+            docker.log
+            docker-diagnostics.log
+          if-no-files-found: warn

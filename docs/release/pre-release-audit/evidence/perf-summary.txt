@@ -1,0 +1,26 @@
+# perf meta {"binary": "/tmp/idleleo-fix", "binarySha256": "1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171", "xray": "/tmp/xraybin/xray", "host": "Linux 6.18.5", "timestamp": "2026-12-20T18:15:32+0800", "tools": {"strace": null, "time": null, "perf": null}}
+go_version: median=26.032ms p95=27.489ms user=15.843ms sys=7.34ms rss=14.67MB rc=[0] stdout=30B
+go_help: median=25.522ms p95=29.519ms user=16.398ms sys=6.175ms rss=14.61MB rc=[0] stdout=984B
+go_generate_reality_wsxhttp: median=12.837ms p95=14.314ms user=0.0ms sys=7.766ms rss=10.93MB rc=[0] stdout=1437B
+go_generate_tls_wsxhttp: median=12.813ms p95=18.678ms user=2.688ms sys=5.377ms rss=10.93MB rc=[0] stdout=4015B
+scale_user_list[1]: median=13.563ms p95=14.465ms rss=11.44MB rc=[0]
+scale_user_list[10]: median=12.544ms p95=13.59ms rss=11.45MB rc=[0]
+scale_user_list[50]: median=13.581ms p95=20.369ms rss=11.45MB rc=[0]
+scale_user_list[200]: median=14.386ms p95=16.285ms rss=11.32MB rc=[0]
+scale_user_list[1000]: median=17.017ms p95=23.605ms rss=13.05MB rc=[0]
+scale_share[1]: median=12.232ms p95=12.619ms rss=11.44MB rc=[0]
+scale_share[10]: median=13.036ms p95=13.776ms rss=11.44MB rc=[0]
+scale_share[50]: median=13.663ms p95=16.702ms rss=11.45MB rc=[0]
+scale_share[200]: median=13.888ms p95=16.341ms rss=11.34MB rc=[0]
+scale_share[1000]: median=14.699ms p95=20.244ms rss=11.34MB rc=[0]
+scale_backup[1]: median=16.743ms p95=30.234ms rss=11.35MB rc=[0] archive=1798
+scale_backup[10]: median=18.801ms p95=21.698ms rss=11.63MB rc=[0] archive=2414
+scale_backup[50]: median=25.35ms p95=30.838ms rss=12.15MB rc=[0] archive=4924
+scale_backup[200]: median=50.341ms p95=63.076ms rss=14.37MB rc=[0] archive=13889
+failure_rollback: median=36.446ms p95=38.83ms rcs=[8] unchanged=True
+menu[go_zh]: first=27.43ms done=27.45ms bytes=593 lines=15 rendered=True
+menu[go_en]: first=29.92ms done=29.96ms bytes=594 lines=15 rendered=True
+menu[bash_main_zh_testmode]: first=56.26ms done=648.28ms bytes=2632.0 lines=29.0 rendered=True
+menu[bash_v336_zh_testmode]: first=54.14ms done=638.07ms bytes=2632.0 lines=29.0 rendered=True
+bash_help[main]: median=106.236ms p95=112.452ms rss=12.11MB rc=[0] stdout=2763B
+bash_help[v336]: median=93.221ms p95=99.118ms rss=12.11MB rc=[0] stdout=2724B

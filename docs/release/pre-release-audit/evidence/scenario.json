@@ -1,0 +1,302 @@
+{
+  "binary": "/tmp/idleleo-fix",
+  "binarySha256": "1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171",
+  "root": "/tmp/scn-final",
+  "xray": "/tmp/xraybin/xray",
+  "helpProbe": {
+    "xray generate": {
+      "rc": 0,
+      "bytes": 725,
+      "hasFlags": true,
+      "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+    },
+    "backup": {
+      "rc": 0,
+      "bytes": 725,
+      "hasFlags": true,
+      "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+    },
+    "xray cert": {
+      "rc": 0,
+      "bytes": 583,
+      "hasFlags": false,
+      "firstLine": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）"
+    },
+    "rill": {
+      "rc": 0,
+      "bytes": 510,
+      "hasFlags": false,
+      "firstLine": "用法：idleleo rill <命令> [选项]"
+    },
+    "stats": {
+      "rc": 0,
+      "bytes": 350,
+      "hasFlags": false,
+      "firstLine": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]"
+    },
+    "update": {
+      "rc": 0,
+      "bytes": 281,
+      "hasFlags": false,
+      "firstLine": "用法：idleleo update [子命令] [选项]"
+    },
+    "xray user": {
+      "rc": 0,
+      "bytes": 725,
+      "hasFlags": true,
+      "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+    },
+    "xray install": {
+      "rc": 0,
+      "bytes": 725,
+      "hasFlags": true,
+      "firstLine": "Idleleo · Xray 管理器 0.2.0-phase04"
+    }
+  },
+  "legacyFlags": {
+    "-1": {
+      "rc": 2,
+      "outHead": [
+        "Idleleo · Xray 管理器 0.2.0-phase04",
+        "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+      ]
+    },
+    "-2": {
+      "rc": 2,
+      "outHead": [
+        "Idleleo · Xray 管理器 0.2.0-phase04",
+        "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+      ]
+    },
+    "-3": {
+      "rc": 2,
+      "outHead": [
+        "Idleleo · Xray 管理器 0.2.0-phase04",
+        "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+      ]
+    },
+    "-uu": {
+      "rc": 2,
+      "outHead": [
+        "Idleleo · Xray 管理器 0.2.0-phase04",
+        "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+      ]
+    },
+    "--backup": {
+      "rc": 2,
+      "outHead": [
+        "Idleleo · Xray 管理器 0.2.0-phase04",
+        "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+      ]
+    },
+    "--restore": {
+      "rc": 2,
+      "outHead": [
+        "Idleleo · Xray 管理器 0.2.0-phase04",
+        "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+      ]
+    }
+  },
+  "install": {
+    "installRc": 0,
+    "configExists": true,
+    "configMode": "0o600",
+    "xrayTestRc": 0,
+    "configSha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd",
+    "inbounds": [
+      {
+        "tag": "VLESS-Reality-in",
+        "network": "raw",
+        "security": "reality",
+        "port": 8443,
+        "listen": "0.0.0.0"
+      },
+      {
+        "tag": "VLESS-ws-in",
+        "network": "ws",
+        "security": "none",
+        "port": 10000,
+        "listen": "0.0.0.0"
+      },
+      {
+        "tag": "VLESS-xhttp-in",
+        "network": "xhttp",
+        "security": "none",
+        "port": 11000,
+        "listen": "0.0.0.0"
+      }
+    ],
+    "hasStats": false,
+    "metadata": {
+      "mode": null,
+      "tls": "Reality",
+      "transport": "ws+xhttp",
+      "install": {
+        "engineVersion": "26.11.9",
+        "port": 8443,
+        "target": "example.com:443",
+        "serverNames": [
+          "example.com"
+        ]
+      },
+      "runtimeSha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd"
+    },
+    "metadataTransport": "ws+xhttp"
+  },
+  "shares": {
+    "0": {
+      "rc": 0,
+      "body": {
+        "mode": "reality",
+        "transport": "raw",
+        "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+        "email": "me@hey.run",
+        "flow": "xtls-rprx-vision",
+        "host": "example.com",
+        "port": 8443,
+        "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=IvvTTgeiYBJPA-oQs72NI2-WWEVHz8ZWdEpYaYzw6i8&sid=7c691d5f271e1f25&type=raw#idleleo-reality",
+        "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: ea92fa93-418b-456a-a827-5cf8a3acd05c\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: IvvTTgeiYBJPA-oQs72NI2-WWEVHz8ZWdEpYaYzw6i8\n      short-id: 7c691d5f271e1f25\n",
+        "warnings": []
+      },
+      "stderr": ""
+    },
+    "1": {
+      "rc": 0,
+      "body": {
+        "mode": "none",
+        "transport": "ws",
+        "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+        "email": "ws@hey.run",
+        "host": "example.com",
+        "port": 10000,
+        "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:10000?encryption=none&security=none&sni=example.com&type=ws&path=/ray/&host=example.com#idleleo-none",
+        "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: example.com\n    port: 10000\n    uuid: ea92fa93-418b-456a-a827-5cf8a3acd05c\n    network: ws\n    udp: true\n    ws-opts:\n      path: /ray/\n",
+        "warnings": []
+      },
+      "stderr": ""
+    },
+    "2": {
+      "rc": 0,
+      "body": {
+        "mode": "none",
+        "transport": "xhttp",
+        "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+        "email": "xhttp@hey.run",
+        "host": "example.com",
+        "port": 11000,
+        "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:11000?encryption=none&security=none&sni=example.com&type=xhttp&path=/xhttp/&host=example.com#idleleo-none",
+        "warnings": [
+          "clash-xhttp-unsupported"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  "users": {
+    "listRc": 0,
+    "addRc": 0,
+    "list2Rc": 0,
+    "dupRc": 2,
+    "dupErr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nemail already exists at index 1\n",
+    "removeRc": 0
+  },
+  "guard": {
+    "showRc": 0,
+    "showOut": "{\n  \"applicable\": false,\n  \"tls\": \"Reality\",\n  \"managedFront\": false,\n  \"enabled\": false,\n  \"status\": \"not-applicable\",\n  \"metadataSynced\": false,\n  \"evidence\": [],\n  \"warnings\": []\n}\n",
+    "decoyRc": 1,
+    "decoyOut": "操作失败：this install is not a managed Nginx front: lstat /tmp/scn-final/usr/local/nginx: no such file or directory\n"
+  },
+  "invalid": {
+    "listenRc": 2,
+    "listenOut": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\ninvalid listen address \"not-an-ip\": expected an IPv4 or IPv6 literal\n",
+    "badWrote": false,
+    "certOnlyRc": 2,
+    "certOnlyOut": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\n--cert and --cert-key must be provided together\n",
+    "certOnlyWrote": false
+  },
+  "backup": {
+    "createRc": 0,
+    "create": {
+      "schemaVersion": 1,
+      "archive": "/tmp/scn-final/audit-backup.tar.gz",
+      "archiveSha256": "c26530c5fb8274a82acbfbbd7243f698493ccec9a796c955b48ca13e7982094f",
+      "bytes": 1644,
+      "files": 2,
+      "createdAt": "2026-12-20T10:13:20Z",
+      "sensitive": true
+    },
+    "verifyRc": 0,
+    "verifyTamperedRc": 1,
+    "verifyTamperedOut": "操作失败：archive content does not match its manifest: etc/idleleo/conf/xray/config.json\n",
+    "restoreDryRc": 0,
+    "restoreDry": {
+      "schemaVersion": 1,
+      "archive": "/tmp/scn-final/audit-backup.tar.gz",
+      "archiveSha256": "c26530c5fb8274a82acbfbbd7243f698493ccec9a796c955b48ca13e7982094f",
+      "bytes": 0,
+      "files": 2,
+      "createdAt": "",
+      "changes": [
+        {
+          "path": "etc/idleleo/conf/xray/config.json",
+          "action": "unchanged"
+        },
+        {
+          "path": "etc/idleleo/v1/metadata.json",
+          "action": "unchanged"
+        }
+      ],
+      "dryRun": true,
+      "sensitive": true
+    }
+  },
+  "statsRc": 3,
+  "statsOut": "统计不可用：未配置 stats/api.listen\n\n",
+  "reinstall": {
+    "rc": 0,
+    "transportBefore": "ws+xhttp",
+    "transportAfter": "ws+xhttp",
+    "metadataAfter": {
+      "mode": null,
+      "tls": "Reality",
+      "transport": "ws+xhttp",
+      "install": {
+        "engineVersion": "26.11.9",
+        "port": 8443,
+        "target": "example.com:443",
+        "serverNames": [
+          "example.com"
+        ]
+      }
+    },
+    "reportTransport": "ws+xhttp",
+    "reportPreserved": true,
+    "inboundsAfter": [
+      {
+        "tag": "VLESS-Reality-in",
+        "network": "raw",
+        "port": 8443,
+        "listen": "0.0.0.0"
+      },
+      {
+        "tag": "VLESS-ws-in",
+        "network": "ws",
+        "port": 10000,
+        "listen": "0.0.0.0"
+      },
+      {
+        "tag": "VLESS-xhttp-in",
+        "network": "xhttp",
+        "port": 11000,
+        "listen": "0.0.0.0"
+      }
+    ]
+  },
+  "doubleDash": {
+    "rc": 2,
+    "configStillPresent": true,
+    "outHead": [
+      "xray logs clean 会清空 Xray 和 Nginx 日志目录下的所有 *.log 文件；请使用 --yes 确认。"
+    ]
+  }
+}

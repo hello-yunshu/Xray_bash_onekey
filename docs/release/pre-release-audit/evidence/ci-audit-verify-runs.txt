@@ -1,0 +1,180 @@
+# GitHub Actions audit-verify run evidence (audit/pre-release-20261220)
+
+All runs below were triggered by pushing audit/pre-release-20261220 to
+https://github.com/hello-yunshu/Xray_bash_onekey (no PR, no tag, no main push,
+no Release). Run conclusions were read back with `gh run view`; artifacts were
+downloaded with the Actions artifacts API. No unrun check is recorded as passed.
+
+## Final passing runs
+
+| Workflow | Run ID / URL | Commit | Conclusion | Jobs |
+|---|---|---|---|---|
+| audit-verify-systemd | 50645574809 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574809 | 4d0ec907 | success | systemd-matrix debian-12:success, ubuntu-24.04:success, centos-stream-9:success |
+| audit-verify-network | 50645574799 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574799 | 4d0ec907 | success | firewall:success, fail2ban:success |
+| audit-verify-bbr | 50645574823 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574823 | 4d0ec907 | success | bbr:success |
+| audit-verify-relay | 50645574829 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574829 | 4d0ec907 | success | relay:success |
+| audit-verify-arm64 | 50645574802 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574802 | 4d0ec907 | success | arm64-user:success, arm64-full-vm:success |
+| audit-verify-docker | 50645574793 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574793 | 4d0ec907 | success | docker:success |
+
+All six final runs above are on the same final code commit 4d0ec907
+(earlier iterations on prior commits were used only to diagnose harness issues).
+
+## What each workflow asserted (real assertions, non-zero exit on failure)
+
+### audit-verify-systemd (matrix: debian-12, ubuntu-24.04, centos-stream-9)
+- Container images: debian:bookworm-20261218-slim, ubuntu:noble-20261214,
+  quay.io/centos/centos@sha256:b33c02027732769fe042ef2c4b9ae7ba3f60bd9c04cc4bc0bae4ab99b25c9da9.
+- systemd runs as PID 1 (--privileged, --cgroupns=host, /sys/fs/cgroup rw,
+  tmpfs /run and /run/lock); waits for `systemctl is-system-running` running/degraded.
+- Builds static idleleo inside the job and a pinned Xray v26.11.9 binary
+  (SHA256 verified); builds an offline managed-Nginx cache from the distro nginx
+  binary and libnginx-mod-stream (dynamically detected module path).
+- Installs managed reality-nginx as root on a real systemd host and asserts:
+  - install JSON `nginxVerified:true`, `validatorExit:0`, xray/nginx units
+    enabled and active;
+  - listeners on 8443/9443 and `nginx -t` through ExecStartPre;
+  - real root ownership/modes: conf dir 0750 root:idleleo-nginx, conf files
+    0640 root:idleleo-nginx, /usr/local/nginx/logs 0750 idleleo-nginx:idleleo-nginx,
+    /var/log/xray 0750 xray:xray, cert/key 0640 root:idleleo-nginx;
+  - logrotate enable writes managed config/dropin, logrotate.timer enabled and
+    active, forced `logrotate -f` rotates the real log file;
+  - schedule install writes jobs/units, idleleo-schedule.timer is enabled and
+    active, cert-renew job returns ok;
+  - explicit systemd restart of xray/nginx restores both units;
+  - after `docker restart` (fresh boot of the container), post-restart phase
+    asserts xray/nginx/logrotate.timer/idleo-schedule.timer are still enabled
+    and active, ports 8443/9443 are listening, `nginx -t` passes and `xray cert
+    status` succeeds. Journal and container logs are uploaded as artifacts.
+
+### audit-verify-network
+- firewall job (ubuntu-24.04 runner, root):
+  - creates a network namespace + veth pair, installs an nftables table/rule
+    dropping a test source IP to host port 18082 and proves the client is truly
+    blocked while other sources are unaffected; deleting the table restores
+    connectivity;
+  - runs the managed `net firewall apply/status/reconcile/revert` commands:
+    apply --tcp 18080 writes iptables/ip6tables rules, reconcile 18080->18443
+    updates rules, status reports input/output `present`, dual family writes
+    IPv4+IPv6 rules and switching to ipv4 clears IPv6 rules, revert restores
+    iptables-save/ip6tables-save baseline modulo packet counters and reports
+    `persisted:true`, `tcp:[]`.
+- fail2ban job:
+  - starts real fail2ban service, creates nginx logs, runs managed
+    `fail2ban install` and asserts manifest, four nginx jails and filters,
+    `fail2ban-client -t`, service active, incremental local policy content and
+    live `bantime`;
+  - uses a netns client with source 198.51.100.88/89 to hit host nginx, appends
+    matching sni_error log lines with current timestamps, waits for automatic
+    nginx-no-host ban and asserts the f2b iptables chain exists, .88 is blocked,
+    .89 and host traffic still pass, `fail2ban banned/unban` restores .88;
+  - asserts trust add/del writes zzz-idleleo-trust.local and updates live
+    ignoreip; status lists managed jails; uninstall removes manifest/config
+    files and leaves fail2ban service active. Artifacts include logs,
+    diagnostics, fail2ban-client status and iptables/nft rulesets.
+
+### audit-verify-bbr
+- On the real runner kernel, checks tcp status/plan (kernelSupportsBbr),
+  refuses apply without --confirm, applies `tcp apply --profile bbr-fq --confirm`
+  and asserts /proc tcp_congestion_control=bbr and default_qdisc=fq plus the
+  managed /etc/sysctl.d/90-idleleo-tcp.conf content; resets runtime and replays
+  the managed file with `sysctl -p` to prove boot persistence; runs rollback,
+  asserts cubic/fq_codel restored and managed file removed, and asserts a
+  second rollback is idempotent. Artifacts contain bbr.log and diagnostics.
+
+### audit-verify-relay
+- Builds a systemd Ubuntu container image (pinned ubuntu:noble-20261214),
+  starts `audit-origin` (nginx serving distinct origin-primary on 9001 and
+  origin-standby on 9002) and `audit-relay` on one user-defined Docker network.
+- Installs managed relay (`xray install --role relay --target origin:9001`)
+  and asserts nginx.service enabled/active, relay-stream.conf contains
+  `proxy_pass origin:9001`, real HTTP request through published port returns
+  origin-primary, doctor `--client-probe` reports healthy=true,
+  evidence=REAL_CLIENT_PASS and relay-probe message origin:9001.
+- `xray config edit --relay-target origin:9002 --yes --container` then asserts
+  the published response becomes origin-standby and doctor follows origin:9002.
+- Switches to dead backend origin:9003 and asserts real curl fails, doctor
+  exits 1 with healthy=false, relay-probe status=fail with actionable
+  message/cause/detail.
+- Restores origin:9002, runs `docker restart audit-relay`, waits for systemd,
+  asserts nginx.service still enabled/active and forwarding + doctor
+  REAL_CLIENT_PASS survive the restart. Artifacts include relay.log and
+  container/systemd/nginx diagnostics.
+
+### audit-verify-arm64
+- arm64-user: cross-builds GOOS=linux GOARCH=arm64 idleleo and downloads pinned
+  Xray-linux-arm64-v8a v26.11.9 (SHA256 verified); uses qemu-aarch64-static to
+  verify ELF arch, generate reality and reality-nginx configs (mode 600,
+  serverNames fragments, nginx.conf), run `xray -test` (Configuration OK), emit
+  share vless:// URI, generate relay config and reject an unknown flag with
+  non-zero exit.
+- arm64-full-vm: downloads pinned Debian 12 genericcloud arm64 image
+  20261217-2695 and verifies SHA512SUMS; creates a qcow2 overlay and NoCloud
+  seed; boots `qemu-system-aarch64 -machine virt -cpu max -smp 2 -m 3072
+  -accel tcg,thread=multi` with UEFI firmware. Inside the emulated guest:
+  installs the arm64 idleleo/xray binaries as a real systemd service on 8443,
+  asserts service active, listener and xray version, then runs doctor
+  `--client-probe` against a real host HTTP source via 10.0.2.2 and asserts
+  healthy with REAL_CLIENT_PASS. Artifacts include console log and JSON/err
+  files.
+- Explicit caveat: full-vm is TCG emulation on an x86_64 runner, not physical
+  arm64 hardware; it proves arm64 userspace/systemd/network path under
+  emulation, not hardware performance or real-device data plane.
+
+### audit-verify-docker
+- R01: `docker build -f docker/Dockerfile` succeeds; image metadata asserts
+  entrypoint /docker-entrypoint.sh, cmd idleleo, healthcheck, exposed 443/80,
+  11 VOLUME entries including v1/acme/alerts/schedule/backup/var-lib-idleleo;
+  runtime layout asserts idleleo/xray/nginx versions, /etc/idleleo_build_versions
+  pinned fields, symlinks (/usr/bin/idleleo, xray config, /usr/local/share/xray),
+  geo data present in share/xray and all state dirs.
+- R02: in a real container, status before config (direct mode, in-container, no
+  config), install direct reality config at root "/" (xray -test ok), gate
+  refuses missing IDLELEO_ALLOW_SYSTEM_WRITES, container up starts xray and
+  reserves port 18444, status alive/pid, second up idempotent same pid, down
+  stops xray and is idempotent. Entrypoint `start` with shared named volumes
+  auto-starts via Go container mode, watchdog restarts a SIGKILLed xray,
+  SIGTERM stops services cleanly, `exec` passthrough works, and default
+  `idleleo` mode enters installer on empty conf.
+- R03: validates docker-compose config (host network, NET_ADMIN, TZ,
+  11 state volumes, 2 CPU/512M limits, logging 10m x3, tty/stdin), then runs
+  real `docker compose up -d --build`, waits healthy, inspects container host
+  config/mounts/limits/logging/health, and `docker compose down -v` removes
+  container and volumes.
+
+## Harness failures observed and fixed before final runs (real CI iterations)
+
+All initial failures were in the verification harness/environment adaptation,
+not hidden pass results; each was fixed and re-run until green:
+- systemd: missing python3 in base images; CentOS curl vs curl-minimal conflict;
+  CentOS nginx missing libxcrypt-compat; distro nginx unit auto-start conflict
+  and pid path mismatch; Xray copy path collision; permission assertion corrected
+  to xray:xray for /var/log/xray.
+- arm64: `xray version | head -1` SIGPIPE under pipefail; generated config log
+  path permissions rewritten for non-root test; Debian cloud image filename
+  includes version; missing ipxe-qemu romfile for virtio-net.
+- firewall/fail2ban: firewall status JSON schema assertion and packet-counter
+  normalization before baseline diff; fail2ban test log timestamps updated to
+  current UTC time so entries fall within findtime.
+- docker: Dockerfile /usr/local/share/xray directory symlink bug fixed and geo
+  data preserved; volume state paths added to Dockerfile+compose; entrypoint
+  persistence test uses shared named volumes; pipefail SIGPIPE when scanning
+  container logs; Docker inspect returns CAP_NET_ADMIN uppercase.
+- relay: node image missing python3; distro nginx boot autostart/pid reload
+  symlink; doctor unsupported `--container` flag; relay_json consumed command
+  argument; wait for nginx reload before dead-backend assertion.
+
+## Still UNVERIFIED after local + CI (blocked, not marked pass)
+
+- T02 native ACME (lego) public CA issuance/renewal: no public domain pointing
+  at the test host and no public ACME CA challenge path on local sandbox or
+  GitHub runner; not simulated as real issuance.
+- W02 production signed release-manifest channel: production Ed25519 signing
+  key / trust anchor and real signed release assets do not exist locally or in
+  the repo; local tests used a test key via IDLELEO_RELEASE_PUBKEY_FILE and
+  verified that the production anchor rejects foreign signatures (W04/C18/N02/
+  W06 coverage only under test anchor).
+- W08/W09/W13/W14/W16 Rill integration: no real Rill runtime/bundle/kit or
+  native systemd assets available; only fake manager and unit tests exist.
+- Other unchanged limits from section 1-3 of 13-REMAINING-LIMITATIONS.md remain
+  (e.g. go test -race lacks gcc/clang; full arm64 VM is TCG emulation only;
+  C08/C23 remain PARTIAL as noted in the matrix).

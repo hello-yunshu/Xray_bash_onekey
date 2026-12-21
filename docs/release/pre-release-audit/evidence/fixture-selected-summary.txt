@@ -1,0 +1,10 @@
+F06 rc=0 secs=1 PASS write failure is FAILED: FAILED PASS write failure records FAILED: [{"id": "1797759926574692520-22317", "state": "FAILED", "target": "/tmp/audit-ev/sel/F06/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/true", "oldSha256": "f707927c153c0246ba36dd408841136883b137935d0d367377e9724699c2fd30", "newSha256": "2267d58e2c505fdc04b781c39a1193e610a0c == F06: 122 passed, 0 failed, 0.83s == 
+F19 rc=0 secs=1 == F19: 136 passed, 0 failed, 0.56s == 
+F27 rc=0 secs=1 == F27: 29 passed, 0 failed, 0.31s == 
+F22 rc=1 secs=0 FAIL Bash status creates a default config when none exists FAIL Bash reports installed=true on an empty root (documented divergence): None == F22: 64 passed, 10 failed, 0.67s == 
+F04 rc=2 secs=1 UNSUPPORTED_ENVIRONMENT: F04 primary validation requires a real nginx binary == F04: 51 passed, 0 failed, 0.15s == 
+F21 rc=124 secs=60 
+F16 rc=0 secs=1 == F16: 94 passed, 0 failed, 0.87s == 
+F17 rc=0 secs=10 == F17: 113 passed, 0 failed, 9.95s == 
+F25 rc=0 secs=1 == F25: 78 passed, 0 failed, 0.65s == 
+DONE

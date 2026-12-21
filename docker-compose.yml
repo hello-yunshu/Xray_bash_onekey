@@ -14,6 +14,12 @@ services:
       - xray-conf:/etc/idleleo/conf
       - xray-cert:/etc/idleleo/cert
       - xray-info:/etc/idleleo/info
+      - xray-v1:/etc/idleleo/v1
+      - xray-acme:/etc/idleleo/acme
+      - xray-alerts:/etc/idleleo/alerts
+      - xray-schedule:/etc/idleleo/schedule
+      - xray-backup:/etc/idleleo/backup
+      - xray-state:/var/lib/idleleo
       - xray-logs:/var/log/xray
       - acme-data:/root/.acme.sh
     logging:
@@ -33,5 +39,11 @@ volumes:
   xray-conf:
   xray-cert:
   xray-info:
+  xray-v1:
+  xray-acme:
+  xray-alerts:
+  xray-schedule:
+  xray-backup:
+  xray-state:
   xray-logs:
   acme-data:

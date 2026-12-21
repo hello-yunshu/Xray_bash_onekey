@@ -1,0 +1,170 @@
+# pre-fix probe evidence (run 2026-12-20T18:29:54+0800)
+# pre-fix binary: /tmp/idleleo-pre sha256=51f05ac9598128f68a4df06ccba7f3f87f6c9f58a54cdcd84febb53e0c8e3610 commit=f4a9e73d11168db06bdf080adccdfbf833aaf720 (PR #201 head)
+# fixed binary:  /tmp/idleleo-fix sha256=1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171 commit=17453135c8331ce985564912f43a2d1f00a09e6b
+
+$ pre:invalid-listen: /tmp/idleleo-pre --root /tmp/pre-probe-root xray generate --mode none --transport ws --listen not-an-ip --allow-non-loopback --out /tmp/pre-probe-out/pre-bad.json --json
+[exit 0]
+STDOUT: {
+  "mode": "none",
+  "transport": "ws",
+  "port": 10086,
+  "publicPort": 10086,
+  "listen": "not-an-ip",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "c39d6e14-4b76-4c5f-b70d-518538f3ff0c",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "c39d6e14-4b76-4c5f-b70d-518538f3ff0c",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://c39d6e14-4b76-4c5f-b70d-518538f3ff0c@not-an-ip:10086?encryption=none&security=none&type=ws&path=/ray/&host=not-
+STDERR: 
+ -> wrote=True
+
+$ fix:invalid-listen: /tmp/idleleo-fix --root /tmp/pre-probe-root xray generate --mode none --transport ws --listen not-an-ip --allow-non-loopback --out /tmp/pre-probe-out/fix-bad.json --json
+[exit 2]
+STDOUT: 
+STDERR: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+invalid listen address "not-an-ip": expected an IPv4 or IPv6 literal
+
+ -> wrote=False
+
+$ pre:ws+xhttp: /tmp/idleleo-pre --root /tmp/pre-probe-root xray generate --mode tls --transport ws+xhttp --domain example.com --cert /tmp/nonexist.crt --cert-key /tmp/nonexist.key --out /tmp/pre-probe-out/pre-wx.json --json
+[exit 2]
+STDOUT: 
+STDERR: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+unsupported transport "ws+xhttp" for mode tls
+
+ -> wrote=False
+
+$ fix:ws+xhttp: /tmp/idleleo-fix --root /tmp/pre-probe-root xray generate --mode tls --transport ws+xhttp --domain example.com --cert /tmp/nonexist.crt --cert-key /tmp/nonexist.key --out /tmp/pre-probe-out/fix-wx.json --json
+[exit 0]
+STDOUT: {
+  "mode": "tls",
+  "transport": "ws+xhttp",
+  "port": 10000,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "f66de6fd-25a3-40bd-97af-8d2cfb876232",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "f66de6fd-25a3-40bd-97af-8d2cfb876232",
+  "privateKey": "",
+  "publicKey": "",
+  "serverName": "example.com",
+  "shareUri": "vless://f66de6fd-25a3-40bd-97af-8d2cfb876232@example.com:443?encryption=none&security
+STDERR: 
+ -> wrote=True
+
+$ pre:reality-shortid: /tmp/idleleo-pre --root /tmp/pre-probe-root xray generate --mode reality --transport raw --domain example.com --out /tmp/pre-probe-out/pre-reality.json --json
+[exit 0]
+STDOUT: {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "2eaebb1e-cc79-42ef-9806-d180699bef9d",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "2eaebb1e-cc79-42ef-9806-d180699bef9d",
+  "shortId": "48bd18cb",
+  "shortIds": [
+    "48bd18cb"
+  ],
+  "privateKey": "7LHgbTiA5lbRbUsCMQUtlfT7T4xe_x1B8Yd5i_mIaHo",
+  "publicKey": "U
+STDERR: 
+ -> shortIds=['48bd18cb']
+
+$ fix:reality-shortid: /tmp/idleleo-fix --root /tmp/pre-probe-root xray generate --mode reality --transport raw --domain example.com --out /tmp/pre-probe-out/fix-reality.json --json
+[exit 0]
+STDOUT: {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "bfcf6590-aa25-40b1-88c6-53502546cf89",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "bfcf6590-aa25-40b1-88c6-53502546cf89",
+  "shortId": "bd75caeb8136e2e1",
+  "shortIds": [
+    "bd75caeb8136e2e1"
+  ],
+  "privateKey": "-p_v3MIbWsLc--tyeRXZBpfQJHK_zBUuulfGriy1MQ8",
+ 
+STDERR: 
+ -> shortIds=['bd75caeb8136e2e1']
+
+$ pre:share-inbound-1: /tmp/idleleo-pre --root /tmp/scn-final xray share --path /tmp/pre-share-config.json --inbound 1 --host example.com --json
+[exit 0]
+STDOUT: {
+  "mode": "none",
+  "transport": "ws",
+  "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+  "email": "ws@hey.run",
+  "host": "example.com",
+  "port": 10000,
+  "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:10000?encryption=none&security=none&sni=example.com&type=ws&path=/ray/&host=example.com#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: example.com\n    port: 10000\n    uuid: ea92fa93-418b-456a-a827-5cf8a3acd05c\n    ne
+STDERR: 
+ -> transport=ws port=10000 security=None publicPort=None uriHead=vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:10000?encryption=none&security=none&sni=exa
+
+$ fix:share-inbound-1: /tmp/idleleo-fix --root /tmp/scn-final xray share --path /tmp/pre-share-config.json --inbound 1 --host example.com --json
+[exit 0]
+STDOUT: {
+  "mode": "none",
+  "transport": "ws",
+  "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+  "email": "ws@hey.run",
+  "host": "example.com",
+  "port": 10000,
+  "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:10000?encryption=none&security=none&sni=example.com&type=ws&path=/ray/&host=example.com#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: example.com\n    port: 10000\n    uuid: ea92fa93-418b-456a-a827-5cf8a3acd05c\n    ne
+STDERR: 
+ -> transport=ws port=10000 security=None publicPort=None uriHead=vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:10000?encryption=none&security=none&sni=exa
+
+pre menu node 40x24 en: lines=26 maxwidth=45 overflow=1
+  [45]   2  Show connection and sharing details  [!]
+
+pre menu node 40x24 fr: lines=28 maxwidth=62 overflow=3
+  [62]   2  Afficher les informations de connexion et de partage  [!]
+  [42]   4  Modifier le port d’entrée public  [!]
+  [46]   5  Modifier le transport et le domaine…  [!]
+
+pre menu node 40x24 ru: lines=27 maxwidth=46 overflow=2
+  [46]   2  Показать данные подключения и ссылки  [!]
+  [41]   4  Изменить публичный входной порт  [!]
+
+fix menu node 40x24 en: lines=27 maxwidth=36 overflow=0
+
+fix menu node 40x24 fr: lines=31 maxwidth=37 overflow=0
+
+fix menu node 40x24 ru: lines=29 maxwidth=36 overflow=0

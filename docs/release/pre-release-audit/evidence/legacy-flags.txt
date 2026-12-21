@@ -1,0 +1,44 @@
+{
+  "-1": {
+    "rc": 2,
+    "outHead": [
+      "Idleleo · Xray 管理器 0.2.0-phase04",
+      "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+    ]
+  },
+  "-2": {
+    "rc": 2,
+    "outHead": [
+      "Idleleo · Xray 管理器 0.2.0-phase04",
+      "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+    ]
+  },
+  "-3": {
+    "rc": 2,
+    "outHead": [
+      "Idleleo · Xray 管理器 0.2.0-phase04",
+      "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+    ]
+  },
+  "-uu": {
+    "rc": 2,
+    "outHead": [
+      "Idleleo · Xray 管理器 0.2.0-phase04",
+      "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+    ]
+  },
+  "--backup": {
+    "rc": 2,
+    "outHead": [
+      "Idleleo · Xray 管理器 0.2.0-phase04",
+      "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+    ]
+  },
+  "--restore": {
+    "rc": 2,
+    "outHead": [
+      "Idleleo · Xray 管理器 0.2.0-phase04",
+      "用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>"
+    ]
+  }
+}

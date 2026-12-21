@@ -1,0 +1,49 @@
+command: targeted P2 regression tests (verbose)
+commit: 6b40e41db01e7ed2473b1352ae2a6528a857d4e3
+binary: /tmp/idleleo-p2 sha256=9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e
+timestamp: 2026-12-20T21:36:13+08:00
+=== RUN   TestSubcommandHelpIsNotExecuted
+--- PASS: TestSubcommandHelpIsNotExecuted (0.00s)
+=== RUN   TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries
+--- PASS: TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries (0.02s)
+=== RUN   TestMenuInstallTypeOrderingAndCertificateModes
+--- PASS: TestMenuInstallTypeOrderingAndCertificateModes (0.00s)
+=== RUN   TestSubcommandHelpPrintsUsageAndFlagTablesWithoutExecuting
+--- PASS: TestSubcommandHelpPrintsUsageAndFlagTablesWithoutExecuting (0.00s)
+=== RUN   TestLegacyXTLSFlagReportsDedicatedRemovalReason
+--- PASS: TestLegacyXTLSFlagReportsDedicatedRemovalReason (0.00s)
+=== RUN   TestLegacyTrafficBlockerFlagMapsToBlockStatus
+--- PASS: TestLegacyTrafficBlockerFlagMapsToBlockStatus (0.00s)
+=== RUN   TestMenuRealityBalanceSecondaryChoice
+--- PASS: TestMenuRealityBalanceSecondaryChoice (0.00s)
+=== RUN   TestMenuHomeStatusExtrasReportsRillRillMLAndLocalPort
+--- PASS: TestMenuHomeStatusExtrasReportsRillRillMLAndLocalPort (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.124s
+=== RUN   TestAdoptRuntimeRejectsLegacyXTLSWithActionableError
+--- PASS: TestAdoptRuntimeRejectsLegacyXTLSWithActionableError (0.00s)
+=== RUN   TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting
+--- PASS: TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.024s
+=== RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups
+--- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.06s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.081s
+=== RUN   TestResolveVersionPinsCustomPathAndMetadataPreservesKeys
+--- PASS: TestResolveVersionPinsCustomPathAndMetadataPreservesKeys (0.01s)
+=== RUN   TestValidateStagedRunsXrayTestWithStagedAssets
+--- PASS: TestValidateStagedRunsXrayTestWithStagedAssets (0.03s)
+=== RUN   TestMigrateLegacyDirMovesAndLinksWithBackupOnConflict
+--- PASS: TestMigrateLegacyDirMovesAndLinksWithBackupOnConflict (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.064s
+=== RUN   TestAssertCertRenewalSchedulerStatesAndFailures
+--- PASS: TestAssertCertRenewalSchedulerStatesAndFailures (0.01s)
+=== RUN   TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure
+--- PASS: TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure (0.04s)
+=== RUN   TestGeodataJobMigratesLegacyDirectoryBeforeRefresh
+--- PASS: TestGeodataJobMigratesLegacyDirectoryBeforeRefresh (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.085s
+targeted_exit=0

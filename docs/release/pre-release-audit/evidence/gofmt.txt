@@ -1,0 +1,3 @@
+command: gofmt -l internal cmd
+commit: 985e3b12df877646f55c7886fa89e4fde9bed006
+timestamp: 2026-12-20T21:49:00+08:00

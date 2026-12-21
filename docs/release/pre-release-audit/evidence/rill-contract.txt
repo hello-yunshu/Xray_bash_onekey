@@ -1,0 +1,44 @@
+# commit: 41db2b30bc4d2f2f0adbb563d27540e0bcf18594
+# timestamp: 2026-12-20T20:59:55.335402+08:00
+# note: canonical pin/bundle/installer/HOST_CONTRACT synced from PR #202 head 9837611f (canonical 1.0.1 e41f6fc); PR #200 RillML 1.10 remains open/conflicting
+$ python3 scripts/verify_rill_host_contract.py
+{"contract": "xray-rill-host-surface", "digest": "01fa937cb435aca135e0e93bb892a55ffe07bdc41871f111aad868f63840a000", "schemaVersion": 2, "semanticVersion": 2}
+PASS: Rill host contract matches install.sh source
+exit=0
+$ sha256sum assets/rill-xray-agent-xray-bundle.tar.gz
+11d08427ee138ff4796dff9011eb21a9a7a9732bff63ffb4b83861182c3e007c  assets/rill-xray-agent-xray-bundle.tar.gz
+# RILL_CANONICAL_PIN.json
+{
+  "bundleSha256": "11d08427ee138ff4796dff9011eb21a9a7a9732bff63ffb4b83861182c3e007c",
+  "canonicalCommit": "e41f6fc730ca51df38bd3ac48c98f5458e485437",
+  "canonicalDigest": "30d7f37ae452de863f137078442f14deffdab5c11cc01f05f8bb6ae813d3622d",
+  "nativeHelpers": {
+    "aarch64-linux-musl": {
+      "asset": "rill-xray-agent-install-aarch64-linux-musl",
+      "sha256": "c60666e523d7a226b683a8328ad41f939a491d4d0629f3ea545aa990823be9a5"
+    },
+    "arm-linux-musleabihf": {
+      "asset": "rill-xray-agent-install-arm-linux-musleabihf",
+      "sha256": "53f51f00e6fa0c3971dc2e5d032ef794c62df6d58e11a40cc8a09b48cf0c3cb9"
+    },
+    "x86_64-linux-musl": {
+      "asset": "rill-xray-agent-install-x86_64-linux-musl",
+      "sha256": "886208283522e996706ab2a83ce9d46cbddfebbc286bae9bba524efee0c6bf7d"
+    }
+  },
+  "schemaVersion": 2
+}
+
+# HOST_CONTRACT.json
+{
+  "contract": "xray-rill-host-surface",
+  "digest": "01fa937cb435aca135e0e93bb892a55ffe07bdc41871f111aad868f63840a000",
+  "hostOwnedFiles": {
+    "install.sh#RILL_XRAY_AGENT_INTEGRATION": "d599e02abed137e9cb02cc5eebce1ee5cf752e80ee5d14a10c210092842b0147",
+    "install.sh#RILL_XRAY_AGENT_RELEASE_SURFACE": "fa515db5dfbedf0fe0f5e20eadedd114e438751c76a8e66b2e00f85f42cd1d91"
+  },
+  "repository": "hello-yunshu/Xray_bash_onekey",
+  "schemaVersion": 2,
+  "semanticVersion": 2
+}
+
