@@ -119,7 +119,7 @@ func WriteNginxFragment(ctx context.Context, spec NginxFileSpec) ([]NginxFragmen
 			return nil, "", nil, fmt.Errorf("upstream fragment content must start with 'server '")
 		}
 	}
-	dir, err := paths.Join(nginxDirRel, true)
+	dir, err := paths.Join(nginxDirRel, false)
 	if err != nil {
 		return nil, "", nil, err
 	}
