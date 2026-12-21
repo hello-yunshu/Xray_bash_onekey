@@ -11,7 +11,7 @@
 [PR #226 feat(nginx): generic fragment file manager]
 - 新增 internal/deploy/nginxfiles.go + internal/cli/nginxfiles.go：.serverNames、.realityServers、.wsServers、.grpcServers、.xhttpServers 列表/写入/删除。
 - 每次写入/删除过 nginx -t，失败恢复旧内容或删除新文件；成功才 reload；拒绝路径穿越。
-- 本机命令：PATH=/Users/yunshu/sdk/go1.26.2/bin:$PATH go test ./internal/deploy -run TestNginxFiles -count=1 → ok（exit 0）。
+- 本机命令：go test ./internal/deploy -run TestNginxFiles -count=1 → ok（exit 0）。
 - 本机命令：go build ./... → ok（exit 0）；go vet ./internal/deploy ./internal/cli → ok（exit 0）。
 - 虚拟容器真实 nginx 1.30.9 验证待补，不计为已闭环。
 
