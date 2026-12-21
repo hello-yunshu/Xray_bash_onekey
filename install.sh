@@ -14191,9 +14191,9 @@ ensure_go_schedule_installed() {
     if [[ -n "${domain:-}" ]]; then
         args+=(
             "--cert-domain" "${domain}"
-            "--cert-webroot" "${idleleo_conf_dir#/}"
-            "--cert-out" "${ssl_chainpath#/}/xray.crt"
-            "--cert-key-out" "${ssl_chainpath#/}/xray.key"
+            "--cert-webroot" "${idleleo_conf_dir}"
+            "--cert-out" "${ssl_chainpath}/xray.crt"
+            "--cert-key-out" "${ssl_chainpath}/xray.key"
         )
     fi
     [[ -n "${custom_email:-}" ]] && args+=("--acme-email" "${custom_email}")

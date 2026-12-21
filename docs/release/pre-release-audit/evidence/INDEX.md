@@ -53,3 +53,10 @@
 - `final-hashes.txt`：更新为最终候选二进制 SHA256、代码提交 `4d0ec907`、最终 CI run 与剩余 UNVERIFIED 列表。
 - 仍 UNVERIFIED（不计通过）：T02（公网 ACME/域名/CA）、W02（生产签名发布通道/密钥/资产）、W08/W09/W13/W14/W16（真实 Rill runtime/bundle/kit/systemd 资产）；详见 `13-REMAINING-LIMITATIONS.md` §10.3。
 
+## 2026-12-21 收尾轮补充证据
+
+| 文件 | 类型 | 产生方式 | 关键字段/说明 |
+|---|---|---|---|
+| `round-20261221-t02-w02-rill.txt` | 仿真/虚拟环境运行 | Pebble 仿真 + 单 Ed25519 临时密钥闭环 + arm64 systemd 容器真实 Rill 1.10.0 资产 | T02 签发/renew/skip；W02 applied/tampered 拒签/rolled-back/refused-downgrade；W08/W09/W13/W14/W16 真实 runtime mode/verify/diagnose/timeline/route-stage/upgrade/uninstall/reinstall；均标注仿真/虚拟环境，密钥指纹 59221067…97bf，密钥未入库已清理 |
+| `round-20261221-nginx-geodata.txt` | 虚拟容器运行 | 真实 nginx 1.30.9 + xray 26.11.9 + 真实 Loyalsoldier GeoData + iftop | 真实 nginx 安装 nginxVerified=True（TLS ws 与 reality-nginx）；isolate 03-isolate.conf 生成；decoy 需托管 prefix 未通过；真实 GeoData 17 规则 dry-run，geosite:cc 限制与 Bash 同源；iftop 已安装无 Go 集成 |
+| `../15-P2-P3-FINAL-DISPOSITIONS.md` | 文档 | P2(83)/P3(9) 逐项结论汇总 | 已关闭 50（含 6 仿真/虚拟）/需条件 11/需用户决策 4/不做 18；P3：需条件 3、已关闭 4、不做 2 |

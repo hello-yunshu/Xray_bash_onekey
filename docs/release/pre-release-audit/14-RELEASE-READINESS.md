@@ -110,3 +110,13 @@
 - 虚机矩阵（QEMU/KVM Debian/Ubuntu/CentOS + arm64 + Pebble/dnsmasq/Docker + 双虚机）**未完成/阻断**：本会话缺少 qemu/镜像/systemd/Docker，探测见 `evidence/p1-virtual-env-blocked.txt`；未将模拟或宿主实测冒充虚机/系统级验证。
 - 统计：FULL_EQUIVALENT `87`、FULL_BETTER `13`、PARTIAL `29`、MISSING `4`、UNVERIFIED `50`（56→50）、验证通过行 `100/183`（54.6%）；P1 未关闭 `7 → 1`（仅 R10 PARTIAL）；p2Open `97 → 83`（实际差异 80，另 3 项为 FULL_BETTER Go 增强修复提交列为 `-`）；p3Open `9`；`recompute_stats.py` 断言一致。
 - 最终候选二进制 `/tmp/idleleo-p2` SHA256 `5eeec6c179fbc043d4e5545e817b2e15e9fc047caf88bdb61eaa0cab7280cfba`（由最终 Go 源 `985e3b12` 构建）；整体裁决仍为 **NO-GO**（50 项 UNVERIFIED + 1 项 P1 R10 + 未完成虚机/系统级验证）。未合 main、未推 tag、未发 Release。
+
+
+## 2026-12-21 收尾轮状态（PR #209–#218 堆叠 + 结论更新）
+
+- **裁决仍维持 NO-GO**（本审计不提前宣布 GO，也不发布 Go 版）：P1 未解决 `0`（R10 已随 main@5889e603 并入 #200/#202 关闭），UNVERIFIED `0`（CSV 结果口径），但 P2 仍有 11 项需条件、4 项需用户决策、18 项不做，P3 有 3 项需条件、2 项不做；另有 `go test -race` 未执行（L-31）与真实公网/物理宿主条件缺口。
+- 矩阵统计（`recompute_stats.py` → `MATCHES 05-FEATURE-PARITY-STATS.json`）：total 183；FULL_EQUIVALENT 135 / FULL_BETTER 13 / PARTIAL 31 / MISSING 4 / UNVERIFIED 0；verifiedRows 148（80.9%）；p1Open 0、p2Open 83、p3Open 9；fixed 68；unverifiedPct 0.0%。
+- 拆分 PR（堆叠，需按序合并并改后续 base 为 main）：#209 legacy CLI flags → #210 UUIDv5/Reality → #211 调度与自更新 → #212 证书与 user-managed → #213 stats 启停 → #214 Rill 管理 → #215 菜单向导/中转 → #216 数据安全备份 → #217 Nginx 部署 → #218 审计验证工具/i18n/证据与文档；每个 PR 独立 gofmt/go vet/go test 与相关 parity 门禁。
+- 本轮新增验证（仿真/虚拟环境均标注）：T02 Pebble 仿真；W02 单密钥签名发布闭环仿真；W08/W09/W13/W14/W16 真实 Rill 1.10.0 资产在 arm64 systemd 容器通过；真实 nginx 1.30.9 + 真实 xray 26.11.9 + 真实 GeoData 验证见 `evidence/round-20261221-*.txt`。
+- 仍需用户决策：①是否正式发布 Go 版（当前禁止，Bash v3.3.7 仍为默认入口）；②生产签名私钥长期托管方式（当前单密钥策略）；③会改变功能范围的取舍项：P11（模式切换复用旧值）、G14（Rill 两阶段卸载/RillML 卸载范围）、W01（默认自更新通道信任/URL）、R07（签名 Go Release 资产准备）。
+- 离 GO 最低条件：合并 PR 并保持全套门禁绿；在具备 gcc/clang 环境跑 `CGO_ENABLED=1 go test -race -count=1 ./...`；补真实公网 ACME/真实域名 T02、真实公网数据面与 R12 Bash 存量迁移验证、N07 托管 Nginx decoy 全产物验证；由用户决定上述 4 项并确定发布 Go 正式版；之后才能评估 GO WITH CONDITIONS。
