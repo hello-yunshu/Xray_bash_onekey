@@ -83,6 +83,21 @@ jobs:
           echo "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /tmp/xray-release-gate-dir/xray" | sha256sum -c -
           sudo install -m 0755 /tmp/xray-release-gate-dir/xray /opt/xray/xray
           rm -rf /tmp/xray-release-gate.zip /tmp/xray-release-gate-dir
+          sudo mkdir -p /opt/idleleo-geodata
+          curl -fsSL --retry 3 -o /tmp/geoip.dat \
+            "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat"
+          curl -fsSL --retry 3 -o /tmp/geosite.dat \
+            "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat"
+          echo "ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef  /tmp/geoip.dat" | sha256sum -c -
+          echo "31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602  /tmp/geosite.dat" | sha256sum -c -
+          sudo install -m 0644 /tmp/geoip.dat /opt/idleleo-geodata/geoip.dat
+          sudo install -m 0644 /tmp/geosite.dat /opt/idleleo-geodata/geosite.dat
+          rm -f /tmp/geoip.dat /tmp/geosite.dat
+          # F15 drops to uid 65534 and executes the pinned Bash baseline script;
+          # place a world-readable copy outside the runner home directory.
+          sudo rm -rf /opt/parity-legacy
+          sudo cp -a "$GITHUB_WORKSPACE/legacy" /opt/parity-legacy
+          sudo chmod -R a+rX /opt/parity-legacy
 
       - name: Phase 04 release gate (blocks while any feature is PENDING)
         working-directory: current
@@ -115,8 +130,9 @@ jobs:
             "GITHUB_ACTIONS=$GITHUB_ACTIONS" \
             "GITHUB_SHA=$GITHUB_SHA" \
             "IDLELEO_XRAY_BIN=/opt/xray/xray" \
+            "IDLELEO_GEO_DIR=/opt/idleleo-geodata" \
             python3 tests/go-parity/parity/scripts/check_release_gate.py \
-              --bash-repo ../legacy \
+              --bash-repo /opt/parity-legacy \
               --native-go-dir . \
               --native-package ./cmd/parity-adapter \
               --go-cli-package ./cmd/idleleo \
