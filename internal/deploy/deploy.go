@@ -929,17 +929,20 @@ func verifyNginx(ctx context.Context, bin, conf string, frags map[string]string,
 	}
 
 	var wrapper strings.Builder
+	stream := strings.Contains(conf, "stream {")
+	if stream {
+		// Ubuntu/Debian ship the stream module dynamically; load_module is a
+		// main-context directive and nginx rejects it once "events" has started,
+		// so it must be emitted before any other directive.
+		if module := streamModule(ctx, bin); module != "" {
+			wrapper.WriteString("load_module " + module + ";\n")
+		}
+	}
 	wrapper.WriteString("worker_processes 1;\n")
 	wrapper.WriteString("pid " + filepath.Join(tmp, "nginx.pid") + ";\n")
 	wrapper.WriteString("error_log " + filepath.Join(tmp, "error.log") + " notice;\n")
 	wrapper.WriteString("events { worker_connections 128; }\n")
-	stream := strings.Contains(conf, "stream {")
 	if stream {
-		// Ubuntu ships the stream module dynamically; loading it is required
-		// before nginx can parse a stream block.
-		if module := streamModule(ctx, bin); module != "" {
-			wrapper.WriteString("load_module " + module + ";\n")
-		}
 		wrapper.WriteString(body)
 		// ssl_reject_handshake belongs to ngx_http_ssl_module: the Bash
 		// isolate site is included from the http block, never from stream.
@@ -974,10 +977,16 @@ var moduleProbeTimeout = host.DefaultTimeout
 // it. The probe goes through host.Run so it gets the fixed PATH, a hard timeout
 // and the same redaction as every other external command.
 func streamModule(ctx context.Context, bin string) string {
+	if !filepath.IsAbs(bin) {
+		// Never resolve "nginx" through the caller or host PATH; managed and
+		// external probes always pass an absolute binary path.
+		return ""
+	}
 	res, err := host.Run(ctx, host.ExecSpec{
 		Path: bin, Args: []string{"-V"}, Timeout: moduleProbeTimeout,
 	})
-	if err != nil || res.ExitCode != 0 || !strings.Contains(res.Stdout, "--with-stream=dynamic") {
+	probe := res.Stdout + "\n" + res.Stderr
+	if err != nil || res.ExitCode != 0 || !strings.Contains(probe, "--with-stream=dynamic") {
 		return ""
 	}
 	// The module that belongs to this nginx build wins over a host-wide path:
