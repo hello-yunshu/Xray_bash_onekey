@@ -130,8 +130,9 @@ jobs:
             "GITHUB_ACTIONS=$GITHUB_ACTIONS" \
             "GITHUB_SHA=$GITHUB_SHA" \
             "IDLELEO_XRAY_BIN=/opt/xray/xray" \
+            "IDLELEO_GEO_DIR=/opt/idleleo-geodata" \
             python3 tests/go-parity/parity/scripts/check_release_gate.py \
-              --bash-repo ../legacy \
+              --bash-repo /opt/parity-legacy \
               --native-go-dir . \
               --native-package ./cmd/parity-adapter \
               --go-cli-package ./cmd/idleleo \
