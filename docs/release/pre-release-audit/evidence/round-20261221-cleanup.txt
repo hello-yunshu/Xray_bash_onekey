@@ -1,0 +1,35 @@
+# 2026-12-21 临时资源与 Git 引用清理证据
+
+环境标注：用户本地 macOS 工作副本 + GitHub 远端仓库（仅清理本轮审计产生的临时资源；未触碰其他项目/用户文件）。
+
+## 1. 远端分支清理
+
+- 已删除的已合并旧分支（正常 `git push origin --delete`）：
+  `docs/audit-round-225-227`、`feat/c23-allow-major-test`、`feat/p1-install-warnings`、`feat/p2-menus`、`feat/s13-country-presets-test`。
+- 本轮已合并 PR 分支在各自 squash merge 时已由 GitHub 删除（#226/#229/#232/#235/#236/#237/#238/#239 分支及 #240 `fix/rc-gate-geodata-legacy`）。
+- 清理后 `git ls-remote --heads origin` 仅保留：
+  - `refs/heads/main`
+  - `refs/heads/audit/pre-release-20261220`（必要审计分支）
+
+## 2. 本地 worktree / 分支 / 远端跟踪引用清理
+
+- 移除旧 worktree `xray-host-rill-110`（清理前 `git status --short` 为空）；`git worktree list` 仅剩主工作树 `Xray_bash_onekey [main]`。
+- 删除本地旧分支：`backup/pre-squash-20261118`、`codex/rill-1.10`、`docs/audit-round-225-227`、`docs/ext-virtual-evidence-20261221`、`feat/c23-allow-major-test`、`feat/p1-install-warnings`、`feat/p2-add-transport`、`feat/p2-menus`、`feat/s13-country-presets-test`、`work/go-hardening-parity-20261119`。
+- 删除本地陈旧 `refs/remotes/pr/*` 共 131 条；`git fetch --prune origin` 清掉已删除的远端 feature/fix 跟踪引用；`git for-each-ref refs/remotes/pr` 计数为 0。
+- 清理后本地分支仅 `main`；`git branch -a` 仅 `main` 与 `origin/main`、`origin/audit/pre-release-20261220`。
+
+## 3. 临时文件 / 容器 / 网络 / 密钥清理
+
+- 已删除审计临时目录与文件（均位于系统临时目录，不涉及项目/用户资料）：
+  - 审计工作目录（日志、虚拟 nginx/Pebble 隔离根、临时二进制与测试 certs）；
+  - RC 资产下载临时目录；
+  - 合并辅助文件与定向日志。
+- 清理后校验：审计工作目录、RC 资产下载目录、合并辅助文件与定向日志均不存在（检查计数为 0）；上述临时路径全部已删除。
+- 虚拟审计容器/网络：`docker ps -a` 与 `docker network ls` 中所有 `audit-*` 容器/网络均已删除（本地 Docker 镜像保留供既有环境使用，未额外清理用户镜像）。
+- 临时 Ed25519 密钥：测试/RC 临时密钥只存在于运行期临时目录与 GitHub secret，未写入仓库；`git ls-files` 无 `idleleo-release*` / 临时 `*.pem` 文件；仓库工作树无未跟踪密钥文件。
+- 工作树：最终证据/矩阵/文档 PR 正常合并后，本地 `main` fast-forward 到合并提交，`git status --porcelain` 为空。
+
+## 4. 远端标签边界
+
+- `git ls-remote --tags origin 'refs/tags/go-*'` 仅有 `refs/tags/go-v0.3.0-rc.1`（预发布）；无其他 Go tag，无正式 Go Release。
+- Bash 标签 `v3.3.0`–`v3.3.7` 保持原样，Bash v3.3.7 仍为默认入口。

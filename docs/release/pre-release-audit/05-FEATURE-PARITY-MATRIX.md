@@ -47,8 +47,8 @@
 | C20 | 统计 CLI | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：stats query/reset 与 --watch 采样真实本地 Xray API，返回统计计数 |
 | C21 | 信息与日志快捷参数 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：xray share/show/logs show error/access/--follow/legacy -xe 均按预期输出；shareUri 为真实 vless:// |
 | C22 | 端口流量与 TCP 加速 | FULL_EQUIVALENT | P2 | bf740a2d7 | 已修复（bf740a2d7）：iftop 封装与菜单入口、tcp 原生托管；TestMenuTrafficIftop* 与 traffic/iftop 测试通过 |
-| C23 | 卸载与脚本自更新 | FULL_EQUIVALENT | P2 | bf9d9e9e8 | 已修复（bf9d9e9e8 + a3acadbf4）：allow-major 缺标志 rc4/带标志越级、-u 无频道 rc3、非 TTY rc2、卸载 --purge --container rc0 删除配置；CLI 集成与跨主版本回归通过 |
-| C24 | 隐藏/内部参数与分阶段派发 | FULL_EQUIVALENT | P2 | a3acadbf4 | 已修复（a3acadbf4）：8 个旧隐藏参数 --help 分派 rc0 且 p1_regression_test 翻译断言通过；i18n 门禁 PASS |
+| C23 | 卸载与脚本自更新 | FULL_EQUIVALENT | P2 | bf9d9e9e8 | 已修复（bf9d9e9e8 + #237 / fe15312c2）：allow-major 缺标志 rc4/带标志越级、-u 无频道 rc3、非 TTY rc2、卸载 --purge --container rc0 删除配置；CLI 集成与跨主版本回归通过 |
+| C24 | 隐藏/内部参数与分阶段派发 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：8 个旧隐藏参数 --help 分派 rc0 且 p1_regression_test 翻译断言通过；i18n 门禁 PASS |
 | I01 | reality_nginx 方案 | FULL_EQUIVALENT | P1 | 985e3b12 | 已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：真实 nginx 1.26.3（Debian stream 动态模块）+ xray 26.11.9 + 候选二进制 sandbox root 执行 reality-nginx；deploy verifyNginx 真实 nginx -t 通过（nginxVerified=true, validatorExit=0, rc=0）；修复 streamModule 读取 stderr/load_module 顺序；证据 evidence/p1-native-nginx-verification.log；VM 三系统矩阵见 13 L-02 |
 | I02 | reality_standard 方案 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | I03 | reality_transport 方案 | FULL_EQUIVALENT | - | 41db2b30b | 通过：F02/F03/F07 + xray -test；Reality+ws+xhttp 生成 raw+ws+xhttp |
@@ -144,10 +144,10 @@
 | G11 | 清理日志与 logrotate | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：logrotate enable/disable 写删配置与 dropin，真实 logrotate -d 通过；CI systemd 容器 logrotate.timer 启用且强制 rotate 成功（run 50645574809） |
 | G12 | 备份托管文件 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：备份范围扩为 etc/idleleo/{conf,cert,v1,info,alerts,acme,schedule,scripts}、usr/local/nginx、xray/idleleo 二进制、systemd 单元、root crontab、$HOME/.acme.sh 与白名单 usr/local/share/xray symlink；TestBackupScopeCoversHostAssetsAndRestoreHardens 通过 |
 | G13 | 恢复托管文件 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：restore 强制 --yes，权限下限加固、白名单 symlink 校验、旧清单文件清理纳入事务回滚；TestBackupScopeCoversHostAssetsAndRestoreHardens/TestVerifyRejectsDisallowedSymlink 通过 |
-| G14 | 完全卸载 | FULL_EQUIVALENT | P2 | a3acadbf4 | 已修复（a3acadbf4）：真实 Rill 1.10.0 bundle（sha256 acc3c7a5…/commit 9dc3dabb7588）provenance；native rillml uninstall rc2；非 purge NDJSON prepared,committed 保留 config/rillml；purge 清空；故障注入 prepared,aborted 保数据并重试清空 |
+| G14 | 完全卸载 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：真实 Rill 1.10.0 bundle（sha256 acc3c7a5…/commit 9dc3dabb7588）provenance；native rillml uninstall rc2；非 purge 保留 config/rillml；--purge 清理 RillML 路径；故障注入 prepared,aborted 保数据重试清空 |
 | G15 | 卸载 Xray/Nginx 细节 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：uninstall 默认保留配置并移除二进制/单元/metadata；--purge 同时移除配置 |
 | G16 | 遗留 XTLS 检测拒绝 | FULL_EQUIVALENT | P2 | 6b40e41d | 已修复（6b40e41d）：adopt/保留旧配置检测遗留 XTLS（xtlsSettings/security=xtls/非 vision 的 xtls flow）并拒绝，明确原因/影响未改动/下一步重装，保留 Reality vision；TestAdoptRuntimeRejectsLegacyXTLSWithActionableError 通过 |
-| W01 | 脚本自更新 | FULL_EQUIVALENT | P2 | a3acadbf4 | 已修复（a3acadbf4）：channel configure、签名 manifest apply rc0 SHA/state 校验、健康失败回滚 rc1、篡改签名拒绝 rc1、无频道 rc3；真实签名通道行为一致 |
+| W01 | 脚本自更新 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：channel configure、签名 manifest apply rc0 SHA/state 校验、健康失败回滚 rc1、篡改签名拒绝 rc1、无频道 rc3；真实签名通道行为一致；生产签名已由 RC run 50865502795 fail-closed 校验通过 |
 | W02 | 远端元数据信任 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 仿真环境单 Ed25519 临时密钥闭环（密钥不入库，已清理，SPKI SHA256 59221067b5c2c7305c48c98b1e76447c87034efc1b3f83ac005d87f60efa97bf）：sign_json 语义签名 manifest→update apply 0.2.1 applied（sha256 校验/健康检查/state 写入）→篡改 version 拒签且二进制不变→坏二进制 health 失败 rolled-back 还原 0.2.1→降级 0.2.0 refused-downgrade→status 一致；生产私钥长期托管为发布流程决策 |
 | W03 | 每日自动更新 cron | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：自动更新任务聚合 Go+Xray+Nginx，支持组件独立 manifest URL 与失败降级记录；旧 cron 默认接管、bridge 显式保留；schedule/componentupdate 回归通过 |
 | W04 | Xray 更新与回滚 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：Ed25519 签名 manifest 验签、下载、sha256 校验、reinstall/update、健康失败回滚；生产锚拒绝外部签名；生产信任锚/签名通道本身仍见 W02 |
@@ -170,13 +170,13 @@
 | R04 | 辅助脚本安装 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | R05 | Rill 脚本集 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | R06 | 发布/CI 辅助脚本 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
-| R07 | Go 打包/发布引导 | PARTIAL | P2 | 用户决策（仅 RC 预发布） | 用户决策：不发 Go 正式版、可发 RC 版；RC 预发布链路本轮实测结果与最终裁决见 14（不提前写 GO） |
+| R07 | Go 打包/发布引导 | PARTIAL | P2 | 用户决策（仅 RC 预发布） | RC 预发布全链路实测成功（run 50865502795，sourceCommit 82ecb1ac7）：F01–F28 全 PASS；生产 Ed25519 签名与内嵌公钥校验 PASS；SHA256SUMS 4/4 OK；发布 go-v0.3.0-rc.1 预发布 Release（prerelease=true）；API 仓库稳定 bridge 清单未覆盖、无 Go 正式 tag/Release、Bash v3.3.7 默认入口未改。正式版 stable 仍 NO-GO，待用户拍板 |
 | R08 | 配置模板 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | R09 | 多语言资源 | FULL_EQUIVALENT | - | - | i18n 自动审计：1582 条×6 语言，0 缺失/0 空/0 真占位符错误；216 PTY 0 溢出/0 替换符 |
 | R10 | 仓库契约产物 | FULL_EQUIVALENT | P1 | 5889e603 | main@5889e603 已并入 #200/#202：RILL_CANONICAL_PIN.json schemaVersion 2 bundleSha256 c1122311…a9（实测 assets/rill-xray-agent-xray-bundle.tar.gz 匹配）、canonicalCommit e848ed00…、canonicalDigest cef02ddd…、nativeHelpers 三 triple sha256；PROVENANCE rillMl 1.10.0 reviewedCommit 9dc3dabb…、xray reviewedCommit 1b9ea57c…、hostContractDigest 01fa937c…；python3 scripts/verify_rill_host_contract.py PASS；真实 1.10.0 bundle 已在 systemd 容器安装验证，R10 关闭 |
 | R11 | 环境变量行为开关 | PARTIAL | P3 | - | 维持不做（按任务授权保留，待用户最终拍板确认）：Bash 外壳环境变量（DESTDIR/_TEST_MODE/缓存目录等）为 Bash 实现细节；Go 以 --root/--container/--json/--lang 与显式环境变量替代。不影响功能依据：核心配置/安装/更新/卸载均不依赖这些变量，自动化脚本迁移时改写为参数即可，Go 自有沙箱/隔离根模型更明确（详见 15 §2 与 13 §3） |
-| R12 | 持久化文件与字段 | FULL_EQUIVALENT | P2 | a3acadbf4 | 已修复（a3acadbf4）：legacy bridge 映射 idc/reality_clients/sni_guard（off/on+policy/decoy domain），metadata/identity mode600、sniGuard decoy/decoy.example.invalid、无 secret；R12_OK 容器审计 + 单测通过；真实 Bash 存量主机限制见 13 |
-| GO01 | DNS-01 exec 钩子（--dns-hook/--dns-provider exec） | FULL_BETTER | P3 | a3acadbf4 | 已修复（a3acadbf4，仿真环境）：ACME exec hook 增加 60s 超时与 WaitDelay=1s，覆盖 present/cleanup/超时/失败后清理/诊断透传；单测 PASS，Pebble DNS-01 exec 签发与强制续期 rc0 |
+| R12 | 持久化文件与字段 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：legacy bridge 映射 idc/reality_clients/sni_guard（off/on+policy/decoy domain），metadata/identity mode600、sniGuard decoy/decoy.example.invalid、无 secret；R12_OK 容器审计 + 单测通过；真实 Bash 存量主机限制见 13 |
+| GO01 | DNS-01 exec 钩子（--dns-hook/--dns-provider exec） | FULL_BETTER | P3 | fe15312c2 | 已修复（PR #237 / fe15312c2，仿真环境）：ACME exec hook 增加 60s 超时与 WaitDelay=1s，覆盖 present/cleanup/超时/失败后清理/诊断透传；单测 PASS，Pebble DNS-01 exec 签发与强制续期 rc0 |
 | GO02 | DNS-01 RFC2136 动态更新（TSIG/zone/resolver） | FULL_BETTER | P3 | 674bbbc0c | 已修复（PR #235 / 674bbbc0c，仿真环境）：真实 BIND9 9.18.39 + dnsmasq 2.91 + 本地 Pebble PASS=16 FAIL=0；TSIG hmac-sha256 规范化、自动 zone/TSIG、错误 secret/无 TSIG REFUSED/不支持算法/不可达 resolver 拒绝、显式 zone、dnsmasq SOA REFUSED/NOTIMP 限制、不泄露 secret |
 | GO03 | ACME EAB（ZeroSSL/私有 CA） | FULL_BETTER | P3 | 已有实现（本轮仿真复测） | 本轮仿真复测通过（仿真环境）：Pebble EAB 缺失/错误 HMAC 均 rc=1 且不生成证书；EAB 正常签发/续期与 DNS-01 exec 路径通过；不宣称真实公网 CA |
 | GO04 | 事务日志/更新锁/崩溃恢复 | FULL_BETTER | P3 | 已有实现（本轮复测） | 本轮通过（增强）；环境限制项见 13 |

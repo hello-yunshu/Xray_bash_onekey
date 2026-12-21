@@ -1,4 +1,4 @@
-# 15 — P2/P3 最终去向表（2026-12-21 RC 前收尾轮）
+# 15 — P2/P3 最终去向表（2026-12-21 RC 预发布完成轮）
 
 > 口径：本轮以 `04-FEATURE-PARITY-MATRIX.csv` 的 `结果/修复提交/严重级别` 为准；`recompute_stats.py` 重算输出 `MATCHES 05-FEATURE-PARITY-STATS.json`。
 > 统计：total 183；FULL_BETTER 13 / FULL_EQUIVALENT 167 / PARTIAL 3 / MISSING 0 / UNVERIFIED 0；verifiedRows 180（98.4%），bashImplemented 171/171，goParityAchieved 168/171；p0Open 0、p1Open 0、p2Open 0、p3Open 2。
@@ -29,7 +29,7 @@
 
 | 编号 | 功能名称 | 结论 | 理由 |
 |---|---|---|---|
-| R07 | Go 打包/发布引导 | PARTIAL（仅 RC 预发布，待 RC 流水线实测收口） | 用户已决策**不发 Go 正式版、可发 RC 版**；构建脚本/资产模板存在，RC 走 `publish-go-bridge.yml` 的 rc 渠道并 fail-closed 校验门禁、生产签名、SHA 与预发布 Release。本轮不提前写 GO；RC 全链路最终实测结果记录在 14 与 RC 证据。 |
+| R07 | Go 打包/发布引导 | PARTIAL（RC 预发布已实测成功；stable 发布边界按用户决策未执行） | 用户决策**不发 Go 正式版、仅发 RC 预发布**。RC 全链路已于真实 GitHub Actions run `50865502795`（main `82ecb1ac7`）实测成功：F01–F28 全 PASS、生产 Ed25519 签名与内嵌公钥校验 PASS、SHA256SUMS 4/4 OK、创建 `go-v0.3.0-rc.1`（`prerelease=true`）、API 仓库稳定 bridge 清单未覆盖、无 Go 正式 tag/Release、Bash v3.3.7 默认入口未改（证据 `evidence/round-20261221-rc-release.txt`）。因只发 RC、未执行 stable 发布边界，保持 PARTIAL，不提前写 GO；正式版是否批准待用户拍板。 |
 
 ## 2. P3 逐项结论（9 项）
 
@@ -47,7 +47,7 @@
 
 ## 3. 仍需用户拍板
 
-1. **是否批准 Go 正式版（stable）**：当前裁决为 **NO-GO for stable**（未宣布 GO）；本轮只允许并准备 RC 预发布（如 `0.3.0-rc.1`），不创建 Go 正式 tag/Release，Bash v3.3.7 仍为默认入口。
+1. **是否批准 Go 正式版（stable）**：当前裁决为 **NO-GO for stable**（未宣布 GO）；RC 预发布 `0.3.0-rc.1` 已完成全链路实测并发布（run `50865502795`，`prerelease=true`），未创建 Go 正式 tag/Release，API 稳定 bridge 清单未覆盖，Bash v3.3.7 仍为默认入口。若批准正式版，另按正常流程以 `channel=stable` 触发流水线。
 2. **N11/R11 是否维持“不做”**：本轮按任务授权暂以“不做”保留并在 §2 写清不影响功能依据，但最终确认仍归用户；如要求实现，另开后续 PR，不阻塞 RC。
 
 ## 4. 验证环境声明
@@ -55,4 +55,4 @@
 - **仿真环境（非公网）**：T02/GO03 Pebble + 自建 CA + 本地 DNS；GO01 exec hook 本地模拟；GO02 真实 BIND9 9.18.39 + dnsmasq 2.91 + 本地 Pebble；W01 本地临时 Ed25519 单密钥签名 manifest（密钥用后清理未入库）。
 - **虚拟容器（真实资产）**：N06/N07/N08/N12/N13 使用真实 Nginx 1.30.6 + 真实 Xray 26.11.9；S13/S14 使用真实 Loyalsoldier GeoData（geoip sha256 `ccffaf79…` / geosite sha256 `31d02d84…`）+ 真实 Xray 26.11.9；G14/Rill 使用真实 Rill 1.10.0 canonical bundle/native helper；G08 使用真实 qrencode 4.1.1；R12 使用合成夹具（明确非真实 Bash 存量主机）。
 - **本地单测/静态检查**：T05/T06 netcfg 单测；P04 生成/share/apply 单测；U09/P09/G14/W01/C23/C24/GO01 回归单测；Linux 容器 `golang:1.27.4-bookworm` 全量 gofmt/vet/build/test/race 与 i18n 门禁见 `evidence/round-20261221-static-checks.txt`。
-- **真实 CI/公网**：systemd/network/BBR/relay/arm64/Docker 见历史 `evidence/ci-audit-verify-runs.txt`；真实公网 ACME/公网数据面/真实 Bash 存量迁移/生产私钥长期托管属用户豁免或发布流水线 fail-closed 校验范围，见 13。
+- **真实 CI/公网**：systemd/network/BBR/relay/arm64/Docker 见历史 `evidence/ci-audit-verify-runs.txt`；RC 预发布全链路为真实 GitHub Actions runner + 真实生产签名 + 真实公开预发布 Release（`evidence/round-20261221-rc-release.txt`）；真实公网 ACME/公网数据面/真实 Bash 存量迁移属用户已接受的豁免范围；临时资源与 Git 引用清理见 `evidence/round-20261221-cleanup.txt`。

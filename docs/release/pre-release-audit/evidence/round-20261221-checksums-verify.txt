@@ -1,7 +1,7 @@
-# 2026-12-21 证据目录 CHECKSUMS.sha256 实际校验（PR #237 最终树）
+# 2026-12-21 证据目录 CHECKSUMS.sha256 最终实际校验（RC 预发布完成轮）
 
-环境：macOS 工作副本（宿主机临时工作目录之外只记录相对文件名）；命令：`cd docs/release/pre-release-audit/evidence && sha256sum -c CHECKSUMS.sha256`。
-说明：CHECKSUMS 排除 `INDEX.md` 与 `CHECKSUMS.sha256` 自身；本文件写入后重新生成 CHECKSUMS.sha256 并再次执行校验。校验结果：56 个证据文件全部 OK，退出码 0；证据文件不含宿主用户目录绝对路径。
+环境：macOS 工作副本（仅记录相对文件名，不记录宿主用户目录）；命令：`cd docs/release/pre-release-audit/evidence && sha256sum -c CHECKSUMS.sha256`。
+说明：CHECKSUMS 排除 `INDEX.md` 与 `CHECKSUMS.sha256`；本文件更新后重新生成 CHECKSUMS.sha256 并实际执行校验。校验结果：58 个证据文件全部 OK，退出码 0；新增 `round-20261221-rc-release.txt` 与 `round-20261221-cleanup.txt`；证据文件不含宿主绝对路径。
 
 ```text
 audit-go-test.txt: OK
@@ -43,6 +43,7 @@ race-blocker.txt: OK
 review-issues.md: OK
 rill-contract.txt: OK
 round-20261221-checksums-verify.txt: OK
+round-20261221-cleanup.txt: OK
 round-20261221-go02-rfc2136-sim.txt: OK
 round-20261221-n06-guard.txt: OK
 round-20261221-netcfg-t05-t06.txt: OK
@@ -52,6 +53,7 @@ round-20261221-p04.txt: OK
 round-20261221-p11-race.txt: OK
 round-20261221-p2-batch1-2.txt: OK
 round-20261221-p3-and-remaining-code.txt: OK
+round-20261221-rc-release.txt: OK
 round-20261221-remaining-runtime.txt: OK
 round-20261221-s13-s14-block.txt: OK
 round-20261221-static-checks.txt: OK
@@ -62,4 +64,4 @@ scenario.txt: OK
 ux-full.json: OK
 ```
 
-结果：PASS（56 OK / 0 FAILED）。
+结果：PASS（58 OK / 0 FAILED）。
