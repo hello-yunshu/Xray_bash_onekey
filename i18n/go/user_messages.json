@@ -8868,6 +8868,144 @@
       "literal": "RillML %s failed: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "certificate path is required",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "read certificate: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "parse certificate: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "revoke certificate: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "invalid module name: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "invalid jail name: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "invalid filter name: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "log path is required and must be one line",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "maxretry must be between 1 and 99",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "bantime must be between 1 and 8640000 seconds",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "jail %s already exists; pass --force to replace it",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "revoked=%t domain=%s certificate=%s serial=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "module=%s enabled=%t file=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "module=%s file=%s enabled=%t restarted=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "rule=%s file=%s filter=%s maxretry=%d bantime=%d restarted=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; install it first (Debian/Ubuntu: apt-get install -y iftop) then re-run `idleleo xray traffic`",
+      "kind": "machine",
+      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "module ",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.mustBeInteger"
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "--maxretry must be an integer",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.mustBeInteger"
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "--bantime must be an integer",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.mustBeInteger"
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "--interface must name one network interface",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.portRange"
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "--port must be between 1 and 65535",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.portRange"
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "--duration must be between 1 and 3600 seconds",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.mustBeInteger"
     }
   ],
   "dynamicKeyAllowlist": [
