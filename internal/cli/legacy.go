@@ -117,6 +117,22 @@ func translateLegacyHead(head string, rest []string) []string {
 		return replacement("rill", "verify")
 	case "--rill-agent-safe-disable":
 		return replacement("rill", "mode", "safe-disabled")
+	case "--rill-agent-auto-status":
+		return replacement("rill", "auto", "status")
+	case "--rill-agent-route-stage":
+		return replacement("rill", "route-stage")
+	case "--rill-agent-auto-confirm":
+		return replacement("rill", "auto", "confirm")
+	case "--rill-agent-auto-revoke":
+		return replacement("rill", "auto", "revoke")
+	case "--rill-agent-fuse-ack":
+		return replacement("rill", "fuse-ack")
+	case "--service-start":
+		return replacement("service", "start")
+	case "--service-stop":
+		return replacement("service", "stop")
+	case "--service-restart":
+		return replacement("service", "restart")
 	}
 	return append([]string{head}, rest...)
 }
@@ -148,7 +164,9 @@ func isLegacyAlias(head string) bool {
 		"-tb", "--traffic-blocker", "--stats", "--stats-reset", "--stats-watch", "--backup", "--restore", "--purge", "--uninstall",
 		"--rill-agent-status", "--rill-agent-install", "--rill-agent-uninstall",
 		"--rill-agent-diagnose", "--rill-agent-timeline", "--rill-agent-verify",
-		"--rill-agent-safe-disable":
+		"--rill-agent-safe-disable", "--rill-agent-auto-status", "--rill-agent-route-stage",
+		"--rill-agent-auto-confirm", "--rill-agent-auto-revoke", "--rill-agent-fuse-ack",
+		"--service-start", "--service-stop", "--service-restart":
 		return true
 	}
 	return false

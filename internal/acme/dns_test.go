@@ -548,6 +548,54 @@ func TestEABLoginUsesPersistedAccountWithoutRebinding(t *testing.T) {
 	}
 }
 
+func TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure(t *testing.T) {
+	dir := t.TempDir()
+	logPath := filepath.Join(dir, "hook.log")
+	hook := filepath.Join(dir, "hook.sh")
+	script := fmt.Sprintf(`#!/bin/sh
+printf '%%s|%%s|%%s\n' "$1" "$2" "$3" >> %q
+if [ "$1" = present ] && [ -f %q ]; then sleep 2; fi
+if [ "$1" = cleanup ] && [ -f %q ]; then echo cleanup-denied >&2; exit 4; fi
+`, logPath, filepath.Join(dir, "slow"), filepath.Join(dir, "fail-cleanup"))
+	if err := os.WriteFile(hook, []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	oldTimeout := execHookTimeout
+	execHookTimeout = 500 * time.Millisecond
+	t.Cleanup(func() { execHookTimeout = oldTimeout })
+	if err := os.WriteFile(filepath.Join(dir, "slow"), []byte("1"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	provider := &execDNSProvider{program: hook, propagationTimeout: time.Second, pollingInterval: 100 * time.Millisecond}
+	keyAuth := "token.thumbprint"
+	start := time.Now()
+	if err := provider.Present(context.Background(), "example.test", "token", keyAuth); err == nil {
+		t.Fatal("slow DNS hook must time out")
+	}
+	if elapsed := time.Since(start); elapsed > 4*time.Second {
+		t.Fatalf("DNS hook timeout was not bounded: %s", elapsed)
+	}
+	// After a failed Present, CleanUp still executes and removes the record.
+	if err := provider.CleanUp(context.Background(), "example.test", "token", keyAuth); err != nil {
+		t.Fatalf("cleanup after failed present: %v", err)
+	}
+	raw, err := os.ReadFile(logPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, wantValue := challengeRecord("example.test", keyAuth)
+	if !strings.Contains(string(raw), "present|_acme-challenge.example.test.|"+wantValue) ||
+		!strings.Contains(string(raw), "cleanup|_acme-challenge.example.test.|"+wantValue) {
+		t.Fatalf("hook log missing present/cleanup: %q", raw)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "fail-cleanup"), []byte("1"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := provider.CleanUp(context.Background(), "example.test", "token", keyAuth); err == nil || !strings.Contains(err.Error(), "cleanup-denied") {
+		t.Fatalf("failing cleanup must surface provider diagnostics: %v", err)
+	}
+}
+
 func TestNewDNSProviderNormalizesTSIGAlgorithm(t *testing.T) {
 	base := Config{
 		DNSProvider:      DNSProviderRFC2136,

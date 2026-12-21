@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
@@ -238,5 +239,81 @@ func TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry(t *testing.T) {
 	}
 	if mustHash(t, runtime) != runtimeSHA {
 		t.Fatal("deactivate rewrote the runtime config")
+	}
+}
+
+func TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets(t *testing.T) {
+	root := sandbox(t, "reality-direct")
+	cfgPath := filepath.Join(root, "etc/idleleo/conf/install_config.json")
+	var cfg map[string]any
+	raw, err := os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		t.Fatal(err)
+	}
+	// Synthetic Bash fixture: identity fields only, matching the legacy
+	// install_config.json shape. No real host was used.
+	cfg["idc"] = "fixture-idc-map"
+	cfg["reality_nginx_sni_guard"] = "on"
+	cfg["unknown_sni_policy"] = "decoy"
+	cfg["decoy_domain"] = "decoy.example.invalid"
+	cfg["reality_clients"] = map[string]any{
+		"11111111-2222-4333-8444-555555555555": map[string]any{
+			"shortIds":     "0123456789abcdef",
+			"spiderx_path": "/assets/one.css",
+		},
+	}
+	out, err := json.Marshal(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cfgPath, out, 0o640); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := ImportMetadata(ImportOptions{Root: root}); err != nil {
+		t.Fatal(err)
+	}
+	metaRaw, err := os.ReadFile(filepath.Join(root, "etc/idleleo/v1/metadata.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var meta store.Metadata
+	if err := json.Unmarshal(metaRaw, &meta); err != nil {
+		t.Fatal(err)
+	}
+	if meta.Install == nil || meta.Install.IDC != "fixture-idc-map" {
+		t.Fatalf("metadata install snapshot did not persist legacy idc: %+v", meta.Install)
+	}
+	if meta.SNIGuard == nil || !meta.SNIGuard.Enabled || meta.SNIGuard.Policy != "decoy" || meta.SNIGuard.DecoyDomain != "decoy.example.invalid" {
+		t.Fatalf("metadata sniGuard was not migrated: %+v", meta.SNIGuard)
+	}
+	// Metadata must remain secret-free: identity stays in the 0600 sidecar.
+	if strings.Contains(string(metaRaw), "0123456789abcdef") || strings.Contains(string(metaRaw), "reality_clients") {
+		t.Fatalf("metadata leaked identity secrets: %s", metaRaw)
+	}
+	idRaw, err := os.ReadFile(filepath.Join(root, store.IdentityFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(filepath.Join(root, store.IdentityFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if info.Mode().Perm() != 0o600 {
+		t.Fatalf("identity sidecar mode=%o, want 600", info.Mode().Perm())
+	}
+	var identity store.Identity
+	if err := json.Unmarshal(idRaw, &identity); err != nil {
+		t.Fatal(err)
+	}
+	if identity.IDC != "fixture-idc-map" {
+		t.Fatalf("identity idc=%q", identity.IDC)
+	}
+	client, ok := identity.RealityClients["11111111-2222-4333-8444-555555555555"]
+	if !ok || client.ShortIDs != "0123456789abcdef" || client.SpiderXPath != "/assets/one.css" {
+		t.Fatalf("identity per-user reality binding lost: %+v", identity)
 	}
 }

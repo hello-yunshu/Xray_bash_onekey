@@ -74,13 +74,20 @@ jobs:
           ADAPTER_REQUIRED_PACKAGE: github.com/hello-yunshu/Xray_bash_onekey/internal/compat
         run: |
           set -euo pipefail
-          python3 tests/go-parity/parity/scripts/check_release_gate.py \
-            --bash-repo ../legacy \
-            --native-go-dir . \
-            --native-package ./cmd/parity-adapter \
-            --go-cli-package ./cmd/idleleo \
-            --require-package "$REQUIRED_PRODUCTION_PACKAGE" \
-            --adapter-require-package "$ADAPTER_REQUIRED_PACKAGE"
+          # F01-F28 fixtures assert root privileges (system paths, permissions,
+          # service state); run the gate as root on the ephemeral GitHub runner
+          # instead of skipping or weakening any assertion. Keep Go caches in a
+          # root-owned temp dir so the later unprivileged build is unaffected.
+          gate_cache="$RUNNER_TEMP/gocache-release-gate"
+          mkdir -p "$gate_cache"
+          sudo env "PATH=$PATH" "GOCACHE=$gate_cache" "GOTOOLCHAIN=local" \
+            python3 tests/go-parity/parity/scripts/check_release_gate.py \
+              --bash-repo ../legacy \
+              --native-go-dir . \
+              --native-package ./cmd/parity-adapter \
+              --go-cli-package ./cmd/idleleo \
+              --require-package "$REQUIRED_PRODUCTION_PACKAGE" \
+              --adapter-require-package "$ADAPTER_REQUIRED_PACKAGE"
 
       - name: Build pinned binaries and per-arch bridge manifests
         working-directory: current

@@ -1,0 +1,103 @@
+# 2026-12-21 T02 ACME 全闭环 + GO03 EAB 签发续期（仿真环境）
+
+环境：**仿真环境**（非公网）。Pebble ACME 测试 CA（`ghcr.io/letsencrypt/pebble:latest`，strict 模式）+ 自建 CA 根 + `pebble-challtestsrv`/本地 DNS `acme.test`；容器内隔离根运行，证书校验使用 Pebble 自签根。**不含真实公网域名/真实 ACME CA/生产证书**。所有证书/密钥仅存在于临时隔离根，脚本结束后清理，未入库。
+
+覆盖命令与退出码（`idleleo` Linux arm64 审计二进制，PR #229/#232 分支基线）：
+- EAB 缺失：`cert issue --eab` 未提供 -> rc=1，`externalAccountRequired`，未生成证书。
+- EAB 错误：错误 HMAC -> rc=1，`external account binding JWS verification error`，未生成证书。
+- HTTP-01 签发：`cert issue` -> rc=0，链校验通过 Pebble root，证书/私钥权限 644/600，reload hook 执行。
+- 自动续期窗口外跳过：`cert renew` -> rc=0，序列号不变。
+- 自动续期窗口内：`cert renew` -> rc=0，新序列号；强制续期 `cert renew --force` -> rc=0，新序列号且链校验通过。
+- 拒绝覆盖：自定义证书对 / 用户托管标记 -> rc=1，文件字节不变。
+- `--takeover`：接管旧证书并清除 user-managed 标记 -> rc=0，新序列号。
+- `cert revoke`：独立命令 -> rc=0，吊销当前托管证书序列号，本地证书对保留供 clear；二次 revoke -> rc=1（已吊销）。
+- `cert clear`：dry-run 保留文件；apply 删除托管证书对；二次 clear 幂等 rc=0。
+- DNS-01 exec：`cert issue/renew --dns-hook` 经本地 DNS 校验 `*.acme.test`，签发与强制续期均 rc=0（对应 GO01/GO03 仿真路径）。
+- 全量 `SUMMARY PASS=29 FAIL=0`。
+
+原始执行日志（仿真环境）：
+```text
+CMD eab_missing rc=1
+ERR ign-me-up :: urn:ietf:params:acme:error:externalAccountRequired :: ACME server policy requires newAccount requests must include a value for the 'externalAccountBinding' field (this CA requires external account binding; pass --eab-kid and --eab-hmac or set IDLELEO_ACME_EAB_KID/IDLELEO_ACME_EAB_HMAC) 
+PASS eab_missing_rejected
+PASS eab_missing_no_cert
+CMD eab_wrong rc=1
+ERR 00:10.092Z level=INFO msg="Registering the account (EAB)." email=acme@acme.test 操作失败：acme: error: 403 :: POST :: https://pebble:14000/sign-me-up :: urn:ietf:params:acme:error:unauthorized :: external account binding JWS verification error: go-jose/go-jose: error in cryptographic primitive 
+PASS eab_wrong_rejected
+PASS eab_wrong_no_cert
+CMD issue rc=0
+PASS http_issue_rc0
+PASS http_issue_issued
+PASS http_issue_serial=3e54dbc3f2186408
+PASS issue_reload_command_ran
+PASS issue_chain_verifies_pebble_root
+X509 serial=3E54DBC3F2186408 subject= issuer=CN = Pebble Intermediate CA 317845 notBefore=Dec 21 15:00:16 2026 GMT notAfter=Mar 21 15:00:15 2027 GMT 
+PASS cert_key_modes_644_600
+CMD renew_skip rc=0
+PASS renew_default_window_skipped
+PASS renew_skip_keeps_serial
+CMD renew_auto rc=0
+PASS renew_auto_window_issued_serial=7D13C5031775DD22
+CMD renew_force rc=0
+PASS renew_force_issued_serial=6AB68C4EDB476B47
+PASS renew_chain_verifies_pebble_root
+CMD overwrite_refused rc=1
+ERR 操作失败：certificate /tmp/acme/custom/xray.crt exists without an ownership marker; refusing to overwrite a custom pair (pass --takeover to adopt it) 
+PASS refuse_overwrite_custom_pair
+PASS refuse_overwrite_unchanged
+CMD user_managed_refused rc=1
+ERR 操作失败：certificate /tmp/acme/custom/xray.crt is marked as user-managed; refusing to overwrite it (pass --takeover to adopt it) 
+PASS refuse_user_managed
+CMD takeover rc=0
+PASS takeover_issued_serial=06890653D5014375 prev=7535E75253D73C9D135B4403F6B6CBA64164F589
+PASS takeover_clears_user_managed_marker
+CMD revoke_issue rc=0
+CMD revoke rc=0
+PASS cert_revoke_success_serial=3D2AA602465A8C11
+PASS revoke_keeps_local_pair_for_clear
+CMD revoke_again rc=1
+ERR 操作失败：revoke certificate: acme: error: 400 :: POST :: https://pebble:14000/revoke-cert :: urn:ietf:params:acme:error:alreadyRevoked :: Certificate has already been revoked. 
+PASS revoke_twice_rejected_rc=1
+CMD clear_issue rc=0
+CMD clear_dry rc=0
+PASS clear_dry_run_rc0_keeps_files
+{
+  "dir": "/etc/idleleo/cert",
+  "removed": [],
+  "planned": [
+    {
+      "path": "/etc/idleleo/cert/xray.crt",
+      "kind": "file",
+      "owner": "project",
+      "inUse": false,
+      "action": "delete"
+    },
+    {
+      "path": "/etc/idleleo/cert/xray.key",
+      "kind": "file",
+      "owner": "project",
+      "inUse": false,
+      "action": "delete"
+    }
+  ],
+  "missing": false,
+  "dryRun": true,
+  "warnings": []
+}
+
+CMD clear_apply rc=0
+PASS clear_apply_removed_managed_pair
+CMD clear_again rc=0
+PASS clear_second_run_idempotent_rc0
+challtestsrv_ip=192.168.156.2
+CMD dns_issue rc=0
+PASS dns01_exec_issue_issued
+PASS dns01_wildcard_san
+CMD dns_renew_force rc=0
+PASS dns01_exec_force_renew
+SUMMARY PASS=29 FAIL=0
+```
+
+## GO03 说明
+- EAB 签发与续期仿真覆盖：缺失/错误 EAB 拒绝、正确 EAB 签发、强制续期、DNS-01 通配符签发与续期。Pebble + 自建 CA 为仿真环境；生产 CA/公网 DNS 未测试，不宣称真实公网通过。
+- T02 矩阵状态：其余签发/续期/拒绝覆盖/revoke/clear/takeover 已由上述仿真闭环覆盖；真实公网 CA 仍为仿真豁免项。

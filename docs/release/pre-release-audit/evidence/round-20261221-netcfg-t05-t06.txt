@@ -1,0 +1,79 @@
+# 2026-12-21 T05 域名 A/AAAA 校验 + T06 公网 IP 自动选择/双栈检测（本地单测）
+
+实现位置：`internal/netcfg/classify.go`（`Classify`/`Validate` 对应 Bash `validate_domain_network_records`，`ErrBadRecords` 映射 rc=2，`ErrNoMatch` 映射 rc=1）、`internal/netcfg/dns.go`（`LocalPublicIPs` 自动检测本机公网 IPv4/IPv6，`Lookup` 支持 `--resolver`）、`internal/cli/net.go`（`xray net dns --domain --policy auto|ipv4|ipv6 --server-ipv4 --server-ipv6 --resolver --json`）。
+
+执行：`go test -count=1 -v ./internal/netcfg`，退出码 `0`。
+
+```text
+=== RUN   TestClassifyLiterals
+--- PASS: TestClassifyLiterals (0.00s)
+=== RUN   TestClassifyKeepsOrderAndDuplicates
+--- PASS: TestClassifyKeepsOrderAndDuplicates (0.00s)
+=== RUN   TestValidateTable
+=== RUN   TestValidateTable/dual
+=== RUN   TestValidateTable/a-ok-aaaa-foreign
+=== RUN   TestValidateTable/aaaa-ok-a-foreign
+=== RUN   TestValidateTable/only-a
+=== RUN   TestValidateTable/only-aaaa
+=== RUN   TestValidateTable/no-match
+=== RUN   TestValidateTable/explicit-ipv4-foreign-aaaa
+=== RUN   TestValidateTable/explicit-ipv4-no-aaaa
+=== RUN   TestValidateTable/explicit-ipv6-foreign-a
+=== RUN   TestValidateTable/explicit-ipv6-no-a
+=== RUN   TestValidateTable/explicit-ipv4-no-a
+=== RUN   TestValidateTable/empty
+=== RUN   TestValidateTable/canonical-equal
+--- PASS: TestValidateTable (0.00s)
+    --- PASS: TestValidateTable/dual (0.00s)
+    --- PASS: TestValidateTable/a-ok-aaaa-foreign (0.00s)
+    --- PASS: TestValidateTable/aaaa-ok-a-foreign (0.00s)
+    --- PASS: TestValidateTable/only-a (0.00s)
+    --- PASS: TestValidateTable/only-aaaa (0.00s)
+    --- PASS: TestValidateTable/no-match (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv4-foreign-aaaa (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv4-no-aaaa (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv6-foreign-a (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv6-no-a (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv4-no-a (0.00s)
+    --- PASS: TestValidateTable/empty (0.00s)
+    --- PASS: TestValidateTable/canonical-equal (0.00s)
+=== RUN   TestValidateWithoutServerAddress
+--- PASS: TestValidateWithoutServerAddress (0.00s)
+=== RUN   TestLookupRejectsEmptyDomain
+--- PASS: TestLookupRejectsEmptyDomain (0.00s)
+=== RUN   TestLocalPublicIPsTypes
+--- PASS: TestLocalPublicIPsTypes (0.00s)
+=== RUN   TestFamiliesForMode
+--- PASS: TestFamiliesForMode (0.00s)
+=== RUN   TestParsePortList
+--- PASS: TestParsePortList (0.00s)
+=== RUN   TestApplyReconcilesDiffAndPersists
+--- PASS: TestApplyReconcilesDiffAndPersists (0.00s)
+=== RUN   TestApplyIsIdempotent
+--- PASS: TestApplyIsIdempotent (0.00s)
+=== RUN   TestApplyDryRunWritesNothing
+--- PASS: TestApplyDryRunWritesNothing (0.00s)
+=== RUN   TestApplyRollsBackOnCommandFailure
+--- PASS: TestApplyRollsBackOnCommandFailure (0.00s)
+=== RUN   TestApplyFailsClosedWithoutFamilyTool
+--- PASS: TestApplyFailsClosedWithoutFamilyTool (0.00s)
+=== RUN   TestApplyRollsBackWhenStateWriteFails
+--- PASS: TestApplyRollsBackWhenStateWriteFails (0.00s)
+=== RUN   TestApplyWarnsWhenPersistenceFails
+--- PASS: TestApplyWarnsWhenPersistenceFails (0.00s)
+=== RUN   TestStatusAndRevert
+--- PASS: TestStatusAndRevert (0.00s)
+=== RUN   TestStatusChecksOnlyManagedFamilies
+--- PASS: TestStatusChecksOnlyManagedFamilies (0.00s)
+=== RUN   TestFreshApplyPersistsOnlyRequestedFamilies
+--- PASS: TestFreshApplyPersistsOnlyRequestedFamilies (0.00s)
+=== RUN   TestLegacyStateCleansEveryInstalledFamily
+--- PASS: TestLegacyStateCleansEveryInstalledFamily (0.00s)
+=== RUN   TestApplyRejectsUnmarkedSandbox
+--- PASS: TestApplyRejectsUnmarkedSandbox (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.496s```
+
+结论：
+- T05：域名格式校验 + A/AAAA 按本机公网地址族判定（AOK/AAAAOK/BadA/BadAAAA/Mode dual/ipv4/ipv6/none），显式 policy 不绕过另一族安全检查，`ErrBadRecords`/`ErrNoMatch` 退出码区分与 Bash 一致；本地单测覆盖 13 组表驱动 + literal/顺序分类测试。**不宣称真实公网 DNS 解析通过**（真实域名解析需公网，属仿真/环境豁免）。
+- T06：`LocalPublicIPs` 返回本机 IPv4/IPv6 字面量（无公网时为空并 fail-closed），`net dns` 支持显式 `--server-ipv4/--server-ipv6` 与 `--policy`，无自动持久化 Bash 字段但可通过 `--host/--local-ip` 与 install 参数写入配置；本地单测覆盖类型检查。真实公网 IP 探测服务未调用（隐私/外部环境豁免）。

@@ -65,3 +65,21 @@
 - `round-20261221-p2-batch1-2.txt`：PR #225/#226/#227 实现审计；隔离根单测/编译通过，明确标注未关闭项（仿真/虚拟环境与 RC 待补）。
 
 - `round-20261221-p3-and-remaining-code.txt`：P3 GO01/GO02/GO03 本地仿真单测通过；PR #231 安装风险提示、#232 `--add-transport` TLS/None 主入站保留、#230 fail2ban/iftop 菜单回归与 i18n 扫描通过；明确标注仿真环境与未关闭项。
+
+## 2026-12-21 RC 前收尾轮补充证据（PR #237 / 基线 main aca33d6fc）
+
+| 文件 | 类型 | 环境标注 | 关键字段/说明 |
+|---|---|---|---|
+| `round-20261221-n06-guard.txt` | 虚拟容器运行 | **虚拟容器 + 真实资产** | 真实 Nginx 1.30.6 + 真实 Xray 26.11.9：N06 自定义 `--redirect-port 8080→8085` reload、冲突 8443/占用 8087 拒绝、`--fp/--public-port` 保留 redirectPort、故障注入回滚、`InstallSnapshot.redirectPort` 一致；N07/N08 isolate(9403)/reject(9404)/decoy(9444 decoy.test 自签+真实 HTML)/清理/再启用 rc0；修复 decoy webroot 目录校验。 |
+| `round-20261221-p04.txt` | 隔离根单测审计 | 本地隔离根（PR #232 分支） | `--add-transport` TLS/None 保留主入站并追加 ws/grpc/xhttp、Reality 保留 raw 主入站、重复/未知拒绝、share 默认主入站、apply 成功/重启失败回滚、xray -test 失败无残留；当前 main 不含 #232 测试，证据引用 PR #232 独立测试。 |
+| `round-20261221-t02-acme-sim.txt` | 仿真环境运行 | **仿真环境（非公网）** | Pebble + 自建 CA + 本地 DNS：PASS=29 FAIL=0；EAB 缺/错拒绝、HTTP-01 签发/自动/强制续期、拒绝覆盖 custom/user-managed、`--takeover`、独立 `cert revoke`/二次 `alreadyRevoked`、`clear` dry/apply/幂等、DNS-01 exec `*.acme.test` 签发/强制续期；含 GO01 超时/清理。 |
+| `round-20261221-go02-rfc2136-sim.txt` | 仿真环境运行 | **仿真环境（虚拟容器）** | 真实 BIND9 9.18.39 + 真实 dnsmasq 2.91 + 本地 Pebble：PASS=16 FAIL=0；PR #235 `hmac-sha256` 规范化；自动 zone/TSIG、错误 secret、无 TSIG REFUSED、不支持算法、不可达 resolver/nameserver、显式 zone、dnsmasq SOA REFUSED/NOTIMP 限制、不泄露 secret。 |
+| `round-20261221-s13-s14-block.txt` | 虚拟容器运行 | **虚拟容器 + 真实资产** | 真实 Loyalsoldier GeoData（geoip sha256 `ccffaf79…` / geosite `31d02d84…`）+ 真实 Xray 26.11.9：PASS=36 FAIL=0；geoip/geosite:cn/category-ads-all/private、四类规则、cn/jp 规范化、7 预设（仅 cn apply 成功，ru/ir/kp/gb/au/tr/zz fail-closed 且 hash 不变）、联合规则/order/domainStrategy/sniffing/off 基线；PR #236 修复 Reality probe 缺 host 回滚；非 cn geosite 不存在与 Bash 同源限制如实记录。 |
+| `round-20261221-remaining-runtime.txt` | 虚拟容器综合审计 + 定向单测 | **虚拟容器 + 本地隔离根** | `SUMMARY PASS=28 FAIL=0`：R12 metadata import idc/reality_clients/sni_guard（decoy/decoy.example.invalid，无 secret）；P09 share sid/路径；G08 QR rc0 6511 bytes（真实 qrencode 4.1.1）；G14 真实 Rill 1.10.0 bundle（sha256 `acc3c7a5…`/commit `9dc3dabb7588`）NDJSON intent、原生 rillml uninstall rc2、非 purge 保留、purge 清 RillML、故障注入 `prepared,aborted` 保数据重试清空；W01 签名 manifest/SHA/回滚/篡改拒绝；C23 allow-major rc4/带方案 rc0/无频道 rc3/非TTY rc2/purge rc0；C24 8 个隐藏别名 --help 映射；包含 U09 目标探测测试与 Linux allow-major 定向通过记录；未关闭项：真实 Bash 存量主机迁移/真实公网/生产签名由 RC 流水线校验。 |
+| `round-20261221-static-checks.txt` | 全量静态/回归 | Linux 容器 `golang:1.27.4`（最终 merged tree `acf979e6d`，含 #226/#229/#232/#235/#236） | `gofmt -l cmd internal` 无输出；`gofmt -l .` 仅列出两个既有非产品工件；`go vet ./...`、`go build ./...`、`go test ./...`、`go test -race ./...` 全 rc0；i18n 两门禁 rc0（164 product Go sources；1683 messages）；目标单测全 PASS。 |
+| `round-20261221-nginx-files.txt` | 虚拟容器运行 | **虚拟容器 + 真实 Nginx 1.30.6** | PR #226 `xray nginx-files`：list rc0、add-server-name 写入 `nf-realcheck.example.serverNames` + 真实 `nginx -t` rc0、remove 完整文件名删除并恢复原文件集、再 `nginx -t` rc0；`remove` 未带后缀 fail-closed rc1；单测覆盖路径穿越/nginx -t 失败回滚。 |
+| `round-20261221-checksums-verify.txt` | 证据完整性校验 | Linux 容器临时副本 | `sha256sum -c CHECKSUMS.sha256` rc0，全部证据文件 OK；写入后重新生成并再次校验；无宿主绝对路径。 |
+| `round-20261221-netcfg-t05-t06.txt` | 本地单测 | 本地隔离根（真实公网 DNS/IP 豁免） | `go test -count=1 -v ./internal/netcfg` rc0：Validate 13 组表驱动 + Classify literal/顺序 + LocalPublicIPs 类型/空结果 + lookup/family/policy/apply/rollback；不宣称真实公网解析。 |
+
+> 本轮矩阵统计（`recompute_stats.py`）：total 183；FULL_EQUIVALENT 167 / FULL_BETTER 13 / PARTIAL 3（R07 待 RC 实测、N11/R11 维持不做待用户拍板）/ MISSING 0 / UNVERIFIED 0；p0Open 0、p1Open 0、p2Open 0、p3Open 2；`MATCHES`。
+> 未关闭项：PR #237 最终 CI/合并、RC 预发布流水线实测（含生产签名 fail-closed）、临时资源清理、用户对正式版与 N11/R11 拍板。（#226/#228/#229/#230/#231/#232/#233/#234/#235/#236 已全部正常 squash 合入 main。）

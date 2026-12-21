@@ -1,0 +1,104 @@
+# 2026-12-21 N12/N13/M11/C08 nginx-files 通用片段管理器（虚拟容器 + 真实 Nginx 1.30.6）
+
+环境：**虚拟容器** Ubuntu 24.04 arm64；**真实 Nginx 1.30.6** 托管在 `/usr/local/nginx`（来自 reality-nginx 安装，systemd `nginx.service` active，真实 `nginx -t` 通过）；二进制为 PR #226 head `f753f700b` 交叉编译（Linux/arm64，sha256 `2226fdc2d45129210ab32eba280eca5384469a9c2ce718bfd3771930fe8abbc0`）；隔离 `/etc/idleleo/conf/nginx` 根，无公网。辅助命令 `xray nginx-files list|add-server-name|write|remove`。
+
+## 真实 Nginx 验证结果
+- `xray nginx-files list --json` rc=0，列出 `.realityServers` 与 `.serverNames`（含 127.0.0.1:9443 upstream 与 example.com reality）。
+- `xray nginx-files add-server-name --name nf-realcheck.example --upstream reality --container --json` rc=0，写入 `/etc/idleleo/conf/nginx/nf-realcheck.example.serverNames`；后续真实 `/usr/local/nginx/sbin/nginx -t` rc=0（syntax is ok / test is successful）。
+- `xray nginx-files remove --name nf-realcheck.example.serverNames --container --json` rc=0，删除该文件并恢复原文件集合；再次真实 `nginx -t` rc=0。
+- 边界说明：`remove` 接受完整片段文件名（带 `.serverNames` / `.realityServers` 后缀）；未带后缀时返回 rc=1 `invalid nginx fragment name`（fail-closed，不误删）。
+- 单测（PR #226 `internal/deploy/nginxfiles_test.go`）覆盖路径穿越拒绝、nginx -t 失败回滚与删除；CI 门禁见 PR #226 状态。
+
+## 原始执行输出
+```text
+## before
+00-xray.conf
+03-isolate.conf
+127.0.0.1.realityServers
+example.com.serverNames
+nginx.default
+list_before_rc=0
+[
+  {
+    "name": "127.0.0.1.realityServers",
+    "kind": ".realityServers",
+    "content": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n"
+  },
+  {
+    "name": "example.com.serverNames",
+    "kind": ".serverNames",
+    "content": "example.com reality;\n"
+  }
+]
+
+add_rc=0
+{
+  "file": "/etc/idleleo/conf/nginx/nf-realcheck.example.serverNames",
+  "files": [
+    {
+      "name": "127.0.0.1.realityServers",
+      "kind": ".realityServers",
+      "content": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n"
+    },
+    {
+      "name": "example.com.serverNames",
+      "kind": ".serverNames",
+      "content": "example.com reality;\n"
+    },
+    {
+      "name": "nf-realcheck.example.serverNames",
+      "kind": ".serverNames",
+      "content": "nf-realcheck.ex
+00-xray.conf
+03-isolate.conf
+127.0.0.1.realityServers
+example.com.serverNames
+nf-realcheck.example.serverNames
+nginx.default
+nginx: the configuration file /usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /usr/local/nginx/conf/nginx.conf test is successful
+nginx_t_after_add_rc=0
+nf-realcheck.example.serverNames
+remove_rc=1
+Operation failed: invalid nginx fragment name "nf-realcheck.example"
+
+00-xray.conf
+03-isolate.conf
+127.0.0.1.realityServers
+example.com.serverNames
+nf-realcheck.example.serverNames
+nginx.default
+nginx: the configuration file /usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /usr/local/nginx/conf/nginx.conf test is successful
+nginx_t_after_remove_rc=0
+```
+
+```text
+remove_rc=0
+{
+  "files": [
+    {
+      "name": "127.0.0.1.realityServers",
+      "kind": ".realityServers",
+      "content": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n"
+    },
+    {
+      "name": "example.com.serverNames",
+      "kind": ".serverNames",
+      "content": "example.com reality;\n"
+    }
+  ],
+  "removed": "/etc/idleleo/conf/nginx/nf-realcheck.example.serverNames",
+  "warnings"
+00-xray.conf
+03-isolate.conf
+127.0.0.1.realityServers
+example.com.serverNames
+nginx.default
+nginx: the configuration file /usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /usr/local/nginx/conf/nginx.conf test is successful
+nginx_t_after_remove_rc=0
+```
+
+## 结论
+- N12（upstream 文件列表/写入/删除）、N13（serverNames 文件列表/写入/删除）、C08（-6/--add-servernames 等价能力）、M11（Nginx 配置操作）已由通用 `xray nginx-files` 管理器 + 真实 Nginx 验证覆盖；`M11` 的三级菜单 IA 不在 Go 复制，命令子命令提供等价能力（导航差异）。

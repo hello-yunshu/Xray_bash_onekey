@@ -89,6 +89,91 @@ func writeAtomic(path string, body []byte, mode os.FileMode) error {
 	return nil
 }
 
+// loadIntentEvents parses either the native NDJSON ledger (one JSON object
+// per phase, as written by rill-xray-agent-manage uninstall-intent) or the
+// earlier single-object Go representation with a phases array.
+func loadIntentEvents(root string) ([]map[string]any, error) {
+	raw, err := os.ReadFile(rooted(root, IntentRel))
+	if err != nil {
+		return nil, err
+	}
+	trimmed := strings.TrimSpace(string(raw))
+	if trimmed == "" {
+		return nil, nil
+	}
+	var direct map[string]any
+	if json.Unmarshal(raw, &direct) == nil {
+		if rawPhases, ok := direct["phases"].([]any); ok {
+			events := make([]map[string]any, 0, len(rawPhases))
+			for _, item := range rawPhases {
+				phase, _ := item.(string)
+				if phase == "" {
+					continue
+				}
+				event := map[string]any{"schemaVersion": 1, "intent": "uninstall", "phase": phase}
+				if prev, _ := direct["previousMode"].(string); prev != "" {
+					event["previousMode"] = prev
+				}
+				if reason, _ := direct["reason"].(string); reason != "" && phase == "aborted" {
+					event["reason"] = reason
+				}
+				events = append(events, event)
+			}
+			return events, nil
+		}
+		if phase, _ := direct["phase"].(string); phase != "" {
+			return []map[string]any{direct}, nil
+		}
+	}
+	events := []map[string]any{}
+	for _, line := range strings.Split(trimmed, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		var event map[string]any
+		if err := json.Unmarshal([]byte(line), &event); err != nil {
+			return nil, fmt.Errorf("uninstall intent line is not valid JSON: %w", err)
+		}
+		if phase, _ := event["phase"].(string); phase != "" {
+			events = append(events, event)
+		}
+	}
+	return events, nil
+}
+
+func writeIntentEvents(root string, events []map[string]any) error {
+	var sb strings.Builder
+	for _, event := range events {
+		body, err := json.Marshal(event)
+		if err != nil {
+			return err
+		}
+		sb.Write(body)
+		sb.WriteByte('\n')
+	}
+	return writeAtomic(rooted(root, IntentRel), []byte(sb.String()), 0o640)
+}
+
+func intentFromEvents(events []map[string]any) Intent {
+	intent := Intent{SchemaVersion: 1}
+	for _, event := range events {
+		if phase, _ := event["phase"].(string); phase != "" {
+			intent.Phases = append(intent.Phases, phase)
+		}
+		if prev, _ := event["previousMode"].(string); prev != "" {
+			intent.PreviousMode = prev
+		}
+		if reason, _ := event["reason"].(string); reason != "" {
+			intent.Reason = reason
+		}
+		if epoch, ok := event["atEpochSeconds"].(float64); ok {
+			intent.UpdatedAt = time.Unix(int64(epoch), 0).UTC().Format(time.RFC3339)
+		}
+	}
+	return intent
+}
+
 // PrepareUninstall is phase 1: freeze the agent in observe-only and persist a
 // durable prepared intent. It never deletes anything and fails closed (W11).
 func PrepareUninstall(root string) (UninstallReport, bool, error) {
@@ -117,44 +202,46 @@ func PrepareUninstall(root string) (UninstallReport, bool, error) {
 	if err := writeAtomic(cfgPath, body, 0o640); err != nil {
 		return rep, false, fmt.Errorf("freeze Rill in observe-only: %w", err)
 	}
-	intent := Intent{
-		SchemaVersion: 1, Phases: []string{"prepared"}, PreviousMode: prev,
-		UpdatedAt: time.Now().UTC().Format(time.RFC3339),
+	events, loadErr := loadIntentEvents(root)
+	if loadErr != nil && !errors.Is(loadErr, os.ErrNotExist) {
+		_ = writeAtomic(cfgPath, raw, 0o640)
+		return rep, false, fmt.Errorf("read Rill uninstall intent: %w", loadErr)
 	}
-	intentBody, _ := json.MarshalIndent(intent, "", "  ")
-	intentPath := rooted(root, IntentRel)
-	if err := writeAtomic(intentPath, append(intentBody, '\n'), 0o640); err != nil {
+	events = append(events, map[string]any{
+		"schemaVersion": 1, "intent": "uninstall", "phase": "prepared",
+		"previousMode": prev, "atEpochSeconds": time.Now().Unix(),
+	})
+	if err := writeIntentEvents(root, events); err != nil {
 		// Restore the prior config so a failed prepare leaves no half state.
 		_ = writeAtomic(cfgPath, raw, 0o640)
 		return rep, false, fmt.Errorf("persist Rill uninstall intent: %w", err)
 	}
-	rep.Phases = intent.Phases
-	rep.IntentPath = intentPath
+	rep.Phases = []string{"prepared"}
+	rep.IntentPath = rooted(root, IntentRel)
 	return rep, true, nil
 }
 
 // AbortUninstall records an aborted phase best-effort while preserving data.
 func AbortUninstall(root, reason string) {
-	intent, _ := LoadIntent(root)
-	intent.SchemaVersion = 1
-	intent.Phases = append(intent.Phases, "aborted")
-	intent.Reason = reason
-	intent.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
-	body, _ := json.MarshalIndent(intent, "", "  ")
-	_ = writeAtomic(rooted(root, IntentRel), append(body, '\n'), 0o640)
+	events, err := loadIntentEvents(root)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		events = nil
+	}
+	events = append(events, map[string]any{
+		"schemaVersion": 1, "intent": "uninstall", "phase": "aborted",
+		"reason": reason, "atEpochSeconds": time.Now().Unix(),
+	})
+	_ = writeIntentEvents(root, events)
 }
 
-// LoadIntent reads the durable uninstall intent.
+// LoadIntent reads the durable uninstall intent in either native NDJSON or the
+// earlier single-object Go format.
 func LoadIntent(root string) (Intent, error) {
-	var intent Intent
-	b, err := os.ReadFile(rooted(root, IntentRel))
+	events, err := loadIntentEvents(root)
 	if err != nil {
-		return intent, err
+		return Intent{}, err
 	}
-	if err := json.Unmarshal(b, &intent); err != nil {
-		return intent, err
-	}
-	return intent, nil
+	return intentFromEvents(events), nil
 }
 
 // CommitUninstall is phase 2: persist the committed marker BEFORE any purge,
@@ -162,18 +249,19 @@ func LoadIntent(root string) (Intent, error) {
 // purge is requested.
 func CommitUninstall(root string, purge bool) (UninstallReport, error) {
 	rep := UninstallReport{SchemaVersion: 1, Status: "committed", Root: root}
-	intent, err := LoadIntent(root)
+	events, err := loadIntentEvents(root)
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		return rep, fmt.Errorf("read uninstall intent: %w", err)
 	}
-	intent.SchemaVersion = 1
-	intent.Phases = append(intent.Phases, "committed")
-	intent.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
-	body, _ := json.MarshalIndent(intent, "", "  ")
+	events = append(events, map[string]any{
+		"schemaVersion": 1, "intent": "uninstall", "phase": "committed",
+		"atEpochSeconds": time.Now().Unix(),
+	})
 	intentPath := rooted(root, IntentRel)
-	if err := writeAtomic(intentPath, append(body, '\n'), 0o640); err != nil {
+	if err := writeIntentEvents(root, events); err != nil {
 		return rep, fmt.Errorf("persist committed intent: %w", err)
 	}
+	intent := intentFromEvents(events)
 	rep.Phases = intent.Phases
 	rep.IntentPath = intentPath
 	targets := []string{
@@ -203,8 +291,10 @@ func CommitUninstall(root string, purge bool) (UninstallReport, error) {
 	if purge {
 		removeRillUnits(root, &rep)
 	}
-	if NewPaths(root).Installed() {
+	if _, statErr := os.Lstat(rooted(root, RelBinary)); statErr == nil {
 		return rep, errors.New("Rill binary is still present after uninstall")
+	} else if !errors.Is(statErr, os.ErrNotExist) {
+		return rep, fmt.Errorf("verify Rill binary removal: %w", statErr)
 	}
 	return rep, nil
 }

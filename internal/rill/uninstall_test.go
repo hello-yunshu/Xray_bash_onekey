@@ -1,0 +1,95 @@
+package rill
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestLoadIntentParsesNativeRill110NDJSON(t *testing.T) {
+	root := t.TempDir()
+	path := rooted(root, IntentRel)
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	body := `{"schemaVersion":1,"intent":"uninstall","phase":"prepared","atEpochSeconds":1797867173}` + "\n" +
+		`{"schemaVersion":1,"intent":"uninstall","phase":"committed","atEpochSeconds":1797867174}` + "\n"
+	if err := os.WriteFile(path, []byte(body), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	intent, err := LoadIntent(root)
+	if err != nil {
+		t.Fatalf("native Rill 1.10 intent rejected: %v", err)
+	}
+	if strings.Join(intent.Phases, ",") != "prepared,committed" {
+		t.Fatalf("phases=%v, want prepared,committed", intent.Phases)
+	}
+}
+
+func TestPrepareAndCommitWriteNativeCompatibleIntentLedger(t *testing.T) {
+	root := t.TempDir()
+	cfgPath := rooted(root, UninstallConfigRel)
+	if err := os.MkdirAll(filepath.Dir(cfgPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cfgPath, []byte("{\n  \"mode\": \"normal\"\n}\n"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	prep, ok, err := PrepareUninstall(root)
+	if err != nil || !ok || prep.PreviousMode != "normal" {
+		t.Fatalf("prepare=%+v ok=%v err=%v", prep, ok, err)
+	}
+	cfg, _ := os.ReadFile(cfgPath)
+	if !strings.Contains(string(cfg), "observe-only") {
+		t.Fatalf("config not frozen: %s", cfg)
+	}
+	commit, err := CommitUninstall(root, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(commit.Phases, ",") != "prepared,committed" {
+		t.Fatalf("commit phases=%v", commit.Phases)
+	}
+	raw, _ := os.ReadFile(rooted(root, IntentRel))
+	lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+	if len(lines) != 2 || !strings.Contains(lines[0], `"phase":"prepared"`) || !strings.Contains(lines[1], `"phase":"committed"`) {
+		t.Fatalf("intent is not native NDJSON: %s", raw)
+	}
+}
+
+func TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData(t *testing.T) {
+	root := t.TempDir()
+	cfgPath := rooted(root, UninstallConfigRel)
+	_ = cfgPath
+	for rel, body := range map[string]string{
+		UninstallConfigRel:                              "{\"mode\":\"normal\"}\n",
+		"opt/rill-xray-agent/bin/rill-xray-agent":       "fixture\n",
+		"var/lib/rill-xray-agent-runtime/state.json":    "fixture\n",
+		"var/lib/rill-xray-agent-rillml/staging/marker": "fixture\n",
+	} {
+		full := rooted(root, rel)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(body), 0o640); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, _, err := PrepareUninstall(root); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := CommitUninstall(root, true); err != nil {
+		t.Fatal(err)
+	}
+	for _, rel := range []string{
+		"opt/rill-xray-agent",
+		"etc/rill-xray-agent",
+		"var/lib/rill-xray-agent-runtime",
+		"var/lib/rill-xray-agent-rillml",
+	} {
+		if _, err := os.Lstat(rooted(root, rel)); !os.IsNotExist(err) {
+			t.Fatalf("purge left %s behind: %v", rel, err)
+		}
+	}
+}

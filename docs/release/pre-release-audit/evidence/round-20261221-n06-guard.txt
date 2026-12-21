@@ -1,0 +1,77 @@
+# 2026-12-21 N06 自定义 Nginx 端口 / N07-N08 SNI Guard 策略切换（虚拟容器环境）
+
+环境：arm64 Ubuntu 24.04 systemd 容器（审计容器，非公网、非物理宿主）；真实 Nginx 1.30.6（`nginx -v` 实测） 由 idleleo 下载安装到 /usr/local/nginx（managed prefix，systemd unit nginx.service）；真实 Xray 26.11.9 arm64（/opt/xray/xray）；自签 CN/SAN=example.com 证书；idleleo 为当前分支静态交叉编译的 linux/arm64 二进制。所有读写均在容器隔离根内，容器内 root 写入门闩 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY；公网未参与，ACME/证书为仿真自签，不宣称真实公网。
+
+## N06 TLS 自定义 redirect-port + 自定义 public port / listen
+
+1) 安装 TLS（ws，自签证书）：
+   xray install --mode tls --transport ws --domain example.com --port 8443 --public-port 8443 --redirect-port 8080 --listen 127.0.0.1 --binary /opt/xray/xray --cert /etc/idleleo/cert/xray.crt --cert-key /etc/idleleo/cert/xray.key --container
+   退出码 0；nginxManaged=true、nginxVerified=true、serviceActive=active。
+   - /etc/idleleo/conf/nginx/01-xray-80.conf: listen 8080 / [::]:8080，301 到 https://example.com:8443
+   - metadata install.port=8443, install.redirectPort=8080, install.idc=<容器生成值>
+2) 修改 redirect-port 并真实 reload：
+   xray config edit --redirect-port 8085 --no-probe --container
+   退出码 0；输出 redirectPort=8085、nginxUpdated=true、nginxVerified=true；fragment 监听 8085；metadata install.redirectPort=8085；ss -ltn 显示 0.0.0.0:8085 与 [::]:8085；systemd nginx/xray 均 active；nginx error.log 出现 "signal process started"，worker 重新生成，证明经由真实 nginx.service ExecReload 完成。
+3) 冲突校验：
+   - xray config edit --redirect-port 8443 --no-probe --container => 退出码 1，错误 "redirect port 8443 conflicts with the TLS public port"。
+   - 用本地监听占用 0.0.0.0:8087 后 xray config edit --redirect-port 8087 --no-probe --container => 退出码 1，错误 "redirect port 8087 is already in use on 0.0.0.0; stop the listener or choose another --redirect-port"。
+4) 关联编辑保留 redirect-port：
+   - xray config edit --fp firefox --no-probe --container => 退出码 0，仅改 link-fingerprint；nginxUpdated=false；fragment 与 metadata redirectPort 均保持 8085。
+   - xray config edit --public-port 8445 --no-probe --yes --container => 退出码 0，nginxUpdated=true、nginxVerified=true、redirectPort=8085；metadata port=8445、redirectPort=8085；8445 与 8085 均监听。
+   - 再改回 --public-port 8443 --no-probe --yes --container => 最终退出码 0，generated front 与 metadata 一致；旧 worker 在 reload 后短暂保持旧 socket 属正常 graceful 退出，等待后释放。
+5) 故障注入回滚：
+   将 /usr/local/nginx/sbin/nginx 替换为 wrapper：存在 /tmp/nginx-fail-once 时删除 marker 并输出 "injected nginx -t failure ..." 退出 1，否则 exec 真实 nginx.real。
+   xray config edit --redirect-port 8086 --no-probe --container => 退出码 1，错误包含 "nginx -t rejected the configuration (exit 1): injected nginx -t failure ...; previous configuration restored"。
+   结果：fragment 仍 listen 8085、metadata install.redirectPort=8085、ss -ltn 仅 8085（无 8086）、nginx/xray active；恢复真实二进制后正常。
+6) 自定义 listen（127.0.0.1）验证：TLS install 使用 --listen 127.0.0.1，生成 front server 绑定 127.0.0.1:8443；后续 edit 保持该绑定，真实 nginx -t 与 reload 通过。
+
+## N07/N08 reality-nginx 与 SNI Guard 策略切换
+
+清理前序 TLS 后，fresh install reality-nginx（隔离根 / 内）：
+xray install --mode reality-nginx --transport raw --domain example.com --port 8443 --public-port 8443 --listen 127.0.0.1 --target www.microsoft.com:443 --server-names example.com --binary /opt/xray/xray --container
+退出码 0；mode=reality-nginx、TLS=Reality、nginxManaged/nginxVerified=true、serviceActive=active；生成 00-xray.conf、03-isolate.conf、127.0.0.1.realityServers、example.com.serverNames、nginx.default。
+（备注：未 purge 的旧 TLS 配置直接切换 reality-nginx 时真实 nginx -t 拒绝残留 00-xray.conf 结构；执行 uninstall --purge 后 fresh install 成功，属于明确清理要求，不是通过跳过校验。）
+
+初始 guard show：applicable=true、policy=isolate、denyPort=9403（guard show 无 --container 标志，按 / 根运行；状态 JSON 无 active 字段）。
+
+1) isolate -> reject：
+   xray guard set --policy reject --container => 退出码 0，policy=reject、denyPort=9404、changed=true、reloaded=true、warnings=[]。
+   - /etc/idleleo/conf/nginx/03-isolate.conf 已删除；主 nginx.conf 无 03 片段 include；
+   - 00-xray.conf 含 "server 127.0.0.1:9404;"；
+   - systemd nginx/xray active。
+2) reject -> isolate：
+   xray guard set --policy isolate --container => 退出码 0，policy=isolate、denyPort=9403、changed=true、reloaded=true、warnings=[]。
+   - 恢复 03-isolate.conf（listen 127.0.0.1:9403 ssl; ssl_reject_handshake on;），主 nginx.conf include 03-isolate.conf；
+   - 00-xray.conf deny upstream 为 127.0.0.1:9403；active。
+3) isolate -> decoy：
+   容器 /etc/hosts 增加 "127.0.0.1 decoy.test" 后：
+   xray guard set --policy decoy --decoy-domain decoy.test --container => 退出码 0，policy=decoy、decoyDomain=decoy.test、denyPort=9444、changed=true、reloaded=true、selfSigned=true、warnings=[]。
+   - 生成 03-decoy.conf（listen 127.0.0.1:9444 ssl; server_name decoy.test; 证书 /etc/idleleo/cert/decoy.crt|key; root /etc/idleleo/decoy; index index.html）；
+   - decoy.crt 1103B、decoy.key 1675B、/etc/idleleo/decoy/index.html 242B；主 nginx.conf include 03-decoy.conf；
+   - curl -sk --resolve decoy.test:9444:127.0.0.1 https://decoy.test:9444/ 返回真实 decoy HTML（标题 decoy.test）；nginx/xray active。
+   - 发现并修复缺陷：原 paths.Join("etc/idleleo/decoy", true) 将目录当普通文件校验，导致切走后再启用 decoy 报 "target is not a regular file: /etc/idleleo/decoy"；修复为 Join(..., false)（仍拒绝 symlink），applyGuardChanges 负责 MkdirAll 与 index.html 原子写入；新增 Go 回归测试覆盖 isolate -> decoy 再启用。
+4) 清理（decoy -> isolate）：
+   xray guard set --policy isolate --container => 退出码 0，policy=isolate、denyPort=9403、changed=true、reloaded=true、warnings=[]。
+   - 03-decoy.conf 已删除且主 nginx.conf 的 03-decoy include 被替换为 03-isolate.conf；
+   - 00-xray.conf deny upstream 回到 127.0.0.1:9403；等待旧 worker 退场后 ss -ltn 仅 127.0.0.1:9403（9444 不再监听）；
+   - decoy.crt/decoy.key 与 /etc/idleleo/decoy/index.html 留在磁盘但不再被 Nginx 引用/服务（re-enable 时重新生成证书与页面）。
+5) isolate -> reject 清理：
+   xray guard set --policy reject --container => 退出码 0，policy=reject、denyPort=9404、changed=true、reloaded=true、warnings=[]。
+   - 03-isolate.conf 删除、主 nginx.conf 无任何 03 include；00-xray.conf deny upstream=127.0.0.1:9404；等待后仅 9404 相关 deny upstream 配置，旧 socket 释放；active。
+6) reject -> decoy 再启用（应用修复后的二进制）：
+   xray guard set --policy decoy --decoy-domain decoy.test --container => 退出码 0，policy=decoy、denyPort=9444、changed=true、reloaded=true、selfSigned=true、warnings=[]；curl 返回 decoy 页面标题 <title>decoy.test</title>；nginx/xray active。
+
+## Go 回归与静态检查（Linux golang:1.27.4-bookworm 容器，隔离沙箱）
+- gofmt -l 产品文件无输出（仓库既有 2 个非产品 probe 文件不在本次修改范围）
+- go vet ./... => exit 0
+- go build ./... => exit 0
+- go test ./... => exit 0
+- go test -race ./... => exit 0（无 DATA RACE）
+- 关键回归：internal/deploy TestSetSNIGuard* / TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront / TestAdoptRedirectPortKeepsLiveFrontAndExplicitFlag / TestEditTLSTracksRedirectPortMetadataAndRollback；internal/xraycfg redirect port 生成/编辑/占用冲突/保留测试。既有断言未删除或放宽。
+
+未关闭项：无（N06/N07/N08 功能与真实 nginx 虚拟环境证据完成；公网/生产域名未验证属环境豁免，不代表公网证书签发）。
+
+## 结论与未关闭项
+- N06：自定义 redirect-port 8080/8085/8086、自定义 listen 127.0.0.1 下真实 `nginx -t`、真实 reload、失败注入回滚、端口冲突拒绝、InstallSnapshot redirectPort 元数据一致性均实测通过；全部为虚拟容器 + 真实 Nginx/Xray 资产，不是公网测试。
+- N07/N08：reality-nginx 下 isolate/reject/decoy 策略切换、真实 `nginx -t`、真实 reload、清理与再启用全部通过；decoy 目录按目录校验的缺陷已在 PR #229 修复并回归。真实公网 SNI/证书行为不在本证据范围。
+- 复测命令：容器内 `idleleo`（PR #229 head）配合 `/usr/local/nginx/sbin/nginx` 1.30.6、`/opt/xray/xray` 26.11.9；退出码与输出见上。

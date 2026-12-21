@@ -1,0 +1,65 @@
+# 2026-12-21 证据目录 CHECKSUMS.sha256 实际校验（PR #237 最终树）
+
+环境：macOS 工作副本（宿主机临时工作目录之外只记录相对文件名）；命令：`cd docs/release/pre-release-audit/evidence && sha256sum -c CHECKSUMS.sha256`。
+说明：CHECKSUMS 排除 `INDEX.md` 与 `CHECKSUMS.sha256` 自身；本文件写入后重新生成 CHECKSUMS.sha256 并再次执行校验。校验结果：56 个证据文件全部 OK，退出码 0；证据文件不含宿主用户目录绝对路径。
+
+```text
+audit-go-test.txt: OK
+baseline.json: OK
+ci-audit-verify-runs.txt: OK
+environment.txt: OK
+final-fix-tests.txt: OK
+final-hashes.txt: OK
+fix-tests.txt: OK
+fixture-F02.out: OK
+fixture-F03.out: OK
+fixture-F06-result.json: OK
+fixture-F06.out: OK
+fixture-F07.out: OK
+fixture-F16-result.json: OK
+fixture-F16.out: OK
+fixture-F17-result.json: OK
+fixture-F19-result.json: OK
+fixture-F22-result.json: OK
+fixture-F25-result.json: OK
+fixture-F27-result.json: OK
+fixture-notes.md: OK
+fixture-selected-summary.txt: OK
+go-test.txt: OK
+go-vet.txt: OK
+gofmt.txt: OK
+help-probe.txt: OK
+i18n-audit.json: OK
+i18n-gates.txt: OK
+independent-review.md: OK
+legacy-flags.txt: OK
+p1-virtual-env-blocked.txt: OK
+p2-fix-tests.txt: OK
+perf-summary.txt: OK
+perf.json: OK
+prefix-probes.txt: OK
+pty-firstrun.txt: OK
+race-blocker.txt: OK
+review-issues.md: OK
+rill-contract.txt: OK
+round-20261221-checksums-verify.txt: OK
+round-20261221-go02-rfc2136-sim.txt: OK
+round-20261221-n06-guard.txt: OK
+round-20261221-netcfg-t05-t06.txt: OK
+round-20261221-nginx-files.txt: OK
+round-20261221-nginx-geodata.txt: OK
+round-20261221-p04.txt: OK
+round-20261221-p11-race.txt: OK
+round-20261221-p2-batch1-2.txt: OK
+round-20261221-p3-and-remaining-code.txt: OK
+round-20261221-remaining-runtime.txt: OK
+round-20261221-s13-s14-block.txt: OK
+round-20261221-static-checks.txt: OK
+round-20261221-t02-acme-sim.txt: OK
+round-20261221-t02-w02-rill.txt: OK
+scenario.json: OK
+scenario.txt: OK
+ux-full.json: OK
+```
+
+结果：PASS（56 OK / 0 FAILED）。
