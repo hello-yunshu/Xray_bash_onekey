@@ -20,6 +20,7 @@ on:
         options:
           - stable
           - beta
+          - rc
 
 permissions:
   contents: write
@@ -35,8 +36,8 @@ jobs:
       - name: Validate version input
         run: |
           set -euo pipefail
-          if ! printf '%s' "${{ inputs.version }}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "version must look like 0.2.0" >&2
+          if ! printf '%s' "${{ inputs.version }}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$'; then
+            echo "version must look like 0.2.0 or 0.3.0-rc.1" >&2
             exit 1
           fi
 
@@ -152,10 +153,13 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/go-release"
-          gh release create "go-v$VERSION" \
-            --title "Go manager v$VERSION ($CHANNEL)" \
+          args=(--title "Go manager v$VERSION ($CHANNEL)" \
             --notes "Build from $GITHUB_SHA; see SHA256SUMS and manifest.json." \
-            --target "$GITHUB_SHA" \
+            --target "$GITHUB_SHA")
+          if [ "$CHANNEL" = "rc" ]; then
+            args+=(--prerelease)
+          fi
+          gh release create "go-v$VERSION" "${args[@]}" \
             "$out/idleleo-linux-amd64" \
             "$out/idleleo-linux-arm64" \
             "$out/idleleo-recover-linux-amd64" \
@@ -169,6 +173,9 @@ jobs:
       # the API repository's main branch. This is the only mutable target; the
       # binaries themselves stay in the immutable go-v<version> release.
       - name: Publish per-arch manifests to the API repository
+        # RC builds are prereleases for evaluation only; do not overwrite the
+        # stable Bash bridge manifests on the API repository.
+        if: inputs.channel != 'rc'
         env:
           API_TOKEN: ${{ secrets.XRAY_API_PUSH_TOKEN }}
         run: |
