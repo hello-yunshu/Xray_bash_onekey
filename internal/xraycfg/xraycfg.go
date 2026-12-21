@@ -10,6 +10,7 @@ import (
 	"bytes"
 	"crypto/ecdh"
 	"crypto/rand"
+	"crypto/sha1"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
@@ -52,6 +53,9 @@ const (
 	TransportGRPC  = "grpc"
 	TransportXHTTP = "xhttp"
 	TransportRaw   = "raw"
+	// TransportWSXHTTP is the Bash two-entry combination: a ws primary plus an
+	// xhttp inbound on its own port.
+	TransportWSXHTTP = "ws+xhttp"
 	// TransportMulti is the Bash multi-entry topology: one base inbound plus
 	// the two remaining transports on their own loopback ports.
 	TransportMulti = "ws+grpc+xhttp"
@@ -84,10 +88,13 @@ type Spec struct {
 	Path        string
 	ServiceName string
 	UUID        string
-	Email       string
-	Flow        string
-	PrivateKey  string
-	ShortID     string
+	// UUID5 is the Bash-style mapping string (max 30 chars) used to derive a
+	// stable RFC 4122 v5 UUID in the all-zero namespace when UUID is omitted.
+	UUID5      string
+	Email      string
+	Flow       string
+	PrivateKey string
+	ShortID    string
 	// ShortIDs is the explicit Reality accepted-sid list. A nil slice keeps the
 	// install behaviour (ShortID or a generated id); a non-nil empty slice
 	// deliberately emits "shortIds": [] and must only come from an edit.
@@ -125,6 +132,9 @@ type Spec struct {
 	// Nil means this install never applied blocking, so the edit keeps the old
 	// behaviour of refusing any routing change.
 	RoutingBlock *BlockState
+	// extraXHTTPPath is the generated default for the added xhttp inbound in
+	// ws+xhttp/multi topologies (Bash uses a separate random path per transport).
+	extraXHTTPPath string
 }
 
 // extraPort returns the operator-pinned port for an added transport, or zero
@@ -173,6 +183,8 @@ type Generated struct {
 	Config     []byte     `json:"-"`
 	Users      []UserView `json:"users"`
 	UUID       string     `json:"uuid"`
+	IDC        string     `json:"idc,omitempty"`
+	SpiderX    string     `json:"spiderX,omitempty"`
 	ShortID    string     `json:"shortId,omitempty"`
 	ShortIDs   []string   `json:"shortIds,omitempty"`
 	PrivateKey string     `json:"privateKey"`
@@ -227,6 +239,10 @@ func Generate(spec Spec) (Generated, error) {
 		switch spec.Transport {
 		case "", TransportRaw:
 			spec.Transport = TransportRaw
+		case TransportWSXHTTP:
+			if spec.Mode == ModeRealityBalance {
+				return Generated{}, fmt.Errorf("reality-balance does not support transport %q", spec.Transport)
+			}
 		case TransportMulti, TransportWS, TransportGRPC, TransportXHTTP:
 			// Reality stays the primary raw inbound; the requested transport is
 			// added alongside it, matching Bash reality_add_more (which also
@@ -244,7 +260,7 @@ func Generate(spec Spec) (Generated, error) {
 		}
 		spec.Transport = strings.ToLower(spec.Transport)
 		switch spec.Transport {
-		case TransportWS, TransportGRPC, TransportXHTTP, TransportMulti:
+		case TransportWS, TransportGRPC, TransportXHTTP, TransportWSXHTTP, TransportMulti:
 		default:
 			return Generated{}, fmt.Errorf("unsupported transport %q for mode %s", spec.Transport, spec.Mode)
 		}
@@ -300,29 +316,68 @@ func Generate(spec Spec) (Generated, error) {
 			spec.Listen = "127.0.0.1"
 		}
 	}
+	if err := validateListenAddress(spec.Listen); err != nil {
+		return Generated{}, err
+	}
 	if spec.Mode == ModeNone && !isLoopback(spec.Listen) && !spec.AllowNonLoopback {
 		return Generated{}, fmt.Errorf("non-loopback listen %q requires explicit confirmation", spec.Listen)
 	}
 	if spec.Email == "" {
 		spec.Email = defaultEmail
 	}
-	if spec.UUID == "" {
-		id, err := NewUUID()
+	if spec.UUID5 != "" {
+		if len([]rune(spec.UUID5)) > 30 {
+			return Generated{}, fmt.Errorf("UUIDv5 mapping string must be at most 30 characters")
+		}
+		derived := UUIDv5Default(spec.UUID5)
+		if spec.UUID != "" && !strings.EqualFold(spec.UUID, derived) {
+			return Generated{}, fmt.Errorf("--uuid %s does not match UUIDv5(%q)=%s", spec.UUID, spec.UUID5, derived)
+		}
+		spec.UUID = derived
+	} else if spec.UUID == "" {
+		idc, err := NewIDC()
 		if err != nil {
 			return Generated{}, err
 		}
-		spec.UUID = id
+		spec.UUID5 = idc
+		spec.UUID = UUIDv5Default(idc)
 	}
 	if !validUUID(spec.UUID) {
 		return Generated{}, fmt.Errorf("uuid is not a valid RFC4122 value")
 	}
+	pathAuto := spec.Path == ""
 	if spec.Path == "" {
-		spec.Path = defaultPath
+		// Bash asks for a custom disguise path and otherwise generates a random
+		// 4-15 hex segment (md5 of urandom, random_num). A fixed /ray/ default is a
+		// fingerprint and was flagged in the audit (I13).
+		segment, err := newRandomPathSegment()
+		if err != nil {
+			return Generated{}, err
+		}
+		if spec.Transport == TransportRaw {
+			spec.Path = "/ray/"
+		} else if spec.Transport == TransportXHTTP {
+			spec.Path = "/" + segment
+		} else {
+			spec.Path = "/" + segment + "/"
+		}
+	}
+	spec.extraXHTTPPath = defaultXHTTPPath
+	if spec.Transport == TransportWSXHTTP || spec.Transport == TransportMulti {
+		if pathAuto {
+			segment, err := newRandomPathSegment()
+			if err != nil {
+				return Generated{}, err
+			}
+			spec.extraXHTTPPath = "/" + segment + "/"
+		} else {
+			spec.extraXHTTPPath = defaultXHTTPPath
+		}
 	}
 	if !strings.HasPrefix(spec.Path, "/") {
 		spec.Path = "/" + spec.Path
 	}
-	if spec.Transport == TransportXHTTP {
+	if spec.Transport == TransportXHTTP || spec.Transport == TransportWSXHTTP || spec.Transport == TransportMulti {
 		// Install, generate, edit and share-link import all converge here. Keep
 		// the Xray and managed Nginx paths aligned after Nginx URI normalization.
 		if err := ValidateXHTTPPath(spec.Path); err != nil {
@@ -331,7 +386,12 @@ func Generate(spec Spec) (Generated, error) {
 		spec.Path = normalizeXHTTPPath(spec.Path)
 	}
 	if spec.ServiceName == "" {
-		spec.ServiceName = defaultGRPCService
+		// Bash randomises the gRPC service name too (grpc_path_set).
+		segment, err := newRandomPathSegment()
+		if err != nil {
+			return Generated{}, err
+		}
+		spec.ServiceName = segment
 	}
 	if spec.Transport == TransportGRPC || spec.Transport == TransportMulti {
 		if err := ValidateGRPCServiceName(spec.ServiceName); err != nil {
@@ -346,6 +406,11 @@ func Generate(spec Spec) (Generated, error) {
 		// Nginx server_name, so a path-like or malformed value must not pass.
 		return Generated{}, fmt.Errorf("invalid domain %q", spec.Domain)
 	}
+	if (spec.CertFile == "") != (spec.KeyFile == "") {
+		// A lone --cert or --cert-key would silently pair the operator's file
+		// with the default half of the pair; refuse before filling defaults.
+		return Generated{}, fmt.Errorf("cert and cert-key must be provided together")
+	}
 	if spec.CertFile == "" && spec.Domain != "" {
 		// Bash installs one well-known pair under /etc/idleleo/cert and points
 		// every TLS site at it; --cert/--key still override.
@@ -357,8 +422,21 @@ func Generate(spec Spec) (Generated, error) {
 
 	serverName := ""
 	var realityTarget string
-	var privateKey, publicKey, shortID string
+	var privateKey, publicKey, shortID, spiderX string
 	var shortIDs []string
+	if spec.Mode == ModeReality || spec.Mode == ModeRealityNginx || spec.Mode == ModeRealityBalance {
+		spiderX = strings.TrimSpace(spec.LinkSpiderX)
+		if spiderX == "" {
+			// The default share URI stays free of spx (sharing a bare config
+			// cannot know install metadata), but installs persist a per-user
+			// disguise path in the identity sidecar and xray share applies it.
+			generated, err := NewSpiderX()
+			if err != nil {
+				return Generated{}, err
+			}
+			spiderX = generated
+		}
+	}
 	if spec.Mode == ModeReality || spec.Mode == ModeRealityNginx || spec.Mode == ModeRealityBalance {
 		if len(spec.ServerNames) == 0 {
 			if spec.Domain == "" {
@@ -486,6 +564,7 @@ func Generate(spec Spec) (Generated, error) {
 	}
 	g.Port, g.PublicPort, g.Listen = reportedPort, spec.PublicPort, spec.Listen
 	g.UUID, g.ShortID, g.ShortIDs, g.PrivateKey, g.PublicKey = spec.UUID, shortID, shortIDs, privateKey, publicKey
+	g.IDC, g.SpiderX = spec.UUID5, spiderX
 	g.ServerName, g.Target = serverName, realityTarget
 	g.Users = []UserView{{Index: 0, UUID: spec.UUID, Email: spec.Email, Flow: spec.Flow, Level: 0, Primary: true}}
 	g.Config = config
@@ -668,7 +747,7 @@ func buildInboundDefs(spec Spec, transport string, inboundPort int, picker *port
 		// TLS mode: the primary inbound takes a port from the transport pool so
 		// Nginx can hold the public port alone.
 		primary := transport
-		if transport == TransportMulti {
+		if transport == TransportMulti || transport == TransportWSXHTTP {
 			primary = TransportWS
 		}
 		port, err := picker.pick(primary, spec.extraPort(primary))
@@ -682,6 +761,32 @@ func buildInboundDefs(spec Spec, transport string, inboundPort int, picker *port
 		if transport == TransportRaw {
 			return []inboundDef{{tag: inboundTag(transport), transport: TransportRaw, port: inboundPort,
 				listen: spec.Listen, email: spec.Email, flow: spec.Flow}}, nil
+		}
+		if transport == TransportWSXHTTP {
+			defs := []inboundDef{}
+			wsListen, wsEmail := spec.Listen, spec.Email
+			if realityMode {
+				defs = append(defs, inboundDef{tag: inboundTag(TransportRaw), transport: TransportRaw,
+					port: inboundPort, listen: spec.Listen, email: spec.Email, flow: spec.Flow})
+				wsPort, err := picker.pick(TransportWS, spec.WSPort)
+				if err != nil {
+					return nil, err
+				}
+				wsListen, wsEmail = extraListenFor(spec), "ws@hey.run"
+				defs = append(defs, inboundDef{tag: inboundTag(TransportWS), transport: TransportWS,
+					port: wsPort, listen: wsListen, email: wsEmail, path: spec.Path})
+			} else {
+				defs = append(defs, inboundDef{tag: inboundTag(TransportWS), transport: TransportWS,
+					port: inboundPort, listen: wsListen, email: wsEmail, path: spec.Path})
+			}
+			xhttpPort, err := picker.pick(TransportXHTTP, spec.XHTTPPort)
+			if err != nil {
+				return nil, err
+			}
+			defs = append(defs, inboundDef{tag: inboundTag(TransportXHTTP), transport: TransportXHTTP,
+				port: xhttpPort, listen: extraListenFor(spec), email: "xhttp@hey.run",
+				path: spec.extraXHTTPPath})
+			return defs, nil
 		}
 		if realityMode {
 			// Bash reality_add_more: the Reality raw inbound remains the primary
@@ -737,7 +842,7 @@ func buildInboundDefs(spec Spec, transport string, inboundPort int, picker *port
 	}
 	defs = append(defs, inboundDef{tag: inboundTag(TransportXHTTP), transport: TransportXHTTP,
 		port: xhttpPort, listen: extraListen, email: "xhttp@hey.run",
-		path: defaultXHTTPPath})
+		path: spec.extraXHTTPPath})
 	return defs, nil
 }
 
@@ -1337,13 +1442,88 @@ func NewUUID() (string, error) {
 	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16]), nil
 }
 
-// NewShortID returns 8 hex characters, matching the Bash shortId shape.
+// UUIDv5 derives an RFC 4122 v5 UUID in the all-zero namespace, matching
+// Bash UUIDv5_tranc exactly (python uuid.uuid5(UUID(int=0), name)).
+func UUIDv5Default(name string) string {
+	namespace := [16]byte{}
+	h := sha1.New()
+	h.Write(namespace[:])
+	h.Write([]byte(name))
+	sum := h.Sum(nil)
+	var b [16]byte
+	copy(b[:], sum[:16])
+	b[6] = (b[6] & 0x0f) | 0x50
+	b[8] = (b[8] & 0x3f) | 0x80
+	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
+}
+
+// NewIDC returns a random UUIDv5 mapping string (hex, within Bash's 30-char
+// custom limit). Bash uses md5(urandom) truncated to random_num 4-15 chars.
+func NewIDC() (string, error) {
+	var b [8]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(b[:])[:16], nil
+}
+
+// NewSpiderX returns a random disguise path from the four Bash templates.
+func NewSpiderX() (string, error) {
+	const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
+	var raw [9]byte
+	if _, err := rand.Read(raw[:]); err != nil {
+		return "", err
+	}
+	var seg [8]byte
+	for i := range seg {
+		seg[i] = alphabet[int(raw[i])%len(alphabet)]
+	}
+	switch int(raw[8]) % 4 {
+	case 0:
+		return "/assets/" + string(seg[:]) + ".css", nil
+	case 1:
+		return "/static/" + string(seg[:]) + ".js", nil
+	case 2:
+		return "/docs/" + string(seg[:]) + "/index.html", nil
+	default:
+		return "/api/status/" + string(seg[:]), nil
+	}
+}
+
+// NewShortID returns 16 hex characters, matching the Bash shortId shape
+// (openssl rand -hex 8).
 func NewShortID() (string, error) {
-	var b [4]byte
+	var b [8]byte
 	if _, err := rand.Read(b[:]); err != nil {
 		return "", err
 	}
 	return hex.EncodeToString(b[:]), nil
+}
+
+// newRandomPathSegment returns 4-15 lowercase hex characters, matching Bash
+// random_num (4..15) applied to an md5 hex digest.
+func newRandomPathSegment() (string, error) {
+	var n [1]byte
+	if _, err := rand.Read(n[:]); err != nil {
+		return "", err
+	}
+	length := 4 + int(n[0])%12
+	raw := make([]byte, (length+1)/2)
+	if _, err := rand.Read(raw); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(raw)[:length], nil
+}
+
+// validateListenAddress accepts only an IP literal without a zone. Hostnames
+// and bracketed/zoned forms cannot be bound by Xray and previously produced a
+// config that only failed at service start.
+func validateListenAddress(listen string) error {
+	addr, err := netip.ParseAddr(strings.Trim(listen, "[]"))
+	if err != nil || addr.Zone() != "" {
+		return fmt.Errorf("invalid listen address %q: expected an IP literal without a zone", listen)
+	}
+	return nil
 }
 
 // NewRealityKeys returns one base64url X25519 private/public pair in the

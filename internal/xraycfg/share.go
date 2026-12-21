@@ -62,6 +62,20 @@ func Share(raw []byte, inboundIndex int, host string, publicPort int) (ShareInfo
 // keeps the loopback backend port when Nginx terminates TLS).
 // firstVLESSInbound reports the index of the first proxy inbound, skipping the
 // API/stats endpoint `xray api enable` can place in front of it.
+// PrimaryProxyInbound returns the index of the first VLESS inbound. It lets
+// callers decide whether metadata public-port/security defaults describe the
+// inbound being shared (Bash metadata only describes the primary entry).
+func PrimaryProxyInbound(raw []byte) int {
+	root, err := decode(raw)
+	if err != nil {
+		return 0
+	}
+	if index, ok := firstVLESSInbound(root); ok {
+		return index
+	}
+	return 0
+}
+
 func firstVLESSInbound(root map[string]any) (int, bool) {
 	inbounds, _ := root["inbounds"].([]any)
 	for i, item := range inbounds {

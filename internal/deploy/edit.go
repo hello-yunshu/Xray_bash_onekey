@@ -549,6 +549,9 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	}
 	report.NewSHA256 = store.HashBytes(g.Config)
 	updateMetadataAfterEdit(paths, res, g.Config, &report)
+	if err := updateIdentityAfterEdit(paths, res, spec.Request); err != nil {
+		return report, err
+	}
 	pruneEditBackups(paths)
 	return report, nil
 }
@@ -1151,6 +1154,48 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	if err := writeFileAtomic(path, body, 0o644); err != nil {
 		rep.Warnings = append(rep.Warnings, "manager metadata not updated: "+err.Error())
 	}
+}
+
+// updateIdentityAfterEdit moves per-user Reality bindings with a UUID edit and
+// records the UUIDv5 mapping string, matching Bash modify_UUID/reset_UUID which
+// update install_config.json (.idc / .reality_clients) alongside the runtime.
+func updateIdentityAfterEdit(paths host.Paths, res xraycfg.EditResult, req xraycfg.EditRequest) error {
+	if res.OldUUID == res.NewUUID && req.UUID5 == "" {
+		return nil
+	}
+	identity, err := store.LoadIdentity(paths)
+	if err != nil {
+		return err
+	}
+	changed := false
+	if res.OldUUID != "" && res.NewUUID != "" && res.OldUUID != res.NewUUID {
+		if binding, ok := identity.RealityClients[res.OldUUID]; ok {
+			delete(identity.RealityClients, res.OldUUID)
+			identity.SetRealityClient(res.NewUUID, binding)
+			changed = true
+		}
+	}
+	if req.UUID5 != "" && identity.IDC != req.UUID5 {
+		identity.IDC = req.UUID5
+		changed = true
+	}
+	if !changed {
+		return nil
+	}
+	if err := store.SaveIdentity(paths, identity); err != nil {
+		return err
+	}
+	if req.UUID5 != "" {
+		if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.Install != nil {
+			meta.Install.IDC = req.UUID5
+			if p, pathErr := paths.Join(paths.ManagerMetadata(), true); pathErr == nil {
+				body, _ := json.MarshalIndent(meta, "", "  ")
+				body = append(body, '\n')
+				_ = writeFileAtomic(p, body, 0o644)
+			}
+		}
+	}
+	return nil
 }
 
 // EditRelay rewrites relay-stream.conf while keeping the managed Nginx in

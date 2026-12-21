@@ -278,6 +278,9 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 	if err := writeAtomic(metaPath, metaBytes, 0o640); err != nil {
 		return report, audit, &Error{Code: 13, Msg: "write metadata failed", Err: err}
 	}
+	if err := persistLegacyIdentity(opts.Root); err != nil {
+		return report, audit, &Error{Code: 13, Msg: "write identity state failed", Err: err}
+	}
 	report.MetadataPath = metaPath
 
 	if opts.Fault == "crash-after-metadata" {
@@ -527,11 +530,82 @@ func buildMetadata(audit Audit) ([]byte, error) {
 		resources = append(resources, unitNginxRel)
 	}
 	meta.OwnedResources = resources
+	if audit.Role == "node" {
+		if snap := legacyInstallSnapshot(audit.Root, audit.Port); snap != nil {
+			meta.Install = snap
+		}
+	}
 	b, err := json.MarshalIndent(meta, "", "  ")
 	if err != nil {
 		return nil, err
 	}
 	return append(b, '\n'), nil
+}
+
+// legacyInstallSnapshot reads the non-secret install fingerprint fields from
+// install_config.json so a migrated node keeps its public port, origin,
+// UUIDv5 mapping string and primary spiderX (U05/U07/U11/U12).
+func legacyInstallSnapshot(root string, fallbackPort int) *store.InstallSnapshot {
+	p := mustResolve(root, legacyConfigRel)
+	raw, err := os.ReadFile(p)
+	if err != nil {
+		return nil
+	}
+	var cfg map[string]any
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		return nil
+	}
+	str := func(key string) string {
+		if v, ok := cfg[key].(string); ok {
+			return strings.TrimSpace(v)
+		}
+		return ""
+	}
+	port := fallbackPort
+	switch v := cfg["port"].(type) {
+	case float64:
+		port = int(v)
+	case string:
+		if n, err := strconv.Atoi(strings.TrimSpace(v)); err == nil && n > 0 {
+			port = n
+		}
+	}
+	if port <= 0 {
+		return nil
+	}
+	snap := &store.InstallSnapshot{
+		EngineVersion: str("xray_version"),
+		Port:          port,
+		Target:        str("target"),
+		IDC:           str("idc"),
+		SpiderX:       str("spiderx_path"),
+	}
+	switch v := cfg["serverNames"].(type) {
+	case string:
+		for _, item := range strings.Split(v, ",") {
+			if item = strings.TrimSpace(item); item != "" {
+				snap.ServerNames = append(snap.ServerNames, item)
+			}
+		}
+	case []any:
+		for _, item := range v {
+			if s, ok := item.(string); ok && strings.TrimSpace(s) != "" {
+				snap.ServerNames = append(snap.ServerNames, strings.TrimSpace(s))
+			}
+		}
+	}
+	return snap
+}
+
+// persistLegacyIdentity imports Bash's .reality_clients / .idc sidecar so the
+// Go manager can attribute shortIds to users during removal/share (U02/U03).
+func persistLegacyIdentity(root string) error {
+	paths := pathsFor(root)
+	identity := store.ImportLegacyIdentity(paths, store.Identity{SchemaVersion: 1, RealityClients: map[string]store.RealityClient{}})
+	if identity.IDC == "" && len(identity.RealityClients) == 0 {
+		return nil
+	}
+	return store.SaveIdentity(paths, identity)
 }
 
 // projectCronLines returns only the cron lines owned by this project.

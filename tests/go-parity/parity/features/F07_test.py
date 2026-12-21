@@ -149,8 +149,8 @@ def main(f):
         sid2 = payload2["shortId"]
         observed["autoShortIds"] = [sid1, sid2]
         cfg1 = read_json(gen1)
-        f.check(HEX8.match(sid1) is not None,
-                "auto shortId is 8 lowercase hex", sid1)
+        f.check(HEX16.match(sid1) is not None,
+                "auto shortId is 16 lowercase hex (Bash parity)", sid1)
         f.check(sid1 != sid2, "two runs generate different shortId", f"{sid1} != {sid2}")
         f.check(short_ids(cfg1) == [sid1],
                 "runtime config shortIds equals generated value", json.dumps(short_ids(cfg1)))
@@ -221,8 +221,8 @@ def main(f):
     payload_empty = f.json_of(r, "generate empty shortId") if r.rc == 0 else None
     f.check(r.rc == 0, "empty shortId falls back to auto generation", r.text[:160])
     if payload_empty:
-        f.check(HEX8.match(payload_empty["shortId"]) is not None,
-                "empty shortId produced 8-hex value", payload_empty["shortId"])
+        f.check(HEX16.match(payload_empty["shortId"]) is not None,
+                "empty shortId produced 16-hex value", payload_empty["shortId"])
 
     # ---- S3: user add --short-id ---------------------------------------
     root = work / "root"
@@ -261,8 +261,10 @@ def main(f):
     r = add_user("nosid@example.invalid")
     f.check(r.rc == 0, "user add without --short-id rc=0", r.text[:200])
     after = read_json(cfg_path)
-    f.check(short_ids(after) == [auto_sid, SID_NEW],
-            "user add without shortId does not mint one (Bash mints a fresh sID)")
+    minted = [s for s in short_ids(after) if s not in (auto_sid, SID_NEW)]
+    f.check(len(minted) == 1 and HEX16.match(minted[0]) is not None,
+            "user add without shortId mints a fresh 16-hex sID (U02/U11)",
+            json.dumps(short_ids(after)))
     f.check(len(clients(after)) == 3, "plain user add appended a client")
 
     stable = sha256_file(cfg_path)
@@ -333,10 +335,10 @@ def main(f):
         _, query = split_uri(share_user["shareUri"])
         f.check(share_user["email"] == "sid@example.invalid",
                 "share --user selects the requested client")
-        f.check(query.get("sid") == [auto_sid],
-                "share keeps the inbound sid for a client added with another sID")
-        f.check(query.get("sid") != [SID_NEW],
-                "share has no per-client sID binding (Bash mapping missing)")
+        f.check(query.get("sid") == [SID_NEW],
+                "share uses the per-user sID binding from identity state (U11)")
+        f.check(query.get("sid") != [auto_sid],
+                "share no longer falls back to the primary inbound sid")
 
     r = f.run([f.go, "--root", root, "xray", "share", "--path", cfg_path,
                "--host", "example.com", "--user", "ghost@example.invalid", "--json"])

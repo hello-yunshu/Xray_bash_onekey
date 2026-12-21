@@ -2,7 +2,10 @@ package cli
 
 import (
 	"reflect"
+	"strings"
 	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
 func TestLegacyFlagAliasesTranslate(t *testing.T) {
@@ -49,5 +52,58 @@ func TestLegacyFlagAliasesTranslate(t *testing.T) {
 	}
 	if got := translateLegacyArgs([]string{"xray", "uninstall", "--purge", "--container"}); !reflect.DeepEqual(got, []string{"xray", "uninstall", "--purge", "--container"}) {
 		t.Fatalf("subcommand flag was translated as a legacy alias: %v", got)
+	}
+}
+
+func TestConfigEditUUID5DerivesAndValidates(t *testing.T) {
+	req, err := editRequestFromFlags([]string{"--uuid5", "demo-map"}, "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.UUID5 != "demo-map" {
+		t.Fatalf("UUID5=%q", req.UUID5)
+	}
+	if req.UUID != xraycfg.UUIDv5Default("demo-map") {
+		t.Fatalf("derived UUID=%q", req.UUID)
+	}
+	req, err = editRequestFromFlags([]string{"--uuid5", ""}, "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.UUID5 == "" || req.UUID != xraycfg.UUIDv5Default(req.UUID5) || len([]rune(req.UUID5)) > 30 {
+		t.Fatalf("auto mapping: %+v", req)
+	}
+	if _, err := editRequestFromFlags([]string{"--uuid5", strings.Repeat("a", 31)}, "en"); err == nil {
+		t.Fatal("mapping longer than 30 accepted")
+	}
+	if _, err := editRequestFromFlags([]string{"--uuid5", "demo", "--uuid", "11111111-2222-3333-4444-555555555555"}, "en"); err == nil {
+		t.Fatal("conflicting --uuid/--uuid5 accepted")
+	}
+}
+
+func TestMenuConfigEditOffersUUID5Mapping(t *testing.T) {
+	data := menuDailyData{
+		Transport: menuDataValue[string]{State: menuDataKnown, Value: "xhttp"},
+		TLS:       menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+	}
+	var field *menuConfigEditField
+	for _, f := range menuConfigEditFields(data) {
+		if f.Key == "uuid5" {
+			copied := f
+			field = &copied
+		}
+	}
+	if field == nil || field.Flag != "--uuid5" || field.LabelKey != "menu.edit.field.uuid5" {
+		t.Fatalf("UUIDv5 field missing: %#v", field)
+	}
+	if got := menuConfigEditValidate(*field, "en")(strings.Repeat("a", 30)); got != "" {
+		t.Fatalf("valid mapping rejected: %s", got)
+	}
+	if got := menuConfigEditValidate(*field, "en")(strings.Repeat("a", 31)); got == "" {
+		t.Fatal("overlong mapping accepted")
+	}
+	args := menuConfigEditArgs(config{root: "/"}, *field, "demo-map", true)
+	if !containsArg(args, "--uuid5") || !containsArg(args, "demo-map") {
+		t.Fatalf("args=%v", args)
 	}
 }

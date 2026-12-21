@@ -169,6 +169,13 @@ func xrayAdopt(opts Options, cfg config, args []string, from string) int {
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 	}
+	warnings := []string{"values preserved; use 'idleleo xray user add/remove' for edits"}
+	if repaired, changed, repairErr := xraycfg.EnsureMinClientVer(adopted); repairErr != nil {
+		return fail(opts, cfg, &change.UsageError{Msg: repairErr.Error()})
+	} else if changed {
+		adopted = repaired
+		warnings = append(warnings, "added missing Reality minClientVer 1.0.0; existing values were preserved")
+	}
 	if err := os.WriteFile(out, adopted, 0o600); err != nil {
 		return fail(opts, cfg, err)
 	}
@@ -181,7 +188,7 @@ func xrayAdopt(opts Options, cfg config, args []string, from string) int {
 		"config":   out,
 		"sha256":   store.HashBytes(adopted),
 		"bytes":    len(adopted),
-		"warnings": []string{"values preserved; use 'idleleo xray user add/remove' for edits"},
+		"warnings": warnings,
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	if cfg.json {
@@ -236,7 +243,16 @@ func xrayShare(opts Options, cfg config, args []string) int {
 	// config it owns; metadata from another root or for different bytes is never
 	// applied, because a stale public port/security would render a wrong link.
 	meta, managed, stale := managedShareMetadata(cfg.root, path, raw)
-	if managed {
+	primaryInbound := xraycfg.PrimaryProxyInbound(raw)
+	// Metadata describes the primary public entry (Reality raw / TLS backend).
+	// Added transports (ws/xhttp) are plain public ports with their own listen
+	// and port; applying the primary public port/security to them produced wrong
+	// links (fixed share metadata defaults).
+	effectiveInbound := inbound
+	if !inboundSet {
+		effectiveInbound = primaryInbound
+	}
+	if managed && effectiveInbound == primaryInbound {
 		applyShareMetadataDefaults(&shareOpts, meta)
 		// Link-only preferences persisted by `xray config edit --fp/--spx`.
 		if meta.ShareLinkOnly != nil {
@@ -247,6 +263,30 @@ func xrayShare(opts Options, cfg config, args []string) int {
 	info, err := xraycfg.ShareConfig(raw, shareOpts)
 	if err != nil {
 		return fail(opts, cfg, err)
+	}
+	// Per-user Reality bindings (Bash .reality_clients): a user's own shortId
+	// and spiderX take precedence over the shared/default link decoration.
+	if managed {
+		if paths, pathErr := host.NewPaths(cfg.root); pathErr == nil {
+			if identity, idErr := store.LoadIdentity(paths); idErr == nil {
+				if binding, ok := identity.RealityClients[info.UUID]; ok {
+					changed := false
+					if binding.ShortIDs != "" {
+						shareOpts.ShortID = binding.ShortIDs
+						changed = true
+					}
+					if binding.SpiderXPath != "" {
+						shareOpts.SpiderX = binding.SpiderXPath
+						changed = true
+					}
+					if changed {
+						if rebound, reboundErr := xraycfg.ShareConfig(raw, shareOpts); reboundErr == nil {
+							info = rebound
+						}
+					}
+				}
+			}
+		}
 	}
 	// A direct edit of config.json leaves the metadata hash behind. The runtime
 	// config is still authoritative for everything that can be derived from it,
@@ -497,6 +537,21 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			ident = flagValue(rest, "--uuid")
 		}
 		newUUID := flagValue(rest, "--new-uuid")
+		uuid5Mapping := flagValue(rest, "--uuid5")
+		uuid5Requested := hasFlag(rest, "--uuid5")
+		if uuid5Requested {
+			if uuid5Mapping == "" {
+				generated, genErr := xraycfg.NewIDC()
+				if genErr != nil {
+					return fail(opts, cfg, genErr)
+				}
+				uuid5Mapping = generated
+			}
+			if len([]rune(uuid5Mapping)) > 30 {
+				return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.uuid5TooLong")})
+			}
+			newUUID = xraycfg.UUIDv5Default(uuid5Mapping)
+		}
 		if ident == "" || newUUID == "" {
 			return usage(opts, cfg.lang, "help")
 		}
@@ -508,6 +563,13 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 		raw, readErr := os.ReadFile(targetPath)
 		if readErr != nil {
 			return fail(opts, cfg, readErr)
+		}
+		if uuid5Requested && !hasFlag(rest, "--dry-run") {
+			// Bash reset_UUID refuses to rotate the mapping while additional
+			// users exist: their credentials do not follow the primary mapping.
+			if multi, countErr := xraycfg.MultiUserInbound(raw); countErr == nil && multi {
+				return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.uuid5MultiUser")})
+			}
 		}
 		// Dry-run and the real run share one preview so the operator sees the
 		// exact inbound list - and the restart warning - before anything moves.
@@ -572,6 +634,28 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				_ = writeJSONNoExit(opts.Out, entry)
 			}
 			return fail(opts, cfg, err)
+		}
+		// Move the per-user Reality binding with the new UUID; otherwise the
+		// rotated user would lose their shortId link and the old mapping would
+		// dangle forever (Bash modify_UUID updates reality_clients alongside).
+		if identity, idErr := store.LoadIdentity(a.Paths); idErr == nil {
+			changed := false
+			for _, ref := range result.Previous {
+				if binding, ok := identity.RealityClients[ref.User.UUID]; ok && ref.User.UUID != newUUID {
+					delete(identity.RealityClients, ref.User.UUID)
+					identity.SetRealityClient(newUUID, binding)
+					changed = true
+				}
+			}
+			if uuid5Requested && identity.IDC != uuid5Mapping {
+				identity.IDC = uuid5Mapping
+				changed = true
+			}
+			if changed {
+				if saveErr := store.SaveIdentity(a.Paths, identity); saveErr != nil {
+					return fail(opts, cfg, saveErr)
+				}
+			}
 		}
 		if cfg.json {
 			return writeJSON(opts, map[string]any{"entry": entry, "change": result})
@@ -667,6 +751,53 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 		if readErr != nil {
 			return fail(opts, cfg, readErr)
 		}
+		identityState, identityErr := store.LoadIdentity(paths)
+		if identityErr != nil {
+			return fail(opts, cfg, identityErr)
+		}
+		generatedSpiderX := ""
+		removedUUID := ""
+		if action == "add" {
+			if spec.UUID == "" {
+				// Bash always derives user UUIDs with UUIDv5 from a random mapping.
+				idc, idcErr := xraycfg.NewIDC()
+				if idcErr != nil {
+					return fail(opts, cfg, idcErr)
+				}
+				spec.UUID = xraycfg.UUIDv5Default(idc)
+			}
+			reality, realityErr := xraycfg.InboundIsReality(raw, inbound)
+			if realityErr != nil {
+				return fail(opts, cfg, realityErr)
+			}
+			if reality {
+				if spec.Flow == "" {
+					spec.Flow = "xtls-rprx-vision"
+				}
+				if spec.ShortID == "" {
+					sid, sidErr := xraycfg.NewShortID()
+					if sidErr != nil {
+						return fail(opts, cfg, sidErr)
+					}
+					spec.ShortID = sid
+				}
+				spx, spxErr := xraycfg.NewSpiderX()
+				if spxErr != nil {
+					return fail(opts, cfg, spxErr)
+				}
+				generatedSpiderX = spx
+			}
+		} else if views, listErr := xraycfg.ListUsers(raw, inbound); listErr == nil {
+			for _, v := range views {
+				if strings.EqualFold(v.UUID, ident) || v.Email == ident {
+					removedUUID = v.UUID
+					if binding, ok := identityState.RealityClients[v.UUID]; ok {
+						spec.ShortID = binding.ShortIDs
+					}
+					break
+				}
+			}
+		}
 		skipPersist := false
 		var existing xraycfg.UserView
 		if action == "add" {
@@ -708,7 +839,10 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 		if skipPersist {
 			view = existing
 			if action == "remove" {
-				view = xraycfg.UserView{UUID: ident, Email: ident}
+				view = xraycfg.UserView{UUID: removedUUID, Email: ident}
+				if view.UUID == "" {
+					view.UUID = ident
+				}
 			}
 		} else {
 			if managedSystemd {
@@ -722,6 +856,14 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				if cfg.json {
 					_ = writeJSONNoExit(opts.Out, entry)
 				}
+				return fail(opts, cfg, err)
+			}
+		}
+		if !skipPersist {
+			// Keep the per-user Reality binding beside the runtime config. A
+			// failure here is reported (not swallowed): losing the mapping would
+			// make later removal leave the shortId accepted.
+			if err := persistUserIdentity(paths, action, view, spec, generatedSpiderX, removedUUID, identityState); err != nil {
 				return fail(opts, cfg, err)
 			}
 		}
@@ -779,6 +921,40 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 	}
 }
 
+// persistUserIdentity keeps the identity sidecar in lockstep with a committed
+// user add/remove. It deliberately reloads the sidecar so another concurrent
+// change cannot be clobbered by a stale copy.
+func persistUserIdentity(paths host.Paths, action string, view xraycfg.UserView, spec xraycfg.AddUserSpec, spiderX, removedUUID string, before store.Identity) error {
+	identity, err := store.LoadIdentity(paths)
+	if err != nil {
+		return err
+	}
+	if action == "add" {
+		if spec.ShortID == "" && spiderX == "" {
+			return nil
+		}
+		if identity.RealityClients == nil {
+			identity.RealityClients = map[string]store.RealityClient{}
+		}
+		identity.SetRealityClient(view.UUID, store.RealityClient{
+			ShortIDs:    spec.ShortID,
+			SpiderXPath: spiderX,
+		})
+		return store.SaveIdentity(paths, identity)
+	}
+	uuid := view.UUID
+	if uuid == "" {
+		uuid = removedUUID
+	}
+	if uuid == "" {
+		return nil
+	}
+	if _, ok := identity.DeleteRealityClient(uuid); ok {
+		return store.SaveIdentity(paths, identity)
+	}
+	return nil
+}
+
 func xrayInstall(ctx context.Context, opts Options, cfg config, args []string) int {
 	if strings.EqualFold(flagValue(args, "--role"), "relay") {
 		return xrayInstallRelay(ctx, opts, cfg, args)
@@ -810,6 +986,7 @@ func xrayInstall(ctx context.Context, opts Options, cfg config, args []string) i
 		Path:                 spec.Path,
 		ServiceName:          spec.ServiceName,
 		UUID:                 spec.UUID,
+		UUID5:                spec.UUID5,
 		Email:                spec.Email,
 		Flow:                 spec.Flow,
 		PrivateKey:           spec.PrivateKey,
@@ -956,6 +1133,7 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 		Path:             flagValue(args, "--path"),
 		ServiceName:      flagValue(args, "--service-name"),
 		UUID:             flagValue(args, "--uuid"),
+		UUID5:            flagValue(args, "--uuid5"),
 		Email:            flagValue(args, "--email"),
 		Flow:             flagValue(args, "--flow"),
 		PrivateKey:       flagValue(args, "--private-key"),

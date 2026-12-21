@@ -10,7 +10,7 @@ inbounds. It proves:
   * `user add` appends exactly one client (and optionally one Reality shortId)
     through the change transaction: COMMITTED journal entry, atomic 0640 write,
     rollback/candidate files removed, every non-user field untouched,
-  * generated UUIDs are RFC4122 v4 and duplicate email/UUID/shortId, invalid
+  * generated UUIDs are RFC4122 v5 (Bash UUIDv5 mapping) and duplicate email/UUID/shortId, invalid
     UUID/shortId, a missing sandbox and an unmarked root are refused with exit 2
     and zero writes,
   * `user remove` deletes exactly one secondary client, refuses the primary and
@@ -21,14 +21,16 @@ inbounds. It proves:
   * validator rejection (exit 8), injected write failure (exit 13) and injected
     service failure (exit 9) never leave a half-written config; the journal
     records REJECTED/FAILED/ROLLED_BACK,
-  * Bash's UUIDv5 mapping (`UUIDv5_tranc`, `--uuid-reset`) is recorded as not
-    implemented instead of being claimed as aligned.
+  * Bash's UUIDv5 mapping (`UUIDv5_tranc`, `--uuid-reset`) derives the same
+    all-zero-namespace RFC4122 v5 UUID, rejects multi-user resets, and persists
+    the mapping string in the identity sidecar.
 """
 import hashlib
 import json
 import os
 import re
 import shutil
+import uuid as uuidlib
 import sys
 from copy import deepcopy
 from pathlib import Path
@@ -52,8 +54,8 @@ REALITY_KEY = "oD7nlMJVY4oXH5eom_ijOe741Y4WDjpCm6_bzYRCvmk"
 SID_1 = "1111111111111111"
 SID_2 = "2222222222222222"
 
-UUID_V4 = re.compile(
-    r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+UUID_V5 = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
 
 
 def inbound(tag, port, listen):
@@ -262,20 +264,20 @@ def add_cases(f, work, root):
             and journal[-1].get("state") == "COMMITTED",
             "add records a COMMITTED journal entry", json.dumps(journal[-1:])[:300])
 
-    # Generated UUIDs are v4, and the report matches the file.
+    # Generated UUIDs are v5 (Bash UUIDv5 mapping), and the report matches the file.
     generated = user_cmd(f, root, "add", *change_flags(root),
                          "--email", "dave@example.invalid")
     gen_doc = f.json_of(generated, "generated add") if generated.rc == 0 else {}
     gen_user = gen_doc.get("user") or {}
     f.check(generated.rc == 0, "add without --uuid exits 0",
             f"rc={generated.rc} {generated.err[:300]}")
-    f.check(bool(UUID_V4.match(gen_user.get("uuid") or "")),
-            "generated uuid is RFC4122 v4", str(gen_user.get("uuid")))
+    f.check(bool(UUID_V5.match(gen_user.get("uuid") or "")),
+            "generated uuid is RFC4122 v5", str(gen_user.get("uuid")))
     dave = clients(load(root))[-1]
     f.check(dave.get("id") == gen_user.get("uuid"),
             "generated uuid reaches the runtime config", json.dumps(dave))
-    f.check(dave.get("level") == 0 and not dave.get("flow"),
-            "generated user defaults level=0 and no flow", json.dumps(dave))
+    f.check(dave.get("level") == 0 and dave.get("flow") == "xtls-rprx-vision",
+            "generated Reality user sets level=0 and vision flow", json.dumps(dave))
 
     return before_cfg
 
@@ -574,6 +576,13 @@ def uuid_cases(f, root):
             "uuid scenarios actually rewrote the config")
 
 
+def one_user_config():
+    cfg = base_config()
+    for entry in cfg["inbounds"]:
+        entry["settings"]["clients"] = [entry["settings"]["clients"][0]]
+    return cfg
+
+
 def uuidv5_baseline(f, work):
     text = ""
     script = (f.bash_repo or Path(".")) / "install.sh"
@@ -584,17 +593,82 @@ def uuidv5_baseline(f, work):
 
     help_run = f.run([f.go, "help"], timeout=30)
     help_text = (help_run.out + help_run.err).lower()
-    f.check("uuidv5" not in help_text,
-            "Go help does not claim UUIDv5 mapping")
     f.check("user list|add|remove" in help_text,
             "Go help documents user list|add|remove")
+
+    mapping = "custom-map"
+    expected = str(uuidlib.uuid5(uuidlib.UUID(int=0), mapping))
+    gen_out = work / "uuid5-generated.json"
+    gen = f.run([f.go, "xray", "generate", "--mode", "reality", "--domain",
+                 "example.com", "--port", "8443", "--uuid5", mapping,
+                 "--out", str(gen_out), "--json"], timeout=60)
+    f.check(gen.rc == 0 and gen_out.is_file(), "generate --uuid5 succeeds",
+            gen.text[:240])
+    if gen.rc == 0 and gen_out.is_file():
+        payload = f.json_of(gen, "generate --uuid5")
+        doc = json.loads(gen_out.read_text(encoding="utf-8"))
+        client_id = doc["inbounds"][0]["settings"]["clients"][0]["id"]
+        f.check(payload and payload.get("uuid") == expected,
+                "generate --uuid5 derives Bash-compatible UUIDv5",
+                str(payload.get("uuid") if payload else None))
+        f.check(client_id == expected, "generated config carries derived UUID",
+                client_id)
+        f.check(payload and payload.get("idc") == mapping,
+                "generated payload records the mapping string",
+                str(payload.get("idc") if payload else None))
+
+    too_long = f.run([f.go, "xray", "generate", "--mode", "reality",
+                      "--domain", "example.com", "--port", "8443",
+                      "--uuid5", "a" * 31, "--out",
+                      str(work / "uuid5-too-long.json"), "--json"], timeout=60)
+    f.check(too_long.rc == 2, "mapping longer than 30 is refused",
+            too_long.text[:200])
+
+    # Single-user root: --uuid5 rotates the primary UUID and records .idc.
+    single = build_root(work, "uuid5-single", config=one_user_config())
+    single_cfg = config_path(single)
+    dry = user_cmd(f, single, "uuid", "--email", "primary@example.invalid",
+                   "--uuid5", mapping, "--dry-run", *change_flags(single))
+    f.check(dry.rc == 0, "single-user uuid --uuid5 dry-run succeeds",
+            dry.text[:240])
+    f.check(single_cfg.read_bytes() == (json.dumps(one_user_config(), indent=2) + "\n").encode("utf-8"),
+            "uuid --uuid5 dry-run leaves the config untouched")
+    real = user_cmd(f, single, "uuid", "--email", "primary@example.invalid",
+                    "--uuid5", mapping, *change_flags(single))
+    f.check(real.rc == 0, "single-user uuid --uuid5 commits", real.text[:240])
+    if real.rc == 0:
+        after = json.loads(single_cfg.read_text(encoding="utf-8"))
+        ids = [inb["settings"]["clients"][0]["id"] for inb in after["inbounds"]]
+        f.check(ids == [expected, expected],
+                "uuid --uuid5 updates every inbound to derived UUID", str(ids))
+        identity = single / "etc/idleleo/v1/identity.json"
+        f.check(identity.is_file(), "identity sidecar written",
+                str(identity))
+        if identity.is_file():
+            ident_doc = json.loads(identity.read_text(encoding="utf-8"))
+            f.check(ident_doc.get("idc") == mapping,
+                    "identity sidecar records mapping string",
+                    str(ident_doc.get("idc")))
+
+    multi = build_root(work, "uuid5-multi", config=base_config())
+    before_multi = config_path(multi).read_bytes()
+    refused = user_cmd(f, multi, "uuid", "--email", "primary@example.invalid",
+                       "--uuid5", "another-map", *change_flags(multi))
+    f.check(refused.rc == 2, "multi-user UUIDv5 reset is refused",
+            refused.text[:240])
+    refused_text = refused.out + refused.err
+    f.check("UUIDv5" in refused_text and ("additional users" in refused_text or "其他用户" in refused_text or "другие пользователи" in refused_text),
+            "multi-user refusal explains the limit",
+            refused_text[:240])
+    f.check(config_path(multi).read_bytes() == before_multi,
+            "refused UUIDv5 reset leaves the config untouched")
 
     payload = {
         "fixture": "F06",
         "bashBaseline": str(script),
         "bashHasUUIDv5Tranc": "UUIDv5_tranc" in text,
         "bashHasUUIDReset": "--uuid-reset" in text,
-        "goHelpClaimsUUIDv5": "uuidv5" in help_text,
+        "goHelpDocumentsUUIDv5": "uuidv5" in help_text,
         "contracts": [
             {
                 "contract": "user list/add/remove",
@@ -611,8 +685,8 @@ def uuidv5_baseline(f, work):
             {
                 "contract": "UUIDv5 mapping",
                 "bashEvidence": "install.sh:4291 asks for a UUIDv5 mapping string and install.sh:4650 defines UUIDv5_tranc",
-                "goStatus": "not-implemented",
-                "reason": "Go generates random RFC4122 v4 for new users and has no UUIDv5 mapping flag",
+                "goStatus": "implemented",
+                "reason": "generate --uuid5 and user uuid --uuid5 derive the Bash-compatible UUIDv5, reject multi-user resets and persist .idc in the identity sidecar",
             },
         ],
     }

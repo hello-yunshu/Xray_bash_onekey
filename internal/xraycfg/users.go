@@ -318,8 +318,111 @@ func AddUser(raw []byte, inboundIndex int, spec AddUserSpec) ([]byte, UserView, 
 	return out, view, nil
 }
 
+// PrimaryIdentity describes the first VLESS client and accepted sid for
+// preserving install metadata across an adopted runtime config.
+type PrimaryIdentity struct {
+	UUID     string
+	ShortID  string
+	ShortIDs []string
+}
+
+func InspectPrimary(raw []byte) (PrimaryIdentity, error) {
+	root, err := decode(raw)
+	if err != nil {
+		return PrimaryIdentity{}, err
+	}
+	index := 0
+	if idx, ok := firstVLESSInbound(root); ok {
+		index = idx
+	}
+	in, err := inboundAt(root, index)
+	if err != nil {
+		return PrimaryIdentity{}, err
+	}
+	out := PrimaryIdentity{}
+	settings, _ := in["settings"].(map[string]any)
+	clients, _ := settings["clients"].([]any)
+	if len(clients) > 0 {
+		if c, ok := clients[0].(map[string]any); ok {
+			out.UUID, _ = c["id"].(string)
+		}
+	}
+	stream, _ := in["streamSettings"].(map[string]any)
+	reality, _ := stream["realitySettings"].(map[string]any)
+	if reality != nil {
+		if ids, ok := reality["shortIds"].([]any); ok {
+			for _, item := range ids {
+				if s, ok := item.(string); ok && s != "" {
+					out.ShortIDs = append(out.ShortIDs, s)
+				}
+			}
+		}
+		if len(out.ShortIDs) > 0 {
+			out.ShortID = out.ShortIDs[0]
+		}
+	}
+	return out, nil
+}
+
+// InboundIsReality reports whether the selected inbound carries a Reality
+// stream (security == "reality").
+func InboundIsReality(raw []byte, inboundIndex int) (bool, error) {
+	root, err := decode(raw)
+	if err != nil {
+		return false, err
+	}
+	in, err := inboundAt(root, inboundIndex)
+	if err != nil {
+		return false, err
+	}
+	stream, _ := in["streamSettings"].(map[string]any)
+	security, _ := stream["security"].(string)
+	if !strings.EqualFold(security, "reality") {
+		return false, nil
+	}
+	// A minimal fixture may declare security without realitySettings; there is
+	// nowhere to attach a shortId in that case.
+	reality, _ := stream["realitySettings"].(map[string]any)
+	return reality != nil, nil
+}
+
+// CountUserClients returns the number of distinct client entries across all
+// inbounds; Bash reset_UUID refuses when more than the primary user exists.
+func CountUserClients(raw []byte) (int, error) {
+	root, err := decode(raw)
+	if err != nil {
+		return 0, err
+	}
+	total := 0
+	for _, clients := range allInboundClients(root) {
+		total += len(clients)
+	}
+	return total, nil
+}
+
+// MultiUserInbound mirrors Bash's multi_user check: it reports whether any
+// inbound carries more than one client. Multiple inbounds with a single client
+// each are one user (a single UUID spanning transports), not a multi-user node.
+func MultiUserInbound(raw []byte) (bool, error) {
+	root, err := decode(raw)
+	if err != nil {
+		return false, err
+	}
+	for _, clients := range allInboundClients(root) {
+		if len(clients) > 1 {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
 // RemoveUser removes one non-primary client identified by email or UUID.
-func RemoveUser(raw []byte, inboundIndex int, ident string) ([]byte, UserView, error) {
+// The per-user Reality binding (when known) is removed atomically as well.
+func RemoveUser(raw []byte, inboundIndex int, ident string, shortID ...string) ([]byte, UserView, error) {
+	bound := ""
+	if len(shortID) > 0 {
+		bound = strings.TrimSpace(shortID[0])
+	}
 	ident = strings.TrimSpace(ident)
 	if ident == "" {
 		return nil, UserView{}, fmt.Errorf("email or uuid required")
@@ -375,6 +478,23 @@ func RemoveUser(raw []byte, inboundIndex int, ident string) ([]byte, UserView, e
 		}
 	}
 	settings["clients"] = append(clients[:removeAt], clients[removeAt+1:]...)
+	if bound != "" {
+		// Mirrors Bash remove_user: drop the removed user's Reality shortId so a
+		// revoked credential cannot still complete a Reality handshake.
+		stream, _ := in["streamSettings"].(map[string]any)
+		reality, _ := stream["realitySettings"].(map[string]any)
+		if reality != nil {
+			ids, _ := reality["shortIds"].([]any)
+			kept := make([]any, 0, len(ids))
+			for _, existing := range ids {
+				if s, _ := existing.(string); s == bound {
+					continue
+				}
+				kept = append(kept, existing)
+			}
+			reality["shortIds"] = kept
+		}
+	}
 	out := encode(candidate)
 	if err := assertOnlyUsersChanged(original, candidate, inboundIndex); err != nil {
 		return nil, UserView{}, err

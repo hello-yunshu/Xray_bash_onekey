@@ -141,8 +141,8 @@ func TestEditShortIDAutoIsSeparateFromClear(t *testing.T) {
 	if len(got) != 2 {
 		t.Fatalf("shortIds = %v, want old + generated", got)
 	}
-	if !regexp.MustCompile(`^[0-9a-f]{8}$`).MatchString(got[1]) {
-		t.Fatalf("generated sid %q is not 8 hex", got[1])
+	if !regexp.MustCompile(`^[0-9a-f]{16}$`).MatchString(got[1]) {
+		t.Fatalf("generated sid %q is not 16 hex", got[1])
 	}
 	if res.Disconnect {
 		t.Fatalf("auto-append must not drop clients")

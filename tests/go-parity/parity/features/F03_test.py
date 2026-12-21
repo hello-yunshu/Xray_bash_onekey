@@ -160,9 +160,10 @@ def main(f):
     f.check(ib["listen"] == "127.0.0.1", "S1 inbound listens on loopback", ib["listen"])
     stream = ib["streamSettings"]
     f.check(stream["security"] == "none", "S1 no TLS on the inbound", stream["security"])
-    f.check(stream["network"] == "ws" and stream["wsSettings"]["path"] == "/ray/",
-            "S1 ws path defaults to /ray/",
-            f"{stream['network']}/{stream['wsSettings']['path']}")
+    ws_path = stream["wsSettings"]["path"]
+    f.check(stream["network"] == "ws" and re.fullmatch(r"/[0-9a-f]{4,15}/", ws_path),
+            "S1 ws default path is random 4-15 hex (I13)",
+            f"{stream['network']}/{ws_path}")
     f.check(ib["settings"]["clients"][0]["id"] == UUID,
             "S1 client UUID is applied", ib["settings"]["clients"][0]["id"])
     f.check(ib["settings"]["clients"][0]["email"] == "me@hey.run",
@@ -176,13 +177,13 @@ def main(f):
             "S1 share URI port is the inbound port", f"{parts.scheme}/{parts.port}")
     f.check(one(params, "security") == "none", "S1 share security=none",
             one(params, "security"))
-    f.check(one(params, "type") == "ws" and one(params, "path") == "/ray/",
+    f.check(one(params, "type") == "ws" and one(params, "path") == ws_path,
             "S1 share ws path", f"{one(params, 'type')}/{one(params, 'path')}")
     f.check(one(params, "host") == "127.0.0.1" and parts.hostname == "127.0.0.1",
             "S1 share host follows the loopback listen", one(params, "host"))
 
     clash = payload["clashYaml"]
-    f.check("network: ws" in clash and "ws-opts:" in clash and "path: /ray/" in clash,
+    f.check("network: ws" in clash and "ws-opts:" in clash and f"path: {ws_path}" in clash,
             "S1 Clash proxy describes ws", clash[:300])
     f.check("tls:" not in clash and "servername:" not in clash,
             "S1 Clash does not pretend TLS is enabled", clash[:300])
@@ -245,20 +246,18 @@ def main(f):
     if v6_allow["payload"] is not None:
         xray_test(f, xray, v6_allow["out"], "S2 2001:db8::1", observed)
 
-    # Gap: only the loopback rule is checked; the address format is not.
+    # Invalid listen text must be rejected at generate time (fixed P1).
     bad = gen(f, work, "invalid-listen",
               ["--listen", "not-an-ip", "--allow-non-loopback"])
-    f.check(bad["result"].rc == 0 and bad["payload"] is not None,
-            "S2 invalid listen text is accepted at generate time (recorded gap)",
+    f.check(bad["result"].rc != 0 and bad["payload"] is None,
+            "S2 invalid listen text is rejected at generate time",
             bad["result"].text[:300])
-    if bad["payload"] is not None:
-        observed["generated"]["invalidListen"] = bad["payload"]["listen"]
-        bad_test = f.run([xray, "-test", "-config", str(bad["out"])], timeout=90)
-        observed["xrayTest"]["S2 invalid listen"] = {
-            "rc": bad_test.rc, "config": str(bad["out"])}
-        f.check(bad_test.rc != 0,
-                "S2 real xray -test rejects the unvalidated listen address",
-                bad_test.text[-400:])
+    f.check("invalid listen" in bad["result"].text.lower(),
+            "S2 invalid listen error explains the format",
+            bad["result"].text[:200])
+    f.check(not bad["out"].exists(),
+            "S2 rejected listen writes no config")
+    observed["generated"]["invalidListen"] = "rejected"
 
     # ------------------------------------------------- S3 transport topologies
     grpc = gen(f, work, "grpc", ["--transport", "grpc"])
@@ -269,16 +268,17 @@ def main(f):
         gs = g_ib["streamSettings"]
         f.check(g_ib["tag"] == "VLESS-gRPC-in" and gs["network"] == "grpc",
                 "S3 gRPC inbound identity", f"{g_ib['tag']}/{gs['network']}")
-        f.check(gs["grpcSettings"]["serviceName"] == "idleleo-grpc"
+        grpc_service = gs["grpcSettings"]["serviceName"]
+        f.check(re.fullmatch(r"[0-9a-f]{4,15}", grpc_service) is not None
                 and gs["grpcSettings"]["multiMode"] is True
                 and gs["grpcSettings"]["idle_timeout"] == 20,
-                "S3 gRPC stream settings match Bash",
+                "S3 gRPC stream settings match Bash (randomised serviceName)",
                 json.dumps(gs["grpcSettings"]))
         f.check(g_ib["listen"] == "127.0.0.1" and g_ib["port"] == 10086,
                 "S3 gRPC keeps loopback and the primary port",
                 f"{g_ib['listen']}:{g_ib['port']}")
         _, gp = share_params(grpc["payload"]["shareUri"])
-        f.check(one(gp, "type") == "grpc" and one(gp, "serviceName") == "idleleo-grpc",
+        f.check(one(gp, "type") == "grpc" and one(gp, "serviceName") == grpc_service,
                 "S3 share carries type=grpc and the service name",
                 f"{one(gp, 'type')}/{one(gp, 'serviceName')}")
         f.check("network: grpc" in grpc["payload"]["clashYaml"]
@@ -296,11 +296,12 @@ def main(f):
                 "S3 xHTTP inbound identity", f"{x_ib['tag']}/{xs['network']}")
         f.check(xs["xhttpSettings"]["mode"] == "auto",
                 "S3 xHTTP mode is auto", xs["xhttpSettings"]["mode"])
-        f.check(xs["xhttpSettings"]["path"] == "/ray/",
-                "S3 standalone xHTTP inherits the default /ray/ path",
-                xs["xhttpSettings"]["path"])
+        xhttp_path = xs["xhttpSettings"]["path"]
+        f.check(re.fullmatch(r"/[0-9a-f]{4,15}/?", xhttp_path) is not None,
+                "S3 standalone xHTTP default path is random 4-15 hex",
+                xhttp_path)
         _, xp = share_params(xhttp["payload"]["shareUri"])
-        f.check(one(xp, "type") == "xhttp" and one(xp, "path") == "/ray/",
+        f.check(one(xp, "type") == "xhttp" and one(xp, "path") == xhttp_path,
                 "S3 share carries type=xhttp and the path",
                 f"{one(xp, 'type')}/{one(xp, 'path')}")
         f.check(not xhttp["payload"].get("clashYaml")
@@ -330,9 +331,10 @@ def main(f):
         f.check(all(ib["listen"] == "127.0.0.1" for ib in nets.values()),
                 "S3 default multi keeps every inbound on loopback",
                 json.dumps({k: v["listen"] for k, v in nets.items()}))
-        f.check(nets["xhttp"]["streamSettings"]["xhttpSettings"]["path"] == "/xhttp/",
-                "S3 added xHTTP uses the /xhttp/ path",
-                nets["xhttp"]["streamSettings"]["xhttpSettings"]["path"])
+        extra_xhttp_path = nets["xhttp"]["streamSettings"]["xhttpSettings"]["path"]
+        f.check(re.fullmatch(r"/[0-9a-f]{4,15}/?", extra_xhttp_path) is not None,
+                "S3 added xHTTP default path is random 4-15 hex",
+                extra_xhttp_path)
         f.check(any("multi-transport" in w for w in multi["payload"]["warnings"]),
                 "S3 multi warns that only the primary share link is emitted",
                 json.dumps(multi["payload"]["warnings"]))

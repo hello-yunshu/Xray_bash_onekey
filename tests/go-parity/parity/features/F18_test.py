@@ -233,7 +233,10 @@ def main(f):
         f.check(parts.port == rws_port, "companion URI carries inbound 1 port")
         f.check(query.get("security") == ["none"], "companion URI security=none")
         f.check(query.get("type") == ["ws"], "companion URI type=ws")
-        f.check(query.get("path") == ["/ray/"], "companion URI path from wsSettings",
+        rws_path = inbound(rws_cfg, 1)["streamSettings"]["wsSettings"]["path"]
+        f.check(re.fullmatch(r"/[0-9a-f]{4,15}/", rws_path) is not None,
+                "generated companion ws path is a Bash-style random hex segment", rws_path)
+        f.check(query.get("path") == [rws_path], "companion URI path from wsSettings",
                 str(query.get("path")))
         f.check(query.get("host") == ["example.com"], "companion URI host")
         f.check(query.get("sni") == ["example.com"],
@@ -244,7 +247,7 @@ def main(f):
                 parts.fragment)
         lines = clash_lines(ws_info.get("clashYaml"))
         f.check("network: ws" in lines, "companion Clash network=ws")
-        f.check("ws-opts:" in lines and "path: /ray/" in lines,
+        f.check("ws-opts:" in lines and f"path: {rws_path}" in lines,
                 "companion Clash carries the ws path")
         f.check(not any(line == "tls: true" for line in lines),
                 "companion Clash is not tls")
@@ -277,13 +280,16 @@ def main(f):
         f.check(query.get("security") == ["tls"], "tls-ws URI security=tls")
         f.check(query.get("sni") == ["example.com"], "tls-ws URI sni")
         f.check(query.get("type") == ["ws"], "tls-ws URI type=ws")
-        f.check(query.get("path") == ["/ray/"], "tls-ws URI path")
+        ws_path = inbound(generated["tls-ws"]["config"])["streamSettings"]["wsSettings"]["path"]
+        f.check(re.fullmatch(r"/[0-9a-f]{4,15}/", ws_path) is not None,
+                "generated tls-ws path is a Bash-style random hex segment", ws_path)
+        f.check(query.get("path") == [ws_path], "tls-ws URI path")
         f.check(query.get("host") == ["example.com"], "tls-ws URI host")
         f.check("fp" not in query, "tls-ws URI has no fp (Bash always adds fp=chrome)")
         f.check("flow" not in query, "tls-ws URI has no flow")
         lines = clash_lines(tls_info.get("clashYaml"))
         for line in ("network: ws", "tls: true", "servername: example.com",
-                     "ws-opts:", "path: /ray/", "Host: example.com"):
+                     "ws-opts:", f"path: {ws_path}", "Host: example.com"):
             f.check(line in lines, f"tls-ws Clash line: {line}")
         f.check("client-fingerprint: chrome" not in lines,
                 "tls-ws Clash omits client-fingerprint (Bash always adds it)")
@@ -300,13 +306,16 @@ def main(f):
         f.check(grpc_info["transport"] == "grpc", "tls-grpc transport")
         parts, query = split_uri(grpc_info["shareUri"])
         f.check(query.get("type") == ["grpc"], "tls-grpc URI type=grpc")
-        f.check(query.get("serviceName") == ["idleleo-grpc"],
+        grpc_name = inbound(generated["tls-grpc"]["config"])["streamSettings"]["grpcSettings"]["serviceName"]
+        f.check(re.fullmatch(r"[0-9a-f]{4,15}", grpc_name) is not None,
+                "generated gRPC serviceName is a Bash-style random hex segment", grpc_name)
+        f.check(query.get("serviceName") == [grpc_name],
                 "tls-grpc URI serviceName", str(query.get("serviceName")))
         f.check("path" not in query, "tls-grpc URI has no path")
         f.check(parts.port == 443, "tls-grpc URI public port 443")
         lines = clash_lines(grpc_info.get("clashYaml"))
         for line in ("network: grpc", "grpc-opts:",
-                     "grpc-service-name: idleleo-grpc"):
+                     f"grpc-service-name: {grpc_name}"):
             f.check(line in lines, f"tls-grpc Clash line: {line}")
 
     # ---- S6: TLS xHTTP has no Clash rendering ---------------------------
@@ -317,7 +326,10 @@ def main(f):
         f.check(xhttp_info["transport"] == "xhttp", "tls-xhttp transport")
         parts, query = split_uri(xhttp_info["shareUri"])
         f.check(query.get("type") == ["xhttp"], "tls-xhttp URI type=xhttp")
-        f.check(query.get("path") == ["/ray/"], "tls-xhttp URI path")
+        xhttp_path = inbound(generated["tls-xhttp"]["config"])["streamSettings"]["xhttpSettings"]["path"]
+        f.check(re.fullmatch(r"/[0-9a-f]{4,15}", xhttp_path) is not None,
+                "generated xhttp path is a Bash-style random hex segment", xhttp_path)
+        f.check(query.get("path") == [xhttp_path], "tls-xhttp URI path")
         f.check(query.get("security") == ["tls"], "tls-xhttp URI security=tls")
         f.check(not xhttp_info.get("clashYaml"),
                 "xhttp JSON has no Clash proxy", str(xhttp_info.get("clashYaml"))[:80])

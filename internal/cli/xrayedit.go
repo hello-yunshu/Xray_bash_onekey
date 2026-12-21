@@ -228,6 +228,7 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 		GRPCServiceName:  flagValue(args, "--grpc-service-name"),
 		Target:           flagValue(args, "--target"),
 		UUID:             flagValue(args, "--uuid"),
+		UUID5:            flagValue(args, "--uuid5"),
 		Domain:           flagValue(args, "--domain"),
 		CertFile:         flagValue(args, "--cert"),
 		KeyFile:          flagValue(args, "--cert-key"),
@@ -270,6 +271,25 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 			return xraycfg.EditRequest{}, errors.New(fmt.Sprintf(i18n.T(lang, "cli.xray.edit.portRange"), port.flag))
 		}
 		*port.dst = v
+	}
+	if flagPresent(args, "--uuid5") {
+		mapping := strings.TrimSpace(req.UUID5)
+		if mapping == "" {
+			generated, err := xraycfg.NewIDC()
+			if err != nil {
+				return xraycfg.EditRequest{}, err
+			}
+			mapping = generated
+		}
+		if len([]rune(mapping)) > 30 {
+			return xraycfg.EditRequest{}, errors.New(i18n.T(lang, "cli.xray.edit.uuid5Range"))
+		}
+		derived := xraycfg.UUIDv5Default(mapping)
+		if req.UUID != "" && !strings.EqualFold(req.UUID, derived) {
+			return xraycfg.EditRequest{}, errors.New(fmt.Sprintf(i18n.T(lang, "cli.xray.edit.uuid5Mismatch"), mapping, derived))
+		}
+		req.UUID5 = mapping
+		req.UUID = derived
 	}
 	realityFlag := req.ShortIDSet || req.ShortIDAuto || req.ShortIDRemove != "" ||
 		req.RotatePrivateKey || req.ListShortIDs || req.LinkFPChanged || req.LinkSpiderXSet

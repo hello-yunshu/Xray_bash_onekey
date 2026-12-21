@@ -1,6 +1,7 @@
 package xraycfg
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"net"
@@ -69,7 +70,7 @@ func TestGenerateTLSRequiresDomainAndLoopback(t *testing.T) {
 }
 
 func TestGenerateXHTTPClashIsExplicit(t *testing.T) {
-	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportXHTTP})
+	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportXHTTP, Path: "/ray/"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -181,7 +182,7 @@ func TestGenerateNoneMultiTransportHonoursListen(t *testing.T) {
 }
 
 func TestGenerateMultiTransportTLSRoutesEachInbound(t *testing.T) {
-	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportMulti, Port: 10080, WSPort: 10080})
+	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportMulti, Port: 10080, WSPort: 10080, Path: "/ray/"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -935,5 +936,68 @@ func TestFreedomAllowRuleIsAppliedAtInstallTime(t *testing.T) {
 	}
 	if _, addedAgain, err := EnsureFreedomAllowRule(updated); err != nil || addedAgain {
 		t.Fatalf("EnsureFreedomAllowRule must be idempotent (added=%t err=%v)", addedAgain, err)
+	}
+}
+
+func TestAdoptRuntimeRejectsLegacyXTLSWithActionableError(t *testing.T) {
+	cases := []string{
+		`{"inbounds":[{"tag":"x","port":443,"protocol":"vless","settings":{"clients":[{"id":"7a4ab30c-b199-4840-a31e-316f4f73a72b","flow":"xtls-rprx-direct"}]},"streamSettings":{"network":"raw","security":"reality"}}],"outbounds":[{"protocol":"freedom"}]}`,
+		`{"inbounds":[{"tag":"x","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"tcp","security":"xtls"}}],"outbounds":[{"protocol":"freedom"}]}`,
+		`{"inbounds":[],"outbounds":[],"xtlsSettings":{"key":"old"}}`,
+	}
+	for _, raw := range cases {
+		_, err := AdoptRuntime([]byte(raw))
+		if err == nil {
+			t.Fatalf("legacy XTLS config was adopted: %s", raw)
+		}
+		text := err.Error()
+		for _, want := range []string{"legacy XTLS", "Cause:", "Impact: nothing was changed", "Next step:"} {
+			if !strings.Contains(text, want) {
+				t.Errorf("error missing %q: %s", want, text)
+			}
+		}
+	}
+	// Reality vision remains supported and adoptable.
+	vision := []byte(`{"inbounds":[{"tag":"r2","listen":"::","port":9443,"protocol":"vless","settings":{"clients":[{"id":"f0ca9bf0-07d9-44c0-9371-035e4160aa2b","flow":"xtls-rprx-vision"}]},"streamSettings":{"network":"raw","security":"reality","realitySettings":{"privateKey":"` + testRealityKey(t) + `","shortIds":["abcd"],"serverNames":["example.com"]}}}],"outbounds":[{"protocol":"freedom"}]}`)
+	if _, err := AdoptRuntime(vision); err != nil {
+		t.Fatalf("vision Reality config rejected: %v", err)
+	}
+}
+
+func TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting(t *testing.T) {
+	raw := []byte(`{"inbounds":[{"tag":"r1","protocol":"vless","settings":{"clients":[{"id":"a"},{"id":"b","minClientVer":"1.8.0"}]},"streamSettings":{"network":"raw","security":"reality"}},{"tag":"ws","protocol":"vless","settings":{"clients":[{"id":"c"}]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom"}]}`)
+	out, changed, err := EnsureMinClientVer(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !changed {
+		t.Fatal("missing minClientVer was not repaired")
+	}
+	var doc struct {
+		Inbounds []struct {
+			Tag      string `json:"tag"`
+			Settings struct {
+				Clients []map[string]any `json:"clients"`
+			} `json:"settings"`
+		} `json:"inbounds"`
+	}
+	if err := json.Unmarshal(out, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if got := doc.Inbounds[0].Settings.Clients[0]["minClientVer"]; got != "1.0.0" {
+		t.Fatalf("missing client minClientVer = %v", got)
+	}
+	if got := doc.Inbounds[0].Settings.Clients[1]["minClientVer"]; got != "1.8.0" {
+		t.Fatalf("existing minClientVer overwritten: %v", got)
+	}
+	if _, present := doc.Inbounds[1].Settings.Clients[0]["minClientVer"]; present {
+		t.Fatalf("non-reality inbound was modified: %s", out)
+	}
+	unchanged, changed, err := EnsureMinClientVer(out)
+	if err != nil || changed {
+		t.Fatalf("second pass changed=%v err=%v", changed, err)
+	}
+	if !bytes.Equal(unchanged, out) {
+		t.Fatalf("second pass rewrote bytes")
 	}
 }
