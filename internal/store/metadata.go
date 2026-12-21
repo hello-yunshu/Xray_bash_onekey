@@ -67,6 +67,7 @@ type ShareLinkPrefs struct {
 type InstallSnapshot struct {
 	EngineVersion string   `json:"engineVersion,omitempty"`
 	Port          int      `json:"port"`
+	RedirectPort  int      `json:"redirectPort,omitempty"`
 	Target        string   `json:"target,omitempty"`
 	ServerNames   []string `json:"serverNames,omitempty"`
 	// IDC is the non-secret UUIDv5 mapping string Bash keeps as .idc.

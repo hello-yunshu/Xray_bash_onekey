@@ -75,19 +75,20 @@ type inboundDef struct {
 
 // Spec describes one to-be-generated configuration.
 type Spec struct {
-	Mode        string
-	Transport   string
-	Port        int
-	PublicPort  int
-	Listen      string
-	Domain      string
-	CertFile    string
-	KeyFile     string
-	Target      string
-	ServerNames []string
-	Path        string
-	ServiceName string
-	UUID        string
+	Mode         string
+	Transport    string
+	Port         int
+	PublicPort   int
+	RedirectPort int
+	Listen       string
+	Domain       string
+	CertFile     string
+	KeyFile      string
+	Target       string
+	ServerNames  []string
+	Path         string
+	ServiceName  string
+	UUID         string
 	// UUID5 is the Bash-style mapping string (max 30 chars) used to derive a
 	// stable RFC 4122 v5 UUID in the all-zero namespace when UUID is omitted.
 	UUID5      string
@@ -303,6 +304,12 @@ func Generate(spec Spec) (Generated, error) {
 			return Generated{}, &RealityReservedPortError{Port: spec.Port}
 		}
 	}
+	if spec.RedirectPort == 0 {
+		spec.RedirectPort = 80
+	}
+	if spec.RedirectPort < 1 || spec.RedirectPort > 65535 {
+		return Generated{}, fmt.Errorf("redirect port must be between 1 and 65535")
+	}
 	if spec.PublicPort == 0 {
 		switch spec.Mode {
 		case ModeTLS:
@@ -314,6 +321,9 @@ func Generate(spec Spec) (Generated, error) {
 		default:
 			spec.PublicPort = spec.Port
 		}
+	}
+	if spec.Mode == ModeTLS && spec.RedirectPort == spec.PublicPort {
+		return Generated{}, fmt.Errorf("redirect port %d conflicts with the TLS public port", spec.RedirectPort)
 	}
 	if spec.PublicPort < 1 || spec.PublicPort > 65535 {
 		return Generated{}, fmt.Errorf("public port must be between 1 and 65535")
@@ -1220,8 +1230,8 @@ func buildTLSRedirectNginx(spec Spec, serverName string) string {
 	}
 	return fmt.Sprintf(`# Managed by Xray_bash_onekey (Go). Do not edit by hand.
 server {
-    listen 80;
-    listen [::]:80;
+    listen %d;
+    listen [::]:%d;
     server_name %s;
 
     location ^~ /.well-known/acme-challenge/ {
@@ -1237,7 +1247,7 @@ server {
         return 301 https://%s$request_uri;
     }
 }
-`, serverName, redirect)
+`, spec.RedirectPort, spec.RedirectPort, serverName, redirect)
 }
 
 // buildTLSServerConf renders the Bash 02-xray-server.conf upstream blocks.
