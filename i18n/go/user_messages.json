@@ -8358,6 +8358,120 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/componentupdate/channel.go",
+      "literal": "component must be xray or nginx",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/channel.go",
+      "literal": "component update channel has no manifest URL",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/channel.go",
+      "literal": "component update channel has unknown component %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/channel.go",
+      "literal": "component update manifest URL for %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "failed to resolve immutable GeoData release tag: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "failed to resolve immutable GeoData release tag: final URL %s is not a release tag",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "failed to resolve immutable GeoData release tag: invalid tag %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "invalid existing GeoData version metadata: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "legacy GeoData copy failed for %s; leaving the old directory in place: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "legacy GeoData directory contains non-regular entry %q; leaving it untouched",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "legacy GeoData directory replace failed; leaving the old directory in place: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "legacy GeoData path %s is not a directory; leaving it untouched",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "legacy GeoData symlink failed; restored the old directory: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "managed GeoData directory is missing %s after migration; leaving the old directory in place",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "unsafe GeoData version metadata %s: expected a regular file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "xray GeoData pre-validation failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "xray GeoData pre-validation failed: runtime config has no tagged outbound for GeoData validation",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "xray GeoData pre-validation failed: runtime config is not valid JSON: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/apply.go",
+      "literal": "xray rejected staged GeoData (exit %d): %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/legacybridge/bridge.go",
       "literal": "write identity state failed",
       "kind": "localized-usage",
@@ -8370,6 +8484,18 @@
       "kind": "localized-usage",
       "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
       "catalogKey": "cli.bridge.writeIdentityFailed"
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "certificate renewal assertion failed: legacy scheduler %s does not prove a renewal within 30 days. Step: renewal window check. Cause: the script does not call 'xray cert renew' or 'acme.sh --cron'. Impact: renewal may miss the expiry window. Rollback: not applicable. Next step: run 'idleleo xray cert auto-update --domain <domain>'",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "certificate renewal assertion failed: no renewal scheduler was found. Step: post-issuance renewal check. Cause: no idleleo cert-renew schedule or legacy acme.sh/ssl_update cron exists. Impact: the issued certificate may expire without renewal. Rollback: not applicable (the certificate was issued). Next step: run 'idleleo xray cert auto-update --domain <domain>' or configure acme.sh --cron",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
       "path": "internal/store/identity.go",

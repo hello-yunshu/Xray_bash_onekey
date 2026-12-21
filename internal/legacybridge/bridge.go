@@ -1142,7 +1142,7 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 
 	// Install the native scheduler before committing: after this point the
 	// legacy cron lines are gone, so the takeover must already exist.
-	schedOpts := schedule.InstallOptions{Root: opts.Root, IntervalSeconds: schedule.DefaultIntervalSeconds}
+	schedOpts := schedule.InstallOptions{Root: opts.Root, IntervalSeconds: schedule.DefaultIntervalSeconds, SkipLegacyCronTakeover: true}
 	if certHandoff {
 		schedOpts.CertDomain = preActivationAudit.CertRenewal.Domain
 		webrootRel, err := filepath.Rel(opts.Root, preActivationAudit.CertRenewal.CertWebroot)
