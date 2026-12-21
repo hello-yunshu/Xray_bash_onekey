@@ -83,6 +83,8 @@ func rillCommand(ctx context.Context, opts Options, cfg config, args []string) i
 	switch sub {
 	case "status":
 		return rillStatusCommand(opts, cfg, rest)
+	case "rillml":
+		return rillMLCommand(ctx, opts, cfg, rest)
 	case "verify", "diagnose", "timeline", "fuse-ack":
 		if rc, ok := checkFlags(opts, cfg, rest, "rill "+sub); ok && rc != 0 {
 			return rc
@@ -194,6 +196,7 @@ func rillStatusCommand(opts Options, cfg config, args []string) int {
 	if rc, ok := checkFlags(opts, cfg, args, "rill status"); ok && rc != 0 {
 		return rc
 	}
+	cfg.root = rillRoot(cfg, args)
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	info := legacybridge.RillStatus(cfg.root)
 	if cfg.json {
@@ -208,6 +211,15 @@ func rillStatusCommand(opts Options, cfg config, args []string) int {
 		fmt.Fprintf(opts.Out, "warning=%s\n", info.Warning)
 	}
 	return 0
+}
+
+// rillRoot resolves the effective root for a Rill command. The menu passes
+// --sandbox so sandbox sessions stay isolated from the real host root.
+func rillRoot(cfg config, args []string) string {
+	if root := flagValue(args, "--sandbox"); root != "" {
+		return root
+	}
+	return cfg.root
 }
 
 func rillManagerEnv(p rill.Paths) []string {
@@ -259,7 +271,7 @@ func rillInvokeCommand(ctx context.Context, opts Options, cfg config, sub string
 			return rc
 		}
 	}
-	p := rill.NewPaths(cfg.root)
+	p := rill.NewPaths(rillRoot(cfg, flags))
 	if err := rill.ValidateScriptFile(p.Manage); err != nil {
 		if os.IsNotExist(err) {
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.managerUnavailable", p.Manage))
@@ -330,6 +342,7 @@ type rillInstallReport struct {
 }
 
 func rillInstallCommand(ctx context.Context, opts Options, cfg config, args []string) int {
+	cfg.root = rillRoot(cfg, args)
 	if !hasFlag(args, "--yes") {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.confirmInstall"))
 		return 1
@@ -566,6 +579,7 @@ func errString(err error) string {
 }
 
 func rillUninstallCommand(ctx context.Context, opts Options, cfg config, args []string) int {
+	cfg.root = rillRoot(cfg, args)
 	p := rill.NewPaths(cfg.root)
 	if !p.Installed() {
 		if cfg.json {
@@ -615,5 +629,51 @@ func rillUninstallCommand(ctx context.Context, opts Options, cfg config, args []
 		return writeJSON(opts, map[string]any{"schemaVersion": 1, "action": "uninstall", "installed": true, "purged": purge, "exitCode": 0})
 	}
 	fmt.Fprintf(opts.Out, "rill uninstall: state=removed purged=%t\n", purge)
+	return 0
+}
+
+func rillMLCommand(ctx context.Context, opts Options, cfg config, args []string) int {
+	if rc, ok := checkFlags(opts, cfg, args, "rill rillml"); ok && rc != 0 {
+		return rc
+	}
+	cfg.json = cfg.json || hasFlag(args, "--json")
+	action := ""
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		if strings.HasPrefix(a, "-") {
+			name, _, inline, _ := splitFlagToken(a)
+			if (name == "--sandbox" || name == "--root") && !inline && i+1 < len(args) {
+				i++
+			}
+			continue
+		}
+		action = a
+		break
+	}
+	if action == "" {
+		return usage(opts, cfg.lang, "cli.help.rill")
+	}
+	root := rillRoot(cfg, args)
+	out, err := rill.RillML(ctx, root, action)
+	if err != nil {
+		detail := strings.TrimSpace(string(out))
+		if detail != "" {
+			fmt.Fprintln(opts.Err, detail)
+		}
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.commandFailed", 1, err.Error()))
+		return 8
+	}
+	if cfg.json {
+		var parsed any
+		trimmed := strings.TrimSpace(string(out))
+		if trimmed != "" && json.Unmarshal([]byte(trimmed), &parsed) == nil {
+			return writeJSON(opts, parsed)
+		}
+		return writeJSON(opts, map[string]any{"schemaVersion": 1, "action": action, "output": trimmed})
+	}
+	fmt.Fprint(opts.Out, string(out))
+	if len(out) > 0 && out[len(out)-1] != '\n' {
+		fmt.Fprintln(opts.Out)
+	}
 	return 0
 }
