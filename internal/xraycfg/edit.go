@@ -34,12 +34,13 @@ type EditDefaults struct {
 // numbers and empty strings keep the current value, which is what makes the
 // command a patch instead of a rewrite.
 type EditRequest struct {
-	Listen     string
-	Port       int
-	PublicPort int
-	Transport  string
-	WSPath     string
-	XHTTPPath  string
+	Listen       string
+	Port         int
+	PublicPort   int
+	RedirectPort int
+	Transport    string
+	WSPath       string
+	XHTTPPath    string
 	// XHTTPPathSet distinguishes `--xhttp-path ''` (reject) from an omitted
 	// flag. The Bash menu re-prompts on empty input; silently ignoring the flag
 	// or normalising whitespace to a different path is not equivalent.
@@ -571,6 +572,19 @@ func applyEditRequest(spec *Spec, base EditDefaults, req EditRequest) ([]string,
 			spec.PublicPort = req.Port
 		}
 		changed = append(changed, "port")
+	}
+	if req.RedirectPort != 0 {
+		if base.Mode != ModeTLS {
+			return nil, fmt.Errorf("--redirect-port is only supported for TLS mode")
+		}
+		if req.RedirectPort < 1 || req.RedirectPort > 65535 {
+			return nil, fmt.Errorf("redirect port must be between 1 and 65535")
+		}
+		if req.RedirectPort == spec.PublicPort {
+			return nil, fmt.Errorf("redirect port %d conflicts with the TLS public port", req.RedirectPort)
+		}
+		spec.RedirectPort = req.RedirectPort
+		changed = append(changed, "redirect-port")
 	}
 	if req.PublicPort != 0 {
 		spec.PublicPort = req.PublicPort

@@ -65,6 +65,7 @@ type InstallSpec struct {
 	KeyFile          string
 	Listen           string
 	PublicPort       int
+	RedirectPort     int
 	ServerNames      []string
 	BalanceRole      string
 	Backends         []string
@@ -679,6 +680,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		meta.Install = &store.InstallSnapshot{
 			EngineVersion: engineVersion(ctx, installedBin),
 			Port:          port,
+			RedirectPort:  spec.RedirectPort,
 			Target:        target,
 			ServerNames:   serverNames,
 			IDC:           rep.IDC,

@@ -84,7 +84,7 @@ func specOf(values []string, bools ...string) flagSpec {
 var installSpecValues = []string{
 	"mode", "transport", "domain", "target", "path", "service-name",
 	"uuid", "uuid5", "email", "flow", "private-key", "private-key-file", "short-id", "role",
-	"unknown-sni-policy", "backend", "listen", "port", "public-port",
+	"unknown-sni-policy", "backend", "listen", "port", "public-port", "redirect-port",
 	"ws-port", "grpc-port", "xhttp-port",
 	"server-names", "cert", "cert-key",
 }
@@ -132,7 +132,7 @@ var commandFlags = map[string]flagSpec{
 	"xray cert clear":  specOf([]string{"expected-plan-sha256"}, "include-plan-sha256", "yes", "dry-run", "container"),
 	"xray cert status": specOf([]string{"cert", "key"}),
 	"xray config edit": specOf(
-		[]string{"path", "listen", "port", "public-port", "transport", "ws-path", "xhttp-path",
+		[]string{"path", "listen", "port", "public-port", "redirect-port", "transport", "ws-path", "xhttp-path",
 			"grpc-service-name", "target", "server-names", "uuid", "uuid5", "ws-port", "grpc-port", "xhttp-port",
 			"domain", "cert", "cert-key", "relay-target", "relay-listen-port", "host",
 			"short-id", "short-id-remove", "fp", "spx", "confirm-reality-rotation"},

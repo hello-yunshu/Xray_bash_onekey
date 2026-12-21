@@ -9006,6 +9006,42 @@
       "kind": "localized-usage",
       "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
       "catalogKey": "cli.usage.mustBeInteger"
+    },
+    {
+      "path": "internal/xraycfg/xraycfg.go",
+      "literal": "redirect port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain/usage construction; boundary localizes and preserves exit code."
+    },
+    {
+      "path": "internal/xraycfg/xraycfg.go",
+      "literal": "redirect port %d conflicts with the TLS public port",
+      "kind": "internal-error",
+      "reason": "Error-chain/usage construction; boundary localizes and preserves exit code."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "--redirect-port is only supported for TLS mode",
+      "kind": "internal-error",
+      "reason": "Error-chain/usage construction; boundary localizes and preserves exit code."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--redirect-port must be an integer between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain/usage construction; boundary localizes and preserves exit code."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "redirect port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain/usage construction; boundary localizes and preserves exit code."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "redirect port %d conflicts with the TLS public port",
+      "kind": "internal-error",
+      "reason": "Error-chain/usage construction; boundary localizes and preserves exit code."
     }
   ],
   "dynamicKeyAllowlist": [

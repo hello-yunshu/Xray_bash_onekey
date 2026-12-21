@@ -258,6 +258,7 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 	}{
 		{"--port", &req.Port},
 		{"--public-port", &req.PublicPort},
+		{"--redirect-port", &req.RedirectPort},
 		{"--ws-port", &req.WSPort},
 		{"--grpc-port", &req.GRPCPort},
 		{"--xhttp-port", &req.XHTTPPort},
