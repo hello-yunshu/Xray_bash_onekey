@@ -79,8 +79,24 @@ jobs:
           # instead of skipping or weakening any assertion. Keep Go caches in a
           # root-owned temp dir so the later unprivileged build is unaffected.
           gate_cache="$RUNNER_TEMP/gocache-release-gate"
-          mkdir -p "$gate_cache"
-          sudo env "PATH=$PATH" "GOCACHE=$gate_cache" "GOTOOLCHAIN=local" \
+          gate_home="$RUNNER_TEMP/release-gate-home"
+          mkdir -p "$gate_cache" "$gate_home"
+          # sudo resets the environment: pass the checked-CI identity required
+          # by check_release_gate.py, isolate root's HOME/GOCACHE, keep the
+          # offline vendored build, and mark the ephemeral checkout safe for
+          # root-owned git commands used by clean_native_source.
+          sudo env \
+            "PATH=$PATH" \
+            "HOME=$gate_home" \
+            "GOCACHE=$gate_cache" \
+            "GOTOOLCHAIN=local" \
+            "GOFLAGS=-mod=vendor" \
+            "GOPROXY=off" \
+            "GIT_CONFIG_COUNT=1" \
+            "GIT_CONFIG_KEY_0=safe.directory" \
+            "GIT_CONFIG_VALUE_0=*" \
+            "GITHUB_ACTIONS=$GITHUB_ACTIONS" \
+            "GITHUB_SHA=$GITHUB_SHA" \
             python3 tests/go-parity/parity/scripts/check_release_gate.py \
               --bash-repo ../legacy \
               --native-go-dir . \
