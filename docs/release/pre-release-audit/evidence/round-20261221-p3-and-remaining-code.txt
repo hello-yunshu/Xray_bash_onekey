@@ -1,0 +1,36 @@
+# P3 DNS 仿真与剩余代码实现审计（2026-12-21）
+# 环境：本机 macOS arm64 Go 1.26.2，隔离根 t.TempDir / 本地 httptest DNS-ACME 仿真；未使用真实公网
+
+[GO01 DNS-01 exec hook — 仿真]
+命令：go test ./internal/acme -run 'TestExecDNSProviderRunsHookWithChallengeRecord' -count=1 -v
+结果：PASS（exec 钩子收到 action/name/value，present 与 cleanup 路径执行）
+说明：为本地仿真，不代表真实公网 ACME 服务。
+
+[GO02 RFC2136 动态更新 — 仿真]
+命令：go test ./internal/acme -run 'TestRFC2136ProviderPresentCleanupAndTSIG' -count=1 -v
+结果：PASS（本地测试 DNS 服务验证 present/cleanup、TSIG 校验）
+限制：SOA 自动发现走标签向上查询，未对真实权威 DNS 验证；可用 --dns-zone 显式指定绕过，限制已记录。
+
+[GO03 ACME EAB — 仿真]
+命令：go test ./internal/acme -run 'TestEAB|TestValidateConfigDNS01AndEAB' -count=1 -v
+结果：PASS（EAB 校验、注册、持久账号登录不重新绑定；不完整凭据报错）
+
+[PR #231 I12 安装风险提示]
+实现：InstallRiskWarnings 输出 IP 字面量 domain/SNI、Reality SNI 与拨号地址不一致、local-ip 非本机接口提示；随 report.Warnings 输出，不交互、不阻塞非 TTY/JSON。
+命令：go test ./internal/deploy -run TestInstallRiskWarnings -count=1
+结果：PASS；i18n 源扫描 PASS。
+
+[PR #232 P04 --add-transport TLS/None 主入站保留]
+实现：EditRequest.AddTransport；TLS/None 保留原主入站并仅追加请求的 ws/grpc/xhttp，不默认添加其他传输；Reality 保留 raw 主入站并追加指定传输。
+命令：go test ./internal/xraycfg -run 'TestEditAddTransportPreservesPrimaryInbound|TestTLSRedirectPortCustomAndConflict' -count=1
+结果：PASS；go test ./internal/xraycfg -count=1 PASS；i18n 源扫描 PASS。
+
+[PR #230 fail2ban/iftop 菜单]
+实现：fail2ban status 增加 M 模块列表/启停、C 自定义规则入口；诊断分组追加 iftop 流量入口（端口 1..65535、时长 1..3600、可选网卡）。
+命令：go test ./internal/cli -run 'TestMenuIAAllTasksPreservesLegacyNumericOrder|TestMenuFail2ban|TestMenuTraffic' -count=1
+结果：PASS；i18n catalog validate PASS（1683 messages）；Go 用户文案扫描 PASS。
+
+[未关闭项]
+- N06/T02 全闭环/N07/N08 虚拟 nginx 真实 nginx -t/reload/回滚证据待补。
+- S13/S14 GeoData 预设与虚拟容器验证、R12 迁移、G14 RillML、W01 签名通道、C23/U09/P09/G08/C24 回归证据待补。
+- 矩阵与 13/14/15、INDEX、最终 RC 审计未完成。

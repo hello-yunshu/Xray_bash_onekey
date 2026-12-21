@@ -27,7 +27,7 @@
 |---|---|---|---|
 | C08 | -6/--add-servernames | 需条件 | 环境/实现条件：无独立文件管理器；多名称 fragment 清理受托管配置模型限制；当前单文件 serverNames/upstream 管理已覆盖主路径 |
 | C23 | 卸载与脚本自更新 | 需条件 | 需条件：旧参数卸载已实测；-u 自更新依赖 W02 签名通道，已在仿真单密钥闭环验证，真实生产密钥托管待决策 |
-| N06 | 自定义 Nginx 监听端口/重定向 | 需条件 | 需条件：真实 nginx 1.30.9 已通过 install nginxVerified=true 与 80 重定向模板 01-xray-80.conf；自定义 80 端口/重定向仍需产品化扩展 |
+| N06 | 自定义 Nginx 监听端口/重定向 | 需条件 | 已部分实现（PR #229）：--redirect-port 支持自定义 80 重定向监听并校验冲突/越界；虚拟 nginx 生命周期验证待补 |
 | N07 | SNI Guard 策略三选一 | 需条件 | 需条件：真实 nginx 下 isolate 03-isolate.conf 已生成；decoy 策略需托管 Nginx（/usr/local/nginx）完整产物，仅离线外部 nginx 环境被拒（此环境缺托管 prefix） |
 | T02 | 原生 ACME 签发（lego） | 需条件 | 需条件：Pebble 仿真（自签 CA+Docker DNS）完成签发/强制续期/默认窗口续期/跳过续期；无 revoke 产品动作、clear 未测；真实公网 CA 需真实域名与入站条件 |
 | T05 | 域名与 A/AAAA 校验 | 需条件 | 需条件：域名与 A/AAAA 多校验/探测需真实 DNS/公网环境，不伪造；本地校验路径已测 |
