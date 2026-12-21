@@ -65,6 +65,7 @@ type InstallSpec struct {
 	KeyFile          string
 	Listen           string
 	PublicPort       int
+	RedirectPort     int
 	ServerNames      []string
 	BalanceRole      string
 	Backends         []string
@@ -250,6 +251,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		// default 443 when the public port is unset, so an adopted 8443 front
 		// would silently move back to 443 on a --keep-config reinstall.
 		adoptFrontPort(&spec, paths)
+		adoptRedirectPort(&spec, paths)
 	}
 	if spec.RewriteConfig && !spec.KeepConfig {
 		// Mode switching with --rewrite-config rebuilds the runtime for the new
@@ -266,7 +268,8 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	{
 		g, genErr := xraycfg.Generate(xraycfg.Spec{
 			Mode: spec.Mode, Transport: spec.Transport, Port: spec.Port,
-			WSPort: spec.WSPort, GRPCPort: spec.GRPCPort, XHTTPPort: spec.XHTTPPort,
+			RedirectPort: spec.RedirectPort,
+			WSPort:       spec.WSPort, GRPCPort: spec.GRPCPort, XHTTPPort: spec.XHTTPPort,
 			Domain: spec.Domain, Target: spec.Target, Path: spec.Path,
 			ServiceName: spec.ServiceName, UUID: spec.UUID, UUID5: spec.UUID5, Email: spec.Email,
 			Flow: spec.Flow, PrivateKey: spec.PrivateKey, ShortID: spec.ShortID,
@@ -677,9 +680,20 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// than writing metadata that could never be loaded again.
 	if port := installPort(spec, configBytes, nginxDir); port > 0 {
 		target, serverNames := realityOrigin(configBytes)
+		// Record the effective redirect listener, not the zero value a caller
+		// left unset: Generate renders listen 80 by default for TLS fronts, so
+		// an omitted snapshot redirectPort made metadata disagree with Nginx.
+		effectiveRedirectPort := 0
+		if strings.EqualFold(spec.Mode, xraycfg.ModeTLS) || strings.EqualFold(rep.Mode, "TLS") {
+			effectiveRedirectPort = spec.RedirectPort
+			if effectiveRedirectPort == 0 {
+				effectiveRedirectPort = 80
+			}
+		}
 		meta.Install = &store.InstallSnapshot{
 			EngineVersion: engineVersion(ctx, installedBin),
 			Port:          port,
+			RedirectPort:  effectiveRedirectPort,
 			Target:        target,
 			ServerNames:   serverNames,
 			IDC:           rep.IDC,
@@ -1701,6 +1715,26 @@ func adoptFrontPort(spec *InstallSpec, paths host.Paths) {
 	meta, _, metaErr := store.LoadMetadata(paths)
 	if metaErr == nil && meta.Install != nil && meta.Install.Port > 0 {
 		spec.PublicPort = meta.Install.Port
+	}
+}
+
+// adoptRedirectPort keeps the managed HTTP->HTTPS listener of an adopted TLS
+// front when a --keep-config reinstall omits --redirect-port. The fragment is
+// the live truth; metadata is the fallback for external-front layouts.
+func adoptRedirectPort(spec *InstallSpec, paths host.Paths) {
+	if spec.RedirectPort != 0 || !strings.EqualFold(spec.Mode, xraycfg.ModeTLS) {
+		return
+	}
+	if frag, err := paths.Join(filepath.Join(nginxDirRel, "01-xray-80.conf"), false); err == nil {
+		if body, readErr := os.ReadFile(frag); readErr == nil {
+			if port := listenPort(string(body), 0); port > 0 {
+				spec.RedirectPort = port
+				return
+			}
+		}
+	}
+	if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.Install != nil && meta.Install.RedirectPort > 0 {
+		spec.RedirectPort = meta.Install.RedirectPort
 	}
 }
 

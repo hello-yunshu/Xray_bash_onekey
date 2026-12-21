@@ -1001,3 +1001,20 @@ func TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting(t *testing.T) {
 		t.Fatalf("second pass rewrote bytes")
 	}
 }
+
+func TestTLSRedirectPortCustomAndConflict(t *testing.T) {
+	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.test", PublicPort: 8443, RedirectPort: 8080, UUID: "11111111-1111-4111-8111-111111111111"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	frag := g.NginxFragments["01-xray-80.conf"]
+	if !strings.Contains(frag, "listen 8080;") || !strings.Contains(frag, "listen [::]:8080;") {
+		t.Fatalf("redirect fragment=%s", frag)
+	}
+	if _, err := Generate(Spec{Mode: ModeTLS, Domain: "example.test", PublicPort: 8080, RedirectPort: 8080}); err == nil {
+		t.Fatal("conflicting redirect port must fail")
+	}
+	if _, err := Generate(Spec{Mode: ModeTLS, Domain: "example.test", RedirectPort: 70000}); err == nil {
+		t.Fatal("out of range redirect port must fail")
+	}
+}
