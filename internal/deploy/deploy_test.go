@@ -1206,3 +1206,108 @@ func TestAdoptFrontPortFallsBackToMetadata(t *testing.T) {
 		t.Fatalf("live managed front port = %d, want 9443", live.PublicPort)
 	}
 }
+
+func TestPurgeRemovesTrafficBlockerStateAndBlockBackups(t *testing.T) {
+	root := sandbox(t)
+	stubManagedNginx(t, nil, nil)
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "tls",
+		Port: 8443, Domain: "example.com", NoService: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	statePath := filepath.Join(root, blockStateRel)
+	if err := os.MkdirAll(filepath.Dir(statePath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, []byte(`{"domains":["ads.example"]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	backup := filepath.Join(root, editBackupRel, "block-20261220T000000Z")
+	if err := os.MkdirAll(backup, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(backup, "config.json"), []byte(`{}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	report, err := Uninstall(context.Background(), UninstallSpec{Root: root, Purge: true})
+	if err != nil {
+		t.Fatalf("uninstall purge failed: %v", err)
+	}
+	for _, rel := range []string{blockStateRel, filepath.Join(editBackupRel, "block-20261220T000000Z")} {
+		if _, statErr := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(statErr) {
+			t.Fatalf("purge left block residue %s (stat err=%v, report=%+v)", rel, statErr, report)
+		}
+	}
+	found := false
+	for _, removed := range report.Removed {
+		if removed == blockStateRel || removed == editBackupRel {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("purge report did not mention block cleanup: %+v", report.Removed)
+	}
+}
+
+func TestStreamModuleProbeReadsNginxVersionFromStderr(t *testing.T) {
+	root := t.TempDir()
+	bin := filepath.Join(root, "usr/local/nginx/sbin/nginx")
+	if err := os.MkdirAll(filepath.Dir(bin), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\necho 'configure arguments: --with-stream=dynamic' >&2\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	module := filepath.Join(root, "usr/local/nginx/lib/nginx/modules/ngx_stream_module.so")
+	if err := os.MkdirAll(filepath.Dir(module), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(module, []byte("so"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := streamModule(context.Background(), bin); got != module {
+		t.Fatalf("streamModule(stderr probe) = %q, want %q", got, module)
+	}
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\necho 'configure arguments: --without-stream' >&2\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := streamModule(context.Background(), bin); got != "" {
+		t.Fatalf("streamModule without dynamic stream = %q", got)
+	}
+}
+
+func TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents(t *testing.T) {
+	root := t.TempDir()
+	bin := filepath.Join(root, "usr/local/nginx/sbin/nginx")
+	if err := os.MkdirAll(filepath.Dir(bin), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	module := filepath.Join(root, "usr/local/nginx/lib/nginx/modules/ngx_stream_module.so")
+	if err := os.MkdirAll(filepath.Dir(module), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(module, []byte("so"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// The fake nginx mirrors Debian's behaviour: -V prints to stderr, and -t
+	// fails if load_module appears after events, or if the stream block has no
+	// loaded module.
+	script := "#!/bin/sh\n" +
+		"if [ \"$1\" = \"-V\" ]; then echo 'configure arguments: --with-stream=dynamic' >&2; exit 0; fi\n" +
+		"cfg=\"\"\n" +
+		"for a in \"$@\"; do case \"$a\" in -c) next=1;; *) if [ \"${next:-0}\" = 1 ]; then cfg=\"$a\"; next=0; fi;; esac; done\n" +
+		"lm=$(grep -n '^load_module ' \"$cfg\" | head -1 | cut -d: -f1)\n" +
+		"ev=$(grep -n '^events ' \"$cfg\" | head -1 | cut -d: -f1)\n" +
+		"if ! grep -q 'stream {' \"$cfg\"; then exit 0; fi\n" +
+		"grep -q 'ngx_stream_module.so' \"$cfg\" || { echo 'stream module not loaded' >&2; exit 1; }\n" +
+		"if [ -n \"$lm\" ] && [ -n \"$ev\" ] && [ \"$lm\" -gt \"$ev\" ]; then echo 'load_module too late' >&2; exit 1; fi\n" +
+		"exit 0\n"
+	if err := os.WriteFile(bin, []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	conf := "stream {\n    map $ssl_preread_server_name $backend { default 127.0.0.1:9443; }\n}\n"
+	if err := verifyNginx(context.Background(), bin, conf, nil, t.TempDir()); err != nil {
+		t.Fatalf("verifyNginx with dynamic stream module: %v", err)
+	}
+}
