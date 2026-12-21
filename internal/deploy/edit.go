@@ -94,6 +94,7 @@ type EditReport struct {
 	NginxUpdated     bool     `json:"nginxUpdated"`
 	NginxVerified    bool     `json:"nginxVerified"`
 	ShareURI         string   `json:"shareUri,omitempty"`
+	RedirectPort     int      `json:"redirectPort,omitempty"`
 	OriginTarget     string   `json:"originTarget,omitempty"`
 	OriginProbe      string   `json:"originProbe,omitempty"`
 	Domain           string   `json:"domain,omitempty"`
@@ -251,6 +252,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		ConfigPath: configPath, OldSHA256: store.HashBytes(raw),
 		NoChanges: res.NoChanges, NoRestart: spec.NoRestart, NoProbe: spec.NoProbe, DryRun: spec.DryRun,
 		Disconnect: res.Disconnect, ShareURI: g.ShareURI,
+		RedirectPort:     res.RedirectPort,
 		FreedomAllowRule: freedomState,
 		Domain:           res.Domain, CertFile: res.CertFile, CertKeyFile: res.KeyFile,
 		ShortIDs: res.ShortIDs, ShortIDLinks: res.ShortIDLinks,
@@ -811,10 +813,14 @@ func editBase(paths host.Paths, raw []byte) (xraycfg.EditDefaults, string, error
 			return xraycfg.EditDefaults{Mode: xraycfg.ModeRealityNginx, PublicPort: listenPort(conf, 443)}, dir, nil
 		}
 		certFile, keyFile := tlsPaths(conf)
-		return xraycfg.EditDefaults{
+		defaults := xraycfg.EditDefaults{
 			Mode: xraycfg.ModeTLS, PublicPort: listenPort(conf, 443), Domain: serverName(conf),
 			CertFile: certFile, KeyFile: keyFile,
-		}, dir, nil
+		}
+		if body, readErr := os.ReadFile(filepath.Join(dir, "01-xray-80.conf")); readErr == nil {
+			defaults.RedirectPort = listenPort(string(body), 0)
+		}
+		return defaults, dir, nil
 	} else if !os.IsNotExist(readErr) {
 		return xraycfg.EditDefaults{}, "", readErr
 	}
@@ -1125,6 +1131,11 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	if res.Mode != xraycfg.ModeTLSDirect && meta.Install != nil {
 		// Keep the snapshot describing the live origin, not the pre-edit one.
 		meta.Install.Target, meta.Install.ServerNames = realityOrigin(config)
+	}
+	if res.Mode == xraycfg.ModeTLS && meta.Install != nil && res.RedirectPort > 0 {
+		// The generated 01-xray-80.conf is the live redirect listener; keep
+		// install_config metadata in step so share/status never describe 80.
+		meta.Install.RedirectPort = res.RedirectPort
 	}
 	// A public-port edit (and, in a direct topology, the inbound move that
 	// accompanies it) changes the client-facing entry. Persist it so the home

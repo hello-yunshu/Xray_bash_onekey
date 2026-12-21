@@ -73,6 +73,8 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 		return xrayBlock(ctx, opts, cfg, rest)
 	case "traffic":
 		return xrayTraffic(ctx, opts, cfg, rest)
+	case "nginx-files":
+		return xrayNginxFiles(ctx, opts, cfg, rest)
 	default:
 		return usage(opts, cfg.lang, "help")
 	}
@@ -998,6 +1000,7 @@ func xrayInstall(ctx context.Context, opts Options, cfg config, args []string) i
 		KeyFile:              spec.KeyFile,
 		Listen:               spec.Listen,
 		PublicPort:           spec.PublicPort,
+		RedirectPort:         spec.RedirectPort,
 		ServerNames:          spec.ServerNames,
 		BalanceRole:          spec.BalanceRole,
 		Backends:             spec.Backends,
@@ -1209,6 +1212,13 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 			return xraycfg.Spec{}, fmt.Errorf("--public-port must be an integer")
 		}
 		spec.PublicPort = v
+	}
+	if raw := flagValue(args, "--redirect-port"); raw != "" {
+		v, err := strconv.Atoi(raw)
+		if err != nil || v < 1 || v > 65535 {
+			return xraycfg.Spec{}, fmt.Errorf("--redirect-port must be an integer between 1 and 65535")
+		}
+		spec.RedirectPort = v
 	}
 	for _, port := range []struct {
 		flag string
