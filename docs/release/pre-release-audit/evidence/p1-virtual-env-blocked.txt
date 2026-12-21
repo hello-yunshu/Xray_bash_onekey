@@ -1,0 +1,27 @@
+== P1 virtual environment probe (2026-12-20T21:45:28+08:00) ==
+kernel: Linux 6.18.5 x86_64
+kvm: MISSING
+tool qemu-system-x86_64: MISSING
+tool qemu-system-aarch64: MISSING
+tool qemu-img: MISSING
+tool virt-install: MISSING
+tool cloud-localds: MISSING
+tool genisoimage: MISSING
+tool docker: MISSING
+tool systemd-nspawn: MISSING
+tool fail2ban-client: MISSING
+tool nft: MISSING
+tool iptables: MISSING
+tool dnsmasq: MISSING
+tool pebble: MISSING
+tool nginx: /usr/sbin/nginx
+image debian-13-genericcloud-amd64.qcow2: MISSING
+image ubuntu-24.04-cloudimg-amd64.img: MISSING
+image centos-stream-9-genericcloud-amd64.qcow2: MISSING
+image debian-13-genericcloud-arm64.qcow2: MISSING
+host: Debian GNU/Linux 13 (trixie)
+systemd: NOT_RUNNING_OFFLINE
+STATUS: BLOCKED
+REASON: QEMU/TCG or cloud images are unavailable in this sandbox; /dev/kvm is absent.
+NATIVE_FALLBACK: scripts/verify_p1_nginx_native.sh passes all 6 items with real nginx 1.26.3 + xray 26.11.9 on the host.
+UNVERIFIED_IN_THIS_SESSION: Debian/Ubuntu/CentOS Stream guest systemd matrix, Docker-in-guest, arm64 guest data plane, Pebble ACME, dual-guest relay, fail2ban/netfilter/BBR guests.

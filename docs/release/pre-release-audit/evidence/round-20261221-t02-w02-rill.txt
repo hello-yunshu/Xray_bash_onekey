@@ -1,0 +1,33 @@
+# 2026-12-21 收尾轮验证记录（仿真/虚拟环境明确标注）
+## T02 原生 ACME —— 仿真环境
+环境：Pebble（github.com/letsencrypt/pebble 源码交叉编译 arm64 静态二进制）+ 自签 TLS 根（CN=pebble, SAN pebble/localhost/127.0.0.1）+ Docker 内部 DNS 网络别名 acme.test；idleleo 静态 linux/arm64 二进制在容器内 root 运行；非真实公网 CA。
+命令与结果：
+- xray cert issue --domain acme.test --webroot /var/www/acme --directory https://pebble:14000/dir --ca-cert /e2e/pebble-root.pem --insecure-skip-verify --account-dir /account --email test@acme.test --json
+  => 成功 serial=381dfe8b4786e811 account=https://pebble:14000/my-account/c07dfb274fa53e9 notAfter=2027-03-21T09:14:15Z
+- xray cert renew --force => 成功 serial=3ee8e908fd1c0ac5
+- xray cert renew（默认窗口）=> 成功 serial=49a43e9846d0287e
+- xray cert renew --renew-before 1h => issued=false skipped=true reason=renew window 1h0m0s not reached，退出 0
+- xray cert status --cert ... --key ... => 正常读取
+未覆盖：CLI 无 revoke 动作；clear 未实测；未做真实公网 CA/真实域名验证。
+备注：lego 读取 directory 时未使用 CACertFile，需 --insecure-skip-verify；cert 命令要求 root=="/" 且不接受 --container（已观察，不视为通过）。
+
+## W02 生产签名发布通道 —— 仿真环境（单 Ed25519 临时密钥）
+密钥：临时生成 Ed25519 PKCS8（/tmp，验证后删除，未入库）；SPKI SHA256=59221067b5c2c7305c48c98b1e76447c87034efc1b3f83ac005d87f60efa97bf。
+签名：按 internal/release CanonicalManifest 语义（删 signature 字段递归规范 JSON、无尾换行）ed25519 签名，字段 signature=ed25519:<base64>。
+闭环结果（Docker 容器 root=/sandbox，IDLELEO_RELEASE_PUBKEY_FILE 指向临时公钥，127.0.0.1 HTTP manifest 服务）：
+- update configure => channel=go manifestUrl=http://127.0.0.1:8080/manifest.json installPath=opt/idleleo/bin/idleleo
+- update apply manifest 0.2.1 => action=applied newVersion=0.2.1，二进制 sha256 b41a660d8069d8066b77f413ae353c5c93dbf652446c07a4c82fb7493b670f44，state.json 写入一致
+- 篡改 manifest version（保留原签名）=> manifest signature verification failed，二进制 sha256 不变
+- manifest 0.2.2 指向健康检查失败二进制 => action=rolled-back，二进制恢复为 0.2.1 且 state 仍 0.2.1
+- manifest 0.2.0 => release manifest is older than the installed version（refused-downgrade）
+- update status => configured=true current=0.2.1 与 state 一致
+说明：生产私钥尚未存在/未托管；生产信任锚（releasePublicKeyPEM）当前为单密钥策略，需持钥人在发布流程中替换或保管。
+
+## W08/W09/W13/W14/W16 Rill —— 虚拟环境 + 真实 1.10.0 资产
+环境：arm64 Ubuntu 24.04 systemd 容器（rill-zig-pid1-ubuntu2404-arm64，/sbin/init），真实 canonical bundle assets/rill-xray-agent-xray-bundle.tar.gz（sha256 c1122311d38806862fc99d25ee084a96abe810ba8c1c2a191309a4ac327582a9），含 native zig 10 个二进制与 7 个 systemd 单元；非物理机/公网。
+安装：bash scripts/rill_xray_agent_install.sh => INSTALL_EXIT=0；implementation.json target=aarch64-linux-musl buildCommit=193f26a431fa0a190632ecb29b470031329443f3；systemd：runtime/agent active，apply/auto-evaluate/xray-observe path/timer waiting；verify-live 通过。
+W08：rill mode normal => config mode=normal；safe-disabled => mode=safe-disabled 且 rill-xray-agent-agent inactive、runtime active；observe-only => mode=observe-only 且 agent active；rill verify exitCode=0。
+W09：rill status => installed=true status=active mode=observe-only observationAgeSeconds=43；rill verify exitCode=0；rill diagnose => status=healthy diagnosisCode=HEALTHY confidenceBand=high observationStatus=fresh timelineStatus=available；rill timeline => available=true integrity=valid events=1；rill rillml status => supported=true requiredApiVersion=2 arch=aarch64 libc=gnu。
+W13：rill route-stage assist => config routeStage=assist；route-stage observe => routeStage=observe；rill auto status => boundedAutoAllowed=false effective=false mode=observe-only routeStage=observe；auto confirm => native manager exit 64（capabilities boundedAuto.released=false 符合契约）；auto revoke 成功；fuse-ack 成功；verify 仍 exitCode=0。
+W14：见安装部分（真实 bundle/systemd 资产）。
+W16：install --upgrade => 升级完成，mode 保持 normal，RillML 未变更；idleleo rill uninstall（无 --yes）=> rc=1 要求确认；rill uninstall --yes => rc=0，/opt/rill-xray-agent/bin 移除，runtime/agent inactive；重新 install => rc=0，verify exitCode=0。

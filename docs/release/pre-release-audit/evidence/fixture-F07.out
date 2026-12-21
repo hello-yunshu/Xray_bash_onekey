@@ -1,0 +1,192 @@
+# fixture: F07
+# timestamp: 2026-12-20T21:49:14+08:00
+# commit: 985e3b12df877646f55c7886fa89e4fde9bed006
+# binary: /tmp/idleleo-p2 sha256=5eeec6c179fbc043d4e5545e817b2e15e9fc047caf88bdb61eaa0cab7280cfba
+# xray: /tmp/xraybin/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+# command: IDLELEO_PREVIEW_EVIDENCE=/tmp/fx-final python3 -I tests/go-parity/parity/features/F07_test.py --go-bin /tmp/idleleo-p2 --bash-repo /workspace/Xray_bash_onekey-f68j4l4o --xray-bin /tmp/xraybin/xray
+PASS generate#1 rc=0: {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "ba24c0ca-86b0-5dcf-8ade-82d631e9e710",
+   
+PASS generate#1 wrote config: /tmp/fx-final/f07-work/gen1.json
+PASS generate#2 wrote config: /tmp/fx-final/f07-work/gen2.json
+PASS auto shortId is 16 lowercase hex (Bash parity): 69d8355c83603ace
+PASS two runs generate different shortId: 69d8355c83603ace != 24261371e85ff39c
+PASS runtime config shortIds equals generated value: ["69d8355c83603ace"]
+PASS JSON shortIds mirrors config
+PASS share URI scheme is vless: vless
+PASS share URI carries the client UUID
+PASS share URI host/port: example.com:8443
+PASS share URI sid equals generated shortId: ['69d8355c83603ace']
+PASS share URI security=reality
+PASS share URI flow
+PASS share URI default fingerprint is chrome
+PASS share URI type=raw
+PASS share URI has no target (Bash template does): dict_keys(['encryption', 'flow', 'security', 'sni', 'fp', 'pbk', 'sid', 'type'])
+PASS auto generate does not invent spiderX
+PASS share URI public key is 43-char base64url
+PASS generated config mode is 0600: 0o600
+PASS explicit 16-hex shortId accepted: {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+ 
+PASS explicit shortId echoed: 1111111111111111
+PASS explicit shortId written to config
+PASS explicit shortId in share URI
+PASS 4-hex shortId accepted (Bash requires 16): {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+ 
+PASS 4-hex shortId persisted
+PASS invalid shortId (odd) rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (odd) writes no file
+PASS invalid shortId (too_long) rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (too_long) writes no file
+PASS invalid shortId (not_hex) rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (not_hex) writes no file
+PASS invalid shortId (space) rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (space) writes no file
+PASS empty shortId falls back to auto generation: {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "ed
+PASS empty shortId produced 16-hex value: 58eed89153e3b295
+PASS user add --short-id rc=0: {
+  "entry": {
+    "id": "1797774554427371055-79697",
+    "state": "COMMITTED",
+    "target": "/tmp/fx-final/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldS
+PASS user add transaction COMMITTED: COMMITTED
+PASS user add returned the new client
+PASS user add appends the shortId: ["69d8355c83603ace", "2222222222222222"]
+PASS user add appends exactly one client: 2
+PASS user add leaves non-user fields unchanged
+PASS user add keeps config mode 0640: 0o640
+PASS user add without --short-id rc=0: {
+  "entry": {
+    "id": "1797774554477804735-79709",
+    "state": "COMMITTED",
+    "target": "/tmp/fx-final/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldS
+PASS user add without shortId mints a fresh 16-hex sID (U02/U11): ["69d8355c83603ace", "2222222222222222", "54413d4b8974efef"]
+PASS plain user add appended a client
+PASS duplicate shortId rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId already present
+
+PASS duplicate shortId is named in the error
+PASS duplicate shortId writes nothing
+PASS invalid shortId on user add rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length
+
+PASS invalid shortId on user add writes nothing
+PASS no transaction leftovers after refusals: []
+PASS --short-id on a non-Reality inbound rc=2: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+--short-id requires a Reality inbound
+
+PASS non-Reality refusal explains the requirement
+PASS non-Reality refusal writes nothing
+PASS share rc=0: {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "ba24c0ca-86b0-5dcf-8ade-82d631e9e710",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareU
+PASS share sid is the first accepted inbound shortId: ['69d8355c83603ace']
+PASS share has no spx without metadata preference
+PASS share defaults to chrome
+PASS share does not modify the runtime config
+PASS share with link-only metadata rc=0: {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "ba24c0ca-86b0-5dcf-8ade-82d631e9e710",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareU
+PASS metadata fingerprint decorates the link: ['firefox']
+PASS metadata spiderX decorates the link (literal, Bash quotes it): ['/assets/abc.css']
+PASS link preferences keep the inbound sid
+PASS link-only preferences never rewrite the runtime config
+PASS share --user rc=0: {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "58455add-ec3f-59c5-9bfd-8a42096c6cab",
+  "email": "sid@example.invalid",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+
+PASS share --user selects the requested client
+PASS share uses the per-user sID binding from identity state (U11)
+PASS share no longer falls back to the primary inbound sid
+PASS share with unknown user rc=1: 操作失败：user "ghost@example.invalid" not found in inbound 0
+
+PASS unknown user error is explicit
+PASS unknown user produces no URI
+PASS short-id-list rc=0: short-id="69d8355c83603ace" share: vless://ba24c0ca-86b0-5dcf-8ade-82d631e9e710@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=wUyCx-lsjy1-w_csA
+PASS short-id-list prints one line per accepted sid: 3 lines / 3 sids
+PASS every listed line is short-id/share shape
+PASS listed shortIds match the config order
+PASS listed link carries sid=69d8355c83603ace
+PASS listed link carries sid=2222222222222222
+PASS listed link carries sid=54413d4b8974efef
+PASS short-id-list writes nothing
+PASS Bash function generate_reality_short_id found in install.sh
+PASS Bash generate_reality_short_id executed: 6cadd4a9f8938d1b
+259a3375d393b63e
+94bb86550e1e3e9d
+
+PASS Bash generate_reality_short_id produced 3 values: 3
+PASS Bash function generate_spiderx found in install.sh
+PASS Bash generate_spiderx executed: /api/status/yo73yyrw
+/static/4xw823i9.js
+/static/73nhpbf7.js
+
+PASS Bash generate_spiderx produced 3 values: 3
+PASS Bash auto shortId is 16 hex: 6cadd4a9f8938d1b
+PASS Bash auto shortId is 16 hex: 259a3375d393b63e
+PASS Bash auto shortId is 16 hex: 94bb86550e1e3e9d
+PASS Bash spiderX shape: /api/status/yo73yyrw
+PASS Bash spiderX shape: /static/4xw823i9.js
+PASS Bash spiderX shape: /static/73nhpbf7.js
+PASS Bash custom shortId must be exactly 16 hex
+PASS Bash keeps a per-user reality_clients mapping
+PASS Bash URL-quotes spiderX in the link
+PASS Bash reality link template includes target
+== F07: 95 passed, 0 failed, 0.64s ==

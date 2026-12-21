@@ -7,7 +7,7 @@ COPY cmd ./cmd
 COPY internal ./internal
 RUN CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo
 
-FROM debian:bookworm-slim
+FROM debian:bookworm-20261218-slim
 
 LABEL org.opencontainers.image.title="idleleo" \
       org.opencontainers.image.description="Xray management image with a systemd-free Go container entry"
@@ -110,7 +110,6 @@ COPY i18n/languages/ /etc/idleleo/languages/
 
 RUN ln -sf /etc/idleleo/install.sh /usr/bin/idleleo && \
     ln -sf /etc/idleleo/conf/xray/config.json /usr/local/etc/xray/config.json && \
-    ln -sf /etc/idleleo/share/xray /usr/local/share/xray && \
     chmod +x /etc/idleleo/install.sh /etc/idleleo/scripts/auto_update.sh \
     /etc/idleleo/scripts/fail2ban_manager.sh \
     /etc/idleleo/scripts/file_manager.sh /etc/idleleo/scripts/traffic_blocker.sh \
@@ -118,7 +117,14 @@ RUN ln -sf /etc/idleleo/install.sh /usr/bin/idleleo && \
     mkdir -p /etc/idleleo/conf/xray /etc/idleleo/conf/nginx \
     /etc/idleleo/cert /etc/idleleo/info /etc/idleleo/logs \
     /etc/idleleo/tmp /etc/idleleo/share/xray /etc/idleleo/scripts \
-    /var/log/xray /root/.acme.sh
+    /etc/idleleo/v1 /etc/idleleo/acme /etc/idleleo/alerts \
+    /etc/idleleo/schedule /etc/idleleo/backup /var/lib/idleleo \
+    /var/log/xray /root/.acme.sh && \
+    if [ -d /usr/local/share/xray ] && [ ! -L /usr/local/share/xray ]; then \
+        cp -a /usr/local/share/xray/. /etc/idleleo/share/xray/ && \
+        rm -rf /usr/local/share/xray; \
+    fi && \
+    ln -sfn /etc/idleleo/share/xray /usr/local/share/xray
 
 RUN mkdir -p /etc/systemd/system && \
     printf '[Unit]\nDescription=Xray Service\n[Service]\nType=simple\nExecStart=/usr/local/bin/xray run -config /usr/local/etc/xray/config.json\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/xray.service && \
@@ -134,7 +140,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 EXPOSE 443 80
 
-VOLUME ["/etc/idleleo/conf", "/etc/idleleo/cert", "/etc/idleleo/info", "/var/log/xray", "/root/.acme.sh"]
+VOLUME ["/etc/idleleo/conf", "/etc/idleleo/cert", "/etc/idleleo/info", "/etc/idleleo/v1", "/etc/idleleo/acme", "/etc/idleleo/alerts", "/etc/idleleo/schedule", "/etc/idleleo/backup", "/var/lib/idleleo", "/var/log/xray", "/root/.acme.sh"]
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["idleleo"]

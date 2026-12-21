@@ -1,0 +1,574 @@
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --version
+[exit 0]
+idleleo 0.2.0-phase04（Go）
+
+
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --root /tmp/scn-final --help
+[exit 0]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --root /tmp/scn-final xray generate --help
+[exit 0]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --root /tmp/scn-final backup --help
+[exit 0]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --root /tmp/scn-final xray cert --help
+[exit 0]
+用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）
+  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件
+  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136
+  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）
+--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。
+DNS-01 的 exec 会以 "present|cleanup FQDN VALUE" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。
+敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。
+
+
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --root /tmp/scn-final rill --help
+[exit 0]
+用法：idleleo rill <命令> [选项]
+  status | verify | diagnose | timeline | auto status
+  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+  auto confirm|revoke | fuse-ack
+  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes
+  uninstall [--purge] --yes
+只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。
+install 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。
+
+
+$ 2026-12-20T18:13:19+0800 /tmp/idleleo-fix --root /tmp/scn-final stats --help
+[exit 0]
+用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]
+       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]
+       idleleo stats --reset --yes [--json] [--pattern 模式]
+默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。
+真实主机需要 root；--path 路径限定在 --root 下。
+示例：idleleo stats --watch --interval 5s --samples 3
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final update --help
+[exit 0]
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray user --help
+[exit 0]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray install --help
+[exit 0]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final -1
+[exit 2]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final -2
+[exit 2]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final -3
+[exit 2]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final -uu
+[exit 2]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final --backup
+[exit 2]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final --restore
+[exit 2]
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray install --mode reality --transport ws+xhttp --domain example.com --port 8443 --no-service --binary /tmp/xraybin/xray --json
+[exit 0]
+{
+  "mode": "reality",
+  "transport": "ws+xhttp",
+  "tls": "Reality",
+  "binaryPath": "/tmp/scn-final/usr/local/bin/xray",
+  "configPath": "/tmp/scn-final/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/tmp/scn-final/etc/systemd/system/xray.service",
+  "metadataPath": "/tmp/scn-final/etc/idleleo/v1/metadata.json",
+  "configSha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd",
+  "preservedConfig": false,
+  "freedomAllowRule": "added",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "multi-transport: only the primary inbound share URI is emitted; use 'xray share --inbound' for the others"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/xraybin/xray -test -config /tmp/scn-final/etc/idleleo/conf/xray/config.json
+[exit 0]
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/20 18:13:20.534762 [Info] infra/conf/serial: Reading config: &{Name:/tmp/scn-final/etc/idleleo/conf/xray/config.json Format:json}
+2026/12/20 18:13:20.536913 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/20 18:13:20.537258 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+Configuration OK.
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray share --path /tmp/scn-final/etc/idleleo/conf/xray/config.json --inbound 0 --host example.com --json
+[exit 0]
+{
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=IvvTTgeiYBJPA-oQs72NI2-WWEVHz8ZWdEpYaYzw6i8&sid=7c691d5f271e1f25&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: ea92fa93-418b-456a-a827-5cf8a3acd05c\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: IvvTTgeiYBJPA-oQs72NI2-WWEVHz8ZWdEpYaYzw6i8\n      short-id: 7c691d5f271e1f25\n",
+  "warnings": []
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray share --path /tmp/scn-final/etc/idleleo/conf/xray/config.json --inbound 1 --host example.com --json
+[exit 0]
+{
+  "mode": "none",
+  "transport": "ws",
+  "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+  "email": "ws@hey.run",
+  "host": "example.com",
+  "port": 10000,
+  "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:10000?encryption=none&security=none&sni=example.com&type=ws&path=/ray/&host=example.com#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: example.com\n    port: 10000\n    uuid: ea92fa93-418b-456a-a827-5cf8a3acd05c\n    network: ws\n    udp: true\n    ws-opts:\n      path: /ray/\n",
+  "warnings": []
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray share --path /tmp/scn-final/etc/idleleo/conf/xray/config.json --inbound 2 --host example.com --json
+[exit 0]
+{
+  "mode": "none",
+  "transport": "xhttp",
+  "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+  "email": "xhttp@hey.run",
+  "host": "example.com",
+  "port": 11000,
+  "shareUri": "vless://ea92fa93-418b-456a-a827-5cf8a3acd05c@example.com:11000?encryption=none&security=none&sni=example.com&type=xhttp&path=/xhttp/&host=example.com#idleleo-none",
+  "warnings": [
+    "clash-xhttp-unsupported"
+  ]
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray user list --path /tmp/scn-final/etc/idleleo/conf/xray/config.json --json
+[exit 0]
+[
+  {
+    "index": 0,
+    "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+    "email": "me@hey.run",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": true
+  }
+]
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray user add --sandbox /tmp/scn-final --validator /bin/true --service /bin/true --email audit@example.com --json
+[exit 0]
+{
+  "entry": {
+    "id": "1797761600603557361-47659",
+    "state": "COMMITTED",
+    "target": "/tmp/scn-final/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd",
+    "newSha256": "bb7163271b6ad03e6f8e5c5350f2b6f60bc7ac713f2bb70598229560e49cf985",
+    "startedAt": "2026-12-20T10:13:20Z",
+    "updatedAt": "2026-12-20T10:13:20Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "5c619b4c-c61c-42f5-91c0-4e05ad0ffdbd",
+    "email": "audit@example.com",
+    "level": 0,
+    "primary": false
+  }
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray user list --path /tmp/scn-final/etc/idleleo/conf/xray/config.json --json
+[exit 0]
+[
+  {
+    "index": 0,
+    "uuid": "ea92fa93-418b-456a-a827-5cf8a3acd05c",
+    "email": "me@hey.run",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": true
+  },
+  {
+    "index": 1,
+    "uuid": "5c619b4c-c61c-42f5-91c0-4e05ad0ffdbd",
+    "email": "audit@example.com",
+    "level": 0,
+    "primary": false
+  }
+]
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray user add --sandbox /tmp/scn-final --validator /bin/true --service /bin/true --email audit@example.com --json
+[exit 2]
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+email already exists at index 1
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray user remove --sandbox /tmp/scn-final --validator /bin/true --service /bin/true --email audit@example.com --json
+[exit 0]
+{
+  "entry": {
+    "id": "1797761600680402826-47687",
+    "state": "COMMITTED",
+    "target": "/tmp/scn-final/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "bb7163271b6ad03e6f8e5c5350f2b6f60bc7ac713f2bb70598229560e49cf985",
+    "newSha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd",
+    "startedAt": "2026-12-20T10:13:20Z",
+    "updatedAt": "2026-12-20T10:13:20Z"
+  },
+  "notice": "note: Reality shortIds are inbound-level and not attributable to one user; all shortIds were kept. Run `xray edit --short-id-remove <sid>` only if you have verified the sid is unused.",
+  "user": {
+    "index": 1,
+    "uuid": "5c619b4c-c61c-42f5-91c0-4e05ad0ffdbd",
+    "email": "audit@example.com",
+    "level": 0,
+    "primary": false
+  }
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray guard show --json
+[exit 0]
+{
+  "applicable": false,
+  "tls": "Reality",
+  "managedFront": false,
+  "enabled": false,
+  "status": "not-applicable",
+  "metadataSynced": false,
+  "evidence": [],
+  "warnings": []
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray guard set --policy decoy
+[exit 1]
+操作失败：this install is not a managed Nginx front: lstat /tmp/scn-final/usr/local/nginx: no such file or directory
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray generate --mode none --transport ws --listen not-an-ip --out /tmp/scn-final/bad.json --json
+[exit 2]
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+invalid listen address "not-an-ip": expected an IPv4 or IPv6 literal
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray generate --mode tls --domain example.com --cert /tmp/a.crt --out /tmp/scn-final/bad2.json --json
+[exit 2]
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+--cert and --cert-key must be provided together
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final backup create --out /tmp/scn-final/audit-backup.tar.gz --json
+[exit 0]
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/scn-final/audit-backup.tar.gz",
+  "archiveSha256": "c26530c5fb8274a82acbfbbd7243f698493ccec9a796c955b48ca13e7982094f",
+  "bytes": 1644,
+  "files": 2,
+  "createdAt": "2026-12-20T10:13:20Z",
+  "sensitive": true
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final backup verify --archive /tmp/scn-final/audit-backup.tar.gz --json
+[exit 0]
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-20T10:13:20Z",
+  "includeGeodata": false,
+  "sourceArch": "amd64",
+  "sourceVersion": "0.2.0-phase04",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/acme",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts",
+    "etc/idleleo/schedule"
+  ],
+  "restoreLimits": [
+    "only etc/idleleo/{conf,cert,acme,v1,info,alerts,schedule} and opt-in geo assets",
+    "regular files only; symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "mode": 384,
+      "size": 2894,
+      "sha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "mode": 420,
+      "size": 610,
+      "sha256": "ecaf1e202a175dad59685d8ab09dcb3b48064d70062a4ddfd96f56980ee52d6d"
+    }
+  ],
+  "skipped": [
+    "etc/idleleo/cert (absent)",
+    "etc/idleleo/acme (absent)",
+    "etc/idleleo/info (absent)",
+    "etc/idleleo/alerts (absent)",
+    "etc/idleleo/schedule (absent)"
+  ]
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final backup verify --archive /tmp/scn-final/audit-backup-tampered.tar.gz --json
+[exit 1]
+操作失败：archive content does not match its manifest: etc/idleleo/conf/xray/config.json
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final backup restore --archive /tmp/scn-final/audit-backup.tar.gz --dry-run --json
+[exit 0]
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/scn-final/audit-backup.tar.gz",
+  "archiveSha256": "c26530c5fb8274a82acbfbbd7243f698493ccec9a796c955b48ca13e7982094f",
+  "bytes": 0,
+  "files": 2,
+  "createdAt": "",
+  "changes": [
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "action": "unchanged"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "action": "unchanged"
+    }
+  ],
+  "dryRun": true,
+  "sensitive": true
+}
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final stats --json
+[exit 3]
+统计不可用：未配置 stats/api.listen
+
+
+
+$ 2026-12-20T18:13:20+0800 /tmp/idleleo-fix --root /tmp/scn-final xray install --mode reality --transport ws+xhttp --domain example.com --port 8443 --no-service --binary /tmp/xraybin/xray --json
+[exit 0]
+{
+  "mode": "reality",
+  "transport": "ws+xhttp",
+  "tls": "Reality",
+  "binaryPath": "/tmp/scn-final/usr/local/bin/xray",
+  "configPath": "/tmp/scn-final/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/tmp/scn-final/etc/systemd/system/xray.service",
+  "metadataPath": "/tmp/scn-final/etc/idleleo/v1/metadata.json",
+  "configSha256": "0ff957f72a6d983c970361773e5ec8003e1a9ee77f8dd68e10c2b631b8804abd",
+  "preservedConfig": true,
+  "freedomAllowRule": "present",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "multi-transport: only the primary inbound share URI is emitted; use 'xray share --inbound' for the others",
+    "existing runtime config /tmp/scn-final/etc/idleleo/conf/xray/config.json adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+
+
+$ 2026-12-20T18:13:21+0800 /tmp/idleleo-fix --root /tmp/scn-final xray logs clean -- --yes
+[exit 2]
+xray logs clean 会清空 Xray 和 Nginx 日志目录下的所有 *.log 文件；请使用 --yes 确认。
+

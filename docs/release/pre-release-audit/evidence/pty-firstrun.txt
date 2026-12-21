@@ -1,0 +1,67 @@
+# timestamp: 2026-12-20T18:26:57+0800
+# binary: /tmp/idleleo-fix
+# binarySha256: 1760e37bf97e695be38afc24cec1c6eef9d32fbcbf42df2c44f56d5e74943171
+# commit: 17453135c8331ce985564912f43a2d1f00a09e6b
+# command: /tmp/idleleo-fix --root /tmp/firstrun-root --lang zh (PTY 80x24, fresh empty root + sandbox marker)
+# input: none (first-run screen) / 'I\n' (install branch) / 'R\n' (reality branch)
+
+===== RUN1 first-run (no input) =====
+  Idleleo / 开始使用
+
+  ○ 尚未安装代理服务
+  当前环境尚无托管安装。可先检查环境。
+
+  I  安装代理节点
+  R  安装中转节点
+  M  检查旧版安装
+  D  环境检查
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 › 
+===== RUN2 after I<enter> =====
+  Idleleo / 开始使用
+
+  ○ 尚未安装代理服务
+  当前环境尚无托管安装。可先检查环境。
+
+  I  安装代理节点
+  R  安装中转节点
+  M  检查旧版安装
+  D  环境检查
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 › I
+  安装代理节点 / 环境检查
+
+  ✓ 受管根目录可写
+  ✓ 服务管理器可用
+  ! 对外端口可用
+  节点类型
+
+  1  Reality，无需域名
+  2  TLS + xHTTP，需要域名
+  3  Reality 负载均衡主节点（管理 Nginx）
+
+  0  取消
+  选择节点类型 › 
+===== RUN3 after R<enter> =====
+  Idleleo / 开始使用
+
+  ○ 尚未安装代理服务
+  当前环境尚无托管安装。可先检查环境。
+
+  I  安装代理节点
+  R  安装中转节点
+  M  检查旧版安装
+  D  环境检查
+
+  0  退出   ·   ?  帮助   ·   L  切换语言
+  选择操作 › R
+  安装中转节点 / 环境检查
+
+  ✓ 受管根目录可写
+  ✓ 服务管理器可用
+  ! 对外端口可用
+上游 host:port []
+  ·  0  取消
+› 

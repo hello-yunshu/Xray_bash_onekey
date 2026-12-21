@@ -1,0 +1,10 @@
+# 2026-12-21 真实 Nginx / GeoData / 外部工具验证记录（虚拟容器环境）
+环境：arm64 Ubuntu24.04 容器；nginx 1.30.9（nginx.org noble 包，--with-stream 静态模块）；xray 26.11.9 arm64；真实 Loyalsoldier GeoData：geoip.dat 16694876B sha256 ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef，geosite.dat 11869720B sha256 31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602；iftop 已安装（/usr/sbin/iftop）；非公网数据面。
+1) 真实 nginx 安装（TLS ws）：自签 /etc/idleleo/cert/xray.{crt,key}，idleleo --root / xray install --mode tls --transport ws --domain example.com --port 8443 --public-port 8443 --listen 127.0.0.1 --binary /opt/xray/xray --external-nginx-managed --nginx-bin /usr/sbin/nginx --no-service --container
+   => INSTALL_RC=0 nginxVerified=True validatorExit=0；生成 00-xray.conf / 01-xray-80.conf / 02-xray-server.conf / 127.0.0.1.wsServers。
+2) 真实 nginx 安装（reality-nginx）：=> INSTALL_RC=0 nginxVerified=True mode=reality-nginx；生成 00-xray.conf / 03-isolate.conf / 127.0.0.1.realityServers / example.com.serverNames；03-isolate.conf 含 ssl_reject_handshake on（isolate 策略，未知 SNI 回落）。
+3) guard decoy：xray guard set --policy decoy 在 external-nginx-managed 沙箱被明确拒绝（需要托管 /usr/local/nginx prefix，此虚拟环境未安装托管 Nginx）；不冒充通过。
+4) Nginx upstream/serverNames 文件管理：Go 提供 balance add/remove/list（TLS 模式下拒绝非 ws/grpc/xhttp upstream，符合模型）与 guard set --server-names；无 Bash 多文件管理菜单（产品取舍，不做）。
+5) 真实 GeoData + 流量拦截：block country add ru ir kp gb au tr cn => 接受；ads/bittorrent/private-ip enable => 接受；block apply --dry-run => ownedRuleCount=17 countries=[ru,ir,kp,gb,au,tr,cn]。
+   block apply --yes 在真实 xray -test 下失败（exit 23）：真实 geosite.dat 中地理标签为 category-ru/category-ir 等，geosite:ru/ir/kp/gb/au/tr 不存在（Bash traffic_blocker.sh 同样生成 geosite:<cc>）；手工最小配置 xray -test：geosite:cn / geosite:category-ads-all / geosite:category-ru / geosite:category-ir / geoip:ru / geoip:ir / geoip:cn 均 Configuration OK；geosite:ru 等失败。结论：Go 与 Bash 同源限制，非新增回归；非 cn 预设需自定义规则或上游标签更新。
+6) iftop：真实 apt 安装成功（/usr/sbin/iftop），但 Go 无 iftop 集成，按产品取舍不做（已有 stats 采样/tcp/日志）。

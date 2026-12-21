@@ -1,0 +1,82 @@
+# Final candidate hashes (branch audit/pre-release-20261220)
+commit: 985e3b12df877646f55c7886fa89e4fde9bed006 (985e3b12)
+parent_p1_head: b5445b56902741a7dc97fc6dd43fcb8a4cfbe33d
+p2_fix_commit: 6b40e41db01e7ed2473b1352ae2a6528a857d4e3 (6b40e41d)
+p1_reverify_fix_commit: 985e3b12df877646f55c7886fa89e4fde9bed006 (985e3b12)
+binary: /tmp/idleleo-p2 sha256=5eeec6c179fbc043d4e5545e817b2e15e9fc047caf88bdb61eaa0cab7280cfba
+binary_build: CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /tmp/idleleo-p2 ./cmd/idleleo (source at 985e3b12; no VCS stamping)
+verification_xray: /tmp/xraybin/xray v26.11.9 sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+verification_nginx: /usr/sbin/nginx 1.26.3 (nginx version: nginx/1.26.3) stream module /usr/lib/nginx/modules/ngx_stream_module.so
+p1_reverify_native_log: evidence/p1-native-nginx-verification.log (ALL P1 NATIVE NGINX CHECKS PASSED)
+p1_virtual_env_probe: evidence/p1-virtual-env-blocked.txt (STATUS: BLOCKED, rc=3)
+notes: P2 verification binary at commit 6b40e41d was 9d4e52e80e0dac4c7eaf986de645bdfc88efd06e35001a3c9f8efb94cb1e709e; final evidence/fixtures/UX/native tests rerun with final binary 5eeec6c179fbc043d4e5545e817b2e15e9fc047caf88bdb61eaa0cab7280cfba.
+diffstat b5445b56..HEAD:
+ .../pre-release-audit/04-FEATURE-PARITY-MATRIX.csv |  368 ++---
+ .../04-FEATURE-PARITY-MATRIX.json                  |  126 +-
+ .../pre-release-audit/05-FEATURE-PARITY-MATRIX.md  |   40 +-
+ .../pre-release-audit/05-FEATURE-PARITY-STATS.json |   79 +-
+ docs/release/pre-release-audit/06-REGRESSIONS.md   |   13 +
+ docs/release/pre-release-audit/07-UX-I18N-AUDIT.md |    6 +
+ .../pre-release-audit/12-FIXES-AND-RETEST.md       |   78 +-
+ .../pre-release-audit/13-REMAINING-LIMITATIONS.md  |   21 +
+ .../pre-release-audit/14-RELEASE-READINESS.md      |   16 +
+ .../pre-release-audit/evidence/final-fix-tests.txt |   53 +
+ .../pre-release-audit/evidence/fixture-F02.out     |   50 +-
+ .../pre-release-audit/evidence/fixture-F03.out     |  112 +-
+ .../pre-release-audit/evidence/fixture-F06.out     |   68 +-
+ .../pre-release-audit/evidence/fixture-F07.out     |   78 +-
+ .../pre-release-audit/evidence/fixture-F16.out     |  103 ++
+ .../release/pre-release-audit/evidence/go-test.txt |   69 +-
+ docs/release/pre-release-audit/evidence/go-vet.txt |    6 +-
+ docs/release/pre-release-audit/evidence/gofmt.txt  |    7 +-
+ .../pre-release-audit/evidence/i18n-audit.json     |    6 +-
+ .../pre-release-audit/evidence/i18n-gates.txt      |   18 +-
+ .../evidence/p1-virtual-env-blocked.txt            |   27 +
+ .../pre-release-audit/evidence/p2-fix-tests.txt    |   49 +
+ .../pre-release-audit/evidence/ux-full.json        |  420 +++---
+ i18n/go/catalog_keys.json                          |   16 +
+ i18n/go/user_messages.json                         | 1476 +++++++++++---------
+ internal/cli/cli.go                                |   91 +-
+ internal/cli/legacy.go                             |    4 +-
+ internal/cli/menu.go                               |   89 +-
+ internal/cli/menu_install.go                       |   44 +-
+ internal/cli/menu_relay_task.go                    |   29 +
+ internal/cli/menu_test.go                          |   80 +-
+ internal/cli/p1_regression_test.go                 |   15 +-
+ internal/cli/p2_regression_test.go                 |  143 ++
+ internal/cli/xray.go                               |    9 +-
+ internal/deploy/deploy.go                          |   57 +-
+ internal/deploy/deploy_test.go                     |  105 ++
+ internal/geodata/apply.go                          |  308 ++++
+ internal/geodata/apply_test.go                     |  172 +++
+ internal/i18n/catalog.json                         |  224 +++
+ internal/schedule/p2_regression_test.go            |  148 ++
+ internal/schedule/schedule.go                      |  141 +-
+ internal/xraycfg/adopt.go                          |  106 ++
+ internal/xraycfg/xraycfg_test.go                   |   64 +
+ scripts/verify_p1_nginx_native.sh                  |  152 ++
+ scripts/verify_p1_virtual_env.sh                   |   53 +
+ tests/go-parity/parity/features/F16_test.py        |   52 +-
+ 46 files changed, 3886 insertions(+), 1505 deletions(-)
+
+## 2026-12-20 未验证项补齐轮（本地隔离根 + GitHub Actions）
+code_commit: 4d0ec907226086d5b75959a83a4362da7983e87c (4d0ec907)
+previous_p1_commit: 985e3b12df877646f55c7886fa89e4fde9bed006 (985e3b12)
+binary: /tmp/idleleo-p2 sha256=1f2792dc095212613ab14e7ec43191d57d787fc0d10b2fa290cd414c9f7cd6dd
+binary_build: CGO_ENABLED=0 go build -mod=vendor -trimpath -o /tmp/idleleo-p2 ./cmd/idleleo
+binary_source_note: module stamp records 630b730e6fca; `git diff --name-only 630b730e..4d0ec907 -- '*.go' install.sh` is empty (0 changed Go/install files), so this binary matches final code commit 4d0ec907 Go source.
+verification_xray: /tmp/xraybin/xray v26.11.9 sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+verification_xray_arm64: Xray-linux-arm64-v8a v26.11.9 zip sha256=64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be
+verification_nginx_local: /usr/sbin/nginx 1.26.3 stream module /usr/lib/nginx/modules/ngx_stream_module.so
+local_unverified_log: evidence/local-unverified-verification.log (32 PASS / 0 FAIL; 30 matrix rows + 2 SETUP)
+targeted_go_test: evidence/audit-go-test.txt (cli/nginx/deploy/schedule/acme all ok)
+ci_audit_verify_runs (all on code commit 4d0ec907):
+  audit-verify-systemd: 50645574809 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574809 success (debian-12/ubuntu-24.04/centos-stream-9)
+  audit-verify-network: 50645574799 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574799 success (firewall+fail2ban)
+  audit-verify-bbr: 50645574823 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574823 success
+  audit-verify-relay: 50645574829 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574829 success
+  audit-verify-arm64: 50645574802 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574802 success (arm64-user + arm64-full-vm TCG emulation)
+  audit-verify-docker: 50645574793 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/50645574793 success
+remaining_unverified_ids: T02 W02 W08 W09 W13 W14 W16 (blocked reasons in 13-REMAINING-LIMITATIONS.md §10.3)
+p1_reverify_native_log: evidence/p1-native-nginx-verification.log (ALL P1 NATIVE NGINX CHECKS PASSED)
+p1_virtual_env_probe: evidence/p1-virtual-env-blocked.txt (STATUS: BLOCKED, rc=3; superseded for systemd/docker/arm64 by GitHub Actions runs above, still no local KVM)
