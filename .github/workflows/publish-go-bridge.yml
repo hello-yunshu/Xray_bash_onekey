@@ -80,7 +80,7 @@ jobs:
           # root-owned temp dir so the later unprivileged build is unaffected.
           gate_cache="$RUNNER_TEMP/gocache-release-gate"
           mkdir -p "$gate_cache"
-          sudo -E env "PATH=$PATH" "GOCACHE=$gate_cache" "GOTOOLCHAIN=local" \
+          sudo env "PATH=$PATH" "GOCACHE=$gate_cache" "GOTOOLCHAIN=local" \
             python3 tests/go-parity/parity/scripts/check_release_gate.py \
               --bash-repo ../legacy \
               --native-go-dir . \
