@@ -71,6 +71,7 @@ jobs:
         working-directory: current
         env:
           REQUIRED_PRODUCTION_PACKAGE: github.com/hello-yunshu/Xray_bash_onekey/internal/service
+          ADAPTER_REQUIRED_PACKAGE: github.com/hello-yunshu/Xray_bash_onekey/internal/compat
         run: |
           set -euo pipefail
           python3 tests/go-parity/parity/scripts/check_release_gate.py \
@@ -78,7 +79,8 @@ jobs:
             --native-go-dir . \
             --native-package ./cmd/parity-adapter \
             --go-cli-package ./cmd/idleleo \
-            --require-package "$REQUIRED_PRODUCTION_PACKAGE"
+            --require-package "$REQUIRED_PRODUCTION_PACKAGE" \
+            --adapter-require-package "$ADAPTER_REQUIRED_PACKAGE"
 
       - name: Build pinned binaries and per-arch bridge manifests
         working-directory: current

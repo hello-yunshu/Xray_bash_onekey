@@ -193,7 +193,8 @@ SSH_A=… SSH_B=… IDLELEO_B=… RELAY_TARGET=… RELAY_URL=… OUT=/tmp/gates/
 # 发布门禁（只在受保护 CI 内可出结论）
 python3 tests/go-parity/parity/scripts/check_release_gate.py \
   --bash-repo … --native-go-dir … \
-  --require-package github.com/hello-yunshu/Xray_bash_onekey/internal/service
+  --require-package github.com/hello-yunshu/Xray_bash_onekey/internal/service \
+  --adapter-require-package github.com/hello-yunshu/Xray_bash_onekey/internal/compat
 ```
 
 执行器语义：退出码 `0` 全 PASS、`1` 有 FAIL、`4` 有 BLOCKED 且无 FAIL；
