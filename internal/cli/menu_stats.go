@@ -53,6 +53,9 @@ func menuStatsPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			Summary:    menuStatsRows(cfg.lang, code, raw, errRaw),
 			Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
 				{Text: "R  " + i18n.T(cfg.lang, "menu.logs.refresh"), Tone: menuToneAction},
+				{Text: "E  " + i18n.T(cfg.lang, "menu.stats.enableAction"), Tone: menuToneAction},
+				{Text: "D  " + i18n.T(cfg.lang, "menu.stats.disableAction"), Tone: menuToneAction},
+				{Text: "X  " + i18n.T(cfg.lang, "menu.stats.resetAction"), Tone: menuToneAction},
 			}}},
 			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
 			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
@@ -70,6 +73,13 @@ func menuStatsPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		if strings.EqualFold(choice, "r") {
 			return "r"
 		}
+		if handled, nextCode, nextRaw, nextErr, done := menuStatsAction(ctx, scanner, opts, cfg, choice); handled {
+			if done {
+				return ""
+			}
+			code, raw, errRaw = nextCode, nextRaw, nextErr
+			continue
+		}
 		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, nil); handled {
 			cfg = next
 			continue
@@ -77,6 +87,59 @@ func menuStatsPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 	}
 	return ""
+}
+
+// menuStatsAction handles the enable/disable/reset shortcuts. Mutation goes
+// through the same validated change transaction as the CLI; the operator must
+// confirm first (Bash xray_status_add default N).
+func menuStatsAction(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, choice string) (bool, int, []byte, []byte, bool) {
+	action := ""
+	key := ""
+	switch strings.ToLower(choice) {
+	case "e":
+		action, key = "enable", "menu.stats.confirmEnable"
+	case "d":
+		action, key = "disable", "menu.stats.confirmDisable"
+	case "x":
+		action, key = "reset", "menu.stats.confirmReset"
+	default:
+		return false, 0, nil, nil, false
+	}
+	rows := []menuRow{
+		{Text: i18n.T(cfg.lang, key), Tone: menuToneWarning, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+	}
+	if !menuConfirmPage(ctx, scanner, opts, cfg, menuMaintenanceConfirmPage(cfg, "menu.action.stats", rows)) {
+		return true, 0, nil, nil, true
+	}
+	var args []string
+	if action == "reset" {
+		args = []string{"reset", "--json"}
+	} else {
+		root := cfg.root
+		args = []string{action, "--json", "--sandbox", root}
+		validator := "/usr/local/bin/xray"
+		if root != "/" {
+			validator = strings.TrimRight(root, "/") + "/usr/local/bin/xray"
+		}
+		args = append(args, "--validator", validator)
+		if root == "/" {
+			args = append(args, "--managed-systemd")
+		} else {
+			args = append(args, "--service", "/usr/bin/true")
+		}
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+	}
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "stats", args)
+	if code != 0 {
+		menuMaintenanceCommandFailure(ctx, scanner, opts, cfg, "menu.action.stats", raw, errRaw)
+		return true, 0, nil, nil, true
+	}
+	resultRows := []menuRow{{Text: i18n.T(cfg.lang, "menu.stats.actionDone", action), Tone: menuToneSuccess, Wrap: true, Card: true}}
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.stats"), Summary: resultRows}, nil, "menu.back")
+	return true, 0, nil, nil, true
 }
 
 func menuStatsRows(lang string, code int, raw, errRaw []byte) []menuRow {

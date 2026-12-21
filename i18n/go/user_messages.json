@@ -8364,6 +8364,12 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/app/app.go",
+      "literal": "unsupported stats action %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/cli/cert.go",
       "literal": "acme.sh install-cert failed: %w: %s",
       "kind": "internal-error",
@@ -8470,6 +8476,18 @@
       "literal": "write acme.sh bootstrap: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/stats_toggle.go",
+      "literal": "action=%s changed=%t listen=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/stats_toggle.go",
+      "literal": "server=%s counters=reset\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
     },
     {
       "path": "internal/componentupdate/channel.go",
@@ -8662,6 +8680,36 @@
     {
       "path": "internal/xraycfg/edit.go",
       "literal": "UUIDv5 mapping string must be at most 30 characters",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/stats.go",
+      "literal": "stats API may only listen on loopback, got %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/stats.go",
+      "literal": "stats api.listen has invalid port %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/stats.go",
+      "literal": "stats api.listen must be host:port: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/stats.go",
+      "literal": "stats is already enabled with api.listen=%s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/stats.go",
+      "literal": "stats is enabled but the config has no api section",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
