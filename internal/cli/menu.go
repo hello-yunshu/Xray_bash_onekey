@@ -98,6 +98,7 @@ var menuActions = map[string][]menuChoice{
 		{ID: "service-restart", key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
 		{ID: "rill", key: "menu.action.rill", cmd: "rill status", mode: "rill-status"},
 		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3", mode: "traffic-sample"},
+		{ID: "traffic-iftop", key: "menu.action.trafficIftop", cmd: "xray traffic", mode: "traffic-iftop"},
 		{ID: "speedtest", key: "menu.action.speedtest", cmd: "speedtest", mode: "speedtest"},
 		// New numeric routes are appended so legacy positions 1..13 never change.
 		{ID: "logs-clean", key: "menu.action.logsClean", cmd: "xray logs clean", mode: "logs-clean"},
@@ -586,6 +587,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "traffic-sample" {
 			menuTrafficSample(ctx, scanner, opts, displayCfg, rest)
+			continue
+		}
+		if selected.mode == "traffic-iftop" {
+			menuTrafficIftop(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)

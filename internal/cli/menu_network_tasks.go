@@ -517,6 +517,8 @@ func menuNetworkFail2banStatus(ctx context.Context, scanner *bufio.Scanner, opts
 		options := []menuResultOption{{Key: "2", LabelKey: "menu.network.fail2ban.status.details"}}
 		if execution.report["installed"] == true {
 			options = append(options, menuResultOption{Key: "B", LabelKey: "menu.network.fail2ban.banned.action"})
+			options = append(options, menuResultOption{Key: "M", LabelKey: "menu.network.fail2ban.modules.action"})
+			options = append(options, menuResultOption{Key: "C", LabelKey: "menu.network.fail2ban.rules.action"})
 		}
 		options = append(options,
 			menuResultOption{Key: "R", LabelKey: "menu.doctor.recheck"},
@@ -537,6 +539,36 @@ func menuNetworkFail2banStatus(ctx context.Context, scanner *bufio.Scanner, opts
 				continue
 			}
 			return
+		case "M":
+			name, ok := menuRead(ctx, scanner, opts, cfg, "menu.network.fail2ban.module.name")
+			if !ok {
+				continue
+			}
+			listed := menuNetworkDispatchCapture(ctx, opts, cfg, menuChoice{cmd: "fail2ban modules", key: selected.key}, nil, "")
+			if listed.code != 0 {
+				continue
+			}
+			action := "disable"
+			if fmt.Sprint(listed.report["enabled"]) == "false" {
+				action = "enable"
+			}
+			_ = menuNetworkDispatchCommand(ctx, opts, cfg, "fail2ban", []string{"module", action, "--name", name})
+			continue
+		case "C":
+			name, ok := menuRead(ctx, scanner, opts, cfg, "menu.network.fail2ban.rule.name")
+			if !ok {
+				continue
+			}
+			filter, ok := menuRead(ctx, scanner, opts, cfg, "menu.network.fail2ban.rule.filter")
+			if !ok {
+				continue
+			}
+			logpath, ok := menuRead(ctx, scanner, opts, cfg, "menu.network.fail2ban.rule.logpath")
+			if !ok {
+				continue
+			}
+			_ = menuNetworkDispatchCommand(ctx, opts, cfg, "fail2ban", []string{"rules", "add", "--name", name, "--filter", filter, "--logpath", logpath})
+			continue
 		case "R":
 			continue
 		case "D":
