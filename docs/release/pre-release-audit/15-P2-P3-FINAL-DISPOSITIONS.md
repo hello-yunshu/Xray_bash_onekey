@@ -1,5 +1,8 @@
 # 15 — P2/P3 最终去向表（2026-12-21 RC 预发布完成轮）
 
+
+> **2026-12-22 独立复核更正（优先于下文）**：下文“P2 已无未修复项/仅余 3 PARTIAL”不再成立。新增/复核出 P1 SEC-01（未修）、P2 多项（GO-B-01/02/03/04/05/10、SEC-02/03/04/11/12、D-01/I-01、L01/L03/L04/L06/L11 等均未修）；已在 `cc7b9813e` 修复 14 项并更新矩阵 5 行（T03/W03/N02/G08→PARTIAL，I09→UNVERIFIED）。完整去向见 `16-INDEPENDENT-REAUDIT-20261222.md` §3–§4；下文为历史轮记录。
+
 > 口径：本轮以 `04-FEATURE-PARITY-MATRIX.csv` 的 `结果/修复提交/严重级别` 为准；`recompute_stats.py` 重算输出 `MATCHES 05-FEATURE-PARITY-STATS.json`。
 > 统计：total 183；FULL_BETTER 13 / FULL_EQUIVALENT 167 / PARTIAL 3 / MISSING 0 / UNVERIFIED 0；verifiedRows 180（98.4%），bashImplemented 171/171，goParityAchieved 168/171；p0Open 0、p1Open 0、p2Open 0、p3Open 2。
 > 仿真/虚拟环境结论均明确标注，不冒充真实公网/物理宿主。P2 已无“不做/未修复”项；仅 P3 N11/R11 按任务授权保留“不做”，最终仍待用户拍板确认。

@@ -1,5 +1,8 @@
 # 14 — 发布就绪裁决（Release Readiness）
 
+
+> **2026-12-22 独立复核更正（优先于下文）**：正式版仍 **NO-GO**；默认入口仍 Bash `v3.3.7`。`go-v0.3.0-rc.1` 仅维持 Pre-release 测试候选，不得提升为正式版/重打新 RC。本轮确认 P1 `SEC-01`（Nginx 清单无 Ed25519 验签）、GO-B-04/05 信任根与故障钩子、历史门禁不绑定当前 HEAD、F02/F20 夹具过松、F20/F25 批准记录缺失、迁移 M-02/M-04/M-05 等残余阻断；矩阵修正为 FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 7 / UNVERIFIED 1（goParityAchieved 163/171，verifiedRows 175/183）。本轮已在分支 `audit/pre-release-20261222` 提交 `cc7b9813e` 修复 14 项并全量单测/race 通过，但未运行真实 root 门禁、未改 main/未推远端/未发 Release。详见 `16-INDEPENDENT-REAUDIT-20261222.md`；下文为 2026-12-21 历史记录，与本节冲突处以本节为准。
+
 更新：2026-12-21（最终收尾；main `82ecb1ac7`，#240 合并后；最终文档/证据/矩阵同步提交见本文件所在提交）。
 
 ## 0. 当前状态与裁决

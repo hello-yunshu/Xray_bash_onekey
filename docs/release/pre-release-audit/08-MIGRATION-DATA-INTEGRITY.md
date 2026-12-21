@@ -1,5 +1,8 @@
 # 08 — 迁移与数据完整性审计（Bash → Go）
 
+
+> **2026-12-22 独立复核补充**：迁移残余 M-02（自定义 dns/routing/outbounds 仅布尔标记）、M-04（旧 geo 目录不搬移）、M-05（外部自管证书衔接 UNVERIFIED）、M-06（非默认前缀）、M-07（跨模式恢复只清固定 8 文件）仍待处置；M-01/M-03 经核实不成立/非缺口。备份恢复权限已在本轮修复（不保留组/其他写位，敏感文件 0600）。详见 `16-INDEPENDENT-REAUDIT-20261222.md` §2.5/§3。
+
 > 目标：核对 Bash 存量部署迁移到 Go 时的状态映射、桥接流程、证书/ACME 交接、备份恢复与数据一致性。
 > 证据：`evidence/baseline.json`、`evidence/final-hashes.txt`、`evidence/scenario.json/.txt`、`evidence/fix-tests.txt`、`evidence/review-issues.md`；源码 `internal/legacybridge`、`internal/backup`、`internal/store`、`internal/deploy`、`internal/acme`。
 > 限制：本机无 systemd/真实 Bash 部署；本轮**未完成真实 Bash 存量端到端迁移**；合成夹具/单测通过不等同真实迁移（明确标 UNVERIFIED）。

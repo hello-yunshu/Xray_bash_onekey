@@ -1,7 +1,8 @@
 # 05 — 功能等价矩阵（Feature Parity Matrix）
 
 > 由 `04-FEATURE-PARITY-MATRIX.csv` 生成；统计见 `05-FEATURE-PARITY-STATS.json`（`recompute_stats.py` 校验 MATCHES）。
-> 总计 183 行：FULL_BETTER 13 / FULL_EQUIVALENT 167 / PARTIAL 3 / MISSING 0 / UNVERIFIED 0。
+> 总计 183 行：FULL_BETTER 13 / FULL_EQUIVALENT 162 / PARTIAL 7 / MISSING 0 / UNVERIFIED 1。
+> 2026-12-22 独立复核更新：T03/W03/N02/G08 下调为 PARTIAL，I09 改为 UNVERIFIED；G15 补充验证深度注记。详见 `16-INDEPENDENT-REAUDIT-20261222.md`。
 
 | 编号 | 功能名称 | 结果 | 严重级别 | 修复提交 | 复测结果 |
 |---|---|---|---|---|---|
@@ -57,7 +58,7 @@
 | I06 | reality_balance_secondary 方案 | FULL_EQUIVALENT | P1 | 985e3b12 | 已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：reality-balance --role secondary 生成配置 xray -test 通过（validatorExit=0）；启动真实 xray 26.11.9 进程监听 127.0.0.1:8443 成功；证据 evidence/p1-native-nginx-verification.log（N01/I06 段） |
 | I07 | transport_nginx_tls 方案 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：TLS+Nginx 菜单可选 5 种传输并支持自动签发/已有证书/延后；TestMenuProtocolAndRealitySchemesCoverAllOptions/TestMenuInstallTypeOrderingAndCertificateModes 通过；真实 nginx/公网 ACME 仍见 13 |
 | I08 | transport_only 方案 | FULL_EQUIVALENT | - | 41db2b30b | 通过：非法 listen 被拒绝且零写入；127.0.0.1 默认；F03 160 pass |
-| I09 | 中转节点模式 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：本地 nginx stream 真实转发；CI 双容器验证主备端点转发、config edit 切换主备、异常节点 curl 失败+doctor rc=1 提示、docker restart 后 systemd 自动恢复（run 50645574829） |
+| I09 | 中转节点模式 | UNVERIFIED | P2 | 已有实现（本轮复测） | 实测通过：本地 nginx stream 真实转发；CI 双容器验证主备端点转发、config edit 切换主备、异常节点 curl 失败+doctor rc=1 提示、docker restart 后 systemd 自动恢复（run 50645574829）；本轮独立复核：中转卸载 stream fragment/元数据残留清理未定位、未实测，暂由 FULL_EQUIVALENT 改为 UNVERIFIED（不记通过）。 |
 | I10 | 传输组合 5 种 | FULL_EQUIVALENT | - | 41db2b30b | 通过：F02 183 pass（含 ws+xhttp 真实 inbounds/Nginx/xray -test 断言） |
 | I11 | Reality 额外传输 reality_add_more | FULL_EQUIVALENT | - | 41db2b30b | 通过：share --inbound 0/1/2 = reality:8443 / ws:10000 none / xhttp:11000 none |
 | I12 | Reality Nginx 前置与均衡决策 | FULL_EQUIVALENT | P2 | 5747149be | 已修复（5747149be）：TestInstallRiskWarnings 与 CLI 安装集成测试覆盖文本/JSON warnings、非 TTY/JSON 不阻塞 |
@@ -88,7 +89,7 @@
 | P10 | minClientVer 自动修复 | FULL_EQUIVALENT | P2 | 6b40e41d | 已修复（6b40e41d）：adopt/保留旧配置时自动为缺失 minClientVer 的 Reality 客户端补 1.0.0（不覆盖已有值，写入迁移备份并告警）；TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting/TestExistingConfigIsAdoptedByDefault 通过 |
 | P11 | 模式切换复用旧值 | FULL_EQUIVALENT | P2 | 68cb216ad | 已修复（68cb216ad）：--rewrite-config 模式切换复用旧 email/UUID/ws\|grpc\|xhttp path/serviceName，显式 --uuid/--email/--path 优先；TestRewriteConfigReusesIdentityFromExistingRuntime 通过 |
 | N01 | 安装自定义预编译 Nginx | FULL_EQUIVALENT | P1 | 985e3b12 | 已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：用真实 nginx 二进制构造离线预编译 artifact cache（manifest SHA256/binary_sha256/版本），IDLELEO_NGINX_CACHE 引导安装到 sandbox usr/local/nginx，真实 nginx -t 通过（nginxManaged=true, nginxVerified=true, validatorExit=0）；4 条合成 nginx.conf 警告见日志；证据 evidence/p1-native-nginx-verification.log |
-| N02 | Nginx 更新与三层回滚 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：legacy -n 映射 update nginx，验签/下载、版本不匹配回滚且配置保留；生产签名通道见 W02 |
+| N02 | Nginx 更新与三层回滚 | PARTIAL | P2 | 已有实现（本轮复测） | 实测通过：legacy -n 映射 update nginx，验签/下载、版本不匹配回滚且配置保留；生产签名通道见 W02；本轮独立复核：仅本地备份回滚；Bash 的 tested_version 已验证版本层未实现（L04），三层回滚未实跑，故由 FULL_EQUIVALENT 下调为 PARTIAL。 |
 | N03 | Nginx systemd 与权限加固 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：真实 systemd PID1 容器安装 managed nginx/xray，service enabled+active、ExecStartPre nginx -t、端口监听、restart 后自动恢复；3/3 matrix job success（run 50645574809） |
 | N04 | TLS Nginx 模板 | FULL_EQUIVALENT | - | 41db2b30b | TLS 模板生成单测通过；生成阶段强制 --cert/--cert-key 成对（rc=2 零写入） |
 | N05 | Reality Nginx stream 模板 | FULL_EQUIVALENT | P1 | 985e3b12 | 已验证通过（985e3b12，原生宿主实测，非 VM/systemd）：真实 nginx 启动生成的 Reality stream map 配置，已知 SNI example.com TLSv1.3 握手成功（CONNECTION ESTABLISHED + CN=example.com），未知 SNI evil.example 被拒绝（TLS alert 112 unrecognized name）并写入 sni_error.log；证据 evidence/p1-native-nginx-verification.log |
@@ -102,7 +103,7 @@
 | N13 | Nginx serverNames 文件管理 | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：add-server-name 写入 .serverNames、remove 完整文件名删除；虚拟容器真实 nginx 配置校验/恢复通过；边界：remove 需完整文件名（fail-closed） |
 | T01 | 已有自定义证书保留/删除 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：安装保留已有自定义证书并自动写 .user-managed；Issue/Renew 拒绝覆盖；TestMarkKeptCertificateCreatesUserManagedMarker/TestIssueRefusesUnmarkedExistingAndUserManaged 通过 |
 | T02 | 原生 ACME 签发（lego） | FULL_EQUIVALENT | P2 | 6832f7e66（revoke）+ 本轮仿真复核 | 已修复（仿真环境，非公网）：Pebble + 自建 CA + 本地 DNS PASS=29 FAIL=0：EAB 缺/错拒绝、HTTP-01 签发/自动/强制续期、拒绝覆盖 custom/user-managed、--takeover、独立 cert revoke/二次 alreadyRevoked、clear dry/apply/幂等、DNS-01 exec 签发 */强制续期 |
-| T03 | legacy acme.sh 回退 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：--legacy-acme-sh/IDLELEO_ACME_LEGACY 缺失时下载引导(get.acme.sh，可用 IDLELEO_ACME_SH_BOOTSTRAP_URL 覆盖)并执行 issue/install-cert，成功后 AdoptManaged；TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair 通过；真实公网 CA 仍见 13 |
+| T03 | legacy acme.sh 回退 | PARTIAL | P1 | 41db2b30b | 已修复（41db2b30b）：--legacy-acme-sh/IDLELEO_ACME_LEGACY 缺失时下载引导(get.acme.sh，可用 IDLELEO_ACME_SH_BOOTSTRAP_URL 覆盖)并执行 issue/install-cert，成功后 AdoptManaged；TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair 通过；真实公网 CA 仍见 13；本轮独立复核更正：Go 确有 opt-in 的 acme.sh 下载引导（bootstrapLegacyACMESh），但非 Bash 式自动降级；引导脚本无完整性校验且继承父环境（SEC-03）。原“无自动下载回退”注记删除。 |
 | T04 | Bash 无 DNS-01/EAB 选项 | FULL_BETTER | - | - | 本轮通过（Go 增强；公网/宿主限制见 13） |
 | T05 | 域名与 A/AAAA 校验 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 本轮复测通过（本地单测；不宣称真实公网解析）：13 组 Validate 表驱动 + literal/顺序分类，A/AAAA 族风险与 rc 语义一致；相关 CLI net dns 接入 |
 | T06 | 公网 IP 选择/检测 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 本轮复测通过（本地单测；不调用外部公网 IP 服务）：LocalPublicIPs 类型/空结果 fail-closed、families/lookup 与 apply/rollback 测试通过 |
@@ -138,18 +139,18 @@
 | G05 | Xray 流量统计开关 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：stats enable/disable/repair-listen/reset 写入/移除 stats/api/policy 并强制 api.listen=127.0.0.1:10085，事务+回滚；TestStatsEnableRepairDisable 通过 |
 | G06 | stats API api.listen 自动修复 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：stats repair-listen 检测缺失 api.listen 并补 127.0.0.1:10085 后重载，CLI/菜单提供入口；TestStatsEnableDisableAndRepairCLI/TestStatsEnableRepairDisable 通过 |
 | G07 | 统计助手脚本与 CLI | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：stats enable/disable/repair-listen 写入/移除 api/stats/policy 并可实时查询 |
-| G08 | 基础信息/分享/二维码/Clash | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 本轮复测通过（虚拟容器）：终端 QR rc0 6511 bytes（真实 qrencode 4.1.1）；share 主入站与每用户 sid 正确；xHTTP Clash 明确 warning，其余模式正常 |
+| G08 | 基础信息/分享/二维码/Clash | PARTIAL | P2 | 已有实现（本轮复测） | 本轮复测通过（虚拟容器）：终端 QR rc0 6511 bytes（真实 qrencode 4.1.1）；share 主入站与每用户 sid 正确；xHTTP Clash 明确 warning，其余模式正常；本轮独立复核：仅单 inbound 分享与终端 QR；缺多传输/双栈链接清单与 Clash YAML 落盘（D-01/L06），故由 FULL_EQUIVALENT 下调为 PARTIAL。 |
 | G09 | 实时访问/错误日志 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：logs show --kind error/access 读取真实日志，legacy -xe 映射 follow |
 | G10 | 端口实时流量(iftop) | FULL_EQUIVALENT | P2 | bf740a2d7 | 已修复（bf740a2d7）：iftop CLI 与菜单入口；缺 iftop、端口/时长非法、超时、非 TTY/JSON 测试通过 |
 | G11 | 清理日志与 logrotate | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：logrotate enable/disable 写删配置与 dropin，真实 logrotate -d 通过；CI systemd 容器 logrotate.timer 启用且强制 rotate 成功（run 50645574809） |
 | G12 | 备份托管文件 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：备份范围扩为 etc/idleleo/{conf,cert,v1,info,alerts,acme,schedule,scripts}、usr/local/nginx、xray/idleleo 二进制、systemd 单元、root crontab、$HOME/.acme.sh 与白名单 usr/local/share/xray symlink；TestBackupScopeCoversHostAssetsAndRestoreHardens 通过 |
 | G13 | 恢复托管文件 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：restore 强制 --yes，权限下限加固、白名单 symlink 校验、旧清单文件清理纳入事务回滚；TestBackupScopeCoversHostAssetsAndRestoreHardens/TestVerifyRejectsDisallowedSymlink 通过 |
 | G14 | 完全卸载 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：真实 Rill 1.10.0 bundle（sha256 acc3c7a5…/commit 9dc3dabb7588）provenance；native rillml uninstall rc2；非 purge 保留 config/rillml；--purge 清理 RillML 路径；故障注入 prepared,aborted 保数据重试清空 |
-| G15 | 卸载 Xray/Nginx 细节 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：uninstall 默认保留配置并移除二进制/单元/metadata；--purge 同时移除配置 |
+| G15 | 卸载 Xray/Nginx 细节 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：uninstall 默认保留配置并移除二进制/单元/metadata；--purge 同时移除配置；本轮独立复核：源码存在受管卸载路径，但真实 service 卸载仍未演练，验证深度仅静态+本地受限实测 |
 | G16 | 遗留 XTLS 检测拒绝 | FULL_EQUIVALENT | P2 | 6b40e41d | 已修复（6b40e41d）：adopt/保留旧配置检测遗留 XTLS（xtlsSettings/security=xtls/非 vision 的 xtls flow）并拒绝，明确原因/影响未改动/下一步重装，保留 Reality vision；TestAdoptRuntimeRejectsLegacyXTLSWithActionableError 通过 |
 | W01 | 脚本自更新 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：channel configure、签名 manifest apply rc0 SHA/state 校验、健康失败回滚 rc1、篡改签名拒绝 rc1、无频道 rc3；真实签名通道行为一致；生产签名已由 RC run 50865502795 fail-closed 校验通过 |
 | W02 | 远端元数据信任 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 仿真环境单 Ed25519 临时密钥闭环（密钥不入库，已清理，SPKI SHA256 59221067b5c2c7305c48c98b1e76447c87034efc1b3f83ac005d87f60efa97bf）：sign_json 语义签名 manifest→update apply 0.2.1 applied（sha256 校验/健康检查/state 写入）→篡改 version 拒签且二进制不变→坏二进制 health 失败 rolled-back 还原 0.2.1→降级 0.2.0 refused-downgrade→status 一致；生产私钥长期托管为发布流程决策 |
-| W03 | 每日自动更新 cron | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：自动更新任务聚合 Go+Xray+Nginx，支持组件独立 manifest URL 与失败降级记录；旧 cron 默认接管、bridge 显式保留；schedule/componentupdate 回归通过 |
+| W03 | 每日自动更新 cron | PARTIAL | P1 | 41db2b30b | 已修复（41db2b30b）：自动更新任务聚合 Go+Xray+Nginx，支持组件独立 manifest URL 与失败降级记录；旧 cron 默认接管、bridge 显式保留；schedule/componentupdate 回归通过；本轮独立复核更正：Go 调度器确实会更新 Go/Xray/Nginx 组件（原“仅更新 Go 自身”注记已过时）；但缺少 Bash 式按组件持久化失败记录/重试提示层（L03），旧 cron 清理边界仍需实测。 |
 | W04 | Xray 更新与回滚 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：Ed25519 签名 manifest 验签、下载、sha256 校验、reinstall/update、健康失败回滚；生产锚拒绝外部签名；生产信任锚/签名通道本身仍见 W02 |
 | W05 | Xray 安装/版本收敛 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：metadata 记录 engineVersion/runtimeSha256，重装后 runtimeSha 一致且保留 config（preservedConfig） |
 | W06 | Nginx/中转更新 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：relay nginx 更新保留 relay-stream.conf 且 nginx -t 通过；CI 中转容器 systemd 重启后恢复（run 50645574829） |
