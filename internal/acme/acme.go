@@ -140,6 +140,14 @@ func Issue(ctx context.Context, cfg Config) (Result, error) {
 	if IsUserManaged(cfg.CertFile) && !cfg.Takeover {
 		return Result{}, fmt.Errorf("certificate %s is marked as user-managed; refusing to overwrite it (pass --takeover to adopt it)", cfg.CertFile)
 	}
+	if !cfg.Takeover {
+		// An existing pair without any ownership marker is indistinguishable
+		// from an operator-supplied custom certificate. Refuse to overwrite it
+		// until explicitly adopted (C13/T08).
+		if _, statErr := os.Stat(cfg.CertFile); statErr == nil && !HasManagedOwnership(cfg.CertFile) {
+			return Result{}, fmt.Errorf("certificate %s exists without an ownership marker; refusing to overwrite a custom pair (pass --takeover to adopt it)", cfg.CertFile)
+		}
+	}
 	if err := migrateLegacyAccount(cfg); err != nil {
 		return Result{}, err
 	}
@@ -767,6 +775,25 @@ func applyPairPermissions(certPath, keyPath, group string) error {
 // backups and survives installer re-runs.
 func IsUserManaged(certFile string) bool {
 	_, err := os.Stat(UserManagedMarker(certFile))
+	return err == nil
+}
+
+// AdoptManaged records native ownership after a successful legacy acme.sh
+// issuance so later native renewal can manage the pair (T03).
+func AdoptManaged(certFile, keyFile, group string) error {
+	if err := markManaged(certFile, keyFile, group); err != nil {
+		return err
+	}
+	return clearUserManaged(certFile)
+}
+
+// HasManagedOwnership reports whether the native marker shows this manager
+// issued the installed pair (mirrors Bash cert_has_manager_ownership).
+func HasManagedOwnership(certFile string) bool {
+	if certFile == "" {
+		return false
+	}
+	_, err := os.Stat(ManagedMarker(certFile))
 	return err == nil
 }
 

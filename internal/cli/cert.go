@@ -5,7 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"net"
+	"net/http"
 	"os"
+	"os/exec"
 	"os/user"
 	"path/filepath"
 	"strings"
@@ -17,6 +21,8 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
 // acmeIssueFn, acmeRenewFn and acmePreflightFn are variables so tests can
@@ -36,6 +42,8 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 	action, rest := args[0], args[1:]
 	switch action {
 	case "issue", "renew":
+	case "auto-update":
+		return xrayCertAutoUpdate(ctx, opts, cfg, rest)
 	case "clear":
 		return xrayCertClear(ctx, opts, cfg, rest)
 	case "status":
@@ -83,12 +91,38 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 	}
 	production := hasFlag(rest, "--production")
 	takeover := hasFlag(rest, "--takeover")
+	if domain != "" && webroot != "" && certFile != "" && keyFile != "" &&
+		(os.Getenv("IDLELEO_ACME_LEGACY") == "1" || hasFlag(rest, "--legacy-acme-sh")) {
+		return xrayCertWithLegacyACMESh(ctx, opts, cfg, action, domain, webroot, certFile, keyFile, takeover)
+	}
 	directory := explicitDirectory
 	if directory == "" {
 		if production {
 			directory = acme.ProductionDirectory
 		} else {
 			directory = acme.StagingDirectory
+		}
+	}
+	if action == "renew" {
+		// Legacy -cu / manual renewal knows the install's renewal parameters;
+		// fill omissions from the schedule config instead of failing usage.
+		if saved, loadErr := schedule.LoadConfig(cfg.root); loadErr == nil {
+			if domain == "" {
+				domain = saved.CertDomain
+			}
+			if webroot == "" {
+				webroot = saved.CertWebroot
+			}
+			if certFile == "" {
+				certFile = saved.CertFile
+			}
+			if keyFile == "" {
+				keyFile = saved.CertKeyFile
+			}
+			if explicitDirectory == "" && saved.ACMEDirectory != "" {
+				directory = saved.ACMEDirectory
+				explicitDirectory = saved.ACMEDirectory
+			}
 		}
 	}
 	switch challenge {
@@ -219,6 +253,21 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 		return 0
 	}
 
+	// Standalone HTTP-01: before Nginx exists on a fresh TLS install the webroot
+	// has no listener, so bind :80 temporarily and serve only the challenge tree.
+	if hasFlag(rest, "--standalone") && !(action == "renew" && hasFlag(rest, "--dry-run")) {
+		if cfg.root != "/" {
+			return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.cert.standaloneRealRoot")})
+		}
+		if err := os.MkdirAll(filepath.Join(webroot, ".well-known", "acme-challenge"), 0o755); err != nil {
+			return fail(opts, cfg, err)
+		}
+		shutdown, err := startStandaloneChallenge(webroot)
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		defer shutdown()
+	}
 	// Mirror the acme.sh flow the Bash installer used: validate against staging
 	// and only then consume production quota. An explicit --directory (including
 	// the Pebble test harness) opts out because the caller already chose the CA.
@@ -277,6 +326,240 @@ func certOption(args []string, flag, env string) string {
 		return value
 	}
 	return os.Getenv(env)
+}
+
+// xrayCertAutoUpdate replaces Bash -cau/acme_cron_update: ensure the native
+// cert-renew job exists with a valid domain and a <=30 day window, clean legacy
+// ssl_update.sh cron and report the resulting schedule (C14).
+func xrayCertAutoUpdate(ctx context.Context, opts Options, cfg config, args []string) int {
+	if rc, ok := checkFlags(opts, cfg, args, "xray cert auto-update"); ok && rc != 0 {
+		return rc
+	}
+	cfg.json = cfg.json || hasFlag(args, "--json")
+	saved, err := schedule.LoadConfig(cfg.root)
+	if err != nil {
+		return fail(opts, cfg, err)
+	}
+	domain := flagValue(args, "--domain")
+	if domain == "" {
+		domain = saved.CertDomain
+	}
+	if domain == "" {
+		if paths, pathErr := host.NewPaths(cfg.root); pathErr == nil {
+			if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.Install != nil {
+				for _, name := range meta.Install.ServerNames {
+					if strings.Contains(name, ".") && !strings.ContainsAny(name, " /\\") {
+						domain = name
+						break
+					}
+				}
+			}
+		}
+	}
+	if domain == "" {
+		return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.cert.domainRequired")})
+	}
+	webroot := saved.CertWebroot
+	if webroot == "" {
+		webroot = flagValue(args, "--webroot")
+	}
+	if webroot == "" {
+		webroot = "/var/www/html"
+	}
+	certFile := saved.CertFile
+	if certFile == "" {
+		certFile = flagValue(args, "--cert-out")
+	}
+	if certFile == "" {
+		certFile = xraycfg.DefaultCertFile
+	}
+	keyFile := saved.CertKeyFile
+	if keyFile == "" {
+		keyFile = flagValue(args, "--key-out")
+	}
+	if keyFile == "" {
+		keyFile = xraycfg.DefaultKeyFile
+	}
+	hasJob := false
+	for _, job := range saved.Jobs {
+		if job == "cert-renew" {
+			hasJob = true
+		}
+	}
+	needsInstall := !hasJob || saved.CertDomain != domain || saved.CertWebroot != webroot ||
+		saved.CertFile != certFile || saved.CertKeyFile != keyFile
+	if needsInstall {
+		rep, installErr := schedule.Install(ctx, schedule.InstallOptions{
+			Root: cfg.root, IntervalSeconds: saved.IntervalSeconds, GeodataURL: saved.GeodataURL,
+			CertDomain: domain, CertWebroot: webroot, CertFile: certFile, CertKeyFile: keyFile,
+			ACMEDirectory: saved.ACMEDirectory, ACMEEmail: saved.ACMEEmail, AlertWebhook: saved.AlertWebhook,
+		})
+		if installErr != nil {
+			return fail(opts, cfg, installErr)
+		}
+		if cfg.json {
+			return writeJSON(opts, map[string]any{
+				"configured": true, "installed": true, "domain": domain, "renewBefore": schedule.CertRenewWindow.String(),
+				"report": rep,
+			})
+		}
+		fmt.Fprintf(opts.Out, "cert auto-update: installed=true domain=%s renewBefore=%s\n", domain, schedule.CertRenewWindow)
+		return 0
+	}
+	status, statusErr := schedule.Status(ctx, cfg.root)
+	if statusErr != nil {
+		return fail(opts, cfg, statusErr)
+	}
+	if cfg.json {
+		return writeJSON(opts, map[string]any{
+			"configured": true, "installed": false, "domain": domain, "renewBefore": schedule.CertRenewWindow.String(),
+			"timer": status.Timer, "installedState": status.Installed,
+		})
+	}
+	fmt.Fprintf(opts.Out, "cert auto-update: installed=false domain=%s renewBefore=%s timer=%s\n",
+		domain, schedule.CertRenewWindow, status.Timer)
+	return 0
+}
+
+// xrayCertWithLegacyACMESh keeps the Bash acme.sh fallback available when the
+// operator sets IDLELEO_ACME_LEGACY=1 (or passes --legacy-acme-sh), matching
+// install.sh ssl_install's acme.sh path (ec-256, HTTP-01 webroot).
+func xrayCertWithLegacyACMESh(ctx context.Context, opts Options, cfg config, action, domain, webroot, certFile, keyFile string, takeover bool) int {
+	if !takeover {
+		if acme.IsUserManaged(certFile) {
+			return fail(opts, cfg, fmt.Errorf("certificate %s is marked as user-managed; refusing to overwrite it (pass --takeover to adopt it)", certFile))
+		}
+		if _, err := os.Stat(certFile); err == nil && !acme.HasManagedOwnership(certFile) {
+			return fail(opts, cfg, fmt.Errorf("certificate %s exists without an ownership marker; refusing to overwrite a custom pair (pass --takeover to adopt it)", certFile))
+		}
+	}
+	home := "/root/" + ".acme.sh"
+	if cfg.root != "/" {
+		home = filepath.Join(cfg.root, "root", ".acme.sh")
+	}
+	script := filepath.Join(home, "acme.sh")
+	if st, err := os.Stat(script); err != nil || !st.Mode().IsRegular() {
+		if bootErr := bootstrapLegacyACMESh(ctx, cfg, home); bootErr != nil {
+			return fail(opts, cfg, fmt.Errorf("legacy acme.sh fallback requested but %s is missing: %w", script, bootErr))
+		}
+	}
+	if st, err := os.Stat(script); err != nil || !st.Mode().IsRegular() {
+		return fail(opts, cfg, fmt.Errorf("legacy acme.sh fallback requested but %s is missing", script))
+	}
+	issueArgs := []string{script, "--home", home, "--issue", "-d", domain, "-w", webroot, "--keylength", "ec-256"}
+	if takeover {
+		issueArgs = append(issueArgs, "--force")
+	}
+	if out, err := runLegacyScript(ctx, issueArgs); err != nil {
+		return fail(opts, cfg, fmt.Errorf("acme.sh issue failed: %w: %s", err, lastOutputLine(out)))
+	}
+	installArgs := []string{script, "--home", home, "--install-cert", "-d", domain, "--ecc",
+		"--key-file", keyFile, "--fullchain-file", certFile}
+	if out, err := runLegacyScript(ctx, installArgs); err != nil {
+		return fail(opts, cfg, fmt.Errorf("acme.sh install-cert failed: %w: %s", err, lastOutputLine(out)))
+	}
+	if err := acme.AdoptManaged(certFile, keyFile, ""); err != nil {
+		return fail(opts, cfg, fmt.Errorf("record ownership for acme.sh certificate: %w", err))
+	}
+	report := map[string]any{"action": action, "domain": domain, "certificateFile": certFile, "keyFile": keyFile, "backend": "acme.sh"}
+	if cfg.json {
+		return writeJSON(opts, report)
+	}
+	fmt.Fprintf(opts.Out, "certificate %s issued via legacy acme.sh for %s\n", certFile, domain)
+	return 0
+}
+
+// bootstrapLegacyACMESh mirrors Bash install_acme_sh: download the official
+// bootstrap script and run it with an email argument under the target root's
+// HOME so acme.sh lands in the sandbox root's .acme.sh home. The URL can be overridden for
+// mirrors/tests, but the default is the same public entrypoint Bash uses.
+func bootstrapLegacyACMESh(ctx context.Context, cfg config, home string) error {
+	url := os.Getenv("IDLELEO_ACME_SH_BOOTSTRAP_URL")
+	if url == "" {
+		url = "https://get.acme.sh"
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return fmt.Errorf("build acme.sh bootstrap request: %w", err)
+	}
+	client := &http.Client{Timeout: 60 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("download acme.sh bootstrap: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("download acme.sh bootstrap: HTTP %d", resp.StatusCode)
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 5<<20))
+	if err != nil {
+		return fmt.Errorf("read acme.sh bootstrap: %w", err)
+	}
+	if len(body) == 0 {
+		return errors.New("download acme.sh bootstrap: empty response")
+	}
+	if err := os.MkdirAll(filepath.Dir(home), 0o755); err != nil {
+		return fmt.Errorf("create acme.sh home parent: %w", err)
+	}
+	bootstrap := filepath.Join(filepath.Dir(home), "acme-bootstrap.sh")
+	if err := os.WriteFile(bootstrap, body, 0o700); err != nil {
+		return fmt.Errorf("write acme.sh bootstrap: %w", err)
+	}
+	defer os.Remove(bootstrap)
+	homeDir := "/root"
+	if cfg.root != "/" {
+		homeDir = filepath.Join(cfg.root, "root")
+	}
+	cmd := exec.CommandContext(ctx, "bash", bootstrap, "email=")
+	cmd.Env = append(os.Environ(), "HOME="+homeDir)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("run acme.sh bootstrap: %w: %s", err, lastOutputLine(string(out)))
+	}
+	return nil
+}
+
+func runLegacyScript(ctx context.Context, args []string) (string, error) {
+	cmd := exec.CommandContext(ctx, "bash", args...)
+	out, err := cmd.CombinedOutput()
+	return string(out), err
+}
+
+func lastOutputLine(out string) string {
+	lines := strings.Split(strings.TrimSpace(out), "\n")
+	if len(lines) == 0 {
+		return ""
+	}
+	return lines[len(lines)-1]
+}
+
+// startStandaloneChallenge serves only /.well-known/acme-challenge/ on :80 for
+// the duration of a standalone HTTP-01 issuance.
+func startStandaloneChallenge(webroot string) (func(), error) {
+	ln, err := net.Listen("tcp", ":80")
+	if err != nil {
+		return nil, fmt.Errorf("standalone ACME challenge cannot bind :80: %w", err)
+	}
+	challengeDir := filepath.Join(webroot, ".well-known", "acme-challenge")
+	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		const prefix = "/.well-known/acme-challenge/"
+		if !strings.HasPrefix(r.URL.Path, prefix) {
+			http.NotFound(w, r)
+			return
+		}
+		token := strings.TrimPrefix(r.URL.Path, prefix)
+		if token == "" || strings.ContainsAny(token, `/\`) || strings.Contains(token, "..") {
+			http.NotFound(w, r)
+			return
+		}
+		http.ServeFile(w, r, filepath.Join(challengeDir, token))
+	})
+	srv := &http.Server{Handler: handler, ReadHeaderTimeout: 10 * time.Second}
+	go func() { _ = srv.Serve(ln) }()
+	return func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(ctx)
+	}, nil
 }
 
 type certRenewalStatus struct {

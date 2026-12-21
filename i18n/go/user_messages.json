@@ -8358,6 +8358,120 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/acme/acme.go",
+      "literal": "certificate %s exists without an ownership marker; refusing to overwrite a custom pair (pass --takeover to adopt it)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "acme.sh install-cert failed: %w: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "acme.sh issue failed: %w: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "build acme.sh bootstrap request: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "cert auto-update: installed=false domain=%s renewBefore=%s timer=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "cert auto-update: installed=true domain=%s renewBefore=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "certificate %s exists without an ownership marker; refusing to overwrite a custom pair (pass --takeover to adopt it)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "certificate %s is marked as user-managed; refusing to overwrite it (pass --takeover to adopt it)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "certificate %s issued via legacy acme.sh for %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "create acme.sh home parent: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "download acme.sh bootstrap: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "download acme.sh bootstrap: HTTP %d",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "legacy acme.sh fallback requested but %s is missing",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "legacy acme.sh fallback requested but %s is missing: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "read acme.sh bootstrap: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "record ownership for acme.sh certificate: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "run acme.sh bootstrap: %w: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "standalone ACME challenge cannot bind :80: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "write acme.sh bootstrap: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/componentupdate/channel.go",
       "literal": "component must be xray or nginx",
       "kind": "internal-error",
@@ -8378,6 +8492,12 @@
     {
       "path": "internal/componentupdate/channel.go",
       "literal": "component update manifest URL for %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/deploy.go",
+      "literal": "mark kept certificate %s as user-managed: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
