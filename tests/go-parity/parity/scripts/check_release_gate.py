@@ -56,6 +56,11 @@ def main():
    raise ValueError('checked-out Go source commit != CI event SHA')
   with tempfile.TemporaryDirectory(prefix='idleleo-release-') as tmp:
    tmp=Path(tmp)
+   # Rootless read-only assertions drop privileges to uid 65534 and must be
+   # able to traverse the fixture work root; keep the fixture temp root
+   # traversable (0755) while individual fixtures still enforce their own
+   # readable/writable permissions for the paths under test.
+   tmp.chmod(0o755)
    # Go adapter is built in L0 by run_parity.py, never supplied as an opaque binary.
    l0=subprocess.run([sys.executable,str(ROOT/'scripts/run_parity.py'),'--bash-repo',str(a.bash_repo),
       '--require-live','--native-go-dir',str(a.native_go_dir),

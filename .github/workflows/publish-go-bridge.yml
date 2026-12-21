@@ -67,6 +67,23 @@ jobs:
             fi
           done
 
+      - name: Install real gate dependencies (pinned Xray, nginx stream, qrencode, fail2ban)
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx libnginx-mod-stream qrencode fail2ban unzip
+          # F01 binds the origin to port 80; stop the distro default site.
+          sudo systemctl stop nginx || true
+          sudo systemctl disable nginx || true
+          sudo mkdir -p /opt/xray
+          curl -fsSL --retry 3 -o /tmp/xray-release-gate.zip \
+            "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip"
+          rm -rf /tmp/xray-release-gate-dir && mkdir -p /tmp/xray-release-gate-dir
+          unzip -q -o /tmp/xray-release-gate.zip xray -d /tmp/xray-release-gate-dir
+          echo "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /tmp/xray-release-gate-dir/xray" | sha256sum -c -
+          sudo install -m 0755 /tmp/xray-release-gate-dir/xray /opt/xray/xray
+          rm -rf /tmp/xray-release-gate.zip /tmp/xray-release-gate-dir
+
       - name: Phase 04 release gate (blocks while any feature is PENDING)
         working-directory: current
         env:
@@ -97,6 +114,7 @@ jobs:
             "GIT_CONFIG_VALUE_0=*" \
             "GITHUB_ACTIONS=$GITHUB_ACTIONS" \
             "GITHUB_SHA=$GITHUB_SHA" \
+            "IDLELEO_XRAY_BIN=/opt/xray/xray" \
             python3 tests/go-parity/parity/scripts/check_release_gate.py \
               --bash-repo ../legacy \
               --native-go-dir . \
