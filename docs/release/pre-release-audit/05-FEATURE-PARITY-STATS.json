@@ -5,13 +5,15 @@
   "byResult": {
     "FULL_BETTER": 13,
     "FULL_EQUIVALENT": 162,
-    "PARTIAL": 7,
+    "INTENTIONAL_DIFFERENCE": 2,
+    "PARTIAL": 5,
     "UNVERIFIED": 1
   },
   "byResultBash": {
     "FULL_BETTER": 1,
     "FULL_EQUIVALENT": 162,
-    "PARTIAL": 7,
+    "INTENTIONAL_DIFFERENCE": 2,
+    "PARTIAL": 5,
     "UNVERIFIED": 1
   },
   "bySeverity": {
@@ -23,7 +25,7 @@
   "bashImplemented": 171,
   "goParityAchieved": 163,
   "verifiedRows": 175,
-  "fixed": 158,
+  "fixed": 160,
   "partialFixed": 0,
   "retested": 182,
   "p1Open": 0,
@@ -33,7 +35,7 @@
   "p1OpenUnverified": 0,
   "p0Open": 0,
   "p2Open": 0,
-  "p3Open": 2,
+  "p3Open": 0,
   "goImplementationCoveragePct": 100.0,
   "behaviorVerifiedCoveragePct": 95.6,
   "bashEquivalenceOrBetterPct": 95.3,

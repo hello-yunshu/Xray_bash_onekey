@@ -1,8 +1,8 @@
 # 05 — 功能等价矩阵（Feature Parity Matrix）
 
 > 由 `04-FEATURE-PARITY-MATRIX.csv` 生成；统计见 `05-FEATURE-PARITY-STATS.json`（`recompute_stats.py` 校验 MATCHES）。
-> 总计 183 行：FULL_BETTER 13 / FULL_EQUIVALENT 162 / PARTIAL 7 / MISSING 0 / UNVERIFIED 1。
-> 2026-12-22 独立复核更新：T03/W03/N02/G08 下调为 PARTIAL，I09 改为 UNVERIFIED；G15 补充验证深度注记。详见 `16-INDEPENDENT-REAUDIT-20261222.md`。
+> 总计 183 行：FULL_BETTER 13 / FULL_EQUIVALENT 162 / PARTIAL 5 / MISSING 0 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2。
+> 2026-12-22 独立复核更新：T03/W03/N02/G08 下调为 PARTIAL，I09 改为 UNVERIFIED，G15 补充验证深度注记；同日后用户确认 R11/N11 维持“不做”，二者结果统一记为 `INTENTIONAL_DIFFERENCE`（用户批准的设计差异/已决事项）。详见 `16-INDEPENDENT-REAUDIT-20261222.md`。
 
 | 编号 | 功能名称 | 结果 | 严重级别 | 修复提交 | 复测结果 |
 |---|---|---|---|---|---|
@@ -98,7 +98,7 @@
 | N08 | decoy 伪装站搭建 | FULL_EQUIVALENT | P2 | 0b00c63ee | 已修复（PR #229 / 0b00c63ee）：真实 nginx 下生成 03-decoy.conf、decoy.crt/key 与 index.html，https://decoy.test:9444 返回 decoy 页面；切回 isolate/reject 后片段删除、端口释放，再启用成功 |
 | N09 | SNI Guard 端口冲突检查 | FULL_EQUIVALENT | P2 | 已有实现（本轮复测） | 实测通过：config edit 使用保留端口 9403 被拒绝且 metadata 不变 |
 | N10 | 重置 SNI Guard 策略 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
-| N11 | SNI Guard 默认值回填 | PARTIAL | P3 | - | 维持不做（按任务授权保留，待用户最终拍板确认）：SNI Guard 默认值仅在 Bash 每次可变启动时回填；Go 新装/沿用旧配置不写默认回填，guard show/set 与真实 nginx 三策略切换已验证。不影响功能依据：无用户可见功能缺失，迁移/升级时按当前配置显式选择策略即可；不写入隐藏默认值更安全，保持当前默认（详见 15 §2 与 13 §3） |
+| N11 | SNI Guard 默认值回填 | INTENTIONAL_DIFFERENCE | P3 | 用户批准（2026-12-22） | 已决（2026-12-22 用户确认 R11/N11 拍板）：按既有推荐维持“不做”，接受 Go 现状为已批准的设计差异（INTENTIONAL_DIFFERENCE）。SNI Guard 默认值仅在 Bash 每次可变启动时回填；Go 新装/沿用旧配置不写默认回填，按当前配置显式设置策略，guard show/set 与真实 nginx 三策略切换已验证。不影响功能依据：无用户可见功能缺失，迁移/升级时显式选择策略即可；不写入隐藏默认值更安全。详见 13 §6、15 §2、16 §0/§4。 |
 | N12 | Nginx upstream 文件管理 | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：.realityServers 列表/写入/删除与路径穿越拒绝；虚拟容器真实 nginx add/list/remove 后 nginx -t rc0；失败回滚单测通过 |
 | N13 | Nginx serverNames 文件管理 | FULL_EQUIVALENT | P2 | d3fec918f | 已修复（PR #226 / d3fec918f）：add-server-name 写入 .serverNames、remove 完整文件名删除；虚拟容器真实 nginx 配置校验/恢复通过；边界：remove 需完整文件名（fail-closed） |
 | T01 | 已有自定义证书保留/删除 | FULL_EQUIVALENT | P1 | 41db2b30b | 已修复（41db2b30b）：安装保留已有自定义证书并自动写 .user-managed；Issue/Renew 拒绝覆盖；TestMarkKeptCertificateCreatesUserManagedMarker/TestIssueRefusesUnmarkedExistingAndUserManaged 通过 |
@@ -171,11 +171,11 @@
 | R04 | 辅助脚本安装 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | R05 | Rill 脚本集 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | R06 | 发布/CI 辅助脚本 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
-| R07 | Go 打包/发布引导 | PARTIAL | P2 | 用户决策（仅 RC 预发布） | RC 预发布全链路实测成功（run 50865502795，sourceCommit 82ecb1ac7）：F01–F28 全 PASS；生产 Ed25519 签名与内嵌公钥校验 PASS；SHA256SUMS 4/4 OK；发布 go-v0.3.0-rc.1 预发布 Release（prerelease=true）；API 仓库稳定 bridge 清单未覆盖、无 Go 正式 tag/Release、Bash v3.3.7 默认入口未改。正式版 stable 仍 NO-GO，待用户拍板 |
+| R07 | Go 打包/发布引导 | PARTIAL | P2 | 用户决策（仅 RC 预发布） | RC 预发布全链路实测成功（run 50865502795，sourceCommit 82ecb1ac7）：F01–F28 全 PASS；生产 Ed25519 签名与内嵌公钥校验 PASS；SHA256SUMS 4/4 OK；发布 go-v0.3.0-rc.1 预发布 Release（prerelease=true）；API 仓库稳定 bridge 清单未覆盖、无 Go 正式 tag/Release、Bash v3.3.7 默认入口未改。正式版 stable 仍 NO-GO；正式版审批须另行进行（2026-12-22 用户确认 R11/N11 维持不做，不改变 stable 裁决） |
 | R08 | 配置模板 | FULL_EQUIVALENT | - | - | 本轮通过（与基线一致） |
 | R09 | 多语言资源 | FULL_EQUIVALENT | - | - | i18n 自动审计：1582 条×6 语言，0 缺失/0 空/0 真占位符错误；216 PTY 0 溢出/0 替换符 |
 | R10 | 仓库契约产物 | FULL_EQUIVALENT | P1 | 5889e603 | main@5889e603 已并入 #200/#202：RILL_CANONICAL_PIN.json schemaVersion 2 bundleSha256 c1122311…a9（实测 assets/rill-xray-agent-xray-bundle.tar.gz 匹配）、canonicalCommit e848ed00…、canonicalDigest cef02ddd…、nativeHelpers 三 triple sha256；PROVENANCE rillMl 1.10.0 reviewedCommit 9dc3dabb…、xray reviewedCommit 1b9ea57c…、hostContractDigest 01fa937c…；python3 scripts/verify_rill_host_contract.py PASS；真实 1.10.0 bundle 已在 systemd 容器安装验证，R10 关闭 |
-| R11 | 环境变量行为开关 | PARTIAL | P3 | - | 维持不做（按任务授权保留，待用户最终拍板确认）：Bash 外壳环境变量（DESTDIR/_TEST_MODE/缓存目录等）为 Bash 实现细节；Go 以 --root/--container/--json/--lang 与显式环境变量替代。不影响功能依据：核心配置/安装/更新/卸载均不依赖这些变量，自动化脚本迁移时改写为参数即可，Go 自有沙箱/隔离根模型更明确（详见 15 §2 与 13 §3） |
+| R11 | 环境变量行为开关 | INTENTIONAL_DIFFERENCE | P3 | 用户批准（2026-12-22） | 已决（2026-12-22 用户确认 R11/N11 拍板）：按既有推荐维持“不做”，接受 Go 现有参数/沙箱模型为已批准的设计差异（INTENTIONAL_DIFFERENCE）。Bash 外壳环境变量（DESTDIR/_TEST_MODE/缓存目录等）为 Bash 实现细节；Go 以 --root/--container/--json/--lang 与显式环境变量替代。不影响功能依据：核心配置/安装/更新/卸载不依赖这些变量，旧自动化脚本改写为参数即可，Go 沙箱/隔离根模型更明确。详见 13 §6、15 §2、16 §0/§4。 |
 | R12 | 持久化文件与字段 | FULL_EQUIVALENT | P2 | fe15312c2 | 已修复（PR #237 / fe15312c2）：legacy bridge 映射 idc/reality_clients/sni_guard（off/on+policy/decoy domain），metadata/identity mode600、sniGuard decoy/decoy.example.invalid、无 secret；R12_OK 容器审计 + 单测通过；真实 Bash 存量主机限制见 13 |
 | GO01 | DNS-01 exec 钩子（--dns-hook/--dns-provider exec） | FULL_BETTER | P3 | fe15312c2 | 已修复（PR #237 / fe15312c2，仿真环境）：ACME exec hook 增加 60s 超时与 WaitDelay=1s，覆盖 present/cleanup/超时/失败后清理/诊断透传；单测 PASS，Pebble DNS-01 exec 签发与强制续期 rc0 |
 | GO02 | DNS-01 RFC2136 动态更新（TSIG/zone/resolver） | FULL_BETTER | P3 | 674bbbc0c | 已修复（PR #235 / 674bbbc0c，仿真环境）：真实 BIND9 9.18.39 + dnsmasq 2.91 + 本地 Pebble PASS=16 FAIL=0；TSIG hmac-sha256 规范化、自动 zone/TSIG、错误 secret/无 TSIG REFUSED/不支持算法/不可达 resolver 拒绝、显式 zone、dnsmasq SOA REFUSED/NOTIMP 限制、不泄露 secret |

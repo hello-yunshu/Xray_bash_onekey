@@ -81,8 +81,8 @@
 | `round-20261221-checksums-verify.txt` | 证据完整性校验 | Linux 容器临时副本 | `sha256sum -c CHECKSUMS.sha256` rc0，全部证据文件 OK；写入后重新生成并再次校验；无宿主绝对路径。 |
 | `round-20261221-netcfg-t05-t06.txt` | 本地单测 | 本地隔离根（真实公网 DNS/IP 豁免） | `go test -count=1 -v ./internal/netcfg` rc0：Validate 13 组表驱动 + Classify literal/顺序 + LocalPublicIPs 类型/空结果 + lookup/family/policy/apply/rollback；不宣称真实公网解析。 |
 
-> 本轮矩阵统计（`recompute_stats.py`）：total 183；FULL_EQUIVALENT 167 / FULL_BETTER 13 / PARTIAL 3（R07 RC 预发布已实测成功但 stable 边界按用户决策未执行；N11/R11 维持不做待用户拍板）/ MISSING 0 / UNVERIFIED 0；p0Open 0、p1Open 0、p2Open 0、p3Open 2；`MATCHES`。
-> 未关闭项：用户对正式版（stable 当前 NO-GO）与 N11/R11 是否维持不做拍板。（#226/#228/#229/#230/#231/#232/#233/#234/#235/#236/#237/#238/#239/#240 均已正常 squash 合入 main；RC 预发布 `go-v0.3.0-rc.1` 已通过真实 run 50865502795 发布。）
+> 本轮矩阵统计（历史记录，2026-12-21 轮；已被 2026-12-22 复核更新）：当时 total 183；FULL_EQUIVALENT 167 / FULL_BETTER 13 / PARTIAL 3（含 R07）/ UNVERIFIED 0；p3Open 2。**2026-12-22 最终**：FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 5 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2（R11/N11 经用户确认维持“不做”，作为已批准设计差异关闭），p3Open 0，`MATCHES 05-FEATURE-PARITY-STATS.json`；详见 `../16-INDEPENDENT-REAUDIT-20261222.md`。
+> 未关闭项：正式版（stable 当前 NO-GO，仍为正式版阻断）是否另行审批；R11/N11 已于 2026-12-22 经用户确认维持不做并关闭（`INTENTIONAL_DIFFERENCE`）。（#226/#228/#229/#230/#231/#232/#233/#234/#235/#236/#237/#238/#239/#240 均已正常 squash 合入 main；RC 预发布 `go-v0.3.0-rc.1` 已通过真实 run 50865502795 发布。）
 
 ## 2026-12-21 RC 预发布与最终收尾证据
 

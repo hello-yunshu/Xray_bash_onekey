@@ -3,7 +3,8 @@
 - 复核对象：`hello-yunshu/Xray_bash_onekey`
 - 基线：`main = a9e8564672281daeae9c7b4467f25023c836e59c`；Go RC 标签 `go-v0.3.0-rc.1 = 82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7`；Bash 稳定标签 `v3.3.7 = 380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`
 - 本地工作分支：`audit/pre-release-20261222`（未改 main、未合并 PR、未打 tag、未发 Release、未推远端）
-- 修复提交：`cc7b9813ed6ed5da5c687c0af4e01d2bc820d245`（代码/README/CHANGELOG/本轮原始证据）；本报告与文档更新见其后一个 docs 提交
+- 修复提交：`cc7b9813ed6ed5da5c687c0af4e01d2bc820d245`（代码/README/CHANGELOG/本轮原始证据）；本报告与文档更新见后续 docs 提交（含 2026-12-22 R11/N11 最终确认记录）
+- 用户决策：**2026-12-22 用户明确回复“按照你推荐的来就行”，确认 R11（环境变量行为开关）与 N11（SNI Guard 默认值回填）均维持“不做”，接受 Go 现有设计（参数/沙箱模型替代 Bash 外壳环境变量；不写 SNI Guard 隐藏默认值、按当前配置显式设置策略）；矩阵结果统一记为 `INTENTIONAL_DIFFERENCE`（用户批准的设计差异/已决事项）。**
 - 原则：**不沿用上一轮“26/28 验收全绿、0 残余 P1/P2”的结论**；逐项重查源码、发布制品和本地可运行路径，无法真实运行的项明确标 UNVERIFIED。
 - 环境：Linux 2 vCPU / 4 GB，Go 1.27.4，离线 vendor；无 root、Docker、systemd、nginx、xray、qrencode；GitHub 匿名 API 配额受限，发布页/资产用匿名 HTTP 实测。
 - 原始独立报告与证据：`docs/release/pre-release-audit/evidence/round-20261222/`
@@ -16,7 +17,7 @@
 
 1. 其全绿门禁证据绑定的是旧提交 `82ecb1ac7` / 旧二进制，不是本轮修复后的 `cc7b9813e`；本轮未获授权也不能运行 GitHub Actions 特权容器门禁。
 2. 独立安全审计确认 1 项 P1：**Nginx 组件发布清单无 Ed25519 验签**（SEC-01），与自更新签名通道不一致，阻断正式版且应作为下一 RC 前必改项。
-3. 矩阵口径被复核修正：不再宣称 `FULL_EQUIVALENT 167 / 168 of 171`，改为 **FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 7 / UNVERIFIED 1**，Bash 等价或更优 163/171（95.3%），全矩阵行为已验证 175/183（95.6%）。
+3. 矩阵口径被复核修正：不再宣称 `FULL_EQUIVALENT 167 / 168 of 171`，改为 **FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 5 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2**（R11/N11 经 2026-12-22 用户批准为设计差异），Bash 等价或更优 163/171（95.3%），全矩阵行为已验证 175/183（95.6%），p3Open 0（R11/N11 已决关闭）。
 4. 另有 P2 级可靠性/迁移/一致性残余，以及“测试夹具过松、历史证据不绑定当前 HEAD、2 条安全差异缺批准记录”等流程阻断。
 
 ## 1. 独立复核方法
@@ -147,22 +148,25 @@
 
 **保持不阻塞但需如实保留的项**
 
-- 真实 systemd/Docker/公网 ACME/公网数据面/物理 arm64/真实 VPS/真实 Bash 存量迁移未测；R11/N11 维持“不做”待用户拍板；Nginx 真实卸载未演练（G15 仅静态+受限本地）；P3 加固项见各报告。
+- 真实 systemd/Docker/公网 ACME/公网数据面/物理 arm64/真实 VPS/真实 Bash 存量迁移未测；R11/N11 已于 2026-12-22 经用户确认维持“不做”，作为已批准设计差异记为 `INTENTIONAL_DIFFERENCE`，不再待决；Nginx 真实卸载未演练（G15 仅静态+受限本地）；P3 加固项见各报告。
 
 ## 5. 矩阵与统计更新（2026-12-22）
 
-| 指标 | 旧值（2026-12-21） | 本轮修正 |
-|---|---|---|
-| total | 183 | 183 |
-| FULL_EQUIVALENT | 167 | **162** |
-| FULL_BETTER | 13 | 13 |
-| PARTIAL | 3 | **7** |
-| UNVERIFIED | 0 | **1** |
-| goParityAchieved / 171 | 168 | **163** |
-| behaviorVerified / 183 | 180 (98.4%) | **175 (95.6%)** |
-| bashEquivalenceOrBetterPct | 98.2% | **95.3%** |
+| 指标 | 旧值（2026-12-21） | 复核初值（同日） | R11/N11 已决后最终值（2026-12-22） |
+|---|---:|---:|---:|
+| total | 183 | 183 | 183 |
+| FULL_EQUIVALENT | 167 | 162 | **162** |
+| FULL_BETTER | 13 | 13 | 13 |
+| PARTIAL | 3 | 7 | **5** |
+| UNVERIFIED | 0 | 1 | **1** |
+| INTENTIONAL_DIFFERENCE | 0 | 0 | **2**（R11、N11） |
+| goParityAchieved / 171 | 168 | 163 | **163（95.3%）** |
+| behaviorVerified / 183 | 180 (98.4%) | 175 (95.6%) | **175（95.6%）** |
+| bashEquivalenceOrBetterPct | 98.2% | 95.3% | **95.3%** |
+| p3Open | 2 | 2 | **0** |
+| fixed（修复提交非空计数） | 158 | 158 | **160**（含用户批准关闭 R11/N11） |
 
-下调/改判：`T03 → PARTIAL`、`W03 → PARTIAL`、`N02 → PARTIAL`、`G08 → PARTIAL`、`I09 → UNVERIFIED`；`G15` 维持但补验证深度注记。`05-FEATURE-PARITY-STATS.json` 已由 `recompute_stats.py` 重算并校验 MATCHES；`04-FEATURE-PARITY-MATRIX.{csv,json}` 与 `05-FEATURE-PARITY-MATRIX.md` 已同步。
+下调/改判：`T03 → PARTIAL`、`W03 → PARTIAL`、`N02 → PARTIAL`、`G08 → PARTIAL`、`I09 → UNVERIFIED`；`G15` 维持但补验证深度注记。用户批准后：`R11/N11` 由 `PARTIAL` 改为 `INTENTIONAL_DIFFERENCE`，`修复提交` 记为 `用户批准（2026-12-22）`，因此 PARTIAL 7→5、INTENTIONAL_DIFFERENCE 0→2、p3Open 2→0、fixed 158→160；因 INTENTIONAL_DIFFERENCE 不计入“等价或更优/行为已验证”，goParityAchieved 163 与 verifiedRows 175 保持不变（保守口径）。`05-FEATURE-PARITY-STATS.json` 已由 `recompute_stats.py` 重算并校验 `MATCHES`；`04-FEATURE-PARITY-MATRIX.{csv,json}` 与 `05-FEATURE-PARITY-MATRIX.md` 已同步。
 
 ## 6. 修复后验证命令与结果
 
@@ -208,7 +212,7 @@ $ 启动性能（修复后二进制，n=20）
 12. **是否可以发布 RC？** 可以继续把已签名 `go-v0.3.0-rc.1` 当作 **Pre-release 测试候选**；但不能把它提升或据此宣布下一 RC 就绪——修复后的 `cc7b9813e` 未重跑真实 root 门禁，且 SEC-01 等未关闭；本轮未发布任何新 tag/Release。
 13. **是否可以正式发布？** **不可以（NO-GO）**：P1 SEC-01、GO-B-04/05 信任根/故障钩子、历史门禁不绑定当前 HEAD、夹具与批准记录问题、迁移缺口未关闭。
 14. **是否可以替换默认 Bash 安装入口？** **不可以**；继续默认 Bash `v3.3.7`，Go 仅 GitHub Pre-release 试用手动入口。
-15. **剩余必须人工处理的最小事项？** ①修 SEC-01/I-01 并接入 Nginx/recover 签名链；②隔离或移除故障注入与公钥覆盖环境变量（GO-B-04/05）；③在当前候选提交上重跑真实 root 特权门禁并绑定 commit/binary/Bash SHA；④修 F02/F20 夹具并补齐/撤回 2 条安全差异批准记录；⑤处置 M-02/M-04/M-05 迁移缺口及 D-01/GO-B-01/02 等高优 P2；⑥人工决定 R11/N11 是否维持不做，以及正式版是否批准。
+15. **剩余必须人工处理的最小事项？** ①修 SEC-01/I-01 并接入 Nginx/recover 签名链；②隔离或移除故障注入与公钥覆盖环境变量（GO-B-04/05）；③在当前候选提交上重跑真实 root 特权门禁并绑定 commit/binary/Bash SHA；④修 F02/F20 夹具并补齐/撤回 2 条安全差异批准记录；⑤处置 M-02/M-04/M-05 迁移缺口及 D-01/GO-B-01/02 等高优 P2；⑥正式版是否批准仍需另行审批（**R11/N11 已于 2026-12-22 经用户确认维持不做并记为 `INTENTIONAL_DIFFERENCE`，已决关闭，不再属于待决事项**）。
 
 ## 8. 未验证与证据边界
 
