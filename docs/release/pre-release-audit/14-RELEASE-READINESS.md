@@ -7,7 +7,7 @@
 - P2/P3 去向见 `15-P2-P3-FINAL-DISPOSITIONS.md`：P2 已关闭 51、需条件 11（真实公网类已由用户豁免，不阻塞 RC）、不做 20（含用户确认的 G14/W01）、R07 发布面按用户决策执行；P3 已关闭 4、需条件 3、不做 2。
 - 证据结论：R10 已关闭；W08/W09/W13/W14/W16 用真实 Rill 1.10.0 资产在虚拟 systemd 环境验证；W02 单密钥仿真闭环（密钥指纹 `59221067…97bf`，已清理）；T02 Pebble 仿真转 PARTIAL 并随公网测试豁免；真实 nginx/geodata 在虚拟容器内验证并如实标注限制；`go test -race -count=1 ./...` 在 Docker 容器通过（无 DATA RACE）。
 - 生产签名：`internal/release/signature.go` 内嵌公钥 SPKI SHA256 `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`，GitHub secrets 已存在 `IDLELEO_RELEASE_ED25519_KEY` / `IDLELEO_VERSIONS_ED25519_KEY`；长期托管方式用户确认不再作为阻塞。
-- **发布裁决**：**Go 正式版仍不发布（NO-GO for stable，未宣布 GO）**；用户明确授权**可发 RC 预发布版**（不打 Go 正式 tag、不创建 Go 正式 Release、不把 Go 设为默认入口，Bash v3.3.7 保持默认）。RC 仅作为预发布评估通道，正式 GO 仍需完成/确认：真实公网与真实宿主类豁免项的接受记录、生产签名 secrets 与内嵌公钥匹配性由首次 RC 签名流水线 fail-closed 校验、RC 反馈修复闭环。
+- **发布裁决**：**Go 正式版仍不发布（NO-GO for stable，未宣布 GO）**；用户明确授权**可发 RC 预发布版**（以 `go-v<version>` 预发布 Release，带 `--prerelease`、`channel=rc`，不覆盖 API 仓库稳定桥接清单、不把 Go 设为默认入口，Bash v3.3.7 保持默认）。RC 仅作为预发布评估通道，正式 GO 仍需完成/确认：真实公网与真实宿主类豁免项的接受记录、生产签名 secrets 与内嵌公钥匹配性由首次 RC 签名流水线 fail-closed 校验、RC 反馈修复闭环。
 
 > 裁决对象：本地审计/修复分支 `audit/pre-release-20261220`，基于快照 `56bb9c74`（main `4b69b607`）+ 本轮代码/测试修复提交 `41db2b30bc4d2f2f0adbb563d27540e0bcf18594`（`41db2b30b`）。未改 main、未合并 PR、未发 Release、未推正式 tag、未用生产签名私钥、未改真实生产服务器。
 > 测试稳定性提交：`be628ecbd4e4018abefc20975df0982805bd90d6`（仅 `internal/legacybridge/bridge_test.go`，不改变非测试 Go 源码与二进制）。
