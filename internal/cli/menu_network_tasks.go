@@ -546,10 +546,16 @@ func menuNetworkFail2banStatus(ctx context.Context, scanner *bufio.Scanner, opts
 			}
 			listed := menuNetworkDispatchCapture(ctx, opts, cfg, menuChoice{cmd: "fail2ban modules", key: selected.key}, nil, "")
 			if listed.code != 0 {
+				fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.network.result.failed"))
+				continue
+			}
+			enabled, found := menuFail2banModuleEnabled(listed.report, name)
+			if !found {
+				fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.network.result.failed"))
 				continue
 			}
 			action := "disable"
-			if fmt.Sprint(listed.report["enabled"]) == "false" {
+			if !enabled {
 				action = "enable"
 			}
 			_ = menuNetworkDispatchCommand(ctx, opts, cfg, "fail2ban", []string{"module", action, "--name", name})
@@ -577,6 +583,31 @@ func menuNetworkFail2banStatus(ctx context.Context, scanner *bufio.Scanner, opts
 			return
 		}
 	}
+}
+
+// menuFail2banModuleEnabled reads the top-level JSON array emitted by
+// `fail2ban modules` and returns one module's current enabled state. The
+// capture helper keeps such arrays under "raw" because status reports are
+// objects, so the array is decoded explicitly instead of reading a field that
+// cannot exist on the capture map.
+func menuFail2banModuleEnabled(report map[string]any, name string) (bool, bool) {
+	raw, ok := report["raw"].(string)
+	if !ok || strings.TrimSpace(raw) == "" {
+		return false, false
+	}
+	var modules []struct {
+		Name    string `json:"name"`
+		Enabled bool   `json:"enabled"`
+	}
+	if err := json.Unmarshal([]byte(raw), &modules); err != nil {
+		return false, false
+	}
+	for _, module := range modules {
+		if module.Name == name {
+			return module.Enabled, true
+		}
+	}
+	return false, false
 }
 
 type menuFail2banJailView struct {
@@ -1431,8 +1462,12 @@ func menuNetworkDispatchCapture(ctx context.Context, opts Options, cfg config, s
 	report := map[string]any{}
 	rawJSON := bytes.TrimSpace(stdout.Bytes())
 	// blockOff prints its own confirmation prompt before the JSON report.
-	if start := bytes.IndexByte(rawJSON, '{'); start > 0 {
-		rawJSON = rawJSON[start:]
+	// Top-level JSON arrays already begin with '[' and must not be sliced at
+	// the first object brace inside the array.
+	if len(rawJSON) > 0 && rawJSON[0] != '{' && rawJSON[0] != '[' {
+		if start := bytes.IndexByte(rawJSON, '{'); start > 0 {
+			rawJSON = rawJSON[start:]
+		}
 	}
 	if len(rawJSON) > 0 {
 		if err := json.Unmarshal(rawJSON, &report); err != nil {
