@@ -63,3 +63,5 @@
 | `round-20261221-p11-race.txt` | 本地容器验证 | P11 修复回归 + `go test -race` 容器通过 + recompute MATCHES | P11 68cb216ad；gofmt/vet/deploy+cli 测试通过；race exit 0 无 DATA RACE；矩阵 136/13/30/4，p1Open 0，p2Open 82 |
 
 - `round-20261221-p2-batch1-2.txt`：PR #225/#226/#227 实现审计；隔离根单测/编译通过，明确标注未关闭项（仿真/虚拟环境与 RC 待补）。
+
+- `round-20261221-p3-and-remaining-code.txt`：P3 GO01/GO02/GO03 本地仿真单测通过；PR #231 安装风险提示、#232 `--add-transport` TLS/None 主入站保留、#230 fail2ban/iftop 菜单回归与 i18n 扫描通过；明确标注仿真环境与未关闭项。
