@@ -204,7 +204,9 @@ func SetSNIGuard(ctx context.Context, spec SNIGuardSpec) (SNIGuardReport, error)
 			return rep, err
 		}
 		rep.SelfSigned = generated
-		webroot, err := paths.Join(guardDecoyRel, true)
+		// The decoy webroot is a directory: Join(forWrite=true) only accepts
+		// regular files and broke re-enabling decoy after isolate/reject.
+		webroot, err := paths.Join(guardDecoyRel, false)
 		if err != nil {
 			return rep, err
 		}

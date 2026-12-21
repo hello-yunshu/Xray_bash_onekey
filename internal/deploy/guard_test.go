@@ -180,6 +180,32 @@ func TestSetSNIGuardDecoyGeneratesSite(t *testing.T) {
 	if meta.SNIGuard == nil || meta.SNIGuard.DecoyDomain != "decoy.example.com" {
 		t.Fatalf("metadata must record decoy: %+v", meta.SNIGuard)
 	}
+	// Switching away and back must succeed even though the decoy webroot
+	// directory and certificate already exist; the earlier paths.Join(...,
+	// forWrite=true) rejected the directory and made re-enable fail.
+	if _, err := SetSNIGuard(context.Background(), SNIGuardSpec{Root: root, Policy: SNIPolicyIsolate}); err != nil {
+		t.Fatal(err)
+	}
+	again, err := SetSNIGuard(context.Background(), SNIGuardSpec{
+		Root: root, Policy: SNIPolicyDecoy, DecoyDomain: "decoy.example.com",
+	})
+	if err != nil {
+		t.Fatalf("re-enabling decoy after isolate must succeed: %v", err)
+	}
+	if again.Policy != SNIPolicyDecoy || again.DecoyDomain != "decoy.example.com" || again.DenyPort != GuardDecoyPort {
+		t.Fatalf("unexpected re-enable report: %+v", again)
+	}
+	certAgain, err := os.ReadFile(filepath.Join(root, "etc/idleleo/cert/decoy.crt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	keyAgain, err := os.ReadFile(filepath.Join(root, "etc/idleleo/cert/decoy.key"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tls.X509KeyPair(certAgain, keyAgain); err != nil {
+		t.Fatalf("re-generated decoy pair is invalid: %v", err)
+	}
 }
 
 func TestSetSNIGuardRefusesDirectReality(t *testing.T) {
