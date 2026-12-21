@@ -253,7 +253,7 @@ func (a *App) changeUser(ctx context.Context, override string, inbound int, add 
 			view = v
 			return out, nil
 		}
-		out, v, err := xraycfg.RemoveUser(raw, inbound, ident)
+		out, v, err := xraycfg.RemoveUser(raw, inbound, ident, spec.ShortID)
 		if err != nil {
 			return nil, err
 		}

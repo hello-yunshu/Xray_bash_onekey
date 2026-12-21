@@ -118,6 +118,9 @@ func ImportMetadata(opts ImportOptions) (ImportReport, error) {
 	if err := writeAtomic(metaPath, out, 0o640); err != nil {
 		return report, &Error{Code: 13, Msg: "write metadata failed", Err: err}
 	}
+	if err := persistLegacyIdentity(opts.Root); err != nil {
+		return report, &Error{Code: 13, Msg: "write identity state failed", Err: err}
+	}
 
 	report.MetadataPath = metaPath
 	report.MetadataSHA256 = hashBytes(out)

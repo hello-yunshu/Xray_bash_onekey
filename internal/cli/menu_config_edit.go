@@ -164,6 +164,11 @@ func menuConfigEditFields(data menuDailyData) []menuConfigEditField {
 			Key: "reality-shortids", LabelKey: "menu.reality.shortIds.manage", Flag: "--short-id-list",
 		})
 	}
+	if !balance {
+		fields = append(fields, menuConfigEditField{
+			Key: "uuid5", LabelKey: "menu.edit.field.uuid5", Flag: "--uuid5", Prompt: "menu.edit.uuid5Prompt",
+		})
+	}
 	return fields
 }
 
@@ -181,6 +186,11 @@ func menuConfigEditValidate(field menuConfigEditField, lang string) func(string)
 		case "grpc-service":
 			if xraycfg.ValidateGRPCServiceName(value) != nil {
 				return i18n.T(lang, "menu.edit.grpcServiceInvalid")
+			}
+			return ""
+		case "uuid5":
+			if len([]rune(value)) > 30 {
+				return i18n.T(lang, "menu.edit.uuid5Invalid")
 			}
 			return ""
 		default:
@@ -218,6 +228,9 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 			ruleKey = "menu.edit.domainInvalid"
 		case "grpc-service":
 			ruleKey = "menu.edit.grpcServiceInvalid"
+		case "uuid5":
+			ruleKey = "menu.edit.uuid5Invalid"
+			summary = append(summary, menuHelpNote(c.lang, "menu.edit.uuid5Hint"))
 		}
 		return menuInputPage{
 			Title:      i18n.T(c.lang, "menu.action.editConfig"),
@@ -228,7 +241,8 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 				menuHelpNote(c.lang, ruleKey),
 				menuHelpNote(c.lang, "menu.edit.impact"),
 			},
-			Validate: menuConfigEditValidate(field, c.lang),
+			Validate:   menuConfigEditValidate(field, c.lang),
+			AllowEmpty: field.Key == "uuid5",
 		}
 	})
 	if !ok {
@@ -236,6 +250,17 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 		return false
 	}
 	cfg = menuSessionConfig(cfg)
+	if field.Key == "uuid5" {
+		value = strings.TrimSpace(value)
+		if value == "" {
+			generated, genErr := xraycfg.NewIDC()
+			if genErr != nil {
+				menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{failureDetail: genErr.Error()}, false)
+				return true
+			}
+			value = generated
+		}
+	}
 	dryArgs := menuConfigEditArgs(cfg, field, value, true)
 	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", dryArgs)
 	var preview menuConfigEditReport

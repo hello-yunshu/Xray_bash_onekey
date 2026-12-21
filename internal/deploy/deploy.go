@@ -55,6 +55,7 @@ type InstallSpec struct {
 	Path             string
 	ServiceName      string
 	UUID             string
+	UUID5            string
 	Email            string
 	Flow             string
 	PrivateKey       string
@@ -100,6 +101,10 @@ type Report struct {
 	UnitPath       string `json:"unitPath"`
 	MetadataPath   string `json:"metadataPath"`
 	ConfigSHA256   string `json:"configSha256"`
+	UUID           string `json:"uuid,omitempty"`
+	IDC            string `json:"idc,omitempty"`
+	ShortID        string `json:"shortId,omitempty"`
+	SpiderX        string `json:"spiderX,omitempty"`
 	ServiceActive  string `json:"serviceActive,omitempty"`
 	ServiceEnabled string `json:"serviceEnabled,omitempty"`
 	Preserved      bool   `json:"preservedConfig"`
@@ -231,6 +236,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	var generated *xraycfg.Generated
 	if spec.KeepConfig {
 		if existing, readErr := os.ReadFile(configPath); readErr == nil {
+			if err := xraycfg.RejectLegacyXTLS(existing); err != nil {
+				return Report{}, err
+			}
 			configBytes = existing
 			preservedRaw = existing
 			rep.Preserved = true
@@ -249,7 +257,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			Mode: spec.Mode, Transport: spec.Transport, Port: spec.Port,
 			WSPort: spec.WSPort, GRPCPort: spec.GRPCPort, XHTTPPort: spec.XHTTPPort,
 			Domain: spec.Domain, Target: spec.Target, Path: spec.Path,
-			ServiceName: spec.ServiceName, UUID: spec.UUID, Email: spec.Email,
+			ServiceName: spec.ServiceName, UUID: spec.UUID, UUID5: spec.UUID5, Email: spec.Email,
 			Flow: spec.Flow, PrivateKey: spec.PrivateKey, ShortID: spec.ShortID,
 			CertFile: spec.CertFile, KeyFile: spec.KeyFile, Listen: spec.Listen,
 			PublicPort: spec.PublicPort, AllowNonLoopback: spec.AllowNonLoopback,
@@ -266,7 +274,16 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			configBytes = g.Config
 		}
 		rep.Warnings = append(rep.Warnings, g.Warnings...)
+		rep.UUID, rep.IDC, rep.ShortID, rep.SpiderX = g.UUID, g.IDC, g.ShortID, g.SpiderX
 		generated = &g
+		if rep.Preserved && len(preservedRaw) > 0 {
+			// An adopted runtime keeps its existing user/key material: report the
+			// live primary identity, not the freshly generated one.
+			if primary, inspectErr := xraycfg.InspectPrimary(preservedRaw); inspectErr == nil {
+				rep.UUID, rep.ShortID = primary.UUID, primary.ShortID
+				rep.SpiderX = ""
+			}
+		}
 		if rep.Preserved {
 			// Classify the adopted runtime rather than the freshly generated one.
 			rep.Mode = ""
@@ -293,6 +310,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		freedomState = state
 	}
 	rep.FreedomAllowRule = freedomState
+	minClientPatched := false
+	if rep.Preserved {
+		updated, changed, minErr := xraycfg.EnsureMinClientVer(configBytes)
+		if minErr != nil {
+			return Report{}, minErr
+		}
+		if changed {
+			configBytes = updated
+			minClientPatched = true
+		}
+	}
 	if rep.Mode == "" {
 		mode, transport, _ := classifyConfig(configBytes)
 		rep.Mode, rep.Transport = promoteFrontMode(paths, mode, transport)
@@ -412,10 +440,22 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	}
 	logDirMissing := missingDirChain(logDir)
 
+	identityPath, err := paths.Join(store.IdentityFile, true)
+	if err != nil {
+		return Report{}, err
+	}
+	identity, err := store.LoadIdentity(paths)
+	if err != nil {
+		return Report{}, err
+	}
+	// Import Bash's per-user Reality map / UUIDv5 mapping string before deciding
+	// what to write, so a migration or reinstall never drops existing users.
+	identity = store.ImportLegacyIdentity(paths, identity)
+
 	// Capture the previous files and service state before the first mutation.
 	// A failed install or reinstall must be able to return to exactly this
 	// state; if it cannot, the error must say so instead of pretending success.
-	targets := []string{configPath, installedBin, unitPath, metaPath}
+	targets := []string{configPath, installedBin, unitPath, metaPath, identityPath}
 	targets = append(targets, nginxFiles...)
 	backups, err := captureFiles(targets)
 	if err != nil {
@@ -488,7 +528,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// exact previous bytes where a manual rollback can find them even after the
 	// transaction journal is removed on commit. A fresh install has nothing to
 	// preserve and writes no migration backup.
-	migrated := freedomState == xraycfg.FreedomRuleAdded && rep.Preserved
+	migrated := (freedomState == xraycfg.FreedomRuleAdded || minClientPatched) && rep.Preserved
 	if migrated {
 		dir, dirErr := newMigrationBackupDir(paths)
 		if dirErr != nil {
@@ -513,9 +553,16 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// and has a switch to opt out.
 	if adoptDetected || (rep.Preserved && migrated) {
 		if migrated {
-			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
-				"existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
-				configPath, rep.BackupDir))
+			msg := ""
+			if freedomState == xraycfg.FreedomRuleAdded {
+				msg = fmt.Sprintf("existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out", configPath, rep.BackupDir)
+				if minClientPatched {
+					msg = strings.Replace(msg, "; --no-freedom-allow-rule opts out", "; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out", 1)
+				}
+			} else {
+				msg = fmt.Sprintf("existing runtime config %s migrated: added missing Reality minClientVer 1.0.0 (existing values were preserved); previous bytes are kept in %s", configPath, rep.BackupDir)
+			}
+			rep.Warnings = append(rep.Warnings, msg)
 		} else {
 			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
 				"existing runtime config %s adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly", configPath))
@@ -624,7 +671,35 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			Port:          port,
 			Target:        target,
 			ServerNames:   serverNames,
+			IDC:           rep.IDC,
+			SpiderX:       rep.SpiderX,
 		}
+		if identity.IDC != "" {
+			meta.Install.IDC = identity.IDC
+		}
+	}
+	if !rep.Preserved {
+		if identity.IDC == "" {
+			identity.IDC = spec.UUID5
+			if identity.IDC == "" {
+				identity.IDC = rep.IDC
+			}
+		}
+		if rep.UUID != "" && (rep.ShortID != "" || rep.SpiderX != "") {
+			existing := identity.RealityClients[rep.UUID]
+			if existing.ShortIDs == "" {
+				existing.ShortIDs = rep.ShortID
+			}
+			if existing.SpiderXPath == "" {
+				existing.SpiderXPath = rep.SpiderX
+			}
+			identity.SetRealityClient(rep.UUID, existing)
+		}
+	} else if identity.IDC == "" && spec.UUID5 != "" {
+		identity.IDC = spec.UUID5
+	}
+	if err := store.SaveIdentity(paths, identity); err != nil {
+		return fail(err)
 	}
 	metaBytes, _ := json.MarshalIndent(meta, "", "  ")
 	metaBytes = append(metaBytes, '\n')

@@ -15,6 +15,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 )
@@ -828,6 +829,9 @@ func TestRollbackRemovesOnlyIdentityBoundStagedCertAccount(t *testing.T) {
 			t.Fatalf("staged account file %s remains after rollback (err=%v)", path, err)
 		}
 	}
+	// Some container filesystems reuse the freed inode and report coarse ctime;
+	// wait one tick so the replacement artifact has a distinct identity.
+	time.Sleep(20 * time.Millisecond)
 	if err := os.MkdirAll(filepath.Dir(statePath), 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -848,6 +852,7 @@ func TestRollbackRemovesOnlyIdentityBoundStagedCertAccount(t *testing.T) {
 	if err := os.Remove(statePath); err != nil {
 		t.Fatal(err)
 	}
+	time.Sleep(20 * time.Millisecond)
 	if err := os.WriteFile(statePath, []byte("changed"), 0o600); err != nil {
 		t.Fatal(err)
 	}
