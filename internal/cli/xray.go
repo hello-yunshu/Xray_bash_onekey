@@ -20,6 +20,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/rill"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
@@ -1083,6 +1084,13 @@ func xrayInstallRelay(ctx context.Context, opts Options, cfg config, args []stri
 }
 
 func xrayUninstall(ctx context.Context, opts Options, cfg config, args []string) int {
+	// Bash host uninstall protocol: freeze Rill in observe-only and persist a
+	// durable prepared intent BEFORE touching host components. If Rill cannot
+	// be frozen, the host uninstall must not begin (W11 fail-closed).
+	prep, rillPrepared, err := rill.PrepareUninstall(cfg.root)
+	if err != nil {
+		return fail(opts, cfg, err)
+	}
 	report, err := deploy.Uninstall(ctx, deploy.UninstallSpec{
 		Root:                 cfg.root,
 		Purge:                hasFlag(args, "--purge"),
@@ -1090,7 +1098,17 @@ func xrayUninstall(ctx context.Context, opts Options, cfg config, args []string)
 		AllowContainerWrites: hasFlag(args, "--container"),
 	})
 	if err != nil {
+		if rillPrepared {
+			rill.AbortUninstall(cfg.root, err.Error())
+		}
 		return fail(opts, cfg, err)
+	}
+	if rillPrepared {
+		if _, commitErr := rill.CommitUninstall(cfg.root, hasFlag(args, "--purge")); commitErr != nil {
+			rill.AbortUninstall(cfg.root, commitErr.Error())
+			return fail(opts, cfg, commitErr)
+		}
+		report.Warnings = append(report.Warnings, "Rill phase="+prep.Status+" previousMode="+prep.PreviousMode)
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	if cfg.json {
