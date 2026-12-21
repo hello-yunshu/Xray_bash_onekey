@@ -129,11 +129,14 @@
 
 ## 11. 2026-12-21 收尾轮：P2/P3 与 7 项 UNVERIFIED 最终定性
 
-- 逐项去向表见 `15-P2-P3-FINAL-DISPOSITIONS.md`：P2 未解决 `p2Open=83` 中，**已关闭（验证通过）50 项**（原环境受限 43 项 + W02/W08/W09/W13/W14/W16 6 项 + GO05/06/07 3 项 Go 独有）、**需条件 11 项**、**需用户决策 4 项**（P11/G14/W01/R07）、**不做（产品取舍）18 项**；P3 9 项：已关闭 4（GO04/GO09/GO10/GO12）、需条件 3（GO01/GO02/GO03）、不做 2（N11/R11）。
+- 逐项去向表见 `15-P2-P3-FINAL-DISPOSITIONS.md`：P2 未解决 `p2Open=82` 中，**已关闭（验证通过）51 项**（原环境受限 43 项 + W02/W08/W09/W13/W14/W16 6 项 + GO05/06/07 3 项 Go 独有 + P11 本轮修复）、**需条件 11 项**、**不做（用户确认）20 项**（含原待决策 G14/W01）、**发布边界 R07**：用户确认不发 Go 正式版、可发 RC 版；P3 9 项：已关闭 4（GO04/GO09/GO10/GO12）、需条件 3（GO01/GO02/GO03）、不做 2（N11/R11）。
 - R10 已关闭：main@5889e603 并入 #200/#202 后 pin（schemaVersion 2，bundle sha256 `c1122311…a9`）/bundle/PROVENANCE（rillMl 1.10.0、canonicalCommit `e848ed00…`）/`verify_rill_host_contract.py` PASS 一致，p1Open 0。
 - 7 项 UNVERIFIED 定性（证据 `evidence/round-20261221-t02-w02-rill.txt`）：
   - T02：**仿真环境**（Pebble 自编译+自签 CA+Docker DNS）签发/强制续期/默认窗口续期/跳过续期通过；CLI 无 revoke、clear 未测、非真实公网 CA → 转 PARTIAL（需条件：真实域名+公网 CA）。
   - W02：**仿真环境**单 Ed25519 临时密钥签名→apply→篡改拒签→坏二进制回滚→降级拒绝闭环通过（密钥指纹 SPKI SHA256 `59221067…97bf`，不入库已清理）；代码路径 FULL_EQUIVALENT，生产密钥长期托管仍需用户决策。
   - W08/W09/W13/W14/W16：**虚拟环境**（arm64 Ubuntu24.04 systemd 容器）+ **真实 Rill canonical 1.10.0 bundle/native zig 资产**（native `implementation.json` buildCommit `193f26a4`、10 个二进制、7 个 systemd 单元）安装、mode 切换、verify/diagnose/timeline、route-stage/auto/fuse-ack（boundedAuto 未释放按契约 exit 64）、升级保留模式、两阶段卸载/重装全部通过 → FULL_EQUIVALENT。
 - 真实 Nginx/GeoData/iftop（虚拟容器内真实二进制，证据 `evidence/round-20261221-nginx-geodata.txt`）：nginx 1.30.9 下 TLS ws 与 reality-nginx 安装 `nginxVerified=True`；decoy 需托管 `/usr/local/nginx` prefix 未通过（需条件）；真实 Loyalsoldier GeoData + xray 26.11.9：17 条规则 dry-run 成功，`geosite:ru` 等非 cn 标签在当前真实 `geosite.dat` 不存在被 xray -test 拒绝，Bash `traffic_blocker.sh` 同样使用 `geosite:<cc>`（同源限制，非回归）；`geoip:ru/ir/cn` 与 `geosite:cn/category-ads-all` 通过；iftop 可安装但 Go 无集成（不做）。
-- 仍存在的能力缺口/条件：真实公网 ACME 与 DNS-01/EAB、真实物理机/公网数据面、`go test -race`（无 C/C++ 工具链）、真实 Bash 存量迁移环境（R12）、decoy 托管 Nginx 全产物（N07）等；补测时须记录真实环境条件。
+- P11 已关闭（分支修复 68cb216ad）：`--rewrite-config` 模式切换复用旧 email/UUID 与 ws/grpc/xhttp path/serviceName，显式参数优先；回归 `TestRewriteConfigReusesIdentityFromExistingRuntime` 通过，矩阵更新为 FULL_EQUIVALENT。
+- `go test -race -count=1 ./...` 已在容器 `golang:1.27.4-bookworm`（gcc 12.2.0）补齐通过（exit 0，无 DATA RACE），见 `evidence/round-20261221-p11-race.txt`；此前 `race-blocker.txt` 仅代表本机无 C 工具链。
+- 用户最终决策（2026-12-21）：**真实公网/必须依赖真实环境的外部项不再补测**（豁免记录于 14）；生产签名已内嵌公钥并配置 GitHub 签名 secrets，长期托管方式不再作为阻塞；G14/W01 接受不做；**不发 Go 正式版，但可发 RC 版**。
+- 仍存在的能力缺口/条件：RC 不追求项为真实公网 ACME 与 DNS-01/EAB（T02/T05/T06）、真实公网数据面、真实 Bash 存量迁移环境（R12）、decoy 托管 Nginx 全产物（N07）、真实 GeoData 下非 cn geosite 标签（S13/S14，与 Bash 同源限制）等；仿真/虚拟环境结论均已在 15 与证据文件中标注。
