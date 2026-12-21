@@ -71,6 +71,8 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 		return xrayTLS(ctx, opts, cfg, rest)
 	case "block":
 		return xrayBlock(ctx, opts, cfg, rest)
+	case "traffic":
+		return xrayTraffic(ctx, opts, cfg, rest)
 	default:
 		return usage(opts, cfg.lang, "help")
 	}

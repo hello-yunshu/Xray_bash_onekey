@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"strconv"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
@@ -210,6 +211,89 @@ func fail2banCommand(ctx context.Context, opts Options, cfg config, args []strin
 		}
 		fmt.Fprintf(opts.Out, "jail=%s file=%s enabled=%t restarted=%t\n",
 			report.Jail, report.File, report.Enabled, report.ServiceRestarted)
+		for _, w := range report.Warnings {
+			fmt.Fprintf(opts.Out, "warning=%s\n", w)
+		}
+		return 0
+	case "modules":
+		mods, err := deploy.Fail2banModules(cfg.root)
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, mods)
+		}
+		for _, m := range mods {
+			fmt.Fprintf(opts.Out, "module=%s enabled=%t file=%s\n", m.Name, m.Enabled, m.File)
+		}
+		return 0
+	case "module":
+		action := ""
+		if len(rest) > 0 {
+			action = rest[0]
+		}
+		if action != "enable" && action != "disable" {
+			return usage(opts, cfg.lang, "help")
+		}
+		name := flagValue(rest, "--name")
+		if name == "" {
+			return fail(opts, cfg, &change.UsageError{Msg: "module " + action + " needs --name NAME"})
+		}
+		report, err := deploy.ToggleFail2banModule(ctx, deploy.Fail2banModuleToggleSpec{
+			Root:                 cfg.root,
+			AllowContainerWrites: hasFlag(rest, "--container"),
+			Name:                 name,
+			Enable:               action == "enable",
+		})
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, report)
+		}
+		fmt.Fprintf(opts.Out, "module=%s file=%s enabled=%t restarted=%t\n",
+			report.Name, report.File, report.Enabled, report.ServiceRestarted)
+		for _, w := range report.Warnings {
+			fmt.Fprintf(opts.Out, "warning=%s\n", w)
+		}
+		return 0
+	case "rules":
+		if len(rest) == 0 || rest[0] != "add" {
+			return usage(opts, cfg.lang, "help")
+		}
+		maxRetry, banTime := 0, 0
+		if v := flagValue(rest, "--maxretry"); v != "" {
+			n, err := strconv.Atoi(v)
+			if err != nil {
+				return fail(opts, cfg, &change.UsageError{Msg: "--maxretry must be an integer"})
+			}
+			maxRetry = n
+		}
+		if v := flagValue(rest, "--bantime"); v != "" {
+			n, err := strconv.Atoi(v)
+			if err != nil {
+				return fail(opts, cfg, &change.UsageError{Msg: "--bantime must be an integer"})
+			}
+			banTime = n
+		}
+		report, err := deploy.AddFail2banCustomRule(ctx, deploy.Fail2banRuleSpec{
+			Root:                 cfg.root,
+			AllowContainerWrites: hasFlag(rest, "--container"),
+			Name:                 flagValue(rest, "--name"),
+			Filter:               flagValue(rest, "--filter"),
+			LogPath:              flagValue(rest, "--logpath"),
+			MaxRetry:             maxRetry,
+			BanTime:              banTime,
+			Force:                hasFlag(rest, "--force"),
+		})
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, report)
+		}
+		fmt.Fprintf(opts.Out, "rule=%s file=%s filter=%s maxretry=%d bantime=%d restarted=%t\n",
+			report.Name, report.File, report.Filter, report.MaxRetry, report.BanTime, report.ServiceRestarted)
 		for _, w := range report.Warnings {
 			fmt.Fprintf(opts.Out, "warning=%s\n", w)
 		}

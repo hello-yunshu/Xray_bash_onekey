@@ -31,6 +31,7 @@ var (
 	acmeIssueFn     = acme.Issue
 	acmeRenewFn     = acme.Renew
 	acmePreflightFn = acme.Preflight
+	acmeRevokeFn    = acme.Revoke
 )
 
 // xrayCert implements `xray cert issue|renew`. The directory defaults to Let's
@@ -48,6 +49,8 @@ func xrayCert(ctx context.Context, opts Options, cfg config, args []string) int 
 		return xrayCertClear(ctx, opts, cfg, rest)
 	case "status":
 		return xrayCertStatus(ctx, opts, cfg, rest)
+	case "revoke":
+		return xrayCertRevoke(ctx, opts, cfg, rest)
 	default:
 		return usage(opts, cfg.lang, "help")
 	}
@@ -580,6 +583,63 @@ type certStatusReport struct {
 // xrayCertStatus is a read-only replacement for the legacy certificate menu.
 // It reports certificate lifetime and the native renewal job without offering
 // to issue a certificate or changing files/services.
+// xrayCertRevoke asks the ACME directory to revoke an installed certificate.
+// It never deletes the local pair; use `xray cert clear` afterwards.
+func xrayCertRevoke(ctx context.Context, opts Options, cfg config, args []string) int {
+	cfg.json = cfg.json || hasFlag(args, "--json")
+	certFile := flagValue(args, "--cert-out")
+	if certFile == "" {
+		certFile = filepath.Join(acme.ManagedCertDir, "xray.crt")
+	}
+	directory := flagValue(args, "--directory")
+	if directory == "" {
+		directory = os.Getenv("IDLELEO_ACME_DIRECTORY")
+	}
+	if directory == "" {
+		if hasFlag(args, "--production") {
+			directory = acme.ProductionDirectory
+		} else {
+			directory = acme.StagingDirectory
+		}
+	}
+	accountDir := flagValue(args, "--account-dir")
+	if accountDir == "" {
+		accountDir = acme.DefaultAccountDir
+	}
+	spec := acme.Config{
+		DirectoryURL:   directory,
+		CACertFile:     flagValue(args, "--ca-cert"),
+		Insecure:       hasFlag(args, "--insecure-skip-verify"),
+		Email:          flagValue(args, "--email"),
+		Domain:         flagValue(args, "--domain"),
+		CertFile:       certFile,
+		KeyFile:        flagValue(args, "--key-out"),
+		AccountKeyFile: flagValue(args, "--account-key"),
+		StateFile:      flagValue(args, "--state"),
+		EABKid:         certOption(args, "eab-kid", "IDLELEO_ACME_EAB_KID"),
+		EABHMAC:        certOption(args, "eab-hmac", "IDLELEO_ACME_EAB_HMAC"),
+	}
+	if spec.AccountKeyFile == "" {
+		spec.AccountKeyFile = filepath.Join(accountDir, "account.key")
+	}
+	if spec.StateFile == "" {
+		spec.StateFile = filepath.Join(accountDir, "account.json")
+	}
+	res, err := acmeRevokeFn(ctx, spec)
+	if cfg.json {
+		if err != nil {
+			_ = writeJSONNoExit(opts.Out, res)
+		} else {
+			return writeJSON(opts, res)
+		}
+	}
+	if err != nil {
+		return fail(opts, cfg, err)
+	}
+	fmt.Fprintf(opts.Out, "revoked=%t domain=%s certificate=%s serial=%s\n", res.Revoked, res.Domain, res.Certificate, res.Serial)
+	return 0
+}
+
 func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string) int {
 	if rc, ok := checkFlags(opts, cfg, args, "xray cert status"); ok && rc != 0 {
 		return rc

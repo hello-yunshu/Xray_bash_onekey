@@ -1244,3 +1244,207 @@ func sortedKeys(m map[string]string) []string {
 	sort.Strings(keys)
 	return keys
 }
+
+// Fail2banModule describes one jail.d module file as Bash's module manager
+// lists it.
+type Fail2banModule struct {
+	Name    string `json:"name"`
+	File    string `json:"file"`
+	Enabled bool   `json:"enabled"`
+}
+
+// Fail2banModules lists every *.local module under jail.d, including files
+// created outside Idleleo (Bash's manager also lists all of them).
+func Fail2banModules(root string) ([]Fail2banModule, error) {
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		return nil, err
+	}
+	dir, err := paths.Join(fail2banJailDirRel, false)
+	if err != nil {
+		return nil, err
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return []Fail2banModule{}, nil
+		}
+		return nil, err
+	}
+	mods := []Fail2banModule{}
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".local") {
+			continue
+		}
+		path := filepath.Join(dir, e.Name())
+		body, readErr := os.ReadFile(path)
+		if readErr != nil {
+			continue
+		}
+		mods = append(mods, Fail2banModule{
+			Name:    strings.TrimSuffix(e.Name(), ".local"),
+			File:    path,
+			Enabled: strings.Contains(strings.ToLower(string(body)), "enabled") && setJailEnabled(string(body), true) == string(body),
+		})
+	}
+	sort.Slice(mods, func(i, j int) bool { return mods[i].Name < mods[j].Name })
+	return mods, nil
+}
+
+// Fail2banModuleToggleSpec toggles enabled in one jail.d module.
+type Fail2banModuleToggleSpec struct {
+	Root                 string
+	AllowContainerWrites bool
+	Name                 string
+	Enable               bool
+}
+
+// Fail2banModuleReport is the result of a module toggle.
+type Fail2banModuleReport struct {
+	Name             string   `json:"name"`
+	File             string   `json:"file"`
+	Enabled          bool     `json:"enabled"`
+	ServiceRestarted bool     `json:"serviceRestarted"`
+	Warnings         []string `json:"warnings"`
+}
+
+// ToggleFail2banModule rewrites enabled= for any valid jail.d/<name>.local.
+func ToggleFail2banModule(ctx context.Context, spec Fail2banModuleToggleSpec) (Fail2banModuleReport, error) {
+	paths, err := host.NewPaths(spec.Root)
+	if err != nil {
+		return Fail2banModuleReport{}, err
+	}
+	if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
+		return Fail2banModuleReport{}, err
+	}
+	if !jailNamePattern.MatchString(spec.Name) {
+		return Fail2banModuleReport{}, fmt.Errorf("invalid module name: %s", spec.Name)
+	}
+	rel := fail2banJailDirRel + "/" + spec.Name + ".local"
+	path, err := paths.Join(rel, false)
+	if err != nil {
+		return Fail2banModuleReport{}, err
+	}
+	body, err := os.ReadFile(path)
+	if err != nil {
+		return Fail2banModuleReport{}, err
+	}
+	bin, err := lookPathFail2ban()
+	if err != nil {
+		return Fail2banModuleReport{}, errors.New(Fail2banInstallHint)
+	}
+	updated := setJailEnabled(string(body), spec.Enable)
+	rep := Fail2banModuleReport{Name: spec.Name, File: path, Enabled: spec.Enable, Warnings: []string{}}
+	if err := validateFail2banConfig(ctx, bin, paths, map[string]string{rel: updated}); err != nil {
+		return rep, err
+	}
+	if err := writeFileAtomic(path, []byte(updated), 0o644); err != nil {
+		return rep, err
+	}
+	if serviceManaged(paths.Root) {
+		if err := serviceCommand(ctx, "restart", fail2banService); err != nil {
+			rep.Warnings = append(rep.Warnings, "restart "+fail2banService+" failed: "+err.Error())
+		} else {
+			rep.ServiceRestarted = true
+		}
+	} else {
+		rep.Warnings = append(rep.Warnings, "sandbox root: systemd service not touched")
+	}
+	return rep, nil
+}
+
+// Fail2banRuleSpec is one custom jail rule (Bash's add-custom-rule).
+type Fail2banRuleSpec struct {
+	Root                 string
+	AllowContainerWrites bool
+	Name                 string
+	Filter               string
+	LogPath              string
+	MaxRetry             int
+	BanTime              int
+	Force                bool
+}
+
+// Fail2banRuleReport is the result of writing a custom rule.
+type Fail2banRuleReport struct {
+	Name             string   `json:"name"`
+	File             string   `json:"file"`
+	Filter           string   `json:"filter"`
+	LogPath          string   `json:"logPath"`
+	MaxRetry         int      `json:"maxRetry"`
+	BanTime          int      `json:"banTime"`
+	ServiceRestarted bool     `json:"serviceRestarted"`
+	Warnings         []string `json:"warnings"`
+}
+
+// AddFail2banCustomRule writes jail.d/<name>.local after fail2ban -t validates it.
+func AddFail2banCustomRule(ctx context.Context, spec Fail2banRuleSpec) (Fail2banRuleReport, error) {
+	paths, err := host.NewPaths(spec.Root)
+	if err != nil {
+		return Fail2banRuleReport{}, err
+	}
+	if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
+		return Fail2banRuleReport{}, err
+	}
+	if !jailNamePattern.MatchString(spec.Name) {
+		return Fail2banRuleReport{}, fmt.Errorf("invalid jail name: %s", spec.Name)
+	}
+	if !jailNamePattern.MatchString(spec.Filter) {
+		return Fail2banRuleReport{}, fmt.Errorf("invalid filter name: %s", spec.Filter)
+	}
+	if spec.LogPath == "" || strings.ContainsAny(spec.LogPath, "\r\n") {
+		return Fail2banRuleReport{}, fmt.Errorf("log path is required and must be one line")
+	}
+	if spec.MaxRetry == 0 {
+		spec.MaxRetry = 5
+	}
+	if spec.BanTime == 0 {
+		spec.BanTime = 604800
+	}
+	if spec.MaxRetry < 1 || spec.MaxRetry > 99 {
+		return Fail2banRuleReport{}, fmt.Errorf("maxretry must be between 1 and 99")
+	}
+	if spec.BanTime < 1 || spec.BanTime > 8640000 {
+		return Fail2banRuleReport{}, fmt.Errorf("bantime must be between 1 and 8640000 seconds")
+	}
+	rel := fail2banJailDirRel + "/" + spec.Name + ".local"
+	path, err := paths.Join(rel, false)
+	if err != nil {
+		return Fail2banRuleReport{}, err
+	}
+	if _, statErr := os.Stat(path); statErr == nil && !spec.Force {
+		return Fail2banRuleReport{}, fmt.Errorf("jail %s already exists; pass --force to replace it", spec.Name)
+	}
+	body := fmt.Sprintf("[%s]\nenabled  = true\nfilter   = %s\nlogpath  = %s\nmaxretry = %d\nbantime  = %d\n",
+		spec.Name, spec.Filter, spec.LogPath, spec.MaxRetry, spec.BanTime)
+	bin, err := lookPathFail2ban()
+	if err != nil {
+		return Fail2banRuleReport{}, errors.New(Fail2banInstallHint)
+	}
+	rep := Fail2banRuleReport{Name: spec.Name, File: path, Filter: spec.Filter, LogPath: spec.LogPath,
+		MaxRetry: spec.MaxRetry, BanTime: spec.BanTime, Warnings: []string{}}
+	if err := validateFail2banConfig(ctx, bin, paths, map[string]string{rel: body}); err != nil {
+		return rep, err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return rep, err
+	}
+	if err := writeFileAtomic(path, []byte(body), 0o644); err != nil {
+		return rep, err
+	}
+	manifest := loadFail2banManifest(paths)
+	manifest.Files = append(manifest.Files, rel)
+	if err := saveFail2banManifest(paths, manifest); err != nil {
+		return rep, err
+	}
+	if serviceManaged(paths.Root) {
+		if err := serviceCommand(ctx, "restart", fail2banService); err != nil {
+			rep.Warnings = append(rep.Warnings, "restart "+fail2banService+" failed: "+err.Error())
+		} else {
+			rep.ServiceRestarted = true
+		}
+	} else {
+		rep.Warnings = append(rep.Warnings, "sandbox root: systemd service not touched")
+	}
+	return rep, nil
+}

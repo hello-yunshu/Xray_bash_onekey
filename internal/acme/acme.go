@@ -995,3 +995,43 @@ func runReload(ctx context.Context, command string) error {
 	}
 	return nil
 }
+
+// RevokeResult reports a certificate revocation against the configured CA.
+type RevokeResult struct {
+	Domain       string `json:"domain"`
+	DirectoryURL string `json:"directoryUrl"`
+	Certificate  string `json:"certificateFile"`
+	Serial       string `json:"serial,omitempty"`
+	Revoked      bool   `json:"revoked"`
+}
+
+// Revoke asks the CA to revoke the certificate at cfg.CertFile. The private
+// key and installed files are left untouched; the operator decides whether to
+// clear or replace the pair afterwards.
+func Revoke(ctx context.Context, cfg Config) (RevokeResult, error) {
+	res := RevokeResult{Domain: cfg.Domain, DirectoryURL: cfg.DirectoryURL, Certificate: cfg.CertFile}
+	if strings.TrimSpace(cfg.CertFile) == "" {
+		return res, fmt.Errorf("certificate path is required")
+	}
+	pemBytes, err := os.ReadFile(cfg.CertFile)
+	if err != nil {
+		return res, fmt.Errorf("read certificate: %w", err)
+	}
+	cert, err := firstCertificate(pemBytes)
+	if err != nil {
+		return res, fmt.Errorf("parse certificate: %w", err)
+	}
+	if res.Domain == "" {
+		res.Domain = cert.Subject.CommonName
+	}
+	res.Serial = cert.SerialNumber.Text(16)
+	client, _, err := newLegoClient(ctx, cfg)
+	if err != nil {
+		return res, err
+	}
+	if err := client.Certificate.Revoke(ctx, pemBytes); err != nil {
+		return res, fmt.Errorf("revoke certificate: %w", err)
+	}
+	res.Revoked = true
+	return res, nil
+}
