@@ -42,6 +42,10 @@ def main():
  if not a.bash_repo or not a.native_go_dir or not a.require_package:
   print('RELEASE BLOCKED: full pinned Bash checkout, Go source checkout and required production package mandatory',file=sys.stderr)
   return 3
+ # Fixtures execute with a temporary cwd; hand them absolute paths so a
+ # relative --bash-repo like ../legacy cannot turn into /tmp/legacy.
+ a.bash_repo=a.bash_repo.resolve()
+ a.native_go_dir=a.native_go_dir.resolve()
  if os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('GITHUB_SHA'):
   print('RELEASE BLOCKED: only a checked CI runner may issue a release qualification result',file=sys.stderr)
   return 3
