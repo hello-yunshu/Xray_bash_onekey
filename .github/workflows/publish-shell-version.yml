@@ -263,7 +263,11 @@ jobs:
               for triple in triples:
                   entry = pin['nativeHelpers'][triple]
                   rel = f'native/zig/{triple}/bin/rill-xray-agent-install'
-                  source = pathlib.Path('.canonical/integrations/xray_bash_onekey') / rel
+                  # The manifest key is the logical `native/zig/...` identity,
+                  # while the canonical checkout stores the source bytes under
+                  # `assets/zig/<triple>/bin/` (same as the candidate check).
+                  source = (pathlib.Path('.canonical/integrations/xray_bash_onekey/assets/zig')
+                            / triple / 'bin/rill-xray-agent-install')
                   blob = source.read_bytes()
                   actual = hashlib.sha256(blob).hexdigest()
                   assert actual == entry['sha256'], (triple, actual, entry['sha256'])
