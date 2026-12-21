@@ -293,3 +293,22 @@ func TestEditWithoutBlockStateStillRefusesRoutingChanges(t *testing.T) {
 		t.Fatal("expected refusal: regeneration would drop the hand-written routing rule")
 	}
 }
+
+func TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters(t *testing.T) {
+	presets := []string{"cn", "ru", "ir", "kp", "gb", "au", "tr"}
+	rules, err := BuildBlockRules(RoutingBlock{Countries: presets})
+	if err != nil {
+		t.Fatalf("preset country codes rejected: %v", err)
+	}
+	if len(rules) < 2*len(presets) {
+		t.Fatalf("expected domain+ip rules for %d countries, got %d", len(presets), len(rules))
+	}
+	if _, err := BuildBlockRules(RoutingBlock{Countries: []string{"zz"}}); err != nil {
+		t.Fatalf("arbitrary two-letter code must be accepted: %v", err)
+	}
+	for _, bad := range []string{"c", "chn", "c1", ""} {
+		if _, err := BuildBlockRules(RoutingBlock{Countries: []string{bad}}); err == nil {
+			t.Fatalf("invalid country code %q must be rejected", bad)
+		}
+	}
+}
