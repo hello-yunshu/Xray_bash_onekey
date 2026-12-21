@@ -90,7 +90,7 @@ func TestMenuIAAllTasksPreservesLegacyNumericOrder(t *testing.T) {
 		}
 	}
 	last := menuActions["5-all"][len(menuLegacyRouteOrder["5"]):]
-	wantAppended := []string{"logs-clean", "service-reload", "service-logs", "logs-rotate"}
+	wantAppended := []string{"logs-clean", "service-reload", "service-logs", "logs-rotate", "traffic-iftop"}
 	if len(last) != len(wantAppended) {
 		t.Fatalf("appended routes=%d, want %d: %#v", len(last), len(wantAppended), last)
 	}
