@@ -61,3 +61,7 @@
 | `round-20261221-nginx-geodata.txt` | 虚拟容器运行 | 真实 nginx 1.30.9 + xray 26.11.9 + 真实 Loyalsoldier GeoData + iftop | 真实 nginx 安装 nginxVerified=True（TLS ws 与 reality-nginx）；isolate 03-isolate.conf 生成；decoy 需托管 prefix 未通过；真实 GeoData 17 规则 dry-run，geosite:cc 限制与 Bash 同源；iftop 已安装无 Go 集成 |
 | `../15-P2-P3-FINAL-DISPOSITIONS.md` | 文档 | P2(83)/P3(9) 逐项结论汇总 | 已关闭 50（含 6 仿真/虚拟）/需条件 11/需用户决策 4/不做 18；P3：需条件 3、已关闭 4、不做 2 |
 | `round-20261221-p11-race.txt` | 本地容器验证 | P11 修复回归 + `go test -race` 容器通过 + recompute MATCHES | P11 68cb216ad；gofmt/vet/deploy+cli 测试通过；race exit 0 无 DATA RACE；矩阵 136/13/30/4，p1Open 0，p2Open 82 |
+
+- `round-20261221-p2-batch1-2.txt`：PR #225/#226/#227 实现审计；隔离根单测/编译通过，明确标注未关闭项（仿真/虚拟环境与 RC 待补）。
+
+- `round-20261221-p3-and-remaining-code.txt`：P3 GO01/GO02/GO03 本地仿真单测通过；PR #231 安装风险提示、#232 `--add-transport` TLS/None 主入站保留、#230 fail2ban/iftop 菜单回归与 i18n 扫描通过；明确标注仿真环境与未关闭项。

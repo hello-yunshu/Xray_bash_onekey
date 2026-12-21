@@ -1191,6 +1191,10 @@ func saveFail2banManifest(paths host.Paths, m fail2banManifest) error {
 	return writeFileAtomic(path, append(body, '\n'), 0o644)
 }
 
+// saveFail2banManifestFunc lets tests force a manifest persistence failure
+// after the jail file write so the rollback path can be proven end-to-end.
+var saveFail2banManifestFunc = saveFail2banManifest
+
 func (m fail2banManifest) contains(rel string) bool {
 	return containsString(m.Files, rel)
 }
@@ -1423,6 +1427,11 @@ func AddFail2banCustomRule(ctx context.Context, spec Fail2banRuleSpec) (Fail2ban
 	}
 	rep := Fail2banRuleReport{Name: spec.Name, File: path, Filter: spec.Filter, LogPath: spec.LogPath,
 		MaxRetry: spec.MaxRetry, BanTime: spec.BanTime, Warnings: []string{}}
+	oldBody, oldErr := os.ReadFile(path)
+	existed := oldErr == nil
+	if oldErr != nil && !os.IsNotExist(oldErr) {
+		return Fail2banRuleReport{}, oldErr
+	}
 	if err := validateFail2banConfig(ctx, bin, paths, map[string]string{rel: body}); err != nil {
 		return rep, err
 	}
@@ -1434,8 +1443,13 @@ func AddFail2banCustomRule(ctx context.Context, spec Fail2banRuleSpec) (Fail2ban
 	}
 	manifest := loadFail2banManifest(paths)
 	manifest.Files = append(manifest.Files, rel)
-	if err := saveFail2banManifest(paths, manifest); err != nil {
-		return rep, err
+	if err := saveFail2banManifestFunc(paths, manifest); err != nil {
+		if existed {
+			_ = writeFileAtomic(path, oldBody, 0o644)
+		} else {
+			_ = os.Remove(path)
+		}
+		return rep, fmt.Errorf("%w; the new rule was rolled back", err)
 	}
 	if serviceManaged(paths.Root) {
 		if err := serviceCommand(ctx, "restart", fail2banService); err != nil {

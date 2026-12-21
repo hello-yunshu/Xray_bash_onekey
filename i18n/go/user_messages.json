@@ -9062,6 +9062,12 @@
       "literal": "redirect port %d conflicts with the TLS public port",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "%w; the new rule was rolled back",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
   ],
   "dynamicKeyAllowlist": [

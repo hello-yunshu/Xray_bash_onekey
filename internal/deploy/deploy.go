@@ -231,6 +231,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		return Report{}, fmt.Errorf("mode %s needs Nginx verification: pass --nginx-bin to run nginx -t on the generated artifacts", spec.Mode)
 	}
 	rep := Report{Mode: spec.Mode, Warnings: []string{}}
+	rep.Warnings = append(rep.Warnings, InstallRiskWarnings(spec)...)
 	var configBytes []byte
 	// preservedRaw is the exact live config a --keep-config (or default) install
 	// adopted. It is kept so a migration can store an operator-visible backup.

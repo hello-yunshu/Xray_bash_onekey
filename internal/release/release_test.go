@@ -233,3 +233,43 @@ func TestApplyCanceledDownloadLeavesPreviousBinary(t *testing.T) {
 		t.Fatalf("interrupted download changed the installed binary: %q", string(b))
 	}
 }
+
+func TestApplyAllowMajorCrossesDowngradeOnlyForDifferentMajor(t *testing.T) {
+	pinLinuxPlatform(t)
+	oldHealth := healthCheckBinary
+	healthCheckBinary = func(context.Context, string, string) (string, error) { return "ok", nil }
+	t.Cleanup(func() { healthCheckBinary = oldHealth })
+	root := t.TempDir()
+	asset := fakeELF(runtime.GOARCH)
+	key := installTestReleaseKey(t)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/go/manifest.json", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write(signedManifestBytes(t, Manifest{
+			SchemaVersion: SchemaVersion, Channel: ChannelName, Version: "1.0.0",
+			Assets: map[string]Asset{platformKey(): {Name: "asset", SHA256: hashBytes(asset), Size: int64(len(asset))}},
+		}, key))
+	})
+	mux.HandleFunc("/go/asset", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(asset) })
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	if _, err := Configure(context.Background(), root, srv.URL+"/go/manifest.json", "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	install := filepath.Join(root, "opt/idleleo/bin/idleleo")
+	if err := os.MkdirAll(filepath.Dir(install), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(install, []byte("old binary\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeState(root, State{SchemaVersion: SchemaVersion, Version: "2.0.0", SHA256: "old", AppliedAt: now()}); err != nil {
+		t.Fatal(err)
+	}
+	if rep, err := ApplyWithOptions(context.Background(), root, "", nil, ApplyOptions{}); !errors.Is(err, ErrDowngrade) || rep.Action != "refused-downgrade" {
+		t.Fatalf("same-major downgrade without AllowMajor must refuse: rep=%+v err=%v", rep, err)
+	}
+	rep, err := ApplyWithOptions(context.Background(), root, "", nil, ApplyOptions{AllowMajor: true})
+	if err != nil || rep.NewVersion != "1.0.0" {
+		t.Fatalf("AllowMajor cross-major downgrade failed: rep=%+v err=%v", rep, err)
+	}
+}

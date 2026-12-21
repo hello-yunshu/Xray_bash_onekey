@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"sort"
 	"strconv"
+	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -180,4 +181,36 @@ func menuTrafficResultPage(ctx context.Context, scanner *bufio.Scanner, opts Opt
 			Summary:    rows(c),
 		}
 	}, "menu.back", true)
+}
+
+// menuTrafficIftop asks for port/interface/duration and runs the iftop-backed
+// xray traffic command. Invalid values are refused locally before dispatch.
+func menuTrafficIftop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	port, ok := menuRead(ctx, scanner, opts, cfg, "menu.traffic.iftop.port")
+	if !ok {
+		return
+	}
+	portNum, err := strconv.Atoi(port)
+	if err != nil || portNum < 1 || portNum > 65535 {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.network.result.failed"))
+		return
+	}
+	iface, ok := menuRead(ctx, scanner, opts, cfg, "menu.traffic.iftop.interface")
+	if !ok {
+		return
+	}
+	duration, ok := menuRead(ctx, scanner, opts, cfg, "menu.traffic.iftop.duration")
+	if !ok {
+		return
+	}
+	dur, err := strconv.Atoi(duration)
+	if err != nil || dur < 1 || dur > 3600 {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.network.result.failed"))
+		return
+	}
+	args := []string{"traffic", "--port", strconv.Itoa(portNum), "--duration", strconv.Itoa(dur)}
+	if strings.TrimSpace(iface) != "" {
+		args = append(args, "--interface", strings.TrimSpace(iface))
+	}
+	dispatchMenuCommand(ctx, opts, cfg, "xray", args)
 }
