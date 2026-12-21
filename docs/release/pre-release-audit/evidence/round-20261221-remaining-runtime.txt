@@ -1,0 +1,144 @@
+# 2026-12-21 剩余运行时审计：R12 / P09 / G08 / G14 / W01 / C23 / C24 / U09 / GO01（虚拟容器 + 本地单测）
+
+环境与边界：
+- **虚拟容器**：Ubuntu 24.04 arm64 systemd 容器（非物理宿主、非公网）；隔离根 `/tmp/...`；root 写入门闩 `IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY`。
+- **真实资产**：Rill 1.10.0 canonical bundle（`rillMl.version=1.10.0`，commit `9dc3dabb7588`，bundle sha256 `acc3c7a5991d6eb24f6f51b90646de60603ddc818cc2889fa1c23b3c1712ed6f`）；系统 `qrencode 4.1.1`；本地 HTTP server 提供真实 Go 二进制与临时签名 manifest。
+- **合成夹具**：R12 使用仓库 `tests/fixtures/legacy/reality-direct` 复制的 install_config/xray-config 夹具并注入 idc、reality_clients、sni guard；不冒充真实 Bash 存量主机（真实存量环境属于环境条件，已明确标注限制）。
+- **临时密钥**：W01 使用运行时生成的 Ed25519 密钥仅用于本地签名校验，位于一次性 `/tmp` 根，使用后随容器清理，不入库。
+- 审计二进制为当前分支 Linux/arm64 交叉编译（sha256 见下）；日志无宿主绝对路径。
+
+## 容器执行日志（SUMMARY PASS=28 FAIL=0）
+```text
+# remaining P2/P3 audit container=499135e86de2 date=2026-12-21T15:40:40Z
+# environment: virtual Ubuntu 24.04 arm64 container; real Rill 1.10.0 canonical bundle; host/go isolated roots under /tmp; no public internet
+PASS binary_present
+binary_sha256=c1efe8beadd62b374719c1e4bd17c250b9881f07df0c16222b4b190dadff238c
+bundle_sha256=acc3c7a5991d6eb24f6f51b90646de60603ddc818cc2889fa1c23b3c1712ed6f
+## R12 legacy metadata/identity migration + P09 share binding + G08 terminal QR
+PASS r12_metadata_import_rc0
+R12_OK metadata_idc=fixture-idc-map identity_idc=fixture-idc-map identity_mode=600 sni_guard=decoy/decoy.example.invalid identity_secret_free=True
+PASS r12_metadata_identity_fields
+P09_OK share_uses_user_binding=True uri_prefix=vless://11111111-2222-4333-8444-555555555555@example.com:9443
+PASS p09_per_user_reality_binding_share
+PASS g08_terminal_qr_rc0 bytes=6511 qrencode=4.1.1
+r12_guard_show_rc=0 out_sample={   "applicable": false,   "tls": "Reality",   "managedFront": false,   "enabled": false,   "status": "not-applicable",   "metadataSynced": false,   "evidence": [],   "warnings": [] } 
+PASS c23_legacy_purge_cli_rc0_removed_config
+## G14 Rill 1.10 real bundle uninstall (non-purge intent, purge RillML, failure recovery)
+RillML provenance version=1.10.0 commit=9dc3dabb7588
+PASS g14_real_bundle_provenance_1_10_0
+PASS g14_native_rillml_uninstall_not_supported_rc=2
+G14_INTENT_OK phases=prepared,committed events=2
+PASS g14_nonpurge_two_phase_intent_keeps_config_rillml
+PASS g14_cli_purge_rc0_removed_rillml_paths
+G14_ABORT_OK phases=prepared,aborted
+PASS g14_failure_abort_preserves_data_rc=1
+PASS g14_failure_recovery_purge_cleans_all
+## W01 signed script self-update + C23 allow-major / exit codes
+PASS w01_channel_configured
+PASS w01_script_update_rc0_signed_sha_verified
+PASS w01_health_failure_rolled_back_rc=1
+PASS w01_tampered_signature_rejected_rc=1
+PASS c23_allow_major_guard_rc4
+PASS c23_allow_major_cli_rc0_applied
+PASS c23_legacy_update_no_channel_rc3
+PASS c23_non_tty_menu_rc2
+## C24 legacy hidden parameter mappings
+PASS c24_alias_service-start_dispatch_help_rc0
+PASS c24_alias_service-stop_dispatch_help_rc0
+PASS c24_alias_service-restart_dispatch_help_rc0
+PASS c24_alias_rill-agent-auto-status_dispatch_help_rc0
+PASS c24_alias_rill-agent-route-stage_dispatch_help_rc0
+PASS c24_alias_rill-agent-auto-confirm_dispatch_help_rc0
+PASS c24_alias_rill-agent-auto-revoke_dispatch_help_rc0
+PASS c24_alias_rill-agent-fuse-ack_dispatch_help_rc0
+SUMMARY PASS=28 FAIL=0
+```
+
+## 定向回归单测（本地 Go 1.26.2 + Linux 容器 Go 1.27.4；输出仅测试名/包结果）
+```text
+# targeted regression tests (local Go 1.26.2; macOS skips Linux-only release asset cases)
+=== RUN   TestExecDNSProviderRunsHookWithChallengeRecord
+--- PASS: TestExecDNSProviderRunsHookWithChallengeRecord (0.69s)
+=== RUN   TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure
+--- PASS: TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure (1.52s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	2.693s
+acme_rc=0
+=== RUN   TestTripleAndReleaseVersionValidation
+--- PASS: TestTripleAndReleaseVersionValidation (0.00s)
+=== RUN   TestLoadPinAndSHA256SUMS
+--- PASS: TestLoadPinAndSHA256SUMS (0.00s)
+=== RUN   TestExtractHelperVerifiesMemberAndMode
+--- PASS: TestExtractHelperVerifiesMemberAndMode (0.01s)
+=== RUN   TestSHA256AndValidateScriptFile
+--- PASS: TestSHA256AndValidateScriptFile (0.00s)
+=== RUN   TestLoadIntentParsesNativeRill110NDJSON
+--- PASS: TestLoadIntentParsesNativeRill110NDJSON (0.00s)
+=== RUN   TestPrepareAndCommitWriteNativeCompatibleIntentLedger
+--- PASS: TestPrepareAndCommitWriteNativeCompatibleIntentLedger (0.03s)
+=== RUN   TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData
+--- PASS: TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData (0.03s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.492s
+rill_rc=0
+=== RUN   TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource
+--- PASS: TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource (0.03s)
+=== RUN   TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets
+--- PASS: TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	0.435s
+bridge_rc=0
+=== RUN   TestLegacyUpdateScriptNoChannelAndNonTTYExitCodes
+--- PASS: TestLegacyUpdateScriptNoChannelAndNonTTYExitCodes (0.01s)
+=== RUN   TestLegacyUpdateScriptAllowMajorCLIExitCodes
+    legacy_update_consistency_test.go:82: release manifests only carry Linux assets; full path is covered on Linux CI/containers
+--- SKIP: TestLegacyUpdateScriptAllowMajorCLIExitCodes (0.00s)
+=== RUN   TestLegacyUpdateScriptTamperedSignatureLeavesInstallUntouched
+--- PASS: TestLegacyUpdateScriptTamperedSignatureLeavesInstallUntouched (0.02s)
+=== RUN   TestLegacyFlagAliasesTranslate
+--- PASS: TestLegacyFlagAliasesTranslate (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.452s
+cli_rc=0
+=== RUN   TestSetSNIGuardRejectRemovesSites
+--- PASS: TestSetSNIGuardRejectRemovesSites (0.06s)
+=== RUN   TestSetSNIGuardIsolateRestoresFragment
+--- PASS: TestSetSNIGuardIsolateRestoresFragment (0.11s)
+=== RUN   TestSetSNIGuardDecoyGeneratesSite
+--- PASS: TestSetSNIGuardDecoyGeneratesSite (0.12s)
+=== RUN   TestSetSNIGuardRefusesDirectReality
+--- PASS: TestSetSNIGuardRefusesDirectReality (0.00s)
+=== RUN   TestSetSNIGuardRestoresOnNginxTestFailure
+--- PASS: TestSetSNIGuardRestoresOnNginxTestFailure (0.07s)
+=== RUN   TestSetSNIGuardRefusesPortConflict
+--- PASS: TestSetSNIGuardRefusesPortConflict (0.00s)
+=== RUN   TestEditTargetProbesEffectiveOrigin
+--- PASS: TestEditTargetProbesEffectiveOrigin (0.03s)
+=== RUN   TestEditTargetProbeFailureWritesNothing
+--- PASS: TestEditTargetProbeFailureWritesNothing (0.00s)
+=== RUN   TestEditNoProbeSkipsOriginProbe
+--- PASS: TestEditNoProbeSkipsOriginProbe (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.797s
+deploy_rc=0
+# Linux container targeted W01/C23 release asset test
+=== RUN   TestLegacyUpdateScriptAllowMajorCLIExitCodes
+--- PASS: TestLegacyUpdateScriptAllowMajorCLIExitCodes (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.017s
+linux_allow_major_rc=0
+```
+
+## 分项结论
+- **R12**：合成 Bash fixture 下 `metadata import` 将 `idc` 写入 `metadata.install.idc` 与 `identity.json`（0600），`reality_clients` 仅落 `identity.json`（不泄露到 metadata），`sni_guard` 由迁移 bridge 映射到 `metadata.sniGuard`（enabled/policy/decoyDomain）；metadata 不含 shortIds/reality_clients/secret。复测：容器 `R12_OK` + `TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets`。限制：真实 Bash 存量主机未端到端（环境条件），已以仓库合成夹具覆盖。
+- **P09**：`xray share --json` 输出 URI 使用元数据身份短 ID `sid=fedcba9876543210` 与 `/user-asset.css`，证实用户级 Reality 绑定在 share 中生效。
+- **G08**：`xray share --qr` rc=0，输出 6511 bytes，含 `qr:` 终端二维码（qrencode 4.1.1）。
+- **G14**：真实 Rill 1.10.0 bundle；原生 `rill-xray-agent rillml uninstall` 不支持（rc=2 `unsupported subcommand`，与真实 native 行为一致）；非 purge 两阶段 intent `prepared,committed` 保留 config/rillml；`--purge` rc=0 清理 RillML 路径；故障注入失败保留数据并写 `prepared,aborted`，重试 purge 全部清理。Go `uninstall.go` 已兼容真实 Rill 1.10 NDJSON intent 账本并修复非 purge 校验误判。
+- **W01**：`-u/--update` 映射 `update apply --script`：配置频道后签名 manifest apply rc=0，SHA256 校验通过，`var/lib/idleleo/release/state.json` 更新；健康检查失败（真实 ELF `/bin/true` 非 idleleo --version）rc=1 并回滚保留旧二进制与旧 state；篡改签名 rc=1 且安装不变。真实签名通道与本地 manifest 验证一致（未使用生产私钥）。
+- **C23**：allow-major 降级拦截 rc=4（`refused-downgrade`），带 `--allow-major` rc=0 应用；`-u` 无频道 rc=3；非 TTY 菜单 rc=2/no TTY；`xray uninstall --purge --container` rc=0，输出 `configPreserved=false` 且移除 xray 配置，与 Bash 旧参数一致性由 Go 测试 + 容器命令双覆盖。
+- **C24**：8 个旧隐藏参数（`--service-start/stop/restart`、`--rill-agent-auto-status/route-stage/auto-confirm/auto-revoke/fuse-ack`）均在 `legacy.go` 映射并实际 dispatch 到对应命令（`--help` rc=0，输出 `用法：idleleo ...`）；`TestLegacyFlagAliasesTranslate` 覆盖翻译。
+- **U09**：`TestEditTargetProbesEffectiveOrigin`、`TestEditTargetProbeFailureWritesNothing`、`TestEditNoProbeSkipsOriginProbe` 通过（编辑目标探测成功、失败不落盘、`--no-probe` 跳过）。
+- **GO01**：`internal/acme/dns.go` exec hook 增加超时控制与 `WaitDelay`，防子进程持 stdout 突破超时；`TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure` 覆盖超时、present 失败后 cleanup 仍执行、cleanup 失败透传、耗时上界，全部通过。
+- **N08/SNI Guard 相关**：`TestSetSNIGuardReject/Isolate/Decoy/RestoresOnNginxTestFailure/RefusesPortConflict` 及 `internal/deploy/guard_round3_test.go`（InspectSNIGuard 活跃证明/漂移检测）通过；真实 nginx 证据见 `round-20261221-n06-guard.txt`。
+
+未关闭项：真实 Bash 存量主机迁移与真实公网签名发布通道属于环境/发布门禁项，见 `13-REMAINING-LIMITATIONS.md`；生产签名匹配性由 `publish-go-bridge.yml` RC 门禁实测并如实记录。

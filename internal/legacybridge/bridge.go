@@ -534,6 +534,9 @@ func buildMetadata(audit Audit) ([]byte, error) {
 		if snap := legacyInstallSnapshot(audit.Root, audit.Port); snap != nil {
 			meta.Install = snap
 		}
+		if guard := legacySNIGuardSnapshot(audit.Root); guard != nil {
+			meta.SNIGuard = guard
+		}
 	}
 	b, err := json.MarshalIndent(meta, "", "  ")
 	if err != nil {
@@ -595,6 +598,55 @@ func legacyInstallSnapshot(root string, fallbackPort int) *store.InstallSnapshot
 		}
 	}
 	return snap
+}
+
+// legacySNIGuardSnapshot carries Bash's unknown-SNI guard fields into the
+// non-secret metadata record so a migrated reality-nginx node does not show
+// drift solely because Go never saw the policy change. Fields absent from old
+// installs yield nil and leave metadata unchanged.
+func legacySNIGuardSnapshot(root string) *store.SNIGuardState {
+	p := mustResolve(root, legacyConfigRel)
+	raw, err := os.ReadFile(p)
+	if err != nil {
+		return nil
+	}
+	var cfg map[string]any
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		return nil
+	}
+	str := func(key string) string {
+		if v, ok := cfg[key].(string); ok {
+			return strings.TrimSpace(v)
+		}
+		return ""
+	}
+	guard := strings.ToLower(str("reality_nginx_sni_guard"))
+	policy := strings.ToLower(str("unknown_sni_policy"))
+	decoy := str("decoy_domain")
+	if guard == "" && policy == "" && decoy == "" {
+		return nil
+	}
+	enabled := true
+	switch guard {
+	case "off", "false", "0", "no", "disabled":
+		enabled = false
+	}
+	switch policy {
+	case "reject":
+		policy = "reject"
+	case "decoy":
+		policy = "decoy"
+	default:
+		policy = "isolate"
+	}
+	if !enabled {
+		return &store.SNIGuardState{Enabled: false}
+	}
+	state := &store.SNIGuardState{Enabled: true, Policy: policy}
+	if policy == "decoy" {
+		state.DecoyDomain = decoy
+	}
+	return state
 }
 
 // persistLegacyIdentity imports Bash's .reality_clients / .idc sidecar so the

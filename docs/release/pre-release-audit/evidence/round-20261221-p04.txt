@@ -1,0 +1,31 @@
+# 2026-12-21 P04 --add-transport 生成 / share / apply 审计（隔离根 + 本地真实 Xray 配置校验桩；无公网）
+
+环境：Linux 容器 golang:1.27.4-bookworm；PR #232 分支（fix(xraycfg): --add-transport preserves TLS/None primary and appends requested transport，head 8dababfbb）。所有测试使用 t.TempDir() 隔离根与 stub 限制服务/探测，不写宿主；真实公网未参与。产品行为以 CLI/deploy/xraycfg 三层测试与实际生成 JSON 断言为准，不使用占位代码冒充。
+
+## 覆盖与结果（独立测试，均 PASS）
+- internal/xraycfg TestGenerateExtraTransportsKeepNonePrimaryInbound：
+  None 模式 ws 主入站（port 18087）+ ExtraTransports grpc（18088）生成 2 个 inbound，顺序为 ws 主、grpc 追加；默认 ShareConfig 仍为主 ws（port 18087，type=ws），显式 InboundIndex=1 才渲染 grpc（port 18088）。
+- internal/xraycfg TestGenerateExtraTransportsKeepTLSPrimaryInbound：
+  TLS 模式 ws 主入站（port 10080）+ 追加 xhttp（port 10081，listen 127.0.0.1）；Nginx 前端包含 10081 后端；默认 share 为主 TLS ws（PublicPort 8443，security=tls）。
+- internal/xraycfg TestGenerateRejectsDuplicateAndUnsupportedExtraTransports：
+  追加 ws（重复主传输）=> "already configured"；重复 grpc => "already configured"；未知 quic => "unsupported added transport"。
+- internal/xraycfg TestRealitySingleTransportKeepsRawPrimaryPlusRequested：
+  Reality 模式 Transport=ws 时生成 raw 主入站（security=reality）+ ws 追加，不替换 raw 主入站；TestRealityExtraTransportsIgnoredWithoutDuplication：ExtraTransports 不重复追加成第三个 inbound，仍 raw+ws。
+- internal/deploy TestEditConfigAddTransportSuccessAndRollback：
+  AddTransport=grpc apply 后配置 2 inbounds（ws 主 + grpc），report Changed 含 add-transport 且 ShareURI 为 type=ws；重启失败时配置恢复原字节并只保留 ws 主；重复 grpc 报 "already configured" 且不改配置。
+- internal/cli TestConfigEditAddTransportPreservesPrimaryAndShare：
+  安装 None(ws) 后 dry-run --add-transport grpc：报告 dryRun=true、changed=[add-transport]、配置字节未变；apply --yes --no-restart --no-probe：ws 主保留、grpc 追加、返回 shareUri 含 type=ws；再次追加 grpc/ws 均拒绝且配置不变；xray share 默认输出主 ws、--inbound 1 --public-security none 输出追加 grpc。
+- internal/cli TestConfigEditAddTransportSelfCheckFailureLeavesConfigUntouched：
+  xray -test 桩失败时 apply 拒绝、配置字节不变、无 .edit-candidate-* 临时文件泄漏。
+- internal/cli TestEditRequestFromFlagsAcceptsAddTransportAlone：--add-transport 可作为独立 edit 参数。
+- 既有 TestEditAddTransportPreservesPrimaryInbound 生成层回归 PASS。
+
+## 全量静态检查（P04 分支隔离 worktree）
+go vet ./... => exit 0；go build ./... => exit 0；go test ./... => exit 0；gofmt 产品文件无输出。
+GitHub CI 对 #232 的独立全量矩阵以 PR 实际状态为准（执行本证据时仍 pending/BLOCKED，未伪称已合入）。
+
+未关闭项：无代码缺陷；真实公网不适用。GitHub CI 合并状态跟踪中。
+
+## 容器运行补充（2026-12-21，虚拟 Linux 容器）
+- `round-20261221-remaining-runtime.txt` 中 `W01/C23` 的 `update apply --script` 仍通过签名 manifest 走 `internal/release`，`--add-transport` 的生成/share/apply 行为由上述独立测试覆盖；未使用占位 xray 冒充真实公网。
+- 未关闭项：仅 GitHub CI/合并状态，见最终发布就绪文档。

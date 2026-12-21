@@ -1,0 +1,89 @@
+# 2026-12-21 GO02 RFC2136 DNS-01（仿真环境：真实 BIND9 9.18.39 + dnsmasq 2.91 + 本地 Pebble）
+
+环境：**仿真环境**（非公网）。虚拟容器内真实 BIND9 9.18.39-0ubuntu0.24.04.9（zone `acme.test`、TSIG key `acme-update.`）+ 真实 dnsmasq 2.91（127.0.0.1:5353，用于验证 SOA 发现限制）+ 本地 Pebble ACME CA。测试用 TSIG secret 仅用于临时容器配置，未入库并在清理阶段删除。
+
+修复：`internal/acme` RFC2136 TSIG 算法名大小写/尾点规范化（PR #235），修复真实 BIND 使用 `hmac-sha256` 时的算法匹配；回归断言保持原样未降级。
+
+覆盖与结果（`SUMMARY PASS=16 FAIL=0`，退出码见日志）：
+- 自动发现 zone/TSIG：签发 rc=0、链校验通过、key 600/cert 644、TXT 清理无残留、强制续期 rc=0。
+- 显式 zone：签发 rc=0、TXT 清理无残留。
+- 错误 TSIG secret：拒绝且无证书；无 TSIG 的 update：被 BIND 拒绝（REFUSED）且无证书。
+- 不支持的 TSIG 算法：rc=1 fail-closed；不可达 resolver/nameserver：fail-closed。
+- dnsmasq SOA 查询限制：明确报错并提示 `--dns-zone`，显式 zone 更新仍不支持（rc=1）；缺失 nameserver 参数拒绝。
+- secret 不泄露到 CLI 输出。
+
+原始执行日志（仿真环境）：
+```text
+=== ENV: real BIND9 BIND 9.18.39-0ubuntu0.24.04.9-Ubuntu (Extended Support Version) <id:>; dnsmasq Dnsmasq version 2.91  Copyright (c) 2000-2025 Simon Kelley; local Pebble container; non-public CA ===
+--- BIND SOA authority answers (SOA discovery path) ---
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50312
+;; flags: qr aa rd; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: cc8f9d916fc125e6010000006b29439fc92da71452d54a09 (good)
+;; AUTHORITY SECTION:
+acme.test.		60	IN	SOA	ns.acme.test. hostmaster.acme.test. 9 3600 600 86400 60
+
+--
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59965
+;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: a4bd123df69a1a23010000006b29439f5c1e7f37d699975e (good)
+;; ANSWER SECTION:
+acme.test.		60	IN	SOA	ns.acme.test. hostmaster.acme.test. 9 3600 600 86400 60
+
+CMD auto_issue rc=0
+PASS auto_zone_tsig_issue_ok serial=38e5092b84db9028
+PASS auto_issue_chain_verifies
+PASS auto_key600_cert644
+PASS auto_issue_cleanup_txt_removed
+auto_serial=38E5092B84DB9028
+CMD auto_renew rc=0
+PASS auto_zone_tsig_force_renew_ok serial=0DC11F09C45001A1
+CMD explicit_issue rc=0
+PASS explicit_zone_tsig_issue_ok serial=18fba900ddf4adae
+PASS explicit_cleanup_txt_removed
+CMD wrong_secret rc=1
+ERR -12-21T15:20:20.603Z level=INFO msg="Deactivating authorization." url=https://pebble:14000/authZ/9YxtS1wtYGrEtUAlzOUn5Y1FVJUsR4NGXzbe3cMR5lY 操作失败：resolver: one or more domains had a problem: [wrongsecret.acme.test: dns01: error presenting token (wrongsecret.acme.test): rfc2136 update _acme-challenge.wrongsecret.acme.test.: dns: bad authentication] 
+PASS wrong_tsig_secret_rejected_no_cert
+CMD unsigned rc=1
+ERR REFUSED" time=2026-12-21T15:20:20.845Z level=INFO msg="Deactivating authorization." url=https://pebble:14000/authZ/BUbb0C4VVL9SOuEdFvG9G-wzSU17USEEOrfC0WbcbVc 操作失败：resolver: one or more domains had a problem: [unsigned.acme.test: dns01: error presenting token (unsigned.acme.test): rfc2136 update _acme-challenge.unsigned.acme.test. failed: REFUSED] 
+PASS unsigned_update_refused_by_bind_no_cert
+CMD bad_alg rc=1
+ERR 操作失败：unsupported RFC2136 TSIG algorithm "hmac-sha999" 
+PASS unsupported_tsig_algorithm_rejected rc=1
+CMD bad_resolver rc=1
+ERR T15:20:24.042Z level=INFO msg="Deactivating authorization." url=https://pebble:14000/authZ/dH5ZdvTDxASaiwa-NVJMJO0BGqMoed_vt-6yomzFQS0 操作失败：resolver: one or more domains had a problem: [badresolver.acme.test: dns01: time limit exceeded: last error: recursive nameservers: NS 192.0.2.1:53 returned NXDOMAIN for _acme-challenge.badresolver.acme.test.] 
+PASS bad_resolver_propagation_failed_no_cert rc=1
+INFO badresolver_txt_left=[]
+CMD bad_nameserver rc=1
+ERR l=INFO msg="Deactivating authorization." url=https://pebble:14000/authZ/YaWyBZepN3LOQoHYu5Z3iOGsOIIBBBu_ELhNxSkr9_g 操作失败：resolver: one or more domains had a problem: [badns.acme.test: dns01: error presenting token (badns.acme.test): rfc2136 update _acme-challenge.badns.acme.test.: read udp 127.0.0.1:45292->127.0.0.1:5399: read: connection refused] 
+PASS unreachable_rfc2136_nameserver_fails_closed
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 23004
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; EDE: 14 (Not Ready)
+CMD dnsmasq_discover rc=1
+ERR dns-zone" time=2026-12-21T15:20:24.282Z level=INFO msg="Deactivating authorization." url=https://pebble:14000/authZ/AYK0uph6czbjKX0KeH-Fw0DXIgC3dIvJT46ShJ3SON0 操作失败：resolver: one or more domains had a problem: [acme.test: dns01: error presenting token (acme.test): rfc2136 could not discover the zone for _acme-challenge.acme.test.; pass --dns-zone] 
+PASS dnsmasq_soa_discovery_limitation_reported_with_dns_zone_hint
+CMD dnsmasq_explicit rc=1
+ERR challenge.acme.test. failed: NOTIMP" time=2026-12-21T15:20:24.386Z level=INFO msg="Deactivating authorization." url=https://pebble:14000/authZ/ZG1KqixT863LyGovhswVOrFj_6tSO-39VpONCxeP-yU 操作失败：resolver: one or more domains had a problem: [acme.test: dns01: error presenting token (acme.test): rfc2136 update _acme-challenge.acme.test. failed: NOTIMP] 
+PASS dnsmasq_explicit_zone_update_unsupported_rc=1
+CMD missing_ns rc=1
+ERR 操作失败：--dns-provider rfc2136 requires --dns-nameserver (or IDLELEO_ACME_DNS_NAMESERVER) 
+PASS missing_nameserver_rejected
+PASS tsig_secret_not_leaked_in_cli_output
+SUMMARY PASS=16 FAIL=0
+```
+
+未关闭项：真实公网 DNS 服务商 TSIG/RFC2136 未测试（外部条件）；本地真实 BIND9 路径已验证。dnsmasq 仅支持 DNS 转发，不支持动态更新，其 SOA 查询限制已如实记录，不伪造通过。

@@ -33,6 +33,10 @@ const (
 // The hook is the generic escape hatch for DNS services without a built-in
 // driver; credentials stay in the hook's own environment and never enter the
 // CLI audit line (flag values are redacted by the host write gate).
+// execHookTimeout bounds one DNS hook invocation. It is a variable so tests
+// can exercise timeout and cleanup behavior without sleeping a minute.
+var execHookTimeout = 60 * time.Second
+
 type execDNSProvider struct {
 	program            string
 	propagationTimeout time.Duration
@@ -63,9 +67,12 @@ func challengeRecord(domain, keyAuth string) (fqdn, value string) {
 
 func (p *execDNSProvider) run(ctx context.Context, action, domain, keyAuth string) error {
 	fqdn, value := challengeRecord(domain, keyAuth)
-	runCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+	runCtx, cancel := context.WithTimeout(ctx, execHookTimeout)
 	defer cancel()
 	cmd := exec.CommandContext(runCtx, p.program, action, fqdn, value)
+	// A hook that spawns a background child holding stdout/stderr must not
+	// defeat the timeout: close the pipes shortly after the hook context ends.
+	cmd.WaitDelay = time.Second
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		msg := strings.TrimSpace(string(out))

@@ -1,0 +1,110 @@
+# 2026-12-21 全量静态检查 / 单元测试 / Race / i18n 门禁（Linux 容器 golang:1.27.4-bookworm，隔离挂载）
+
+环境：虚拟 Linux 容器 `golang:1.27.4-bookworm`（arm64 host 上运行，Go 1.27.4 bookworm），源码以只读意图挂载到 `/src`，`GOCACHE=/tmp/gocache`，`GOTOOLCHAIN=local`；测试使用 t.TempDir/隔离根，不写宿主。命令均带真实退出码记录。当前分支包含 R12/G14/W01/C23/C24/GO01 修复及 i18n allowlist 更新。
+
+```text
+## gofmt_product
+rc=0
+## gofmt_all
+artifacts/intake-20261121/xray-audit-20261121/probe.go
+docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/menu-probe.go
+rc=0
+## vet
+rc=0
+## build
+rc=0
+## test
+?   	github.com/hello-yunshu/Xray_bash_onekey/artifacts/intake-20261121/xray-audit-20261121	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.005s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	1.758s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	2.118s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.285s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	5.080s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.102s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.002s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.052s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.177s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	15.395s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.020s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.027s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.206s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.001s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.026s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	2.365s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.007s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.228s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.002s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.056s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.057s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.502s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.618s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.210s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.023s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.004s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.003s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.031s
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/e2e-diff/drivers	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/go-parity/acme	[no test files]
+rc=0
+## race
+?   	github.com/hello-yunshu/Xray_bash_onekey/artifacts/intake-20261121/xray-audit-20261121	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	1.010s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	3.079s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	1.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	2.706s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	1.671s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	5.924s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	9.035s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	1.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	1.090s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	3.146s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	16.813s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	1.051s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	1.030s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	2.208s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	1.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	1.190s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.565s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	1.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	7.269s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	1.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	1.230s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	1.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	1.041s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	1.512s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	1.424s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	1.213s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	1.109s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	1.015s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	1.042s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	1.366s
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/e2e-diff/drivers	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/go-parity/acme	[no test files]
+rc=0
+## i18n_check
+Go user-message source scan passed (162 product Go sources)
+rc=0
+## i18n_translate_check
+Go catalog validated: 1683 messages
+rc=0
+```
+
+结论：
+- `gofmt -l cmd internal` 与 `gofmt -l .` 无输出（rc=0）。
+- `go vet ./...` rc=0；`go build ./...` rc=0。
+- `go test ./...` rc=0；`go test -race ./...` rc=0（全部包通过，无 DATA RACE/失败）。
+- i18n：`check_go_user_messages.py` rc=0（162 个产品 Go 源扫描通过）；`translate_go.py --check` rc=0（1683 条 catalog 校验通过）。
+- 说明：首次在 Linux 容器运行发现新测试 `TestLegacyUpdateScriptAllowMajorCLIExitCodes` 使用了错误的 release state 路径且未按 Linux 资产校验失败路径断言；已修正测试夹具路径（`var/lib/idleleo/release/state.json`）后重跑全量通过，未降低任何既有断言。
+- 未关闭项：真实 GitHub CI 矩阵结果以各 PR 的 run 状态为准（当前队列 pending），不以此本地日志替代 CI。

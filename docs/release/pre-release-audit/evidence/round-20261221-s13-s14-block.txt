@@ -1,0 +1,194 @@
+# 2026-12-21 S13/S14 流量拦截（虚拟容器 + 真实 Loyalsoldier GeoData + 真实 Xray 26.11.9）
+
+环境：**虚拟容器**（非公网）。Ubuntu 24.04 arm64 容器内安装真实 Xray 26.11.9（git 676eaf6, go1.27.3 linux/arm64）与真实 Loyalsoldier GeoData（下载自官方发布资产，校验和如下），运行真实 `xray -test` 与服务状态检查；隔离根 `/tmp/block-audit` 内测试，不写宿主。
+
+真实 GeoData 资产：
+- `geoip.dat` sha256 `ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef`（16694876 bytes）
+- `geosite.dat` sha256 `31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602`（11869720 bytes）
+
+修复：Reality/Reality-Nginx 流量拦截探测在 block probe 缺少 host 时导致回滚（PR #236：`fix(block): fall back to target host for reality probe`），并保留既有回滚/断言。
+
+覆盖与结果（`SUMMARY PASS=36 FAIL=0`）：
+- 真实 GeoData 可用性：`geoip:cn/ru/ir/kp/gb/au/tr/private`、`geosite:cn`、`geosite:category-ads-all` 均通过真实 `xray -test`；`geosite:ru/ir/kp/gb/au/tr` 不存在（xray 返回加载失败），如实记录，不伪造通过（与 Bash 同源 GeoData 限制一致）。
+- 四类规则（domain/ip/protocol/geosite-geoip 等）及自定义 domain+ip 规则通过真实 `xray -test`；协议 bittorrent 被接受。
+- 国家输入校验：`CN/jp` 规范化；`c/chn/c1` 拒绝 rc=1；空值拒绝 rc=2；任意两字母 `zz` 在状态层接受但真实预设应用因 geosite/geoip 不存在 fail-closed。
+- 预设 `cn/ru/ir/kp/gb/au/tr` + 任意两字母：仅 `cn` apply 成功；其余 fail-closed 且配置 hash 不变（`geosite:<cc>` 不存在）。
+- 联合规则：应用 rc=0、真实 `xray -test` 通过、规则顺序/domainStrategy/sniffing 断言通过、xray 服务 active；`block status` ownedRuleCount=7 且 drift=false；`block off` 恢复字节级 baseline 并清空 owned rules；二次 off 拒绝且无变更。
+
+原始执行日志（虚拟容器）：
+```text
+=== ENV virtual container: xray=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64) ===
+GeoData SHA256:
+ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef  /etc/idleleo/share/xray/geoip.dat
+31d02d843e26c8d2cd99ddd914211b1c78bf70ebfac88ff77d27134ac8685602  /etc/idleleo/share/xray/geosite.dat
+GeoData sizes:
+/etc/idleleo/share/xray/geoip.dat 16694876
+/etc/idleleo/share/xray/geosite.dat 11869720
+baseline config sha256=a40122a73655e501bef0293e2e684d1d93d3edddbb89e8a5179b74760a6349bb
+=== Direct real xray -test availability of geosite/geoip selectors ===
+  xray-test geosite_cn rc=0 :: 2026/12/21 15:25:52.510493 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geoip_cn rc=0 :: 2026/12/21 15:25:52.580838 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_ru rc=23 :: 2026/12/21 15:25:52.613278 [Info] infra/conf/serial: Reading config: &{Name:/tmp/block-audit/geosite_ru.config.json Format:json} Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_ru.config.json] > infra/conf: fai
+  xray-test geoip_ru rc=0 :: 2026/12/21 15:25:52.630831 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_ir rc=23 :: 2026/12/21 15:25:52.669648 [Info] infra/conf/serial: Reading config: &{Name:/tmp/block-audit/geosite_ir.config.json Format:json} Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_ir.config.json] > infra/conf: fai
+  xray-test geoip_ir rc=0 :: 2026/12/21 15:25:52.696887 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_kp rc=23 :: 2026/12/21 15:25:52.717523 [Info] infra/conf/serial: Reading config: &{Name:/tmp/block-audit/geosite_kp.config.json Format:json} Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_kp.config.json] > infra/conf: fai
+  xray-test geoip_kp rc=0 :: 2026/12/21 15:25:52.733576 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_gb rc=23 :: A unified platform for anti-censorship. Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_gb.config.json] > infra/conf: failed to build routing configuration > infra/conf: invalid field rule > common/geodata: ill
+  xray-test geoip_gb rc=0 :: 2026/12/21 15:25:52.796882 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_au rc=23 :: A unified platform for anti-censorship. Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_au.config.json] > infra/conf: failed to build routing configuration > infra/conf: invalid field rule > common/geodata: ill
+  xray-test geoip_au rc=0 :: 2026/12/21 15:25:52.865431 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_tr rc=23 :: A unified platform for anti-censorship. Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_tr.config.json] > infra/conf: failed to build routing configuration > infra/conf: invalid field rule > common/geodata: ill
+  xray-test geoip_tr rc=0 :: 2026/12/21 15:25:52.910397 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geosite_zz rc=23 :: 2026/12/21 15:25:52.940972 [Info] infra/conf/serial: Reading config: &{Name:/tmp/block-audit/geosite_zz.config.json Format:json} Failed to start: main: failed to load config files: [/tmp/block-audit/geosite_zz.config.json] > infra/conf: fai
+  xray-test geoip_zz rc=23 :: 2026/12/21 15:25:52.953921 [Info] infra/conf/serial: Reading config: &{Name:/tmp/block-audit/geoip_zz.config.json Format:json} Failed to start: main: failed to load config files: [/tmp/block-audit/geoip_zz.config.json] > infra/conf: failed 
+  xray-test geosite_ads rc=0 :: 2026/12/21 15:25:52.969782 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test geoip_private rc=0 :: 2026/12/21 15:25:53.050470 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test bittorrent rc=0 :: 2026/12/21 15:25:53.078817 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+  xray-test custom_mix rc=0 :: 2026/12/21 15:25:53.098618 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW Configuration OK. 
+PASS geosite:cn available in real Loyalsoldier GeoData
+PASS geoip:cn available in real Loyalsoldier GeoData
+INFO geosite:ru NOT available rc=23
+PASS geoip:ru available in real Loyalsoldier GeoData
+INFO geosite:ir NOT available rc=23
+PASS geoip:ir available in real Loyalsoldier GeoData
+INFO geosite:kp NOT available rc=23
+PASS geoip:kp available in real Loyalsoldier GeoData
+INFO geosite:gb NOT available rc=23
+PASS geoip:gb available in real Loyalsoldier GeoData
+INFO geosite:au NOT available rc=23
+PASS geoip:au available in real Loyalsoldier GeoData
+INFO geosite:tr NOT available rc=23
+PASS geoip:tr available in real Loyalsoldier GeoData
+INFO geosite:zz NOT available rc=23
+INFO geoip:zz NOT available rc=23
+PASS geosite:category-ads-all available
+PASS geoip:private available
+PASS protocol bittorrent accepted by xray -test
+PASS custom domain+ip rule accepted
+=== CLI country code validation and two-letter acceptance ===
+CMD cli_upper rc=0
+PASS country add normalizes uppercase CN/jp
+CMD cli_remove_seed rc=0
+CMD cli_bad_c_ rc=1
+PASS country reject invalid 'c' rc=1
+CMD cli_bad_chn_ rc=1
+PASS country reject invalid 'chn' rc=1
+CMD cli_bad_c1_ rc=1
+PASS country reject invalid 'c1' rc=1
+CMD cli_bad__ rc=2
+PASS country reject invalid '' rc=2
+CMD cli_zz rc=0
+PASS arbitrary two-letter country zz accepted at state layer
+CMD cli_zz_rm rc=0
+=== CLI apply per-preset against real xray -test (expected cn pass; non-cn geosite absent -> fail closed rollback) ===
+CMD add_cn rc=0
+CMD apply_cn rc=0
+PASS preset cn apply succeeds real xray -test + restart
+CMD rm_cn rc=0
+CMD add_ru rc=0
+CMD apply_ru rc=1
+PASS preset ru apply fails closed on absent geosite:ru, config unchanged
+CMD rm_ru rc=0
+CMD add_ir rc=0
+CMD apply_ir rc=1
+PASS preset ir apply fails closed on absent geosite:ir, config unchanged
+CMD rm_ir rc=0
+CMD add_kp rc=0
+CMD apply_kp rc=1
+PASS preset kp apply fails closed on absent geosite:kp, config unchanged
+CMD rm_kp rc=0
+CMD add_gb rc=0
+CMD apply_gb rc=1
+PASS preset gb apply fails closed on absent geosite:gb, config unchanged
+CMD rm_gb rc=0
+CMD add_au rc=0
+CMD apply_au rc=1
+PASS preset au apply fails closed on absent geosite:au, config unchanged
+CMD rm_au rc=0
+CMD add_tr rc=0
+CMD apply_tr rc=1
+PASS preset tr apply fails closed on absent geosite:tr, config unchanged
+CMD rm_tr rc=0
+CMD add_zz rc=0
+CMD apply_zz rc=1
+PASS preset zz apply fails closed on absent geosite:zz, config unchanged
+CMD rm_zz rc=0
+CMD cleanup_off rc=0
+PASS block off after cn restores byte-identical baseline config
+=== Combined four Bash rule types + Go custom lists, xray -test, status, service restart, cleanup ===
+CMD c_ads rc=0
+CMD c_priv rc=0
+CMD c_bt rc=0
+CMD c_cn rc=0
+CMD c_cd_add rc=0
+CMD c_cd_on rc=0
+CMD c_ci_add rc=0
+CMD c_ci_on rc=0
+CMD c_apply rc=0
+PASS combined apply rc0 issued test passed
+combined apply out: {
+  "configured": true,
+  "applied": true,
+  "drift": false,
+  "ads": true,
+  "privateIp": true,
+  "bittorrent": true,
+  "countries": [
+    "cn"
+  ],
+  "customDomains": {
+    "enabled": true,
+    "items": [
+      "example.org"
+    ]
+  },
+  "customIps": {
+    "enabled": true,
+    "items": [
+      "203.0.113.0/24"
+    ]
+  },
+  "ownedRuleCount": 7,
+  "domainStrategy": "IPIfNonMatch",
+  "sniffingEnabled": true,
+  "geosite": {
+    "path": "/etc/idleleo/share/xray/geosite.dat",
+    "size": 11869720,
+    "mtime": "2026-12-21T15:15:29Z"
+  },
+  "geoip": {
+    "path": "/etc/idleleo/share/xray/geoip.dat",
+    "size": 16694876,
+    "mtime": "2026-12-21T15:08:53Z"
+  },
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "a40122a73655e501bef0293e2e684d1d93d3edddbb89e8a5179b74760a6349bb"
+PASS real xray -test passes combined live config
+domainStrategy= IPIfNonMatch
+rules= [{"domain": ["geosite:cn"], "outboundTag": "blocked", "type": "field"}, {"ip": ["geoip:cn"], "outboundTag": "blocked", "type": "field"}, {"outboundTag": "blocked", "protocol": ["bittorrent"], "type": "field"}, {"domain": ["geosite:category-ads-all"], "outboundTag": "blocked", "type": "field"}, {"ip": ["geoip:private"], "outboundTag": "blocked", "type": "field"}, {"domain": ["domain:example.org"], "outboundTag": "blocked", "type": "field"}, {"ip": ["203.0.113.0/24"], "outboundTag": "blocked", "type": "field"}, {"inboundTag": ["VLESS-Reality-in"], "outboundTag": "direct", "type": "field"}]
+sniffing= [('VLESS-Reality-in', {'destOverride': ['http', 'tls', 'quic'], 'enabled': True, 'routeOnly': True})]
+PASS combined rule order + sniffing + strategy verified
+PASS xray service active after combined apply
+CMD c_status rc=0
+PASS block status reports applied=true drift=false ownedRuleCount=7
+CMD c_off rc=0
+PASS block off restores byte-identical baseline config and clears owned rules
+PASS real xray -test passes restored config
+CMD c_status_off rc=0
+PASS status after off applied=false ownedRuleCount=0
+CMD c_off_again rc=1
+PASS second block off rejected with no change
+CMD c_ads_disable rc=0
+CMD c_private-ip_disable rc=0
+CMD c_bittorrent_disable rc=0
+CMD c_cn_rm rc=0
+CMD c_cd_dis rc=0
+CMD c_ci_dis rc=0
+CMD c_cd_rm rc=0
+CMD c_ci_rm rc=0
+final config sha256=a40122a73655e501bef0293e2e684d1d93d3edddbb89e8a5179b74760a6349bb baseline=a40122a73655e501bef0293e2e684d1d93d3edddbb89e8a5179b74760a6349bb
+SUMMARY PASS=36 FAIL=0
+```
+
+未关闭项：非 cn 国家预设依赖上游 GeoData 的 `geosite:<cc>` 资产；当前真实 GeoData 不含 `ru/ir/kp/gb/au/tr`，Go 与 Bash 同源行为均为 fail-closed；如需支持需上游资产或规则映射扩展（非当前 RC 阻塞）。
