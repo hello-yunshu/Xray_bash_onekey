@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -97,6 +99,31 @@ func TestKnownFlagFormsAreAccepted(t *testing.T) {
 		code, out, errOut := run(t, full...)
 		if code != 0 {
 			t.Errorf("%v: code=%d out=%q err=%q", args, code, out, errOut)
+		}
+	}
+}
+
+// TestScheduleInstallAcceptsScriptFlagNames pins the flag spellings install.sh
+// and the maintenance menu pass to `schedule install`.
+func TestScheduleInstallAcceptsScriptFlagNames(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	code, out, errOut := run(t, "--root", root, "--lang", "en", "--json", "schedule", "install",
+		"--cert-domain", "example.com",
+		"--cert-webroot", "etc/idleleo/conf",
+		"--cert-out", "etc/idleleo/cert/xray.crt",
+		"--cert-key-out", "etc/idleleo/cert/xray.key",
+		"--acme-production", "--interval", "21600", "--container")
+	if code != 0 {
+		t.Fatalf("schedule install rc=%d out=%q err=%q", code, out, errOut)
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "etc/idleleo/schedule/jobs.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"etc/idleleo/cert/xray.crt", "etc/idleleo/cert/xray.key", "example.com"} {
+		if !strings.Contains(string(raw), want) {
+			t.Errorf("schedule config missing %q: %s", want, raw)
 		}
 	}
 }

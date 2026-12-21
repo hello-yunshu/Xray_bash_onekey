@@ -489,18 +489,6 @@
     },
     {
       "path": "internal/app/app.go",
-      "literal": "real-root changes require manager metadata",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/app/app.go",
-      "literal": "real-root changes require metadata with runtimeSha256",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/app/app.go",
       "literal": "real-root changes require metadata with runtimeSha256",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
@@ -556,12 +544,6 @@
     {
       "path": "internal/backup/backup.go",
       "literal": "archive entry has an invalid size: %q",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/backup/backup.go",
-      "literal": "archive entry is not a regular file: %q",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -770,12 +752,6 @@
       "kind": "localized-usage",
       "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
       "catalogKey": "cli.usage.inboundNotObject"
-    },
-    {
-      "path": "internal/change/change.go",
-      "literal": "journal: ",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     },
     {
       "path": "internal/change/change.go",
@@ -5083,12 +5059,6 @@
     },
     {
       "path": "internal/legacybridge/bridge.go",
-      "literal": "audit failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
       "literal": "back up existing metadata failed",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
@@ -5335,18 +5305,6 @@
     },
     {
       "path": "internal/legacybridge/bridge.go",
-      "literal": "journal unusable",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "migration blocked by audit",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
       "literal": "migration blocked by audit",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
@@ -5515,49 +5473,7 @@
     },
     {
       "path": "internal/legacybridge/bridge.go",
-      "literal": "write journal failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "write journal failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "write journal failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "write journal failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "write journal failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "write journal failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
       "literal": "write metadata failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/bridge.go",
-      "literal": "write plan failed",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     },
@@ -5737,18 +5653,6 @@
     },
     {
       "path": "internal/legacybridge/metadata.go",
-      "literal": "build metadata failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/metadata.go",
-      "literal": "build metadata failed",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/metadata.go",
       "literal": "cannot create the deactivate archive directory",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
@@ -5762,12 +5666,6 @@
     {
       "path": "internal/legacybridge/metadata.go",
       "literal": "cannot read the bridge journal",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/metadata.go",
-      "literal": "cannot read the runtime config",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     },
@@ -5869,12 +5767,6 @@
     },
     {
       "path": "internal/legacybridge/metadata.go",
-      "literal": "invalid root",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/metadata.go",
       "literal": "manager metadata already exists; import never overwrites the single source of truth",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
@@ -5882,12 +5774,6 @@
     {
       "path": "internal/legacybridge/metadata.go",
       "literal": "manager metadata changed since the export; export again before deactivating",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/legacybridge/metadata.go",
-      "literal": "manager metadata is not readable",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     },
@@ -7855,12 +7741,6 @@
     },
     {
       "path": "internal/xraycfg/xraycfg.go",
-      "literal": "    servername: %s\n",
-      "kind": "machine",
-      "reason": "Machine-readable configuration/template or stable key=value report; keys, directives and values must not be translated. Human menu pages localize their summary and may show this only as raw detail."
-    },
-    {
-      "path": "internal/xraycfg/xraycfg.go",
       "literal": "    uuid: %s\n",
       "kind": "machine",
       "reason": "Machine-readable configuration/template or stable key=value report; keys, directives and values must not be translated. Human menu pages localize their summary and may show this only as raw detail."
@@ -8474,6 +8354,12 @@
     {
       "path": "internal/cli/rill.go",
       "literal": "download %s exceeds %d bytes",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/backup/backup.go",
+      "literal": "archive entry is not a regular file: %q",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
