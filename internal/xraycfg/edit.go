@@ -25,6 +25,10 @@ type EditDefaults struct {
 	// carries them.
 	LinkFingerprint string
 	LinkSpiderX     string
+	// RedirectPort is the live HTTP->HTTPS listener port parsed from the
+	// managed 01-xray-80.conf fragment (80 when absent). Keeping it in the
+	// patch base prevents unrelated TLS edits from resetting it to 80.
+	RedirectPort int
 	// RoutingBlock is the traffic-block state loaded from traffic_blocker.json.
 	// Nil keeps the pre-C2 contract: any routing diff is refused.
 	RoutingBlock *BlockState
@@ -89,12 +93,13 @@ type ShortIDLink struct {
 // EditResult reports what the patch changed and whether the change can drop
 // live client sessions.
 type EditResult struct {
-	Changed    []string
-	Mode       string
-	Transport  string
-	Port       int
-	PublicPort int
-	Listen     string
+	Changed      []string
+	Mode         string
+	Transport    string
+	Port         int
+	PublicPort   int
+	RedirectPort int
+	Listen       string
 	// Target and ServerNames are the effective Reality values after the patch,
 	// used by the edit path to probe the origin before saving.
 	Target      string
@@ -302,6 +307,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		Transport:         spec.Transport,
 		Port:              spec.Port,
 		PublicPort:        spec.PublicPort,
+		RedirectPort:      spec.RedirectPort,
 		Listen:            spec.Listen,
 		Target:            spec.Target,
 		ServerNames:       append([]string(nil), spec.ServerNames...),
@@ -444,7 +450,7 @@ func firstShortID(ids []string) string {
 func nginxOnlyChange(changed []string) bool {
 	for _, field := range changed {
 		switch field {
-		case "domain", "cert-file", "cert-key-file":
+		case "domain", "cert-file", "cert-key-file", "redirect-port":
 			return true
 		}
 	}
@@ -842,21 +848,25 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 		return Spec{}, false, fmt.Errorf("runtime config has no vless inbound")
 	}
 	spec := Spec{
-		Mode:        base.Mode,
-		Port:        asInt(first["port"]),
-		Listen:      asString(first["listen"]),
-		PublicPort:  base.PublicPort,
-		Domain:      base.Domain,
-		CertFile:    base.CertFile,
-		KeyFile:     base.KeyFile,
-		Path:        defaultPath,
-		ServiceName: defaultGRPCService,
+		Mode:         base.Mode,
+		Port:         asInt(first["port"]),
+		Listen:       asString(first["listen"]),
+		PublicPort:   base.PublicPort,
+		RedirectPort: base.RedirectPort,
+		Domain:       base.Domain,
+		CertFile:     base.CertFile,
+		KeyFile:      base.KeyFile,
+		Path:         defaultPath,
+		ServiceName:  defaultGRPCService,
 	}
 	if base.Mode == ModeTLS {
 		// TLS keeps Xray on a pool port; the public port lives in Nginx. When
 		// the front predates CertFile parsing, fall back to the generator
 		// default so the comparison stays honest.
 		spec.Port = base.PublicPort
+		if spec.RedirectPort == 0 {
+			spec.RedirectPort = 80
+		}
 		if spec.CertFile == "" {
 			spec.CertFile = DefaultCertFile
 		}
