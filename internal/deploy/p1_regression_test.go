@@ -3,13 +3,62 @@ package deploy
 import (
 	"context"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
+
+func TestMarkKeptCertificateCreatesUserManagedMarker(t *testing.T) {
+	root := t.TempDir()
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cert := filepath.Join(root, xraycfg.DefaultCertFile)
+	key := filepath.Join(root, xraycfg.DefaultKeyFile)
+	if err := os.MkdirAll(filepath.Dir(cert), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cert, []byte("CERT"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(key, []byte("KEY"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	warning, err := markKeptCertificate(paths, InstallSpec{Mode: xraycfg.ModeTLS})
+	if err != nil {
+		t.Fatalf("mark kept cert: %v", err)
+	}
+	if warning == "" || !acme.IsUserManaged(cert) {
+		t.Fatalf("custom cert not marked user-managed: warning=%q", warning)
+	}
+	// Second pass must be a no-op and must not warn again.
+	if warning, err := markKeptCertificate(paths, InstallSpec{Mode: xraycfg.ModeTLS}); err != nil || warning != "" {
+		t.Fatalf("second pass: warning=%q err=%v", warning, err)
+	}
+	// A manager-owned pair must never be re-marked user-managed.
+	root2 := t.TempDir()
+	paths2, _ := host.NewPaths(root2)
+	cert2 := filepath.Join(root2, xraycfg.DefaultCertFile)
+	key2 := filepath.Join(root2, xraycfg.DefaultKeyFile)
+	_ = os.MkdirAll(filepath.Dir(cert2), 0o755)
+	_ = os.WriteFile(cert2, []byte("CERT2"), 0o644)
+	_ = os.WriteFile(key2, []byte("KEY2"), 0o600)
+	if err := acme.AdoptManaged(cert2, key2, ""); err != nil {
+		t.Fatal(err)
+	}
+	if warning, err := markKeptCertificate(paths2, InstallSpec{Mode: xraycfg.ModeTLS}); err != nil || warning != "" {
+		t.Fatalf("managed cert treated as custom: warning=%q err=%v", warning, err)
+	}
+	if acme.IsUserManaged(cert2) {
+		t.Fatal("managed cert gained user-managed marker")
+	}
+}
 
 func TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding(t *testing.T) {
 	root, configPath, old := editSandbox(t)

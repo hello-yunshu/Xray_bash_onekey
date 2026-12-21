@@ -21,6 +21,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/container"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
@@ -716,7 +717,21 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if rep.NginxVerified {
 		rep.Warnings = append(rep.Warnings, "nginx-syntax-verified; routing verified only by the Docker e2e harness")
 	}
+	// T11: a certificate pair that was kept from the operator (not issued by
+	// this manager) is marked user-managed before any renewal can run, matching
+	// Bash ssl_judge_and_install.
+	markCert := func() error {
+		if warning, markErr := markKeptCertificate(paths, spec); markErr != nil {
+			return markErr
+		} else if warning != "" && !containsWarning(rep.Warnings, warning) {
+			rep.Warnings = append(rep.Warnings, warning)
+		}
+		return nil
+	}
 	if spec.NoService || !serviceManaged(paths.Root) {
+		if err := markCert(); err != nil {
+			return fail(err)
+		}
 		if err := journalMarkCommitted(paths, &j); err != nil {
 			return fail(err)
 		}
@@ -741,10 +756,56 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// otherwise race the first listen() on a slow or emulated host. Best effort:
 	// a port that never opens is still reported by the caller's own probe.
 	waitForListener(ctx, 10*time.Second, "127.0.0.1", spec.PublicPort)
+	if err := markCert(); err != nil {
+		return fail(err)
+	}
 	if err := journalMarkCommitted(paths, &j); err != nil {
 		return fail(err)
 	}
 	return rep, nil
+}
+
+// markKeptCertificate blocks native renewal from overwriting an operator
+// supplied certificate pair. A fresh install whose pair is missing is left
+// alone; only an existing pair that lacks both ownership markers is claimed as
+// user-managed (mirrors Bash ssl_judge_and_install keep path).
+func markKeptCertificate(paths host.Paths, spec InstallSpec) (string, error) {
+	certPath, keyPath := spec.CertFile, spec.KeyFile
+	if certPath == "" && (spec.Mode == xraycfg.ModeTLS || spec.Mode == "") {
+		certPath, keyPath = xraycfg.DefaultCertFile, xraycfg.DefaultKeyFile
+	}
+	if certPath == "" || keyPath == "" {
+		return "", nil
+	}
+	rooted := func(p string) string {
+		if filepath.IsAbs(p) {
+			return filepath.Join(paths.Root, p)
+		}
+		return filepath.Join(paths.Root, p)
+	}
+	certHost, keyHost := rooted(certPath), rooted(keyPath)
+	if _, err := os.Stat(certHost); err != nil {
+		return "", nil
+	}
+	if _, err := os.Stat(keyHost); err != nil {
+		return "", nil
+	}
+	if acme.IsUserManaged(certHost) || acme.HasManagedOwnership(certHost) {
+		return "", nil
+	}
+	if err := acme.MarkUserManaged(certHost); err != nil {
+		return "", fmt.Errorf("mark kept certificate %s as user-managed: %w", certPath, err)
+	}
+	return fmt.Sprintf("existing certificate %s kept and marked user-managed; native renewal will not overwrite it", certPath), nil
+}
+
+func containsWarning(warnings []string, target string) bool {
+	for _, w := range warnings {
+		if w == target {
+			return true
+		}
+	}
+	return false
 }
 
 // waitForListener blocks until addr accepts a TCP connection or budget expires.

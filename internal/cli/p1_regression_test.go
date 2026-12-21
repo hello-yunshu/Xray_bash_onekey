@@ -1,10 +1,17 @@
 package cli
 
 import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
@@ -105,5 +112,135 @@ func TestMenuConfigEditOffersUUID5Mapping(t *testing.T) {
 	args := menuConfigEditArgs(config{root: "/"}, *field, "demo-map", true)
 	if !containsArg(args, "--uuid5") || !containsArg(args, "demo-map") {
 		t.Fatalf("args=%v", args)
+	}
+}
+
+func TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair(t *testing.T) {
+	root := t.TempDir()
+	// The fallback must bootstrap acme.sh itself when it is missing; serve a
+	// local bootstrap script that installs the fake acme.sh under $HOME.
+	fakeACME := `#!/bin/bash
+args=("$@")
+for ((i=0;i<${#args[@]};i++)); do
+  case "${args[i]}" in
+    --key-file) printf 'KEY-CONTENT\n' > "${args[i+1]}" ;;
+    --fullchain-file) printf 'CERT-CONTENT\n' > "${args[i+1]}" ;;
+  esac
+done
+exit 0
+`
+	bootstrap := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		fmt.Fprintf(w, "#!/bin/bash\nmkdir -p \"$HOME/.acme.sh\"\ncat > \"$HOME/.acme.sh/acme.sh\" <<'ACME_EOF'\n%s\nACME_EOF\nchmod 755 \"$HOME/.acme.sh/acme.sh\"\n", fakeACME)
+	}))
+	defer bootstrap.Close()
+	t.Setenv("IDLELEO_ACME_SH_BOOTSTRAP_URL", bootstrap.URL)
+	certDir := filepath.Join(root, "etc/idleleo/cert")
+	if err := os.MkdirAll(certDir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	cert := filepath.Join(certDir, "example.crt")
+	key := filepath.Join(certDir, "example.key")
+	webroot := filepath.Join(root, "var/www")
+	if err := os.MkdirAll(webroot, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	args := func(extra ...string) []string {
+		base := []string{"--root", root, "xray", "cert", "issue", "--domain", "example.com",
+			"--webroot", webroot, "--cert-out", cert, "--key-out", key, "--legacy-acme-sh", "--json"}
+		return append(base, extra...)
+	}
+	code, _, errOut := run(t, args()...)
+	if code != 0 {
+		t.Fatalf("legacy issue rc=%d err=%q", code, errOut)
+	}
+	if body, err := os.ReadFile(cert); err != nil || !strings.Contains(string(body), "CERT-CONTENT") {
+		t.Fatalf("cert not installed: %q err=%v", body, err)
+	}
+	if !acme.HasManagedOwnership(cert) {
+		t.Fatal("legacy acme.sh issuance did not record managed ownership")
+	}
+	// A custom pair carrying .user-managed must be refused without --takeover.
+	if err := acme.MarkUserManaged(cert); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errOut = run(t, args()...)
+	if code == 0 || !strings.Contains(errOut, "user-managed") {
+		t.Fatalf("user-managed pair was not protected: rc=%d err=%q", code, errOut)
+	}
+	if body, _ := os.ReadFile(cert); !strings.Contains(string(body), "CERT-CONTENT") {
+		t.Fatalf("user-managed cert overwritten: %q", body)
+	}
+	code, _, errOut = run(t, args("--takeover")...)
+	if code != 0 {
+		t.Fatalf("takeover rc=%d err=%q", code, errOut)
+	}
+	if acme.IsUserManaged(cert) {
+		t.Fatal("takeover did not clear user-managed marker after adopting")
+	}
+	// An existing unmarked pair is also refused unless adopted explicitly.
+	certDir2 := filepath.Join(root, "etc/idleleo/cert2")
+	if err := os.MkdirAll(certDir2, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	cert2 := filepath.Join(certDir2, "other.crt")
+	key2 := filepath.Join(certDir2, "other.key")
+	if err := os.WriteFile(cert2, []byte("CUSTOM\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	other := []string{"--root", root, "xray", "cert", "issue", "--domain", "other.example.com",
+		"--webroot", webroot, "--cert-out", cert2, "--key-out", key2, "--legacy-acme-sh", "--json"}
+	code, _, errOut = run(t, other...)
+	if code == 0 || !strings.Contains(errOut, "ownership") {
+		t.Fatalf("unmarked pair was not protected: rc=%d err=%q", code, errOut)
+	}
+}
+
+func TestCertAutoUpdateInstallsThirtyDayScheduleAndCleansLegacyCron(t *testing.T) {
+	root := t.TempDir()
+	cron := filepath.Join(root, "var/spool/cron/crontabs/root")
+	if err := os.MkdirAll(filepath.Dir(cron), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cron, []byte("0 3 * * * /etc/idleleo/scripts/ssl_update.sh\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, out, errOut := run(t, "--root", root, "xray", "cert", "auto-update",
+		"--domain", "example.com", "--webroot", filepath.Join(root, "www"),
+		"--cert-out", filepath.Join(root, "cert/xray.crt"), "--key-out", filepath.Join(root, "cert/xray.key"), "--json")
+	if code != 0 {
+		t.Fatalf("cert auto-update rc=%d out=%q err=%q", code, out, errOut)
+	}
+	var doc struct {
+		Configured  bool   `json:"configured"`
+		Installed   bool   `json:"installed"`
+		Domain      string `json:"domain"`
+		RenewBefore string `json:"renewBefore"`
+	}
+	if err := json.Unmarshal([]byte(out), &doc); err != nil {
+		t.Fatalf("decode report %q: %v", out, err)
+	}
+	if !doc.Configured || !doc.Installed || doc.Domain != "example.com" || doc.RenewBefore != "720h0m0s" {
+		t.Fatalf("auto-update report=%+v (want 30-day window installed)", doc)
+	}
+	if body, _ := os.ReadFile(cron); strings.Contains(string(body), "ssl_update.sh") {
+		t.Fatalf("legacy ssl_update cron survived auto-update: %s", body)
+	}
+	// A second run reuses the installed schedule instead of reinstalling.
+	code, out, errOut = run(t, "--root", root, "xray", "cert", "auto-update", "--json")
+	if code != 0 {
+		t.Fatalf("cert auto-update second rc=%d out=%q err=%q", code, out, errOut)
+	}
+	var second struct {
+		Configured  bool   `json:"configured"`
+		Installed   bool   `json:"installed"`
+		Domain      string `json:"domain"`
+		RenewBefore string `json:"renewBefore"`
+	}
+	if err := json.Unmarshal([]byte(out), &second); err != nil {
+		t.Fatal(err)
+	}
+	if !second.Configured || second.Installed || second.Domain != "example.com" || second.RenewBefore != "720h0m0s" {
+		t.Fatalf("second auto-update report=%+v", second)
 	}
 }
