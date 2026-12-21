@@ -75,7 +75,7 @@ def build_native(path, target, required_package, output):
     that an adapter *calls* a package for every operation.
     """
     if not required_package or '/internal/' not in required_package:
-        raise ValueError('--require-package must name an exact production internal Go package')
+        raise ValueError('--require-package/--adapter-require-package must name an exact production internal Go package')
     commit = clean_native_source(path)
     module = run(['go', 'list', '-m'], cwd=path)
     deps = run(['go', 'list', '-deps', '-f', '{{.ImportPath}}', target], cwd=path)
@@ -107,7 +107,8 @@ def main():
     p.add_argument('--require-live', action='store_true')
     p.add_argument('--native-go-dir', type=Path)
     p.add_argument('--native-package', default='./cmd/parity-adapter')
-    p.add_argument('--require-package', help='exact production internal package imported by adapter')
+    p.add_argument('--require-package', help='exact production internal package imported by the native adapter')
+    p.add_argument('--adapter-require-package', help='explicit production internal package imported by the L0 adapter (defaults to --require-package)')
     p.add_argument('--require-native-l0', action='store_true')
     p.add_argument('--go-binary', type=Path, help='UNTRUSTED demo executable, never accepted for native qualification')
     p.add_argument('--require-release', action='store_true', help='retired: L0 alone must never be a release gate')
@@ -140,7 +141,8 @@ def main():
         adapter = scratch/'adapter'
         if a.native_go_dir:
             try:
-                provenance = build_native(a.native_go_dir, a.native_package, a.require_package, adapter)
+                adapter_package = a.adapter_require_package or a.require_package
+                provenance = build_native(a.native_go_dir, a.native_package, adapter_package, adapter)
             except (ValueError, OSError) as e:
                 print('BLOCKED native Go adapter:', str(e), file=sys.stderr)
                 return 3

@@ -23,6 +23,7 @@ def main():
  p.add_argument('--bash-repo',type=Path)
  p.add_argument('--native-go-dir',type=Path)
  p.add_argument('--require-package')
+ p.add_argument('--adapter-require-package',help='production internal package imported by the L0 adapter (defaults to --require-package)')
  p.add_argument('--native-package',default='./cmd/parity-adapter')
  p.add_argument('--go-cli-package',default='./cmd/idleleo')
  a=p.parse_args()
@@ -55,6 +56,7 @@ def main():
    l0=subprocess.run([sys.executable,str(ROOT/'scripts/run_parity.py'),'--bash-repo',str(a.bash_repo),
       '--require-live','--native-go-dir',str(a.native_go_dir),
       '--native-package',a.native_package,'--require-package',a.require_package,
+      *(['--adapter-require-package',a.adapter_require_package] if a.adapter_require_package else []),
       '--require-native-l0','--evidence',str(tmp/'l0')],timeout=240)
    if l0.returncode:
     print('RELEASE BLOCKED: native source-built L0 failed',file=sys.stderr);return 2
