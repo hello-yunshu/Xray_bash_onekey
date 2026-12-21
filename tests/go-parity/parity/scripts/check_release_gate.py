@@ -39,6 +39,18 @@ def main():
   print('PENDING:',','.join(pending))
   print('MISSING TESTS:',','.join(missing))
   return 2
+ p0=[f for f in feats if f.get('priority')=='P0']
+ if len(p0)!=20:
+  print(f'RELEASE BLOCKED: P0 ledger count is {len(p0)}, expected 20',file=sys.stderr);return 2
+ for f in feats:
+  if f['status']=='APPROVED_SAFE_DIVERGENCE':
+   ap=f.get('approval') or {}
+   if not (ap.get('approvedBy') and ap.get('approvedAt') and ap.get('acceptedLoss') and ap.get('mitigations')):
+    print(f"RELEASE BLOCKED: {f['id']} APPROVED_SAFE_DIVERGENCE lacks approval metadata",file=sys.stderr);return 2
+ for name in sorted(EXPECTED):
+  fixture=ROOT/'features'/f'{name}_test.py'
+  if 'check(True' in fixture.read_text(encoding='utf-8'):
+   print(f'RELEASE BLOCKED: {name} fixture contains unconditional check(True)',file=sys.stderr);return 2
  if not a.bash_repo or not a.native_go_dir or not a.require_package:
   print('RELEASE BLOCKED: full pinned Bash checkout, Go source checkout and required production package mandatory',file=sys.stderr)
   return 3

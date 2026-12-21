@@ -1,0 +1,156 @@
+binary: idleleo 0.3.0-rc.2（Go）
+xray: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+nginx: nginx version: nginx/1.18.0 (Ubuntu)
+=== generate reality ===
+{
+  "mode": "reality",
+  "transport": "raw",
+  "port": 443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "9a6173ac-04da-5cb3-ae00-dcda93b28edc",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "9a6173ac-04da-5cb3-ae00-dcda93b28edc",
+  "idc": "71b970eac49c2e00",
+  "spiderX": "/api/status/a87l6vs3",
+  "shortId": "92d04ee34457e1bd",
+  "shortIds": [
+    "92d04ee34457e1bd"
+  ],
+  "privateKey": "[REDACTED]",
+  "publicKey": "8TuS-iS0ybhkBmgNYfQ7G_4Jl2lZgObrtJs3RtVssTk",
+  "serverName": "example.com",
+  "target": "example.com:443",
+  "shareUri": "vless://9a6173ac-04da-5cb3-ae00-dcda93b28edc@example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=8TuS-iS0ybhkBmgNYfQ7G_4Jl2lZgObrtJs3RtVssTk&sid=92d04ee34457e1bd&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: 9a6173ac-04da-5cb3-ae00-dcda93b28edc\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: 8TuS-iS0ybhkBmgNYfQ7G_4Jl2lZgObrtJs3RtVssTk\n      short-id: 92d04ee34457e1bd\n",
+  "warnings": []
+}
+generate_rc=0
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/22 04:49:22.243875 [Info] infra/conf/serial: Reading config: &{Name:/tmp/rc2evidence/real/reality/config.json Format:json}
+Configuration OK.
+xray_test_rc=0
+=== generate ws ===
+{
+  "mode": "none",
+  "transport": "ws",
+  "port": 10086,
+  "publicPort": 10086,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "24f5ffa5-de9b-5246-8c33-c8f6dc83fa0e",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "24f5ffa5-de9b-5246-8c33-c8f6dc83fa0e",
+  "idc": "29ea867e4c629732",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://24f5ffa5-de9b-5246-8c33-c8f6dc83fa0e@127.0.0.1:10086?encryption=none&security=none&type=ws&path=/aeac3f/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 10086\n    uuid: 24f5ffa5-de9b-5246-8c33-c8f6dc83fa0e\n    network: ws\n    udp: true\n    ws-opts:\n      path: /aeac3f/\n",
+  "warnings": []
+}
+generate_rc=0
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/22 04:49:22.264260 [Info] infra/conf/serial: Reading config: &{Name:/tmp/rc2evidence/real/ws/config.json Format:json}
+2026/12/22 04:49:22.265233 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+Configuration OK.
+xray_test_rc=0
+=== generate tls ===
+{
+  "mode": "tls",
+  "transport": "ws",
+  "port": 10001,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "8974c16f-1307-5d87-be81-cca8bf1225db",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "8974c16f-1307-5d87-be81-cca8bf1225db",
+  "idc": "b70aca1aad4e0853",
+  "privateKey": "",
+  "publicKey": "",
+  "serverName": "example.test",
+  "shareUri": "vless://8974c16f-1307-5d87-be81-cca8bf1225db@example.test:443?encryption=none&security=tls&sni=example.test&type=ws&path=/0ce0/&host=example.test#idleleo-tls",
+  "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: example.test\n    port: 443\n    uuid: 8974c16f-1307-5d87-be81-cca8bf1225db\n    network: ws\n    udp: true\n    tls: true\n    servername: example.test\n    ws-opts:\n      path: /0ce0/\n      headers:\n        Host: example.test\n",
+  "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 443 ssl reuseport;\n    listen [::]:443 ssl reuseport;\n    listen 443 quic reuseport;\n    listen [::]:443 quic reuseport;\n\n    http2 on;\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       /tmp/rc2evidence/real/cert.pem;\n    ssl_certificate_key   /tmp/rc2evidence/real/key.pem;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           example.test;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /0ce0/ {\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $http_host;\n        proxy_pass http://xray-ws-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
+  "nginxFragments": {
+    "01-xray-80.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 80;\n    listen [::]:80;\n    server_name example.test;\n\n    location ^~ /.well-known/acme-challenge/ {\n        root /etc/idleleo/conf;\n        default_type \"text/plain\";\n        allow all;\n    }\n    location = /.well-known/acme-challenge/ {\n        return 404;\n    }\n\n    location / {\n        return 301 https://example.test$request_uri;\n    }\n}\n",
+    "02-xray-server.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nupstream xray-ws-server {\n    include /etc/idleleo/conf/nginx/*.wsServers;\n}\n\n",
+    "127.0.0.1.wsServers": "server 127.0.0.1:10001 weight=50 max_fails=2 fail_timeout=10;\n"
+  },
+  "warnings": [
+    "ws port 10000 is in use on 127.0.0.1; trying the next candidate"
+  ]
+}
+generate_rc=0
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/22 04:49:22.287600 [Info] infra/conf/serial: Reading config: &{Name:/tmp/rc2evidence/real/tls/config.json Format:json}
+2026/12/22 04:49:22.288529 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+Configuration OK.
+xray_test_rc=0
+=== tls nginx generate ===
+{
+  "mode": "tls",
+  "transport": "ws",
+  "port": 10001,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "03fd44f6-fbf0-5533-9d03-f67cc768db6f",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "03fd44f6-fbf0-5533-9d03-f67cc768db6f",
+  "idc": "afd5d64398f2b712",
+  "privateKey": "",
+  "publicKey": "",
+  "serverName": "example.test",
+  "shareUri": "vless://03fd44f6-fbf0-5533-9d03-f67cc768db6f@example.test:443?encryption=none&security=tls&sni=example.test&type=ws&path=/29f9301/&host=example.test#idleleo-tls",
+  "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: example.test\n    port: 443\n    uuid: 03fd44f6-fbf0-5533-9d03-f67cc768db6f\n    network: ws\n    udp: true\n    tls: true\n    servername: example.test\n    ws-opts:\n      path: /29f9301/\n      headers:\n        Host: example.test\n",
+  "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 443 ssl reuseport;\n    listen [::]:443 ssl reuseport;\n    listen 443 quic reuseport;\n    listen [::]:443 quic reuseport;\n\n    http2 on;\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       /tmp/rc2evidence/real/cert.pem;\n    ssl_certificate_key   /tmp/rc2evidence/real/key.pem;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           example.test;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /29f9301/ {\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $http_host;\n        proxy_pass http://xray-ws-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
+  "nginxFragments": {
+    "01-xray-80.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 80;\n    listen [::]:80;\n    server_name example.test;\n\n    location ^~ /.well-known/acme-challenge/ {\n        root /etc/idleleo/conf;\n        default_type \"text/plain\";\n        allow all;\n    }\n    location = /.well-known/acme-challenge/ {\n        return 404;\n    }\n\n    location / {\n        return 301 https://example.test$request_uri;\n    }\n}\n",
+    "02-xray-server.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nupstream xray-ws-server {\n    include /etc/idleleo/conf/nginx/*.wsServers;\n}\n\n",
+    "127.0.0.1.wsServers": "server 127.0.0.1:10001 weight=50 max_fails=2 fail_timeout=10;\n"
+  },
+  "warnings": [
+    "ws port 10000 is in use on 127.0.0.1; trying the next candidate"
+  ]
+}
+generate_nginx_rc=0
+/tmp/rc2evidence/real/tls/config.json
+/tmp/rc2evidence/real/tls/config2.json
+/tmp/rc2evidence/real/tls/nginx.conf
+/tmp/rc2evidence/real/tls/fragments/127.0.0.1.wsServers
+/tmp/rc2evidence/real/tls/fragments/01-xray-80.conf
+/tmp/rc2evidence/real/tls/fragments/02-xray-server.conf
+nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+2026/12/22 04:49:27 [emerg] 5567#5567: invalid parameter "quic" in /tmp/rc2evidence/real/tls/conf/site.conf:5
+nginx: configuration file /tmp/rc2evidence/real/tls/nginx-test2.conf test failed
+nginx_test_rc=1

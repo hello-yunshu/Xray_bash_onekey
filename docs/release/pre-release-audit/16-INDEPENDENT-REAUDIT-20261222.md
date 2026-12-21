@@ -1,5 +1,8 @@
 # 16 — 独立发布前复核报告（2026-12-22）
 
+> **2026-12-22 新 RC 修复轮补充**：用户授权发布新 RC（`0.3.0-rc.2`，不发布 stable、不替换 Bash v3.3.7 默认入口、不手工用生产私钥签名）并关闭可修复缺陷。已提交修复与真实 xray 证据见 `17-RC2-FIX-ROUND-20261222.md`；R11/N11 维持用户已批准的 `INTENTIONAL_DIFFERENCE`，不重开。正式版裁决仍为 NO-GO（等待 rc.2 CI 生产签名结果与真实 root 门禁）。
+
+
 - 复核对象：`hello-yunshu/Xray_bash_onekey`
 - 基线：`main = a9e8564672281daeae9c7b4467f25023c836e59c`；Go RC 标签 `go-v0.3.0-rc.1 = 82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7`；Bash 稳定标签 `v3.3.7 = 380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`
 - 本地工作分支：`audit/pre-release-20261222`（未改 main、未合并 PR、未打 tag、未发 Release、未推远端）

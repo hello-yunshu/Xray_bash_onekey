@@ -107,9 +107,16 @@ def check_gate_and_ledger():
     ids = [f.get("id") for f in feats]
     if len(ids) != 28 or set(ids) != EXPECTED:
         raise ValueError("release ledger is not exactly F01-F28")
-    pending = [f["id"] for f in feats if f.get("status") != PENDING]
+    pending = [f["id"] for f in feats if f.get("status") not in ("VERIFIED_GO_PARITY", "APPROVED_SAFE_DIVERGENCE")]
     if pending:
-        raise ValueError("release ledger is no longer all PENDING: " + ",".join(sorted(pending)))
+        raise ValueError("release ledger has non-final statuses: " + ",".join(sorted(pending)))
+    if len([f for f in feats if f.get("priority") == "P0"]) != 20:
+        raise ValueError("release ledger must contain exactly 20 P0 features")
+    for f in feats:
+        if f.get("status") == "APPROVED_SAFE_DIVERGENCE":
+            ap = f.get("approval") or {}
+            if not (ap.get("approvedBy") and ap.get("approvedAt") and ap.get("acceptedLoss") and ap.get("mitigations")):
+                raise ValueError(f"{f['id']} approved divergence lacks approval metadata")
     return gate, ledger, manifest
 
 
@@ -176,7 +183,7 @@ def main():
     evidence.mkdir(parents=True, exist_ok=True)
 
     print(f"contract: {contract_path.relative_to(ROOT)} ({len(selected)} feature(s))")
-    print("ledger: 28/28 PENDING_GO_IMPLEMENTATION (unchanged)")
+    print("ledger: 28/28 finalized statuses (verified/approved, unchanged during run)")
     if args.container_evidence:
         print(f"evidence level: CONTAINER_VERIFIED ({args.container_evidence})")
     else:
@@ -231,7 +238,7 @@ def main():
         "installShSha256": digest(install_sh),
         "releaseGateSha256": digest(gate_path),
         "featureLedgerSha256": ledger_sha,
-        "releaseLedgerStatus": "28/28 PENDING_GO_IMPLEMENTATION",
+        "releaseLedgerStatus": "28/28 finalized statuses",
         "features": results,
     }
     (evidence / "preview_qualification.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -252,7 +259,9 @@ def main():
     if failed:
         print(f"PREVIEW RESULT: RED ({len(failed)} failed: {','.join(failed)})")
         return 2
-    print("PREVIEW FUNCTIONAL RESULT — release authority: NONE; feature_contracts.json unchanged (28 PENDING)")
+    if args.only:
+        return refuse("--only ran a development subset; a subset is not a qualification pass", 3)
+    print("PREVIEW FUNCTIONAL RESULT — release authority: NONE; feature_contracts.json unchanged (28 finalized)")
     return 0
 
 

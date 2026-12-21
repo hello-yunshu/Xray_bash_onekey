@@ -317,8 +317,14 @@ func AuditMigration(root string) (Audit, error) {
 	a.scanRill(root)
 	a.scanPermissions(root)
 
-	if _, err := os.Stat(mustResolve(root, geoDirRel)); err == nil {
+	if st, err := os.Stat(mustResolve(root, geoDirRel)); err == nil {
 		a.GeoLegacyCron = true
+		if st.IsDir() {
+			a.CustomItems = append(a.CustomItems, CustomItem{
+				Kind: "legacy-geo-dir", Path: geoDirRel,
+				Detail: "legacy Bash GeoData directory is preserved; the Go geodata refresh migrates/uses etc/idleleo/share/xray (XRAY_LOCATION_ASSET); verify GeoData files before changing routing rules",
+			})
+		}
 	}
 	a.scanCron(root)
 	a.CertRenewal = auditCertRenewal(root, a)
@@ -345,12 +351,24 @@ func (a *Audit) scanRuntime(root string, lc legacyConfig) error {
 	}
 	if _, ok := doc["dns"]; ok {
 		a.CustomDNS = true
+		a.CustomItems = append(a.CustomItems, CustomItem{
+			Kind: "xray-custom-section", Path: runtimeConfigRel,
+			Detail: "custom top-level \"dns\" section is preserved but needs a manual merge review",
+		})
 	}
 	if _, ok := doc["routing"]; ok {
 		a.CustomRouting = true
+		a.CustomItems = append(a.CustomItems, CustomItem{
+			Kind: "xray-custom-section", Path: runtimeConfigRel,
+			Detail: "custom top-level \"routing\" section is preserved but needs a manual merge review",
+		})
 	}
 	if _, ok := doc["outbounds"]; ok {
 		a.CustomOutbounds = true
+		a.CustomItems = append(a.CustomItems, CustomItem{
+			Kind: "xray-custom-section", Path: runtimeConfigRel,
+			Detail: "custom top-level \"outbounds\" section is preserved but needs a manual merge review",
+		})
 	}
 	known := map[string]bool{
 		"log": true, "dns": true, "routing": true, "policy": true, "inbounds": true,
@@ -444,6 +462,14 @@ func (a *Audit) scanCerts(root string) {
 	a.CertFiles = walkFingerprints(dir)
 	if a.TLS == "TLS" && len(a.CertFiles) == 0 {
 		a.fix("certificates-missing", "TLS is configured but no certificate files were found")
+	}
+	for _, fp := range a.CertFiles {
+		if fp.Path == ".user-managed" || filepath.Base(fp.Path) == ".user-managed" {
+			a.CustomItems = append(a.CustomItems, CustomItem{
+				Kind: "user-managed-cert", Path: filepath.Join(certDirRel, fp.Path),
+				Detail: "certificate is marked user-managed (external renewal); Go keeps the marker and will not overwrite or auto-renew it",
+			})
+		}
 	}
 }
 

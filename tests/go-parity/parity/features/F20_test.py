@@ -347,10 +347,11 @@ def main(f):
         f.check(r.rc == 1 and "IDLELEO_ALLOW_SYSTEM_WRITES" in r.text,
                 "S7 write grant needs the explicit environment token", f"rc={r.rc} {r.text[:200]}")
     else:
-        # The real-root guard only exists inside containers; on a real host the
-        # audited host path is the documented behaviour and must not be probed
-        # destructively by this fixture.
-        f.check(True, "S7 real-root container gate is container-only; host writes are audited")
+        # Non-container hosts must not be probed with writes, but a read-only
+        # real-root call still proves the host-mode gate is not misapplied.
+        r = go_run(["--root", "/", "fail2ban", "status", "--json"])
+        f.check(r.rc in (0, 1) and "container root writes require --container" not in r.text,
+                "S7 non-container host read-only real-root path uses host mode", f"rc={r.rc} {r.text[:200]}")
 
     empty_path = work / "empty-path"
     empty_path.mkdir()

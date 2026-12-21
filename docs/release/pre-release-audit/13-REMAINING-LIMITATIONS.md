@@ -1,5 +1,8 @@
 # 13 — 剩余限制与未验证项（Remaining Limitations）
 
+> **2026-12-22 rc.2 修复轮更新（优先于下文）**：`17-RC2-FIX-ROUND-20261222.md` 记录已关闭缺陷与 vm 真实 `xray 26.11.9` / `nginx 1.18` 证据（Reality/ws/TLS 配置 `xray -test` 均通过；nginx 1.18 不支持 `quic` 参数属环境版本限制）。仍未验证/环境限制：真实公网 ACME、真实 VPS、物理 arm64、真实 systemd root 宿主门禁、生产私钥签名 Release（等待 rc.2 CI）、Nginx 制品仓库清单签名（SEC-01 强制验签要求外部仓库补签）；Rill/acme.sh 脚本对 `bash` 的依赖为文档化外部依赖。
+
+
 
 > **2026-12-22 独立复核补充（优先于下文）**：R11/N11 已于 2026-12-22 经用户确认维持“不做”，作为用户批准的设计差异/已决事项记录（矩阵结果统一为 `INTENTIONAL_DIFFERENCE`）；新增/确认限制与未验证：无 Docker/systemd/nginx/xray/真实 root 宿主，本轮未运行 GitHub Actions 真实 root 门禁；历史门禁证据绑定旧提交 `82ecb1ac7`，不绑定修复后 `cc7b9813e`；真实公网 ACME/数据面、物理 arm64、真实 VPS、真实 Bash 存量迁移仍未测；F02/F20 夹具存在无条件 `check(True)` 不严点；F20/F25 批准记录缺失；迁移 M-02/M-04/M-05/M-06/M-07 待处置（M-01/M-03 已核实为误报/非缺口）；UX 的已安装菜单/RTL/长域名为 UNVERIFIED；发布 PR #199–#201、#203–#236 未逐条核对。另见 `16-INDEPENDENT-REAUDIT-20261222.md` §4/§8。
 

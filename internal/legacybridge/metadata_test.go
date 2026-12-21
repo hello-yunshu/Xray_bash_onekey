@@ -171,7 +171,7 @@ func TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry(t *testing.T) {
 	rec := stubBin(t, dir, "idleleo-recover")
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand, Recovery: rec}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand, Recovery: rec}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Validate(context.Background(), ValidateOptions{Root: root, XrayBin: xray, NginxBin: nginx}); err != nil {

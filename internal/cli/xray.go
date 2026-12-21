@@ -310,10 +310,17 @@ func xrayShare(opts Options, cfg config, args []string) int {
 	if !inboundSet {
 		effectiveInbound = primaryInbound
 	}
-	if managed && effectiveInbound == primaryInbound {
-		applyShareMetadataDefaults(&shareOpts, meta)
-		// Link-only preferences persisted by `xray config edit --fp/--spx`.
-		if meta.ShareLinkOnly != nil {
+	if managed {
+		// Metadata describes the public entry. Attached transports listening
+		// only on loopback are behind that same entry; a plain public
+		// listener (non-loopback added inbound) keeps its own security.
+		listenAddr := xraycfg.InboundListen(raw, effectiveInbound)
+		loopback := listenAddr == "127.0.0.1" || listenAddr == "::1" || listenAddr == "localhost"
+		if effectiveInbound == primaryInbound || (loopback && meta.TLS != "" && meta.TLS != "None") {
+			applyShareMetadataDefaults(&shareOpts, meta)
+		}
+		if effectiveInbound == primaryInbound && meta.ShareLinkOnly != nil {
+			// Link-only preferences persisted by `xray config edit --fp/--spx`.
 			shareOpts.Fingerprint = meta.ShareLinkOnly.Fingerprint
 			shareOpts.SpiderX = meta.ShareLinkOnly.SpiderX
 		}
@@ -321,6 +328,40 @@ func xrayShare(opts Options, cfg config, args []string) int {
 	info, err := xraycfg.ShareConfig(raw, shareOpts)
 	if err != nil {
 		return fail(opts, cfg, err)
+	}
+	// A single default share on a multi-inbound config (reality-nginx plus
+	// added ws/grpc/xhttp) must still expose every usable transport. Render the
+	// remaining VLESS inbounds with the same trusted public topology; failures
+	// are reported per inbound instead of hiding them.
+	if !inboundSet {
+		indices := xraycfg.VLESSInboundIndices(raw)
+		for _, idx := range indices {
+			if idx == effectiveInbound {
+				continue
+			}
+			altOpts := shareOpts
+			altOpts.InboundIndex = idx
+			altOpts.InboundIndexSet = true
+			if managed {
+				la := xraycfg.InboundListen(raw, idx)
+				if (la == "127.0.0.1" || la == "::1" || la == "localhost") && meta.TLS != "" && meta.TLS != "None" {
+					applyShareMetadataDefaults(&altOpts, meta)
+				}
+			}
+			alt, altErr := xraycfg.ShareConfig(raw, altOpts)
+			if altErr != nil || alt.ShareURI == "" {
+				msg := "inbound not shareable"
+				if altErr != nil {
+					msg = altErr.Error()
+				}
+				info.AdditionalShares = append(info.AdditionalShares, xraycfg.AdditionalShare{Inbound: idx, Warning: msg})
+				info.Warnings = append(info.Warnings, fmt.Sprintf("additional inbound %d: %s (pass --inbound %d --public-security/--public-port explicitly)", idx, msg, idx))
+				continue
+			}
+			info.AdditionalShares = append(info.AdditionalShares, xraycfg.AdditionalShare{
+				Inbound: idx, Transport: alt.Transport, ShareURI: alt.ShareURI, ClashYAML: alt.ClashYAML,
+			})
+		}
 	}
 	// Per-user Reality bindings (Bash .reality_clients): a user's own shortId
 	// and spiderX take precedence over the shared/default link decoration.
@@ -371,6 +412,14 @@ func xrayShare(opts Options, cfg config, args []string) int {
 	}
 	fmt.Fprintf(opts.Out, "mode=%s transport=%s uuid=%s email=%s host=%s port=%d\n", info.Mode, info.Transport, info.UUID, info.Email, info.Host, info.Port)
 	fmt.Fprintf(opts.Out, "share: %s\n", info.ShareURI)
+	for _, alt := range info.AdditionalShares {
+		if alt.ShareURI != "" {
+			fmt.Fprintf(opts.Out, "share[inbound %d, transport=%s]: %s\n", alt.Inbound, alt.Transport, alt.ShareURI)
+			if alt.ClashYAML != "" {
+				fmt.Fprint(opts.Out, alt.ClashYAML)
+			}
+		}
+	}
 	if qr != "" {
 		fmt.Fprintln(opts.Out, "qr:")
 		fmt.Fprint(opts.Out, qr)

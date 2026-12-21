@@ -1,5 +1,8 @@
 # 14 — 发布就绪裁决（Release Readiness）
 
+> **2026-12-22 rc.2 修复轮（优先于下文）**：用户已授权发布新 RC `go-v0.3.0-rc.2`（仅 Pre-release，不发布 stable、不改 Bash v3.3.7 默认入口、不手工签名）。当前分支已关闭 SEC-01/I-01、SEC-02/03/04/11/12、GO-B-01/02/04/05/10、D-01/L06、迁移 M-02/M-04/M-05/M-07、F02/F20 夹具与门禁、F20/F25 批准记录等；详见 `17-RC2-FIX-ROUND-20261222.md`。**正式版裁决仍为 NO-GO**；RC 预发布需由 MainAgent 推送分支后经受保护 `publish-go-bridge.yml` 生产签名通道完成，当前尚无 rc.2 CI 发布结果，不得把修复轮当作已发布。
+
+
 
 > **2026-12-22 独立复核更正（优先于下文）**：正式版仍 **NO-GO**；默认入口仍 Bash `v3.3.7`。`go-v0.3.0-rc.1` 仅维持 Pre-release 测试候选，不得提升为正式版/重打新 RC。本轮确认 P1 `SEC-01`（Nginx 清单无 Ed25519 验签）、GO-B-04/05 信任根与故障钩子、历史门禁不绑定当前 HEAD、F02/F20 夹具过松、F20/F25 批准记录缺失、迁移 M-02/M-04/M-05 等残余阻断；矩阵修正为 FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 5 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2（goParityAchieved 163/171，verifiedRows 175/183，p3Open 0）。R11/N11 已于 2026-12-22 经用户确认维持“不做”，作为用户批准的设计差异统一记为 `INTENTIONAL_DIFFERENCE`（不影响正式版仍 NO-GO 的裁决）。本轮已在分支 `audit/pre-release-20261222` 提交 `cc7b9813e` 修复 14 项并全量单测/race 通过，但未运行真实 root 门禁、未改 main/未推远端/未发 Release。详见 `16-INDEPENDENT-REAUDIT-20261222.md`；下文为 2026-12-21 历史记录，与本节冲突处以本节为准。
 

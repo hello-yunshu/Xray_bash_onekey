@@ -142,7 +142,7 @@ func RedactDiagnostic(s string) string {
 	s = bearerValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = probeQuerySecret.ReplaceAllString(s, "$1[REDACTED]")
 	s = standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
-	s = opaqueCredential.ReplaceAllString(s, "[REDACTED TOKEN]")
+	s = redactOpaqueCredentials(s)
 	return s
 }
 
@@ -163,3 +163,16 @@ func (l *limitedBuffer) Write(p []byte) (int, error) {
 }
 
 func (l *limitedBuffer) String() string { return l.buf.String() }
+
+// redactOpaqueCredentials masks long hex digests and mixed base64 tokens but
+// deliberately leaves ordinary long words/identifiers readable.
+func redactOpaqueCredentials(s string) string {
+	return opaqueCredential.ReplaceAllStringFunc(s, func(tok string) string {
+		hasDigit := strings.ContainsAny(tok, "0123456789")
+		hasSymbol := strings.ContainsAny(tok, "+/=")
+		if hasDigit || hasSymbol {
+			return "[REDACTED TOKEN]"
+		}
+		return tok
+	})
+}

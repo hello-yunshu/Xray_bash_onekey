@@ -168,17 +168,18 @@ idleleo --update --yes --allow-major  # 跨发布序列，需显式解除限制
 
 ## Go 管理器（RC 候选，默认未启用）
 
-仓库内已包含 Go 管理器源码和迁移桥接代码；当前候选为 **Go 0.3.0-rc.1 预发布版**
-（标签 `go-v0.3.0-rc.1`，对应提交 `82ecb1ac7`，GitHub Release 标记为 Pre-release，
-资产含 `idleleo{,-recover}-linux-{amd64,arm64}`、`manifest.json`、`SHA256SUMS` 与
-`bridge-asset-linux-*.json`；本轮审计证据见
+仓库内已包含 Go 管理器源码和迁移桥接代码；当前候选为 **Go 0.3.0-rc.2 预发布版**
+（发布标签将为由受保护 `publish-go-bridge.yml` 生成的 `go-v0.3.0-rc.2`，GitHub Release 标记为 Pre-release；
+资产含 `idleleo{,-recover}-linux-{amd64,arm64}`、`manifest.json`、`SHA256SUMS`、`SHA256SUMS.sig` 与
+`bridge-asset-linux-*.json`；rc.2 修复与证据见
+`docs/release/pre-release-audit/17-RC2-FIX-ROUND-20261222.md`，历史 rc.1 证据见
 `docs/release/pre-release-audit/evidence/round-20261222/`），
 但**稳定默认渠道仍不提供 Go 二进制，也不启用自动迁移**：
 
 - 新装、`-u`、全量重装、菜单、`auto_update` 与 cron 都不会探测、提示或下载任何 Go 相关资产，也不会向 bridge 清单发起请求。
 - 清单地址保持不存在时，迁移入口不会出现；普通用户看不到任何 Go 选项。
 - 唯一入口是显式的 `--internal-bridge-offer`，仅用于维护者验证，不面向普通用户。
-- Go 0.3.0-rc.1 已用生产私钥完成签名并作为 GitHub Pre-release 发布（2026-12-21，`go-v0.3.0-rc.1`）；正式稳定发布与默认渠道切换仍需另行人工确认。
+- Go 0.3.0-rc.1 已于 2026-12-21 以生产私钥签名作为 GitHub Pre-release 发布；0.3.0-rc.2 候选已修复本轮审计缺陷，待 CI 生产签名流水线发布（本地不手工签名）；正式稳定发布与默认渠道切换仍需另行人工确认。
   在此之前请继续使用现有的 Bash 管理脚本（当前 `v3.3.7`）。
 - 验收状态与外部延期项见 `docs/release/RC_ACCEPTANCE.md`、`docs/release/GO_RELEASE_CANDIDATE.md`。
 

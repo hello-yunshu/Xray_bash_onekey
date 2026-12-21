@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 未发布 — Go 0.3.0-rc.2 候选修复轮（2026-12-22）
+
+> 状态：本地分支 `audit/pre-release-20261222` 上的 **rc.2 候选**，仅允许经受保护
+> `publish-go-bridge.yml` 以 `channel=rc` 生产签名发布为 Pre-release，不发布 stable、
+> 不替换 Bash `v3.3.7` 默认入口、不手工使用生产私钥签名。详见
+> `docs/release/pre-release-audit/17-RC2-FIX-ROUND-20261222.md`。
+
+### 修复
+
+- **Nginx 制品清单验签（SEC-01）**：`release-manifest.json` 强制 Ed25519 签名；
+  未签名/签名错误清单 fail-closed（需外部 Nginx 制品发布流水线补签）。
+- **recover 纳入签名发布链（I-01）**：打包清单与 `internal/release` 校验
+  `idleleo-recover-linux-{amd64,arm64}`。
+- **供应链与脚本执行**：Xray 下载 HTTPS/环回限制与可选 `IDLELEO_XRAY_PIN_SHA256`；
+  acme.sh 引导 HTTPS+SHA256 固定+`bash -n`+最小环境；ACME reload 去除 `sh -c`，
+  按无 shell 的 `&&` argv 分段直执；Rill 无 pin 时验证 `SHA256SUMS.sig`，
+  发布工作流生成并上传该签名；诊断脱敏扩展字段与 token 形态兜底。
+- **可靠性与状态一致性**：identity/metadata 镜像写盘错误不再吞；变更回滚后重载旧配置；
+  防火墙持久化失败 fail-closed 回滚；故障注入/公钥覆盖环境变量在生产二进制中隔离或拒绝；
+  中转/多入站 share 输出全部 VLESS 入站链接与 Clash；迁移审计纳入自定义 dns/routing/outbounds、
+  旧 geo 目录与 `.user-managed` 证书；恢复输出提示归档外文件不删除。
+- **门禁与夹具**：F02/F20 去除无条件通过，gap/not-implemented 失败、divergent 需复核标记；
+  门禁校验 P0=20、F20/F25 批准元数据、禁止 `check(True)`；`--only` 子集不算通过；
+  打包默认版本改为 `0.3.0-rc.2`。
+
 
 ## 未发布 — Go 0.3.0-rc.1 预发布与独立复核（2026-12-22）
 
