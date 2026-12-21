@@ -306,7 +306,7 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 	}
 	realityFlag := req.ShortIDSet || req.ShortIDAuto || req.ShortIDRemove != "" ||
 		req.RotatePrivateKey || req.ListShortIDs || req.LinkFPChanged || req.LinkSpiderXSet
-	if req.Listen == "" && req.Transport == "" && req.WSPath == "" && !req.XHTTPPathSet &&
+	if req.Listen == "" && req.Transport == "" && req.AddTransport == "" && req.WSPath == "" && !req.XHTTPPathSet &&
 		req.GRPCServiceName == "" && req.Target == "" && len(req.ServerNames) == 0 && req.UUID == "" &&
 		req.Domain == "" && req.CertFile == "" && req.KeyFile == "" &&
 		req.Port == 0 && req.PublicPort == 0 && req.WSPort == 0 && req.GRPCPort == 0 && req.XHTTPPort == 0 &&
