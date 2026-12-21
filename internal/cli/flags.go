@@ -141,6 +141,7 @@ var commandFlags = map[string]flagSpec{
 	"xray logs show":   specOf([]string{"kind", "lines"}, "follow"),
 	"xray logs clean":  specOf(nil, "yes", "container"),
 	"xray logs rotate": specOf(nil, "container"),
+	"xray traffic":     specOf([]string{"port", "interface", "duration"}),
 	"xray block": specOf([]string{"path", "kind", "value", "geodata-url"},
 		"yes", "dry-run", "no-restart", "no-probe", "container"),
 
@@ -169,6 +170,7 @@ var commandFlags = map[string]flagSpec{
 	"xray cert issue": specOf(
 		certSpecValues,
 		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force", "dns-skip-propagation-check", "standalone", "legacy-acme-sh"),
+	"xray cert revoke":      specOf(certSpecValues, "production", "insecure-skip-verify"),
 	"xray cert auto-update": specOf([]string{"domain", "webroot", "cert-out", "key-out"}, "container"),
 	"xray cert renew": specOf(
 		certSpecValues,

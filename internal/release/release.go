@@ -517,7 +517,18 @@ type ApplyReport struct {
 // a failed health check restores the backup. held is an optional already-held
 // update lock (the scheduler owns one for a whole run); nil makes Apply take
 // the lock itself.
+// ApplyOptions carries operator overrides for signed self-update.
+type ApplyOptions struct {
+	// AllowMajor permits replacing the binary across a different major
+	// version, matching Bash's --allow-major escape hatch.
+	AllowMajor bool
+}
+
 func Apply(ctx context.Context, root, manifestURL string, held *host.UpdateLock) (ApplyReport, error) {
+	return ApplyWithOptions(ctx, root, manifestURL, held, ApplyOptions{})
+}
+
+func ApplyWithOptions(ctx context.Context, root, manifestURL string, held *host.UpdateLock, opts ApplyOptions) (ApplyReport, error) {
 	rep := ApplyReport{SchemaVersion: SchemaVersion, ManifestURL: manifestURL, Platform: Platform()}
 	ch, err := LoadChannel(root)
 	if err != nil {
@@ -566,7 +577,7 @@ func Apply(ctx context.Context, root, manifestURL string, held *host.UpdateLock)
 	rep.PreviousVersion = st.Version
 
 	cmp := compareVersions(st.Version, m.Version)
-	if cmp > 0 {
+	if cmp > 0 && !(opts.AllowMajor && majorVersion(st.Version) != majorVersion(m.Version)) {
 		rep.Action = "refused-downgrade"
 		return rep, fmt.Errorf("%w: installed %s, manifest %s", ErrDowngrade, st.Version, m.Version)
 	}
@@ -693,6 +704,14 @@ func healthCheck(ctx context.Context, installPath, expectedVersion string) (stri
 // compareVersions compares numeric x.y.z prefixes. Unparsable values sort
 // below valid ones, so an unknown current version never blocks an upgrade but
 // a valid older manifest still never replaces a valid newer installation.
+func majorVersion(v string) string {
+	v = strings.TrimPrefix(v, "v")
+	if i := strings.IndexAny(v, ".-+"); i >= 0 {
+		return v[:i]
+	}
+	return v
+}
+
 func compareVersions(a, b string) int {
 	av, aok := parseVersion(a)
 	bv, bok := parseVersion(b)

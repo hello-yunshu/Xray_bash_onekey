@@ -81,7 +81,8 @@ func updateCommand(ctx context.Context, opts Options, cfg config, args []string)
 			fmt.Fprint(opts.Err, err.Error()+"\n")
 			return 2
 		}
-		rep, err := release.Apply(ctx, cfg.root, flagValue(rest, "--manifest-url"), nil)
+		optsApply := release.ApplyOptions{AllowMajor: hasFlag(rest, "--allow-major")}
+		rep, err := release.ApplyWithOptions(ctx, cfg.root, flagValue(rest, "--manifest-url"), nil, optsApply)
 		if err != nil {
 			return updateFail(opts, cfg, rep, err)
 		}
