@@ -9006,6 +9006,20 @@
       "kind": "localized-usage",
       "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
       "catalogKey": "cli.usage.mustBeInteger"
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "--transport and --add-transport cannot be combined",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.portRange"
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "--add-transport must be ws, grpc, or xhttp",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.portRange"
     }
   ],
   "dynamicKeyAllowlist": [

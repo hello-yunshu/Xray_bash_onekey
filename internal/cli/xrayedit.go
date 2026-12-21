@@ -219,9 +219,22 @@ func relayListenLabel(r deploy.RelayEditReport) string {
 // editRequestFromFlags maps the CLI vocabulary onto the patch request. Every
 // value is optional; omitted flags mean keep.
 func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, error) {
+	transport := flagValue(args, "--transport")
+	addTransport := flagValue(args, "--add-transport")
+	if addTransport != "" {
+		if transport != "" {
+			return xraycfg.EditRequest{}, &change.UsageError{Msg: "--transport and --add-transport cannot be combined"}
+		}
+		switch addTransport {
+		case xraycfg.TransportWS, xraycfg.TransportGRPC, xraycfg.TransportXHTTP:
+		default:
+			return xraycfg.EditRequest{}, &change.UsageError{Msg: "--add-transport must be ws, grpc, or xhttp"}
+		}
+		transport = addTransport
+	}
 	req := xraycfg.EditRequest{
 		Listen:           flagValue(args, "--listen"),
-		Transport:        flagValue(args, "--transport"),
+		Transport:        transport,
 		WSPath:           flagValue(args, "--ws-path"),
 		XHTTPPath:        flagValue(args, "--xhttp-path"),
 		XHTTPPathSet:     flagPresent(args, "--xhttp-path"),
