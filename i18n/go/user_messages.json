@@ -9007,6 +9007,42 @@
       "literal": "--add-transport must be ws, grpc, or xhttp",
       "path": "internal/cli/xrayedit.go",
       "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--redirect-port must be an integer between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "--redirect-port is only supported for TLS mode",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "redirect port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "redirect port %d conflicts with the TLS public port",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/xraycfg.go",
+      "literal": "redirect port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/xraycfg.go",
+      "literal": "redirect port %d conflicts with the TLS public port",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
   ],
   "schemaVersion": 1,
