@@ -25,7 +25,7 @@ jobs:
       # The reviewed release gate digest lives in workflow configuration, not in
       # a data file, so a contract edit cannot re-pin it. Update this value only
       # together with a reviewed change to check_release_gate.py.
-      RELEASE_GATE_SHA256: b1b576f2ad388df1fe082b96ffee11228c9a9685255eda6dde3a4c7100b41bf0
+      RELEASE_GATE_SHA256: 26d284f75ae6e2a34ea79a79e7930f482d7e316461212dffa56c256be530e49c
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
