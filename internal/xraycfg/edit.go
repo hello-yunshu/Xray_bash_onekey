@@ -238,6 +238,13 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 	if nginxFront && spec.PublicPort != oldPublicPort && !preservedPorts[spec.PublicPort] && !PortAvailable("", spec.PublicPort) {
 		return Generated{}, EditResult{}, fmt.Errorf("public port %d is already in use on 0.0.0.0; stop the listener or choose another --port", spec.PublicPort)
 	}
+	oldRedirectPort := base.RedirectPort
+	if oldRedirectPort == 0 {
+		oldRedirectPort = 80
+	}
+	if spec.Mode == ModeTLS && spec.RedirectPort != oldRedirectPort && !PortAvailable("", spec.RedirectPort) {
+		return Generated{}, EditResult{}, fmt.Errorf("redirect port %d is already in use on 0.0.0.0; stop the listener or choose another --redirect-port", spec.RedirectPort)
+	}
 	spec.PreservedPorts = preservedPorts
 	g, err := Generate(spec)
 	if err != nil {

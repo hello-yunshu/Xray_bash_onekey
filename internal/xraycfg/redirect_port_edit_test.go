@@ -1,6 +1,7 @@
 package xraycfg
 
 import (
+	"net"
 	"strings"
 	"testing"
 )
@@ -64,5 +65,16 @@ func TestEditRuntimeChangesTLSRedirectPortAndRejectsConflict(t *testing.T) {
 	if _, _, err := EditRuntime(g.Config, base, EditRequest{RedirectPort: 8443}); err == nil ||
 		!strings.Contains(err.Error(), "conflicts with the TLS public port") {
 		t.Fatalf("redirect port equal to public port must be rejected: %v", err)
+	}
+	// A port already occupied by another listener must fail before nginx reload.
+	ln, err := net.Listen("tcp", "0.0.0.0:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	busy := ln.Addr().(*net.TCPAddr).Port
+	if _, _, err := EditRuntime(g.Config, base, EditRequest{RedirectPort: busy}); err == nil ||
+		!strings.Contains(err.Error(), "already in use on 0.0.0.0") {
+		t.Fatalf("occupied redirect port must be rejected: %v", err)
 	}
 }

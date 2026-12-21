@@ -310,7 +310,7 @@ func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, erro
 	if req.Listen == "" && req.Transport == "" && req.WSPath == "" && !req.XHTTPPathSet &&
 		req.GRPCServiceName == "" && req.Target == "" && len(req.ServerNames) == 0 && req.UUID == "" &&
 		req.Domain == "" && req.CertFile == "" && req.KeyFile == "" &&
-		req.Port == 0 && req.PublicPort == 0 && req.WSPort == 0 && req.GRPCPort == 0 && req.XHTTPPort == 0 &&
+		req.Port == 0 && req.PublicPort == 0 && req.RedirectPort == 0 && req.WSPort == 0 && req.GRPCPort == 0 && req.XHTTPPort == 0 &&
 		!realityFlag {
 		return xraycfg.EditRequest{}, errors.New(i18n.T(lang, "cli.xray.edit.nothingToEdit"))
 	}
