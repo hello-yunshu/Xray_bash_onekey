@@ -485,7 +485,7 @@ func bootstrapLegacyACMESh(ctx context.Context, cfg config, home string) error {
 	if err != nil {
 		return fmt.Errorf("build acme.sh bootstrap request: %w", err)
 	}
-	client := &http.Client{Timeout: 60 * time.Second}
+	client := host.NewDownloadClient(60 * time.Second)
 	resp, err := client.Do(req)
 	if err != nil {
 		return fmt.Errorf("download acme.sh bootstrap: %w", err)

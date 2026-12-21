@@ -26,6 +26,8 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 // OfficialRepo is the upstream release repository for the Xray runtime.
@@ -99,7 +101,7 @@ func (o Options) client() *http.Client {
 	if o.Client != nil {
 		return o.Client
 	}
-	return &http.Client{Timeout: 300 * time.Second}
+	return host.NewDownloadClient(300 * time.Second)
 }
 
 func (o Options) releaseBase() string {

@@ -1,0 +1,6 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.763s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.296s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.047s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.005s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.242s

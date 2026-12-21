@@ -273,3 +273,27 @@ func TestApplyAllowMajorCrossesDowngradeOnlyForDifferentMajor(t *testing.T) {
 		t.Fatalf("AllowMajor cross-major downgrade failed: rep=%+v err=%v", rep, err)
 	}
 }
+
+func TestCompareVersionsOrdersPrereleasesAndStable(t *testing.T) {
+	cases := []struct {
+		a, b string
+		want int
+	}{
+		{"0.3.0-rc.1", "0.3.0-rc.2", -1},
+		{"0.3.0-rc.2", "0.3.0-rc.1", 1},
+		{"0.3.0-rc.1", "0.3.0", -1},
+		{"0.3.0", "0.3.0-rc.1", 1},
+		{"0.3.0-rc.1", "0.3.0-rc.1+build5", 0},
+		{"0.3.0-alpha", "0.3.0-alpha.1", -1},
+		{"0.3.0-rc.2", "0.3.0-rc.10", -1},
+		{"0.3.0-1", "0.3.0-alpha", -1},
+		{"0.3.0-alpha.beta", "0.3.0-beta", -1},
+		{"1.0.0", "0.9.9", 1},
+		{"", "0.3.0", -1},
+	}
+	for _, tc := range cases {
+		if got := compareVersions(tc.a, tc.b); got != tc.want {
+			t.Fatalf("compareVersions(%q, %q) = %d, want %d", tc.a, tc.b, got, tc.want)
+		}
+	}
+}

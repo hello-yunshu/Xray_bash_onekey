@@ -1,0 +1,13 @@
+[2J[Hq
+[1;36m  Idleleo / Commencer[0m
+
+[33m  ○ Aucun service proxy géré n'est installé[0m
+[2m  Aucune installation gérée. Vérifiez d'abord l'environnement.[0m
+
+  [36mI[0m  Installer un nœud proxy
+  [36mR[0m  Installer un nœud relais
+  [36mM[0m  Vérifier une installation précédente
+  [36mD[0m  Vérifier le système
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m

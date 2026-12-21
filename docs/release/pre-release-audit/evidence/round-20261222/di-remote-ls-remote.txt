@@ -1,0 +1,27 @@
+# git ls-remote https://github.com/hello-yunshu/Xray_bash_onekey.git (2026-12-21T19:30:47Z)
+5fd4c74b469e71549fbe4f8ca12bfca4bf185a10	refs/heads/audit/pre-release-20261220
+a9e8564672281daeae9c7b4467f25023c836e59c	refs/heads/main
+5fd4c74b469e71549fbe4f8ca12bfca4bf185a10	refs/tags/archive/20261221-audit-pre-release-20261220
+8da3705bc2e67e7c73967c9a095913a825e8eed3	refs/tags/archive/20261221-backup-pre-squash-20261118
+83300de6527c9c5e845351aacd589d64433ebcd7	refs/tags/archive/20261221-develop-go-native
+960f994cc5ef9a9178d42f11c967255378b1af11	refs/tags/archive/20261221-i18n-auto-translations
+56bb9c743503db1160b5dad5c4b11ae0f8c9ef97	refs/tags/archive/20261221-trae-agent-0cb9ba59feed5622
+80e3fc56a0d64a3a23cab0d14f43f96bafc6f027	refs/tags/archive/20261221-trae-xray-cloud-verify-20261130
+f4a9e73d11168db06bdf080adccdfbf833aaf720	refs/tags/archive/20261221-work-go-hardening-parity-20261119
+82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7	refs/tags/go-v0.3.0-rc.1
+c10a56828e7beb746b16286acf6fceb7df1b5c59	refs/tags/v3.2.10
+49f585e5d505c86e8ff7f2c1620aba3fc80d7eb3	refs/tags/v3.2.11
+5eeb84db69a01e6eff7949852e536eb87ff2485d	refs/tags/v3.2.3
+edffb332e1f74dcf1de3755c627565408f9738c0	refs/tags/v3.2.5
+f76130d15913ea495fb15ad74f3355995cb156a8	refs/tags/v3.2.6
+edaabcf99b246eb0197d62bf7c7e875ff1a3fda2	refs/tags/v3.2.7
+2d4fed35ebdf74ba477ce0c88b5a6271524ea96e	refs/tags/v3.2.8
+9d996356b709ea981d412aeb671713468340b954	refs/tags/v3.2.9
+148a72b04a1ff856670db2d71affa3225366161c	refs/tags/v3.3.0
+2d420e3915045346ef6c5d8d4fd106d8c2dc2e21	refs/tags/v3.3.1
+ba82b6e6097dbae4e2a5db574f4c708cdb447860	refs/tags/v3.3.2
+4d0f793e297f7a2bc424eb52e93668bba826a7ca	refs/tags/v3.3.3
+b548a33a84379caa195d318f124b5324dbb26c30	refs/tags/v3.3.4
+2f215793d10b7b77b907a70b09dc67e3931490e0	refs/tags/v3.3.5
+fc0db5a9ec1edef921eb8821eba5a15310fc6a88	refs/tags/v3.3.6
+380175139a0cae4bcad6f4ce4e0bd3b9006a87fc	refs/tags/v3.3.7

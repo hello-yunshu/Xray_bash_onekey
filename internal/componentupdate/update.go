@@ -182,10 +182,19 @@ func apply(ctx context.Context, spec Spec, held *host.UpdateLock, requireHeld bo
 		report.Warnings = append(report.Warnings, "restart disabled by --no-restart")
 	} else if paths.Root == "/" && systemdAvailable() {
 		if err := restart(ctx, spec.Component); err != nil {
-			report.Warnings = append(report.Warnings, err.Error())
-		} else {
-			report.Restarted = true
+			// A failed service restart must not leave the new binary on disk
+			// while the old process keeps running: restore the previous tree
+			// and try to bring the old version back before reporting failure.
+			if rbErr := restore(paths.Root, spec.Component, backup); rbErr != nil {
+				return report, fmt.Errorf("%w: restart failed: %v (rollback: %v)", ErrRollback, err, rbErr)
+			}
+			report.RolledBack = true
+			if backup != "" {
+				_ = restart(ctx, spec.Component)
+			}
+			return report, fmt.Errorf("%w: service restart failed: %v (previous version restored)", ErrHealth, err)
 		}
+		report.Restarted = true
 	} else {
 		report.Warnings = append(report.Warnings,
 			"service reload skipped for a sandbox root; restart xray/nginx on the target host")

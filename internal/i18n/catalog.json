@@ -5861,8 +5861,8 @@
         "en": "Runtime: %s %s sha256=%s",
         "zh": "运行文件：%s %s sha256=%s",
         "fr": "Runtime : %s %s sha256=%s",
-        "fa": "اجرا: %s %s sha256=%s",
-        "ru": "Runtime: %s %s sha256=%s",
+        "fa": "محیط اجرا: %s %s sha256=%s",
+        "ru": "Среда выполнения: %s %s sha256=%s",
         "ko": "런타임: %s %s sha256=%s"
       },
       "reviewStatus": "unreviewed",
@@ -9796,7 +9796,7 @@
         "zh": "API 已在 %s 启用（入站 %s）\n",
         "fr": "API activée sur %s (inbound %s)\n",
         "fa": "API روی %s فعال شد (ورودی %s)\n",
-        "ru": "API включён на %s (inbound %s)\n",
+        "ru": "API включён на %s (входящий %s)\n",
         "ko": "API가 %s에서 활성화되었습니다(인바운드 %s)\n"
       },
       "reviewStatus": "unreviewed",
@@ -16471,11 +16471,11 @@
       "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
       "translations": {
         "en": "Origin URL (http://...):",
-        "zh": "Origin URL（http://...）：",
+        "zh": "源站 URL（http://...）：",
         "fr": "URL d’origine (http://...) :",
         "fa": "نشانی مبدأ (http://...):",
         "ru": "URL источника (http://...):",
-        "ko": "Origin URL(http://...):"
+        "ko": "원본 URL(http://...):"
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "8c7bf9a00601cdd626343ad79574ce684768aa6b58281f1af236e9c6f5a11f31"
@@ -22199,9 +22199,9 @@
         "en": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
         "zh": "启用 Xray 流量统计 API（127.0.0.1:10085）？Xray 将校验配置并重启。",
         "fr": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
-        "fa": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
-        "ru": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
-        "ko": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+        "fa": "API آمار Xray روی 127.0.0.1:10085 فعال شود؟ Xray پیکربندی را بررسی و راه‌اندازی مجدد می‌کند.",
+        "ru": "Включить API статистики Xray на 127.0.0.1:10085? Xray проверит конфигурацию и перезапустится.",
+        "ko": "127.0.0.1:10085에서 Xray 통계 API를 활성화할까요? Xray가 설정을 검증하고 재시작합니다."
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "d4a5af1c60344d910a296a7d8c23a76cc69ac48ad22c55021649382cfdaf2473"
@@ -22213,9 +22213,9 @@
         "en": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
         "zh": "关闭流量统计并从运行配置中移除 api/stats/policy？",
         "fr": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
-        "fa": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
-        "ru": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
-        "ko": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+        "fa": "آمار ترافیک غیرفعال شود و api/stats/policy از پیکربندی اجرایی حذف گردد؟",
+        "ru": "Отключить статистику трафика и удалить api/stats/policy из рабочей конфигурации?",
+        "ko": "트래픽 통계를 비활성화하고 런타임 설정에서 api/stats/policy를 제거할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "f394e2dd04b13dfc6d1ef025a6f32f30341767f2af30c815a07044e99b6a7db0"
@@ -22227,9 +22227,9 @@
         "en": "Reset all Xray traffic counters now?",
         "zh": "立即重置所有 Xray 流量计数？",
         "fr": "Reset all Xray traffic counters now?",
-        "fa": "Reset all Xray traffic counters now?",
-        "ru": "Reset all Xray traffic counters now?",
-        "ko": "Reset all Xray traffic counters now?"
+        "fa": "همهٔ شمارنده‌های ترافیک Xray همین حالا بازنشانی شوند؟",
+        "ru": "Сбросить все счётчики трафика Xray сейчас?",
+        "ko": "지금 모든 Xray 트래픽 카운터를 초기화할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "2d838c88ea982db54c1e72e14e57303bf06c1a9766090890d174358b27392ff9"
@@ -22241,9 +22241,9 @@
         "en": "Traffic statistics action completed: %s",
         "zh": "流量统计操作完成：%s",
         "fr": "Traffic statistics action completed: %s",
-        "fa": "Traffic statistics action completed: %s",
-        "ru": "Traffic statistics action completed: %s",
-        "ko": "Traffic statistics action completed: %s"
+        "fa": "عملیات آمار ترافیک کامل شد: %s",
+        "ru": "Действие со статистикой трафика выполнено: %s",
+        "ko": "트래픽 통계 작업 완료: %s"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "6f6606d8f12eae98403ef5726f0ad1900a10d631d0e3783118e2e6bb9646e1e5"
@@ -22283,9 +22283,9 @@
         "en": "Upgrade Rill AI engine",
         "zh": "升级 Rill AI 判断引擎",
         "fr": "Upgrade Rill AI engine",
-        "fa": "Upgrade Rill AI engine",
-        "ru": "Upgrade Rill AI engine",
-        "ko": "Upgrade Rill AI engine"
+        "fa": "به‌روزرسانی موتور هوش مصنوعی Rill",
+        "ru": "Обновить ИИ-движок Rill",
+        "ko": "Rill AI 엔진 업그레이드"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "96c2780468377810a941c8957807ea9a08bda8b02db08153b4fd97198a88cc65"
@@ -22381,9 +22381,9 @@
         "en": "Rill action failed; see details below.",
         "zh": "Rill 操作失败，详见下方。",
         "fr": "Rill action failed; see details below.",
-        "fa": "Rill action failed; see details below.",
-        "ru": "Rill action failed; see details below.",
-        "ko": "Rill action failed; see details below."
+        "fa": "عملیات Rill ناموفق بود؛ جزئیات را در زیر ببینید.",
+        "ru": "Действие Rill не выполнено; подробности ниже.",
+        "ko": "Rill 작업에 실패했습니다. 아래 세부 정보를 확인하세요."
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "eee09dd39c89f55ee9cfbc8c0e6b59a1337ff357f7eebf08f4b04028e6342926"
@@ -22395,9 +22395,9 @@
         "en": "Rill action completed.",
         "zh": "Rill 操作已完成。",
         "fr": "Rill action completed.",
-        "fa": "Rill action completed.",
-        "ru": "Rill action completed.",
-        "ko": "Rill action completed."
+        "fa": "عملیات Rill کامل شد.",
+        "ru": "Действие Rill выполнено.",
+        "ko": "Rill 작업이 완료되었습니다."
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "e43a7385e68ab1851ab1a4fac405e3ae3750ffa433e7b3078e2827a395b36667"
@@ -22409,9 +22409,9 @@
         "en": "Install or repair the Rill AI engine from the pinned bundle?",
         "zh": "使用锁定校验的 bundle 安装或修复 Rill AI 判断引擎？",
         "fr": "Install or repair the Rill AI engine from the pinned bundle?",
-        "fa": "Install or repair the Rill AI engine from the pinned bundle?",
-        "ru": "Install or repair the Rill AI engine from the pinned bundle?",
-        "ko": "Install or repair the Rill AI engine from the pinned bundle?"
+        "fa": "موتور هوش مصنوعی Rill از بستهٔ پین‌شده نصب یا ترمیم شود؟",
+        "ru": "Установить или восстановить ИИ-движок Rill из закреплённого пакета?",
+        "ko": "고정된 번들에서 Rill AI 엔진을 설치하거나 복구할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "62500dfe0284d6516aece8a74a3167037167fb2a013e5ec2e76a64337939547b"
@@ -22423,9 +22423,9 @@
         "en": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
         "zh": "卸载 Rill 引擎？将先把主机配置冻结为仅观察模式。",
         "fr": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
-        "fa": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
-        "ru": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
-        "ko": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+        "fa": "موتور Rill حذف شود؟ ابتدا پیکربندی میزبان به حالت فقط مشاهده منجمد می‌شود.",
+        "ru": "Удалить движок Rill? Сначала конфигурация хоста будет переведена в режим только наблюдения.",
+        "ko": "Rill 엔진을 제거할까요? 먼저 호스트 설정이 관찰 전용으로 고정됩니다."
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "20db6f4469fb491ce2699e91c3f379d8d154532a896f4da4349988de64cc29e2"
@@ -22479,9 +22479,9 @@
         "en": "RillML status is unavailable (agent not installed or not responding).",
         "zh": "RillML 状态不可用（Agent 未安装或无响应）。",
         "fr": "RillML status is unavailable (agent not installed or not responding).",
-        "fa": "RillML status is unavailable (agent not installed or not responding).",
-        "ru": "RillML status is unavailable (agent not installed or not responding).",
-        "ko": "RillML status is unavailable (agent not installed or not responding)."
+        "fa": "وضعیت RillML در دسترس نیست (عامل نصب نشده یا پاسخ نمی‌دهد).",
+        "ru": "Статус RillML недоступен (агент не установлен или не отвечает).",
+        "ko": "RillML 상태를 사용할 수 없습니다(에이전트가 설치되지 않았거나 응답하지 않음)."
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "80728fd124cdb28d8798d1ab3b769c121e52d5bedc3b3c8803d36ee62e0fa022"
@@ -22549,9 +22549,9 @@
         "en": "Install RillML now?",
         "zh": "立即安装 RillML？",
         "fr": "Install RillML now?",
-        "fa": "Install RillML now?",
-        "ru": "Install RillML now?",
-        "ko": "Install RillML now?"
+        "fa": "RillML همین حالا نصب شود؟",
+        "ru": "Установить RillML сейчас?",
+        "ko": "지금 RillML을 설치할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "b6d2bdccbf6fbe6157b007b50e37c1c42238ba748185fa203c0338d1671b8f28"
@@ -22563,9 +22563,9 @@
         "en": "Upgrade RillML now?",
         "zh": "立即升级 RillML？",
         "fr": "Upgrade RillML now?",
-        "fa": "Upgrade RillML now?",
-        "ru": "Upgrade RillML now?",
-        "ko": "Upgrade RillML now?"
+        "fa": "RillML همین حالا ارتقا یابد؟",
+        "ru": "Обновить RillML сейчас?",
+        "ko": "지금 RillML을 업그레이드할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "06e316fa975aea042f56bfd9a7173ba9e789c0d6054a19d627f01678daafda6a"
@@ -22577,9 +22577,9 @@
         "en": "Reinstall RillML now?",
         "zh": "立即重装 RillML？",
         "fr": "Reinstall RillML now?",
-        "fa": "Reinstall RillML now?",
-        "ru": "Reinstall RillML now?",
-        "ko": "Reinstall RillML now?"
+        "fa": "RillML همین حالا دوباره نصب شود؟",
+        "ru": "Переустановить RillML сейчас?",
+        "ko": "지금 RillML을 다시 설치할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "06394e850fd9ef263f5df443fb15d5f8d575acffb217e0c71af2a4bff1c0514f"
@@ -22591,9 +22591,9 @@
         "en": "Rollback RillML to the previous version now?",
         "zh": "立即将 RillML 回滚到上一版本？",
         "fr": "Rollback RillML to the previous version now?",
-        "fa": "Rollback RillML to the previous version now?",
-        "ru": "Rollback RillML to the previous version now?",
-        "ko": "Rollback RillML to the previous version now?"
+        "fa": "RillML همین حالا به نسخهٔ قبلی برگردانده شود؟",
+        "ru": "Откатить RillML к предыдущей версии сейчас?",
+        "ko": "지금 RillML을 이전 버전으로 롤백할까요?"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "b23ee05589372da4b534a6621908dc816f3fa84b5515a93781064d8a5926e9cb"
@@ -22633,9 +22633,9 @@
         "en": "5 deployment schemes",
         "zh": "5 种部署方案",
         "fr": "5 deployment schemes",
-        "fa": "5 deployment schemes",
-        "ru": "5 deployment schemes",
-        "ko": "5 deployment schemes"
+        "fa": "۵ طرح استقرار",
+        "ru": "5 схем развертывания",
+        "ko": "5가지 배포 방식"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "6c6b48d5f4c34e60a61287c1fc115b30a4d827d202f33e71a2c7e3e35e4f4860"
@@ -22787,9 +22787,9 @@
         "en": "ONLY mode has no transport encryption; continue only for trusted backends.",
         "zh": "ONLY 模式没有传输层加密，仅适用于可信后端；是否继续？",
         "fr": "ONLY mode has no transport encryption; continue only for trusted backends.",
-        "fa": "ONLY mode has no transport encryption; continue only for trusted backends.",
-        "ru": "ONLY mode has no transport encryption; continue only for trusted backends.",
-        "ko": "ONLY mode has no transport encryption; continue only for trusted backends."
+        "fa": "حالت ONLY رمزنگاری لایه انتقال ندارد؛ فقط برای بک‌اندهای مورد اعتماد ادامه دهید.",
+        "ru": "Режим ONLY не использует шифрование транспорта; продолжайте только для доверенных бэкендов.",
+        "ko": "ONLY 모드에는 전송 계층 암호화가 없습니다. 신뢰할 수 있는 백엔드에서만 계속하세요."
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "075e61934e921556b62abf0d4fa83806285c2692d3c11e171deef1c45cb51e98"
@@ -22843,9 +22843,9 @@
         "en": "Listen address (default 127.0.0.1)",
         "zh": "监听地址（默认 127.0.0.1）",
         "fr": "Listen address (default 127.0.0.1)",
-        "fa": "Listen address (default 127.0.0.1)",
-        "ru": "Listen address (default 127.0.0.1)",
-        "ko": "Listen address (default 127.0.0.1)"
+        "fa": "نشانی شنود (پیش‌فرض 127.0.0.1)",
+        "ru": "Адрес прослушивания (по умолчанию 127.0.0.1)",
+        "ko": "수신 주소(기본값 127.0.0.1)"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "7328d77b543a983f1fbf2f03a659fe3293c5e368e21efc4a4987fa8686d2e07b"
@@ -22857,9 +22857,9 @@
         "en": "Enter a valid IP address",
         "zh": "请输入有效的 IP 地址",
         "fr": "Enter a valid IP address",
-        "fa": "Enter a valid IP address",
-        "ru": "Enter a valid IP address",
-        "ko": "Enter a valid IP address"
+        "fa": "یک نشانی IP معتبر وارد کنید",
+        "ru": "Введите корректный IP-адрес",
+        "ko": "올바른 IP 주소를 입력하세요"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "17068364da9dc5f858ba94d193d0b87a723dc1cea7cbef3d03eb8cd71df694b9"
@@ -22927,9 +22927,9 @@
         "en": "Certificate file path",
         "zh": "证书文件路径",
         "fr": "Certificate file path",
-        "fa": "Certificate file path",
-        "ru": "Certificate file path",
-        "ko": "Certificate file path"
+        "fa": "مسیر فایل گواهی",
+        "ru": "Путь к файлу сертификата",
+        "ko": "인증서 파일 경로"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "1bf10630dd761263061d7e9f7594d3f08301724b9e7468a74cd56ef94461229f"
@@ -22941,9 +22941,9 @@
         "en": "Private key file path",
         "zh": "私钥文件路径",
         "fr": "Private key file path",
-        "fa": "Private key file path",
-        "ru": "Private key file path",
-        "ko": "Private key file path"
+        "fa": "مسیر فایل کلید خصوصی",
+        "ru": "Путь к файлу закрытого ключа",
+        "ko": "개인 키 파일 경로"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "7fa2b4488dc99ccabf950e4844de7003812547d115170be1f5c33f53f0c01f44"
@@ -22955,9 +22955,9 @@
         "en": "Enter an absolute path",
         "zh": "请输入绝对路径",
         "fr": "Enter an absolute path",
-        "fa": "Enter an absolute path",
-        "ru": "Enter an absolute path",
-        "ko": "Enter an absolute path"
+        "fa": "یک مسیر مطلق وارد کنید",
+        "ru": "Введите абсолютный путь",
+        "ko": "절대 경로를 입력하세요"
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "25cdd98feca3116294c4470ccc218d4583b09ffdbb75e090b9fb7fcab2beda6c"
@@ -23563,6 +23563,20 @@
       },
       "sourceHash": "049d22b511b98176e9ce5bdc0da511a89d13d5407f69b67efbe40091344ed4d0",
       "reviewStatus": "unreviewed"
+    },
+    "cli.service.realRootOnly": {
+      "source": "service commands operate on the real system root only (--root must be /)",
+      "context": "Go CLI service command: --root other than / is refused before touching systemd",
+      "translations": {
+        "en": "service commands operate on the real system root only (--root must be /)",
+        "zh": "服务命令仅可在真实系统根目录（/）上运行（--root 必须为 /）",
+        "fr": "les commandes de service ne s’exécutent que sur la racine système réelle (--root doit être /)",
+        "fa": "فرمان‌های سرویس فقط روی ریشه واقعی سیستم اجرا می‌شوند (--root باید / باشد)",
+        "ru": "команды службы работают только с реальным системным корнем (--root должен быть /)",
+        "ko": "서비스 명령은 실제 시스템 루트에서만 실행됩니다(--root는 /여야 함)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3e6e43b36f15adc8c54c928376611ce25d06c5cb3e8dacd47329a885b3525604"
     }
   },
   "translationAcceptance": {

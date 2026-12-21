@@ -1,0 +1,4 @@
+=== RUN   TestUUIDv5DefaultMatchesRFC4122Vector
+--- PASS: TestUUIDv5DefaultMatchesRFC4122Vector (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.012s

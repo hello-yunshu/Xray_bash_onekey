@@ -633,3 +633,26 @@ func TestNewDNSProviderNormalizesTSIGAlgorithm(t *testing.T) {
 		t.Fatalf("invalid algorithm error = %v", err)
 	}
 }
+
+func TestNewDNSProviderRejectsUnsafeHookPaths(t *testing.T) {
+	dir := t.TempDir()
+	if _, err := newDNSProvider(Config{DNSProvider: DNSProviderExec, DNSHook: "relative-hook.sh"}); err == nil {
+		t.Fatal("relative dns hook path was accepted")
+	}
+	hook := filepath.Join(dir, "hook.sh")
+	if err := os.WriteFile(hook, []byte("#!/bin/sh\n"), 0o777); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(hook, 0o777); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := newDNSProvider(Config{DNSProvider: DNSProviderExec, DNSHook: hook}); err == nil {
+		t.Fatal("group/world-writable dns hook was accepted")
+	}
+	if err := os.Chmod(hook, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := newDNSProvider(Config{DNSProvider: DNSProviderExec, DNSHook: hook}); err != nil {
+		t.Fatalf("safe absolute hook was rejected: %v", err)
+	}
+}

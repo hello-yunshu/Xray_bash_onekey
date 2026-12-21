@@ -27,7 +27,7 @@ func rillDownload(ctx context.Context, url, dest string) error {
 	if err != nil {
 		return err
 	}
-	client := &http.Client{Timeout: 120 * time.Second}
+	client := host.NewDownloadClient(120 * time.Second)
 	resp, err := client.Do(req)
 	if err != nil {
 		return err

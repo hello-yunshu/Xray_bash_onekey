@@ -35,7 +35,7 @@ func ResolveVersion(ctx context.Context, baseURL string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		c := &http.Client{Timeout: 30 * time.Second}
+		c := host.NewDownloadClient(30 * time.Second)
 		resp, err := c.Do(req)
 		if err != nil {
 			return "", fmt.Errorf("failed to resolve immutable GeoData release tag: %w", err)

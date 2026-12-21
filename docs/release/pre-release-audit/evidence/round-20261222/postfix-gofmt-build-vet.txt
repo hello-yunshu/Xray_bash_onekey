@@ -1,0 +1,10 @@
+$ gofmt -l cmd internal
+(empty = clean)
+$ go build ./cmd/... ./internal/...
+rc=0 BUILD_OK
+$ go vet ./cmd/... ./internal/...
+rc=0 VET_OK
+$ bash -n install.sh scripts/*.sh
+rc=0 BASH_OK
+$ /tmp/audit20261222/idleleo --version
+idleleo 0.3.0-rc.1+audit.20261222（Go）

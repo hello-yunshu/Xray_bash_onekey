@@ -319,7 +319,7 @@ func Check(ctx context.Context, root, manifestURL string) (CheckReport, error) {
 }
 
 func fetchManifest(ctx context.Context, manifestURL string) (Manifest, error) {
-	client := &http.Client{Timeout: 60 * time.Second}
+	client := host.NewDownloadClient(60 * time.Second)
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, manifestURL, nil)
 	if err != nil {
 		return Manifest{}, err
@@ -387,7 +387,7 @@ func assetURL(manifestURL string, a Asset) (string, error) {
 // download fetches one asset with a hard size limit. A truncated body is an
 // error: the caller must never install a partial binary.
 func download(ctx context.Context, assetURL string, limit int64) ([]byte, error) {
-	client := &http.Client{Timeout: 300 * time.Second}
+	client := host.NewDownloadClient(300 * time.Second)
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, assetURL, nil)
 	if err != nil {
 		return nil, err
@@ -701,9 +701,8 @@ func healthCheck(ctx context.Context, installPath, expectedVersion string) (stri
 	return out, nil
 }
 
-// compareVersions compares numeric x.y.z prefixes. Unparsable values sort
-// below valid ones, so an unknown current version never blocks an upgrade but
-// a valid older manifest still never replaces a valid newer installation.
+// majorVersion returns the leading numeric component. It is used only by the
+// explicit --allow-major escape hatch, not by ordering.
 func majorVersion(v string) string {
 	v = strings.TrimPrefix(v, "v")
 	if i := strings.IndexAny(v, ".-+"); i >= 0 {
@@ -712,6 +711,13 @@ func majorVersion(v string) string {
 	return v
 }
 
+// compareVersions orders versions using SemVer 2.0 precedence for the
+// x.y.z[-prerelease][+build] forms accepted by versionPattern. Build metadata
+// is ignored. In particular 0.3.0-rc.1 < 0.3.0-rc.2 < 0.3.0, so the RC channel
+// can move forward and a stable install is never "upgraded" to an older RC.
+// Unparsable values sort below valid ones, so an unknown current version never
+// blocks an upgrade but a valid older manifest still never replaces a valid
+// newer installation.
 func compareVersions(a, b string) int {
 	av, aok := parseVersion(a)
 	bv, bok := parseVersion(b)
@@ -724,24 +730,72 @@ func compareVersions(a, b string) int {
 		return 1
 	}
 	for i := 0; i < 3; i++ {
-		if av[i] != bv[i] {
-			if av[i] < bv[i] {
+		if av.core[i] != bv.core[i] {
+			if av.core[i] < bv.core[i] {
 				return -1
 			}
 			return 1
 		}
 	}
-	return 0
+	if len(av.pre) == 0 && len(bv.pre) == 0 {
+		return 0
+	}
+	if len(av.pre) == 0 {
+		return 1
+	}
+	if len(bv.pre) == 0 {
+		return -1
+	}
+	for i := 0; i < len(av.pre) && i < len(bv.pre); i++ {
+		if cmp := comparePrereleaseID(av.pre[i], bv.pre[i]); cmp != 0 {
+			return cmp
+		}
+	}
+	switch {
+	case len(av.pre) < len(bv.pre):
+		return -1
+	case len(av.pre) > len(bv.pre):
+		return 1
+	default:
+		return 0
+	}
 }
 
-func parseVersion(v string) ([3]int, bool) {
-	var out [3]int
+type parsedVersion struct {
+	core [3]int
+	pre  []string
+}
+
+func parseVersion(v string) (parsedVersion, bool) {
+	var out parsedVersion
 	if v == "" || !versionPattern.MatchString(v) {
 		return out, false
 	}
 	core := v
-	if i := strings.IndexAny(core, "-+"); i >= 0 {
+	if i := strings.IndexByte(core, '+'); i >= 0 {
+		build := core[i+1:]
+		if build == "" {
+			return out, false
+		}
 		core = core[:i]
+	}
+	if i := strings.IndexByte(core, '-'); i >= 0 {
+		pre := core[i+1:]
+		core = core[:i]
+		if pre == "" {
+			return out, false
+		}
+		for _, id := range strings.Split(pre, ".") {
+			if id == "" {
+				return out, false
+			}
+			for _, r := range id {
+				if !(r >= '0' && r <= '9' || r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r == '-') {
+					return out, false
+				}
+			}
+		}
+		out.pre = strings.Split(pre, ".")
 	}
 	parts := strings.Split(core, ".")
 	if len(parts) != 3 {
@@ -752,9 +806,43 @@ func parseVersion(v string) ([3]int, bool) {
 		if err != nil || n < 0 {
 			return out, false
 		}
-		out[i] = n
+		out.core[i] = n
 	}
 	return out, true
+}
+
+func comparePrereleaseID(a, b string) int {
+	an, aerr := strconv.Atoi(a)
+	bn, berr := strconv.Atoi(b)
+	aNum, bNum := aerr == nil && isDecimal(a), berr == nil && isDecimal(b)
+	switch {
+	case aNum && bNum:
+		if an < bn {
+			return -1
+		}
+		if an > bn {
+			return 1
+		}
+		return 0
+	case aNum:
+		return -1
+	case bNum:
+		return 1
+	default:
+		return strings.Compare(a, b)
+	}
+}
+
+func isDecimal(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 // AutoReport is the scheduler-facing outcome of one auto-update tick.

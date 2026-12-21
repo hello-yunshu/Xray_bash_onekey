@@ -1,0 +1,3390 @@
+[
+  {
+    "lang": "fa",
+    "key": "cli.doctor.clientProbeNeedsURL",
+    "bare": [
+      "client-probe",
+      "doctor",
+      "probe-url"
+    ],
+    "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+    "translation": "doctor: برای --client-probe به --probe-url http://origin/path نیاز است؛ هیچ آزمونی اجرا نشد"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.doctor.limitation.certificate",
+    "bare": [
+      "ca",
+      "pem",
+      "san"
+    ],
+    "source": "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+    "translation": "زنجیره گواهی، تطابق SAN و انقضا از PEM مدیریتشده خوانده میشود؛ هیچ مخزن اعتماد CA عمومی بررسی نمیشود"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.help.cert",
+    "bare": [
+      "ca",
+      "cert",
+      "cert-out",
+      "challenge",
+      "dns-01",
+      "dns-hook",
+      "dns-nameserver",
+      "dns-provider",
+      "dns-tsig-algorithm",
+      "dns-tsig-key",
+      "dns-tsig-secret",
+      "dns-zone",
+      "dry-run",
+      "eab-hmac",
+      "eab-kid",
+      "exec",
+      "http-01",
+      "idleleo_acme_",
+      "idleleo_acme_eab_kid",
+      "issue",
+      "key-out",
+      "let",
+      "no-staging-check",
+      "renew",
+      "rfc2136"
+    ],
+    "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+    "translation": "روش استفاده: idleleo xray cert issue|renew [گزینه‌ها] [--dry-run برای renew]\n  HTTP-01: --domain دامنه --webroot پوشه --cert-out فایل --key-out فایل\n  DNS-01:  --domain دامنه|*.دامنه --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (یا IDLELEO_ACME_EAB_KID/HMAC)\n--production پوشهٔ تولید Let’s Encrypt را انتخاب می‌کند (پیش‌بررسی staging اجرا می‌شود مگر --directory یا --no-staging-check داده شود).\nدر DNS-01، حالت exec اسکریپت --dns-hook را با \"present|cleanup FQDN VALUE\" اجرا می‌کند؛ rfc2136 از --dns-nameserver و به‌صورت اختیاری --dns-zone و --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm استفاده می‌کند.\nاطلاعات حساس در گزارش‌ها پوشانده می‌شود؛ متغیرهای محیطی IDLELEO_ACME_* را ترجیح دهید. renew --dry-run با هیچ CA تماس نمی‌گیرد.\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.help.rill",
+    "bare": [
+      "bundle-sha256",
+      "helper-sha256",
+      "hex",
+      "release-base-url",
+      "release-version",
+      "revoke"
+    ],
+    "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+    "translation": "روش استفاده: idleleo rill <فرمان> [گزینه‌ها]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle فایل [--bundle-sha256 HEX] [--helper فایل --helper-sha256 HEX] [--pin فایل] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nفرمان‌های فقط‌خواندنی به root نیاز ندارند. تغییرات به root و در موارد نشان‌داده‌شده به --yes نیاز دارند؛ ریشهٔ کانتینر نیز --container می‌خواهد.\ninstall ابتدا بسته را با pin کانونیک یا SHA256SUMS تغییرناپذیر انتشار بررسی می‌کند و پیش از نصب‌کنندهٔ رسمی، helper بومی پین‌شده را اجرا می‌کند.\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.help.stats",
+    "bare": [
+      "api",
+      "interval",
+      "json",
+      "samples",
+      "timeout",
+      "watch"
+    ],
+    "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+    "translation": "روش استفاده: idleleo stats [--json] [--timeout مدت] [--path مسیر_نسبی] [--pattern الگو]\n             idleleo stats --watch [--interval مدت] [--samples 2..120] [--json]\n             idleleo stats --reset --yes [--json] [--pattern الگو]\nبه‌طور پیش‌فرض فقط‌خواندنی است: API آمار Xray را با reset=false می‌خواند. --reset پس از تأیید --yes شمارنده‌های منطبق را پاک می‌کند.\nروی میزبان واقعی به root نیاز دارد؛ --path زیرمجموعه --root است.\nنمونه: idleleo stats --watch --interval 5s --samples 3\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.help.update",
+    "bare": [
+      "go",
+      "install-path",
+      "manifest-url"
+    ],
+    "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+    "translation": "روش استفاده: idleleo update [زیر‌فرمان] [گزینه‌ها]\nفقط‌خواندنی: status، check، component status و preflight. configure/apply و جایگزینی مؤلفه فایل می‌نویسند.\nconfigure از --manifest-url استفاده می‌کند؛ --install-path مسیر نصب مدیر Go را تعیین می‌کند. اعمال مؤلفه از --manifest و preflight از --component و --manifest استفاده می‌کند.\nنوشتن به root نیاز دارد؛ نوشتن در ریشهٔ کانتینر به --container هم نیاز دارد. مصنوعات امضاشده پیش از فعال‌سازی بررسی می‌شوند و شکست سلامت باعث بازگشت می‌شود.\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.qr.missing",
+    "bare": [
+      "alpine",
+      "apt-get",
+      "qr"
+    ],
+    "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+    "translation": "qrencode نصب نشده است؛ --qr به آن نیاز دارد (Debian/Ubuntu: apt-get install qrencode، RHEL: dnf install qrencode، Alpine: apk add libqrencode-tools)"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.stats.usage.interval",
+    "bare": [
+      "interval",
+      "ms"
+    ],
+    "source": "--interval must be between 250ms and 5m\n",
+    "translation": "--interval باید بین 250ms و 5m باشد\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.stats.usage.watch",
+    "bare": [
+      "interval",
+      "samples",
+      "watch"
+    ],
+    "source": "--interval and --samples require --watch\n",
+    "translation": "--interval و --samples به --watch نیاز دارند\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.update.nochannel",
+    "bare": [
+      "go",
+      "manifest-url"
+    ],
+    "source": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+    "translation": "هیچ کانال انتشار Go پیکربندی نشده است؛ `idleleo update configure --manifest-url URL` را اجرا کنید\n"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.usage.managedSystemdOnly",
+    "bare": [
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+    "translation": "--managed-systemd فقط برای تغییرات کاربر Xray در روت واقعی است و با --service یا --experimental-hot ترکیب نمی‌شود"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.usage.privateKeyMutual",
+    "bare": [
+      "private-key",
+      "private-key-file"
+    ],
+    "source": "--private-key and --private-key-file are mutually exclusive",
+    "translation": "--private-key و --private-key-file ناسازگارند"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.usage.qrJSON",
+    "bare": [
+      "json",
+      "qr"
+    ],
+    "source": "--qr prints a terminal QR code and cannot be combined with --json",
+    "translation": "--qr کد QR را در ترمینال چاپ می‌کند و با --json ترکیب نمی‌شود"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.usage.realRootServiceHot",
+    "bare": [
+      "api",
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+    "translation": "تغییرات روت واقعی برای API در حال اجرا به --service، --managed-systemd یا --experimental-hot نیاز دارد"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.xray.edit.relayNeedsTargetOrPort",
+    "bare": [
+      "relay-listen-port",
+      "relay-target"
+    ],
+    "source": "Relay edit requires --relay-target, --relay-listen-port, or both.",
+    "translation": "برای ویرایش رله، --relay-target یا --relay-listen-port یا هر دو لازم است."
+  },
+  {
+    "lang": "fa",
+    "key": "cli.xray.uuid5MultiUser",
+    "bare": [
+      "new-uuid",
+      "uuidv5"
+    ],
+    "source": "refusing UUIDv5 reset: additional users exist; reset them individually with --new-uuid",
+    "translation": "بازنشانی UUIDv5 رد شد: کاربران دیگری وجود دارند؛ آن‌ها را جداگانه با --new-uuid بازنشانی کنید"
+  },
+  {
+    "lang": "fa",
+    "key": "cli.xtls.removed",
+    "bare": [
+      "install-xtls",
+      "xtls"
+    ],
+    "source": "XTLS mode was removed and is no longer installable.\nStep failed: legacy entry -4/--install-xtls.\nCause: Xray 26.x no longer supports XTLS.\nImpact: nothing was changed; no rollback was needed.\nNext step: remove any legacy XTLS configuration and reinstall with 'idleleo xray install --mode reality' or '--mode tls'.\n",
+    "translation": "حالت XTLS حذف شده و دیگر قابل نصب نیست.\nمرحله ناموفق: ورودی قدیمی -4/--install-xtls.\nعلت: Xray 26.x دیگر از XTLS پشتیبانی نمی‌کند.\nاثر: هیچ تغییری ایجاد نشد؛ نیازی به بازگردانی نبود.\nگام بعدی: پیکربندی قدیمی XTLS را حذف کنید و با 'idleleo xray install --mode reality' یا '--mode tls' دوباره نصب کنید.\n"
+  },
+  {
+    "lang": "fa",
+    "key": "help",
+    "bare": [
+      "balance",
+      "cert",
+      "dns-01",
+      "doctor",
+      "en",
+      "fr",
+      "help",
+      "http-01",
+      "issue",
+      "ko",
+      "lang",
+      "language",
+      "renew",
+      "ru",
+      "set",
+      "set-inbound-port",
+      "zh"
+    ],
+    "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+    "translation": "Idleleo · مدیر Xray %s\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear (HTTP-01/DNS-01، EAB)، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats [--reset --yes]، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.backup.warning.sandboxServicesSkipped",
+    "bare": [
+      "sandbox",
+      "unit"
+    ],
+    "source": "Service restart and unit rebuild were skipped for the sandbox root.",
+    "translation": "برای ریشه sandbox، راه‌اندازی مجدد سرویس و بازسازی unit نادیده گرفته شد."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.component.preflight.clientConnects",
+    "bare": [
+      "deep",
+      "doctor"
+    ],
+    "source": "Requires an activated service and a real client. After activation, run `idleleo doctor --deep` to check.",
+    "translation": "به سرویس فعال و کلاینت واقعی نیاز دارد. پس از فعال‌سازی برای بررسی `idleleo doctor --deep` را اجرا کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.confirm.removeUser.compactRisk",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged. Existing sessions may be interrupted; applying removal writes config and restarts Xray, and new connections for this user fail.",
+    "translation": "سایر کاربران و short IDهای مشترک بدون تغییر می‌مانند. نشست‌های موجود ممکن است قطع شوند؛ اعمال حذف پیکربندی را می‌نویسد و Xray را دوباره راه‌اندازی می‌کند و اتصال‌های جدید این کاربر ناموفق خواهند شد."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.confirm.removeUser.impact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged; effects on existing connection sessions depend on how removal is applied.",
+    "translation": "سایر کاربران و short IDهای مشترک بدون تغییر می‌مانند؛ اثر بر نشست‌های اتصال موجود به روش اجرای حذف بستگی دارد."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.edit.domainInvalid",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "نام دامنه‌ای مانند example.com وارد کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.containerWriteHint",
+    "bare": [
+      "i_accept_container_only",
+      "idleleo_allow_system_writes"
+    ],
+    "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+    "translation": "برای یک کانتینر موقت IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY را تنظیم کنید، مانند ورودی کانتینر ارائه‌شده."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.invalidCertPath",
+    "bare": [
+      "an",
+      "enter"
+    ],
+    "source": "Enter an absolute path",
+    "translation": "Enter an absolute path"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.invalidDomain",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "نام دامنه مانند example.com را وارد کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.invalidListen",
+    "bare": [
+      "enter",
+      "ip"
+    ],
+    "source": "Enter a valid IP address",
+    "translation": "Enter a valid IP address"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.invalidServerName",
+    "bare": [
+      "com",
+      "microsoft",
+      "www"
+    ],
+    "source": "Enter a host name such as www.microsoft.com.",
+    "translation": "نام میزبانی مانند www.microsoft.com وارد کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.only.warning",
+    "bare": [
+      "backends",
+      "continue",
+      "encryption",
+      "trusted"
+    ],
+    "source": "ONLY mode has no transport encryption; continue only for trusted backends.",
+    "translation": "ONLY mode has no transport encryption; continue only for trusted backends."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.type.realitySub",
+    "bare": [
+      "deployment",
+      "schemes"
+    ],
+    "source": "5 deployment schemes",
+    "translation": "5 deployment schemes"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.logs.rotate.disable.impact",
+    "bare": [
+      "drop-in",
+      "timer"
+    ],
+    "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk, and this action never stops or disables logrotate.timer; other logrotate files are untouched.",
+    "translation": "فقط پیکربندی مدیریت‌شدهٔ logrotate و drop-in سرویس حذف می‌شوند. بایگانی‌ها روی دیسک می‌مانند و این عملیات هرگز logrotate.timer را متوقف یا غیرفعال نمی‌کند؛ سایر فایل‌های logrotate دست‌نخورده‌اند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.logs.rotate.enable.impact",
+    "bare": [
+      "drop-in",
+      "systemd",
+      "timer"
+    ],
+    "source": "This writes the validated weekly logrotate configuration and Nginx reopen hook, installs the service drop-in, and enables logrotate.timer when systemd is managed. It does not rotate logs immediately or delete archives.",
+    "translation": "این کار پیکربندی هفتگی اعتبارسنجی‌شدهٔ logrotate و قلاب بازگشایی Nginx را می‌نویسد، drop-in سرویس را نصب می‌کند و در محیط systemd مدیریت‌شده logrotate.timer را فعال می‌کند. گزارش‌ها فوراً چرخیده نمی‌شوند و بایگانی‌ها حذف نمی‌شوند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.maintenance.archive.advancedHint",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter an existing .tar.gz backup archive, or 0 to cancel. Absolute paths and paths relative to the managed root are accepted.",
+    "translation": "یک بایگانی پشتیبان .tar.gz موجود وارد کنید یا 0 برای لغو. مسیرهای مطلق و نسبی نسبت به ریشه مدیریت‌شده پذیرفته می‌شوند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.maintenance.archive.invalidPath",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter the path to an existing regular .tar.gz backup file.",
+    "translation": "مسیر یک فایل پشتیبان معمولی و موجود .tar.gz را وارد کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.maintenance.archive.none",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "No .tar.gz backup archives were found in the managed backup directory. Use A to enter a path.",
+    "translation": "هیچ بایگانی .tar.gz در پوشه پشتیبان مدیریت‌شده یافت نشد. برای وارد کردن مسیر از A استفاده کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.maintenance.schedule.remove.verifyTimer",
+    "bare": [
+      "idleleo-schedule",
+      "systemd",
+      "timer"
+    ],
+    "source": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+    "translation": "توقف تایمر تأیید نشده است. پیش از اطمینان از حذف، idleleo-schedule.timer و وضعیت systemd را بررسی کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.migrate.activate.impact",
+    "bare": [
+      "cron",
+      "go"
+    ],
+    "source": "Switches the entry to the Go manager, removes project cron lines that have a native replacement and restarts managed services.",
+    "translation": "ورودی را به مدیر Go تغییر می‌دهد، خطوط cron پروژه که جایگزین بومی دارند را حذف می‌کند و سرویس‌های مدیریت‌شده را دوباره راه‌اندازی می‌کند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.balance.error.invalidHost",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Backend host %q is invalid. Enter an IPv4 address, DNS name or IPv6 address.",
+    "translation": "میزبان بالادست %q نامعتبر است. نشانی IPv4، نام DNS یا نشانی IPv6 وارد کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.balance.error.noManagedUpstream",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+    "translation": "حالت TLS %q هیچ بالادست Nginx مدیریت‌شده‌ای ندارد. مدیریت توزیع بار به reality-balance primary یا نصب TLS پشتیبانی‌شده همراه با Nginx نیاز دارد."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.balance.error.realityPrimary",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+    "translation": "این گره به‌عنوان reality-balance primary تأیید نشده است، بنابراین بالادست‌های Nginx آن از اینجا قابل مدیریت نیستند. پیش از افزودن یا حذف بالادست، گره را به‌صورت reality-balance primary نصب یا بازیابی کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.balance.error.realityUpstream",
+    "bare": [
+      "balance",
+      "primary",
+      "reality-balance",
+      "reality-nginx"
+    ],
+    "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+    "translation": "بالادست %q در این نصب Reality در دسترس نیست. اینجا فقط reality مدیریت می‌شود؛ reality-nginx توسط xray balance مدیریت نمی‌شود. برای توزیع بار از نصب reality-balance primary استفاده کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.block.editSwitches",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Edit ad/private-IP/BitTorrent rules",
+    "translation": "ویرایش قواعد مسدودسازی تبلیغات/IP خصوصی/BitTorrent"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.block.objects.inputCountries",
+    "bare": [
+      "cn",
+      "us"
+    ],
+    "source": "Enter two-letter country/region codes separated by commas or spaces, for example: CN, US.",
+    "translation": "کدهای دوحرفی کشور/منطقه را با ویرگول یا فاصله وارد کنید، برای مثال: CN, US."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.block.objects.inputIPs",
+    "bare": [
+      "cidr",
+      "ip"
+    ],
+    "source": "Enter IP addresses or CIDR ranges separated by commas.",
+    "translation": "نشانی‌های IP یا بازه‌های CIDR را با ویرگول جدا کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.block.status.policies",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+    "translation": "تبلیغات: %t · مسدودسازی IP خصوصی: %t · مسدودسازی BitTorrent: %t"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.firewall.familyDual",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Dual stack (IPv4 + IPv6)",
+    "translation": "پشته دوگانه (IPv4 + IPv6)"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.port.result.legacyOwnership",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "this root is managed by the Bash installer; refusing to edit only the Go copy",
+    "translation": "این ریشه هنوز توسط نصب‌کننده Bash مدیریت می‌شود؛ ویرایش فقط نسخه Go رد شد"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.port.result.ownershipNext",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "Go cannot change this port while Bash still owns the installation. Complete the Go ownership handoff first.",
+    "translation": "تا زمانی که Bash هنوز مدیریت این نصب را بر عهده دارد، Go نمی‌تواند این درگاه را تغییر دهد. ابتدا انتقال مدیریت به Go را کامل کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.autoAdd",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Generate an additional short ID",
+    "translation": "تولید یک short ID اضافی"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.autoFailed",
+    "bare": [
+      "id",
+      "probes"
+    ],
+    "source": "The additional short ID was not applied successfully. No new credential or successful client probe is claimed; inspect the diagnostic and rollback status.",
+    "translation": "ID اضافی با موفقیت اعمال نشد. اعتبار جدید یا probes موفق کلاینت اعلام نمی‌شود؛ تشخیص و وضعیت بازگشت را بررسی کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.autoImpact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The core generates one new accepted short ID and applies the same validated edit/transaction path. Existing IDs and users are retained, but client sessions may reconnect; confirm only after reviewing the preview.",
+    "translation": "هسته یک short ID پذیرفته‌شدهٔ جدید تولید می‌کند و همان مسیر اعتبارسنجی/تراکنش را طی می‌کند. IDها و کاربران موجود حفظ می‌شوند، اما نشست‌های کلاینت ممکن است دوباره متصل شوند؛ فقط پس از بررسی پیش‌نمایش تأیید کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.choose",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View or add accepted short IDs, remove one selected ID, or rotate the Reality private key. Key rotation invalidates every existing client link.",
+    "translation": "short IDهای پذیرفته‌شده را ببینید یا اضافه کنید، ID انتخاب‌شده را حذف کنید یا کلید خصوصی Reality را بچرخانید. چرخش کلید همه پیوندهای کلاینت موجود را باطل می‌کند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.currentCount",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Accepted short IDs after the operation: %d.",
+    "translation": "short IDهای پذیرفته‌شده پس از عملیات: %d."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.empty",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "No accepted short ID is configured. Existing clients may depend on an empty value; use the CLI for that legacy configuration unless you intend to add an ID.",
+    "translation": "هیچ short ID پذیرفته‌شده‌ای پیکربندی نشده است. کلاینت‌های موجود ممکن است به مقدار خالی وابسته باشند؛ مگر قصد افزودن ID داشته باشید، برای این پیکربندی قدیمی از CLI استفاده کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.list",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View accepted short IDs",
+    "translation": "مشاهده short IDهای پذیرفته‌شده"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.listScope",
+    "bare": [
+      "id",
+      "short",
+      "uri"
+    ],
+    "source": "Accepted Reality short IDs (%d). Full share URIs and credential query values are intentionally hidden on this page.",
+    "translation": "short IDهای پذیرفته‌شده Reality (%d). URIهای کامل اشتراک و مقادیر پرس‌وجوی اعتبار عمداً در این صفحه پنهان شده‌اند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.manage",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Manage Reality short IDs…",
+    "translation": "مدیریت short IDهای Reality…"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.remove",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Remove a selected short ID",
+    "translation": "حذف short ID انتخاب‌شده"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.removeDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed by the edit transaction. Clients using that ID need a link containing another accepted ID.",
+    "translation": "short ID انتخاب‌شده توسط تراکنش ویرایش حذف شد. کلاین‌هایی که از آن استفاده می‌کنند به پیوندی با ID پذیرفته‌شدهٔ دیگر نیاز دارند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.removeDoneWithProbe",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed and the core’s client probe using the resulting configuration succeeded. Clients using the removed ID still need a link with another accepted ID.",
+    "translation": "short ID انتخاب‌شده حذف شد و بررسی کلاینت هسته با پیکربندی حاصل موفق بود. کلاین‌هایی که از ID حذف‌شده استفاده می‌کنند همچنان به پیوندی با ID پذیرفته‌شدهٔ دیگر نیاز دارند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.removeFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was not removed successfully. No successful deletion is claimed; inspect the diagnostic and rollback status below.",
+    "translation": "short ID انتخاب‌شده با موفقیت حذف نشد. حذف موفق اعلام نمی‌شود؛ تشخیص و وضعیت بازگشت را در زیر بررسی کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.removeMismatch",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The typed value does not match the selected short ID. Nothing was removed; try again or enter 0 to cancel.",
+    "translation": "مقدار واردشده با short ID انتخاب‌شده مطابقت ندارد. چیزی حذف نشد؛ دوباره تلاش کنید یا 0 را برای انصراف وارد کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.removePreviewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID could not be previewed. No removal was confirmed or applied; review the reason below.",
+    "translation": "پیش‌نمایش short ID انتخاب‌شده ممکن نشد. هیچ حذفی تأیید یا اعمال نشد؛ دلیل زیر را بررسی کنید."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.removeTarget",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Selected short ID: %s",
+    "translation": "short ID انتخاب‌شده: %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.title",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs",
+    "translation": "short IDهای Reality"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.reality.shortIds.unavailable",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs could not be read. No list or removal is claimed; check that this is a local managed Reality node.",
+    "translation": "short IDهای Reality خوانده نشدند. فهرست یا حذفی گزارش نمی‌شود؛ بررسی کنید که این یک گره Reality مدیریت‌شدهٔ محلی باشد."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.action.failed",
+    "bare": [
+      "below",
+      "details",
+      "see"
+    ],
+    "source": "Rill action failed; see details below.",
+    "translation": "Rill action failed; see details below."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.confirm.install",
+    "bare": [
+      "ai",
+      "from",
+      "or"
+    ],
+    "source": "Install or repair the Rill AI engine from the pinned bundle?",
+    "translation": "Install or repair the Rill AI engine from the pinned bundle?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.confirm.uninstall",
+    "bare": [
+      "frozen",
+      "is",
+      "to"
+    ],
+    "source": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+    "translation": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.confirm.rollback",
+    "bare": [
+      "now",
+      "to"
+    ],
+    "source": "Rollback RillML to the previous version now?",
+    "translation": "Rollback RillML to the previous version now?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.unavailable",
+    "bare": [
+      "agent",
+      "is",
+      "or",
+      "responding"
+    ],
+    "source": "RillML status is unavailable (agent not installed or not responding).",
+    "translation": "RillML status is unavailable (agent not installed or not responding)."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.settings.terminal.envHint",
+    "bare": [
+      "columns",
+      "dumb",
+      "idleleo_ascii",
+      "lines",
+      "no_color",
+      "pty",
+      "term"
+    ],
+    "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+    "translation": "NO_COLOR رنگ را خاموش می‌کند؛ TERM=dumb کنترل صفحه را غیرفعال می‌کند؛ IDLELEO_ASCII=1 برچسب‌های انگلیسی ASCII به کار می‌برد. COLUMNS و LINES برای خروجی غیرPTY جایگزین‌اند."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.confirmDisable",
+    "bare": [
+      "api",
+      "from",
+      "runtime",
+      "statistics"
+    ],
+    "source": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+    "translation": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.confirmEnable",
+    "bare": [
+      "api",
+      "on"
+    ],
+    "source": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+    "translation": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.userChange.removeOtherUsers",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs remain unchanged.",
+    "translation": "سایر کاربران و short IDهای مشترک بدون تغییر می‌مانند."
+  },
+  {
+    "lang": "ko",
+    "key": "cli.doctor.clientProbeNeedsURL",
+    "bare": [
+      "client-probe",
+      "doctor",
+      "probe-url"
+    ],
+    "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+    "translation": "doctor: --client-probe에는 --probe-url http://origin/path가 필요하며 프로브가 실행되지 않았습니다"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.doctor.limitation.certificate",
+    "bare": [
+      "ca",
+      "pem",
+      "san"
+    ],
+    "source": "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+    "translation": "인증서 체인, SAN 일치 및 만료는 관리 PEM에서 읽으며 공개 CA 신뢰 저장소는 조회하지 않습니다"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.help.cert",
+    "bare": [
+      "ca",
+      "cert",
+      "cert-out",
+      "challenge",
+      "dns-01",
+      "dns-hook",
+      "dns-nameserver",
+      "dns-provider",
+      "dns-tsig-algorithm",
+      "dns-tsig-key",
+      "dns-tsig-secret",
+      "dns-zone",
+      "dry-run",
+      "eab-hmac",
+      "eab-kid",
+      "exec",
+      "http-01",
+      "idleleo_acme_",
+      "idleleo_acme_eab_kid",
+      "issue",
+      "key-out",
+      "let",
+      "no-staging-check",
+      "renew",
+      "rfc2136"
+    ],
+    "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+    "translation": "사용법: idleleo xray cert issue|renew [옵션] [renew는 --dry-run 가능]\n  HTTP-01: --domain 도메인 --webroot 디렉터리 --cert-out 파일 --key-out 파일\n  DNS-01:  --domain 도메인|*.도메인 --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (또는 IDLELEO_ACME_EAB_KID/HMAC)\n--production은 Let’s Encrypt 프로덕션 디렉터리를 선택합니다(--directory 또는 --no-staging-check가 없으면 staging 사전 검사를 먼저 실행).\nDNS-01의 exec는 --dns-hook을 \"present|cleanup FQDN VALUE\"로 실행하며, rfc2136은 --dns-nameserver와 선택적 --dns-zone 및 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm을 사용합니다.\n비밀 값은 로그에서 가려지며 IDLELEO_ACME_* 환경 변수를 권장합니다. renew --dry-run은 CA와 통신하지 않습니다.\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.help.rill",
+    "bare": [
+      "bundle-sha256",
+      "helper-sha256",
+      "hex",
+      "release-base-url",
+      "release-version",
+      "revoke"
+    ],
+    "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+    "translation": "사용법: idleleo rill <명령> [옵션]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle 파일 [--bundle-sha256 HEX] [--helper 파일 --helper-sha256 HEX] [--pin 파일] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\n읽기 전용 명령은 root가 필요 없습니다. 변경 작업은 root와 표시된 경우 --yes가 필요하며, 컨테이너 루트는 --container도 필요합니다.\ninstall은 canonical pin 또는 변경 불가능한 release SHA256SUMS로 번들을 검증하고, 고정된 native helper를 실행한 뒤 공식 설치기를 실행합니다.\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.help.stats",
+    "bare": [
+      "api",
+      "interval",
+      "json",
+      "samples",
+      "timeout",
+      "watch"
+    ],
+    "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+    "translation": "사용법: idleleo stats [--json] [--timeout 기간] [--path 상대_경로] [--pattern 패턴]\n       idleleo stats --watch [--interval 기간] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern 패턴]\n기본은 읽기 전용입니다: reset=false로 Xray 통계 API를 조회합니다. --reset은 --yes 확인 후 일치하는 카운터를 지웁니다.\n실제 호스트에서는 root가 필요하며 --path는 --root 아래로 제한됩니다.\n예: idleleo stats --watch --interval 5s --samples 3\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.help.update",
+    "bare": [
+      "go",
+      "install-path",
+      "manifest-url"
+    ],
+    "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+    "translation": "사용법: idleleo update [하위_명령] [옵션]\n읽기 전용: status, check, component status, preflight입니다. configure/apply와 구성 요소 교체는 파일을 씁니다.\nconfigure는 --manifest-url을 사용하고 --install-path는 Go 관리자 설치 경로를 지정합니다. 구성 요소 적용은 --manifest를, 사전 검사는 --component와 --manifest를 사용합니다.\n쓰기에는 root가 필요하며 컨테이너 루트에 쓸 때는 --container도 필요합니다. 서명된 아티팩트는 활성화 전에 검증하고 상태 확인 실패 시 롤백합니다.\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.qr.missing",
+    "bare": [
+      "alpine",
+      "apt-get",
+      "qr"
+    ],
+    "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+    "translation": "qrencode가 설치되어 있지 않습니다. --qr에는 이것이 필요합니다(Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.stats.usage.interval",
+    "bare": [
+      "interval",
+      "ms"
+    ],
+    "source": "--interval must be between 250ms and 5m\n",
+    "translation": "--interval은 250ms에서 5m 사이여야 합니다\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.stats.usage.watch",
+    "bare": [
+      "interval",
+      "samples",
+      "watch"
+    ],
+    "source": "--interval and --samples require --watch\n",
+    "translation": "--interval과 --samples는 --watch와 함께 사용해야 합니다\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.update.nochannel",
+    "bare": [
+      "go",
+      "manifest-url"
+    ],
+    "source": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+    "translation": "Go 릴리스 채널이 구성되지 않았습니다. `idleleo update configure --manifest-url URL`을(를) 실행하세요\n"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.usage.managedSystemdOnly",
+    "bare": [
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+    "translation": "--managed-systemd는 실제 루트의 Xray 사용자 변경에만 사용할 수 있으며 --service 또는 --experimental-hot과 함께 쓸 수 없습니다"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.usage.privateKeyMutual",
+    "bare": [
+      "private-key",
+      "private-key-file"
+    ],
+    "source": "--private-key and --private-key-file are mutually exclusive",
+    "translation": "--private-key와 --private-key-file은(는) 함께 사용할 수 없습니다"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.usage.qrJSON",
+    "bare": [
+      "json",
+      "qr"
+    ],
+    "source": "--qr prints a terminal QR code and cannot be combined with --json",
+    "translation": "--qr은(는) 터미널에 QR 코드를 출력하므로 --json과 함께 쓸 수 없습니다"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.usage.realRootServiceHot",
+    "bare": [
+      "api",
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+    "translation": "실행 중인 API에 대한 실제 루트 변경에는 --service, --managed-systemd 또는 --experimental-hot이 필요합니다"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.xray.edit.relayNeedsTargetOrPort",
+    "bare": [
+      "relay-listen-port",
+      "relay-target"
+    ],
+    "source": "Relay edit requires --relay-target, --relay-listen-port, or both.",
+    "translation": "릴레이를 수정하려면 --relay-target, --relay-listen-port 또는 두 옵션이 모두 필요합니다."
+  },
+  {
+    "lang": "ko",
+    "key": "cli.xray.uuid5MultiUser",
+    "bare": [
+      "new-uuid",
+      "uuidv5"
+    ],
+    "source": "refusing UUIDv5 reset: additional users exist; reset them individually with --new-uuid",
+    "translation": "UUIDv5 재설정 거부: 추가 사용자가 있습니다. --new-uuid로 개별 재설정하세요"
+  },
+  {
+    "lang": "ko",
+    "key": "cli.xtls.removed",
+    "bare": [
+      "install-xtls",
+      "xtls"
+    ],
+    "source": "XTLS mode was removed and is no longer installable.\nStep failed: legacy entry -4/--install-xtls.\nCause: Xray 26.x no longer supports XTLS.\nImpact: nothing was changed; no rollback was needed.\nNext step: remove any legacy XTLS configuration and reinstall with 'idleleo xray install --mode reality' or '--mode tls'.\n",
+    "translation": "XTLS 모드는 제거되어 더 이상 설치할 수 없습니다.\n실패 단계: 이전 진입점 -4/--install-xtls.\n원인: Xray 26.x는 더 이상 XTLS를 지원하지 않습니다.\n영향: 아무것도 변경되지 않았으며 롤백이 필요 없습니다.\n다음 단계: 기존 XTLS 구성을 제거한 뒤 'idleleo xray install --mode reality' 또는 '--mode tls'로 다시 설치하세요.\n"
+  },
+  {
+    "lang": "ko",
+    "key": "help",
+    "bare": [
+      "balance",
+      "cert",
+      "dns-01",
+      "doctor",
+      "en",
+      "fr",
+      "help",
+      "http-01",
+      "issue",
+      "ko",
+      "lang",
+      "language",
+      "renew",
+      "ru",
+      "set",
+      "set-inbound-port",
+      "zh"
+    ],
+    "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+    "translation": "Idleleo · Xray 관리자 %s\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear(HTTP-01/DNS-01, EAB), schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.component.preflight.clientConnects",
+    "bare": [
+      "deep",
+      "doctor"
+    ],
+    "source": "Requires an activated service and a real client. After activation, run `idleleo doctor --deep` to check.",
+    "translation": "활성화된 서비스와 실제 클라이언트가 필요합니다. 활성화 후 `idleleo doctor --deep`로 확인하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.confirm.removeUser.compactRisk",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged. Existing sessions may be interrupted; applying removal writes config and restarts Xray, and new connections for this user fail.",
+    "translation": "다른 사용자와 공유 short ID는 유지됩니다. 기존 세션이 중단될 수 있으며, 삭제를 적용하면 구성을 쓰고 Xray를 재시작하고 이 사용자의 새 연결은 실패합니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.confirm.removeUser.impact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged; effects on existing connection sessions depend on how removal is applied.",
+    "translation": "다른 사용자와 공유 short ID는 그대로 유지됩니다. 기존 연결 세션에 미치는 영향은 실제 제거 방식에 따라 달라집니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.edit.domainInvalid",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "example.com과 같은 도메인 이름을 입력하십시오."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.balance.identityAutomatic",
+    "bare": [
+      "id",
+      "secondary"
+    ],
+    "source": "The core generates the UUID, Reality key pair and short ID. Secondary nodes still need compatible connection identity; this wizard does not join them automatically.",
+    "translation": "UUID, Reality 키 쌍, shortId는 코어가 생성합니다. secondary 노드에는 호환되는 연결 ID가 여전히 필요하며, 이 마법사가 자동으로 참여시키지는 않습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.containerWriteHint",
+    "bare": [
+      "i_accept_container_only",
+      "idleleo_allow_system_writes"
+    ],
+    "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+    "translation": "일회용 컨테이너에서는 제공되는 컨테이너 진입점처럼 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY를 설정하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.invalidCertPath",
+    "bare": [
+      "an",
+      "enter"
+    ],
+    "source": "Enter an absolute path",
+    "translation": "Enter an absolute path"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.invalidDomain",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "example.com 같은 도메인 이름을 입력하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.invalidListen",
+    "bare": [
+      "enter",
+      "ip"
+    ],
+    "source": "Enter a valid IP address",
+    "translation": "Enter a valid IP address"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.invalidServerName",
+    "bare": [
+      "com",
+      "microsoft",
+      "www"
+    ],
+    "source": "Enter a host name such as www.microsoft.com.",
+    "translation": "www.microsoft.com 같은 호스트 이름을 입력하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.only.warning",
+    "bare": [
+      "backends",
+      "continue",
+      "encryption",
+      "trusted"
+    ],
+    "source": "ONLY mode has no transport encryption; continue only for trusted backends.",
+    "translation": "ONLY mode has no transport encryption; continue only for trusted backends."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.type.realitySub",
+    "bare": [
+      "deployment",
+      "schemes"
+    ],
+    "source": "5 deployment schemes",
+    "translation": "5 deployment schemes"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.logs.rotate.disable.impact",
+    "bare": [
+      "drop-in",
+      "timer"
+    ],
+    "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk, and this action never stops or disables logrotate.timer; other logrotate files are untouched.",
+    "translation": "관리되는 logrotate 구성과 서비스 drop-in만 제거합니다. 로테이션 보관 파일은 디스크에 남으며 이 작업은 logrotate.timer를 중지하거나 비활성화하지 않습니다. 다른 logrotate 파일은 변경되지 않습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.logs.rotate.enable.impact",
+    "bare": [
+      "drop-in",
+      "systemd",
+      "timer"
+    ],
+    "source": "This writes the validated weekly logrotate configuration and Nginx reopen hook, installs the service drop-in, and enables logrotate.timer when systemd is managed. It does not rotate logs immediately or delete archives.",
+    "translation": "검증된 주간 logrotate 구성과 Nginx 다시 열기 훅을 작성하고 서비스 drop-in을 설치하며 systemd가 관리되는 환경에서 logrotate.timer를 활성화합니다. 즉시 로테이션하거나 보관 파일을 삭제하지 않습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.maintenance.archive.advancedHint",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter an existing .tar.gz backup archive, or 0 to cancel. Absolute paths and paths relative to the managed root are accepted.",
+    "translation": "기존 .tar.gz 백업 아카이브를 입력하거나 0을 눌러 취소하세요. 절대 경로와 관리 루트 기준 상대 경로를 사용할 수 있습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.maintenance.archive.invalidPath",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter the path to an existing regular .tar.gz backup file.",
+    "translation": "기존 일반 .tar.gz 백업 파일의 경로를 입력하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.maintenance.archive.none",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "No .tar.gz backup archives were found in the managed backup directory. Use A to enter a path.",
+    "translation": "관리 백업 디렉터리에서 .tar.gz 아카이브를 찾을 수 없습니다. A를 눌러 경로를 입력하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.maintenance.schedule.remove.verifyTimer",
+    "bare": [
+      "idleleo-schedule",
+      "systemd",
+      "timer"
+    ],
+    "source": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+    "translation": "타이머 중지가 확인되지 않았습니다. 제거를 신뢰하기 전에 idleleo-schedule.timer와 systemd 상태를 확인하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.migrate.activate.impact",
+    "bare": [
+      "cron",
+      "go"
+    ],
+    "source": "Switches the entry to the Go manager, removes project cron lines that have a native replacement and restarts managed services.",
+    "translation": "진입점을 Go 관리자로 전환하고, 네이티브 대체가 있는 프로젝트 cron 줄을 제거하며 관리 서비스를 재시작합니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.balance.error.invalidHost",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Backend host %q is invalid. Enter an IPv4 address, DNS name or IPv6 address.",
+    "translation": "백엔드 호스트 %q이(가) 잘못되었습니다. IPv4 주소, DNS 이름 또는 IPv6 주소를 입력하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.balance.error.noManagedUpstream",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+    "translation": "TLS 모드 %q에는 관리 Nginx upstream이 없습니다. 로드 밸런싱 관리에는 reality-balance primary 또는 Nginx가 있는 지원되는 TLS 설치가 필요합니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.balance.error.realityPrimary",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+    "translation": "이 노드는 reality-balance primary로 확인되지 않아 여기서 Nginx 백엔드를 관리할 수 없습니다. 백엔드를 추가하거나 제거하기 전에 reality-balance primary로 설치 또는 복구하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.balance.error.realityUpstream",
+    "bare": [
+      "balance",
+      "primary",
+      "reality-balance",
+      "reality-nginx"
+    ],
+    "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+    "translation": "이 Reality 설치에서는 upstream %q을(를) 사용할 수 없습니다. 여기서는 reality만 관리하며 reality-nginx는 xray balance로 관리하지 않습니다. 로드 밸런싱에는 reality-balance primary 설치를 사용하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.block.editSwitches",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Edit ad/private-IP/BitTorrent rules",
+    "translation": "광고/사설 IP/BitTorrent 차단 규칙 편집"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.block.objects.inputCountries",
+    "bare": [
+      "cn",
+      "us"
+    ],
+    "source": "Enter two-letter country/region codes separated by commas or spaces, for example: CN, US.",
+    "translation": "쉼표나 공백으로 구분한 두 글자 국가/지역 코드를 입력하세요. 예: CN, US."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.block.objects.inputIPs",
+    "bare": [
+      "cidr",
+      "ip"
+    ],
+    "source": "Enter IP addresses or CIDR ranges separated by commas.",
+    "translation": "쉼표로 구분해 IP 주소 또는 CIDR 범위를 입력하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.block.status.policies",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+    "translation": "광고: %t · 사설 IP 차단: %t · BitTorrent 차단: %t"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.fail2ban.error.notInstalled",
+    "bare": [
+      "go",
+      "os"
+    ],
+    "source": "Fail2ban is not installed. Install the distribution package first; the Go menu does not run the OS package manager, and no managed configuration was written.",
+    "translation": "Fail2ban이 설치되어 있지 않습니다. 먼저 배포판 패키지를 설치하세요. Go 메뉴는 OS 패키지 관리자를 실행하지 않으며 관리 구성도 작성하지 않았습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.firewall.familyDual",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Dual stack (IPv4 + IPv6)",
+    "translation": "듀얼 스택(IPv4 + IPv6)"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.port.result.legacyOwnership",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "this root is managed by the Bash installer; refusing to edit only the Go copy",
+    "translation": "이 루트는 여전히 Bash 설치 프로그램이 관리합니다. Go 복사본만 수정하는 작업이 거부되었습니다"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.port.result.ownershipNext",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "Go cannot change this port while Bash still owns the installation. Complete the Go ownership handoff first.",
+    "translation": "Bash가 아직 이 설치를 관리하므로 Go에서 이 포트를 변경할 수 없습니다. 먼저 Go로 관리 권한을 이전하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.autoAdd",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Generate an additional short ID",
+    "translation": "추가 short ID 생성"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.autoDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The new short ID was accepted by the edit transaction. Verify client distribution through the existing Share workflow; this result alone does not prove a successful client connection.",
+    "translation": "편집 트랜잭션이 새 short ID를 수락했습니다. 기존 공유 워크플로로 클라이언트 배포를 확인하세요. 이 결과만으로 클라이언트 연결 성공이 증명되지는 않습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.autoDoneWithProbe",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The new short ID was accepted and the core’s client probe succeeded. Distribute the updated link through the existing Share workflow; this probe covers the tested endpoint, not every client or network.",
+    "translation": "새 short ID가 수락되고 핵심 클라이언트 프로브가 성공했습니다. 기존 공유 워크플로로 업데이트된 링크를 배포하세요. 이 프로브는 테스트된 엔드포인트만 다루며 모든 클라이언트나 네트워크를 의미하지 않습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.autoFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The additional short ID was not applied successfully. No new credential or successful client probe is claimed; inspect the diagnostic and rollback status.",
+    "translation": "추가 short ID가 성공적으로 적용되지 않았습니다. 새 자격 증명이나 클라이언트 프로브 성공을 선언하지 않으므로 진단과 롤백 상태를 확인하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.autoImpact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The core generates one new accepted short ID and applies the same validated edit/transaction path. Existing IDs and users are retained, but client sessions may reconnect; confirm only after reviewing the preview.",
+    "translation": "핵심이 새 허용 short ID를 하나 생성하고 동일한 검증된 편집/트랜잭션 경로를 적용합니다. 기존 ID와 사용자는 유지되지만 클라이언트 세션이 다시 연결될 수 있으므로 미리 본 후에만 확인하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.choose",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View or add accepted short IDs, remove one selected ID, or rotate the Reality private key. Key rotation invalidates every existing client link.",
+    "translation": "허용된 short ID를 보거나 추가하고 선택한 ID를 제거하거나 Reality 개인 키를 교체합니다. 키 교체 시 기존 클라이언트 링크가 모두 무효화됩니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.currentCount",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Accepted short IDs after the operation: %d.",
+    "translation": "작업 후 허용된 short ID: %d개."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.empty",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "No accepted short ID is configured. Existing clients may depend on an empty value; use the CLI for that legacy configuration unless you intend to add an ID.",
+    "translation": "허용된 short ID가 구성되지 않았습니다. 기존 클라이언트가 빈 값에 의존할 수 있으므로 ID를 추가할 의도가 없다면 이 레거시 구성은 CLI를 사용하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.list",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View accepted short IDs",
+    "translation": "허용된 short ID 보기"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.listScope",
+    "bare": [
+      "id",
+      "short",
+      "uri"
+    ],
+    "source": "Accepted Reality short IDs (%d). Full share URIs and credential query values are intentionally hidden on this page.",
+    "translation": "허용된 Reality short ID(%d개). 이 페이지에서는 전체 공유 URI와 자격 증명 쿼리 값을 의도적으로 숨깁니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.manage",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Manage Reality short IDs…",
+    "translation": "Reality short ID 관리…"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.previewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The additional short ID was not previewed, so no change was confirmed or applied. Review the reason below.",
+    "translation": "추가 short ID를 미리 보지 못해 변경 사항이 확인되거나 적용되지 않았습니다. 아래 원인을 검토하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.remove",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Remove a selected short ID",
+    "translation": "선택한 short ID 제거"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.removeDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed by the edit transaction. Clients using that ID need a link containing another accepted ID.",
+    "translation": "편집 트랜잭션이 선택한 short ID를 제거했습니다. 해당 ID를 사용하는 클라이언트에는 다른 허용 ID가 포함된 링크가 필요합니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.removeDoneWithProbe",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed and the core’s client probe using the resulting configuration succeeded. Clients using the removed ID still need a link with another accepted ID.",
+    "translation": "선택한 short ID가 제거되고 결과 구성에 대한 핵심 클라이언트 프로브가 성공했습니다. 제거된 ID를 사용하는 클라이언트에는 여전히 다른 허용 ID가 포함된 링크가 필요합니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.removeFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was not removed successfully. No successful deletion is claimed; inspect the diagnostic and rollback status below.",
+    "translation": "선택한 short ID가 성공적으로 제거되지 않았습니다. 삭제 성공을 선언하지 않으므로 아래 진단과 롤백 상태를 확인하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.removeMismatch",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The typed value does not match the selected short ID. Nothing was removed; try again or enter 0 to cancel.",
+    "translation": "입력한 값이 선택한 short ID와 일치하지 않습니다. 제거되지 않았으므로 다시 시도하거나 0을 입력해 취소하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.removePreviewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID could not be previewed. No removal was confirmed or applied; review the reason below.",
+    "translation": "선택한 short ID를 미리 볼 수 없습니다. 제거가 확인되거나 적용되지 않았으므로 아래 원인을 검토하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.removeTarget",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Selected short ID: %s",
+    "translation": "선택한 short ID: %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.title",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs",
+    "translation": "Reality short ID"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.reality.shortIds.unavailable",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs could not be read. No list or removal is claimed; check that this is a local managed Reality node.",
+    "translation": "Reality short ID를 읽을 수 없습니다. 목록이나 제거를 선언하지 않으므로 로컬 관리형 Reality 노드인지 확인하세요."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.action.failed",
+    "bare": [
+      "below",
+      "details",
+      "see"
+    ],
+    "source": "Rill action failed; see details below.",
+    "translation": "Rill action failed; see details below."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.confirm.install",
+    "bare": [
+      "ai",
+      "from",
+      "or"
+    ],
+    "source": "Install or repair the Rill AI engine from the pinned bundle?",
+    "translation": "Install or repair the Rill AI engine from the pinned bundle?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.confirm.uninstall",
+    "bare": [
+      "frozen",
+      "is",
+      "to"
+    ],
+    "source": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+    "translation": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.confirm.rollback",
+    "bare": [
+      "now",
+      "to"
+    ],
+    "source": "Rollback RillML to the previous version now?",
+    "translation": "Rollback RillML to the previous version now?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.unavailable",
+    "bare": [
+      "agent",
+      "is",
+      "or",
+      "responding"
+    ],
+    "source": "RillML status is unavailable (agent not installed or not responding).",
+    "translation": "RillML status is unavailable (agent not installed or not responding)."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.settings.terminal.envHint",
+    "bare": [
+      "columns",
+      "dumb",
+      "idleleo_ascii",
+      "lines",
+      "no_color",
+      "pty",
+      "term"
+    ],
+    "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+    "translation": "NO_COLOR는 색상을 끄고 TERM=dumb은 화면 제어를 끄며 IDLELEO_ASCII=1은 영어 ASCII 라벨을 사용합니다. COLUMNS와 LINES는 비PTY 출력의 크기 대체값입니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.confirmDisable",
+    "bare": [
+      "api",
+      "from",
+      "runtime",
+      "statistics"
+    ],
+    "source": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+    "translation": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.confirmEnable",
+    "bare": [
+      "api",
+      "on"
+    ],
+    "source": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+    "translation": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.tcp.status.unsupported",
+    "bare": [
+      "linux",
+      "sysctl"
+    ],
+    "source": "TCP sysctl management is available only on Linux. Other platforms are shown as unsupported; no settings were changed.",
+    "translation": "TCP sysctl 관리는 Linux에서만 가능합니다. 다른 플랫폼은 미지원으로 표시되며 설정이 변경되지 않습니다."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.userChange.removeOtherUsers",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs remain unchanged.",
+    "translation": "다른 사용자와 공유 short ID는 변경되지 않습니다."
+  },
+  {
+    "lang": "ru",
+    "key": "cli.doctor.clientProbeNeedsURL",
+    "bare": [
+      "client-probe",
+      "doctor",
+      "probe-url"
+    ],
+    "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+    "translation": "doctor: для --client-probe требуется --probe-url http://origin/path; проверка не выполнялась"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.doctor.limitation.certificate",
+    "bare": [
+      "ca",
+      "pem",
+      "san"
+    ],
+    "source": "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+    "translation": "цепочка сертификатов, соответствие SAN и срок действия читаются из управляемого PEM; публичное хранилище доверия CA не запрашивается"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.doctor.limitation.realityProbe",
+    "bare": [
+      "client-probe",
+      "tcp-",
+      "tls-"
+    ],
+    "source": "a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one",
+    "translation": "TCP-подключение или TLS-рукопожатие через входящий узел Reality не являются пользовательской сессией; это доказывает только --client-probe"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.doctor.limitation.relayProbe",
+    "bare": [
+      "client-probe",
+      "http-"
+    ],
+    "source": "a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session",
+    "translation": "у узла relay нет входящего Xray или учётных данных пользователя; его --client-probe — реальный HTTP-запрос через поток Nginx, который доказывает пересылку, но не сессию VLESS"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.help.cert",
+    "bare": [
+      "ca",
+      "cert",
+      "cert-out",
+      "challenge",
+      "dns-01",
+      "dns-hook",
+      "dns-nameserver",
+      "dns-provider",
+      "dns-tsig-algorithm",
+      "dns-tsig-key",
+      "dns-tsig-secret",
+      "dns-zone",
+      "dry-run",
+      "eab-hmac",
+      "eab-kid",
+      "exec",
+      "http-01",
+      "idleleo_acme_",
+      "idleleo_acme_eab_kid",
+      "issue",
+      "key-out",
+      "let",
+      "no-staging-check",
+      "renew",
+      "rfc2136"
+    ],
+    "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+    "translation": "Использование: idleleo xray cert issue|renew [параметры] [--dry-run для renew]\n  HTTP-01: --domain ДОМЕН --webroot КАТАЛОГ --cert-out ФАЙЛ --key-out ФАЙЛ\n  DNS-01:  --domain ДОМЕН|*.ДОМЕН --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (или IDLELEO_ACME_EAB_KID/HMAC)\n--production выбирает производственный каталог Let’s Encrypt (предварительная проверка staging выполняется, если не заданы --directory или --no-staging-check).\nDNS-01 exec запускает --dns-hook с аргументами \"present|cleanup FQDN VALUE\"; rfc2136 использует --dns-nameserver и необязательные --dns-zone и --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nСекреты скрываются в журналах; предпочтительны переменные окружения IDLELEO_ACME_*. renew --dry-run не обращается к CA.\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.help.rill",
+    "bare": [
+      "bundle-sha256",
+      "helper-sha256",
+      "hex",
+      "release-base-url",
+      "release-version",
+      "revoke"
+    ],
+    "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+    "translation": "Использование: idleleo rill <команда> [параметры]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle ФАЙЛ [--bundle-sha256 HEX] [--helper ФАЙЛ --helper-sha256 HEX] [--pin ФАЙЛ] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nКомандам только чтения root не нужен. Изменения требуют root и --yes там, где указано; для корня контейнера также нужен --container.\ninstall проверяет архив по каноническому pin или неизменяемым SHA256SUMS релиза и сначала запускает закреплённый нативный helper, затем официальный установщик.\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.help.stats",
+    "bare": [
+      "api",
+      "interval",
+      "json",
+      "samples",
+      "timeout",
+      "watch"
+    ],
+    "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+    "translation": "Использование: idleleo stats [--json] [--timeout ДЛИТЕЛЬНОСТЬ] [--path ОТНОСИТЕЛЬНЫЙ_ПУТЬ] [--pattern ШАБЛОН]\n               idleleo stats --watch [--interval ДЛИТЕЛЬНОСТЬ] [--samples 2..120] [--json]\n               idleleo stats --reset --yes [--json] [--pattern ШАБЛОН]\nПо умолчанию только чтение: запрос к API статистики Xray с reset=false. --reset обнуляет подходящие счётчики после подтверждения --yes.\nНа реальном хосте нужен root; --path остаётся внутри --root.\nПример: idleleo stats --watch --interval 5s --samples 3\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.help.update",
+    "bare": [
+      "go-",
+      "install-path",
+      "manifest-url"
+    ],
+    "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+    "translation": "Использование: idleleo update [ПОДКОМАНДА] [параметры]\nТолько чтение: status, check, component status и preflight. configure/apply и замена компонента записывают файлы.\nconfigure использует --manifest-url; --install-path задаёт путь установки Go-менеджера. Применение компонента использует --manifest; preflight — --component и --manifest.\nДля записи нужен root; для записи в корень контейнера также нужен --container. Подписанные артефакты проверяются до активации, а ошибка проверки здоровья вызывает откат.\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.qr.missing",
+    "bare": [
+      "alpine",
+      "apt-get",
+      "qr"
+    ],
+    "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+    "translation": "qrencode не установлен; он нужен для --qr (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.stats.usage.interval",
+    "bare": [
+      "interval",
+      "ms"
+    ],
+    "source": "--interval must be between 250ms and 5m\n",
+    "translation": "--interval должен быть от 250ms до 5m\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.stats.usage.watch",
+    "bare": [
+      "interval",
+      "samples",
+      "watch"
+    ],
+    "source": "--interval and --samples require --watch\n",
+    "translation": "--interval и --samples требуют --watch\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.update.nochannel",
+    "bare": [
+      "go",
+      "manifest-url"
+    ],
+    "source": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+    "translation": "канал выпуска Go не настроен; выполните `idleleo update configure --manifest-url URL`\n"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.usage.managedSystemdOnly",
+    "bare": [
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+    "translation": "--managed-systemd доступен только для изменений пользователей Xray в реальном корне и не сочетается с --service или --experimental-hot"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.usage.privateKeyMutual",
+    "bare": [
+      "private-key",
+      "private-key-file"
+    ],
+    "source": "--private-key and --private-key-file are mutually exclusive",
+    "translation": "--private-key и --private-key-file взаимоисключающие"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.usage.qrJSON",
+    "bare": [
+      "json",
+      "qr",
+      "qr-"
+    ],
+    "source": "--qr prints a terminal QR code and cannot be combined with --json",
+    "translation": "--qr выводит QR-код в терминал и не сочетается с --json"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.usage.realRootServiceHot",
+    "bare": [
+      "api",
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+    "translation": "изменения реального корня для работающего API требуют --service, --managed-systemd или --experimental-hot"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.xray.edit.relayNeedsTargetOrPort",
+    "bare": [
+      "relay-listen-port",
+      "relay-target"
+    ],
+    "source": "Relay edit requires --relay-target, --relay-listen-port, or both.",
+    "translation": "Для изменения ретранслятора требуется --relay-target, --relay-listen-port или оба параметра."
+  },
+  {
+    "lang": "ru",
+    "key": "cli.xray.uuid5MultiUser",
+    "bare": [
+      "new-uuid",
+      "uuidv5"
+    ],
+    "source": "refusing UUIDv5 reset: additional users exist; reset them individually with --new-uuid",
+    "translation": "сброс UUIDv5 отклонён: есть другие пользователи; сбросьте их по отдельности с --new-uuid"
+  },
+  {
+    "lang": "ru",
+    "key": "cli.xtls.removed",
+    "bare": [
+      "install-xtls",
+      "xtls"
+    ],
+    "source": "XTLS mode was removed and is no longer installable.\nStep failed: legacy entry -4/--install-xtls.\nCause: Xray 26.x no longer supports XTLS.\nImpact: nothing was changed; no rollback was needed.\nNext step: remove any legacy XTLS configuration and reinstall with 'idleleo xray install --mode reality' or '--mode tls'.\n",
+    "translation": "Режим XTLS удалён и больше не поддерживается установкой.\nНеудавшийся шаг: старый вход -4/--install-xtls.\nПричина: Xray 26.x больше не поддерживает XTLS.\nВлияние: ничего не изменено; откат не требуется.\nДалее: удалите старую конфигурацию XTLS и переустановите через 'idleleo xray install --mode reality' или '--mode tls'.\n"
+  },
+  {
+    "lang": "ru",
+    "key": "help",
+    "bare": [
+      "balance",
+      "cert",
+      "dns-01",
+      "doctor",
+      "en",
+      "fr",
+      "help",
+      "http-01",
+      "issue",
+      "ko",
+      "lang",
+      "language",
+      "renew",
+      "ru",
+      "set",
+      "set-inbound-port",
+      "zh"
+    ],
+    "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+    "translation": "Idleleo · Менеджер Xray %s\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.component.preflight.clientConnects",
+    "bare": [
+      "deep",
+      "doctor"
+    ],
+    "source": "Requires an activated service and a real client. After activation, run `idleleo doctor --deep` to check.",
+    "translation": "Требуется активная служба и реальный клиент. После активации выполните `idleleo doctor --deep` для проверки."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.confirm.removeUser.compactRisk",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged. Existing sessions may be interrupted; applying removal writes config and restarts Xray, and new connections for this user fail.",
+    "translation": "Другие пользователи и общие short ID остаются без изменений. Существующие сеансы могут прерваться; применение удаления записывает конфигурацию и перезапускает Xray, а новые подключения этого пользователя будут отклонены."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.confirm.removeUser.impact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged; effects on existing connection sessions depend on how removal is applied.",
+    "translation": "Другие пользователи и общие short ID остаются без изменений; влияние на существующие сеансы подключения зависит от способа выполнения удаления."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.doctor.probe.safetyHelp",
+    "bare": [
+      "http-",
+      "https-",
+      "loopback-"
+    ],
+    "source": "Private or loopback targets may be blocked by the existing Xray outbound safety rules. This menu never weakens those rules. HTTPS origins are not supported by this HTTP probe.",
+    "translation": "Частные или loopback-цели могут блокироваться существующими правилами безопасности исходящего трафика Xray. Это меню не ослабляет их. Данная HTTP-проверка не поддерживает HTTPS-источники."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.doctor.probe.urlHelp",
+    "bare": [
+      "get-",
+      "http-"
+    ],
+    "source": "Enter an HTTP origin reachable by this node. The probe sends one GET request through the managed client or relay.",
+    "translation": "Укажите HTTP-источник, доступный этому узлу. Проверка отправит один GET-запрос через управляемый клиент или ретранслятор."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.edit.domainInvalid",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "Введите доменное имя, например example.com."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.containerWriteHint",
+    "bare": [
+      "i_accept_container_only",
+      "idleleo_allow_system_writes"
+    ],
+    "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+    "translation": "Задайте IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY для одноразового контейнера, как это делает поставляемая точка входа."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.invalidCertPath",
+    "bare": [
+      "an",
+      "enter"
+    ],
+    "source": "Enter an absolute path",
+    "translation": "Enter an absolute path"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.invalidDomain",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "Введите доменное имя, например example.com."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.invalidListen",
+    "bare": [
+      "enter",
+      "ip"
+    ],
+    "source": "Enter a valid IP address",
+    "translation": "Enter a valid IP address"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.invalidServerName",
+    "bare": [
+      "com",
+      "microsoft",
+      "www"
+    ],
+    "source": "Enter a host name such as www.microsoft.com.",
+    "translation": "Введите имя хоста, например www.microsoft.com."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.only.warning",
+    "bare": [
+      "backends",
+      "continue",
+      "encryption",
+      "trusted"
+    ],
+    "source": "ONLY mode has no transport encryption; continue only for trusted backends.",
+    "translation": "ONLY mode has no transport encryption; continue only for trusted backends."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.type.realitySub",
+    "bare": [
+      "deployment",
+      "schemes"
+    ],
+    "source": "5 deployment schemes",
+    "translation": "5 deployment schemes"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.logs.rotate.disable.impact",
+    "bare": [
+      "drop-in",
+      "timer"
+    ],
+    "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk, and this action never stops or disables logrotate.timer; other logrotate files are untouched.",
+    "translation": "Удаляются только управляемая конфигурация logrotate и drop-in службы. Архивы остаются на диске; это действие не останавливает и не отключает logrotate.timer. Другие файлы logrotate не затрагиваются."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.logs.rotate.enable.impact",
+    "bare": [
+      "drop-in",
+      "systemd",
+      "timer"
+    ],
+    "source": "This writes the validated weekly logrotate configuration and Nginx reopen hook, installs the service drop-in, and enables logrotate.timer when systemd is managed. It does not rotate logs immediately or delete archives.",
+    "translation": "Будут записаны проверенная еженедельная конфигурация logrotate и хук повторного открытия Nginx, установлен drop-in службы и включён logrotate.timer для управляемого systemd. Немедленной ротации или удаления архивов не выполняется."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.maintenance.archive.advancedHint",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter an existing .tar.gz backup archive, or 0 to cancel. Absolute paths and paths relative to the managed root are accepted.",
+    "translation": "Введите существующий архив .tar.gz или 0 для отмены. Поддерживаются абсолютные пути и пути относительно управляемого корня."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.maintenance.archive.invalidPath",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter the path to an existing regular .tar.gz backup file.",
+    "translation": "Введите путь к существующему обычному файлу архива .tar.gz."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.maintenance.archive.none",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "No .tar.gz backup archives were found in the managed backup directory. Use A to enter a path.",
+    "translation": "В управляемом каталоге резервных копий нет архивов .tar.gz. Нажмите A, чтобы ввести путь."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.maintenance.schedule.remove.verifyTimer",
+    "bare": [
+      "idleleo-schedule",
+      "systemd",
+      "timer"
+    ],
+    "source": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+    "translation": "Остановка таймера не подтверждена. Проверьте idleleo-schedule.timer и состояние systemd, прежде чем считать удаление завершённым."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.migrate.activate.impact",
+    "bare": [
+      "cron",
+      "go"
+    ],
+    "source": "Switches the entry to the Go manager, removes project cron lines that have a native replacement and restarts managed services.",
+    "translation": "Переключает точку входа на менеджер Go, удаляет строки cron проекта с нативной заменой и перезапускает управляемые службы."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.balance.error.invalidHost",
+    "bare": [
+      "dns-",
+      "ipv4-",
+      "ipv6-"
+    ],
+    "source": "Backend host %q is invalid. Enter an IPv4 address, DNS name or IPv6 address.",
+    "translation": "Недействительный хост сервера %q. Введите IPv4-адрес, DNS-имя или IPv6-адрес."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.balance.error.noManagedUpstream",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+    "translation": "У режима TLS %q нет управляемого upstream Nginx. Для управления балансировкой нужен reality-balance primary или поддерживаемая установка TLS с Nginx."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.balance.error.realityPrimary",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+    "translation": "Этот узел не подтверждён как reality-balance primary, поэтому его серверами Nginx нельзя управлять здесь. Перед добавлением или удалением серверов установите или восстановите его как reality-balance primary."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.balance.error.realityUpstream",
+    "bare": [
+      "balance",
+      "primary",
+      "reality-balance",
+      "reality-nginx"
+    ],
+    "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+    "translation": "Upstream %q недоступен в этой установке Reality. Здесь управляется только reality; reality-nginx не управляется через xray balance. Для балансировки используйте установку reality-balance primary."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.block.editSwitches",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Edit ad/private-IP/BitTorrent rules",
+    "translation": "Изменить правила рекламы/частных IP/BitTorrent"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.block.objects.inputCountries",
+    "bare": [
+      "cn",
+      "us"
+    ],
+    "source": "Enter two-letter country/region codes separated by commas or spaces, for example: CN, US.",
+    "translation": "Введите двухбуквенные коды стран/регионов через запятую или пробел, например: CN, US."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.block.objects.inputIPs",
+    "bare": [
+      "cidr",
+      "ip-"
+    ],
+    "source": "Enter IP addresses or CIDR ranges separated by commas.",
+    "translation": "Введите IP-адреса или диапазоны CIDR через запятую."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.block.status.policies",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+    "translation": "Реклама: %t · блокировка частных IP: %t · блокировка BitTorrent: %t"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.fail2ban.forceConfirm",
+    "bare": [
+      "force",
+      "jails"
+    ],
+    "source": "No Idleleo ownership manifest was found. Use --force to remove the %d listed Idleleo candidate files? Third-party files and jails are preserved.",
+    "translation": "Манифест принадлежности Idleleo не найден. Использовать --force для удаления %d перечисленных файлов-кандидатов Idleleo? Сторонние файлы и jails сохраняются."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.firewall.familyDual",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Dual stack (IPv4 + IPv6)",
+    "translation": "Двойной стек (IPv4 + IPv6)"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.guard.decoyImpact",
+    "bare": [
+      "https-",
+      "ip",
+      "sni-"
+    ],
+    "source": "Unknown SNI traffic is served by the decoy HTTPS site. Nginx is reloaded; DNS must point the decoy domain to this server or the listed public IPs.",
+    "translation": "Неизвестный SNI-трафик обслуживается HTTPS-сайтом-обманкой. Nginx перезагружается; DNS домена должен указывать на этот сервер или указанные публичные IP."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.port.result.legacyOwnership",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "this root is managed by the Bash installer; refusing to edit only the Go copy",
+    "translation": "этот корень по-прежнему управляется установщиком Bash; изменение только копии Go отклонено"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.port.result.ownershipNext",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "Go cannot change this port while Bash still owns the installation. Complete the Go ownership handoff first.",
+    "translation": "Go не может изменить этот порт, пока установкой управляет Bash. Сначала завершите передачу управления Go."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.autoAdd",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Generate an additional short ID",
+    "translation": "Создать дополнительный short ID"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.autoDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The new short ID was accepted by the edit transaction. Verify client distribution through the existing Share workflow; this result alone does not prove a successful client connection.",
+    "translation": "Новый short ID принят транзакцией редактирования. Проверьтераспространение клиентских ссылок через существующий сценарий «Поделиться»; этот результат сам по себе не доказывает успешное подключение клиента."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.autoDoneWithProbe",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The new short ID was accepted and the core’s client probe succeeded. Distribute the updated link through the existing Share workflow; this probe covers the tested endpoint, not every client or network.",
+    "translation": "Новый short ID принят, и клиентская проверка ядра прошла успешно. Распространите обновлённую ссылку через существующий сценарий «Поделиться»; проверка охватывает только протестированную конечную точку, а не всех клиентов и провайдеров."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.autoFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The additional short ID was not applied successfully. No new credential or successful client probe is claimed; inspect the diagnostic and rollback status.",
+    "translation": "Дополнительный short ID не применён успешно. Новые учётные данные или успешная клиентская проверка не заявляются; проверьте диагностику и состояние отката."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.autoImpact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The core generates one new accepted short ID and applies the same validated edit/transaction path. Existing IDs and users are retained, but client sessions may reconnect; confirm only after reviewing the preview.",
+    "translation": "Ядро создаёт новый принятый short ID и использует тот же проверенный путь редактирования/транзакции. Существующие ID и пользователи сохраняются, но клиентские сеансы могут переподключиться; подтверждайте только после просмотра предварительного плана."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.choose",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View or add accepted short IDs, remove one selected ID, or rotate the Reality private key. Key rotation invalidates every existing client link.",
+    "translation": "Просматривайте и добавляйте принятые short ID, удаляйте выбранный ID или меняйте закрытый ключ Reality. Смена ключа делает недействительными все существующие клиентские ссылки."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.currentCount",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Accepted short IDs after the operation: %d.",
+    "translation": "Принятые short ID после операции: %d."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.empty",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "No accepted short ID is configured. Existing clients may depend on an empty value; use the CLI for that legacy configuration unless you intend to add an ID.",
+    "translation": "Принятые short ID не настроены. Существующие клиенты могут зависеть от пустого значения; для такой устаревшей конфигурации используйте CLI, если не планируете добавить ID."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.list",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View accepted short IDs",
+    "translation": "Показать принятые short ID"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.listScope",
+    "bare": [
+      "id",
+      "short",
+      "uri"
+    ],
+    "source": "Accepted Reality short IDs (%d). Full share URIs and credential query values are intentionally hidden on this page.",
+    "translation": "Принятые short ID Reality (%d). Полные URI обмена и учётные значения запроса намеренно скрыты на этой странице."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.manage",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Manage Reality short IDs…",
+    "translation": "Управление short ID Reality…"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.previewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The additional short ID was not previewed, so no change was confirmed or applied. Review the reason below.",
+    "translation": "Не удалось подготовить предварительный просмотр дополнительного short ID; изменение не подтверждалось и не применялось. Проверьте причину ниже."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.remove",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Remove a selected short ID",
+    "translation": "Удалить выбранный short ID"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.removeDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed by the edit transaction. Clients using that ID need a link containing another accepted ID.",
+    "translation": "Выбранный short ID удалён транзакцией редактирования. Клиентам, использующим его, нужна ссылка с другим принятым ID."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.removeDoneWithProbe",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed and the core’s client probe using the resulting configuration succeeded. Clients using the removed ID still need a link with another accepted ID.",
+    "translation": "Выбранный short ID удалён, и клиентская проверка ядра для полученной конфигурации прошла успешно. Клиентам с удалённым ID по-прежнему нужна ссылка с другим принятым ID."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.removeFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was not removed successfully. No successful deletion is claimed; inspect the diagnostic and rollback status below.",
+    "translation": "Выбранный short ID не удалось удалить. Успешное удаление не заявляется; проверьте диагностику и состояние отката ниже."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.removeMismatch",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The typed value does not match the selected short ID. Nothing was removed; try again or enter 0 to cancel.",
+    "translation": "Введённое значение не совпадает с выбранным short ID. Ничего не удалено; повторите попытку или введите 0 для отмены."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.removePreviewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID could not be previewed. No removal was confirmed or applied; review the reason below.",
+    "translation": "Не удалось подготовить предварительный просмотр удаления выбранного short ID. Удаление не подтверждалось и не применялось; проверьте причину ниже."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.removeTarget",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Selected short ID: %s",
+    "translation": "Выбранный short ID: %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.title",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs",
+    "translation": "Short ID Reality"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.reality.shortIds.unavailable",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs could not be read. No list or removal is claimed; check that this is a local managed Reality node.",
+    "translation": "Не удалось прочитать short ID Reality. Список или удаление не заявляются; проверьте, что это локальный управляемый узел Reality."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.action.failed",
+    "bare": [
+      "below",
+      "details",
+      "see"
+    ],
+    "source": "Rill action failed; see details below.",
+    "translation": "Rill action failed; see details below."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.confirm.install",
+    "bare": [
+      "ai",
+      "from",
+      "or"
+    ],
+    "source": "Install or repair the Rill AI engine from the pinned bundle?",
+    "translation": "Install or repair the Rill AI engine from the pinned bundle?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.confirm.uninstall",
+    "bare": [
+      "frozen",
+      "is",
+      "to"
+    ],
+    "source": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+    "translation": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.confirm.rollback",
+    "bare": [
+      "now",
+      "to"
+    ],
+    "source": "Rollback RillML to the previous version now?",
+    "translation": "Rollback RillML to the previous version now?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.unavailable",
+    "bare": [
+      "agent",
+      "is",
+      "or",
+      "responding"
+    ],
+    "source": "RillML status is unavailable (agent not installed or not responding).",
+    "translation": "RillML status is unavailable (agent not installed or not responding)."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.settings.terminal.envHint",
+    "bare": [
+      "ascii-",
+      "columns",
+      "dumb",
+      "idleleo_ascii",
+      "lines",
+      "no_color",
+      "pty",
+      "term"
+    ],
+    "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+    "translation": "NO_COLOR отключает цвет; TERM=dumb — управление экраном; IDLELEO_ASCII=1 включает английские ASCII-подписи. COLUMNS и LINES — запасной размер для не-PTY вывода."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.share.qrTooSmall",
+    "bare": [
+      "dx",
+      "qr-"
+    ],
+    "source": "QR code not shown. The full result needs %[1]dx%[2]d (columns x rows). Enlarge the terminal and retry, or copy the complete link below.",
+    "translation": "QR-код не показан. Для полного результата нужно %[1]dx%[2]d (столбцы x строки). Увеличьте терминал и повторите попытку либо скопируйте полную ссылку ниже."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.confirmDisable",
+    "bare": [
+      "api",
+      "from",
+      "runtime",
+      "statistics"
+    ],
+    "source": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+    "translation": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.confirmEnable",
+    "bare": [
+      "api",
+      "on"
+    ],
+    "source": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+    "translation": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.tcp.status.unsupported",
+    "bare": [
+      "linux",
+      "sysctl"
+    ],
+    "source": "TCP sysctl management is available only on Linux. Other platforms are shown as unsupported; no settings were changed.",
+    "translation": "Управление TCP sysctl доступно только в Linux. Другие платформы помечаются как неподдерживаемые; параметры не изменяются."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.update.channel.explainer",
+    "bare": [
+      "go-",
+      "https-",
+      "loopback"
+    ],
+    "source": "Enter the HTTPS address provided by your administrator for signed Go manager release manifests. Loopback HTTP is accepted only for an isolated test origin.",
+    "translation": "Введите HTTPS-адрес, предоставленный администратором, для подписанных манифестов Go-менеджера. Loopback HTTP допускается только для изолированного тестового источника."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.userChange.removeOtherUsers",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs remain unchanged.",
+    "translation": "Другие пользователи и общие short ID не изменятся."
+  },
+  {
+    "lang": "zh",
+    "key": "cli.doctor.clientProbeNeedsURL",
+    "bare": [
+      "client-probe",
+      "doctor",
+      "probe-url"
+    ],
+    "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+    "translation": "doctor：--client-probe 需要 --probe-url http://origin/path；未执行探测"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.doctor.limitation.certificate",
+    "bare": [
+      "ca",
+      "pem",
+      "san"
+    ],
+    "source": "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+    "translation": "证书链、SAN 匹配和有效期仅从受管 PEM 读取；不会查询公共 CA 信任库"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.help.cert",
+    "bare": [
+      "ca",
+      "cert",
+      "cert-out",
+      "challenge",
+      "dns-01",
+      "dns-hook",
+      "dns-nameserver",
+      "dns-provider",
+      "dns-tsig-algorithm",
+      "dns-tsig-key",
+      "dns-tsig-secret",
+      "dns-zone",
+      "dry-run",
+      "eab-hmac",
+      "eab-kid",
+      "exec",
+      "http-01",
+      "idleleo_acme_",
+      "idleleo_acme_eab_kid",
+      "issue",
+      "key-out",
+      "let",
+      "no-staging-check",
+      "renew",
+      "rfc2136"
+    ],
+    "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+    "translation": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）\n  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件\n  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136\n  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）\n--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。\nDNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。\n敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.help.rill",
+    "bare": [
+      "bundle-sha256",
+      "helper-sha256",
+      "hex",
+      "release-base-url",
+      "release-version",
+      "revoke"
+    ],
+    "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+    "translation": "用法：idleleo rill <命令> [选项]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes\n  uninstall [--purge] --yes\n只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。\ninstall 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.help.stats",
+    "bare": [
+      "api",
+      "interval",
+      "json",
+      "samples",
+      "timeout",
+      "watch"
+    ],
+    "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+    "translation": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]\n       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern 模式]\n默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。\n真实主机需要 root；--path 路径限定在 --root 下。\n示例：idleleo stats --watch --interval 5s --samples 3\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.help.update",
+    "bare": [
+      "go",
+      "install-path",
+      "manifest-url"
+    ],
+    "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+    "translation": "用法：idleleo update [子命令] [选项]\n只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。\nconfigure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。\n写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.qr.missing",
+    "bare": [
+      "alpine",
+      "apt-get",
+      "qr"
+    ],
+    "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+    "translation": "未安装 qrencode；--qr 需要它（Debian/Ubuntu：apt-get install qrencode，RHEL：dnf install qrencode，Alpine：apk add libqrencode-tools）"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.stats.usage.interval",
+    "bare": [
+      "interval",
+      "ms"
+    ],
+    "source": "--interval must be between 250ms and 5m\n",
+    "translation": "--interval 必须在 250ms 与 5m 之间\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.stats.usage.watch",
+    "bare": [
+      "interval",
+      "samples",
+      "watch"
+    ],
+    "source": "--interval and --samples require --watch\n",
+    "translation": "--interval 与 --samples 需要配合 --watch 使用\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.update.nochannel",
+    "bare": [
+      "go",
+      "manifest-url"
+    ],
+    "source": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+    "translation": "未配置 Go 发布通道；请运行 `idleleo update configure --manifest-url URL`\n"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.usage.managedSystemdOnly",
+    "bare": [
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+    "translation": "--managed-systemd 仅适用于真实根目录的 Xray 用户变更，且不能与 --service 或 --experimental-hot 同时使用"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.usage.privateKeyMutual",
+    "bare": [
+      "private-key",
+      "private-key-file"
+    ],
+    "source": "--private-key and --private-key-file are mutually exclusive",
+    "translation": "--private-key 与 --private-key-file 互斥"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.usage.qrJSON",
+    "bare": [
+      "json",
+      "qr"
+    ],
+    "source": "--qr prints a terminal QR code and cannot be combined with --json",
+    "translation": "--qr 会在终端打印二维码，不能与 --json 一起使用"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.usage.realRootServiceHot",
+    "bare": [
+      "api",
+      "experimental-hot",
+      "managed-systemd"
+    ],
+    "source": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+    "translation": "真实根目录变更涉及运行中的 API 时，需要 --service、--managed-systemd 或 --experimental-hot"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.xray.edit.relayNeedsTargetOrPort",
+    "bare": [
+      "relay-listen-port",
+      "relay-target"
+    ],
+    "source": "Relay edit requires --relay-target, --relay-listen-port, or both.",
+    "translation": "中继编辑需要 --relay-target、--relay-listen-port，或两者都提供。"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.xray.uuid5MultiUser",
+    "bare": [
+      "new-uuid",
+      "uuidv5"
+    ],
+    "source": "refusing UUIDv5 reset: additional users exist; reset them individually with --new-uuid",
+    "translation": "拒绝重置 UUIDv5：存在其他用户；请使用 --new-uuid 逐个重置"
+  },
+  {
+    "lang": "zh",
+    "key": "cli.xtls.removed",
+    "bare": [
+      "install-xtls",
+      "xtls"
+    ],
+    "source": "XTLS mode was removed and is no longer installable.\nStep failed: legacy entry -4/--install-xtls.\nCause: Xray 26.x no longer supports XTLS.\nImpact: nothing was changed; no rollback was needed.\nNext step: remove any legacy XTLS configuration and reinstall with 'idleleo xray install --mode reality' or '--mode tls'.\n",
+    "translation": "XTLS 模式已移除，无法再安装。\n失败步骤：旧入口 -4/--install-xtls。\n原因：Xray 26.x 已不再支持 XTLS。\n影响：未做任何更改，无需回滚。\n下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。\n"
+  },
+  {
+    "lang": "zh",
+    "key": "help",
+    "bare": [
+      "balance",
+      "cert",
+      "dns-01",
+      "doctor",
+      "en",
+      "fr",
+      "help",
+      "http-01",
+      "issue",
+      "ko",
+      "lang",
+      "language",
+      "renew",
+      "ru",
+      "set",
+      "set-inbound-port",
+      "zh"
+    ],
+    "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+    "translation": "Idleleo · Xray 管理器 %s\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.component.preflight.clientConnects",
+    "bare": [
+      "deep",
+      "doctor"
+    ],
+    "source": "Requires an activated service and a real client. After activation, run `idleleo doctor --deep` to check.",
+    "translation": "需要已激活的服务和真实客户端。激活后运行 `idleleo doctor --deep` 检查。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.confirm.removeUser.compactRisk",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged. Existing sessions may be interrupted; applying removal writes config and restarts Xray, and new connections for this user fail.",
+    "translation": "其他用户和共享 short ID 保持不变；既有会话可能中断。确认移除会写入配置并重启 Xray，该用户的新连接将失效。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.confirm.removeUser.impact",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs stay unchanged; effects on existing connection sessions depend on how removal is applied.",
+    "translation": "其他用户和共享 short ID 保持不变；既有连接会话受到的影响取决于实际执行方式。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.edit.domainInvalid",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "请输入形如 example.com 的域名。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.install.containerWriteHint",
+    "bare": [
+      "i_accept_container_only",
+      "idleleo_allow_system_writes"
+    ],
+    "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+    "translation": "临时容器请设置 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY，与随附容器入口一致。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.install.invalidDomain",
+    "bare": [
+      "com",
+      "example"
+    ],
+    "source": "Enter a domain name such as example.com.",
+    "translation": "请输入域名，例如 example.com。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.install.invalidServerName",
+    "bare": [
+      "com",
+      "microsoft",
+      "www"
+    ],
+    "source": "Enter a host name such as www.microsoft.com.",
+    "translation": "请输入主机名，例如 www.microsoft.com。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.logs.rotate.disable.impact",
+    "bare": [
+      "drop-in",
+      "timer"
+    ],
+    "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk, and this action never stops or disables logrotate.timer; other logrotate files are untouched.",
+    "translation": "仅移除受管 logrotate 配置和服务 drop-in。轮转归档保留在磁盘，且此操作不会停止或禁用 logrotate.timer；其他 logrotate 文件不受影响。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.logs.rotate.enable.impact",
+    "bare": [
+      "drop-in",
+      "systemd",
+      "timer"
+    ],
+    "source": "This writes the validated weekly logrotate configuration and Nginx reopen hook, installs the service drop-in, and enables logrotate.timer when systemd is managed. It does not rotate logs immediately or delete archives.",
+    "translation": "将写入经过校验的每周 logrotate 配置和 Nginx 重新打开日志钩子，安装服务 drop-in，并在受管 systemd 环境启用 logrotate.timer。不会立即轮转日志，也不会删除归档。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.maintenance.archive.advancedHint",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter an existing .tar.gz backup archive, or 0 to cancel. Absolute paths and paths relative to the managed root are accepted.",
+    "translation": "请输入现有的 .tar.gz 备份文件，或输入 0 取消。支持绝对路径和相对于受管根目录的路径。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.maintenance.archive.invalidPath",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "Enter the path to an existing regular .tar.gz backup file.",
+    "translation": "请输入现有普通 .tar.gz 备份文件的路径。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.maintenance.archive.none",
+    "bare": [
+      "gz",
+      "tar"
+    ],
+    "source": "No .tar.gz backup archives were found in the managed backup directory. Use A to enter a path.",
+    "translation": "受管备份目录中未找到 .tar.gz 备份文件。可使用 A 输入路径。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.maintenance.schedule.install.impact",
+    "bare": [
+      "systemd",
+      "timer"
+    ],
+    "source": "This installs or updates the managed systemd timer. Review the complete job list before continuing.",
+    "translation": "这将安装或更新托管的 systemd timer；继续前请核对完整任务列表。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.maintenance.schedule.remove.verifyTimer",
+    "bare": [
+      "idleleo-schedule",
+      "systemd",
+      "timer"
+    ],
+    "source": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+    "translation": "未确认计时器已停止。请检查 idleleo-schedule.timer 和 systemd 状态，确认是否已移除。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.migrate.activate.impact",
+    "bare": [
+      "cron",
+      "go"
+    ],
+    "source": "Switches the entry to the Go manager, removes project cron lines that have a native replacement and restarts managed services.",
+    "translation": "把入口切换为 Go 管理器，移除已有原生替代的项目 cron 行，并重启受管服务。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.balance.error.invalidHost",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Backend host %q is invalid. Enter an IPv4 address, DNS name or IPv6 address.",
+    "translation": "后端主机 %q 无效。请输入 IPv4 地址、DNS 主机名或 IPv6 地址。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.balance.error.noManagedUpstream",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+    "translation": "TLS 模式 %q 没有受管 Nginx 上游。负载均衡管理需要 reality-balance primary，或受支持且带 Nginx 的 TLS 安装。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.balance.error.realityPrimary",
+    "bare": [
+      "primary",
+      "reality-balance"
+    ],
+    "source": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+    "translation": "无法确认当前节点是 reality-balance primary，因此不能在这里管理其 Nginx 后端。请先以 reality-balance primary 安装或恢复节点，再添加或移除后端。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.balance.error.realityUpstream",
+    "bare": [
+      "balance",
+      "primary",
+      "reality-balance"
+    ],
+    "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+    "translation": "当前 Reality 安装不支持上游 %q。这里只管理 reality，不管理 reality 的 Nginx 配置；xray balance 不能用于该入口。请使用 reality-balance primary 安装进行负载均衡。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.block.editSwitches",
+    "bare": [
+      "bt",
+      "ip"
+    ],
+    "source": "Edit ad/private-IP/BitTorrent rules",
+    "translation": "编辑广告/私网 IP/BT 阻断规则"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.block.objects.inputCountries",
+    "bare": [
+      "cn",
+      "us"
+    ],
+    "source": "Enter two-letter country/region codes separated by commas or spaces, for example: CN, US.",
+    "translation": "输入两位国家/地区代码，用逗号或空格分隔，例如：CN, US。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.block.objects.inputIPs",
+    "bare": [
+      "cidr",
+      "ip"
+    ],
+    "source": "Enter IP addresses or CIDR ranges separated by commas.",
+    "translation": "输入 IP 地址或 CIDR 范围，用逗号分隔。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.block.status.policies",
+    "bare": [
+      "bittorrent",
+      "ip"
+    ],
+    "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+    "translation": "广告：%t · 私网 IP 阻断：%t · BitTorrent 阻断：%t"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.firewall.familyDual",
+    "bare": [
+      "ipv4",
+      "ipv6"
+    ],
+    "source": "Dual stack (IPv4 + IPv6)",
+    "translation": "双栈（IPv4 + IPv6）"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.port.result.legacyOwnership",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "this root is managed by the Bash installer; refusing to edit only the Go copy",
+    "translation": "此根目录仍由 Bash 安装器管理；已拒绝仅修改 Go 侧副本"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.port.result.ownershipNext",
+    "bare": [
+      "bash",
+      "go"
+    ],
+    "source": "Go cannot change this port while Bash still owns the installation. Complete the Go ownership handoff first.",
+    "translation": "Bash 仍在管理此安装，Go 暂时不能修改端口。请先完成 Go 管理权接管。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.autoAdd",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Generate an additional short ID",
+    "translation": "额外生成一个 short ID"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.autoDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The new short ID was accepted by the edit transaction. Verify client distribution through the existing Share workflow; this result alone does not prove a successful client connection.",
+    "translation": "编辑事务已接受新的 short ID。请通过现有“分享”流程核验客户端分发；仅凭此结果不能证明客户端连接成功。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.autoDoneWithProbe",
+    "bare": [
+      "core",
+      "id",
+      "short"
+    ],
+    "source": "The new short ID was accepted and the core’s client probe succeeded. Distribute the updated link through the existing Share workflow; this probe covers the tested endpoint, not every client or network.",
+    "translation": "新的 short ID 已被接受，且 core 客户端探测成功。请通过现有“分享”流程分发更新后的链接；该探测只覆盖被测端点，不代表所有客户端或网络。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.autoFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The additional short ID was not applied successfully. No new credential or successful client probe is claimed; inspect the diagnostic and rollback status.",
+    "translation": "新增 short ID 未成功应用；不会声称新凭据可用或客户端探测成功。请检查诊断和回滚状态。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.autoImpact",
+    "bare": [
+      "core",
+      "id",
+      "short"
+    ],
+    "source": "The core generates one new accepted short ID and applies the same validated edit/transaction path. Existing IDs and users are retained, but client sessions may reconnect; confirm only after reviewing the preview.",
+    "translation": "core 将生成一个新的已接受 short ID，并走同一套校验/事务流程。现有 ID 和用户会保留，但客户端会话可能重连；请在查看预览后确认。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.choose",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View or add accepted short IDs, remove one selected ID, or rotate the Reality private key. Key rotation invalidates every existing client link.",
+    "translation": "查看或添加已接受的 short ID、移除选中 ID，或轮换 Reality 私钥。私钥轮换会使所有现有客户端链接失效。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.currentCount",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Accepted short IDs after the operation: %d.",
+    "translation": "操作后已接受的 short ID：%d 个。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.empty",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "No accepted short ID is configured. Existing clients may depend on an empty value; use the CLI for that legacy configuration unless you intend to add an ID.",
+    "translation": "当前未配置已接受的 short ID。现有客户端可能依赖空值；除非打算添加 ID，否则这种旧配置请使用 CLI 处理。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.list",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "View accepted short IDs",
+    "translation": "查看已接受的 short ID"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.listScope",
+    "bare": [
+      "id",
+      "short",
+      "uri"
+    ],
+    "source": "Accepted Reality short IDs (%d). Full share URIs and credential query values are intentionally hidden on this page.",
+    "translation": "已接受的 Reality short ID（%d 个）。本页有意隐藏完整分享 URI 和凭据查询值。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.manage",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Manage Reality short IDs…",
+    "translation": "管理 Reality short ID…"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.noChange",
+    "bare": [
+      "core",
+      "id"
+    ],
+    "source": "The core reported no configuration change. No additional ID or client disruption is claimed.",
+    "translation": "core 报告没有配置变化；不会声称已新增 ID 或影响客户端。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.previewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The additional short ID was not previewed, so no change was confirmed or applied. Review the reason below.",
+    "translation": "无法预览新增 short ID，因此未确认或应用任何更改。请查看以下原因。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.remove",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Remove a selected short ID",
+    "translation": "移除选中的 short ID"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.removeDone",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed by the edit transaction. Clients using that ID need a link containing another accepted ID.",
+    "translation": "编辑事务已移除选中的 short ID。使用该 ID 的客户端需要包含其他已接受 ID 的链接。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.removeDoneWithProbe",
+    "bare": [
+      "core",
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was removed and the core’s client probe using the resulting configuration succeeded. Clients using the removed ID still need a link with another accepted ID.",
+    "translation": "选中的 short ID 已移除，且 core 对结果配置的客户端探测成功。使用被移除 ID 的客户端仍需改用其他已接受 ID 的链接。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.removeFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID was not removed successfully. No successful deletion is claimed; inspect the diagnostic and rollback status below.",
+    "translation": "选中的 short ID 未成功移除；不会声称删除成功。请查看以下诊断和回滚状态。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.removeMismatch",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The typed value does not match the selected short ID. Nothing was removed; try again or enter 0 to cancel.",
+    "translation": "输入值与选中的 short ID 不一致，未移除任何内容；请重试，或输入 0 取消。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.removePreviewFailed",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "The selected short ID could not be previewed. No removal was confirmed or applied; review the reason below.",
+    "translation": "无法预览选中的 short ID，因此未确认或应用移除。请查看以下原因。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.removeTarget",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Selected short ID: %s",
+    "translation": "选中的 short ID：%s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.title",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs",
+    "translation": "Reality short ID"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.reality.shortIds.unavailable",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Reality short IDs could not be read. No list or removal is claimed; check that this is a local managed Reality node.",
+    "translation": "无法读取 Reality short ID；不会声称已列出或移除。请确认这是本地受管 Reality 节点。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.settings.terminal.envHint",
+    "bare": [
+      "columns",
+      "dumb",
+      "idleleo_ascii",
+      "lines",
+      "no_color",
+      "pty",
+      "term"
+    ],
+    "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+    "translation": "NO_COLOR 关闭颜色；TERM=dumb 关闭屏幕控制；IDLELEO_ASCII=1 使用英文 ASCII 兼容标签。COLUMNS 和 LINES 用作非 PTY 输出的尺寸回退。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.tcp.status.unsupported",
+    "bare": [
+      "linux",
+      "sysctl"
+    ],
+    "source": "TCP sysctl management is available only on Linux. Other platforms are shown as unsupported; no settings were changed.",
+    "translation": "TCP sysctl 管理仅适用于 Linux。其他平台显示为不支持；未修改任何设置。"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.userChange.removeOtherUsers",
+    "bare": [
+      "id",
+      "short"
+    ],
+    "source": "Other users and shared short IDs remain unchanged.",
+    "translation": "其他用户和共享 short ID 保持不变。"
+  }
+]

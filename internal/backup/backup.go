@@ -784,7 +784,7 @@ func extract(ctx context.Context, archive, stage string) error {
 		if err := os.MkdirAll(filepath.Dir(dst), 0o700); err != nil {
 			return err
 		}
-		out, err := os.OpenFile(dst, os.O_CREATE|os.O_EXCL|os.O_WRONLY, os.FileMode(hdr.Mode)&0o777)
+		out, err := os.OpenFile(dst, os.O_CREATE|os.O_EXCL|os.O_WRONLY, restoreFileMode(hdr.Name, os.FileMode(hdr.Mode)))
 		if err != nil {
 			return err
 		}
@@ -796,4 +796,27 @@ func extract(ctx context.Context, archive, stage string) error {
 			return err
 		}
 	}
+}
+
+// restoreFileMode keeps an archive's executable/read bits but never restores
+// group/world write bits, and enforces 0600 on private keys and credential or
+// identity-bearing configuration. This prevents a tampered or legacy archive
+// from widening permissions on restore.
+func restoreFileMode(name string, archived os.FileMode) os.FileMode {
+	mode := archived & 0o777
+	if mode == 0 {
+		mode = 0o644
+	}
+	mode &^= 0o022
+	lower := strings.ToLower(filepath.ToSlash(name))
+	sensitive := strings.HasSuffix(lower, ".key") ||
+		strings.HasSuffix(lower, "/identity.json") ||
+		strings.HasSuffix(lower, "/install_config.json") ||
+		strings.HasSuffix(lower, "/metadata.json") ||
+		strings.Contains(lower, "/acme/account") ||
+		(strings.HasSuffix(lower, "/config.json") && strings.Contains(lower, "/xray/"))
+	if sensitive {
+		mode = 0o600
+	}
+	return mode
 }

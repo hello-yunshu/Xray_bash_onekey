@@ -1,0 +1,54 @@
+$ go test -v -run "TestCompareVersionsOrdersPrereleasesAndStable|TestGenerate(_NginxOut)?NoForce|TestGeneratePreflight" ./internal/release ./internal/cli
+=== RUN   TestCompareVersionsOrdersPrereleasesAndStable
+--- PASS: TestCompareVersionsOrdersPrereleasesAndStable (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.027s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.038s [no tests to run]
+$ go test -v -run "TestProxyPathsRejectNginxMetacharacters|TestGenerateRejectsUnsafeCertPaths" ./internal/xraycfg
+=== RUN   TestProxyPathsRejectNginxMetacharacters
+--- PASS: TestProxyPathsRejectNginxMetacharacters (0.00s)
+=== RUN   TestGenerateRejectsUnsafeCertPaths
+--- PASS: TestGenerateRejectsUnsafeCertPaths (0.00s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.033s
+$ go test -v -run "TestNewDNSProviderRejectsUnsafeHookPaths" ./internal/acme
+=== RUN   TestNewDNSProviderRejectsUnsafeHookPaths
+--- PASS: TestNewDNSProviderRejectsUnsafeHookPaths (0.00s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.028s
+$ go test -v -run "TestRestoreFileModeNeverWidensSensitiveFiles" ./internal/backup
+=== RUN   TestRestoreFileModeNeverWidensSensitiveFiles
+--- PASS: TestRestoreFileModeNeverWidensSensitiveFiles (0.00s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.023s
+$ go test -v ./internal/host
+=== RUN   TestRunTimeoutSurvivesChildHoldingStdout
+--- PASS: TestRunTimeoutSurvivesChildHoldingStdout (1.20s)
+=== RUN   TestRedactKeepsNginxConfigureArguments
+--- PASS: TestRedactKeepsNginxConfigureArguments (0.00s)
+=== RUN   TestRedactDiagnosticMasksAuthorizationAndCredentialHeaders
+--- PASS: TestRedactDiagnosticMasksAuthorizationAndCredentialHeaders (0.00s)
+=== RUN   TestRedactProtectsSecretFieldsWithoutMaskingMainPID
+--- PASS: TestRedactProtectsSecretFieldsWithoutMaskingMainPID (0.00s)
+=== RUN   TestWriteModeHostIsAllowed
+--- PASS: TestWriteModeHostIsAllowed (0.00s)
+=== RUN   TestWriteModeContainerRequiresFlagAndEnv
+--- PASS: TestWriteModeContainerRequiresFlagAndEnv (0.00s)
+=== RUN   TestRecordSystemWriteIsAppendOnlyAndPrivate
+--- PASS: TestRecordSystemWriteIsAppendOnlyAndPrivate (0.00s)
+=== RUN   TestRecordSystemWriteRedactsSecretsAndUnknownFlags
+--- PASS: TestRecordSystemWriteRedactsSecretsAndUnknownFlags (0.00s)
+=== RUN   TestDescribeAuditOmitsFlagValuesForUnknownFlags
+--- PASS: TestDescribeAuditOmitsFlagValuesForUnknownFlags (0.00s)
+=== RUN   TestRequireSystemWriteSandboxNeedsMarker
+--- PASS: TestRequireSystemWriteSandboxNeedsMarker (0.00s)
+=== RUN   TestRequireSystemWriteRefusesWhenAuditFails
+--- PASS: TestRequireSystemWriteRefusesWhenAuditFails (0.00s)
+=== RUN   TestRequireSystemWriteRecordsBeforeAllowing
+--- PASS: TestRequireSystemWriteRecordsBeforeAllowing (0.00s)
+=== RUN   TestCheckDownloadRedirectRejectsHTTPSDowngrade
+--- PASS: TestCheckDownloadRedirectRejectsHTTPSDowngrade (0.00s)
+=== RUN   TestUpdateLockHoldsOnlyItsLiveFileAndPath
+--- PASS: TestUpdateLockHoldsOnlyItsLiveFileAndPath (0.00s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.234s
+$ go test -count=1 -v -run TestXrayGenerateForceGuardsNginxAndFragmentOutputs ./internal/cli
+=== RUN   TestXrayGenerateForceGuardsNginxAndFragmentOutputs
+--- PASS: TestXrayGenerateForceGuardsNginxAndFragmentOutputs (0.08s)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.119s

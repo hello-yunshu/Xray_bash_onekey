@@ -302,3 +302,23 @@ func TestRestoreAbortsWhenStagedConfigIsRejected(t *testing.T) {
 		t.Fatalf("live config was touched: %s", body)
 	}
 }
+
+func TestRestoreFileModeNeverWidensSensitiveFiles(t *testing.T) {
+	cases := []struct {
+		name string
+		in   os.FileMode
+		want os.FileMode
+	}{
+		{"etc/idleleo/cert/xray.key", 0o666, 0o600},
+		{"etc/idleleo/v1/identity.json", 0o644, 0o600},
+		{"etc/idleleo/conf/xray/config.json", 0o666, 0o600},
+		{"etc/idleleo/acme/account.key", 0o666, 0o600},
+		{"usr/local/bin/xray", 0o777, 0o755},
+		{"etc/idleleo/scripts/helper.sh", 0o775, 0o755},
+	}
+	for _, tc := range cases {
+		if got := restoreFileMode(tc.name, tc.in); got != tc.want {
+			t.Errorf("restoreFileMode(%q, %04o) = %04o, want %04o", tc.name, tc.in, got, tc.want)
+		}
+	}
+}

@@ -1,0 +1,28 @@
+# PR page state snapshot (2026-12-21T19:30:57Z); API anonymous quota=0, page HTML data-status used
+PR#198 data-status="pullMerged" Go hardening parity + release-gate evidence + Ed25519 single-key alignment by hello-yunshu · Pull Request #198 · hello-yunshu/Xray_bash_onekey · GitHub
+PR#202 data-status="pullMerged" chore(rill): sync canonical 1.0.1 (e41f6fc) and refresh host contract by hello-yunshu · Pull Request #202 · hello-yunshu/Xray_bash_onekey · GitHub
+PR#237 data-status="pullMerged" fix(audit): close R12/Rill/W01/C23/C24/GO01 gaps and RC audit evidence by hello-yunshu · Pull Request #237 · hello-yunshu/Xray_bash_onekey · GitHub
+PR#238 data-status="pullMerged" fix(ci): pass checked-CI identity to RC release gate under sudo by hello-yunshu · Pull Request #238 · hello-yunshu/Xray_bash_onekey · GitHub
+PR#239 data-status="pullMerged" fix(ci): provision real RC gate dependencies and rootless fixture traversal by hello-yunshu · Pull Request #239 · hello-yunshu/Xray_bash_onekey · GitHub
+PR#240 data-status="pullMerged" fix(ci): supply pinned real Loyalsoldier GeoData and accessible Bash baseline to RC gate by hello-yunshu · Pull Request #240 · hello-yunshu/Xray_bash_onekey · GitHub
+PR#241 data-status="pullMerged" docs(audit): record successful RC pre-release, cleanup and final dispositions by hello-yunshu · Pull Request #241 · hello-yunshu/Xray_bash_onekey · GitHub
+
+# go-v0.3.0-rc.1 release assets (expanded_assets)
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/bridge-asset-linux-amd64.json
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/bridge-asset-linux-arm64.json
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/idleleo-linux-amd64
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/idleleo-linux-arm64
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/idleleo-recover-linux-amd64
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/idleleo-recover-linux-arm64
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/manifest.json
+/hello-yunshu/Xray_bash_onekey/releases/download/go-v0.3.0-rc.1/SHA256SUMS
+
+# v3.3.7 release assets
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/install.sh
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/release-manifest.json
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/rill-xray-agent-install-aarch64-linux-musl
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/rill-xray-agent-install-arm-linux-musleabihf
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/rill-xray-agent-install-x86_64-linux-musl
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/rill-xray-agent-xray-bundle.tar.gz
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/SHA256SUMS
+/hello-yunshu/Xray_bash_onekey/releases/download/v3.3.7/xray_stats.sh

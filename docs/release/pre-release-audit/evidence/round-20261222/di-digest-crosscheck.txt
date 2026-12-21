@@ -1,0 +1,12 @@
+RC manifest channel: go version: 0.3.0-rc.1 sourceCommit: 82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7 goVersion: go1.27.4
+manifest linux-amd64: idleleo-linux-amd64 bfbe878ce2354e93 size=16289952
+  SHA256SUMS match: True
+manifest linux-arm64: idleleo-linux-arm64 2ee93408e8d52c76 size=14876832
+  SHA256SUMS match: True
+recover binaries in SHA256SUMS but NOT signed manifest: ['idleleo-recover-linux-amd64', 'idleleo-recover-linux-arm64']
+v3.3.7 install.sh match local: True 9341cd58e5656fe6
+v3.3.7 xray_stats.sh match local: True c38baf649ae8291e
+v3.3.7 bundle match local: True c1122311d3880686
+pin canonicalCommit == v3.3.7 manifest: True
+pin canonicalDigest == v3.3.7 manifest: True
+pin bundleSha256 == local bundle: True

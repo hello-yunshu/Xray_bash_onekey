@@ -1,0 +1,106 @@
+Agent G error-path probes (isolated HOME=/tmp/idleleo-audit-home, non-root user, non-TTY)
+Binary: /tmp/idleleo-audit-g
+SHA256: 684e8367c28f9fab4a8759d965c8e1ffb1d8a766dc8509f51f0ebedc331f4251
+Commit: a9e8564672281daeae9c7b4467f25023c836e59c   Go: go1.27.4 linux/amd64
+Build: GOFLAGS="-buildvcs=false -mod=vendor" GOPROXY=off GOTOOLCHAIN=auto go build -o /tmp/idleleo-audit-g ./cmd/idleleo
+Environment: 2 vCPU/4GB, no root, no Docker/systemd/nginx/xray; isolated user namespace where noted.
+============================================================
+$ idleleo-audit-g definitely-not-a-command
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+exit=2
+============================================================
+$ idleleo-audit-g show
+权限不足：root required
+exit=6
+============================================================
+$ idleleo-audit-g status --root /tmp/idleleo-audit-home
+unknown flag: --root
+exit=2
+============================================================
+$ idleleo-audit-g xray install --mode xtls-removed
+XTLS 模式已移除，无法再安装。
+失败步骤：旧入口 -4/--install-xtls。
+原因：Xray 26.x 已不再支持 XTLS。
+影响：未做任何更改，无需回滚。
+下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。
+exit=1
+============================================================
+$ idleleo-audit-g fail2ban status
+installed=false
+hint=install fail2ban first: apt-get install -y fail2ban
+exit=0
+============================================================
+$ idleleo-audit-g service status
+xray.service active=exit-1 enabled=exit-1
+nginx.service active=exit-1 enabled=enabled
+idleleo-schedule.timer active=exit-1 enabled=exit-1
+exit=0
+============================================================
+$ idleleo-audit-g doctor
+[FAIL] layout           受管目录结构缺失 (etc/idleleo/conf: lstat /etc/idleleo: no such file or directory)
+        建议：运行 idleleo repair --dry-run 预览可回滚的修复
+[FAIL] metadata         管理器元数据不可读取 (manager metadata not installed)
+        建议：查看详细信息；本检查不会写入任何内容
+[FAIL] runtime-config   运行时配置缺失 (etc/idleleo/conf/xray/config.json)
+        建议：查看详细信息；本检查不会写入任何内容
+[SKIPPED] permissions      运行配置缺失，未检查权限
+[SKIPPED] service-access   xray 服务账户不存在
+[SKIPPED] certificate      没有需要检查的受管证书
+[SKIPPED] nginx            受管 Nginx 未安装
+[FAIL] services         xray 服务单元未运行 (exit-1)
+        建议：查看详细信息；本检查不会写入任何内容
+[WARN] backup           没有可用备份
+        建议：运行 idleleo backup create 创建备份
+[PASS] disk             可用磁盘空间充足 (9016 MiB)
+[PASS] lock             当前没有更新锁
+[WARN] geodata          Geo 数据文件缺失 ([geoip.dat geosite.dat])
+        建议：查看详细信息；本检查不会写入任何内容
+限制说明：
+  - 证书链、SAN 匹配和有效期仅从受管 PEM 读取；不会查询公共 CA 信任库
+  - 外部源站、DNS 和云安全组不在本进程范围内；仅测试本机可访问的目标
+  - 通过 Reality 入站建立 TCP 连接或 TLS 握手并不代表用户会话；只有 --client-probe 能验证用户会话
+  - TLS 监听器探测只能证明隧道可用，不能证明公共证书链
+  - relay 节点没有 Xray 入站或用户凭据；其 --client-probe 是通过 Nginx 流发起的真实 HTTP 请求，只能证明转发可用，不能证明 VLESS 会话
+summary: pass=2 warn=2 fail=4 unknown=0 skipped=4
+evidence-level: FILE_AND_SERVICE
+exit=1
+============================================================
+$ idleleo-audit-g metadata import
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+write access refused: system write refused: audit trail unavailable: mkdir /var/log/idleleo: permission denied
+exit=2
+============================================================
+$ idleleo-audit-g speedtest
+server: https://speed.cloudflare.com
+down: 78.72 Mbps
+bytes: 30000000
+duration: 3.991s
+sample[1]: 33.13 Mbps
+sample[2]: 101.63 Mbps
+sample[3]: 101.39 Mbps
+exit=0
+============================================================
+$ idleleo-audit-g update status
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+exit=0
+============================================================
+$ idleleo-audit-g stats --root /tmp/idleleo-audit-home
+unknown flag: --root
+exit=2
+xray traffic
+iftop is not installed; install it first (Debian/Ubuntu: apt-get install -y iftop) then re-run `idleleo xray traffic`
+exit=2

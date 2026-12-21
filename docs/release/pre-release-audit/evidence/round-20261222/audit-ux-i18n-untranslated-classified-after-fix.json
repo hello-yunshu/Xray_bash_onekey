@@ -1,0 +1,444 @@
+{
+  "noun_or_format": [
+    {
+      "lang": "fa",
+      "key": "menu.backup.result.sha256",
+      "kind": "identical-to-source",
+      "source": "SHA-256: %s",
+      "translation": "SHA-256: %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.bridge.findingLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s",
+      "translation": "%s · %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.doctor.area.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.install.reality.transport",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP",
+      "translation": "Reality + ws/gRPC/xHTTP"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP + Nginx",
+      "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.install.type.transportSub",
+      "kind": "identical-to-source",
+      "source": "Nginx+TLS / ONLY",
+      "translation": "Nginx+TLS / ONLY"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.label.pair",
+      "kind": "identical-to-source",
+      "source": "%s: %s",
+      "translation": "%s: %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.label.separator",
+      "kind": "identical-to-source",
+      "source": ": ",
+      "translation": ": "
+    },
+    {
+      "lang": "fa",
+      "key": "menu.network.block.status.geo",
+      "kind": "identical-to-source",
+      "source": "Geosite: %s · GeoIP: %s",
+      "translation": "Geosite: %s · GeoIP: %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.network.firewall.status.ruleLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+      "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.port.result.arrow",
+      "kind": "identical-to-source",
+      "source": "%s → %s",
+      "translation": "%s → %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.stats.otherCounter",
+      "kind": "identical-to-source",
+      "source": "%s = %s",
+      "translation": "%s = %s"
+    },
+    {
+      "lang": "fa",
+      "key": "menu.users.compact.uuid",
+      "kind": "identical-to-source",
+      "source": "UUID",
+      "translation": "UUID"
+    },
+    {
+      "lang": "fa",
+      "key": "version",
+      "kind": "identical-to-source",
+      "source": "idleleo %s (Go)\n",
+      "translation": "idleleo %s (Go)\n"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.backup.result.sha256",
+      "kind": "identical-to-source",
+      "source": "SHA-256: %s",
+      "translation": "SHA-256: %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.bridge.findingLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s",
+      "translation": "%s · %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.doctor.area.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.install.reality.transport",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP",
+      "translation": "Reality + ws/gRPC/xHTTP"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP + Nginx",
+      "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.install.type.transportSub",
+      "kind": "identical-to-source",
+      "source": "Nginx+TLS / ONLY",
+      "translation": "Nginx+TLS / ONLY"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.label.pair",
+      "kind": "identical-to-source",
+      "source": "%s: %s",
+      "translation": "%s: %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.label.separator",
+      "kind": "identical-to-source",
+      "source": ": ",
+      "translation": ": "
+    },
+    {
+      "lang": "ko",
+      "key": "menu.network.block.status.geo",
+      "kind": "identical-to-source",
+      "source": "Geosite: %s · GeoIP: %s",
+      "translation": "Geosite: %s · GeoIP: %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.network.firewall.status.ruleLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+      "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.port.result.arrow",
+      "kind": "identical-to-source",
+      "source": "%s → %s",
+      "translation": "%s → %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.stats.otherCounter",
+      "kind": "identical-to-source",
+      "source": "%s = %s",
+      "translation": "%s = %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.tcp.plan.change",
+      "kind": "identical-to-source",
+      "source": "%s: %s → %s",
+      "translation": "%s: %s → %s"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.users.compact.uuid",
+      "kind": "identical-to-source",
+      "source": "UUID",
+      "translation": "UUID"
+    },
+    {
+      "lang": "ko",
+      "key": "menu.xray",
+      "kind": "identical-to-source",
+      "source": "Xray",
+      "translation": "Xray"
+    },
+    {
+      "lang": "ko",
+      "key": "version",
+      "kind": "identical-to-source",
+      "source": "idleleo %s (Go)\n",
+      "translation": "idleleo %s (Go)\n"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.backup.result.sha256",
+      "kind": "identical-to-source",
+      "source": "SHA-256: %s",
+      "translation": "SHA-256: %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.bridge.findingLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s",
+      "translation": "%s · %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.doctor.area.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.install.reality.transport",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP",
+      "translation": "Reality + ws/gRPC/xHTTP"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP + Nginx",
+      "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.install.type.transportSub",
+      "kind": "identical-to-source",
+      "source": "Nginx+TLS / ONLY",
+      "translation": "Nginx+TLS / ONLY"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.label.pair",
+      "kind": "identical-to-source",
+      "source": "%s: %s",
+      "translation": "%s: %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.label.separator",
+      "kind": "identical-to-source",
+      "source": ": ",
+      "translation": ": "
+    },
+    {
+      "lang": "ru",
+      "key": "menu.network.block.status.geo",
+      "kind": "identical-to-source",
+      "source": "Geosite: %s · GeoIP: %s",
+      "translation": "Geosite: %s · GeoIP: %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.network.firewall.status.ruleLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+      "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.port.result.arrow",
+      "kind": "identical-to-source",
+      "source": "%s → %s",
+      "translation": "%s → %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.stats.otherCounter",
+      "kind": "identical-to-source",
+      "source": "%s = %s",
+      "translation": "%s = %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.tcp.plan.change",
+      "kind": "identical-to-source",
+      "source": "%s: %s → %s",
+      "translation": "%s: %s → %s"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.users.compact.uuid",
+      "kind": "identical-to-source",
+      "source": "UUID",
+      "translation": "UUID"
+    },
+    {
+      "lang": "ru",
+      "key": "menu.xray",
+      "kind": "identical-to-source",
+      "source": "Xray",
+      "translation": "Xray"
+    },
+    {
+      "lang": "ru",
+      "key": "version",
+      "kind": "identical-to-source",
+      "source": "idleleo %s (Go)\n",
+      "translation": "idleleo %s (Go)\n"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.backup.result.sha256",
+      "kind": "english-residual",
+      "overlap": 1.0,
+      "source": "SHA-256: %s",
+      "translation": "SHA-256：%s"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.bridge.findingLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s",
+      "translation": "%s · %s"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.doctor.area.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.install.reality.transport",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP",
+      "translation": "Reality + ws/gRPC/xHTTP"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "identical-to-source",
+      "source": "Reality + ws/gRPC/xHTTP + Nginx",
+      "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.install.type.transportSub",
+      "kind": "identical-to-source",
+      "source": "Nginx+TLS / ONLY",
+      "translation": "Nginx+TLS / ONLY"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.network.block.status.geo",
+      "kind": "english-residual",
+      "overlap": 1.0,
+      "source": "Geosite: %s · GeoIP: %s",
+      "translation": "Geosite：%s · GeoIP：%s"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.network.firewall.status.ruleLine",
+      "kind": "identical-to-source",
+      "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+      "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.nginx",
+      "kind": "identical-to-source",
+      "source": "Nginx",
+      "translation": "Nginx"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.port.result.arrow",
+      "kind": "identical-to-source",
+      "source": "%s → %s",
+      "translation": "%s → %s"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.stats.otherCounter",
+      "kind": "identical-to-source",
+      "source": "%s = %s",
+      "translation": "%s = %s"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.users.compact.uuid",
+      "kind": "identical-to-source",
+      "source": "UUID",
+      "translation": "UUID"
+    },
+    {
+      "lang": "zh",
+      "key": "menu.xray",
+      "kind": "identical-to-source",
+      "source": "Xray",
+      "translation": "Xray"
+    },
+    {
+      "lang": "zh",
+      "key": "version",
+      "kind": "english-residual",
+      "overlap": 1.0,
+      "source": "idleleo %s (Go)\n",
+      "translation": "idleleo %s（Go）\n"
+    }
+  ],
+  "prose_untranslated": [],
+  "proseCountByLang": {},
+  "proseKeysByLang": {}
+}

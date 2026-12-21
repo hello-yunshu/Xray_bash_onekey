@@ -1,0 +1,903 @@
+[
+  {
+    "lang": "fa",
+    "key": "menu.backup.result.sha256",
+    "kind": "identical-to-source",
+    "source": "SHA-256: %s",
+    "translation": "SHA-256: %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.bridge.findingLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s",
+    "translation": "%s · %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.doctor.area.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.certPathPrompt",
+    "kind": "identical-to-source",
+    "source": "Certificate file path",
+    "translation": "Certificate file path"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.invalidCertPath",
+    "kind": "identical-to-source",
+    "source": "Enter an absolute path",
+    "translation": "Enter an absolute path"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.invalidListen",
+    "kind": "identical-to-source",
+    "source": "Enter a valid IP address",
+    "translation": "Enter a valid IP address"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.keyPathPrompt",
+    "kind": "identical-to-source",
+    "source": "Private key file path",
+    "translation": "Private key file path"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.listenPrompt",
+    "kind": "identical-to-source",
+    "source": "Listen address (default 127.0.0.1)",
+    "translation": "Listen address (default 127.0.0.1)"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.only.warning",
+    "kind": "identical-to-source",
+    "source": "ONLY mode has no transport encryption; continue only for trusted backends.",
+    "translation": "ONLY mode has no transport encryption; continue only for trusted backends."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.reality.transport",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP",
+    "translation": "Reality + ws/gRPC/xHTTP"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.reality.transportNginx",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP + Nginx",
+    "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.type.realitySub",
+    "kind": "identical-to-source",
+    "source": "5 deployment schemes",
+    "translation": "5 deployment schemes"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.install.type.transportSub",
+    "kind": "identical-to-source",
+    "source": "Nginx+TLS / ONLY",
+    "translation": "Nginx+TLS / ONLY"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.label.pair",
+    "kind": "identical-to-source",
+    "source": "%s: %s",
+    "translation": "%s: %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.label.separator",
+    "kind": "identical-to-source",
+    "source": ": ",
+    "translation": ": "
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.block.status.geo",
+    "kind": "identical-to-source",
+    "source": "Geosite: %s · GeoIP: %s",
+    "translation": "Geosite: %s · GeoIP: %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.network.firewall.status.ruleLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+    "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.port.result.arrow",
+    "kind": "identical-to-source",
+    "source": "%s → %s",
+    "translation": "%s → %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.action.done",
+    "kind": "identical-to-source",
+    "source": "Rill action completed.",
+    "translation": "Rill action completed."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.action.failed",
+    "kind": "identical-to-source",
+    "source": "Rill action failed; see details below.",
+    "translation": "Rill action failed; see details below."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.action.upgrade",
+    "kind": "identical-to-source",
+    "source": "Upgrade Rill AI engine",
+    "translation": "Upgrade Rill AI engine"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.confirm.install",
+    "kind": "identical-to-source",
+    "source": "Install or repair the Rill AI engine from the pinned bundle?",
+    "translation": "Install or repair the Rill AI engine from the pinned bundle?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rill.confirm.uninstall",
+    "kind": "identical-to-source",
+    "source": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+    "translation": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.confirm.install",
+    "kind": "identical-to-source",
+    "source": "Install RillML now?",
+    "translation": "Install RillML now?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.confirm.reinstall",
+    "kind": "identical-to-source",
+    "source": "Reinstall RillML now?",
+    "translation": "Reinstall RillML now?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.confirm.rollback",
+    "kind": "identical-to-source",
+    "source": "Rollback RillML to the previous version now?",
+    "translation": "Rollback RillML to the previous version now?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.confirm.upgrade",
+    "kind": "identical-to-source",
+    "source": "Upgrade RillML now?",
+    "translation": "Upgrade RillML now?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.rillml.unavailable",
+    "kind": "identical-to-source",
+    "source": "RillML status is unavailable (agent not installed or not responding).",
+    "translation": "RillML status is unavailable (agent not installed or not responding)."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.actionDone",
+    "kind": "identical-to-source",
+    "source": "Traffic statistics action completed: %s",
+    "translation": "Traffic statistics action completed: %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.confirmDisable",
+    "kind": "identical-to-source",
+    "source": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+    "translation": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.confirmEnable",
+    "kind": "identical-to-source",
+    "source": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+    "translation": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.confirmReset",
+    "kind": "identical-to-source",
+    "source": "Reset all Xray traffic counters now?",
+    "translation": "Reset all Xray traffic counters now?"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.stats.otherCounter",
+    "kind": "identical-to-source",
+    "source": "%s = %s",
+    "translation": "%s = %s"
+  },
+  {
+    "lang": "fa",
+    "key": "menu.users.compact.uuid",
+    "kind": "identical-to-source",
+    "source": "UUID",
+    "translation": "UUID"
+  },
+  {
+    "lang": "fa",
+    "key": "version",
+    "kind": "identical-to-source",
+    "source": "idleleo %s (Go)\n",
+    "translation": "idleleo %s (Go)\n"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.backup.result.sha256",
+    "kind": "identical-to-source",
+    "source": "SHA-256: %s",
+    "translation": "SHA-256: %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.bridge.findingLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s",
+    "translation": "%s · %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.doctor.area.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.doctor.probe.urlPrompt",
+    "kind": "english-residual",
+    "overlap": 1.0,
+    "source": "Origin URL (http://...):",
+    "translation": "Origin URL(http://...):"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.certPathPrompt",
+    "kind": "identical-to-source",
+    "source": "Certificate file path",
+    "translation": "Certificate file path"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.invalidCertPath",
+    "kind": "identical-to-source",
+    "source": "Enter an absolute path",
+    "translation": "Enter an absolute path"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.invalidListen",
+    "kind": "identical-to-source",
+    "source": "Enter a valid IP address",
+    "translation": "Enter a valid IP address"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.keyPathPrompt",
+    "kind": "identical-to-source",
+    "source": "Private key file path",
+    "translation": "Private key file path"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.listenPrompt",
+    "kind": "identical-to-source",
+    "source": "Listen address (default 127.0.0.1)",
+    "translation": "Listen address (default 127.0.0.1)"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.only.warning",
+    "kind": "identical-to-source",
+    "source": "ONLY mode has no transport encryption; continue only for trusted backends.",
+    "translation": "ONLY mode has no transport encryption; continue only for trusted backends."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.reality.transport",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP",
+    "translation": "Reality + ws/gRPC/xHTTP"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.reality.transportNginx",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP + Nginx",
+    "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.type.realitySub",
+    "kind": "identical-to-source",
+    "source": "5 deployment schemes",
+    "translation": "5 deployment schemes"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.install.type.transportSub",
+    "kind": "identical-to-source",
+    "source": "Nginx+TLS / ONLY",
+    "translation": "Nginx+TLS / ONLY"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.label.pair",
+    "kind": "identical-to-source",
+    "source": "%s: %s",
+    "translation": "%s: %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.label.separator",
+    "kind": "identical-to-source",
+    "source": ": ",
+    "translation": ": "
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.block.status.geo",
+    "kind": "identical-to-source",
+    "source": "Geosite: %s · GeoIP: %s",
+    "translation": "Geosite: %s · GeoIP: %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.network.firewall.status.ruleLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+    "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.port.result.arrow",
+    "kind": "identical-to-source",
+    "source": "%s → %s",
+    "translation": "%s → %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.action.done",
+    "kind": "identical-to-source",
+    "source": "Rill action completed.",
+    "translation": "Rill action completed."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.action.failed",
+    "kind": "identical-to-source",
+    "source": "Rill action failed; see details below.",
+    "translation": "Rill action failed; see details below."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.action.upgrade",
+    "kind": "identical-to-source",
+    "source": "Upgrade Rill AI engine",
+    "translation": "Upgrade Rill AI engine"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.confirm.install",
+    "kind": "identical-to-source",
+    "source": "Install or repair the Rill AI engine from the pinned bundle?",
+    "translation": "Install or repair the Rill AI engine from the pinned bundle?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rill.confirm.uninstall",
+    "kind": "identical-to-source",
+    "source": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+    "translation": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.confirm.install",
+    "kind": "identical-to-source",
+    "source": "Install RillML now?",
+    "translation": "Install RillML now?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.confirm.reinstall",
+    "kind": "identical-to-source",
+    "source": "Reinstall RillML now?",
+    "translation": "Reinstall RillML now?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.confirm.rollback",
+    "kind": "identical-to-source",
+    "source": "Rollback RillML to the previous version now?",
+    "translation": "Rollback RillML to the previous version now?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.confirm.upgrade",
+    "kind": "identical-to-source",
+    "source": "Upgrade RillML now?",
+    "translation": "Upgrade RillML now?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.rillml.unavailable",
+    "kind": "identical-to-source",
+    "source": "RillML status is unavailable (agent not installed or not responding).",
+    "translation": "RillML status is unavailable (agent not installed or not responding)."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.actionDone",
+    "kind": "identical-to-source",
+    "source": "Traffic statistics action completed: %s",
+    "translation": "Traffic statistics action completed: %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.confirmDisable",
+    "kind": "identical-to-source",
+    "source": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+    "translation": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.confirmEnable",
+    "kind": "identical-to-source",
+    "source": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+    "translation": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.confirmReset",
+    "kind": "identical-to-source",
+    "source": "Reset all Xray traffic counters now?",
+    "translation": "Reset all Xray traffic counters now?"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.stats.otherCounter",
+    "kind": "identical-to-source",
+    "source": "%s = %s",
+    "translation": "%s = %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.tcp.plan.change",
+    "kind": "identical-to-source",
+    "source": "%s: %s → %s",
+    "translation": "%s: %s → %s"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.users.compact.uuid",
+    "kind": "identical-to-source",
+    "source": "UUID",
+    "translation": "UUID"
+  },
+  {
+    "lang": "ko",
+    "key": "menu.xray",
+    "kind": "identical-to-source",
+    "source": "Xray",
+    "translation": "Xray"
+  },
+  {
+    "lang": "ko",
+    "key": "version",
+    "kind": "identical-to-source",
+    "source": "idleleo %s (Go)\n",
+    "translation": "idleleo %s (Go)\n"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.backup.result.sha256",
+    "kind": "identical-to-source",
+    "source": "SHA-256: %s",
+    "translation": "SHA-256: %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.bridge.findingLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s",
+    "translation": "%s · %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.doctor.area.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.artifact.source",
+    "kind": "identical-to-source",
+    "source": "Runtime: %s %s sha256=%s",
+    "translation": "Runtime: %s %s sha256=%s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.certPathPrompt",
+    "kind": "identical-to-source",
+    "source": "Certificate file path",
+    "translation": "Certificate file path"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.invalidCertPath",
+    "kind": "identical-to-source",
+    "source": "Enter an absolute path",
+    "translation": "Enter an absolute path"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.invalidListen",
+    "kind": "identical-to-source",
+    "source": "Enter a valid IP address",
+    "translation": "Enter a valid IP address"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.keyPathPrompt",
+    "kind": "identical-to-source",
+    "source": "Private key file path",
+    "translation": "Private key file path"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.listenPrompt",
+    "kind": "identical-to-source",
+    "source": "Listen address (default 127.0.0.1)",
+    "translation": "Listen address (default 127.0.0.1)"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.only.warning",
+    "kind": "identical-to-source",
+    "source": "ONLY mode has no transport encryption; continue only for trusted backends.",
+    "translation": "ONLY mode has no transport encryption; continue only for trusted backends."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.reality.transport",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP",
+    "translation": "Reality + ws/gRPC/xHTTP"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.reality.transportNginx",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP + Nginx",
+    "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.type.realitySub",
+    "kind": "identical-to-source",
+    "source": "5 deployment schemes",
+    "translation": "5 deployment schemes"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.install.type.transportSub",
+    "kind": "identical-to-source",
+    "source": "Nginx+TLS / ONLY",
+    "translation": "Nginx+TLS / ONLY"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.label.pair",
+    "kind": "identical-to-source",
+    "source": "%s: %s",
+    "translation": "%s: %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.label.separator",
+    "kind": "identical-to-source",
+    "source": ": ",
+    "translation": ": "
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.block.status.geo",
+    "kind": "identical-to-source",
+    "source": "Geosite: %s · GeoIP: %s",
+    "translation": "Geosite: %s · GeoIP: %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.network.firewall.status.ruleLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+    "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.port.result.arrow",
+    "kind": "identical-to-source",
+    "source": "%s → %s",
+    "translation": "%s → %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.action.done",
+    "kind": "identical-to-source",
+    "source": "Rill action completed.",
+    "translation": "Rill action completed."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.action.failed",
+    "kind": "identical-to-source",
+    "source": "Rill action failed; see details below.",
+    "translation": "Rill action failed; see details below."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.action.upgrade",
+    "kind": "identical-to-source",
+    "source": "Upgrade Rill AI engine",
+    "translation": "Upgrade Rill AI engine"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.confirm.install",
+    "kind": "identical-to-source",
+    "source": "Install or repair the Rill AI engine from the pinned bundle?",
+    "translation": "Install or repair the Rill AI engine from the pinned bundle?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rill.confirm.uninstall",
+    "kind": "identical-to-source",
+    "source": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+    "translation": "Uninstall the Rill engine? The host config is frozen to observe-only first."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.confirm.install",
+    "kind": "identical-to-source",
+    "source": "Install RillML now?",
+    "translation": "Install RillML now?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.confirm.reinstall",
+    "kind": "identical-to-source",
+    "source": "Reinstall RillML now?",
+    "translation": "Reinstall RillML now?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.confirm.rollback",
+    "kind": "identical-to-source",
+    "source": "Rollback RillML to the previous version now?",
+    "translation": "Rollback RillML to the previous version now?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.confirm.upgrade",
+    "kind": "identical-to-source",
+    "source": "Upgrade RillML now?",
+    "translation": "Upgrade RillML now?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.rillml.unavailable",
+    "kind": "identical-to-source",
+    "source": "RillML status is unavailable (agent not installed or not responding).",
+    "translation": "RillML status is unavailable (agent not installed or not responding)."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.actionDone",
+    "kind": "identical-to-source",
+    "source": "Traffic statistics action completed: %s",
+    "translation": "Traffic statistics action completed: %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.confirmDisable",
+    "kind": "identical-to-source",
+    "source": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+    "translation": "Disable traffic statistics and remove api/stats/policy from the runtime config?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.confirmEnable",
+    "kind": "identical-to-source",
+    "source": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+    "translation": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart."
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.confirmReset",
+    "kind": "identical-to-source",
+    "source": "Reset all Xray traffic counters now?",
+    "translation": "Reset all Xray traffic counters now?"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.stats.otherCounter",
+    "kind": "identical-to-source",
+    "source": "%s = %s",
+    "translation": "%s = %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.tcp.plan.change",
+    "kind": "identical-to-source",
+    "source": "%s: %s → %s",
+    "translation": "%s: %s → %s"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.users.compact.uuid",
+    "kind": "identical-to-source",
+    "source": "UUID",
+    "translation": "UUID"
+  },
+  {
+    "lang": "ru",
+    "key": "menu.xray",
+    "kind": "identical-to-source",
+    "source": "Xray",
+    "translation": "Xray"
+  },
+  {
+    "lang": "ru",
+    "key": "version",
+    "kind": "identical-to-source",
+    "source": "idleleo %s (Go)\n",
+    "translation": "idleleo %s (Go)\n"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.backup.result.sha256",
+    "kind": "english-residual",
+    "overlap": 1.0,
+    "source": "SHA-256: %s",
+    "translation": "SHA-256：%s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.bridge.findingLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s",
+    "translation": "%s · %s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.doctor.area.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.doctor.probe.urlPrompt",
+    "kind": "english-residual",
+    "overlap": 1.0,
+    "source": "Origin URL (http://...):",
+    "translation": "Origin URL（http://...）："
+  },
+  {
+    "lang": "zh",
+    "key": "menu.install.reality.transport",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP",
+    "translation": "Reality + ws/gRPC/xHTTP"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.install.reality.transportNginx",
+    "kind": "identical-to-source",
+    "source": "Reality + ws/gRPC/xHTTP + Nginx",
+    "translation": "Reality + ws/gRPC/xHTTP + Nginx"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.install.type.transportSub",
+    "kind": "identical-to-source",
+    "source": "Nginx+TLS / ONLY",
+    "translation": "Nginx+TLS / ONLY"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.block.status.geo",
+    "kind": "english-residual",
+    "overlap": 1.0,
+    "source": "Geosite: %s · GeoIP: %s",
+    "translation": "Geosite：%s · GeoIP：%s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.network.firewall.status.ruleLine",
+    "kind": "identical-to-source",
+    "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+    "translation": "%s · %s/%d · INPUT %s · OUTPUT %s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.nginx",
+    "kind": "identical-to-source",
+    "source": "Nginx",
+    "translation": "Nginx"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.port.result.arrow",
+    "kind": "identical-to-source",
+    "source": "%s → %s",
+    "translation": "%s → %s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.stats.otherCounter",
+    "kind": "identical-to-source",
+    "source": "%s = %s",
+    "translation": "%s = %s"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.users.compact.uuid",
+    "kind": "identical-to-source",
+    "source": "UUID",
+    "translation": "UUID"
+  },
+  {
+    "lang": "zh",
+    "key": "menu.xray",
+    "kind": "identical-to-source",
+    "source": "Xray",
+    "translation": "Xray"
+  },
+  {
+    "lang": "zh",
+    "key": "version",
+    "kind": "english-residual",
+    "overlap": 1.0,
+    "source": "idleleo %s (Go)\n",
+    "translation": "idleleo %s（Go）\n"
+  }
+]

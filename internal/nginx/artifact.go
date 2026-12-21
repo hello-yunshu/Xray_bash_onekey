@@ -20,6 +20,8 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 // Repository is the release repository that builds the managed Nginx artifact.
@@ -108,7 +110,7 @@ func (o Options) client() *http.Client {
 	if o.Client != nil {
 		return o.Client
 	}
-	return &http.Client{Timeout: 300 * time.Second}
+	return host.NewDownloadClient(300 * time.Second)
 }
 
 func (o Options) versionsURLs() []string {
@@ -217,7 +219,7 @@ func FetchBuildVersion(ctx context.Context, opts Options) (string, error) {
 // FetchManifest downloads and parses the release manifest.
 func FetchManifest(ctx context.Context, client *http.Client, manifestURL string) (Manifest, error) {
 	if client == nil {
-		client = &http.Client{Timeout: 60 * time.Second}
+		client = host.NewDownloadClient(60 * time.Second)
 	}
 	b, err := fetchLimited(ctx, client, manifestURL, maxManifestSize)
 	if err != nil {
@@ -290,7 +292,7 @@ func (m Manifest) validate(build string, a Asset) error {
 // DownloadVerified fetches one artifact and rejects size or digest mismatch.
 func DownloadVerified(ctx context.Context, client *http.Client, assetURL string, a Asset) ([]byte, error) {
 	if client == nil {
-		client = &http.Client{Timeout: 300 * time.Second}
+		client = host.NewDownloadClient(300 * time.Second)
 	}
 	if err := validateHTTPS(assetURL); err != nil {
 		return nil, err

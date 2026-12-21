@@ -412,6 +412,11 @@ func Generate(spec Spec) (Generated, error) {
 		}
 		spec.Path = normalizeXHTTPPath(spec.Path)
 	}
+	if spec.Transport == TransportWS {
+		if err := ValidateWSPath(spec.Path); err != nil {
+			return Generated{}, err
+		}
+	}
 	for _, extra := range spec.ExtraTransports {
 		if extra == TransportXHTTP {
 			if err := ValidateXHTTPPath(spec.extraXHTTPPath); err != nil {
@@ -460,6 +465,14 @@ func Generate(spec Spec) (Generated, error) {
 	}
 	if spec.KeyFile == "" && spec.Domain != "" {
 		spec.KeyFile = DefaultKeyFile
+	}
+	if spec.CertFile != "" {
+		if err := ValidateConfigFilePath("cert", spec.CertFile); err != nil {
+			return Generated{}, err
+		}
+		if err := ValidateConfigFilePath("cert-key", spec.KeyFile); err != nil {
+			return Generated{}, err
+		}
 	}
 
 	serverName := ""

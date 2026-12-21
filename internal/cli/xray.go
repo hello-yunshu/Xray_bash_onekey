@@ -96,33 +96,49 @@ func xrayGenerate(opts Options, cfg config, args []string) int {
 	if out == "" {
 		return usage(opts, cfg.lang, "help")
 	}
-	if _, statErr := os.Lstat(out); statErr == nil && !hasFlag(args, "--force") {
-		return fail(opts, cfg, &change.UsageError{Msg: "refusing to overwrite existing file (use --force)"})
-	}
-	if err := os.WriteFile(out, g.Config, 0o600); err != nil {
-		return fail(opts, cfg, err)
-	}
-	if err := os.Chmod(out, 0o600); err != nil {
-		return fail(opts, cfg, err)
-	}
 	nginxOut := flagValue(args, "--nginx-out")
+	fragmentsOut := flagValue(args, "--fragments-out")
+	names := make([]string, 0, len(g.NginxFragments))
+	for name := range g.NginxFragments {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	// Preflight every output before writing anything: --force must guard all
+	// generated files (runtime config, nginx site and fragments), not just
+	// --out, otherwise a lone generate call can silently destroy a site file.
+	outputs := []string{out}
 	if g.NginxConf != "" && nginxOut != "" {
-		if err := os.WriteFile(nginxOut, []byte(g.NginxConf), 0o644); err != nil {
+		outputs = append(outputs, nginxOut)
+	}
+	if fragmentsOut != "" && len(g.NginxFragments) > 0 {
+		for _, name := range names {
+			outputs = append(outputs, filepath.Join(fragmentsOut, name))
+		}
+	}
+	if !hasFlag(args, "--force") {
+		for _, path := range outputs {
+			if _, statErr := os.Lstat(path); statErr == nil {
+				return fail(opts, cfg, &change.UsageError{Msg: "refusing to overwrite existing file: " + path + " (use --force)"})
+			} else if !os.IsNotExist(statErr) {
+				return fail(opts, cfg, statErr)
+			}
+		}
+	}
+	if err := writeGeneratedFile(out, g.Config, 0o600); err != nil {
+		return fail(opts, cfg, err)
+	}
+	if g.NginxConf != "" && nginxOut != "" {
+		if err := writeGeneratedFile(nginxOut, []byte(g.NginxConf), 0o644); err != nil {
 			return fail(opts, cfg, err)
 		}
 	}
-	fragmentsOut := flagValue(args, "--fragments-out")
-	names := make([]string, 0, len(g.NginxFragments))
 	if fragmentsOut != "" && len(g.NginxFragments) > 0 {
 		if err := os.MkdirAll(fragmentsOut, 0o755); err != nil {
 			return fail(opts, cfg, err)
 		}
-		for name := range g.NginxFragments {
-			names = append(names, name)
-		}
-		sort.Strings(names)
 		for _, name := range names {
-			if err := os.WriteFile(filepath.Join(fragmentsOut, name), []byte(g.NginxFragments[name]), 0o644); err != nil {
+			if err := writeGeneratedFile(filepath.Join(fragmentsOut, name), []byte(g.NginxFragments[name]), 0o644); err != nil {
 				return fail(opts, cfg, err)
 			}
 		}
@@ -145,6 +161,43 @@ func xrayGenerate(opts Options, cfg config, args []string) int {
 	}
 	fmt.Fprintf(opts.Out, "config: %s\n", out)
 	return 0
+}
+
+// writeGeneratedFile writes a generated config atomically (same-directory temp
+// file, fsync, rename) so a crash or full disk cannot leave a truncated file.
+func writeGeneratedFile(path string, data []byte, mode os.FileMode) error {
+	dir := filepath.Dir(path)
+	tmp, err := os.CreateTemp(dir, ".idleleo-generate-*")
+	if err != nil {
+		return err
+	}
+	name := tmp.Name()
+	cleanup := true
+	defer func() {
+		if cleanup {
+			_ = os.Remove(name)
+		}
+	}()
+	if err := tmp.Chmod(mode); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if _, err := tmp.Write(data); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if err := tmp.Sync(); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(name, path); err != nil {
+		return err
+	}
+	cleanup = false
+	return nil
 }
 
 // xrayAdopt copies an existing runtime config without changing any value. It is
@@ -900,8 +953,14 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			}
 		}
 		notice := ""
-		if action == "remove" {
-			notice = xraycfg.ShortIDRemovalNotice(raw, inbound)
+		if action == "remove" && spec.ShortID == "" {
+			// Only inspect the post-commit config when no per-user binding was
+			// known (and therefore no shortId was removed). Reading pre-commit
+			// bytes here falsely claimed "all shortIds were kept" even when the
+			// bound shortId had just been deleted alongside the user.
+			if fresh, readErr := os.ReadFile(targetPath); readErr == nil {
+				notice = xraycfg.ShortIDRemovalNotice(fresh, inbound)
+			}
 		}
 		if cfg.json {
 			payload := map[string]any{"entry": entry, "user": view}

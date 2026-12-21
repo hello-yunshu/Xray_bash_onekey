@@ -1,0 +1,60 @@
+## build: GOFLAGS=-buildvcs=false -mod=vendor GOPROXY=off go build -trimpath ./cmd/idleleo
+## version
+idleleo 0.2.0-phase04（Go）
+
+## xray install --help
+用法：idleleo xray install [options]
+可用参数：--allow-non-loopback --backend VALUE --binary VALUE --cert VALUE --cert-key VALUE --container --domain VALUE --email VALUE --external-nginx-managed --flow VALUE --grpc-port VALUE --help --json --keep-config --listen VALUE --listen-port VALUE --local-ip VALUE --mode VALUE --nginx-bin VALUE --no-freedom-allow-rule --no-service --path VALUE --port VALUE --private-key VALUE --private-key-file VALUE --public-port VALUE --redirect-port VALUE --rewrite-config --role VALUE --server-names VALUE --service-name VALUE --short-id VALUE --target VALUE --transport VALUE --unknown-sni-policy VALUE --uuid VALUE --uuid5 VALUE --ws-port VALUE --xhttp-port VALUE
+此帮助不会做任何更改。
+
+## generate reality raw (domain/www.microsoft.com, non-default 10443)
+mode=reality transport=raw port=10443 listen=0.0.0.0
+uuid=fd1fce0f-1b55-52eb-adab-33fa9131308a shortId=b75a36974bb3bffd
+share: vless://fd1fce0f-1b55-52eb-adab-33fa9131308a@example.com:10443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=vEIVPfpH6XsNZCkIX4oSIpWjLklsmmsBBKjUAfRjIzI&sid=b75a36974bb3bffd&type=raw#idleleo-reality
+config: /tmp/di-audit/reality-raw.json
+
+## generate reality-nginx ws (port 10002, /ws1)
+mode=reality-nginx transport=ws port=9443 listen=127.0.0.1
+uuid=220cfbc5-b07c-57bc-94d3-c2ca66be6d1d shortId=6ca584068cfc16a3
+share: vless://220cfbc5-b07c-57bc-94d3-c2ca66be6d1d@example.com:10002?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tYoLVtGoVY4CavdN0vL8Yj_I-mYb8_RgW45AeVUwzFU&sid=6ca584068cfc16a3&type=raw#idleleo-reality-nginx
+warning=ws port 10000 is in use on 127.0.0.1; trying the next candidate
+config: /tmp/di-audit/real-nginx-ws.json
+
+## share added inbound 1 (reality-nginx ws)
+操作失败：inbound listens on loopback 127.0.0.1 with security=none: public security is ambiguous between an Nginx TLS front and a plain public port; pass --public-security tls|none (use the install metadata tls field)
+
+## generate tls grpc / tls xhttp / none ws
+share: vless://0a54dcd2-9b67-5ecf-a149-07150c2ee097@example.com:10005?encryption=none&security=tls&sni=example.com&type=grpc&serviceName=g1#idleleo-tls
+warning=grpc port 10000 is in use on 127.0.0.1; trying the next candidate
+share: vless://46ca9f52-c173-5cb0-994a-6ece5f9d2ff8@example.com:10006?encryption=none&security=tls&sni=example.com&type=xhttp&path=/xh1&host=example.com#idleleo-tls
+warning=clash-xhttp-unsupported
+share: vless://afb32ab1-90d0-50fe-85d1-659b78dd32ee@127.0.0.1:10007?encryption=none&security=none&type=ws&path=/ws3&host=127.0.0.1#idleleo-none
+
+## special chars path + IPv6 share
+share: vless://13b58164-d8e2-55b2-9fd4-ee5c663b7523@example.com:10008?encryption=none&security=tls&sni=example.com&type=ws&path=/a%20b%E4%B8%AD%E6%96%87%26%3D%3F&host=example.com#idleleo-tls
+mode=tls transport=ws uuid=13b58164-d8e2-55b2-9fd4-ee5c663b7523 email=me@hey.run host=2001:db8::1 port=10443
+share: vless://13b58164-d8e2-55b2-9fd4-ee5c663b7523@[2001:db8::1]:10443?encryption=none&security=tls&sni=2001%3Adb8%3A%3A1&type=ws&path=/a%20b%E4%B8%AD%E6%96%87%26%3D%3F&host=2001%3Adb8%3A%3A1#idleleo-tls
+proxies:
+  - name: "idleleo-tls"
+    type: vless
+    server: '2001:db8::1'
+    port: 10443
+    uuid: 13b58164-d8e2-55b2-9fd4-ee5c663b7523
+    network: ws
+    udp: true
+    tls: true
+    servername: '2001:db8::1'
+    ws-opts:
+      path: /a b中文&=?
+      headers:
+        Host: '2001:db8::1'
+warning=public-tls-terminated-by-proxy: runtime stream security is none, --public-security tls supplied by caller
+
+## validation: port 99999
+端口必须在 1 到 65535 之间
+## validation: xtls-removed
+XTLS 模式已移除，无法再安装。
+失败步骤：旧入口 -4/--install-xtls。
+原因：Xray 26.x 已不再支持 XTLS。
+影响：未做任何更改，无需回滚。
+下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。

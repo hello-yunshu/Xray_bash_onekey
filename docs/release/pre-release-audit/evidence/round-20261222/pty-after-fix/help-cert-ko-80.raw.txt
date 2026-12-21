@@ -1,0 +1,11 @@
+사용법: idleleo xray cert issue|renew [옵션] [renew는 --dry-run 가능]
+HTTP-01: --domain 도메인 --webroot 디렉터리 --cert-out 파일 --key-out 파일
+DNS-01: --domain 도메인|*.도메인 --challenge dns-01 --dns-provider exec|rfc2136
+EAB: --eab-kid KID --eab-hmac BASE64URL (또는 IDLELEO_ACME_EAB_KID/HMAC)
+--production은 Let’s Encrypt 프로덕션 디렉터리를 선택합니다(--directory 또는
+--no-staging-check가 없으면 staging 사전 검사를 먼저 실행).
+DNS-01의 exec는 --dns-hook을 "present|cleanup FQDN VALUE"로 실행하며, rfc2136은
+--dns-nameserver와 선택적 --dns-zone 및
+--dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm을 사용합니다.
+비밀 값은 로그에서 가려지며 IDLELEO_ACME_* 환경 변수를 권장합니다. renew
+--dry-run은 CA와 통신하지 않습니다.

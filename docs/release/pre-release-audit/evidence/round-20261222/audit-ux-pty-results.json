@@ -1,0 +1,701 @@
+[
+  {
+    "name": "menu-zh-40x24",
+    "argv": [],
+    "rows": 24,
+    "cols": 40,
+    "ansi_count": 20,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 232
+  },
+  {
+    "name": "menu-zh-60x24",
+    "argv": [],
+    "rows": 24,
+    "cols": 60,
+    "ansi_count": 20,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 232
+  },
+  {
+    "name": "menu-zh-80x24",
+    "argv": [],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 20,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 244
+  },
+  {
+    "name": "menu-zh-100x30",
+    "argv": [],
+    "rows": 30,
+    "cols": 100,
+    "ansi_count": 20,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 244
+  },
+  {
+    "name": "menu-zh-120x40",
+    "argv": [],
+    "rows": 40,
+    "cols": 120,
+    "ansi_count": 20,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 244
+  },
+  {
+    "name": "menu-zh-160x50",
+    "argv": [],
+    "rows": 50,
+    "cols": 160,
+    "ansi_count": 20,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 244
+  },
+  {
+    "name": "menu-en-100x30",
+    "argv": [
+      "--lang",
+      "en"
+    ],
+    "rows": 30,
+    "cols": 100,
+    "ansi_count": 20,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 394
+  },
+  {
+    "name": "menu-fr-100x30",
+    "argv": [
+      "--lang",
+      "fr"
+    ],
+    "rows": 30,
+    "cols": 100,
+    "ansi_count": 20,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 439
+  },
+  {
+    "name": "menu-fa-100x30",
+    "argv": [
+      "--lang",
+      "fa"
+    ],
+    "rows": 30,
+    "cols": 100,
+    "ansi_count": 20,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 373
+  },
+  {
+    "name": "menu-ru-100x30",
+    "argv": [
+      "--lang",
+      "ru"
+    ],
+    "rows": 30,
+    "cols": 100,
+    "ansi_count": 20,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 422
+  },
+  {
+    "name": "menu-ko-100x30",
+    "argv": [
+      "--lang",
+      "ko"
+    ],
+    "rows": 30,
+    "cols": 100,
+    "ansi_count": 20,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 289
+  },
+  {
+    "name": "help-zh-80x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "zh"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 18,
+    "issues": [],
+    "overflow": [],
+    "bytes": 743
+  },
+  {
+    "name": "help-en-80x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "en"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 21,
+    "issues": [],
+    "overflow": [],
+    "bytes": 1023
+  },
+  {
+    "name": "help-fr-80x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "fr"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 21,
+    "issues": [],
+    "overflow": [],
+    "bytes": 1114
+  },
+  {
+    "name": "help-fa-80x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "fa"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 19,
+    "issues": [],
+    "overflow": [],
+    "bytes": 994
+  },
+  {
+    "name": "help-ru-80x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "ru"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 21,
+    "issues": [],
+    "overflow": [],
+    "bytes": 1062
+  },
+  {
+    "name": "help-ko-80x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "ko"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 19,
+    "issues": [],
+    "overflow": [],
+    "bytes": 840
+  },
+  {
+    "name": "help-zh-40x24",
+    "argv": [
+      "--help",
+      "--lang",
+      "zh"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "ansi_count": 0,
+    "line_count": 30,
+    "issues": [],
+    "overflow": [],
+    "bytes": 760
+  },
+  {
+    "name": "help-zh-120x40",
+    "argv": [
+      "--help",
+      "--lang",
+      "zh"
+    ],
+    "rows": 40,
+    "cols": 120,
+    "ansi_count": 0,
+    "line_count": 14,
+    "issues": [],
+    "overflow": [],
+    "bytes": 739
+  },
+  {
+    "name": "version-zh",
+    "argv": [
+      "--version",
+      "--lang",
+      "zh"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 27
+  },
+  {
+    "name": "version-en",
+    "argv": [
+      "--version",
+      "--lang",
+      "en"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 28
+  },
+  {
+    "name": "version-fr",
+    "argv": [
+      "--version",
+      "--lang",
+      "fr"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 28
+  },
+  {
+    "name": "version-fa",
+    "argv": [
+      "--version",
+      "--lang",
+      "fa"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 28
+  },
+  {
+    "name": "version-ru",
+    "argv": [
+      "--version",
+      "--lang",
+      "ru"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 28
+  },
+  {
+    "name": "version-ko",
+    "argv": [
+      "--version",
+      "--lang",
+      "ko"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 28
+  },
+  {
+    "name": "menu-zh-term-dumb-80x24",
+    "argv": [],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 13,
+    "issues": [
+      "missing_trailing_newline"
+    ],
+    "overflow": [],
+    "bytes": 157
+  },
+  {
+    "name": "menu-zh-no-color-80x24",
+    "argv": [],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 2,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 164
+  },
+  {
+    "name": "menu-zh-ascii-80x24",
+    "argv": [],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 20,
+    "line_count": 12,
+    "issues": [
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 396
+  },
+  {
+    "name": "help-xray",
+    "argv": [
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 3,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 2,
+        "width": 126,
+        "cols": 80,
+        "text": "可用参数：api balance block cert config generate guard install logs nginx-files recover relay share tls traffic uninstall user"
+      }
+    ],
+    "bytes": 176
+  },
+  {
+    "name": "help-stats",
+    "argv": [
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 6,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 4,
+        "width": 84,
+        "cols": 80,
+        "text": "默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。"
+      }
+    ],
+    "bytes": 356
+  },
+  {
+    "name": "help-backup",
+    "argv": [
+      "backup",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 3,
+    "issues": [],
+    "overflow": [],
+    "bytes": 91
+  },
+  {
+    "name": "help-xray-cert",
+    "argv": [
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 7,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 5,
+        "width": 111,
+        "cols": 80,
+        "text": "--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。"
+      },
+      {
+        "line": 6,
+        "width": 173,
+        "cols": 80,
+        "text": "DNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。"
+      },
+      {
+        "line": 7,
+        "width": 91,
+        "cols": 80,
+        "text": "敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。"
+      }
+    ],
+    "bytes": 590
+  },
+  {
+    "name": "help-xray-logs-clean",
+    "argv": [
+      "xray",
+      "logs",
+      "clean",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 3,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 2,
+        "width": 108,
+        "cols": 80,
+        "text": "不加 --yes 时只说明清理范围，不会更改任何内容。加上 --yes 后，会清空 Xray 和 Nginx 日志目录下的 *.log 文件。"
+      }
+    ],
+    "bytes": 171
+  },
+  {
+    "name": "help-update",
+    "argv": [
+      "update",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 4,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 2,
+        "width": 94,
+        "cols": 80,
+        "text": "只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。"
+      },
+      {
+        "line": 3,
+        "width": 139,
+        "cols": 80,
+        "text": "configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。"
+      },
+      {
+        "line": 4,
+        "width": 99,
+        "cols": 80,
+        "text": "写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。"
+      }
+    ],
+    "bytes": 285
+  },
+  {
+    "name": "help-rill",
+    "argv": [
+      "rill",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 8,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 5,
+        "width": 153,
+        "cols": 80,
+        "text": "  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes"
+      },
+      {
+        "line": 7,
+        "width": 84,
+        "cols": 80,
+        "text": "只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。"
+      },
+      {
+        "line": 8,
+        "width": 121,
+        "cols": 80,
+        "text": "install 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。"
+      }
+    ],
+    "bytes": 518
+  },
+  {
+    "name": "menu-zh-invalid-input",
+    "argv": [],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 40,
+    "line_count": 26,
+    "issues": [
+      "missing_trailing_newline",
+      "unexpected_control_char"
+    ],
+    "overflow": [],
+    "bytes": 495
+  },
+  {
+    "name": "err-unknown-command",
+    "argv": [
+      "definitely-not-a-command"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 18,
+    "issues": [],
+    "overflow": [],
+    "bytes": 743
+  },
+  {
+    "name": "err-xray-xtls-removed",
+    "argv": [
+      "xray",
+      "install",
+      "--mode",
+      "xtls-removed"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 5,
+    "issues": [
+      "line_width_overflow"
+    ],
+    "overflow": [
+      {
+        "line": 5,
+        "width": 97,
+        "cols": 80,
+        "text": "下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。"
+      }
+    ],
+    "bytes": 171
+  },
+  {
+    "name": "err-show-nonroot",
+    "argv": [
+      "show"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 20
+  },
+  {
+    "name": "err-lang-unknown",
+    "argv": [
+      "--lang",
+      "xx",
+      "help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 21,
+    "issues": [],
+    "overflow": [],
+    "bytes": 1023
+  },
+  {
+    "name": "status-sandbox",
+    "argv": [
+      "status",
+      "--root",
+      "/tmp/idleleo-audit-home"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "ansi_count": 0,
+    "line_count": 1,
+    "issues": [],
+    "overflow": [],
+    "bytes": 22
+  }
+]
