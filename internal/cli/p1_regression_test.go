@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -242,5 +244,71 @@ func TestCertAutoUpdateInstallsThirtyDayScheduleAndCleansLegacyCron(t *testing.T
 	}
 	if !second.Configured || second.Installed || second.Domain != "example.com" || second.RenewBefore != "720h0m0s" {
 		t.Fatalf("second auto-update report=%+v", second)
+	}
+}
+
+func TestStatsEnableDisableAndRepairCLI(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	code, out, errOut := run(t, "--root", root, "stats", "enable", "--sandbox", root, "--validator", "/bin/true", "--service", "/bin/true", "--json")
+	if code != 0 {
+		t.Fatalf("stats enable rc=%d out=%q err=%q", code, out, errOut)
+	}
+	var doc map[string]any
+	cfgPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	body, err := os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(body, &doc); err != nil {
+		t.Fatal(err)
+	}
+	api, _ := doc["api"].(map[string]any)
+	if doc["stats"] == nil || api == nil || api["listen"] != "127.0.0.1:10085" {
+		t.Fatalf("stats enable did not write fragments: %s", body)
+	}
+	// Drop api.listen to simulate a legacy config; repair-listen must fix it.
+	delete(api, "listen")
+	doc["api"] = api
+	raw, _ := json.Marshal(doc)
+	if err := os.WriteFile(cfgPath, raw, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	// Repair uses the metadata baseline; refresh the recorded runtime hash to
+	// represent a legacy config written before the baseline was captured.
+	metaPath := filepath.Join(root, "etc/idleleo/v1/metadata.json")
+	metaBody, _ := os.ReadFile(metaPath)
+	var meta map[string]any
+	_ = json.Unmarshal(metaBody, &meta)
+	sum := sha256.Sum256(raw)
+	meta["runtimeSha256"] = hex.EncodeToString(sum[:])
+	metaOut, _ := json.Marshal(meta)
+	if err := os.WriteFile(metaPath, metaOut, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	code, out, errOut = run(t, "--root", root, "stats", "repair-listen", "--sandbox", root, "--validator", "/bin/true", "--service", "/bin/true", "--json")
+	if code != 0 {
+		t.Fatalf("stats repair-listen rc=%d out=%q err=%q", code, out, errOut)
+	}
+	body, _ = os.ReadFile(cfgPath)
+	doc = map[string]any{}
+	_ = json.Unmarshal(body, &doc)
+	api, _ = doc["api"].(map[string]any)
+	if api["listen"] != "127.0.0.1:10085" {
+		t.Fatalf("repair did not restore api.listen: %s", body)
+	}
+	// Disable removes api/stats/policy.
+	code, out, errOut = run(t, "--root", root, "stats", "disable", "--sandbox", root, "--validator", "/bin/true", "--service", "/bin/true", "--json")
+	if code != 0 {
+		t.Fatalf("stats disable rc=%d out=%q err=%q", code, out, errOut)
+	}
+	body, _ = os.ReadFile(cfgPath)
+	doc = map[string]any{}
+	_ = json.Unmarshal(body, &doc)
+	if _, ok := doc["stats"]; ok {
+		t.Fatalf("stats survived disable: %s", body)
+	}
+	if _, ok := doc["api"]; ok {
+		t.Fatalf("api survived disable: %s", body)
 	}
 }

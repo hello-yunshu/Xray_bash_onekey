@@ -184,3 +184,40 @@ func TestRemoveUserRemovesBoundShortID(t *testing.T) {
 		t.Fatalf("primary shortId changed: %+v", primary)
 	}
 }
+
+func TestStatsEnableRepairDisable(t *testing.T) {
+	doc := map[string]any{"inbounds": []any{}, "outbounds": []any{}}
+	if st := InspectStats(doc); st.Enabled {
+		t.Fatal("fresh config reported stats enabled")
+	}
+	out, changed, err := EnableStats(doc, "127.0.0.1:10085")
+	_ = changed
+	if err != nil || !changed {
+		t.Fatalf("enable: changed=%t err=%v", changed, err)
+	}
+	if st := InspectStats(out); !st.Enabled || !st.HasAPI || st.Listen != "127.0.0.1:10085" || st.NeedsRepair || !st.PolicySystem {
+		t.Fatalf("unexpected stats state: %+v", st)
+	}
+	// Legacy migrated config: stats present, api missing listen.
+	legacy := map[string]any{"stats": map[string]any{}, "api": map[string]any{"tag": "api"}}
+	repaired, changed, err := EnsureStatsListen(legacy, "")
+	if err != nil || !changed {
+		t.Fatalf("repair: changed=%t err=%v", changed, err)
+	}
+	if st := InspectStats(repaired); st.Listen != DefaultStatsListen || st.NeedsRepair {
+		t.Fatalf("repair failed: %+v", st)
+	}
+	off, changed, err := DisableStats(repaired)
+	if err != nil || !changed {
+		t.Fatalf("disable: changed=%t err=%v", changed, err)
+	}
+	if _, ok := off["stats"]; ok {
+		t.Fatal("stats key survived disable")
+	}
+	if _, ok := off["api"]; ok {
+		t.Fatal("api key survived disable")
+	}
+	if _, _, err := EnableStats(doc, "0.0.0.0:10085"); err == nil {
+		t.Fatal("non-loopback stats listen must be rejected")
+	}
+}

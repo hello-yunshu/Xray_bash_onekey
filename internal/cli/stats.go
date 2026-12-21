@@ -27,6 +27,14 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		return rc
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
+	if len(args) > 0 {
+		switch args[0] {
+		case "enable", "disable", "repair-listen":
+			return statsSetCommand(ctx, opts, cfg, args[0], args[1:])
+		case "reset":
+			return statsResetCommand(ctx, opts, cfg, args[1:])
+		}
+	}
 	reset := hasFlag(args, "--reset")
 	yes := hasFlag(args, "--yes")
 	watch := hasFlag(args, "--watch")
