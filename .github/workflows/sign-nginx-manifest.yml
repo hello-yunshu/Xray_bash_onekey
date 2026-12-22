@@ -1,0 +1,123 @@
+name: Sign external Nginx release manifest
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Nginx release tag to sign (for example v2026.10.15.7679)
+        required: true
+        type: string
+      provision_nginx_secret:
+        description: Also copy IDLELEO_RELEASE_ED25519_KEY into Xray_bash_onekey_Nginx secrets
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: sign-nginx-manifest-${{ inputs.tag }}
+  cancel-in-progress: true
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Prepare release signing key (fail closed)
+        env:
+          RELEASE_KEY: ${{ secrets.IDLELEO_RELEASE_ED25519_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RELEASE_KEY}" ]; then
+            echo "IDLELEO_RELEASE_ED25519_KEY is not configured; refusing to sign." >&2
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/idleleo-release-ed25519.pem"
+          if printf '%s' "${RELEASE_KEY}" | grep -q 'PRIVATE KEY'; then
+            printf '%s\n' "${RELEASE_KEY}" >"$key"
+          else
+            printf '%s' "${RELEASE_KEY}" | base64 -d >"$key" 2>/dev/null || {
+              echo "IDLELEO_RELEASE_ED25519_KEY is neither a PEM key nor base64-encoded PEM." >&2
+              exit 1
+            }
+          fi
+          chmod 600 "$key"
+          openssl pkey -in "$key" -noout -text 2>/dev/null | grep -q 'ED25519' || {
+            echo "IDLELEO_RELEASE_ED25519_KEY is not an Ed25519 private key." >&2
+            rm -f "$key"
+            exit 1
+          }
+
+      - name: Download external Nginx release manifest
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          case "$TAG" in
+            v[0-9]*) ;;
+            *) echo "tag must start with v and a digit: $TAG" >&2; exit 1 ;;
+          esac
+          out="$RUNNER_TEMP/nginx-manifest"
+          mkdir -p "$out"
+          base="https://github.com/hello-yunshu/Xray_bash_onekey_Nginx/releases/download/${TAG}"
+          curl -fsSL --retry 3 -o "$out/release-manifest.json" "$base/release-manifest.json"
+          curl -fsSL --retry 3 -o "$out/SHA256SUMS" "$base/SHA256SUMS"
+          jq -e --arg tag "$TAG" '.tag == $tag' "$out/release-manifest.json" >/dev/null
+
+      - name: Sign manifest and regenerate SHA256SUMS
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/nginx-manifest"
+          key="$RUNNER_TEMP/idleleo-release-ed25519.pem"
+          bash scripts/sign_json_ed25519.sh "$out/release-manifest.json" "$key" signature > "$RUNNER_TEMP/release-manifest.signed.json"
+          rm -f "$key"
+          mv "$RUNNER_TEMP/release-manifest.signed.json" "$out/release-manifest.json"
+          bash scripts/preflight_manifest_signature.sh "$out/release-manifest.json" internal/release/signature.go
+          python3 - "$out/release-manifest.json" "$out/SHA256SUMS" <<'PY'
+          import hashlib, sys
+          manifest, sums = sys.argv[1], sys.argv[2]
+          digest = hashlib.sha256(open(manifest, 'rb').read()).hexdigest()
+          lines = open(sums, encoding='utf-8').read().splitlines()
+          replaced = False
+          out = []
+          for line in lines:
+              if line.endswith('release-manifest.json'):
+                  out.append(f"{digest}  release-manifest.json")
+                  replaced = True
+              else:
+                  out.append(line)
+          if not replaced:
+              out.append(f"{digest}  release-manifest.json")
+          open(sums, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          PY
+          (cd "$out" && sha256sum -c SHA256SUMS --ignore-missing)
+
+      - name: Upload signed manifest artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nginx-signed-manifest-${{ inputs.tag }}
+          path: |
+            ${{ runner.temp }}/nginx-manifest/release-manifest.json
+            ${{ runner.temp }}/nginx-manifest/SHA256SUMS
+
+  provision-secret:
+    if: ${{ inputs.provision_nginx_secret }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Copy release signing key into external Nginx repository secret
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
+          RELEASE_KEY: ${{ secrets.IDLELEO_RELEASE_ED25519_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RELEASE_KEY}" ]; then
+            echo "IDLELEO_RELEASE_ED25519_KEY is not configured." >&2
+            exit 1
+          fi
+          printf '%s' "${RELEASE_KEY}" | gh secret set IDLELEO_RELEASE_ED25519_KEY -R hello-yunshu/Xray_bash_onekey_Nginx
+          gh secret list -R hello-yunshu/Xray_bash_onekey_Nginx --json name --jq '.[].name' | grep -qx 'IDLELEO_RELEASE_ED25519_KEY'
