@@ -34,6 +34,7 @@ ROLLBACK = CONFIG.parent / ".idleleo-phase01-rollback"
 CANDIDATE_GLOB = ".idleleo-phase01-candidate-*"
 HOOK_APPLY = Path("/usr/local/bin/idleleo-xray-apply")
 HOOK_FAIL = Path("/usr/local/bin/idleleo-xray-fail")
+FAIL_ONCE = Path("/run/idleleo-fail-once")
 HOOK_KILL = Path("/usr/local/bin/idleleo-xray-kill-once")
 KILL_ARMED = Path("/run/idleleo-kill-armed")
 BASE_PORT = 18443
@@ -142,7 +143,15 @@ def xray_test(path=CONFIG):
 
 def write_hooks():
     HOOK_APPLY.write_text("#!/bin/sh\nset -eu\nsystemctl restart xray\n")
-    HOOK_FAIL.write_text("#!/bin/sh\nset -eu\nexit 1\n")
+    HOOK_FAIL.write_text(
+        "#!/bin/sh\n"
+        "set -eu\n"
+        "if [ ! -f /run/idleleo-fail-once ]; then\n"
+        "    : > /run/idleleo-fail-once\n"
+        "    exit 1\n"
+        "fi\n"
+        "systemctl restart xray\n"
+    )
     HOOK_KILL.write_text(
         "#!/bin/sh\n"
         "set -eu\n"
@@ -167,6 +176,7 @@ def cleanup_install():
     for hook in (HOOK_APPLY, HOOK_FAIL, HOOK_KILL):
         hook.unlink(missing_ok=True)
     KILL_ARMED.unlink(missing_ok=True)
+    FAIL_ONCE.unlink(missing_ok=True)
     sh(["systemctl", "daemon-reload"], timeout=30, ack=False)
 
 
@@ -365,11 +375,12 @@ def phase_validator_failure():
 def phase_service_failure():
     def do():
         before = sha256(CONFIG)
-        pid = service_identity()["pid"]
+        ident = service_identity()
+        FAIL_ONCE.unlink(missing_ok=True)
         p = change_port(BASE_PORT + 2, HOOK_FAIL)
         require(p.returncode == 9, f"service failure rc={p.returncode}: {p.stderr[:300]}")
         require(sha256(CONFIG) == before, "service failure did not roll the config back")
-        require(service_identity()["pid"] == pid, "failed apply unexpectedly changed the unit")
+        require_restarted(ident, service_identity(), "service failure rollback reload")
         xray_test()
         last = journal_last()
         require(last and last["state"] == "ROLLED_BACK", f"journal last={last}")

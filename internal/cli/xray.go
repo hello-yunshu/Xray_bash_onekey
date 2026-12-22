@@ -119,7 +119,7 @@ func xrayGenerate(opts Options, cfg config, args []string) int {
 	if !hasFlag(args, "--force") {
 		for _, path := range outputs {
 			if _, statErr := os.Lstat(path); statErr == nil {
-				return fail(opts, cfg, &change.UsageError{Msg: "refusing to overwrite existing file: " + path + " (use --force)"})
+				return fail(opts, cfg, &change.UsageError{Msg: "refusing to overwrite existing file (use --force)"})
 			} else if !os.IsNotExist(statErr) {
 				return fail(opts, cfg, statErr)
 			}

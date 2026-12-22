@@ -16,7 +16,7 @@ shutil.rmtree(HOME, ignore_errors=True)
 os.makedirs(HOME, exist_ok=True)
 os.makedirs(PTY_DIR, exist_ok=True)
 
-ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+ANSI_RE = re.compile(chr(27) + r"\[[0-9;?]*[A-Za-z]")
 
 def set_winsize(fd, rows, cols):
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))

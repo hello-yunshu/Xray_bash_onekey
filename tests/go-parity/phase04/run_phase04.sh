@@ -28,6 +28,7 @@ openssl genpkey -algorithm Ed25519 -out "$TEST_RELEASE_KEY"
 chmod 0600 "$TEST_RELEASE_KEY"
 openssl pkey -in "$TEST_RELEASE_KEY" -pubout -out "$TEST_RELEASE_PUBKEY"
 export IDLELEO_RELEASE_PUBKEY_FILE="$TEST_RELEASE_PUBKEY"
+export IDLELEO_ALLOW_TEST_PUBKEY=1
 
 pass=0
 fail=0

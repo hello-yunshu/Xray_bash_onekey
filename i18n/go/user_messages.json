@@ -249,7 +249,7 @@
     },
     {
       "path": "internal/acme/acme.go",
-      "literal": "reload command failed: %v: %s",
+      "literal": "reload command failed (%s): %v: %s",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -6505,7 +6505,7 @@
     },
     {
       "path": "internal/release/release.go",
-      "literal": "manifest asset key %q is not a supported platform",
+      "literal": "manifest asset key %q is not a supported platform or recover binary",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -7375,13 +7375,13 @@
     },
     {
       "path": "internal/xraycfg/edit.go",
-      "literal": "xhttp path must not be empty",
+      "literal": "%s path must not be empty",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
       "path": "internal/xraycfg/edit.go",
-      "literal": "xhttp path must not contain whitespace or control characters (byte %d)",
+      "literal": "%s path must not contain whitespace or control characters (byte %d)",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -9189,6 +9189,222 @@
       "literal": "redirect port %d conflicts with the TLS public port",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "reload command rejected: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/acme.go",
+      "literal": "shell interpreter %q is not allowed",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s must be an absolute path",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s must not be writable by group or others",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/acme/dns.go",
+      "literal": "dns hook %s must be owned by root or the manager user",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "invalid acme.sh bootstrap URL %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "acme.sh bootstrap URL must use https (loopback http allowed for tests): %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "acme.sh bootstrap SHA256 mismatch: got %x want %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "create acme.sh bootstrap dir: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "acme.sh bootstrap failed syntax check: %w: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "%w: restart failed: %v (rollback: %v)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "%w: service restart failed: %v (previous version restored)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/edit.go",
+      "literal": "identity updated but metadata mirror could not be loaded: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/edit.go",
+      "literal": "identity updated but metadata mirror path is unavailable: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/edit.go",
+      "literal": "identity updated but metadata mirror could not be encoded: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/edit.go",
+      "literal": "identity updated but metadata mirror write failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/host/http.go",
+      "literal": "refusing to redirect %s to %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/firewall.go",
+      "literal": "%w: persist %s: %v; restore: %v",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/firewall.go",
+      "literal": "persist %s firewall rules: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/nginx/artifact.go",
+      "literal": "Nginx release manifest signature verification failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/nginx/artifact.go",
+      "literal": "Nginx cached manifest signature verification failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/release/release.go",
+      "literal": "manifest recover asset %q has unexpected name %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/release/signature.go",
+      "literal": "unsupported detached signature prefix; want %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/release/signature.go",
+      "literal": "detached signature is %d bytes, want %d",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xrayartifact/artifact.go",
+      "literal": "%w: IDLELEO_XRAY_PIN_SHA256 is malformed",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xrayartifact/artifact.go",
+      "literal": "%w: extracted binary sha256 %s != pinned %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xrayartifact/artifact.go",
+      "literal": "%w: malformed URL %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xrayartifact/artifact.go",
+      "literal": "%w: credentials in URL are refused",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xrayartifact/artifact.go",
+      "literal": "%w: refusing insecure URL scheme %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "%s path contains a character that is unsafe in Nginx configuration: %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "%s path must not contain '.' or '..' segments",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "%s path must be absolute: %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "%s path must not contain whitespace or control characters",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "%s path must be clean (no '.'/'..' or repeated separators): %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "warning: restore only cleans the fixed managed script files; manual/custom files outside the archive are not deleted — review the host manually",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic warning kept verbatim so operators and tests can grep the exact restore-scope limitation; structured --json output and exit code are unchanged."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "share[inbound %d, transport=%s]: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic companion share line matching the existing 'share: %s' allowlist entry; it prints the URI verbatim and is not translated."
     }
   ],
   "dynamicKeyAllowlist": [

@@ -5,7 +5,8 @@ This is the preview-channel sibling of check_release_gate.py. It deliberately
 reuses the same fixture contract (python3 -I <fixture> --go-bin --bash-repo,
 240s per fixture) but has no release authority:
 
-  * the release ledger (feature_contracts.json) must stay 28 x PENDING,
+  * the release ledger (feature_contracts.json) must contain 28 finalized
+    statuses (VERIFIED_GO_PARITY or APPROVED_SAFE_DIVERGENCE) with 20 P0 rows,
   * check_release_gate.py must match RELEASE_GATE_SHA256, provided by the
     workflow environment rather than pinned in a data file; the ledger digest
     is computed at run time and recorded in preview_qualification.json,

@@ -124,7 +124,7 @@ python3 -m unittest discover -s i18n/tests                 # 57 个 i18n Python 
 - **主菜单无溢出**：6 种宽度、6 种语言首启菜单 `line_width_overflow = 0`（`audit-ux-pty-results.json`）。40 列下页脚与分隔符自动收缩，未截断选项键。
 - **非 TTY**：无参数进入非 TTY 时，stdout 输出帮助、stderr 输出 `未检测到 TTY：不进入交互菜单`，rc=2（`cli.go:117-129`）。
 - **`TERM=dumb`**：无颜色 SGR、无清屏序列（`ansi=0`，`pty/menu-zh-term-dumb-80x24.raw.txt`）。
-- **`NO_COLOR=1`**：去除颜色 SGR，保留 `\x1b[2J\x1b[H` 清屏序列（`ansi=2`，仅清屏控制码，`pty/menu-zh-no-color-80x24.raw.txt`）；与 `menu_terminal.go:120-126` 的能力探测一致。
+- **`NO_COLOR=1`**：去除颜色 SGR，保留 `ESC[2J ESC[H` 清屏序列（`ansi=2`，仅清屏控制码，`pty/menu-zh-no-color-80x24.raw.txt`）；与 `menu_terminal.go:120-126` 的能力探测一致。
 - **`IDLELEO_ASCII=1`**：菜单刻意切换为英文 ASCII 文案以避免 CJK/符号被 `?` 替代（设计见 `internal/cli/menu.go:3996-4003`；`ascii()` 替换 `>0x7e` 字符为 `?`，`menu.go:666-675`）。实测 `pty/menu-zh-ascii-80x24.raw.txt` 为英文界面。
 - **帮助/版本无颜色**：非 TTY 与 PTY 帮助输出 `ansi=0`；`--version` 六语言均正常输出。
 

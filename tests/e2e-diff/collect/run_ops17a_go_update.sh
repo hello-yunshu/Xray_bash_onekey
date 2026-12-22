@@ -56,16 +56,16 @@ docker exec "$SERVER" sha256sum /usr/local/bin/idleleo >"$OUT/binary-before.sha2
 docker exec "$SERVER" sh -c 'systemctl list-timers --all --no-pager 2>&1; (crontab -l 2>&1 || true)' \
     >"$OUT/schedule-before.txt" 2>&1
 docker exec -e IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY \
-    -e IDLELEO_RELEASE_PUBKEY_FILE=/tmp/ops17a-go-release/test-release-pub.pem "$SERVER" \
+    -e IDLELEO_RELEASE_PUBKEY_FILE=/tmp/ops17a-go-release/test-release-pub.pem -e IDLELEO_ALLOW_TEST_PUBKEY=1 "$SERVER" \
     idleleo update configure --container --manifest-url http://127.0.0.1:18085/manifest.json \
     --install-path usr/local/bin/idleleo --json >"$OUT/configure.json" 2>"$OUT/configure.err"
 echo "$?" >"$OUT/configure.rc"
-docker exec -e IDLELEO_RELEASE_PUBKEY_FILE=/tmp/ops17a-go-release/test-release-pub.pem "$SERVER" \
+docker exec -e IDLELEO_RELEASE_PUBKEY_FILE=/tmp/ops17a-go-release/test-release-pub.pem -e IDLELEO_ALLOW_TEST_PUBKEY=1 "$SERVER" \
     idleleo update check --json >"$OUT/check.json" 2>"$OUT/check.err"
 echo "$?" >"$OUT/check.rc"
 docker exec "$SERVER" sha256sum /usr/local/bin/idleleo >"$OUT/binary-after-check.sha256" 2>&1
 docker exec -e IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY \
-    -e IDLELEO_RELEASE_PUBKEY_FILE=/tmp/ops17a-go-release/test-release-pub.pem "$SERVER" \
+    -e IDLELEO_RELEASE_PUBKEY_FILE=/tmp/ops17a-go-release/test-release-pub.pem -e IDLELEO_ALLOW_TEST_PUBKEY=1 "$SERVER" \
     idleleo update apply --container --json >"$OUT/apply.json" 2>"$OUT/apply.err"
 echo "$?" >"$OUT/apply.rc"
 docker exec "$SERVER" idleleo --version >"$OUT/version-after.txt" 2>&1
