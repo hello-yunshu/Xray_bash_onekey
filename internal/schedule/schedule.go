@@ -605,8 +605,8 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				parts = append(parts, component+"=failed: "+loadErr.Error())
 				if !errors.Is(loadErr, componentupdate.ErrComponentMismatch) {
 					upgradeFailed("")
-					manual := fmt.Sprintf("idleleo update %s --manifest <signed-manifest-url>", component)
-					if rec, recErr := RecordComponentFailure(root, component, "", loadErr.Error(), at, manual); recErr == nil {
+					manual := fmt.Sprintf("idleleo update %s --manifest %s", component, url)
+					if rec, recErr := RecordComponentFailureWithIdentity(root, component, "", url, "", loadErr.Error(), at, manual); recErr == nil {
 						parts = append(parts, component+"-retry="+rec.RetryHint)
 					} else {
 						parts = append(parts, component+"-failure-record=failed: "+recErr.Error())
@@ -622,6 +622,12 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				continue
 			}
 			anyConfigured = true
+			if rec, skip := ShouldSkipComponentFailure(root, component, manifest.Version, url, manifest.SHA256); skip {
+				parts = append(parts, fmt.Sprintf("%s=skipped: target %s already failed (attempts=%d, manual: %s; %s)",
+					component, manifest.Version, rec.Attempts, rec.ManualRetry, rec.RetryHint))
+				upgradeFailed("")
+				continue
+			}
 			spec := componentupdate.Spec{Root: root, Component: component, ManifestSource: url}
 			if component == componentupdate.KindNginx {
 				// Layer-2 rollback target: API advertised known-good build. Best
@@ -639,7 +645,7 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 					parts = append(parts, component+"=failed: "+applyErr.Error())
 					upgradeFailed("")
 					manual := fmt.Sprintf("idleleo update %s --manifest %s", component, url)
-					if rec, recErr := RecordComponentFailure(root, component, manifest.Version, applyErr.Error(), at, manual); recErr == nil {
+					if rec, recErr := RecordComponentFailureWithIdentity(root, component, manifest.Version, url, manifest.SHA256, applyErr.Error(), at, manual); recErr == nil {
 						parts = append(parts, fmt.Sprintf("%s-retry=%s (attempts=%d, manual: %s)", component, rec.RetryHint, rec.Attempts, manual))
 					} else {
 						parts = append(parts, component+"-failure-record=failed: "+recErr.Error())

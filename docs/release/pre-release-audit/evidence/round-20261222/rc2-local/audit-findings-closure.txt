@@ -1,0 +1,31 @@
+2026-12-22 audit findings closure evidence (code commit e8e7755eb)
+
+Environment: OrbStack Ubuntu 24.04 arm64 VM (go1.27.4 linux/arm64), sandbox roots only; no production systemd/Nginx service was restarted.
+
+$ go test ./internal/componentupdate ./internal/schedule ./internal/deploy -count=1
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.065s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.017s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	12.622s
+
+$ go test ./internal/cli -run 'TestShareInfoFromConfigUsesRealityInstallHost|TestFallbackShareHostRealityDoesNotUseSNI|TestXrayShareWriteInfoPersistsSensitiveFiles|TestManualComponentUpdateClearsPersistedFailure' -count=1 -v
+=== RUN   TestManualComponentUpdateClearsPersistedFailure
+--- PASS: TestManualComponentUpdateClearsPersistedFailure (0.01s)
+=== RUN   TestXrayShareWriteInfoPersistsSensitiveFiles
+--- PASS: TestXrayShareWriteInfoPersistsSensitiveFiles (0.00s)
+=== RUN   TestShareInfoFromConfigUsesRealityInstallHost
+--- PASS: TestShareInfoFromConfigUsesRealityInstallHost (0.00s)
+=== RUN   TestFallbackShareHostRealityDoesNotUseSNI
+--- PASS: TestFallbackShareHostRealityDoesNotUseSNI (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.020s
+
+$ python3 i18n/tools/check_go_user_messages.py
+Go user-message source scan passed (167 product Go sources)
+
+Assertions verified:
+- G08: Reality install metadata uses detected local IP, never camouflage SNI; share info/Clash persist the real host; missing host requires explicit --host.
+- N02: layer-1 restart failure falls through to layer 2/3; layer-3 report has health=false/restarted=false; original backup remains after layer 1 and layer 3.
+- W03: identical failed component/version/manifest target is not downloaded again and attempts stay unchanged; manual update success clears the record; retry command carries the real manifest URL.
+- Custom tested_version manifest sources resolve assets relative to their own directory.
+
+Known scope: N02 restart failure uses injected restart seam in sandbox tests; no real systemd production restart failure was injected.

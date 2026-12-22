@@ -1028,6 +1028,94 @@ func TestInstallMetadataSnapshot(t *testing.T) {
 	}
 }
 
+func TestPublicShareHostMirrorsBashSelection(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		spec        InstallSpec
+		serverNames []string
+		target      string
+		want        string
+	}{
+		{
+			name:        "reality-uses-local-ip-not-sni",
+			spec:        InstallSpec{Mode: xraycfg.ModeReality, LocalIP: "203.0.113.5"},
+			serverNames: []string{"www.example.org"}, target: "www.example.org:443",
+			want: "203.0.113.5",
+		},
+		{
+			name:        "reality-never-uses-camouflage-host",
+			spec:        InstallSpec{Mode: xraycfg.ModeReality},
+			serverNames: []string{"www.example.org"}, target: "www.example.org:443",
+			want: "",
+		},
+		{
+			name:        "reality-nginx-uses-local-ip",
+			spec:        InstallSpec{Mode: xraycfg.ModeRealityNginx, LocalIP: "203.0.113.6"},
+			serverNames: []string{"www.example.org"}, target: "www.example.org:443",
+			want: "203.0.113.6",
+		},
+		{
+			name:        "explicit-domain-wins",
+			spec:        InstallSpec{Mode: xraycfg.ModeReality, Domain: "node.example.com", LocalIP: "203.0.113.5"},
+			serverNames: []string{"www.example.org"}, target: "www.example.org:443",
+			want: "node.example.com",
+		},
+		{
+			name: "none-concrete-listen-wins",
+			spec: InstallSpec{Mode: xraycfg.ModeNone, Listen: "198.51.100.8", LocalIP: "203.0.113.5"},
+			want: "198.51.100.8",
+		},
+		{
+			name: "none-wildcard-uses-local-ip",
+			spec: InstallSpec{Mode: xraycfg.ModeNone, Listen: "0.0.0.0", LocalIP: "203.0.113.5"},
+			want: "203.0.113.5",
+		},
+		{
+			name:        "tls-falls-back-to-server-name",
+			spec:        InstallSpec{Mode: xraycfg.ModeTLS},
+			serverNames: []string{"www.example.org"}, target: "www.example.org:443",
+			want: "www.example.org",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := publicShareHost(tc.spec, tc.serverNames, tc.target); got != tc.want {
+				t.Fatalf("publicShareHost() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestInstallMetadataSnapshotUsesDetectedLocalIPForReality(t *testing.T) {
+	root := sandbox(t)
+	oldVersion := engineVersion
+	engineVersion = func(context.Context, string) string { return "26.10.31" }
+	t.Cleanup(func() { engineVersion = oldVersion })
+	oldLocal := localAddress
+	localAddress = func(context.Context) (string, error) { return "203.0.113.7", nil }
+	t.Cleanup(func() { localAddress = oldLocal })
+
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: xraycfg.ModeReality,
+		Target: "www.example.org:443", ServerNames: []string{"www.example.org"},
+		Port: 8443, NoService: true,
+	}); err != nil {
+		t.Fatalf("install: %v", err)
+	}
+	meta, _, err := store.LoadMetadata(host.Paths{Root: root})
+	if err != nil {
+		t.Fatalf("metadata: %v", err)
+	}
+	if meta.Install == nil {
+		t.Fatal("missing install snapshot")
+	}
+	if meta.Install.Host != "203.0.113.7" {
+		t.Fatalf("Reality share host = %q, want detected local IP 203.0.113.7 (not serverName)", meta.Install.Host)
+	}
+	if strings.Contains(meta.Install.Host, "example.org") {
+		t.Fatalf("Reality metadata recorded camouflage serverName as dial host: %+v", meta.Install)
+	}
+}
+
 func TestRealityBalanceMetadataIsReality(t *testing.T) {
 	for _, mode := range []string{"reality", "reality-nginx", "reality-balance", "tls", "none"} {
 		want := map[string]string{

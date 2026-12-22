@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -55,6 +56,14 @@ type Report struct {
 
 var versionToken = regexp.MustCompile(`[vV]?[0-9]+(?:\.[0-9]+)+`)
 var nginxVersion = regexp.MustCompile(`nginx version:\s*nginx/([0-9]+(?:\.[0-9]+)*)`)
+
+// Service seams keep production root/systemd behavior unchanged while allowing
+// rollback tests to drive restart and fail-closed stop decisions.
+var (
+	serviceRestartEnabled = func(root string) bool { return root == "/" && systemdAvailable() }
+	restartService        = restart
+	stopService           = restartStop
+)
 
 // Apply runs manifest validation, download, backup, activation, health and
 // rollback as one transaction. A downgrade or digest failure touches nothing.
@@ -188,8 +197,8 @@ func apply(ctx context.Context, spec Spec, held *host.UpdateLock, requireHeld bo
 
 	if spec.NoRestart {
 		report.Warnings = append(report.Warnings, "restart disabled by --no-restart")
-	} else if paths.Root == "/" && systemdAvailable() {
-		if err := restart(ctx, spec.Component); err != nil {
+	} else if serviceRestartEnabled(paths.Root) {
+		if err := restartService(ctx, spec.Component); err != nil {
 			// A failed service restart must not leave the new binary on disk
 			// while the old process keeps running: run the same layered recovery
 			// used for a failed health check before reporting failure.
@@ -431,15 +440,65 @@ func restore(root, component, backup string) error {
 		return copyFile(backup, bin, 0o755)
 	case KindNginx:
 		target := nginxDir(root)
-		if err := os.RemoveAll(target); err != nil {
+		if backup == "" {
+			return os.RemoveAll(target)
+		}
+		// Restore from a copy so the pre-update backup survives layer-1
+		// activation/restart failures and remains available to layer 2/3.
+		stage := target + ".restore"
+		_ = os.RemoveAll(stage)
+		if err := copyDir(backup, stage); err != nil {
+			_ = os.RemoveAll(stage)
 			return err
 		}
-		if backup == "" {
-			return nil
+		if err := os.RemoveAll(target); err != nil {
+			_ = os.RemoveAll(stage)
+			return err
 		}
-		return os.Rename(backup, target)
+		if err := os.Rename(stage, target); err != nil {
+			_ = os.RemoveAll(stage)
+			return err
+		}
+		return nil
 	}
 	return errors.New("unknown component")
+}
+
+func copyDir(src, dst string) error {
+	return filepath.Walk(src, func(p string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, err := filepath.Rel(src, p)
+		if err != nil {
+			return err
+		}
+		target := filepath.Join(dst, rel)
+		if info.Mode()&os.ModeSymlink != 0 {
+			link, err := os.Readlink(p)
+			if err != nil {
+				return err
+			}
+			return os.Symlink(link, target)
+		}
+		if info.IsDir() {
+			if err := os.MkdirAll(target, info.Mode().Perm()); err != nil {
+				return err
+			}
+			return os.Chmod(target, info.Mode().Perm())
+		}
+		if !info.Mode().IsRegular() {
+			return fmt.Errorf("unsupported nginx backup entry %s (%s)", p, info.Mode())
+		}
+		data, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(target, data, info.Mode().Perm()); err != nil {
+			return err
+		}
+		return os.Chmod(target, info.Mode().Perm())
+	})
 }
 
 func copyFile(src, dst string, mode os.FileMode) error {
@@ -485,7 +544,16 @@ func executable(path string) bool {
 // scheduler cannot mistake recovery for a successful upgrade.
 func rollbackFailedUpdate(ctx context.Context, paths host.Paths, spec Spec, report Report, backup, previous, candidate string, nginxConfig []byte, nginxConfigMode os.FileMode, cause error) (Report, error) {
 	report.RolledBack = true
-	// Layer 1: local backup.
+	// The attempted update failed its health check, so the top-level report
+	// must stay health=false/restarted=false after any rollback. Layer 2 keeps
+	// its historical health=true marker for a tested_version recovery; layer 1
+	// reports recovery only through rollbackLayer/restoredVersion.
+	report.Health = false
+	report.Restarted = false
+
+	// Layer 1: local backup. Restore, verify, health-check and (on a real
+	// systemd host) restart all belong to layer 1; a restart failure must fall
+	// through instead of reporting a successful layer-1 recovery.
 	layer1Err := restore(paths.Root, spec.Component, backup)
 	if layer1Err == nil {
 		layer1Err = verifyVersion(ctx, paths.Root, spec.Component, previous)
@@ -493,14 +561,14 @@ func rollbackFailedUpdate(ctx context.Context, paths host.Paths, spec Spec, repo
 	if layer1Err == nil {
 		layer1Err = healthCheck(ctx, paths.Root, spec.Component)
 	}
+	if layer1Err == nil && !spec.NoRestart && serviceRestartEnabled(paths.Root) {
+		if err := restartService(ctx, spec.Component); err != nil {
+			layer1Err = fmt.Errorf("service restart failed: %w", err)
+		}
+	}
 	if layer1Err == nil {
 		report.RollbackLayer = 1
 		report.RestoredVersion = previous
-		if paths.Root == "/" && systemdAvailable() && !spec.NoRestart {
-			if err := restart(ctx, spec.Component); err != nil {
-				report.Diagnostics = append(report.Diagnostics, "layer1 restart failed: "+err.Error())
-			}
-		}
 		return report, fmt.Errorf("%w: %v (layer 1 restored %s)", ErrHealth, cause, previous)
 	}
 	report.Diagnostics = append(report.Diagnostics, fmt.Sprintf("layer1 backup restore failed: %v", layer1Err))
@@ -521,15 +589,20 @@ func rollbackFailedUpdate(ctx context.Context, paths host.Paths, spec Spec, repo
 			layer2Err = err
 		} else if err := healthCheck(ctx, paths.Root, KindNginx); err != nil {
 			layer2Err = err
-		} else if paths.Root == "/" && systemdAvailable() && !spec.NoRestart {
-			if err := restart(ctx, KindNginx); err != nil {
+		}
+		layer2Restarted := false
+		if layer2Err == nil && !spec.NoRestart && serviceRestartEnabled(paths.Root) {
+			if err := restartService(ctx, KindNginx); err != nil {
 				layer2Err = err
+			} else {
+				layer2Restarted = true
 			}
 		}
 		if layer2Err == nil {
 			report.RollbackLayer = 2
 			report.RestoredVersion = normalizeVersion(tested)
 			report.Health = true
+			report.Restarted = layer2Restarted
 			return report, fmt.Errorf("%w: %v (layer 2 restored tested_version %s after layer 1 failed: %v)", ErrHealth, cause, tested, layer1Err)
 		}
 		report.Diagnostics = append(report.Diagnostics, fmt.Sprintf("layer2 tested_version %s failed: %v", tested, layer2Err))
@@ -540,8 +613,8 @@ func rollbackFailedUpdate(ctx context.Context, paths host.Paths, spec Spec, repo
 
 	// Layer 3: fail closed. Stop the broken service and report diagnostics;
 	// never delete the remaining backup.
-	if paths.Root == "/" && systemdAvailable() {
-		if err := restartStop(ctx, spec.Component); err != nil {
+	if serviceRestartEnabled(paths.Root) {
+		if err := stopService(ctx, spec.Component); err != nil {
 			report.Diagnostics = append(report.Diagnostics, "layer3 stop failed: "+err.Error())
 		} else {
 			report.Diagnostics = append(report.Diagnostics, "layer3 stopped "+spec.Component)
@@ -598,13 +671,21 @@ func loadTestedNginxManifest(ctx context.Context, spec Spec, version string) (Ma
 	if err != nil {
 		return Manifest{}, err
 	}
-	baseDir := strings.TrimSuffix(strings.TrimRight(source, "/"), "/release-manifest.json")
+	base := *u
+	base.RawQuery = ""
+	base.Fragment = ""
+	dir := path.Dir(strings.TrimSuffix(base.Path, "/"))
+	if dir == "." {
+		dir = ""
+	}
+	base.Path = strings.TrimRight(dir, "/") + "/"
+	assetURL := base.ResolveReference(&url.URL{Path: asset.Filename}).String()
 	return Manifest{
 		SchemaVersion: 1,
 		Component:     KindNginx,
 		Version:       normalizeVersion(m.Versions.NginxBuild),
 		SHA256:        strings.ToLower(asset.SHA256),
 		SizeBytes:     asset.SizeBytes,
-		URL:           baseDir + "/" + asset.Filename,
+		URL:           assetURL,
 	}, nil
 }

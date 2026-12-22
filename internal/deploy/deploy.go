@@ -158,6 +158,10 @@ var (
 	installManagedNginx  = nginx.Install
 	finalizeManagedNginx = nginx.Finalize
 	preflightManagedStop = nginx.PreflightStop
+	// localAddress is the same non-loopback IPv4 probe used by the managed
+	// Nginx 403 guard. Reality/no-TLS share metadata also needs it even when
+	// no managed front is installed.
+	localAddress = nginx.LocalAddress
 )
 
 func Install(ctx context.Context, spec InstallSpec) (Report, error) {
@@ -365,6 +369,23 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		rep.NginxDir = nginxDir
 		managedNginx = !spec.ExternalNginxManaged
 	}
+	localIP := strings.TrimSpace(spec.LocalIP)
+	needsShareLocalIP := strings.EqualFold(spec.Mode, xraycfg.ModeNone) ||
+		strings.EqualFold(spec.Mode, xraycfg.ModeReality) ||
+		strings.EqualFold(spec.Mode, xraycfg.ModeRealityNginx) ||
+		strings.EqualFold(spec.Mode, xraycfg.ModeRealityBalance)
+	if localIP == "" && (managedNginx || needsShareLocalIP) {
+		if detected, ipErr := localAddress(ctx); ipErr != nil {
+			if managedNginx {
+				rep.Warnings = append(rep.Warnings, "managed nginx: local IP detection failed, local-IP 403 guard skipped: "+ipErr.Error())
+			} else if needsShareLocalIP {
+				rep.Warnings = append(rep.Warnings, "share host: local IP detection failed; pass --host to render public links: "+ipErr.Error())
+			}
+		} else {
+			localIP = detected
+			spec.LocalIP = detected
+		}
+	}
 	// Install the managed front before the Xray transaction. This ordering keeps
 	// the Xray runtime files untouched until Nginx is in place, but the managed
 	// Nginx tree, unit and service are real host mutations: a later failure does
@@ -380,14 +401,6 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			})
 			if resolveErr != nil {
 				return Report{}, resolveErr
-			}
-		}
-		localIP := spec.LocalIP
-		if localIP == "" {
-			if detected, ipErr := nginx.LocalAddress(ctx); ipErr != nil {
-				rep.Warnings = append(rep.Warnings, "managed nginx: local IP detection failed, local-IP 403 guard skipped: "+ipErr.Error())
-			} else {
-				localIP = detected
 			}
 		}
 		// The same-build repair path can rewrite the main config and unit before
@@ -1922,19 +1935,24 @@ func tlsLabel(mode string) string {
 }
 
 // publicShareHost mirrors Bash install_config.json host selection: an explicit
-// --domain wins; None mode may use a concrete listen address/local IP; 否则
-// serverName/target are the only public-looking identifiers left.
+// --domain wins; no-TLS installs use a concrete listen address or the local IP;
+// Reality always dials the server's real local IP (Bash install_config_reality
+// writes host=local_ip), never the camouflage serverName/target.
 func publicShareHost(spec InstallSpec, serverNames []string, target string) string {
 	if d := strings.TrimSpace(spec.Domain); d != "" {
 		return d
 	}
-	if strings.EqualFold(spec.Mode, xraycfg.ModeNone) {
+	mode := strings.ToLower(strings.TrimSpace(spec.Mode))
+	if mode == xraycfg.ModeNone {
 		if l := strings.TrimSpace(spec.Listen); l != "" && l != "0.0.0.0" && l != "::" && l != "[::]" {
 			return l
 		}
 		if li := strings.TrimSpace(spec.LocalIP); li != "" {
 			return li
 		}
+	}
+	if mode == xraycfg.ModeReality || mode == xraycfg.ModeRealityNginx || mode == xraycfg.ModeRealityBalance {
+		return strings.TrimSpace(spec.LocalIP)
 	}
 	for _, sn := range serverNames {
 		if sn = strings.TrimSpace(sn); sn != "" {
