@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "configSha256": "6fe86948c0ee046e742f717188f835814e200563968c4a7dbe6355fdaeb9abb6",
+        "pid": 222
+      },
+      "name": "install writes real metadata and a running unit",
+      "status": "PASS"
+    },
+    {
+      "detail": "rc=2, config and PID unchanged",
+      "name": "gate refuses real-root write without --container",
+      "status": "PASS"
+    },
+    {
+      "detail": "rc=2, config and PID unchanged",
+      "name": "gate refuses real-root write without the env acknowledgement",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "pid": 310,
+        "port": 18444,
+        "sha": "aff43b36ee617aaabbdfab6c981c868d6de5f3feb9e7ef3bcd4794a6d307db3d"
+      },
+      "name": "port change commits, refreshes metadata and restarts the service",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "email": "realroot@example.com",
+        "uuid": "a3fd6f0c-b2d8-5742-81b8-78ce0b01de99"
+      },
+      "name": "user add commits, updates metadata and restarts the service",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "email": "realroot@example.com"
+      },
+      "name": "user remove commits, updates metadata and restarts the service",
+      "status": "PASS"
+    },
+    {
+      "detail": "rc=2, sandbox-only, no writes, recover converged",
+      "name": "--fault is refused on the real root without any write",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "journal": "REJECTED",
+        "recover": "none"
+      },
+      "name": "xray -test failure leaves the old config and converges",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "journal": "ROLLED_BACK",
+        "recover": "none"
+      },
+      "name": "service restart failure rolls back and converges",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "killedPid": 510,
+        "recover": "rolled-back"
+      },
+      "name": "SIGKILL mid-transaction rolls back through change recover",
+      "status": "PASS"
+    }
+  ],
+  "installReport": {
+    "binaryPath": "/usr/local/bin/xray",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "configSha256": "6fe86948c0ee046e742f717188f835814e200563968c4a7dbe6355fdaeb9abb6",
+    "freedomAllowRule": "added",
+    "idc": "d3b21eb4eb02ba74",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
+    "mode": "reality",
+    "nginxManaged": false,
+    "nginxVerified": false,
+    "ownedResources": [
+      "usr/local/bin/xray",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/systemd/system/xray.service"
+    ],
+    "preservedConfig": false,
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "shortId": "fd1840a1396287ef",
+    "spiderX": "/docs/cglymool/index.html",
+    "tls": "Reality",
+    "transport": "raw",
+    "unitPath": "/etc/systemd/system/xray.service",
+    "uuid": "1808ccdb-1168-5659-aa15-3ad2f0159aaa",
+    "validatorExit": 0,
+    "warnings": [
+      "share links require --host <address clients dial>; Reality serverNames/Domain is the SNI/camouflage identity, not necessarily the address clients connect to"
+    ]
+  },
+  "ok": true,
+  "schemaVersion": 1
+}

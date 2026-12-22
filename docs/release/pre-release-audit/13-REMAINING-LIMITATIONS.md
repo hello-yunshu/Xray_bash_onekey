@@ -1,5 +1,7 @@
 # 13 — 剩余限制与未验证项（Remaining Limitations）
 
+> **2026-12-22 本机公网/OrbStack 补验证更新（优先于下文）**：已新增 `19-LOCAL-VERIFICATION-20261222.md` 与 `evidence/round-20261222/rc2-local/`：独立 Ubuntu 24.04 arm64 systemd VM 以真实 root 跑完 F01–F28 release gate（2538 PASS / 0 FAIL，rc=0），OrbStack 特权 systemd 容器 realroot 验收 10/10 PASS；T05/T06 通过 Cloudflare DoH 获取真实公网记录完成实测（本机 53 被代理为 fake-ip，且有 NAT 无公网 80/443 入站）；I09 中转卸载残留定向实测无残留并更新为 FULL_EQUIVALENT；R07 随 rc.2 发布更新为 FULL_EQUIVALENT；G08 多入站分享实测并修复 xHTTP 附加警告透传，但 Go 仍缺 Bash 式 info/Clash 文件落盘，保持 PARTIAL。仍保留：T03 真实公网 ACME、SEC-01 外部 Nginx 清单签名、N02/L04 tested_version 与 W03/L03 失败记录重试层（实现缺口）、物理 arm64/真实 VPS/多发行版；stable 仍 NO-GO。
+
 > **2026-12-22 rc.2 修复轮更新（优先于下文）**：`17-RC2-FIX-ROUND-20261222.md` 记录已关闭缺陷与 vm 真实 `xray 26.11.9` / 项目自带 `nginx 1.30.6`（安装器同源制品，`v2026.10.15.7679`）证据（Reality/ws/TLS 配置 `xray -test` 均通过；TLS+WS Nginx 站点配置用项目 Nginx 1.30.6 `nginx -t` 成功 rc=0，见 `real-nginx-project-1.30.6-evidence.txt`；此前 nginx 1.18 的 `quic` 报错系取证误用发行版旧 Nginx，已更正）。仍未验证/环境限制：真实公网 ACME、真实 VPS、物理 arm64、真实 systemd root 宿主门禁、生产私钥签名 Release（等待 rc.2 CI）、Nginx 制品仓库清单签名（SEC-01 强制验签要求外部仓库补签）；Rill/acme.sh 脚本对 `bash` 的依赖为文档化外部依赖。
 
 
@@ -28,7 +30,7 @@
 | N12/N13/C08/M11 nginx-files | `round-20261221-nginx-files.txt` | 虚拟容器真实 Nginx 1.30.6，真实 `nginx -t` 通过 | `remove` 需完整片段文件名（含 `.serverNames` 后缀），否则 fail-closed rc1；M11 未新增三级菜单，使用 CLI 子命令等价（导航差异）。 |
 | S13/S14 流量拦截/国家预设 | `round-20261221-s13-s14-block.txt` | 虚拟容器真实 Loyalsoldier GeoData（geoip sha256 `ccffaf79…`、geosite sha256 `31d02d84…`）+ 真实 Xray 26.11.9；PASS=36 FAIL=0 | **上游数据同源限制**：当前真实 `geosite.dat` 只有 `cn`/`category-ads-all` 等标签，`geosite:ru/ir/kp/gb/au/tr` 不存在，真实 `xray -test` rc23；Go 与 Bash `traffic_blocker.sh` 同样生成 `geosite:<cc>`，因此仅 `cn` 预设可 apply，其余 6 预设与任意两字母（如 `zz`）fail-closed 且配置 hash 不变。`geoip` 预设可用；非 cn 拦截需自定义规则或上游数据更新。 |
 | G14 Rill 两阶段卸载/RillML | `round-20261221-remaining-runtime.txt` | 虚拟容器真实 Rill 1.10.0 canonical bundle（sha256 `acc3c7a5…`、commit `9dc3dabb7588`） | 原生 `rill rillml uninstall` 在此 bundle 返回 rc2 unsupported（如实记录，由 Go 两阶段 intent+purge 覆盖）；未在物理机/跨发行版测试；真实 Bash 存量 Rill 主机迁移见 §3。 |
-| G08 终端二维码/share | `round-20261221-remaining-runtime.txt` | 真实 qrencode 4.1.1，6511 bytes QR；share URI 校验 | xHTTP 的 Clash 渲染因 Clash 内核能力限制输出 `clash-xhttp-unsupported` warning（按设计不伪造渲染）。 |
+| G08 终端二维码/share | `round-20261221-remaining-runtime.txt`；**2026-12-22 补测** `evidence/round-20261222/rc2-local/vm-g08-share-multi.txt` | 真实 qrencode 4.1.1；VM 多入站（Reality raw+ws+xhttp+grpc）share/Clash/QR 输出验证 | xHTTP 的 Clash 渲染按设计不伪造渲染，输出 `clash-xhttp-unsupported` warning；rc.2 多入站附加项漏透传该 warning，已在 main 修复并回归；Go 仍未实现 Bash 式 `/etc/idleleo/info/` 链接/Clash 文件落盘，G08 保持 PARTIAL。 |
 | P04 `--add-transport` | `round-20261221-p04.txt` | PR #232 分支生成/share/apply/回滚单测（`t.TempDir` 隔离根、xray -test 桩） | 使用本地 xray -test 桩模拟失败；未跑真实公网数据面握手。真实 xray -test 在 S13/N06 等虚拟容器路径已覆盖。 |
 
 ## 3. 环境条件与设计边界（非功能缺口）
@@ -36,7 +38,7 @@
 | 项目 | 当前状态/依据 | 限制 / 说明 |
 |---|---|---|
 | R12 真实 Bash 存量→Go 迁移 | 合成夹具 `tests/fixtures/legacy/reality-direct` 注入 idc/reality_clients/sni_guard；容器审计 `metadata/identity` 落盘与 legacy bridge 映射通过 | 无真实旧版 Bash 安装态（含 acme.sh/Rill/cron）主机；真实存量环境属环境条件。限制已如实标注，不伪造真实迁移端到端。字段落盘（idc/reality_clients/sni_guard、无 secret）由单测+容器验证覆盖。 |
-| T05/T06 真实公网 DNS/外部 IP | `round-20261221-netcfg-t05-t06.txt` 本地单测 PASS（Validate 13 组、Classify、LocalPublicIPs 类型、netcfg apply/rollback） | 未调用真实公网 DNS 解析或外部公网 IP 探测服务（隐私/环境豁免）；不宣称真实公网解析通过。 |
+| T05/T06 真实公网 DNS/外部 IP | `round-20261221-netcfg-t05-t06.txt` 本地单测 PASS；**2026-12-22 补测** `evidence/round-20261222/rc2-local/vm-netcfg-real-doh.txt` | 经 Cloudflare DoH 取得真实公网 A/AAAA（example.com、ipv4only.arpa）并实测 CLI dual/ipv4/不匹配/NXDOMAIN/auto 行为；本机 UDP/TCP 53 被代理为 fake-ip 且处于 NAT 后（无公网 80/443 入站），auto 模式本机接口地址与外网 echo IP 不一致属环境事实；不宣称公网 53 直连或公网入站验证。 |
 | S04 Fail2ban 依赖安装 | CI network run 50645574799 真实 jail/封禁/解封/trust/卸载通过；Go 配置/启动/回滚逻辑完整 | Go 不执行 `apt` 安装依赖，缺包时输出明确系统安装提示（安全边界），不算未修复；新机需先自行安装 fail2ban。 |
 | 真实公网数据面/双机/物理 arm64 | 本地/虚拟容器 + CI QEMU TCG（arm64 整机模拟）验证配置与部分服务；公网握手/VLESS/Reality 真实客户端/CDN/netem 弱网未测 | 无公网节点/物理 arm64/双公网主机；属用户豁免的真实公网类范围，不阻塞 RC，不影响本地/托管配置等价性结论。 |
 | 生产签名私钥长期托管 | 用户确认不再作为阻塞；`internal/release/signature.go` 内嵌公钥；RC run `50865502795` 已实测 secret 与内嵌公钥匹配并签发有效 manifest 签名 | 长期托管方式由用户后续决定；若后续轮换 secret 与内嵌公钥不匹配，RC 流水线仍 fail-closed，不伪造通过。 |
