@@ -544,9 +544,10 @@ func executable(path string) bool {
 // scheduler cannot mistake recovery for a successful upgrade.
 func rollbackFailedUpdate(ctx context.Context, paths host.Paths, spec Spec, report Report, backup, previous, candidate string, nginxConfig []byte, nginxConfigMode os.FileMode, cause error) (Report, error) {
 	report.RolledBack = true
-	// Recovery starts from an unverified active service. Only a layer that
-	// restores a version, passes its health check and finishes its required
-	// restart may report health=true.
+	// The attempted update failed its health check, so the top-level report
+	// must stay health=false/restarted=false after any rollback. Layer 2 keeps
+	// its historical health=true marker for a tested_version recovery; layer 1
+	// reports recovery only through rollbackLayer/restoredVersion.
 	report.Health = false
 	report.Restarted = false
 
@@ -560,19 +561,14 @@ func rollbackFailedUpdate(ctx context.Context, paths host.Paths, spec Spec, repo
 	if layer1Err == nil {
 		layer1Err = healthCheck(ctx, paths.Root, spec.Component)
 	}
-	layer1Restarted := false
 	if layer1Err == nil && !spec.NoRestart && serviceRestartEnabled(paths.Root) {
 		if err := restartService(ctx, spec.Component); err != nil {
 			layer1Err = fmt.Errorf("service restart failed: %w", err)
-		} else {
-			layer1Restarted = true
 		}
 	}
 	if layer1Err == nil {
 		report.RollbackLayer = 1
 		report.RestoredVersion = previous
-		report.Health = true
-		report.Restarted = layer1Restarted
 		return report, fmt.Errorf("%w: %v (layer 1 restored %s)", ErrHealth, cause, previous)
 	}
 	report.Diagnostics = append(report.Diagnostics, fmt.Sprintf("layer1 backup restore failed: %v", layer1Err))
