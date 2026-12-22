@@ -14,3 +14,19 @@ Live release update:
 - Local preflight on downloaded release asset: `preflight: manifest carries a valid ed25519 signature`.
 - Remote asset after upload matches signed artifact byte-for-byte (MANIFEST_MATCHES).
 - Go verification with embedded public anchor (internal/nginx.FetchManifest against GitHub release URL): `ok tag=v2026.10.15.7679 build=2026.10.15.7679 assets=2`.
+
+
+--- 2026-12-22T18:42Z SEC-01 automatic build/signing closure ---
+
+Workflow fixes:
+- Xray_bash_onekey_Nginx PR #4 merged (a2b72f8): zlib 1.3.2 download switched from https://zlib.net (404) to GitHub Release asset.
+- Run 51033863195: check-versions + arm/x86 builds SUCCESS, upload-release-assets FAILED because the job had no actions/checkout and could not find .github/scripts/sign_json_ed25519.sh.
+- Xray_bash_onekey_Nginx PR #5 merged (f9d6dcd): added pinned actions/checkout before signing in upload-release-assets; extended .github/test/test_release_manifest_signing.sh to require checkout before signing (PASS with OpenSSL 3).
+
+Automatic release verification:
+- Main branch push run 51035394431 (head f9d6dcd): check-versions, arm build, x86 build, upload-release-assets, cleanup-old-releases, update-previous-versions ALL SUCCESS.
+- Published release v2026.12.22.7918 (draft=false, prerelease=false): nginx 1.31.10, nginx_build 2026.12.22.7918, openssl 3.6.5, jemalloc 5.4.0, pcre2 10.50, zlib 1.3.2.
+- Assets: xray-nginx-custom-arm.tar.gz (9751026 bytes), xray-nginx-custom-x86.tar.gz (9400577 bytes), release-manifest.json, SHA256SUMS, build metadata/reports.
+- Downloaded release-manifest.json + SHA256SUMS + both tarballs from GitHub release; canonical message `printf '%s' "$(jq -cS 'del(.signature)' release-manifest.json)"`; OpenSSL 3 pkeyutl verify with Nginx repo release-ed25519.pub.pem: `Signature Verified Successfully`.
+- `shasum -a 256 -c SHA256SUMS`: xray-nginx-custom-arm.tar.gz OK, xray-nginx-custom-x86.tar.gz OK, release-manifest.json OK.
+- Repository main advanced to 474980b (`Update previous_versions.json with released versions`).
