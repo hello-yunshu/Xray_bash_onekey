@@ -3271,18 +3271,6 @@
     },
     {
       "path": "internal/componentupdate/update.go",
-      "literal": "%w: %v",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/componentupdate/update.go",
-      "literal": "%w: %v (rollback: %v)",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/componentupdate/update.go",
       "literal": "%w: cannot parse installed nginx version",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
@@ -9251,18 +9239,6 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
-      "path": "internal/componentupdate/update.go",
-      "literal": "%w: restart failed: %v (rollback: %v)",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/componentupdate/update.go",
-      "literal": "%w: service restart failed: %v (previous version restored)",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
       "path": "internal/deploy/edit.go",
       "literal": "identity updated but metadata mirror could not be loaded: %w",
       "kind": "internal-error",
@@ -9405,6 +9381,180 @@
       "literal": "share[inbound %d, transport=%s]: %s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic companion share line matching the existing 'share: %s' allowlist entry; it prints the URI verbatim and is not translated."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "component-failures: unreadable: %s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "component-failure: component=%s version=%s at=%s attempts=%d error=%s hint=%s manual=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "mode=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "transport=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "uuid=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "email=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "host=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "port=%d\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "share=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "share[inbound %d, transport=%s]=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/cli/shareinfo.go",
+      "literal": "clash_config=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-readable key=value/file-format contract (Bash-compatible info/Clash/status lines) consumed by scripts and `show`; values are diagnostics/identifiers, not localized prose."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "service restart failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "%w: %v (layer 1 restored %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "tested_version %s equals the failed candidate",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "%w: %v (layer 2 restored tested_version %s after layer 1 failed: %v)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "%w: %v (layer 1: %v; layer 2: %v; layer 3: %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "systemctl stop %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "systemctl stop %s failed: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "tested_version manifest source %q is not an http(s) URL",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/componentupdate/update.go",
+      "literal": "tested_version manifest build %s does not match %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/nginx/artifact.go",
+      "literal": "%s: nginx_build_tested_version %q is not a dotted version",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "invalid component name %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "encode component failure %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "persist component failure %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "read component failure directory: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "read component failure %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "parse component failure %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/failures.go",
+      "literal": "parse component failure %s: missing component",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
   ],
   "dynamicKeyAllowlist": [
