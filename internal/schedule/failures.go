@@ -24,12 +24,17 @@ type ComponentFailure struct {
 	SchemaVersion int    `json:"schemaVersion"`
 	Component     string `json:"component"`
 	Version       string `json:"version,omitempty"`
-	Error         string `json:"error"`
-	FailedAt      string `json:"failedAt"`
-	Attempts      int    `json:"attempts"`
-	FirstFailedAt string `json:"firstFailedAt,omitempty"`
-	RetryHint     string `json:"retryHint"`
-	ManualRetry   string `json:"manualRetry"`
+	// Source and ManifestSHA256 are the manifest identity for this target.
+	// Automatic retries are suppressed only while version and identity both
+	// match, so republishing a different signed manifest re-enables the attempt.
+	Source         string `json:"source,omitempty"`
+	ManifestSHA256 string `json:"manifestSha256,omitempty"`
+	Error          string `json:"error"`
+	FailedAt       string `json:"failedAt"`
+	Attempts       int    `json:"attempts"`
+	FirstFailedAt  string `json:"firstFailedAt,omitempty"`
+	RetryHint      string `json:"retryHint"`
+	ManualRetry    string `json:"manualRetry"`
 }
 
 func componentFailureRel(component string) string {
@@ -43,22 +48,31 @@ func componentFailurePath(root, component string) string {
 	return path(root, componentFailureRel(component))
 }
 
-// RecordComponentFailure upserts the per-component record and increments the
-// attempt counter when the same component/version is recorded again. The
-// previous record is read on a best-effort basis; a corrupt record is replaced
-// rather than blocking a new failure from being recorded.
+// RecordComponentFailure upserts the per-component record without manifest
+// identity. Callers that know the signed manifest should use
+// RecordComponentFailureWithIdentity so same-target retries can be suppressed.
 func RecordComponentFailure(root, component, version, detail, at, manualRetry string) (ComponentFailure, error) {
+	return RecordComponentFailureWithIdentity(root, component, version, "", "", detail, at, manualRetry)
+}
+
+// RecordComponentFailureWithIdentity upserts the per-component record and
+// increments the attempt counter when the same component/version/manifest
+// identity is recorded again. A corrupt or different-target record starts a
+// fresh one.
+func RecordComponentFailureWithIdentity(root, component, version, source, manifestSHA256, detail, at, manualRetry string) (ComponentFailure, error) {
 	rec := ComponentFailure{
-		SchemaVersion: SchemaVersion,
-		Component:     component,
-		Version:       version,
-		Error:         detail,
-		FailedAt:      at,
-		Attempts:      1,
-		FirstFailedAt: at,
-		ManualRetry:   manualRetry,
+		SchemaVersion:  SchemaVersion,
+		Component:      component,
+		Version:        version,
+		Source:         strings.TrimSpace(source),
+		ManifestSHA256: strings.ToLower(strings.TrimSpace(manifestSHA256)),
+		Error:          detail,
+		FailedAt:       at,
+		Attempts:       1,
+		FirstFailedAt:  at,
+		ManualRetry:    manualRetry,
 	}
-	rec.RetryHint = "next scheduled auto-update run retries this component; if the same version fails again, fix the cause and run the manual retry command (or delete the failure record to force an immediate retry)"
+	rec.RetryHint = "automatic retry is suppressed for this target until the version/manifest changes or the failure record is cleared; fix the cause, then run the manual retry command (or delete the failure record to force an immediate retry)"
 	if !componentPattern.MatchString(component) {
 		return rec, fmt.Errorf("invalid component name %q", component)
 	}
@@ -66,15 +80,16 @@ func RecordComponentFailure(root, component, version, detail, at, manualRetry st
 	if b, err := os.ReadFile(p); err == nil {
 		var prev ComponentFailure
 		if json.Unmarshal(b, &prev) == nil && prev.Component == component {
-			if prev.Attempts > 0 {
-				rec.Attempts = prev.Attempts + 1
-			}
-			if prev.FirstFailedAt != "" {
-				rec.FirstFailedAt = prev.FirstFailedAt
-			}
-			if prev.Version != version {
-				rec.Attempts = 1
-				rec.FirstFailedAt = at
+			sameTarget := strings.TrimPrefix(prev.Version, "v") == strings.TrimPrefix(version, "v") &&
+				strings.TrimSpace(prev.Source) == rec.Source &&
+				strings.ToLower(strings.TrimSpace(prev.ManifestSHA256)) == rec.ManifestSHA256
+			if sameTarget {
+				if prev.Attempts > 0 {
+					rec.Attempts = prev.Attempts + 1
+				}
+				if prev.FirstFailedAt != "" {
+					rec.FirstFailedAt = prev.FirstFailedAt
+				}
 			}
 		}
 	}
@@ -86,6 +101,36 @@ func RecordComponentFailure(root, component, version, detail, at, manualRetry st
 		return rec, fmt.Errorf("persist component failure %s: %w", component, err)
 	}
 	return rec, nil
+}
+
+// ShouldSkipComponentFailure reports whether an identical target (component,
+// version and manifest identity) already failed and automatic retry must be
+// suppressed. Empty versions (manifest-load failures) and legacy records
+// without identity are not suppressed.
+func ShouldSkipComponentFailure(root, component, version, source, manifestSHA256 string) (ComponentFailure, bool) {
+	if strings.TrimSpace(version) == "" {
+		return ComponentFailure{}, false
+	}
+	b, err := os.ReadFile(componentFailurePath(root, component))
+	if err != nil {
+		return ComponentFailure{}, false
+	}
+	var rec ComponentFailure
+	if json.Unmarshal(b, &rec) != nil || rec.Component != component {
+		return ComponentFailure{}, false
+	}
+	if strings.TrimSpace(rec.Version) == "" ||
+		strings.TrimPrefix(rec.Version, "v") != strings.TrimPrefix(strings.TrimSpace(version), "v") {
+		return rec, false
+	}
+	if rec.Source == "" && rec.ManifestSHA256 == "" {
+		return rec, false
+	}
+	if strings.TrimSpace(rec.Source) == strings.TrimSpace(source) &&
+		strings.EqualFold(rec.ManifestSHA256, strings.TrimSpace(manifestSHA256)) {
+		return rec, true
+	}
+	return rec, false
 }
 
 // ClearComponentFailure removes a component's record after a successful update
@@ -136,6 +181,10 @@ func ComponentFailures(root string) ([]ComponentFailure, error) {
 			note(fmt.Errorf("parse component failure %s: missing component", entry.Name()))
 			continue
 		}
+		if !componentPattern.MatchString(rec.Component) || rec.Component+".json" != entry.Name() {
+			note(fmt.Errorf("parse component failure %s: component %q does not match filename", entry.Name(), rec.Component))
+			continue
+		}
 		out = append(out, rec)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Component < out[j].Component })
@@ -150,7 +199,7 @@ func ComponentRetryHint(root, component string) string {
 		return ""
 	}
 	var rec ComponentFailure
-	if json.Unmarshal(b, &rec) != nil {
+	if json.Unmarshal(b, &rec) != nil || rec.Component != component {
 		return ""
 	}
 	return rec.RetryHint

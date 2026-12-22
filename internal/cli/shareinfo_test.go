@@ -8,6 +8,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
 func TestXrayShareWriteInfoPersistsSensitiveFiles(t *testing.T) {
@@ -119,5 +120,64 @@ func TestXrayShareMultiInboundSurvivesIdentityRebinding(t *testing.T) {
 	clashRaw, _ := os.ReadFile(filepath.Join(root, "etc/idleleo/info/xray_info_clash.yaml"))
 	if strings.Count(string(clashRaw), "  - name: ") != 2 {
 		t.Fatalf("expected 2 clash proxies after rebinding:\n%s", clashRaw)
+	}
+}
+
+const shareRealityConfig = `{
+  "inbounds": [{
+    "tag": "reality-in", "listen": "0.0.0.0", "port": 9443, "protocol": "vless",
+    "settings": {"clients": [{"id": "11111111-2222-4333-8444-555555555555", "email": "u@example.com"}], "decryption": "none"},
+    "streamSettings": {"network": "raw", "security": "reality", "realitySettings": {
+      "target": "www.example.com:443", "serverNames": ["www.example.com"],
+      "privateKey": "oD7nlMJVY4oXH5eom_ijOe741Y4WDjpCm6_bzYRCvmk", "shortIds": ["0123456789abcdef"]
+    }}
+  }],
+  "outbounds": [{"protocol": "freedom", "tag": "direct"}]
+}`
+
+func TestShareInfoFromConfigUsesRealityInstallHost(t *testing.T) {
+	root, cfgPath := writeShareRoot(t, []byte(shareRealityConfig), &store.Metadata{
+		TLS: "Reality", Transport: "raw",
+		Install: &store.InstallSnapshot{
+			Port: 443, Host: "203.0.113.10", Target: "www.example.com:443",
+			ServerNames: []string{"www.example.com"},
+		},
+	})
+	if _, _, err := writeShareInfoFromConfig(root, cfgPath, xraycfg.ShareOptions{}); err != nil {
+		t.Fatalf("writeShareInfoFromConfig: %v", err)
+	}
+	infoRaw, err := os.ReadFile(filepath.Join(root, "etc/idleleo/info/xray_info.inf"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	info := string(infoRaw)
+	if !strings.Contains(info, "host=203.0.113.10\n") {
+		t.Fatalf("persisted info did not use Reality local-IP host:\n%s", info)
+	}
+	if !strings.Contains(info, "@203.0.113.10:") || strings.Contains(info, "@www.example.com:") {
+		t.Fatalf("share link dialed the camouflage SNI instead of install host:\n%s", info)
+	}
+	if !strings.Contains(info, "warning=share host inferred from install metadata") {
+		t.Fatalf("missing inferred-host warning:\n%s", info)
+	}
+}
+
+func TestFallbackShareHostRealityDoesNotUseSNI(t *testing.T) {
+	root, cfgPath := writeShareRoot(t, []byte(shareRealityConfig), &store.Metadata{
+		TLS: "Reality", Transport: "raw",
+		Install: &store.InstallSnapshot{
+			Port: 443, Target: "www.example.com:443",
+			ServerNames: []string{"www.example.com"},
+		},
+	})
+	raw, err := os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := fallbackShareHost(root, cfgPath, raw); got != "" {
+		t.Fatalf("Reality fallback host = %q, want empty instead of SNI/target", got)
+	}
+	if _, _, err := writeShareInfoFromConfig(root, cfgPath, xraycfg.ShareOptions{}); err == nil || !strings.Contains(err.Error(), "--host is required") {
+		t.Fatalf("expected explicit --host requirement, got %v", err)
 	}
 }

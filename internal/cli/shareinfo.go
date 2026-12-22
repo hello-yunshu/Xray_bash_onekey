@@ -273,29 +273,35 @@ func writeShareInfoFromConfig(root, path string, overrides xraycfg.ShareOptions)
 		return "", "", err
 	}
 	if inferred && strings.EqualFold(info.Mode, xraycfg.ModeReality) {
-		info.Warnings = append(info.Warnings, "share host inferred from metadata/serverNames; run `idleleo xray share --host <public-ip-or-domain> --write-info` to override")
+		info.Warnings = append(info.Warnings, "share host inferred from install metadata; run `idleleo xray share --host <public-ip-or-domain> --write-info` to override")
 	}
 	return writeShareInfoFiles(root, info)
 }
 
 // fallbackShareHost chooses the least surprising public dial address available
-// without asking the operator: explicit metadata host, TLS/Reality serverName,
-// or a concrete listen address. Wildcard listeners are skipped.
+// without asking the operator. Install.Host is authoritative because Bash
+// records the actual dial host there (local IP for Reality, domain for TLS).
+// Reality serverNames/target are network camouflage, never client dial
+// addresses; loopback and wildcard listeners are also skipped.
 func fallbackShareHost(root, path string, raw []byte) string {
-	if meta, managed, _ := managedShareMetadata(root, path, raw); managed && meta.Install != nil {
+	meta, managed, _ := managedShareMetadata(root, path, raw)
+	if managed && meta.Install != nil {
 		if h := strings.TrimSpace(meta.Install.Host); h != "" {
 			return h
 		}
-		if len(meta.Install.ServerNames) > 0 {
-			if h := strings.TrimSpace(meta.Install.ServerNames[0]); h != "" {
-				return h
+		if !strings.EqualFold(meta.TLS, "Reality") {
+			if len(meta.Install.ServerNames) > 0 {
+				if h := strings.TrimSpace(meta.Install.ServerNames[0]); h != "" {
+					return h
+				}
+			}
+			if host, _, ok := strings.Cut(meta.Install.Target, ":"); ok && host != "" {
+				return host
 			}
 		}
-		if host, _, ok := strings.Cut(meta.Install.Target, ":"); ok && host != "" {
-			return host
-		}
 	}
-	// Last resort: a single concrete listen address on the primary inbound.
+	// Last resort: a single concrete, non-loopback listen address on the
+	// primary inbound.
 	var doc struct {
 		Inbounds []struct {
 			Listen string `json:"listen"`
@@ -303,7 +309,8 @@ func fallbackShareHost(root, path string, raw []byte) string {
 	}
 	if json.Unmarshal(raw, &doc) == nil && len(doc.Inbounds) > 0 {
 		listen := strings.TrimSpace(doc.Inbounds[0].Listen)
-		if listen != "" && listen != "0.0.0.0" && listen != "::" && listen != "[::]" {
+		if listen != "" && listen != "0.0.0.0" && listen != "::" && listen != "[::]" &&
+			listen != "127.0.0.1" && listen != "::1" && listen != "localhost" {
 			return listen
 		}
 	}

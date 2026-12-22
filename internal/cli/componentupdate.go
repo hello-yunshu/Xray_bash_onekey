@@ -8,6 +8,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
 
 // componentUpdateCommand upgrades the managed Xray or Nginx artifact.
@@ -47,6 +48,9 @@ func componentUpdateCommand(ctx context.Context, opts Options, cfg config, compo
 		default:
 			return fail(opts, cfg, err)
 		}
+	}
+	if clearErr := schedule.ClearComponentFailure(cfg.root, component); clearErr != nil {
+		report.Warnings = append(report.Warnings, "clear auto-update failure record: "+clearErr.Error())
 	}
 	if cfg.json {
 		return writeJSON(opts, report)

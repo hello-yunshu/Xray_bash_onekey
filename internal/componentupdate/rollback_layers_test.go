@@ -229,3 +229,168 @@ func TestLoadTestedNginxManifestRejectsMismatchedVersion(t *testing.T) {
 	_ = json.Valid(manifestBytes)
 	var _ nginx.Manifest
 }
+
+func TestLoadTestedNginxManifestUsesCustomSourceDirectory(t *testing.T) {
+	data := tarGz(t, map[string]string{"nginx/sbin/nginx": nginxScript(t, "1.24.0", true)})
+	manifestBytes := externalNginxManifest(t, "1.24.0", data)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/mirror/custom-manifest.json" {
+			_, _ = w.Write(manifestBytes)
+			return
+		}
+		http.NotFound(w, r)
+	}))
+	defer srv.Close()
+	m, err := loadTestedNginxManifest(context.Background(), Spec{
+		TestedManifestSource: srv.URL + "/mirror/custom-manifest.json",
+	}, "1.24.0")
+	if err != nil {
+		t.Fatalf("manifest: %v", err)
+	}
+	arch := "x86"
+	if runtime.GOARCH == "arm64" {
+		arch = "arm"
+	}
+	want := srv.URL + "/mirror/xray-nginx-custom-" + arch + ".tar.gz"
+	if m.URL != want {
+		t.Fatalf("asset URL = %q, want %q", m.URL, want)
+	}
+}
+
+func TestRollbackLayer1RestartFailureFallsToLayer2AndKeepsBackup(t *testing.T) {
+	oldEnabled, oldRestart, oldStop := serviceRestartEnabled, restartService, stopService
+	t.Cleanup(func() {
+		serviceRestartEnabled, restartService, stopService = oldEnabled, oldRestart, oldStop
+	})
+	restartCalls := 0
+	serviceRestartEnabled = func(string) bool { return true }
+	restartService = func(context.Context, string) error {
+		restartCalls++
+		if restartCalls == 1 {
+			return errors.New("restart layer1 failed")
+		}
+		return nil
+	}
+
+	root := sandbox(t)
+	seedNginx(t, root, "1.24.0")
+	managedConfig := "events {}\nhttp { include /etc/idleleo/conf/nginx/*.conf; }\n"
+	oldConfig := filepath.Join(root, "usr/local/nginx/conf/nginx.conf")
+	writeFile(t, oldConfig, managedConfig, 0o640)
+
+	dir := t.TempDir()
+	healthyTested := tarGz(t, map[string]string{
+		"nginx/sbin/nginx":      nginxScript(t, "1.24.0", true),
+		"nginx/conf/nginx.conf": "events {}\n",
+	})
+	arch := "x86"
+	if runtime.GOARCH == "arm64" {
+		arch = "arm"
+	}
+	assetName := "xray-nginx-custom-" + arch + ".tar.gz"
+	priv := newTestSigner(t)
+	manifestBytes := externalNginxManifestSigned(t, "1.24.0", healthyTested, priv)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v1.24.0/release-manifest.json":
+			_, _ = w.Write(manifestBytes)
+		case "/v1.24.0/" + assetName:
+			_, _ = w.Write(healthyTested)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	bad := tarGz(t, map[string]string{
+		"nginx/sbin/nginx":      nginxScript(t, "1.24.2", false),
+		"nginx/conf/nginx.conf": "events {}\n",
+	})
+	badAsset := filepath.Join(dir, "bad.tar.gz")
+	writeFile(t, badAsset, string(bad), 0o644)
+	badManifest := candidateManifestSigned(t, dir, "1.24.2", badAsset, bad, priv)
+
+	report, err := Apply(context.Background(), Spec{
+		Root: root, Component: KindNginx, ManifestSource: badManifest,
+		TestedVersion: "1.24.0", TestedManifestSource: srv.URL + "/v1.24.0/release-manifest.json",
+	})
+	if !errors.Is(err, ErrHealth) {
+		t.Fatalf("expected ErrHealth after layer-2 recovery, got %v", err)
+	}
+	if !report.RolledBack || report.RollbackLayer != 2 || !report.Health || !report.Restarted || report.RestoredVersion != "1.24.0" {
+		t.Fatalf("unexpected layer-2 report after layer-1 restart failure: %+v", report)
+	}
+	if restartCalls < 2 {
+		t.Fatalf("restart calls = %d, want layer 1 failure then layer 2 success", restartCalls)
+	}
+	if report.BackupPath == "" {
+		t.Fatal("missing backup path")
+	}
+	if _, err := os.Stat(report.BackupPath); err != nil {
+		t.Fatalf("original backup was consumed by layer 1: %v", err)
+	}
+	joined := strings.Join(report.Diagnostics, "; ")
+	if !strings.Contains(joined, "service restart failed") || !strings.Contains(joined, "layer1") {
+		t.Fatalf("layer-1 restart failure missing from diagnostics: %s", joined)
+	}
+	got, _ := os.ReadFile(filepath.Join(root, "usr/local/nginx/sbin/nginx"))
+	if string(got) != nginxScript(t, "1.24.0", true) {
+		t.Fatalf("layer 2 did not install tested_version:\n%s", got)
+	}
+	gotConfig, _ := os.ReadFile(oldConfig)
+	if string(gotConfig) != managedConfig {
+		t.Fatalf("layer 2 lost managed nginx config: %q", gotConfig)
+	}
+}
+
+func TestRollbackLayer3RestartFailureReportsUnhealthyAndRetainsBackup(t *testing.T) {
+	oldEnabled, oldRestart, oldStop := serviceRestartEnabled, restartService, stopService
+	t.Cleanup(func() {
+		serviceRestartEnabled, restartService, stopService = oldEnabled, oldRestart, oldStop
+	})
+	stopCalled := false
+	serviceRestartEnabled = func(string) bool { return true }
+	restartService = func(context.Context, string) error { return errors.New("restart still failing") }
+	stopService = func(context.Context, string) error {
+		stopCalled = true
+		return nil
+	}
+
+	root := sandbox(t)
+	seedNginx(t, root, "1.24.0")
+	writeFile(t, filepath.Join(root, "usr/local/nginx/conf/nginx.conf"),
+		"events {}\nhttp { include /etc/idleleo/conf/nginx/*.conf; }\n", 0o640)
+	dir := t.TempDir()
+	bad := tarGz(t, map[string]string{
+		"nginx/sbin/nginx":      nginxScript(t, "1.24.2", false),
+		"nginx/conf/nginx.conf": "events {}\n",
+	})
+	badAsset := filepath.Join(dir, "bad.tar.gz")
+	writeFile(t, badAsset, string(bad), 0o644)
+	badManifest := manifestFor(t, dir, KindNginx, "1.24.2", badAsset, bad)
+
+	report, err := Apply(context.Background(), Spec{
+		Root: root, Component: KindNginx, ManifestSource: badManifest,
+		TestedVersion:        "1.24.0",
+		TestedManifestSource: "http://127.0.0.1:1/missing/custom-manifest.json",
+	})
+	if !errors.Is(err, ErrRollback) {
+		t.Fatalf("expected ErrRollback after all layers fail, got %v", err)
+	}
+	if report.RollbackLayer != 3 || report.Health || report.Restarted || !report.RolledBack {
+		t.Fatalf("layer-3 failure must report health=false/restarted=false: %+v", report)
+	}
+	if !stopCalled {
+		t.Fatal("layer 3 did not try to stop the failed service")
+	}
+	if report.BackupPath == "" {
+		t.Fatal("missing backup path")
+	}
+	if _, err := os.Stat(report.BackupPath); err != nil {
+		t.Fatalf("backup was not retained through layer 3: %v", err)
+	}
+	joined := strings.Join(report.Diagnostics, "; ")
+	if !strings.Contains(joined, "backup retained") {
+		t.Fatalf("layer-3 diagnostics do not confirm retained backup: %s", joined)
+	}
+}
