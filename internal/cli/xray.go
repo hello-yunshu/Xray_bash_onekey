@@ -358,9 +358,14 @@ func xrayShare(opts Options, cfg config, args []string) int {
 				info.Warnings = append(info.Warnings, fmt.Sprintf("additional inbound %d: %s (pass --inbound %d --public-security/--public-port explicitly)", idx, msg, idx))
 				continue
 			}
-			info.AdditionalShares = append(info.AdditionalShares, xraycfg.AdditionalShare{
+			share := xraycfg.AdditionalShare{
 				Inbound: idx, Transport: alt.Transport, ShareURI: alt.ShareURI, ClashYAML: alt.ClashYAML,
-			})
+			}
+			if len(alt.Warnings) > 0 {
+				share.Warning = strings.Join(alt.Warnings, "; ")
+				info.Warnings = append(info.Warnings, fmt.Sprintf("additional inbound %d: %s", idx, share.Warning))
+			}
+			info.AdditionalShares = append(info.AdditionalShares, share)
 		}
 	}
 	// Per-user Reality bindings (Bash .reality_clients): a user's own shortId

@@ -1,0 +1,93 @@
+=== G08 multi-inbound share (rc.2 binary /tmp/idleleo, main cf6d5b6e) ===
+command: /tmp/idleleo xray share --path /tmp/g08.json --host public.example.com --json
+{
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "11111111-2222-4333-8444-555555555555",
+  "email": "u@example.com",
+  "host": "public.example.com",
+  "port": 9443,
+  "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:9443?encryption=none&flow=&security=reality&sni=www.example.com&fp=chrome&pbk=U_BBVmjjhAmc7fuvx42tI1FqTOTmvjZrvAWsk3yK2Vc&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: public.example.com\n    port: 9443\n    uuid: 11111111-2222-4333-8444-555555555555\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.com\n    flow: \n    client-fingerprint: chrome\n    reality-opts:\n      public-key: U_BBVmjjhAmc7fuvx42tI1FqTOTmvjZrvAWsk3yK2Vc\n      short-id: 0123456789abcdef\n",
+  "warnings": [],
+  "additionalShares": [
+    {
+      "inbound": 1,
+      "transport": "ws",
+      "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:8444?encryption=none&security=none&sni=public.example.com&type=ws&path=/ws&host=public.example.com#idleleo-none",
+      "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: public.example.com\n    port: 8444\n    uuid: 11111111-2222-4333-8444-555555555555\n    network: ws\n    udp: true\n    ws-opts:\n      path: /ws\n"
+    },
+    {
+      "inbound": 2,
+      "transport": "xhttp",
+      "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:8445?encryption=none&security=none&sni=public.example.com&type=xhttp&path=/xh&host=public.example.com#idleleo-none"
+    },
+    {
+      "inbound": 3,
+      "transport": "grpc",
+      "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:8446?encryption=none&security=none&sni=public.example.com&type=grpc&serviceName=grpc-svc#idleleo-none",
+      "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: public.example.com\n    port: 8446\n    uuid: 11111111-2222-4333-8444-555555555555\n    network: grpc\n    udp: true\n    grpc-opts:\n      grpc-service-name: grpc-svc\n"
+    }
+  ]
+}
+
+=== G08 after warning propagation fix (/tmp/idleleo-fixed) ===
+command: /tmp/idleleo-fixed xray share --path /tmp/g08.json --host public.example.com --json
+{
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "11111111-2222-4333-8444-555555555555",
+  "email": "u@example.com",
+  "host": "public.example.com",
+  "port": 9443,
+  "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:9443?encryption=none&flow=&security=reality&sni=www.example.com&fp=chrome&pbk=U_BBVmjjhAmc7fuvx42tI1FqTOTmvjZrvAWsk3yK2Vc&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: public.example.com\n    port: 9443\n    uuid: 11111111-2222-4333-8444-555555555555\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.com\n    flow: \n    client-fingerprint: chrome\n    reality-opts:\n      public-key: U_BBVmjjhAmc7fuvx42tI1FqTOTmvjZrvAWsk3yK2Vc\n      short-id: 0123456789abcdef\n",
+  "warnings": [
+    "additional inbound 2: clash-xhttp-unsupported"
+  ],
+  "additionalShares": [
+    {
+      "inbound": 1,
+      "transport": "ws",
+      "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:8444?encryption=none&security=none&sni=public.example.com&type=ws&path=/ws&host=public.example.com#idleleo-none",
+      "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: public.example.com\n    port: 8444\n    uuid: 11111111-2222-4333-8444-555555555555\n    network: ws\n    udp: true\n    ws-opts:\n      path: /ws\n"
+    },
+    {
+      "inbound": 2,
+      "transport": "xhttp",
+      "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:8445?encryption=none&security=none&sni=public.example.com&type=xhttp&path=/xh&host=public.example.com#idleleo-none",
+      "warning": "clash-xhttp-unsupported"
+    },
+    {
+      "inbound": 3,
+      "transport": "grpc",
+      "shareUri": "vless://11111111-2222-4333-8444-555555555555@public.example.com:8446?encryption=none&security=none&sni=public.example.com&type=grpc&serviceName=grpc-svc#idleleo-none",
+      "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: public.example.com\n    port: 8446\n    uuid: 11111111-2222-4333-8444-555555555555\n    network: grpc\n    udp: true\n    grpc-opts:\n      grpc-service-name: grpc-svc\n"
+    }
+  ]
+}
+
+=== G08 real qrencode text output (fixed binary) ===
+command: /tmp/idleleo-fixed xray share --path /tmp/g08.json --host public.example.com --qr
+qrencode_version: qrencode version 4.1.1
+qr_bytes: 6932
+mode=reality transport=raw uuid=11111111-2222-4333-8444-555555555555 email=u@example.com host=public.example.com port=9443
+share: vless://11111111-2222-4333-8444-555555555555@public.example.com:9443?encryption=none&flow=&security=reality&sni=www.example.com&fp=chrome&pbk=U_BBVmjjhAmc7fuvx42tI1FqTOTmvjZrvAWsk3yK2Vc&sid=0123456789abcdef&type=raw#idleleo-reality
+share[inbound 1, transport=ws]: vless://11111111-2222-4333-8444-555555555555@public.example.com:8444?encryption=none&security=none&sni=public.example.com&type=ws&path=/ws&host=public.example.com#idleleo-none
+proxies:
+share[inbound 2, transport=xhttp]: vless://11111111-2222-4333-8444-555555555555@public.example.com:8445?encryption=none&security=none&sni=public.example.com&type=xhttp&path=/xh&host=public.example.com#idleleo-none
+share[inbound 3, transport=grpc]: vless://11111111-2222-4333-8444-555555555555@public.example.com:8446?encryption=none&security=none&sni=public.example.com&type=grpc&serviceName=grpc-svc#idleleo-none
+proxies:
+qr:
+proxies:
+warning=additional inbound 2: clash-xhttp-unsupported
+
+=== key checks ===
+rc2 warnings= []
+rc2 1 ws uri= True clashBytes= 202 warning= None
+rc2 2 xhttp uri= True clashBytes= 0 warning= None
+rc2 3 grpc uri= True clashBytes= 224 warning= None
+fixed warnings= ['additional inbound 2: clash-xhttp-unsupported']
+fixed 1 ws uri= True clashBytes= 202 warning= None
+fixed 2 xhttp uri= True clashBytes= 0 warning= clash-xhttp-unsupported
+fixed 3 grpc uri= True clashBytes= 224 warning= None

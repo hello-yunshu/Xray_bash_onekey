@@ -1,0 +1,57 @@
+=== I09 before uninstall (real relay-managed fixture incl nginx.json) ===
+etc/idleleo/conf/nginx/nginx.conf
+etc/idleleo/conf/nginx/relay-stream.conf
+etc/idleleo/v1/metadata.json
+etc/idleleo/v1/nginx.json
+etc/systemd/system/nginx.service
+etc/systemd/system/xray.service
+.idleleo-phase01-sandbox
+usr/local/bin/xray
+usr/local/nginx/sbin/nginx
+var/log/xray/access.log
+=== I09 default uninstall ===
+{
+  "removed": [
+    "etc/systemd/system/xray.service",
+    "usr/local/bin/xray",
+    "etc/idleleo/v1/metadata.json",
+    "etc/systemd/system/nginx.service",
+    "usr/local/nginx",
+    "etc/idleleo/v1/nginx.json",
+    "etc/idleleo/conf/nginx"
+  ],
+  "serviceStopped": false,
+  "serviceDisabled": false,
+  "configPreserved": true,
+  "warnings": []
+}
+rc=0
+=== I09 after default uninstall ===
+.idleleo-phase01-sandbox
+run/lock/idleleo-update.lock
+var/log/xray/access.log
+removed etc/idleleo/v1/metadata.json
+removed etc/idleleo/v1/nginx.json
+removed etc/idleleo/conf/nginx/relay-stream.conf
+removed etc/idleleo/conf/nginx/nginx.conf
+removed etc/systemd/system/xray.service
+removed etc/systemd/system/nginx.service
+removed usr/local/bin/xray
+removed usr/local/nginx/sbin/nginx
+=== I09 purge idempotent ===
+{
+  "removed": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/conf/xray/traffic_blocker.json",
+    "etc/idleleo/conf/nginx",
+    "var/log/xray",
+    "etc/idleleo/backup"
+  ],
+  "serviceStopped": false,
+  "serviceDisabled": false,
+  "configPreserved": false,
+  "warnings": []
+}
+rc=0
+.idleleo-phase01-sandbox
+run/lock/idleleo-update.lock

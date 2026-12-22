@@ -1,0 +1,45 @@
+NOTE: public IPs redacted to documentation ranges / placeholder paths (structure preserved).
+Real-root systemd VM verification notes (2026-12-22, macOS OrbStack)
+
+Host: OrbStack Linux VM `audit-vm` (aarch64, Ubuntu 24.04.5 LTS, systemd running)
+Source revision: main cf6d5b6e62cf9cc3fb3e10350a252c00fd257b35 (v0.3.0-rc.2)
+Build: Go 1.27.4 linux/arm64, vendored offline build (`GOFLAGS=-mod=vendor GOPROXY=off GOTOOLCHAIN=local`)
+Real assets:
+  /opt/xray/xray sha256 c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a
+    Xray 26.11.9 (676eaf6, go1.27.3 linux/arm64)
+  /opt/idleleo-geodata/geoip.dat sha256 ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef
+  /opt/idleleo-geodata/geosite.dat sha256 a5cb3b92ad037a8dd2c7e92e6e73ee108113df53a31ef40dd1fbe4dacb84c376
+  /opt/parity-legacy git HEAD 3b2a5045fec4535e189a0b25ca27dc534945bab5
+    install.sh sha256 a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c
+
+Gate command (run as real root via `sudo -n`, bash repo fixed commit present with .git):
+  cd /home/user/xray
+  sudo env PATH=/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    HOME=/tmp/gate-home GOCACHE=/tmp/gate-cache GOTOOLCHAIN=local GOFLAGS=-mod=vendor GOPROXY=off \
+    GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' \
+    GITHUB_ACTIONS=true GITHUB_SHA=cf6d5b6e62cf9cc3fb3e10350a252c00fd257b35 \
+    IDLELEO_XRAY_BIN=/opt/xray/xray IDLELEO_GEO_DIR=/opt/idleleo-geodata \
+    python3 tests/go-parity/parity/scripts/check_release_gate.py \
+      --bash-repo /opt/parity-legacy --native-go-dir . \
+      --native-package ./cmd/parity-adapter --go-cli-package ./cmd/idleleo \
+      --require-package github.com/hello-yunshu/Xray_bash_onekey/internal/service \
+      --adapter-require-package github.com/hello-yunshu/Xray_bash_onekey/internal/compat
+
+Result (full output in vm-realroot-gate.log; ANSI escapes stripped for evidence hygiene):
+  LIVE_PINNED_CLEAN: 83/83 MATCH; SOURCE_BUILT_NATIVE_GO_L0; release_certified=False
+  PASS lines: 2538, FAIL lines: 0
+  F01..F28 all PASS
+  final: RELEASE FUNCTIONAL QUALIFICATION PASS — still requires independent VM/systemd, multi-distro and protected publishing gate
+  exit code: 0
+Note: VM is an independent Linux arm64 systemd VM, not a physical VPS or physical arm64 host; no public inbound ACME was attempted here.
+
+OrbStack Docker realroot acceptance (on macOS host, privileged systemd container):
+  command: IDLELEO_REALROOT_EVIDENCE=/tmp/realroot-local-evidence bash tests/go-parity/parity/run_realroot_container.sh
+  result: REALROOT RESULT: PASS (10 passed, 0 failed), rc=0
+  evidence: orbstack-realroot-result.json
+
+Local network / real DNS verification notes:
+  Host DNS via LAN router returns fake-ip 198.18.0.0/15 for UDP/TCP 53; therefore real public DNS records were obtained over DoH:
+    https://cloudflare-dns.com/dns-query (A/AAAA example.com, ipv4only.arpa)
+  VM had local DoH->UDP bridge on 127.0.0.1:5353 for CLI `idleleo net dns` tests; outputs in vm-netcfg-real-doh.txt.
+  Public egress IP observed: 203.0.113.22 (api.ipify.org), 203.0.113.140 (ifconfig.me/ip); host is behind NAT (no public inbound 80/443).
