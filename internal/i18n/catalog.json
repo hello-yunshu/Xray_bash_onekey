@@ -22198,7 +22198,7 @@
       "translations": {
         "en": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
         "zh": "启用 Xray 流量统计 API（127.0.0.1:10085）？Xray 将校验配置并重启。",
-        "fr": "Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.",
+        "fr": "Activer l’API de statistiques Xray sur 127.0.0.1:10085 ? Xray validera la configuration et redémarrera.",
         "fa": "API آمار Xray روی 127.0.0.1:10085 فعال شود؟ Xray پیکربندی را بررسی و راه‌اندازی مجدد می‌کند.",
         "ru": "Включить API статистики Xray на 127.0.0.1:10085? Xray проверит конфигурацию и перезапустится.",
         "ko": "127.0.0.1:10085에서 Xray 통계 API를 활성화할까요? Xray가 설정을 검증하고 재시작합니다."
@@ -22212,7 +22212,7 @@
       "translations": {
         "en": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
         "zh": "关闭流量统计并从运行配置中移除 api/stats/policy？",
-        "fr": "Disable traffic statistics and remove api/stats/policy from the runtime config?",
+        "fr": "Désactiver les statistiques de trafic et retirer api/stats/policy de la configuration d’exécution ?",
         "fa": "آمار ترافیک غیرفعال شود و api/stats/policy از پیکربندی اجرایی حذف گردد؟",
         "ru": "Отключить статистику трафика и удалить api/stats/policy из рабочей конфигурации?",
         "ko": "트래픽 통계를 비활성화하고 런타임 설정에서 api/stats/policy를 제거할까요?"
@@ -22226,7 +22226,7 @@
       "translations": {
         "en": "Reset all Xray traffic counters now?",
         "zh": "立即重置所有 Xray 流量计数？",
-        "fr": "Reset all Xray traffic counters now?",
+        "fr": "Réinitialiser maintenant tous les compteurs de trafic Xray ?",
         "fa": "همهٔ شمارنده‌های ترافیک Xray همین حالا بازنشانی شوند؟",
         "ru": "Сбросить все счётчики трафика Xray сейчас?",
         "ko": "지금 모든 Xray 트래픽 카운터를 초기화할까요?"
@@ -22240,7 +22240,7 @@
       "translations": {
         "en": "Traffic statistics action completed: %s",
         "zh": "流量统计操作完成：%s",
-        "fr": "Traffic statistics action completed: %s",
+        "fr": "Opération de statistiques de trafic terminée : %s",
         "fa": "عملیات آمار ترافیک کامل شد: %s",
         "ru": "Действие со статистикой трафика выполнено: %s",
         "ko": "트래픽 통계 작업 완료: %s"
@@ -22282,7 +22282,7 @@
       "translations": {
         "en": "Upgrade Rill AI engine",
         "zh": "升级 Rill AI 判断引擎",
-        "fr": "Upgrade Rill AI engine",
+        "fr": "Mettre à niveau le moteur d’analyse IA Rill",
         "fa": "به‌روزرسانی موتور هوش مصنوعی Rill",
         "ru": "Обновить ИИ-движок Rill",
         "ko": "Rill AI 엔진 업그레이드"
@@ -22380,7 +22380,7 @@
       "translations": {
         "en": "Rill action failed; see details below.",
         "zh": "Rill 操作失败，详见下方。",
-        "fr": "Rill action failed; see details below.",
+        "fr": "L’action Rill a échoué ; voir les détails ci-dessous.",
         "fa": "عملیات Rill ناموفق بود؛ جزئیات را در زیر ببینید.",
         "ru": "Действие Rill не выполнено; подробности ниже.",
         "ko": "Rill 작업에 실패했습니다. 아래 세부 정보를 확인하세요."
@@ -22394,7 +22394,7 @@
       "translations": {
         "en": "Rill action completed.",
         "zh": "Rill 操作已完成。",
-        "fr": "Rill action completed.",
+        "fr": "L’action Rill est terminée.",
         "fa": "عملیات Rill کامل شد.",
         "ru": "Действие Rill выполнено.",
         "ko": "Rill 작업이 완료되었습니다."
@@ -22408,7 +22408,7 @@
       "translations": {
         "en": "Install or repair the Rill AI engine from the pinned bundle?",
         "zh": "使用锁定校验的 bundle 安装或修复 Rill AI 判断引擎？",
-        "fr": "Install or repair the Rill AI engine from the pinned bundle?",
+        "fr": "Installer ou réparer le moteur d’analyse IA Rill à partir du bundle épinglé ?",
         "fa": "موتور هوش مصنوعی Rill از بستهٔ پین‌شده نصب یا ترمیم شود؟",
         "ru": "Установить или восстановить ИИ-движок Rill из закреплённого пакета?",
         "ko": "고정된 번들에서 Rill AI 엔진을 설치하거나 복구할까요?"
@@ -22422,7 +22422,7 @@
       "translations": {
         "en": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
         "zh": "卸载 Rill 引擎？将先把主机配置冻结为仅观察模式。",
-        "fr": "Uninstall the Rill engine? The host config is frozen to observe-only first.",
+        "fr": "Désinstaller le moteur Rill ? La configuration de l’hôte sera d’abord figée en mode observation seule.",
         "fa": "موتور Rill حذف شود؟ ابتدا پیکربندی میزبان به حالت فقط مشاهده منجمد می‌شود.",
         "ru": "Удалить движок Rill? Сначала конфигурация хоста будет переведена в режим только наблюдения.",
         "ko": "Rill 엔진을 제거할까요? 먼저 호스트 설정이 관찰 전용으로 고정됩니다."
@@ -22478,7 +22478,7 @@
       "translations": {
         "en": "RillML status is unavailable (agent not installed or not responding).",
         "zh": "RillML 状态不可用（Agent 未安装或无响应）。",
-        "fr": "RillML status is unavailable (agent not installed or not responding).",
+        "fr": "L’état de RillML est indisponible (agent non installé ou ne répondant pas).",
         "fa": "وضعیت RillML در دسترس نیست (عامل نصب نشده یا پاسخ نمی‌دهد).",
         "ru": "Статус RillML недоступен (агент не установлен или не отвечает).",
         "ko": "RillML 상태를 사용할 수 없습니다(에이전트가 설치되지 않았거나 응답하지 않음)."
@@ -22548,7 +22548,7 @@
       "translations": {
         "en": "Install RillML now?",
         "zh": "立即安装 RillML？",
-        "fr": "Install RillML now?",
+        "fr": "Installer RillML maintenant ?",
         "fa": "RillML همین حالا نصب شود؟",
         "ru": "Установить RillML сейчас?",
         "ko": "지금 RillML을 설치할까요?"
@@ -22562,7 +22562,7 @@
       "translations": {
         "en": "Upgrade RillML now?",
         "zh": "立即升级 RillML？",
-        "fr": "Upgrade RillML now?",
+        "fr": "Mettre à niveau RillML maintenant ?",
         "fa": "RillML همین حالا ارتقا یابد؟",
         "ru": "Обновить RillML сейчас?",
         "ko": "지금 RillML을 업그레이드할까요?"
@@ -22576,7 +22576,7 @@
       "translations": {
         "en": "Reinstall RillML now?",
         "zh": "立即重装 RillML？",
-        "fr": "Reinstall RillML now?",
+        "fr": "Réinstaller RillML maintenant ?",
         "fa": "RillML همین حالا دوباره نصب شود؟",
         "ru": "Переустановить RillML сейчас?",
         "ko": "지금 RillML을 다시 설치할까요?"
@@ -22590,7 +22590,7 @@
       "translations": {
         "en": "Rollback RillML to the previous version now?",
         "zh": "立即将 RillML 回滚到上一版本？",
-        "fr": "Rollback RillML to the previous version now?",
+        "fr": "Rétrograder RillML vers la version précédente maintenant ?",
         "fa": "RillML همین حالا به نسخهٔ قبلی برگردانده شود؟",
         "ru": "Откатить RillML к предыдущей версии сейчас?",
         "ko": "지금 RillML을 이전 버전으로 롤백할까요?"
@@ -22632,7 +22632,7 @@
       "translations": {
         "en": "5 deployment schemes",
         "zh": "5 种部署方案",
-        "fr": "5 deployment schemes",
+        "fr": "5 schémas de déploiement",
         "fa": "۵ طرح استقرار",
         "ru": "5 схем развертывания",
         "ko": "5가지 배포 방식"
@@ -22786,7 +22786,7 @@
       "translations": {
         "en": "ONLY mode has no transport encryption; continue only for trusted backends.",
         "zh": "ONLY 模式没有传输层加密，仅适用于可信后端；是否继续？",
-        "fr": "ONLY mode has no transport encryption; continue only for trusted backends.",
+        "fr": "Le mode ONLY n’a aucun chiffrement de transport ; continuez uniquement pour des backends approuvés.",
         "fa": "حالت ONLY رمزنگاری لایه انتقال ندارد؛ فقط برای بک‌اندهای مورد اعتماد ادامه دهید.",
         "ru": "Режим ONLY не использует шифрование транспорта; продолжайте только для доверенных бэкендов.",
         "ko": "ONLY 모드에는 전송 계층 암호화가 없습니다. 신뢰할 수 있는 백엔드에서만 계속하세요."
@@ -22842,7 +22842,7 @@
       "translations": {
         "en": "Listen address (default 127.0.0.1)",
         "zh": "监听地址（默认 127.0.0.1）",
-        "fr": "Listen address (default 127.0.0.1)",
+        "fr": "Adresse d’écoute (par défaut 127.0.0.1)",
         "fa": "نشانی شنود (پیش‌فرض 127.0.0.1)",
         "ru": "Адрес прослушивания (по умолчанию 127.0.0.1)",
         "ko": "수신 주소(기본값 127.0.0.1)"
@@ -22856,7 +22856,7 @@
       "translations": {
         "en": "Enter a valid IP address",
         "zh": "请输入有效的 IP 地址",
-        "fr": "Enter a valid IP address",
+        "fr": "Saisissez une adresse IP valide",
         "fa": "یک نشانی IP معتبر وارد کنید",
         "ru": "Введите корректный IP-адрес",
         "ko": "올바른 IP 주소를 입력하세요"
@@ -22926,7 +22926,7 @@
       "translations": {
         "en": "Certificate file path",
         "zh": "证书文件路径",
-        "fr": "Certificate file path",
+        "fr": "Chemin du fichier de certificat",
         "fa": "مسیر فایل گواهی",
         "ru": "Путь к файлу сертификата",
         "ko": "인증서 파일 경로"
@@ -22940,7 +22940,7 @@
       "translations": {
         "en": "Private key file path",
         "zh": "私钥文件路径",
-        "fr": "Private key file path",
+        "fr": "Chemin du fichier de clé privée",
         "fa": "مسیر فایل کلید خصوصی",
         "ru": "Путь к файлу закрытого ключа",
         "ko": "개인 키 파일 경로"
@@ -22954,7 +22954,7 @@
       "translations": {
         "en": "Enter an absolute path",
         "zh": "请输入绝对路径",
-        "fr": "Enter an absolute path",
+        "fr": "Saisissez un chemin absolu",
         "fa": "یک مسیر مطلق وارد کنید",
         "ru": "Введите абсолютный путь",
         "ko": "절대 경로를 입력하세요"

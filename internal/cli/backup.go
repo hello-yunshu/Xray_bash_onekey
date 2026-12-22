@@ -107,10 +107,11 @@ func backupRestore(ctx context.Context, opts Options, cfg config, paths host.Pat
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	rep, err := backup.Restore(ctx, paths.Root, archive, backup.RestoreOptions{
-		NoPreBackup: hasFlag(args, "--no-pre-backup"),
-		DryRun:      dryRun,
-		Validate:    managedValidator(paths),
-		Apply:       restoreServiceApply(paths),
+		NoPreBackup:    hasFlag(args, "--no-pre-backup"),
+		AllowCrossArch: hasFlag(args, "--allow-cross-arch"),
+		DryRun:         dryRun,
+		Validate:       managedValidator(paths),
+		Apply:          restoreServiceApply(paths),
 	})
 	if err != nil {
 		if cfg.json {

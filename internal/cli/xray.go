@@ -1224,6 +1224,9 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 		if err != nil {
 			return xraycfg.Spec{}, fmt.Errorf("--port must be an integer")
 		}
+		if v < 1 || v > 65535 {
+			return xraycfg.Spec{}, fmt.Errorf("--port must be between 1 and 65535")
+		}
 		spec.Port = v
 		// Bash has a single operator port; the front is what clients dial. For
 		// TLS the generator otherwise kept its 443 default and silently rewrote
@@ -1237,6 +1240,9 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 		v, err := strconv.Atoi(raw)
 		if err != nil {
 			return xraycfg.Spec{}, fmt.Errorf("--public-port must be an integer")
+		}
+		if v < 1 || v > 65535 {
+			return xraycfg.Spec{}, fmt.Errorf("--public-port must be between 1 and 65535")
 		}
 		spec.PublicPort = v
 	}
@@ -1259,6 +1265,9 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 			v, err := strconv.Atoi(raw)
 			if err != nil {
 				return xraycfg.Spec{}, fmt.Errorf("%s must be an integer", port.flag)
+			}
+			if v < 1 || v > 65535 {
+				return xraycfg.Spec{}, fmt.Errorf("%s must be between 1 and 65535", port.flag)
 			}
 			*port.dst = v
 		}

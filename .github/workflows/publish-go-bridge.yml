@@ -13,13 +13,11 @@ on:
         required: true
         type: string
       channel:
-        description: "Release channel recorded in the manifest"
+        description: "Release channel: RC prerelease only (stable/beta are not permitted)"
         required: true
-        default: stable
+        default: rc
         type: choice
         options:
-          - stable
-          - beta
           - rc
 
 permissions:
@@ -41,6 +39,21 @@ jobs:
             exit 1
           fi
 
+      - name: Enforce RC prerelease-only policy (fail closed)
+        env:
+          VERSION: ${{ inputs.version }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          if [ "$CHANNEL" != "rc" ]; then
+            echo "Only the rc prerelease channel may publish the Go manager; refusing channel=$CHANNEL" >&2
+            exit 1
+          fi
+          case "$VERSION" in
+            *-rc.*) ;;
+            *) echo "Go manager versions must be RC prereleases (for example 0.3.0-rc.3); refusing version=$VERSION" >&2; exit 1 ;;
+          esac
+
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           path: current
@@ -50,7 +63,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           repository: hello-yunshu/Xray_bash_onekey
-          ref: 3b2a5045fec4535e189a0b25ca27dc534945bab5
+          ref: 380175139a0cae4bcad6f4ce4e0bd3b9006a87fc
           path: legacy
           persist-credentials: false
 
@@ -219,13 +232,15 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
         run: |
           set -euo pipefail
+          if [ "$CHANNEL" != "rc" ]; then
+            echo "Refusing to create a non-prerelease Go release (channel=$CHANNEL)" >&2
+            exit 1
+          fi
           out="$RUNNER_TEMP/go-release"
           args=(--title "Go manager v$VERSION ($CHANNEL)" \
             --notes "Build from $GITHUB_SHA; see SHA256SUMS and manifest.json." \
-            --target "$GITHUB_SHA")
-          if [ "$CHANNEL" = "rc" ]; then
-            args+=(--prerelease)
-          fi
+            --target "$GITHUB_SHA" \
+            --prerelease)
           gh release create "go-v$VERSION" "${args[@]}" \
             "$out/idleleo-linux-amd64" \
             "$out/idleleo-linux-arm64" \
@@ -236,37 +251,3 @@ jobs:
             "$out/manifest.json" \
             "$out/bridge-asset-linux-amd64.json" \
             "$out/bridge-asset-linux-arm64.json"
-
-      # The Bash installer reads a fixed raw URL, so the manifest must live on
-      # the API repository's main branch. This is the only mutable target; the
-      # binaries themselves stay in the immutable go-v<version> release.
-      - name: Publish per-arch manifests to the API repository
-        # RC builds are prereleases for evaluation only; do not overwrite the
-        # stable Bash bridge manifests on the API repository.
-        if: inputs.channel != 'rc'
-        env:
-          API_TOKEN: ${{ secrets.XRAY_API_PUSH_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "${API_TOKEN:-}" ]; then
-            echo "XRAY_API_PUSH_TOKEN is required to publish bridge manifests" >&2
-            exit 1
-          fi
-          api="$RUNNER_TEMP/api"
-          git clone --depth 1 "https://x-access-token:${API_TOKEN}@github.com/hello-yunshu/Xray_bash_onekey_api.git" "$api"
-          mkdir -p "$api/bridge"
-          cp "$RUNNER_TEMP/go-release/bridge-asset-linux-amd64.json" "$api/bridge/asset-linux-amd64.json"
-          cp "$RUNNER_TEMP/go-release/bridge-asset-linux-arm64.json" "$api/bridge/asset-linux-arm64.json"
-          git -C "$api" config user.name "bridge-release-bot"
-          git -C "$api" config user.email "bridge-release-bot@users.noreply.github.com"
-          git -C "$api" add bridge/asset-linux-amd64.json bridge/asset-linux-arm64.json
-          if git -C "$api" diff --cached --quiet; then
-            echo "manifests unchanged"
-            exit 0
-          fi
-          git -C "$api" commit -m "bridge: publish go-v${{ inputs.version }} manifests"
-          git -C "$api" push origin HEAD:main
-          for arch in amd64 arm64; do
-            curl -fsSL "https://raw.githubusercontent.com/hello-yunshu/Xray_bash_onekey_api/main/bridge/asset-linux-${arch}.json" \
-              | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["version"]=="${{ inputs.version }}", d' 
-          done

@@ -515,8 +515,12 @@ func Generate(spec Spec) (Generated, error) {
 			realityTarget = net.JoinHostPort(serverName, "443")
 		}
 		targetHost := realityTarget
-		if host, _, splitErr := net.SplitHostPort(realityTarget); splitErr == nil {
+		if host, port, splitErr := net.SplitHostPort(realityTarget); splitErr == nil {
 			targetHost = host
+			portNumber, convErr := strconv.Atoi(port)
+			if convErr != nil || portNumber < 1 || portNumber > 65535 {
+				return Generated{}, fmt.Errorf("invalid reality target %q: port must be 1-65535", realityTarget)
+			}
 		} else if strings.Contains(realityTarget, ":") && !strings.HasPrefix(realityTarget, "[") {
 			return Generated{}, fmt.Errorf("invalid reality target %q: expected host:port", realityTarget)
 		} else {

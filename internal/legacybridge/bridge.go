@@ -70,6 +70,16 @@ func mustResolve(root, rel string) string {
 // without writing to the machine that runs the test suite.
 var systemWriteGate = host.RequireSystemWrite
 
+// guardFaultInjection keeps the crash/ENOSPC test hooks strictly inside a
+// disposable --root. A fault passed to the real host could otherwise leave an
+// unfinished migration journal on a production root.
+func guardFaultInjection(root, fault string) error {
+	if fault == "" || filepath.Clean(root) != "/" {
+		return nil
+	}
+	return &Error{Code: 2, Msg: "--fault is only permitted with a disposable sandbox --root"}
+}
+
 // requireWriteAccess delegates to internal/host. A non-root target must be a
 // marked disposable sandbox. The real root allows a genuine host run (no
 // container marker) through the shared audit gate, and requires the explicit
@@ -174,6 +184,9 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 	if err := requireWriteAccess(opts.Root, opts.AllowContainerWrites); err != nil {
 		return report, audit, err
 	}
+	if err := guardFaultInjection(opts.Root, opts.Fault); err != nil {
+		return report, audit, err
+	}
 	lock, err := lockForWrite(opts.Root)
 	if err != nil {
 		return report, audit, err
@@ -202,7 +215,7 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 		return report, audit, err
 	}
 	switch j.State {
-	case StatePreparing, StateActivating, StateRollbackRequired, StateRecoveryRequired, StateCommitted:
+	case StatePrepared, StateValidated, StatePreparing, StateActivating, StateRollbackRequired, StateRecoveryRequired, StateCommitted:
 		return report, audit, &Error{Code: 3, Msg: "unfinished or committed bridge transaction in state " + j.State + "; run bridge recover first"}
 	}
 
@@ -540,12 +553,36 @@ func buildMetadata(audit Audit) ([]byte, error) {
 		if guard := legacySNIGuardSnapshot(audit.Root); guard != nil {
 			meta.SNIGuard = guard
 		}
+		if role := legacyBalanceRole(audit.Root); role != "" {
+			meta.BalanceRole = role
+		}
 	}
 	b, err := json.MarshalIndent(meta, "", "  ")
 	if err != nil {
 		return nil, err
 	}
 	return append(b, '\n'), nil
+}
+
+// legacyBalanceRole preserves whether a migrated Reality-Balance node is the
+// Nginx front (primary) or the backend-only peer (secondary). Without it a
+// migrated balance node would be presented as a plain Reality install.
+func legacyBalanceRole(root string) string {
+	raw, err := os.ReadFile(mustResolve(root, legacyConfigRel))
+	if err != nil {
+		return ""
+	}
+	var cfg map[string]any
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		return ""
+	}
+	role, _ := cfg["reality_balance_role"].(string)
+	switch strings.ToLower(strings.TrimSpace(role)) {
+	case "primary", "secondary":
+		return strings.ToLower(strings.TrimSpace(role))
+	default:
+		return ""
+	}
 }
 
 // legacyInstallSnapshot reads the non-secret install fingerprint fields from
@@ -582,6 +619,8 @@ func legacyInstallSnapshot(root string, fallbackPort int) *store.InstallSnapshot
 	snap := &store.InstallSnapshot{
 		EngineVersion: str("xray_version"),
 		Port:          port,
+		RedirectPort:  legacyPortField(cfg, "redirect_port", "redirectPort"),
+		Host:          str("host"),
 		Target:        str("target"),
 		IDC:           str("idc"),
 		SpiderX:       str("spiderx_path"),
@@ -601,6 +640,23 @@ func legacyInstallSnapshot(root string, fallbackPort int) *store.InstallSnapshot
 		}
 	}
 	return snap
+}
+
+func legacyPortField(cfg map[string]any, keys ...string) int {
+	for _, key := range keys {
+		switch v := cfg[key].(type) {
+		case float64:
+			n := int(v)
+			if n >= 1 && n <= 65535 && float64(n) == v {
+				return n
+			}
+		case string:
+			if n, err := strconv.Atoi(strings.TrimSpace(v)); err == nil && n >= 1 && n <= 65535 {
+				return n
+			}
+		}
+	}
+	return 0
 }
 
 // legacySNIGuardSnapshot carries Bash's unknown-SNI guard fields into the
@@ -994,6 +1050,9 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 	if err := requireWriteAccess(opts.Root, opts.AllowContainerWrites); err != nil {
 		return report, err
 	}
+	if err := guardFaultInjection(opts.Root, opts.Fault); err != nil {
+		return report, err
+	}
 	lock, err := lockForWrite(opts.Root)
 	if err != nil {
 		return report, err
@@ -1316,7 +1375,7 @@ func Recover(opts RecoverOptions) (RecoverReport, error) {
 		report.State = StateRolledBack
 		return report, nil
 	case StateActivating, StateRollbackRequired, StateRecoveryRequired:
-		state, actions, rollbackErr := rollbackWithActions(opts.Root, &j)
+		state, actions, rollbackErr := rollbackWithActions(opts.Root, &j, true)
 		report.State, report.Actions = state, actions
 		if rollbackErr != nil {
 			report.RequiresManual = true
@@ -1384,6 +1443,39 @@ func discardStagedState(root string, j *Journal) ([]string, error) {
 			return actions, err
 		}
 	}
+	// Activation may have copied the candidate and recovery binaries into their
+	// installed locations before failing. Remove them only when their content
+	// still matches this transaction, so an unrelated file is never deleted.
+	for _, item := range []struct {
+		rel, want string
+	}{
+		{installedRel, j.CandidateSHA256},
+		{recoveryBinRel, j.RecoverySHA256},
+	} {
+		if item.want == "" {
+			continue
+		}
+		p := mustResolve(root, item.rel)
+		got, hashErr := hashFile(p)
+		if os.IsNotExist(hashErr) {
+			continue
+		}
+		if hashErr != nil {
+			return actions, hashErr
+		}
+		if got != item.want {
+			return actions, fmt.Errorf("staged file %s changed outside this bridge transaction; refusing to delete it", item.rel)
+		}
+		if err := os.Remove(p); err != nil {
+			return actions, err
+		}
+		actions = append(actions, "removed "+item.rel)
+	}
+	if err := os.Remove(mustResolve(root, legacyBackupRel)); err == nil {
+		actions = append(actions, "removed staged legacy entry backup")
+	} else if !os.IsNotExist(err) {
+		return actions, err
+	}
 	if err := os.RemoveAll(mustResolve(root, snapshotRel)); err != nil {
 		return actions, err
 	}
@@ -1392,7 +1484,7 @@ func discardStagedState(root string, j *Journal) ([]string, error) {
 }
 
 func rollback(root string, j *Journal) (string, error) {
-	state, _, err := rollbackWithActions(root, j)
+	state, _, err := rollbackWithActions(root, j, true)
 	return state, err
 }
 
@@ -1404,7 +1496,7 @@ func currentRill(root string) RillInfo {
 	return a.Rill
 }
 
-func rollbackWithActions(root string, j *Journal) (string, []string, error) {
+func rollbackWithActions(root string, j *Journal, cleanup bool) (string, []string, error) {
 	actions := []string{}
 	// Remove the native schedule first: once the entry is restored, a timer
 	// pointing at the Go binary must not keep firing.
@@ -1452,6 +1544,16 @@ func rollbackWithActions(root string, j *Journal) (string, []string, error) {
 	j.setState(StateRolledBack, "activation rolled back")
 	if err := writeJournal(root, j); err != nil {
 		return StateRecoveryRequired, actions, err
+	}
+	if cleanup {
+		if cleanupActions, cleanupErr := discardStagedState(root, j); cleanupErr != nil {
+			j.LastError = cleanupErr.Error()
+			j.setState(StateRecoveryRequired, "post-rollback staged cleanup failed")
+			_ = writeJournal(root, j)
+			return StateRecoveryRequired, append(actions, cleanupActions...), cleanupErr
+		} else {
+			actions = append(actions, cleanupActions...)
+		}
 	}
 	return StateRolledBack, actions, nil
 }

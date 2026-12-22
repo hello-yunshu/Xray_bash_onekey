@@ -337,7 +337,7 @@ func Deactivate(opts DeactivateOptions) (DeactivateReport, error) {
 	}
 
 	if hasJournal {
-		state, actions, err := rollbackWithActions(opts.Root, &j)
+		state, actions, err := rollbackWithActions(opts.Root, &j, false)
 		report.State, report.Actions = state, actions
 		report.RillUnchanged = rillUnchanged(opts.Root, currentRill(opts.Root))
 		if err != nil {

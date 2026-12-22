@@ -193,9 +193,6 @@ var commandFlags = map[string]flagSpec{
 	"schedule install": specOf(
 		[]string{"interval", "geodata-url", "cert-domain", "cert-webroot", "cert-out", "cert-key-out", "acme-directory", "acme-email", "alert-webhook"},
 		"container", "auto-update", "acme-production"),
-	"schedule install-legacy": specOf(
-		[]string{"interval", "acme-directory", "geodata-url", "cert-domain", "cert-webroot", "cert-out", "cert-key-out", "acme-email", "alert-webhook"},
-		"acme-production", "container"),
 	"schedule remove": specOf(nil, "container"),
 	"schedule run":    specOf([]string{"jobs", "job"}),
 	"schedule alert":  specOf([]string{"job", "detail"}),
@@ -218,7 +215,7 @@ var commandFlags = map[string]flagSpec{
 	"service logs":    specOf([]string{"unit", "lines"}),
 
 	"update xray":  specOf([]string{"manifest"}, "json", "container", "no-restart"),
-	"update nginx": specOf([]string{"manifest"}, "json", "container", "no-restart"),
+	"update nginx": specOf([]string{"manifest", "tested-version", "tested-manifest-url"}, "json", "container", "no-restart"),
 
 	"container status": specOf(nil),
 	"container up":     specOf(nil, "container", "dry-run"),
@@ -255,7 +252,7 @@ var commandFlags = map[string]flagSpec{
 	"repair":         specOf(nil, "dry-run", "fix-lock", "container"),
 	"backup create":  specOf([]string{"out"}, "include-geodata", "container"),
 	"backup verify":  specOf([]string{"archive"}),
-	"backup restore": specOf([]string{"archive"}, "no-pre-backup", "dry-run", "container", "yes"),
+	"backup restore": specOf([]string{"archive"}, "no-pre-backup", "allow-cross-arch", "dry-run", "container", "yes"),
 	"backup recover": specOf(nil, "json", "container", "dry-run"),
 }
 

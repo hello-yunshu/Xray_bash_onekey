@@ -80,6 +80,10 @@ type InstallSpec struct {
 	NginxBin             string
 	// LocalIP is the host address that the managed front answers with 403.
 	LocalIP string
+	// ShareHost is the public address written to share metadata/link fallback.
+	// It is resolved separately from LocalIP so a NAT/cloud host can keep the
+	// local-IP Nginx guard while clients receive the public egress address.
+	ShareHost string
 	// RewriteConfig is the explicit opt-in for replacing an existing runtime
 	// config. Without it (or KeepConfig) Install refuses to overwrite a live
 	// config, so a migration cannot silently change ports, paths, UUIDs or keys.
@@ -161,7 +165,8 @@ var (
 	// localAddress is the same non-loopback IPv4 probe used by the managed
 	// Nginx 403 guard. Reality/no-TLS share metadata also needs it even when
 	// no managed front is installed.
-	localAddress = nginx.LocalAddress
+	localAddress  = nginx.LocalAddress
+	publicAddress = nginx.PublicAddress
 )
 
 func Install(ctx context.Context, spec InstallSpec) (Report, error) {
@@ -370,6 +375,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		managedNginx = !spec.ExternalNginxManaged
 	}
 	localIP := strings.TrimSpace(spec.LocalIP)
+	localIPExplicit := localIP != ""
 	needsShareLocalIP := strings.EqualFold(spec.Mode, xraycfg.ModeNone) ||
 		strings.EqualFold(spec.Mode, xraycfg.ModeReality) ||
 		strings.EqualFold(spec.Mode, xraycfg.ModeRealityNginx) ||
@@ -379,11 +385,23 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			if managedNginx {
 				rep.Warnings = append(rep.Warnings, "managed nginx: local IP detection failed, local-IP 403 guard skipped: "+ipErr.Error())
 			} else if needsShareLocalIP {
-				rep.Warnings = append(rep.Warnings, "share host: local IP detection failed; pass --host to render public links: "+ipErr.Error())
+				rep.Warnings = append(rep.Warnings, "share host: local IP detection failed; pass --local-ip or --domain to render public links: "+ipErr.Error())
 			}
 		} else {
 			localIP = detected
 			spec.LocalIP = detected
+		}
+	}
+	// Share links need the public egress address, not the interface address.
+	// On NAT/cloud hosts LocalAddress may return RFC1918 or 169.254.x.x; Bash
+	// used an HTTPS public-IP probe for this. Only probe when the operator did
+	// not pin --local-ip/--domain and the detected address is not public.
+	if needsShareLocalIP && !localIPExplicit && strings.TrimSpace(spec.Domain) == "" &&
+		localIP != "" && !nginx.IsPublicIPv4(localIP) {
+		if publicIP, pubErr := publicAddress(ctx); pubErr == nil {
+			spec.ShareHost = publicIP
+		} else {
+			rep.Warnings = append(rep.Warnings, "share host: public IP detection failed; using local address "+localIP+" (override with --domain or --local-ip): "+pubErr.Error())
 		}
 	}
 	// Install the managed front before the Xray transaction. This ordering keeps
@@ -1583,26 +1601,43 @@ func copyExecutable(src, dst string) error {
 }
 
 func writeFileAtomic(path string, data []byte, mode os.FileMode) error {
-	tmp := path + ".tmp"
-	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, mode)
+	dir := filepath.Dir(path)
+	f, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
 	if err != nil {
 		return err
 	}
+	tmp := f.Name()
+	cleanup := func() {
+		_ = f.Close()
+		_ = os.Remove(tmp)
+	}
+	if err := f.Chmod(mode); err != nil {
+		cleanup()
+		return err
+	}
 	if _, err := f.Write(data); err != nil {
-		f.Close()
-		os.Remove(tmp)
+		cleanup()
 		return err
 	}
 	if err := f.Sync(); err != nil {
-		f.Close()
-		os.Remove(tmp)
+		cleanup()
 		return err
 	}
 	if err := f.Close(); err != nil {
-		os.Remove(tmp)
+		_ = os.Remove(tmp)
 		return err
 	}
-	return os.Rename(tmp, path)
+	if err := os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	// Best-effort directory durability; some filesystems do not support fsync
+	// on a directory even though the rename itself succeeded.
+	if d, err := os.Open(dir); err == nil {
+		_ = d.Sync()
+		_ = d.Close()
+	}
+	return nil
 }
 
 func classifyConfig(raw []byte) (mode, transport string, err error) {
@@ -1947,11 +1982,17 @@ func publicShareHost(spec InstallSpec, serverNames []string, target string) stri
 		if l := strings.TrimSpace(spec.Listen); l != "" && l != "0.0.0.0" && l != "::" && l != "[::]" {
 			return l
 		}
+		if sh := strings.TrimSpace(spec.ShareHost); sh != "" {
+			return sh
+		}
 		if li := strings.TrimSpace(spec.LocalIP); li != "" {
 			return li
 		}
 	}
 	if mode == xraycfg.ModeReality || mode == xraycfg.ModeRealityNginx || mode == xraycfg.ModeRealityBalance {
+		if sh := strings.TrimSpace(spec.ShareHost); sh != "" {
+			return sh
+		}
 		return strings.TrimSpace(spec.LocalIP)
 	}
 	for _, sn := range serverNames {
