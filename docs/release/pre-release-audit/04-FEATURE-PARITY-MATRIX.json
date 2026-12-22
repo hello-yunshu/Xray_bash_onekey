@@ -1669,7 +1669,7 @@
       "Bash默认行为/参数/配置项": "本地备份→测试版本→停止诊断三层回滚；更新锁",
       "Go入口/命令": "update component nginx",
       "Go源码位置": "internal/componentupdate/update.go; internal/nginx/artifact.go; internal/schedule/schedule.go",
-      "Go默认行为/差异": "本地备份→tested_version→停止诊断三层回滚；更新锁；auto-update 从 nginx_build_tested_version 读取候选并验证外层 Nginx release manifest 签名/资产后安装；健康失败或重启失败进入同一恢复链；layer1 恢复复制备份而不消耗原件，重启失败计入 layer1 失败并继续 layer2/3，失败更新的顶层报告保持 health=false/restarted=false，未完成恢复层不报告健康成功",
+      "Go默认行为/差异": "本地备份→tested_version→停止诊断三层回滚；更新锁；auto-update 从 nginx_build_tested_version 读取候选并验证外层 Nginx release manifest 签名/资产后安装；健康失败或重启失败进入同一恢复链；layer1 恢复复制备份而不消耗原件，重启失败计入 layer1 失败并继续 layer2/3，layer1 回滚保持 health=false/restarted=false（F13 契约）；layer2 恢复成功保留既有 health=true 标记；未完成恢复层不报告健康成功",
       "用户影响": "新版本失败时先本地备份，备份不健康或重启失败时回退已验证 tested_version，再失败则停止服务并保留诊断/原始备份便于人工处理",
       "验证方式": "单测 TestApplyNginxUpdateAndRollback + TestRollbackLayer2RestoresTestedVersion + TestRollbackLayer3FailsClosedWithDiagnostics + TestRollbackLayer1RestartFailureFallsToLayer2AndKeepsBackup + TestRollbackLayer3RestartFailureReportsUnhealthyAndRetainsBackup + TestLoadTestedNginxManifestRejectsMismatchedVersion + TestLoadTestedNginxManifestUsesCustomSourceDirectory",
       "结果": "FULL_EQUIVALENT",
