@@ -196,7 +196,7 @@ func Apply(ctx context.Context, req Request) (Entry, error) {
 	syncDir(filepath.Dir(req.Target))
 
 	if req.Fault == FaultServiceFailure {
-		return rollback(req, entry, before, rollbackPath, 1, "injected service failure",
+		return rollback(ctx, req, entry, before, rollbackPath, 1, "injected service failure",
 			&runtime.ServiceError{ExitCode: 1, Output: "injected service failure"})
 	}
 	if err := req.Service.Apply(ctx); err != nil {
@@ -205,7 +205,7 @@ func Apply(ctx context.Context, req Request) (Entry, error) {
 		if errors.As(err, &se) {
 			code = se.ExitCode
 		}
-		return rollback(req, entry, before, rollbackPath, code, err.Error(), err)
+		return rollback(ctx, req, entry, before, rollbackPath, code, err.Error(), err)
 	}
 	// The committed file is live but the transaction is not closed yet: a
 	// finalize failure must restore the previous config rather than record a
@@ -213,7 +213,7 @@ func Apply(ctx context.Context, req Request) (Entry, error) {
 	if req.Finalize != nil {
 		if err := req.Finalize(entry.NewSHA256); err != nil {
 			reason := "post-commit finalize failed: " + err.Error()
-			return rollback(req, entry, before, rollbackPath, 0, reason,
+			return rollback(ctx, req, entry, before, rollbackPath, 0, reason,
 				&IOError{Msg: reason})
 		}
 	}
@@ -236,7 +236,7 @@ func reject(req Request, entry Entry, code int, reason string) (Entry, error) {
 	return entry, &runtime.ValidationError{ExitCode: code, Output: reason}
 }
 
-func rollback(req Request, entry Entry, before store.RuntimeSnapshot, rollbackPath string, code int, reason string, cause error) (Entry, error) {
+func rollback(ctx context.Context, req Request, entry Entry, before store.RuntimeSnapshot, rollbackPath string, code int, reason string, cause error) (Entry, error) {
 	entry.ServiceExit = code
 	entry.Reason = reason
 	if err := writeAtomic(req.Target, before.Raw, before.Mode, before.UID, before.GID); err != nil {
@@ -247,6 +247,16 @@ func rollback(req Request, entry Entry, before store.RuntimeSnapshot, rollbackPa
 		return entry, &RecoveryError{Msg: entry.Reason}
 	}
 	syncDir(filepath.Dir(req.Target))
+	// Restoring the old bytes is not enough: the runtime service must be
+	// told to load the previous configuration again, otherwise it keeps the
+	// rejected candidate live while the journal says RolledBack.
+	if err := req.Service.Apply(ctx); err != nil {
+		entry.State = StateRecoveryRequired
+		entry.Reason += "; rollback reload failed: " + err.Error()
+		entry.UpdatedAt = now()
+		_ = req.Journal.Record(entry)
+		return entry, &RecoveryError{Msg: entry.Reason}
+	}
 	_ = os.Remove(rollbackPath)
 	entry.State = StateRolledBack
 	entry.UpdatedAt = now()

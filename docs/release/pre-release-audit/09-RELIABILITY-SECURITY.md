@@ -1,5 +1,8 @@
 # 09 — 可靠性与安全审计
 
+
+> **2026-12-22 独立复核补充**：新增 P1 `SEC-01`（Nginx 组件发布清单无 Ed25519 验签，`internal/nginx/artifact.go:230-258,288-307`）及 P2 SEC-02..12；本轮已修 SEC-05..10（DNS hook 校验、路径注入、证书路径、备份恢复权限、组件重启回滚、下载重定向降级），其余 SEC-01/02/03/04/11/12 与 P3 SEC-13..24 未修。详见 `evidence/round-20261222/audit-security.md` 与 `16-INDEPENDENT-REAUDIT-20261222.md` §2.1/§3。
+
 > 角色：独立安全/可靠性审计（F 角色源码+沙箱验证）与本轮集中修复复测。完整问题表见 `evidence/review-issues.md`；实测 `evidence/scenario.json/.txt`、`evidence/fix-tests.txt`、`evidence/perf.json`（失败回滚）。
 > 环境限制：容器内 uid=1000 + sudo，无 systemd/nginx/Docker/真实 fail2ban/netfilter；未触碰生产服务器、未使用生产签名私钥。
 

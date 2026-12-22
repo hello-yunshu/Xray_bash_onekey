@@ -267,11 +267,23 @@ func apply(ctx context.Context, spec Spec, revert bool) (Report, error) {
 
 	// Persist the union of old and new families: a family that was cleaned at
 	// runtime must also be saved or its stale rule returns after a reboot.
+	// A persistence failure is not a warning: leaving runtime and boot-time
+	// rules divergent is a silent security regression, so roll back both the
+	// runtime rules and the previously written state file.
 	report.Persisted = true
 	for _, fam := range canonicalFamilies(append(append(FamilySet{}, oldFamilies...), newFamilies...)) {
 		if err := persist(ctx, root, fam); err != nil {
 			report.Persisted = false
-			report.Warnings = append(report.Warnings, fmt.Sprintf("persist %s: %v", fam, err))
+			report.RolledBack = true
+			rollbackErr := t.rollback()
+			if rollbackErr == nil {
+				rollbackErr = snapshot.restore()
+			}
+			report.Warnings = append(report.Warnings, fmt.Sprintf("persist %s failed; rolled back: %v", fam, err))
+			if rollbackErr != nil {
+				return report, fmt.Errorf("%w: persist %s: %v; restore: %v", ErrRollback, fam, err, rollbackErr)
+			}
+			return report, fmt.Errorf("persist %s firewall rules: %w", fam, err)
 		}
 	}
 	return report, nil

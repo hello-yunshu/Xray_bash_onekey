@@ -506,9 +506,10 @@ func RemoveUser(raw []byte, inboundIndex int, ident string, shortID ...string) (
 // Reality shortIds are inbound-level credentials: the runtime config holds no
 // per-client association, so removing one user cannot prove which sid was
 // theirs or whether another client still relies on it. The Bash menu reads a
-// separate install_config.reality_clients map, which Go does not maintain; the
-// manager therefore keeps the sid and tells the operator to remove it
-// explicitly via `xray edit --short-id-remove` if that is intended.
+// separate install_config.reality_clients map; Go mirrors that map in its
+// identity sidecar, but a user imported without a binding still cannot be
+// attributed. The manager therefore keeps such an unbound sid and tells the
+// operator to remove it explicitly via `xray edit --short-id-remove`.
 func ShortIDRemovalNotice(raw []byte, inboundIndex int) string {
 	root, err := decode(raw)
 	if err != nil {

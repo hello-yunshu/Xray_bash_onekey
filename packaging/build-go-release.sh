@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${1:-/tmp/idleleo-go-release}"
-VERSION="${VERSION:-0.2.0-phase04}"
+VERSION="${VERSION:-0.3.0-rc.2}"
 GO="${GO:-go}"
 if ! command -v "$GO" >/dev/null 2>&1; then
     GO=/tmp/gotoolchain/go/bin/go
@@ -57,12 +57,13 @@ python3 - "$OUT" "$VERSION" "$COMMIT" "$GOVER" <<'PY'
 import json, os, sys
 out, version, commit, gover = sys.argv[1:5]
 assets = {}
+import hashlib
 for arch in ("amd64", "arm64"):
-    name = f"idleleo-linux-{arch}"
-    path = os.path.join(out, name)
-    import hashlib
-    h = hashlib.sha256(open(path, "rb").read()).hexdigest()
-    assets[f"linux-{arch}"] = {"name": name, "sha256": h, "size": os.path.getsize(path)}
+    for key, name in ((f"linux-{arch}", f"idleleo-linux-{arch}"),
+                      (f"linux-{arch}-recover", f"idleleo-recover-linux-{arch}")):
+        path = os.path.join(out, name)
+        h = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        assets[key] = {"name": name, "sha256": h, "size": os.path.getsize(path)}
 manifest = {
     "schemaVersion": 1,
     "channel": "go",

@@ -1,5 +1,8 @@
 # 06 — 回归与功能缺口清单（Regressions）
 
+
+> **2026-12-22 独立复核更新**：本文件为历史回归记录，最终口径以 `16-INDEPENDENT-REAUDIT-20261222.md` 与修正后的 `04/05` 为准。独立复核恢复 4 项 PARTIAL（T03 更新失败治理/自动 acme 降级、W03 失败记录层、N02 三层回滚、G08 分享导出完整性）与 1 项 UNVERIFIED（I09 中转卸载残留），并新增更新失败记录 L03、tested_version L04、中转后端测试 L01、多传输分享 L06、卸载交互 L11 等缺口；F02:772 与 F20:353 存在无条件 `check(True)`；历史证据不绑定当前 HEAD；F20/F25 `APPROVED_SAFE_DIVERGENCE` 缺批准/损失/缓解记录。当前统计：FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 7 / UNVERIFIED 1。
+
 > 定义：`REGRESSION` = Go 已有实现但覆盖/行为显著劣于 Bash；`MISSING` = Bash 功能未实现；`PARTIAL` = 实现不完整/存在用户可见差异；`UNVERIFIED` = 环境受限未验证。**PARTIAL/MISSING/UNVERIFIED 不计入通过。**
 > `修复提交` 列仅记录“完全关闭（结果达到 FULL_EQUIVALENT/FULL_BETTER）”的条目；仍有残余缺口的条目修复提交记为 `-`。本轮 P1 修复提交：`41db2b30b`（`audit/pre-release-20261220` 本地提交，未合 main/未推 tag/未发 Release）。
 > 数字由 `04-FEATURE-PARITY-MATRIX.csv` 自动计算（与 `05-FEATURE-PARITY-STATS.json` 一致）。证据位于 `docs/release/pre-release-audit/evidence/`。

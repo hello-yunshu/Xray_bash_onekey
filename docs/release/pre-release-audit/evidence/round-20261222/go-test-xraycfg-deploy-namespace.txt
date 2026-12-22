@@ -1,0 +1,18 @@
+go version go1.27.4 linux/amd64
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.178s
+--- FAIL: TestSetSNIGuardDecoyGeneratesSite (0.00s)
+    guard_test.go:142: decoy domain decoy.example.com resolves to 127.0.0.1, which does not include this host; point DNS at this server first
+--- FAIL: TestInspectSNIGuardDecoyServerNameMustBeVerified (0.00s)
+    --- FAIL: TestInspectSNIGuardDecoyServerNameMustBeVerified/missing_server_name (0.00s)
+        guard_test.go:415: decoy domain decoy.example.com resolves to 127.0.0.1, which does not include this host; point DNS at this server first
+    --- FAIL: TestInspectSNIGuardDecoyServerNameMustBeVerified/invalid_domain (0.00s)
+        guard_test.go:415: decoy domain decoy.example.com resolves to 127.0.0.1, which does not include this host; point DNS at this server first
+    --- FAIL: TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name (0.00s)
+        guard_test.go:415: decoy domain decoy.example.com resolves to 127.0.0.1, which does not include this host; point DNS at this server first
+--- FAIL: TestInspectSNIGuardDecoyRequiresMetadataDomain (0.00s)
+    guard_test.go:449: decoy domain decoy.example.com resolves to 127.0.0.1, which does not include this host; point DNS at this server first
+--- FAIL: TestDefaultProbeOriginTrustedCA (0.00s)
+    probe_test.go:149: probe against CA-signed origin: origin unreachable: tcp connect to 127.0.0.1:39929 failed: dial tcp 127.0.0.1:39929: connect: network is unreachable
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	14.181s
+FAIL

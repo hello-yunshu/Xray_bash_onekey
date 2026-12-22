@@ -9,7 +9,9 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/go-acme/lego/v5/challenge"
@@ -238,12 +240,21 @@ func newDNSProvider(cfg Config) (challenge.Provider, error) {
 		if hook == "" {
 			return nil, fmt.Errorf("--dns-provider exec requires --dns-hook (or IDLELEO_ACME_DNS_HOOK)")
 		}
+		if !filepath.IsAbs(hook) {
+			return nil, fmt.Errorf("dns hook %s must be an absolute path", hook)
+		}
 		info, err := os.Lstat(hook)
 		if err != nil {
 			return nil, fmt.Errorf("dns hook %s is unavailable: %w", hook, err)
 		}
 		if info.Mode()&os.ModeSymlink != 0 || !info.Mode().IsRegular() || info.Mode().Perm()&0o111 == 0 {
 			return nil, fmt.Errorf("dns hook %s must be a regular executable file", hook)
+		}
+		if info.Mode().Perm()&0o022 != 0 {
+			return nil, fmt.Errorf("dns hook %s must not be writable by group or others", hook)
+		}
+		if st, ok := info.Sys().(*syscall.Stat_t); ok && st.Uid != 0 && int(st.Uid) != os.Geteuid() {
+			return nil, fmt.Errorf("dns hook %s must be owned by root or the manager user", hook)
 		}
 		return &execDNSProvider{program: hook, propagationTimeout: propagation, pollingInterval: polling}, nil
 	case DNSProviderRFC2136:

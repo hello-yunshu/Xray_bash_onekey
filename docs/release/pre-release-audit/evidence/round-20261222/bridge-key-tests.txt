@@ -1,0 +1,22 @@
+=== RUN   TestAuditRealityDirectConvertible
+--- PASS: TestAuditRealityDirectConvertible (0.01s)
+=== RUN   TestAuditXTLSBlocked
+--- PASS: TestAuditXTLSBlocked (0.00s)
+=== RUN   TestAuditAlreadyMigratedBlocked
+--- PASS: TestAuditAlreadyMigratedBlocked (0.00s)
+=== RUN   TestPrepareLeavesRuntimeEntryCronUntouched
+--- PASS: TestPrepareLeavesRuntimeEntryCronUntouched (3.33s)
+=== RUN   TestActivateSwitchesEntryAndCronOnly
+--- PASS: TestActivateSwitchesEntryAndCronOnly (0.07s)
+=== RUN   TestPrepareRefusesUnfinishedJournal
+--- PASS: TestPrepareRefusesUnfinishedJournal (0.01s)
+=== RUN   TestRecoverActivatingRestoresEntryAndCron
+--- PASS: TestRecoverActivatingRestoresEntryAndCron (0.04s)
+=== RUN   TestRecoverIdempotentRolledBack
+--- PASS: TestRecoverIdempotentRolledBack (0.01s)
+=== RUN   TestRecoverAfterMetadataCrashLeavesNoHalfMigration
+--- PASS: TestRecoverAfterMetadataCrashLeavesNoHalfMigration (0.06s)
+=== RUN   TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets
+--- PASS: TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.544s

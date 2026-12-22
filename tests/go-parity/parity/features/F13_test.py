@@ -229,6 +229,7 @@ def main(f):
     pubgen = f.run(["openssl", "pkey", "-in", SIGNING_KEY, "-pubout", "-out", pub], timeout=20, redact=True)
     f.check(pubgen.rc == 0, "component verification key exported")
     f.env["IDLELEO_RELEASE_PUBKEY_FILE"] = str(pub)
+    f.env["IDLELEO_ALLOW_TEST_PUBKEY"] = "1"
 
     f.need(f.bash_repo is not None,
            "F13 requires --bash-repo for the Bash version_compare baseline")

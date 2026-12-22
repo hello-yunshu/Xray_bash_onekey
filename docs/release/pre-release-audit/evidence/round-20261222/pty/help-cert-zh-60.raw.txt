@@ -1,0 +1,7 @@
+用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）
+  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件
+  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136
+  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）
+--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。
+DNS-01 的 exec 会以 "present|cleanup FQDN VALUE" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。
+敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。

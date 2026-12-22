@@ -1,0 +1,3 @@
+用法：idleleo xray logs clean [--yes] [--json] [--container]
+不加 --yes 时只说明清理范围，不会更改任何内容。加上 --yes 后，会清空 Xray 和 Nginx 日志目录下的 *.log 文件。
+写入容器根目录需要 --container。--json 返回结构化结果。

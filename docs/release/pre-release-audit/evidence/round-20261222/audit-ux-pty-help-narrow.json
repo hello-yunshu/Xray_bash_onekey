@@ -1,0 +1,506 @@
+[
+  {
+    "name": "help-stats-zh-40",
+    "argv": [
+      "--lang",
+      "zh",
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "line_count": 6,
+    "overflow": [
+      {
+        "line": 1,
+        "width": 80,
+        "cols": 40,
+        "text": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]"
+      },
+      {
+        "line": 2,
+        "width": 74,
+        "cols": 40,
+        "text": "       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]"
+      },
+      {
+        "line": 3,
+        "width": 60,
+        "cols": 40,
+        "text": "       idleleo stats --reset --yes [--json] [--pattern 模式]"
+      },
+      {
+        "line": 4,
+        "width": 84,
+        "cols": 40,
+        "text": "默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。"
+      },
+      {
+        "line": 5,
+        "width": 48,
+        "cols": 40,
+        "text": "真实主机需要 root；--path 路径限定在 --root 下。"
+      },
+      {
+        "line": 6,
+        "width": 53,
+        "cols": 40,
+        "text": "示例：idleleo stats --watch --interval 5s --samples 3"
+      }
+    ]
+  },
+  {
+    "name": "help-cert-zh-40",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 1,
+        "width": 66,
+        "cols": 40,
+        "text": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）"
+      },
+      {
+        "line": 2,
+        "width": 70,
+        "cols": 40,
+        "text": "  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件"
+      },
+      {
+        "line": 3,
+        "width": 78,
+        "cols": 40,
+        "text": "  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136"
+      },
+      {
+        "line": 4,
+        "width": 77,
+        "cols": 40,
+        "text": "  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）"
+      },
+      {
+        "line": 5,
+        "width": 111,
+        "cols": 40,
+        "text": "--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。"
+      },
+      {
+        "line": 6,
+        "width": 173,
+        "cols": 40,
+        "text": "DNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。"
+      },
+      {
+        "line": 7,
+        "width": 91,
+        "cols": 40,
+        "text": "敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。"
+      }
+    ]
+  },
+  {
+    "name": "help-xray-zh-40",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "line_count": 3,
+    "overflow": [
+      {
+        "line": 1,
+        "width": 41,
+        "cols": 40,
+        "text": "用法：idleleo xray <subcommand> [options]"
+      },
+      {
+        "line": 2,
+        "width": 126,
+        "cols": 40,
+        "text": "可用参数：api balance block cert config generate guard install logs nginx-files recover relay share tls traffic uninstall user"
+      }
+    ]
+  },
+  {
+    "name": "help-stats-zh-60",
+    "argv": [
+      "--lang",
+      "zh",
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 60,
+    "line_count": 6,
+    "overflow": [
+      {
+        "line": 1,
+        "width": 80,
+        "cols": 60,
+        "text": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]"
+      },
+      {
+        "line": 2,
+        "width": 74,
+        "cols": 60,
+        "text": "       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]"
+      },
+      {
+        "line": 4,
+        "width": 84,
+        "cols": 60,
+        "text": "默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。"
+      }
+    ]
+  },
+  {
+    "name": "help-cert-zh-60",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 60,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 1,
+        "width": 66,
+        "cols": 60,
+        "text": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）"
+      },
+      {
+        "line": 2,
+        "width": 70,
+        "cols": 60,
+        "text": "  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件"
+      },
+      {
+        "line": 3,
+        "width": 78,
+        "cols": 60,
+        "text": "  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136"
+      },
+      {
+        "line": 4,
+        "width": 77,
+        "cols": 60,
+        "text": "  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）"
+      },
+      {
+        "line": 5,
+        "width": 111,
+        "cols": 60,
+        "text": "--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。"
+      },
+      {
+        "line": 6,
+        "width": 173,
+        "cols": 60,
+        "text": "DNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。"
+      },
+      {
+        "line": 7,
+        "width": 91,
+        "cols": 60,
+        "text": "敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。"
+      }
+    ]
+  },
+  {
+    "name": "help-xray-zh-60",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 60,
+    "line_count": 3,
+    "overflow": [
+      {
+        "line": 2,
+        "width": 126,
+        "cols": 60,
+        "text": "可用参数：api balance block cert config generate guard install logs nginx-files recover relay share tls traffic uninstall user"
+      }
+    ]
+  },
+  {
+    "name": "help-stats-zh-80",
+    "argv": [
+      "--lang",
+      "zh",
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 6,
+    "overflow": [
+      {
+        "line": 4,
+        "width": 84,
+        "cols": 80,
+        "text": "默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。"
+      }
+    ]
+  },
+  {
+    "name": "help-cert-zh-80",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 5,
+        "width": 111,
+        "cols": 80,
+        "text": "--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。"
+      },
+      {
+        "line": 6,
+        "width": 173,
+        "cols": 80,
+        "text": "DNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。"
+      },
+      {
+        "line": 7,
+        "width": 91,
+        "cols": 80,
+        "text": "敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。"
+      }
+    ]
+  },
+  {
+    "name": "help-xray-zh-80",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 3,
+    "overflow": [
+      {
+        "line": 2,
+        "width": 126,
+        "cols": 80,
+        "text": "可用参数：api balance block cert config generate guard install logs nginx-files recover relay share tls traffic uninstall user"
+      }
+    ]
+  },
+  {
+    "name": "help-cert-en-80",
+    "argv": [
+      "--lang",
+      "en",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 3,
+        "width": 82,
+        "cols": 80,
+        "text": "  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136"
+      },
+      {
+        "line": 5,
+        "width": 135,
+        "cols": 80,
+        "text": "--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set)."
+      },
+      {
+        "line": 6,
+        "width": 175,
+        "cols": 80,
+        "text": "DNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm."
+      },
+      {
+        "line": 7,
+        "width": 112,
+        "cols": 80,
+        "text": "Secrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA."
+      }
+    ]
+  },
+  {
+    "name": "help-cert-fr-80",
+    "argv": [
+      "--lang",
+      "fr",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 2,
+        "width": 83,
+        "cols": 80,
+        "text": "  HTTP-01 : --domain DOMAINE --webroot DOSSIER --cert-out FICHIER --key-out FICHIER"
+      },
+      {
+        "line": 3,
+        "width": 85,
+        "cols": 80,
+        "text": "  DNS-01 :  --domain DOMAINE|*.DOMAINE --challenge dns-01 --dns-provider exec|rfc2136"
+      },
+      {
+        "line": 5,
+        "width": 155,
+        "cols": 80,
+        "text": "--production sélectionne le répertoire de production Let’s Encrypt (un précontrôle staging s’exécute sauf si --directory ou --no-staging-check est défini)."
+      },
+      {
+        "line": 6,
+        "width": 184,
+        "cols": 80,
+        "text": "DNS-01 exec lance --dns-hook avec \"present|cleanup FQDN VALUE\" ; rfc2136 utilise --dns-nameserver et éventuellement --dns-zone et --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm."
+      },
+      {
+        "line": 7,
+        "width": 138,
+        "cols": 80,
+        "text": "Les secrets sont masqués dans les journaux ; préférez les variables d’environnement IDLELEO_ACME_*. renew --dry-run ne contacte aucune CA."
+      }
+    ]
+  },
+  {
+    "name": "help-cert-fa-80",
+    "argv": [
+      "--lang",
+      "fa",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 5,
+        "width": 135,
+        "cols": 80,
+        "text": "--production پوشهٔ تولید Let’s Encrypt را انتخاب می‌کند (پیش‌بررسی staging اجرا می‌شود مگر --directory یا --no-staging-check داده شود)."
+      },
+      {
+        "line": 6,
+        "width": 216,
+        "cols": 80,
+        "text": "در DNS-01، حالت exec اسکریپت --dns-hook را با \"present|cleanup FQDN VALUE\" اجرا می‌کند؛ rfc2136 از --dns-nameserver و به‌صورت اختیاری --dns-zone و --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm"
+      },
+      {
+        "line": 7,
+        "width": 126,
+        "cols": 80,
+        "text": "اطلاعات حساس در گزارش‌ها پوشانده می‌شود؛ متغیرهای محیطی IDLELEO_ACME_* را ترجیح دهید. renew --dry-run با هیچ CA تماس نمی‌گیرد."
+      }
+    ]
+  },
+  {
+    "name": "help-cert-ru-80",
+    "argv": [
+      "--lang",
+      "ru",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 5,
+        "width": 159,
+        "cols": 80,
+        "text": "--production выбирает производственный каталог Let’s Encrypt (предварительная проверка staging выполняется, если не заданы --directory или --no-staging-check)."
+      },
+      {
+        "line": 6,
+        "width": 197,
+        "cols": 80,
+        "text": "DNS-01 exec запускает --dns-hook с аргументами \"present|cleanup FQDN VALUE\"; rfc2136 использует --dns-nameserver и необязательные --dns-zone и --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm."
+      },
+      {
+        "line": 7,
+        "width": 119,
+        "cols": 80,
+        "text": "Секреты скрываются в журналах; предпочтительны переменные окружения IDLELEO_ACME_*. renew --dry-run не обращается к CA."
+      }
+    ]
+  },
+  {
+    "name": "help-cert-ko-80",
+    "argv": [
+      "--lang",
+      "ko",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": [
+      {
+        "line": 3,
+        "width": 82,
+        "cols": 80,
+        "text": "  DNS-01:  --domain 도메인|*.도메인 --challenge dns-01 --dns-provider exec|rfc2136"
+      },
+      {
+        "line": 5,
+        "width": 136,
+        "cols": 80,
+        "text": "--production은 Let’s Encrypt 프로덕션 디렉터리를 선택합니다(--directory 또는 --no-staging-check가 없으면 staging 사전 검사를 먼저 실행)."
+      },
+      {
+        "line": 6,
+        "width": 187,
+        "cols": 80,
+        "text": "DNS-01의 exec는 --dns-hook을 \"present|cleanup FQDN VALUE\"로 실행하며, rfc2136은 --dns-nameserver와 선택적 --dns-zone 및 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm을 사용합니다."
+      },
+      {
+        "line": 7,
+        "width": 108,
+        "cols": 80,
+        "text": "비밀 값은 로그에서 가려지며 IDLELEO_ACME_* 환경 변수를 권장합니다. renew --dry-run은 CA와 통신하지 않습니다."
+      }
+    ]
+  }
+]

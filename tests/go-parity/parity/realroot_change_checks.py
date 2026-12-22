@@ -26,6 +26,7 @@ GO = "/work/bin/idleleo"
 XRAY_SRC = "/opt/xray/xray"
 INSTALLED_BIN = Path("/usr/local/bin/xray")
 UNIT = Path("/etc/systemd/system/xray.service")
+START_LIMIT_DROPIN = Path("/etc/systemd/system/xray.service.d/10-test-no-start-limit.conf")
 CONFIG = Path("/etc/idleleo/conf/xray/config.json")
 META = Path("/etc/idleleo/v1/metadata.json")
 JOURNAL = Path("/var/lib/idleleo/transactions/phase01.json")
@@ -34,6 +35,7 @@ ROLLBACK = CONFIG.parent / ".idleleo-phase01-rollback"
 CANDIDATE_GLOB = ".idleleo-phase01-candidate-*"
 HOOK_APPLY = Path("/usr/local/bin/idleleo-xray-apply")
 HOOK_FAIL = Path("/usr/local/bin/idleleo-xray-fail")
+FAIL_ONCE = Path("/run/idleleo-fail-once")
 HOOK_KILL = Path("/usr/local/bin/idleleo-xray-kill-once")
 KILL_ARMED = Path("/run/idleleo-kill-armed")
 BASE_PORT = 18443
@@ -142,7 +144,15 @@ def xray_test(path=CONFIG):
 
 def write_hooks():
     HOOK_APPLY.write_text("#!/bin/sh\nset -eu\nsystemctl restart xray\n")
-    HOOK_FAIL.write_text("#!/bin/sh\nset -eu\nexit 1\n")
+    HOOK_FAIL.write_text(
+        "#!/bin/sh\n"
+        "set -eu\n"
+        "if [ ! -f /run/idleleo-fail-once ]; then\n"
+        "    : > /run/idleleo-fail-once\n"
+        "    exit 1\n"
+        "fi\n"
+        "systemctl restart xray\n"
+    )
     HOOK_KILL.write_text(
         "#!/bin/sh\n"
         "set -eu\n"
@@ -161,12 +171,14 @@ def cleanup_install():
     sh(["systemctl", "stop", "xray"], timeout=30, ack=False)
     sh(["systemctl", "disable", "xray"], timeout=30, ack=False)
     UNIT.unlink(missing_ok=True)
+    shutil.rmtree(START_LIMIT_DROPIN.parent, ignore_errors=True)
     INSTALLED_BIN.unlink(missing_ok=True)
     for path in (Path("/etc/idleleo"), Path("/var/lib/idleleo"), Path("/var/log/idleleo")):
         shutil.rmtree(path, ignore_errors=True)
     for hook in (HOOK_APPLY, HOOK_FAIL, HOOK_KILL):
         hook.unlink(missing_ok=True)
     KILL_ARMED.unlink(missing_ok=True)
+    FAIL_ONCE.unlink(missing_ok=True)
     sh(["systemctl", "daemon-reload"], timeout=30, ack=False)
 
 
@@ -216,6 +228,12 @@ def phase_install():
                 f"metadata runtimeSha256={meta.get('runtimeSha256')} != {sha256(CONFIG)}")
         ident = service_identity()
         require_active(ident, "install")
+        # This fixture restarts the service many times within a couple of
+        # seconds; disable systemd's burst limiter so test timing cannot trip
+        # start-limit-hit during the rollback/recover checks.
+        START_LIMIT_DROPIN.parent.mkdir(parents=True, exist_ok=True)
+        START_LIMIT_DROPIN.write_text("[Unit]\nStartLimitIntervalSec=0\n")
+        sh(["systemctl", "daemon-reload"], timeout=30, ack=False)
         write_hooks()
         audit = AUDIT.read_text() if AUDIT.is_file() else ""
         require("mode=container" in audit, "install did not record a container write in the audit log")
@@ -365,11 +383,12 @@ def phase_validator_failure():
 def phase_service_failure():
     def do():
         before = sha256(CONFIG)
-        pid = service_identity()["pid"]
+        ident = service_identity()
+        FAIL_ONCE.unlink(missing_ok=True)
         p = change_port(BASE_PORT + 2, HOOK_FAIL)
         require(p.returncode == 9, f"service failure rc={p.returncode}: {p.stderr[:300]}")
         require(sha256(CONFIG) == before, "service failure did not roll the config back")
-        require(service_identity()["pid"] == pid, "failed apply unexpectedly changed the unit")
+        require_restarted(ident, service_identity(), "service failure rollback reload")
         xray_test()
         last = journal_last()
         require(last and last["state"] == "ROLLED_BACK", f"journal last={last}")

@@ -1,0 +1,143 @@
+[
+  {
+    "name": "nontty-no-args",
+    "argv": [],
+    "exit_code": 2,
+    "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+    "stderr": "未检测到 TTY：不进入交互菜单\n",
+    "stdout_bytes": 984,
+    "stderr_bytes": 41
+  },
+  {
+    "name": "nontty-help",
+    "argv": [
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+    "stderr": "",
+    "stdout_bytes": 984,
+    "stderr_bytes": 0
+  },
+  {
+    "name": "nontty-version",
+    "argv": [
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "idleleo 0.2.0-phase04（Go）\n",
+    "stderr": "",
+    "stdout_bytes": 30,
+    "stderr_bytes": 0
+  },
+  {
+    "name": "nontty-unknown",
+    "argv": [
+      "definitely-not-a-command"
+    ],
+    "exit_code": 2,
+    "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+    "stderr": "",
+    "stdout_bytes": 984,
+    "stderr_bytes": 0
+  },
+  {
+    "name": "nontty-status-sandbox-root-first",
+    "argv": [
+      "--root",
+      "/tmp/idleleo-audit-home",
+      "status"
+    ],
+    "exit_code": 3,
+    "stdout": "",
+    "stderr": "未安装：缺少管理器 metadata；只读命令不会创建文件\n",
+    "stdout_bytes": 0,
+    "stderr_bytes": 70
+  },
+  {
+    "name": "nontty-status-sandbox-root-last",
+    "argv": [
+      "status",
+      "--root",
+      "/tmp/idleleo-audit-home"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "unknown flag: --root\n",
+    "stdout_bytes": 0,
+    "stderr_bytes": 21
+  },
+  {
+    "name": "nontty-status-json",
+    "argv": [
+      "--root",
+      "/tmp/idleleo-audit-home",
+      "status",
+      "--json"
+    ],
+    "exit_code": 3,
+    "stdout": "",
+    "stderr": "未安装：缺少管理器 metadata；只读命令不会创建文件\n",
+    "stdout_bytes": 0,
+    "stderr_bytes": 70
+  },
+  {
+    "name": "nontty-help-term-dumb",
+    "argv": [
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+    "stderr": "",
+    "stdout_bytes": 984,
+    "stderr_bytes": 0
+  },
+  {
+    "name": "nontty-help-no-color",
+    "argv": [
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+    "stderr": "",
+    "stdout_bytes": 984,
+    "stderr_bytes": 0
+  },
+  {
+    "name": "nontty-lang-unknown",
+    "argv": [
+      "--lang",
+      "xx"
+    ],
+    "exit_code": 2,
+    "stdout": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+    "stderr": "",
+    "stdout_bytes": 1003,
+    "stderr_bytes": 0
+  },
+  {
+    "name": "nontty-show-nonroot",
+    "argv": [
+      "show"
+    ],
+    "exit_code": 6,
+    "stdout": "",
+    "stderr": "权限不足：root required\n",
+    "stdout_bytes": 0,
+    "stderr_bytes": 29
+  },
+  {
+    "name": "nontty-xray-xtls-removed",
+    "argv": [
+      "xray",
+      "install",
+      "--mode",
+      "xtls-removed"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "XTLS 模式已移除，无法再安装。\n失败步骤：旧入口 -4/--install-xtls。\n原因：Xray 26.x 已不再支持 XTLS。\n影响：未做任何更改，无需回滚。\n下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。\n",
+    "stdout_bytes": 0,
+    "stderr_bytes": 294
+  }
+]

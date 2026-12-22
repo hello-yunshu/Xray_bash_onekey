@@ -1,8 +1,11 @@
 # 15 — P2/P3 最终去向表（2026-12-21 RC 预发布完成轮）
 
+
+> **2026-12-22 独立复核更正（优先于下文）**：下文“P2 已无未修复项/仅余 3 PARTIAL”不再成立。新增/复核出 P1 SEC-01（未修）、P2 多项（GO-B-01/02/03/04/05/10、SEC-02/03/04/11/12、D-01/I-01、L01/L03/L04/L06/L11 等均未修）；已在 `cc7b9813e` 修复 14 项并更新矩阵 5 行（T03/W03/N02/G08→PARTIAL，I09→UNVERIFIED）。2026-12-22 用户确认 R11/N11 维持“不做”，二者结果统一记为 `INTENTIONAL_DIFFERENCE`（用户批准的设计差异/已决事项）；最终统计 FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 5 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2，p3Open 0。完整去向见 `16-INDEPENDENT-REAUDIT-20261222.md` §3–§4；下文为历史轮记录。
+
 > 口径：本轮以 `04-FEATURE-PARITY-MATRIX.csv` 的 `结果/修复提交/严重级别` 为准；`recompute_stats.py` 重算输出 `MATCHES 05-FEATURE-PARITY-STATS.json`。
 > 统计：total 183；FULL_BETTER 13 / FULL_EQUIVALENT 167 / PARTIAL 3 / MISSING 0 / UNVERIFIED 0；verifiedRows 180（98.4%），bashImplemented 171/171，goParityAchieved 168/171；p0Open 0、p1Open 0、p2Open 0、p3Open 2。
-> 仿真/虚拟环境结论均明确标注，不冒充真实公网/物理宿主。P2 已无“不做/未修复”项；仅 P3 N11/R11 按任务授权保留“不做”，最终仍待用户拍板确认。
+> 仿真/虚拟环境结论均明确标注，不冒充真实公网/物理宿主。历史轮“P2 已无未修复项”已被 2026-12-22 独立复核推翻（见 16 §4）；P3 N11/R11 已于 2026-12-22 经用户确认维持“不做”，记为 `INTENTIONAL_DIFFERENCE`（已批准设计差异）。
 
 ## 1. P2 汇总（99 项）
 
@@ -29,7 +32,7 @@
 
 | 编号 | 功能名称 | 结论 | 理由 |
 |---|---|---|---|
-| R07 | Go 打包/发布引导 | PARTIAL（RC 预发布已实测成功；stable 发布边界按用户决策未执行） | 用户决策**不发 Go 正式版、仅发 RC 预发布**。RC 全链路已于真实 GitHub Actions run `50865502795`（main `82ecb1ac7`）实测成功：F01–F28 全 PASS、生产 Ed25519 签名与内嵌公钥校验 PASS、SHA256SUMS 4/4 OK、创建 `go-v0.3.0-rc.1`（`prerelease=true`）、API 仓库稳定 bridge 清单未覆盖、无 Go 正式 tag/Release、Bash v3.3.7 默认入口未改（证据 `evidence/round-20261221-rc-release.txt`）。因只发 RC、未执行 stable 发布边界，保持 PARTIAL，不提前写 GO；正式版是否批准待用户拍板。 |
+| R07 | Go 打包/发布引导 | PARTIAL（RC 预发布已实测成功；stable 发布边界按用户决策未执行） | 用户决策**不发 Go 正式版、仅发 RC 预发布**。RC 全链路已于真实 GitHub Actions run `50865502795`（main `82ecb1ac7`）实测成功：F01–F28 全 PASS、生产 Ed25519 签名与内嵌公钥校验 PASS、SHA256SUMS 4/4 OK、创建 `go-v0.3.0-rc.1`（`prerelease=true`）、API 仓库稳定 bridge 清单未覆盖、无 Go 正式 tag/Release、Bash v3.3.7 默认入口未改（证据 `evidence/round-20261221-rc-release.txt`）。因只发 RC、未执行 stable 发布边界，保持 PARTIAL，不提前写 GO；正式版审批须另行进行（2026-12-22 用户仅确认 R11/N11 维持不做，不改变 stable 裁决）。 |
 
 ## 2. P3 逐项结论（9 项）
 
@@ -42,13 +45,13 @@
 | GO09 | 机器可读 JSON 输出与统一退出码 | FULL_BETTER | 已有实现，本轮全量单测/CLI 回归复测通过。 |
 | GO10 | doctor / ops summary / status 诊断聚合 | FULL_BETTER | 已有实现，本轮全量单测复测通过。 |
 | GO12 | 容器根目录/沙箱安全模式 | FULL_BETTER | 已有实现，本轮全量单测/容器审计复测通过。 |
-| N11 | SNI Guard 默认值回填 | PARTIAL（维持“不做”，按任务授权保留，**待用户最终拍板确认**） | **不影响功能的依据**：Bash 仅在每次可变启动时回填 SNI Guard 默认值；Go 新装/沿用旧配置不写默认回填，但 `xray guard show/set` 与真实 nginx 的 isolate/reject/decoy 三策略切换/清理均已验证（`round-20261221-n06-guard.txt`）。用户可见功能无缺失；迁移/升级时按当前配置显式选择策略即可，Go 不写隐藏默认值更安全、可预测，保持现有默认不构成 RC 阻塞。 |
-| R11 | 环境变量行为开关 | PARTIAL（维持“不做”，按任务授权保留，**待用户最终拍板确认**） | **不影响功能的依据**：Bash 的 `DESTDIR/_TEST_MODE`/缓存目录等环境变量是 Bash 外壳实现细节；Go 以 `--root/--container/--json/--lang` 及显式环境变量提供隔离/测试/输出控制，配置/安装/更新/卸载/菜单/证书/Rill 核心路径均不依赖这些 Bash 变量。旧自动化脚本迁移时改写为参数即可；Go 自有 `--root` marker/`--container` 门闩模型更明确、更安全，因此维持不做不影响任何核心功能。 |
+| N11 | SNI Guard 默认值回填 | INTENTIONAL_DIFFERENCE（2026-12-22 用户确认维持“不做”，已批准设计差异） | **不影响功能的依据**：Bash 仅在每次可变启动时回填 SNI Guard 默认值；Go 新装/沿用旧配置不写默认回填，但 `xray guard show/set` 与真实 nginx 的 isolate/reject/decoy 三策略切换/清理均已验证（`round-20261221-n06-guard.txt`）。用户可见功能无缺失；迁移/升级时按当前配置显式选择策略即可，Go 不写隐藏默认值更安全、可预测，保持现有默认不构成阻塞；2026-12-22 用户已明确确认维持不做并接受该设计。 |
+| R11 | 环境变量行为开关 | INTENTIONAL_DIFFERENCE（2026-12-22 用户确认维持“不做”，已批准设计差异） | **不影响功能的依据**：Bash 的 `DESTDIR/_TEST_MODE`/缓存目录等环境变量是 Bash 外壳实现细节；Go 以 `--root/--container/--json/--lang` 及显式环境变量提供隔离/测试/输出控制，配置/安装/更新/卸载/菜单/证书/Rill 核心路径均不依赖这些 Bash 变量。旧自动化脚本迁移时改写为参数即可；Go 自有 `--root` marker/`--container` 门闩模型更明确、更安全，因此维持不做不影响任何核心功能；2026-12-22 用户已明确确认维持不做并接受 Go 现有参数/沙箱模型。 |
 
-## 3. 仍需用户拍板
+## 3. 人工审批与已决事项
 
 1. **是否批准 Go 正式版（stable）**：当前裁决为 **NO-GO for stable**（未宣布 GO）；RC 预发布 `0.3.0-rc.1` 已完成全链路实测并发布（run `50865502795`，`prerelease=true`），未创建 Go 正式 tag/Release，API 稳定 bridge 清单未覆盖，Bash v3.3.7 仍为默认入口。若批准正式版，另按正常流程以 `channel=stable` 触发流水线。
-2. **N11/R11 是否维持“不做”**：本轮按任务授权暂以“不做”保留并在 §2 写清不影响功能依据，但最终确认仍归用户；如要求实现，另开后续 PR，不阻塞 RC。
+2. **已决（2026-12-22）：N11/R11 维持“不做”**：用户明确确认按推荐方案接受 Go 现有设计（参数/沙箱模型替代 Bash 外壳环境变量；不写 SNI Guard 隐藏默认值、按当前配置显式设置策略），矩阵结果统一为 `INTENTIONAL_DIFFERENCE`，作为用户批准的设计差异关闭；不再属于待决事项，如未来要求实现另开后续 PR。
 
 ## 4. 验证环境声明
 

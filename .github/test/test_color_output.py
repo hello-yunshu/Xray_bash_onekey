@@ -349,6 +349,12 @@ def ansi_category(rel, line):
             and "/invalidated-attempts/" not in posix
             and posix.endswith((".pty.log", ".screen.log", ".race.log", ".raw.log", ".screen.prefix.log", "-screen.prefix.log"))):
         return "terminal-evidence"
+    if ((posix.startswith(audit_root) or posix.startswith("docs/release/pre-release-audit/"))
+            and "/evidence/" in posix
+            and "/pty/" in posix and suffix in {".txt", ".log"}):
+        # Menu/help PTY captures are recorded terminal output (raw screen
+        # frames), not executable product source or documentation examples.
+        return "terminal-evidence"
     if (posix.startswith(audit_root) and "/evidence/" in posix
             and "/gates/" in posix and suffix == ".log"):
         # CI/test gate logs preserve scanner counterexamples and console ANSI

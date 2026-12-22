@@ -75,3 +75,17 @@ func TestRedactProtectsSecretFieldsWithoutMaskingMainPID(t *testing.T) {
 		t.Fatalf("secret value leaked after redaction: %q", out)
 	}
 }
+
+func TestRedactDiagnosticMasksExtendedSecretShapes(t *testing.T) {
+	in := "EAB_HMAC=0123456789abcdef0123456789abcdef\n" +
+		"tsig_key: dGVzaWcta2V5LW1hdGVyaWFs\n" +
+		"Bearer abcdefghijklmnop.qrstuvwx\n" +
+		"opaque 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n" +
+		"uuid 123e4567-e89b-12d3-a456-426614174000\n"
+	out := RedactDiagnostic(in)
+	for _, secret := range []string{"0123456789abcdef0123456789abcdef", "dGVzaWcta2V5LW1hdGVyaWFs", "abcdefghijklmnop", "123e4567-e89b-12d3-a456-426614174000"} {
+		if strings.Contains(out, secret) {
+			t.Fatalf("secret %q leaked: %q", secret, out)
+		}
+	}
+}

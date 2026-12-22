@@ -1,0 +1,14 @@
+Usage : idleleo xray cert issue|renew [options] [--dry-run pour renew]
+HTTP-01 : --domain DOMAINE --webroot DOSSIER --cert-out FICHIER --key-out
+FICHIER
+DNS-01 : --domain DOMAINE|*.DOMAINE --challenge dns-01 --dns-provider
+exec|rfc2136
+EAB : --eab-kid KID --eab-hmac BASE64URL (ou IDLELEO_ACME_EAB_KID/HMAC)
+--production sélectionne le répertoire de production Let’s Encrypt (un
+précontrôle staging s’exécute sauf si --directory ou --no-staging-check est
+défini).
+DNS-01 exec lance --dns-hook avec "present|cleanup FQDN VALUE" ; rfc2136 utilise
+--dns-nameserver et éventuellement --dns-zone et
+--dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.
+Les secrets sont masqués dans les journaux ; préférez les variables
+d’environnement IDLELEO_ACME_*. renew --dry-run ne contacte aucune CA.

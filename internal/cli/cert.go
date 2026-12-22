@@ -23,6 +23,10 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
+
+	"crypto/sha256"
+	"encoding/hex"
+	neturl "net/url"
 )
 
 // acmeIssueFn, acmeRenewFn and acmePreflightFn are variables so tests can
@@ -481,11 +485,21 @@ func bootstrapLegacyACMESh(ctx context.Context, cfg config, home string) error {
 	if url == "" {
 		url = "https://get.acme.sh"
 	}
+	parsed, err := neturl.Parse(url)
+	if err != nil || parsed.Host == "" {
+		return fmt.Errorf("invalid acme.sh bootstrap URL %q", url)
+	}
+	if parsed.Scheme != "https" {
+		hostOnly := parsed.Hostname()
+		if parsed.Scheme != "http" || (hostOnly != "127.0.0.1" && hostOnly != "::1" && hostOnly != "localhost") {
+			return fmt.Errorf("acme.sh bootstrap URL must use https (loopback http allowed for tests): %q", url)
+		}
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return fmt.Errorf("build acme.sh bootstrap request: %w", err)
 	}
-	client := &http.Client{Timeout: 60 * time.Second}
+	client := host.NewDownloadClient(60 * time.Second)
 	resp, err := client.Do(req)
 	if err != nil {
 		return fmt.Errorf("download acme.sh bootstrap: %w", err)
@@ -501,20 +515,43 @@ func bootstrapLegacyACMESh(ctx context.Context, cfg config, home string) error {
 	if len(body) == 0 {
 		return errors.New("download acme.sh bootstrap: empty response")
 	}
+	if want := strings.TrimSpace(os.Getenv("IDLELEO_ACME_SH_BOOTSTRAP_SHA256")); want != "" {
+		sum := sha256.Sum256(body)
+		if !strings.EqualFold(hex.EncodeToString(sum[:]), want) {
+			return fmt.Errorf("acme.sh bootstrap SHA256 mismatch: got %x want %s", sum, want)
+		}
+	}
 	if err := os.MkdirAll(filepath.Dir(home), 0o755); err != nil {
 		return fmt.Errorf("create acme.sh home parent: %w", err)
 	}
-	bootstrap := filepath.Join(filepath.Dir(home), "acme-bootstrap.sh")
+	// A private, unpredictable directory avoids clobbering or executing a
+	// pre-planted file in the shared root home, and is always removed.
+	workDir, err := os.MkdirTemp(filepath.Dir(home), ".acme-bootstrap-*")
+	if err != nil {
+		return fmt.Errorf("create acme.sh bootstrap dir: %w", err)
+	}
+	defer os.RemoveAll(workDir)
+	bootstrap := filepath.Join(workDir, "acme-bootstrap.sh")
 	if err := os.WriteFile(bootstrap, body, 0o700); err != nil {
 		return fmt.Errorf("write acme.sh bootstrap: %w", err)
 	}
-	defer os.Remove(bootstrap)
+	if out, err := exec.CommandContext(ctx, "bash", "-n", bootstrap).CombinedOutput(); err != nil {
+		return fmt.Errorf("acme.sh bootstrap failed syntax check: %w: %s", err, lastOutputLine(string(out)))
+	}
 	homeDir := "/root"
 	if cfg.root != "/" {
 		homeDir = filepath.Join(cfg.root, "root")
 	}
 	cmd := exec.CommandContext(ctx, "bash", bootstrap, "email=")
-	cmd.Env = append(os.Environ(), "HOME="+homeDir)
+	// Do not inherit arbitrary caller environment (proxies, BASH_ENV, shell
+	// options); pass only what the official bootstrap needs.
+	cmd.Env = []string{
+		"HOME=" + homeDir,
+		"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+		"LANG=C.UTF-8",
+		"LC_ALL=C.UTF-8",
+		"TMPDIR=" + workDir,
+	}
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return fmt.Errorf("run acme.sh bootstrap: %w: %s", err, lastOutputLine(string(out)))
 	}

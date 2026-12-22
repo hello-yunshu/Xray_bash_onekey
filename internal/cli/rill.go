@@ -14,6 +14,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/rill"
 )
 
@@ -27,7 +28,7 @@ func rillDownload(ctx context.Context, url, dest string) error {
 	if err != nil {
 		return err
 	}
-	client := &http.Client{Timeout: 120 * time.Second}
+	client := host.NewDownloadClient(120 * time.Second)
 	resp, err := client.Do(req)
 	if err != nil {
 		return err
@@ -412,6 +413,26 @@ func rillInstallCommand(ctx context.Context, opts Options, cfg config, args []st
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed", err.Error()))
 			return 8
 		}
+		if pin == nil {
+			// Without an operator pin, SHA256SUMS must carry a detached
+			// Ed25519 signature from the embedded release trust anchor;
+			// SUMS and assets from the same mutable origin are not a trust root.
+			sigPath := filepath.Join(tmpDir, "SHA256SUMS.sig")
+			if err := rillDownload(ctx, base+"/SHA256SUMS.sig", sigPath); err != nil {
+				fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed",
+					"SHA256SUMS.sig unavailable; pass --pin to anchor the bundle ("+err.Error()+")"))
+				return 8
+			}
+			sigRaw, readErr := os.ReadFile(sigPath)
+			if readErr != nil {
+				fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed", readErr.Error()))
+				return 8
+			}
+			if err := release.VerifyDetachedEd25519(sumsRaw, string(sigRaw)); err != nil {
+				fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed", "SHA256SUMS signature: "+err.Error()))
+				return 8
+			}
+		}
 		bundleSHA, err = rill.ParseSHA256SUMS(sumsRaw, "rill-xray-agent-xray-bundle.tar.gz")
 		if err != nil {
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed", err.Error()))
@@ -422,10 +443,17 @@ func rillInstallCommand(ctx context.Context, opts Options, cfg config, args []st
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed", err.Error()))
 			return 8
 		}
-		if pin != nil && pin.BundleSha256 != bundleSHA {
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed",
-				fmt.Sprintf("release bundle sha256 %s conflicts with pin %s", bundleSHA, pin.BundleSha256)))
-			return 8
+		if pin != nil {
+			if pin.BundleSha256 != bundleSHA {
+				fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed",
+					fmt.Sprintf("release bundle sha256 %s conflicts with pin %s", bundleSHA, pin.BundleSha256)))
+				return 8
+			}
+			if pinned, ok := pin.NativeHelpers[triple]; ok && pinned.SHA256 != helperSHA {
+				fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed",
+					fmt.Sprintf("release helper sha256 %s conflicts with pin %s", helperSHA, pinned.SHA256)))
+				return 8
+			}
 		}
 		bundle = filepath.Join(tmpDir, "rill-xray-agent-xray-bundle.tar.gz")
 		if err := rillDownload(ctx, base+"/rill-xray-agent-xray-bundle.tar.gz", bundle); err != nil {

@@ -88,15 +88,18 @@ func requireWriteAccess(root string, ack bool) error {
 // passes IDLELEO_UPDATE_LOCK_HELD=1 to its Go child, matching the legacy
 // semantics without double-locking.
 func lockForWrite(root string) (*host.UpdateLock, error) {
-	if os.Getenv("IDLELEO_UPDATE_LOCK_HELD") == "1" {
-		return nil, nil
-	}
 	paths, err := host.NewPaths(root)
 	if err != nil {
 		return nil, &Error{Code: 2, Msg: "invalid root", Err: err}
 	}
 	l, err := host.AcquireUpdate(paths.LockFile())
 	if err != nil {
+		// A Bash parent that already holds the lock passes
+		// IDLELEO_UPDATE_LOCK_HELD=1. Only honour it when the lock is
+		// actually held (fails to acquire), never as a bare env bypass.
+		if errors.Is(err, host.ErrLocked) && os.Getenv("IDLELEO_UPDATE_LOCK_HELD") == "1" {
+			return nil, nil
+		}
 		if errors.Is(err, host.ErrLocked) {
 			return nil, &Error{Code: 13, Msg: "another idleleo update holds the lock", Err: err}
 		}

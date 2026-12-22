@@ -1,0 +1,192 @@
+[
+  {
+    "name": "help-stats-zh-40",
+    "argv": [
+      "--lang",
+      "zh",
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "line_count": 13,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-zh-40",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "line_count": 23,
+    "overflow": []
+  },
+  {
+    "name": "help-xray-zh-40",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 40,
+    "line_count": 7,
+    "overflow": []
+  },
+  {
+    "name": "help-stats-zh-60",
+    "argv": [
+      "--lang",
+      "zh",
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 60,
+    "line_count": 9,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-zh-60",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 60,
+    "line_count": 15,
+    "overflow": []
+  },
+  {
+    "name": "help-xray-zh-60",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 60,
+    "line_count": 5,
+    "overflow": []
+  },
+  {
+    "name": "help-stats-zh-80",
+    "argv": [
+      "--lang",
+      "zh",
+      "stats",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 7,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-zh-80",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 11,
+    "overflow": []
+  },
+  {
+    "name": "help-xray-zh-80",
+    "argv": [
+      "--lang",
+      "zh",
+      "xray",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 4,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-en-80",
+    "argv": [
+      "--lang",
+      "en",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 11,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-fr-80",
+    "argv": [
+      "--lang",
+      "fr",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 14,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-fa-80",
+    "argv": [
+      "--lang",
+      "fa",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 11,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-ru-80",
+    "argv": [
+      "--lang",
+      "ru",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 12,
+    "overflow": []
+  },
+  {
+    "name": "help-cert-ko-80",
+    "argv": [
+      "--lang",
+      "ko",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "rows": 24,
+    "cols": 80,
+    "line_count": 11,
+    "overflow": []
+  }
+]

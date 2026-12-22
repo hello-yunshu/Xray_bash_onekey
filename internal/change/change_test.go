@@ -178,7 +178,7 @@ func TestApplyExternalDriftIsRefused(t *testing.T) {
 func TestApplyServiceFailureRollsBackWithoutStart(t *testing.T) {
 	root, cfgPath := sandbox(t)
 	validator := script(t, root, "validator", "exit 0")
-	service := script(t, root, "service", `echo "$@" >> "$0.log"; exit 1`)
+	service := script(t, root, "service", `n=$(wc -l < "$0.log" 2>/dev/null || echo 0); echo "$@" >> "$0.log"; [ "$n" -eq 0 ] && exit 1; exit 0`)
 	req := baseReq(root, cfgPath, validator, service)
 	before, _ := os.ReadFile(cfgPath)
 	_, err := Apply(context.Background(), req)
@@ -194,8 +194,8 @@ func TestApplyServiceFailureRollsBackWithoutStart(t *testing.T) {
 		t.Fatal("journal state")
 	}
 	log, _ := os.ReadFile(service + ".log")
-	if strings.TrimSpace(string(log)) != "apply" {
-		t.Fatalf("unexpected service actions: %q", string(log))
+	if got := strings.TrimSpace(string(log)); got != "apply\napply" {
+		t.Fatalf("service actions = %q, want failed apply followed by rollback reload", got)
 	}
 }
 

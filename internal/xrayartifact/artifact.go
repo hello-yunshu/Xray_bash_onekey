@@ -20,12 +20,15 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 // OfficialRepo is the upstream release repository for the Xray runtime.
@@ -99,7 +102,7 @@ func (o Options) client() *http.Client {
 	if o.Client != nil {
 		return o.Client
 	}
-	return &http.Client{Timeout: 300 * time.Second}
+	return host.NewDownloadClient(300 * time.Second)
 }
 
 func (o Options) releaseBase() string {
@@ -279,6 +282,17 @@ func (o Options) download(ctx context.Context, version string) (Artifact, error)
 	// records is the extracted executable, so hash that separately.
 	binarySum := sha256.Sum256(binary)
 	binarySHA := hex.EncodeToString(binarySum[:])
+	// Upstream XTLS/Xray-core publishes only a digest file (no signature).
+	// Operators/CI that need an independent trust anchor can pin the expected
+	// extracted-binary digest; a mismatch is fail-closed.
+	if pin := strings.ToLower(strings.TrimSpace(os.Getenv("IDLELEO_XRAY_PIN_SHA256"))); pin != "" {
+		if len(pin) != 64 {
+			return Artifact{}, fmt.Errorf("%w: IDLELEO_XRAY_PIN_SHA256 is malformed", ErrDigest)
+		}
+		if binarySHA != pin {
+			return Artifact{}, fmt.Errorf("%w: extracted binary sha256 %s != pinned %s", ErrDigest, binarySHA, pin)
+		}
+	}
 
 	dir := o.cacheDir()
 	if err := os.MkdirAll(dir, 0o700); err != nil {
@@ -345,6 +359,9 @@ func extractXray(archive []byte) ([]byte, error) {
 }
 
 func (o Options) get(ctx context.Context, url string, limit int64) ([]byte, error) {
+	if err := requireSecureArtifactURL(url); err != nil {
+		return nil, err
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return nil, err
@@ -384,4 +401,24 @@ func elfMachine(data []byte) (string, error) {
 	default:
 		return "", fmt.Errorf("unsupported ELF machine %#x", machine)
 	}
+}
+
+// requireSecureArtifactURL allows https anywhere and plain http only for
+// loopback test servers; credentials in URLs are refused.
+func requireSecureArtifactURL(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil || u.Host == "" {
+		return fmt.Errorf("%w: malformed URL %q", ErrSource, raw)
+	}
+	if u.User != nil {
+		return fmt.Errorf("%w: credentials in URL are refused", ErrSource)
+	}
+	if u.Scheme == "https" {
+		return nil
+	}
+	host := u.Hostname()
+	if u.Scheme == "http" && (host == "127.0.0.1" || host == "::1" || host == "localhost") {
+		return nil
+	}
+	return fmt.Errorf("%w: refusing insecure URL scheme %q", ErrSource, u.Scheme)
 }

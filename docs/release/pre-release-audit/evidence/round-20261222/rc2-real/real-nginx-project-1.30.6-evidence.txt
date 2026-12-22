@@ -1,0 +1,40 @@
+# rc.2 真实环境补充证据：项目自带 Nginx 1.30.6（替代发行版 nginx 1.18）
+# 生成时间: 2026-12-22T05:24:28+08:00
+# 候选代码: audit/pre-release-20261222 HEAD ef68ef27e0849260e8264e1aa9b7b5e238003f42（go build ./cmd/idleleo）
+# nginx 制品: hello-yunshu/Xray_bash_onekey_Nginx v2026.10.15.7679 xray-nginx-custom-x86.tar.gz
+
+== manifest ==
+{"tag":"v2026.10.15.7679","versions":{"nginx_build":"2026.10.15.7679","nginx":"1.30.6","openssl":"3.6.5","jemalloc":"5.4.0","pcre2":"10.49","zlib":"1.3.2"},"source":{"repository":"hello-yunshu/Xray_bash_onekey_Nginx","release":"https://github.com/hello-yunshu/Xray_bash_onekey_Nginx/releases/tag/v2026.10.15.7679"}}
+manifest keys: ["assets","generated_at","schema_version","source","tag","versions"]
+
+== asset sha256 (manifest vs local) ==
+manifest: 819d265b9e9bd370106b3af1f7d6056e38fdf9dc791f548066f530f479ba2959
+819d265b9e9bd370106b3af1f7d6056e38fdf9dc791f548066f530f479ba2959  xray-nginx-custom-x86.tar.gz
+
+== nginx binary ==
+nginx version: nginx/1.30.6
+--with-http_ssl_module
+--with-stream
+--with-http_v2_module
+--with-http_v3_module
+
+== idleleo generate (rc=0) ==
+idleleo --root ... xray generate --mode tls --transport ws --domain example.test --listen 127.0.0.1 --port 10001 --public-port 443 --cert <selfsigned> --cert-key <key> --out real/config.json --nginx-out real/site.conf --fragments-out real/fragments
+generated: config.json fragments site.conf  / fragments: 01-xray-80.conf 02-xray-server.conf 127.0.0.1.wsServers 
+
+== generated site.conf key directives ==
+3:    listen 443 ssl reuseport;
+5:    listen 443 quic reuseport;
+8:    http2 on;
+14:    ssl_protocols         TLSv1.3;
+17:    server_name           example.test;
+40:        proxy_pass http://xray-ws-server;
+
+== nginx -t (project nginx 1.30.6, unshare -rmun 用户+挂载+网络命名空间内 root) ==
+test harness: /tmp/ngxproj/testconf/nginx.conf（http 块 include 生成 site.conf、01-xray-80.conf 与将 /etc/idleleo/conf/nginx 路径本地化后的 02-xray-server.conf；user root）
+nginx: the configuration file /tmp/ngxproj/testconf/nginx.conf syntax is ok
+nginx: configuration file /tmp/ngxproj/testconf/nginx.conf test is successful
+nginx_test_rc=0
+
+== 结论 ==
+使用项目自带 Nginx 1.30.6（与安装器下载制品同源、manifest SHA256 匹配）时，rc.2 生成的 TLS+WS Nginx 站点配置 nginx -t 返回 rc=0；此前 nginx 1.18 的 quic 报错为使用了发行版旧 Nginx 所致，不是产品配置缺陷。

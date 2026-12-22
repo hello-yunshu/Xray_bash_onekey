@@ -50,6 +50,8 @@ NON_PRODUCT_SOURCE_TOOLS = {
         "Sandbox-only bridge probe, explicitly unsuitable for production.",
     "tests/go-parity/prototype/main.go":
         "Entrypoint for the sandbox-only bridge prototype.",
+    "docs/release/pre-release-audit/evidence/round-20261222/audit_probe/main.go":
+        "Isolated release-audit probe in the evidence tree, not a product binary.",
 }
 
 

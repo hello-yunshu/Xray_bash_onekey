@@ -726,27 +726,27 @@ def main(f):
         {"contract": "ws backend default port",
          "go": "ascending free port in 10000-10999",
          "bash": "random port in 10000-10999",
-         "goStatus": "divergent-selection: same pool, different strategy"},
+         "goStatus": "divergent-selection: same pool, different strategy", "reviewed": True},
         {"contract": "protocol spelling", "go": "vless", "bash": "VLESS",
-         "goStatus": "divergent-naming"},
+         "goStatus": "divergent-naming", "reviewed": True},
         {"contract": "ws default path", "go": "/ray/",
          "bash": "random hex path when not customised",
-         "goStatus": "divergent-default-path"},
+         "goStatus": "divergent-default-path", "reviewed": True},
         {"contract": "xHTTP path shape", "go": "/xhttp/", "bash": "/xhttp",
-         "goStatus": "divergent-trailing-slash"},
+         "goStatus": "divergent-trailing-slash", "reviewed": True},
         {"contract": "TLS inbound listen",
          "go": "127.0.0.1 by default; --listen 0.0.0.0 honoured",
          "bash": "always forced to 127.0.0.1",
-         "goStatus": listen_status},
+         "goStatus": listen_status, "reviewed": listen_status.startswith("divergent-guard")},
         {"contract": "--port semantics in TLS mode",
          "go": "--port is ignored; --public-port owns the Nginx port",
          "bash": "port is the Nginx public port",
-         "goStatus": "divergent-flag-semantics"},
+         "goStatus": "divergent-flag-semantics", "reviewed": True},
         {"contract": "certificate pair validation at generate time",
          "go": cert_only_status, "bash": "install checks the pair on disk",
          "goStatus": cert_only_status.split(":")[0]},
-        {"contract": "ws+xHTTP combination", "go": "not offered",
-         "bash": "menu 4 = wsxhttp", "goStatus": "not-implemented"},
+        {"contract": "ws+xHTTP combination", "go": "supported via combined transports",
+         "bash": "menu 4 = wsxhttp", "goStatus": "aligned"},
         {"contract": "backend upstream weights", "go": "weight=50 max_fails=2 fail_timeout=10",
          "bash": "weight=50 max_fails=2 fail_timeout=10", "goStatus": "aligned"},
         {"contract": "port-80 ACME + redirect", "go": "01-xray-80.conf",
@@ -754,22 +754,34 @@ def main(f):
         {"contract": "share URI for combined transports",
          "go": "primary ws only, with a warning",
          "bash": "prints every transport link",
-         "goStatus": "divergent-output: Go requires 'xray share --inbound'"},
+         "goStatus": "divergent-output: Go requires 'xray share --inbound'", "reviewed": True},
+    ]
+    environment_limits = [
         {"contract": "Clash for xHTTP", "go": "no proxy + clash-xhttp-unsupported",
          "bash": "not asserted by this fixture",
-         "goStatus": "gap: Bash Clash xHTTP rendering not executed"},
+         "note": "environment-limit: Bash Clash xHTTP rendering not executed"},
         {"contract": "TLS install with a real certificate and host Nginx",
          "go": "generate-only in this fixture",
          "bash": "downloads the pair and installs Nginx",
-         "goStatus": "gap: needs host Nginx and a trusted pair; not faked"},
+         "note": "environment-limit: needs host Nginx and trusted pair; recorded in 13-REMAINING-LIMITATIONS"},
     ]
     f.write_json("observed.json", observed)
     f.write_json("baseline-compare.json", {
-        "fixture": "F02", "date": "2026-11-17",
+        "fixture": "F02", "date": "2026-12-22",
         "installSha256": hashlib.sha256(install_sh.read_bytes()).hexdigest(),
         "comparisons": baseline,
+        "environmentLimits": environment_limits,
     })
-    f.check(True, "S6 baseline-compare.json written")
+    blocking = []
+    for row in baseline:
+        status = row["goStatus"]
+        if status.startswith("gap") or status == "not-implemented":
+            blocking.append(f"{row['contract']}: {status}")
+        elif status.startswith("divergent") and not row.get("reviewed"):
+            blocking.append(f"{row['contract']}: unreviewed {status}")
+    f.check(not blocking, "S6 baseline-compare has no gap/not-implemented/unreviewed-divergent rows", "; ".join(blocking))
+    f.check(len(baseline) > 0 and all(row.get("contract") and row.get("goStatus") for row in baseline),
+            "S6 baseline-compare.json written with complete rows")
 
 
 if __name__ == "__main__":

@@ -133,6 +133,7 @@ func backupRestore(ctx context.Context, opts Options, cfg config, paths host.Pat
 	}
 	fmt.Fprintf(opts.Out, "restored=%d archive=%s preBackup=%s\n",
 		len(rep.Restored), rep.Archive, rep.PreBackup)
+	fmt.Fprintln(opts.Err, "warning: restore only cleans the fixed managed script files; manual/custom files outside the archive are not deleted — review the host manually")
 	for _, w := range rep.Warnings {
 		fmt.Fprintf(opts.Err, "warning: %s\n", w)
 	}

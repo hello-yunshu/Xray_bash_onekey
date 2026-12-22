@@ -19,6 +19,36 @@ type ShareInfo struct {
 	ShareURI  string   `json:"shareUri"`
 	ClashYAML string   `json:"clashYaml,omitempty"`
 	Warnings  []string `json:"warnings"`
+	// AdditionalShares carries the other VLESS inbounds of a multi-inbound
+	// (e.g. reality-nginx + ws/xhttp/grpc) configuration so a single `xray
+	// share` call does not hide usable transports behind --inbound.
+	AdditionalShares []AdditionalShare `json:"additionalShares,omitempty"`
+}
+
+// AdditionalShare is one non-primary inbound rendered in the same report.
+type AdditionalShare struct {
+	Inbound   int    `json:"inbound"`
+	Transport string `json:"transport"`
+	ShareURI  string `json:"shareUri"`
+	ClashYAML string `json:"clashYaml,omitempty"`
+	Warning   string `json:"warning,omitempty"`
+}
+
+// VLESSInboundIndices lists every VLESS inbound index in config order.
+func VLESSInboundIndices(raw []byte) []int {
+	root, err := decode(raw)
+	if err != nil {
+		return nil
+	}
+	inbounds, _ := root["inbounds"].([]any)
+	var out []int
+	for i, item := range inbounds {
+		in, _ := item.(map[string]any)
+		if protocol, _ := in["protocol"].(string); strings.EqualFold(protocol, "vless") {
+			out = append(out, i)
+		}
+	}
+	return out
 }
 
 // ShareOptions describes which client view to render and which public entry
@@ -346,4 +376,18 @@ func intField(v any) (int, error) {
 	default:
 		return 0, fmt.Errorf("port is missing")
 	}
+}
+
+// InboundListen returns the configured listen address of one inbound.
+func InboundListen(raw []byte, index int) string {
+	root, err := decode(raw)
+	if err != nil {
+		return ""
+	}
+	in, err := inboundAt(root, index)
+	if err != nil {
+		return ""
+	}
+	addr, _ := in["listen"].(string)
+	return addr
 }

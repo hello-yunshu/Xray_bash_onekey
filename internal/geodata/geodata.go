@@ -13,6 +13,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 // DefaultURL is the release Bash also downloads from.
@@ -29,7 +31,7 @@ const MaxBytes = 64 << 20
 
 const maxChecksumBytes = 4 << 10
 
-var client = &http.Client{Timeout: 120 * time.Second}
+var client = host.NewDownloadClient(120 * time.Second)
 
 // Fetch downloads every asset and its checksum, verifies them, and returns the
 // payloads. Nothing is returned unless all assets verified.

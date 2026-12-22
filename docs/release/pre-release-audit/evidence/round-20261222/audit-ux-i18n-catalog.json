@@ -1,0 +1,2609 @@
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "messageCount": 1683,
+  "langs": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "perLang": {
+    "zh": {
+      "total": 1683,
+      "empty": 0,
+      "format_mismatch": 0,
+      "bidi": 0,
+      "missing_token": 2,
+      "mixed_lang": 141
+    },
+    "en": {
+      "total": 1683,
+      "empty": 0,
+      "format_mismatch": 0,
+      "bidi": 0,
+      "missing_token": 0,
+      "mixed_lang": 0
+    },
+    "fr": {
+      "total": 1683,
+      "empty": 0,
+      "format_mismatch": 0,
+      "bidi": 0,
+      "missing_token": 0,
+      "mixed_lang": 0
+    },
+    "fa": {
+      "total": 1683,
+      "empty": 0,
+      "format_mismatch": 0,
+      "bidi": 0,
+      "missing_token": 0,
+      "mixed_lang": 35
+    },
+    "ru": {
+      "total": 1683,
+      "empty": 0,
+      "format_mismatch": 0,
+      "bidi": 0,
+      "missing_token": 0,
+      "mixed_lang": 29
+    },
+    "ko": {
+      "total": 1683,
+      "empty": 0,
+      "format_mismatch": 0,
+      "bidi": 0,
+      "missing_token": 1,
+      "mixed_lang": 102
+    }
+  },
+  "goReferencedKeys": 411,
+  "goKeysMissingInCatalog": [
+    "menu.category.",
+    "menu.edit.result.clientOKTitle",
+    "menu.policy."
+  ],
+  "catalogKeysNotReferencedFromGo": [
+    "cert.clear.planChanged",
+    "cli.api.already",
+    "cli.api.commitUnreachable",
+    "cli.api.configTruth",
+    "cli.api.enabled",
+    "cli.backup.restoreNeedsYes",
+    "cli.block.aborted",
+    "cli.bridge.writeIdentityFailed",
+    "cli.cert.clear.missing",
+    "cli.cert.domainRequired",
+    "cli.cert.key.unsafe",
+    "cli.cert.path.unsafe",
+    "cli.cert.renew.unavailable",
+    "cli.cert.schedulejson",
+    "cli.cert.standaloneRealRoot",
+    "cli.cert.status.unavailable",
+    "cli.component.update.applied",
+    "cli.component.update.errorSummary",
+    "cli.component.update.preflightRequired",
+    "cli.component.update.preflightSummary",
+    "cli.doctor.cause.clientProbeNotStarted",
+    "cli.doctor.cause.connectivityRealityNeedsClient",
+    "cli.doctor.cause.connectivityTLSMismatch",
+    "cli.doctor.cause.connectivityUnreachable",
+    "cli.doctor.cause.relayProbeNotStarted",
+    "cli.doctor.cause.relayProbeUnusable",
+    "cli.doctor.check.backupNone",
+    "cli.doctor.check.backupOld",
+    "cli.doctor.check.certificateDue",
+    "cli.doctor.check.certificateExpired",
+    "cli.doctor.check.certificateNone",
+    "cli.doctor.check.certificateNotPEM",
+    "cli.doctor.check.certificateParse",
+    "cli.doctor.check.certificateSAN",
+    "cli.doctor.check.certificateValid",
+    "cli.doctor.check.clientprobe.binaryMissing",
+    "cli.doctor.check.clientprobe.buildClient",
+    "cli.doctor.check.clientprobe.noURL",
+    "cli.doctor.check.clientprobe.noUserInbound",
+    "cli.doctor.check.clientprobe.notStarted",
+    "cli.doctor.check.clientprobe.requestPassed",
+    "cli.doctor.check.clientprobe.runtimeMissing",
+    "cli.doctor.check.clientprobe.runtimeUnreadable",
+    "cli.doctor.check.connectivity.inboundTLSFailed",
+    "cli.doctor.check.connectivity.inboundUnreachable",
+    "cli.doctor.check.connectivity.realityNeedsClient",
+    "cli.doctor.check.connectivityInvalidJSON",
+    "cli.doctor.check.connectivityMissing",
+    "cli.doctor.check.connectivityNoInbound",
+    "cli.doctor.check.connectivityUnreadable"
+  ],
+  "reviewStatusDistribution": {
+    "owner-accepted": 394,
+    "unreviewed": 1265,
+    "reviewed": 24
+  },
+  "findings": [
+    {
+      "severity": "P2",
+      "key": "cli.api.enabled",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 12/21, stopwords [])",
+      "source": "API enabled at %s (inbound %s)\n",
+      "translation": "API включён на %s (inbound %s)\n"
+    },
+    {
+      "severity": "P1",
+      "key": "cli.doctor.clientProbeNeedsURL",
+      "lang": "zh",
+      "issue": "CLI flag/URL dropped in translation: ['http://origin/path']",
+      "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+      "translation": "doctor：--client-probe 需要 --probe-url http://origin/path；未执行探测"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.doctor.clientProbeNeedsURL",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+      "translation": "doctor：--client-probe 需要 --probe-url http://origin/path；未执行探测"
+    },
+    {
+      "severity": "P1",
+      "key": "cli.doctor.clientProbeNeedsURL",
+      "lang": "ko",
+      "issue": "CLI flag/URL dropped in translation: ['http://origin/path']",
+      "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+      "translation": "doctor: --client-probe에는 --probe-url http://origin/path가 필요하며 프로브가 실행되지 않았습니다"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.doctor.suggestion.backupCreate",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 19/25, stopwords [])",
+      "source": "run idleleo backup create",
+      "translation": "运行 idleleo backup create 创建备份"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.doctor.suggestion.backupCreate",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 19/32, stopwords [])",
+      "source": "run idleleo backup create",
+      "translation": "백업을 만들려면 idleleo backup create를 실행하세요"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.doctor.suggestion.repairDryRun",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 13/23, stopwords [])",
+      "source": "run idleleo repair --dry-run to preview the reversible fix",
+      "translation": "运行 idleleo repair --dry-run 预览可回滚的修复"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.fail2ban.manifest.missing",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/24, stopwords [])",
+      "source": "no Idleleo fail2ban manifest found; candidates:",
+      "translation": "未找到 Idleleo 的 fail2ban 清单；候选条目："
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.cert",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 141/213, stopwords [])",
+      "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+      "translation": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）\n  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件\n  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136\n  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）\n--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。\nDNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。\n敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.cert",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 141/250, stopwords [])",
+      "source": "Usage: idleleo xray cert issue|renew [options] [--dry-run on renew]\n  HTTP-01: --domain DOMAIN --webroot DIR --cert-out FILE --key-out FILE\n  DNS-01:  --domain DOMAIN|*.DOMAIN --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (or IDLELEO_ACME_EAB_KID/HMAC)\n--production selects the Let's Encrypt production directory (a staging preflight runs unless --directory or --no-staging-check is set).\nDNS-01 exec runs --dns-hook with \"present|cleanup FQDN VALUE\"; rfc2136 uses --dns-nameserver and optional --dns-zone and --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm.\nSecrets are redacted from logs; prefer the IDLELEO_ACME_* environment variables. renew --dry-run contacts no CA.\n",
+      "translation": "사용법: idleleo xray cert issue|renew [옵션] [renew는 --dry-run 가능]\n  HTTP-01: --domain 도메인 --webroot 디렉터리 --cert-out 파일 --key-out 파일\n  DNS-01:  --domain 도메인|*.도메인 --challenge dns-01 --dns-provider exec|rfc2136\n  EAB:     --eab-kid KID --eab-hmac BASE64URL (또는 IDLELEO_ACME_EAB_KID/HMAC)\n--production은 Let’s Encrypt 프로덕션 디렉터리를 선택합니다(--directory 또는 --no-staging-check가 없으면 staging 사전 검사를 먼저 실행).\nDNS-01의 exec는 --dns-hook을 \"present|cleanup FQDN VALUE\"로 실행하며, rfc2136은 --dns-nameserver와 선택적 --dns-zone 및 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm을 사용합니다.\n비밀 값은 로그에서 가려지며 IDLELEO_ACME_* 환경 변수를 권장합니다. renew --dry-run은 CA와 통신하지 않습니다.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.rill",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 211/276, stopwords ['install', 'status'])",
+      "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+      "translation": "用法：idleleo rill <命令> [选项]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes\n  uninstall [--purge] --yes\n只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。\ninstall 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.rill",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 189/401, stopwords ['install', 'status'])",
+      "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+      "translation": "روش استفاده: idleleo rill <فرمان> [گزینه‌ها]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle فایل [--bundle-sha256 HEX] [--helper فایل --helper-sha256 HEX] [--pin فایل] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nفرمان‌های فقط‌خواندنی به root نیاز ندارند. تغییرات به root و در موارد نشان‌داده‌شده به --yes نیاز دارند؛ ریشهٔ کانتینر نیز --container می‌خواهد.\ninstall ابتدا بسته را با pin کانونیک یا SHA256SUMS تغییرناپذیر انتشار بررسی می‌کند و پیش از نصب‌کنندهٔ رسمی، helper بومی پین‌شده را اجرا می‌کند.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.rill",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 189/428, stopwords ['install', 'status'])",
+      "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+      "translation": "Использование: idleleo rill <команда> [параметры]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle ФАЙЛ [--bundle-sha256 HEX] [--helper ФАЙЛ --helper-sha256 HEX] [--pin ФАЙЛ] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nКомандам только чтения root не нужен. Изменения требуют root и --yes там, где указано; для корня контейнера также нужен --container.\ninstall проверяет архив по каноническому pin или неизменяемым SHA256SUMS релиза и сначала запускает закреплённый нативный helper, затем официальный установщик.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.rill",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 211/303, stopwords ['install', 'status'])",
+      "source": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n",
+      "translation": "사용법: idleleo rill <명령> [옵션]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle 파일 [--bundle-sha256 HEX] [--helper 파일 --helper-sha256 HEX] [--pin 파일] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\n읽기 전용 명령은 root가 필요 없습니다. 변경 작업은 root와 표시된 경우 --yes가 필요하며, 컨테이너 루트는 --container도 필요합니다.\ninstall은 canonical pin 또는 변경 불가능한 release SHA256SUMS로 번들을 검증하고, 고정된 native helper를 실행한 뒤 공식 설치기를 실행합니다.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.stats",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 70/118, stopwords [])",
+      "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern PATTERN]\nRead-only by default: queries the Xray stats API with reset=false. --reset clears matching counters after --yes confirmation.\nA real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+      "translation": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]\n       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]\n       idleleo stats --reset --yes [--json] [--pattern 模式]\n默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。\n真实主机需要 root；--path 路径限定在 --root 下。\n示例：idleleo stats --watch --interval 5s --samples 3\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.update",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 91/168, stopwords ['status', 'update'])",
+      "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+      "translation": "用法：idleleo update [子命令] [选项]\n只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。\nconfigure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。\n写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.update",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 86/321, stopwords ['status', 'update'])",
+      "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+      "translation": "روش استفاده: idleleo update [زیر‌فرمان] [گزینه‌ها]\nفقط‌خواندنی: status، check، component status و preflight. configure/apply و جایگزینی مؤلفه فایل می‌نویسند.\nconfigure از --manifest-url استفاده می‌کند؛ --install-path مسیر نصب مدیر Go را تعیین می‌کند. اعمال مؤلفه از --manifest و preflight از --component و --manifest استفاده می‌کند.\nنوشتن به root نیاز دارد؛ نوشتن در ریشهٔ کانتینر به --container هم نیاز دارد. مصنوعات امضاشده پیش از فعال‌سازی بررسی می‌شوند و شکست سلامت باعث بازگشت می‌شود.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.update",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 86/360, stopwords ['status', 'update'])",
+      "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+      "translation": "Использование: idleleo update [ПОДКОМАНДА] [параметры]\nТолько чтение: status, check, component status и preflight. configure/apply и замена компонента записывают файлы.\nconfigure использует --manifest-url; --install-path задаёт путь установки Go-менеджера. Применение компонента использует --manifest; preflight — --component и --manifest.\nДля записи нужен root; для записи в корень контейнера также нужен --container. Подписанные артефакты проверяются до активации, а ошибка проверки здоровья вызывает откат.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.help.update",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 77/201, stopwords ['status', 'update'])",
+      "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+      "translation": "사용법: idleleo update [하위_명령] [옵션]\n읽기 전용: status, check, component status, preflight입니다. configure/apply와 구성 요소 교체는 파일을 씁니다.\nconfigure는 --manifest-url을 사용하고 --install-path는 Go 관리자 설치 경로를 지정합니다. 구성 요소 적용은 --manifest를, 사전 검사는 --component와 --manifest를 사용합니다.\n쓰기에는 root가 필요하며 컨테이너 루트에 쓸 때는 --container도 필요합니다. 서명된 아티팩트는 활성화 전에 검증하고 상태 확인 실패 시 롤백합니다.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.logs.cleanConfirm",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 25/44, stopwords [])",
+      "source": "xray logs clean truncates every *.log under the Xray and Nginx log directories; re-run with --yes to confirm",
+      "translation": "xray logs clean 会清空 Xray 和 Nginx 日志目录下的所有 *.log 文件；请使用 --yes 确认。"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.metadata.importonly",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 15/26, stopwords [])",
+      "source": "metadata import only reads %s; it never imports an arbitrary file\n",
+      "translation": "metadata import 只读取 %s；不会导入任意文件\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.qr.missing",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 91/97, stopwords ['install'])",
+      "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+      "translation": "未安装 qrencode；--qr 需要它（Debian/Ubuntu：apt-get install qrencode，RHEL：dnf install qrencode，Alpine：apk add libqrencode-tools）"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.qr.missing",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 91/113, stopwords ['install'])",
+      "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+      "translation": "qrencode نصب نشده است؛ --qr به آن نیاز دارد (Debian/Ubuntu: apt-get install qrencode، RHEL: dnf install qrencode، Alpine: apk add libqrencode-tools)"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.qr.missing",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 91/113, stopwords ['install'])",
+      "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+      "translation": "qrencode не установлен; он нужен для --qr (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.qr.missing",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 91/112, stopwords ['install'])",
+      "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+      "translation": "qrencode가 설치되어 있지 않습니다. --qr에는 이것이 필요합니다(Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.installFailed",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "Rill install failed: %s\n",
+      "translation": "Rill 安装失败：%s\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.modeInvalid",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 33/37, stopwords [])",
+      "source": "mode must be normal, observe-only or safe-disabled",
+      "translation": "mode 必须是 normal、observe-only 或 safe-disabled"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.modeInvalid",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 29/43, stopwords [])",
+      "source": "mode must be normal, observe-only or safe-disabled",
+      "translation": "حالت باید normal، observe-only یا safe-disabled باشد"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.modeInvalid",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 29/47, stopwords [])",
+      "source": "mode must be normal, observe-only or safe-disabled",
+      "translation": "режим должен быть normal, observe-only или safe-disabled"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.modeInvalid",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 29/40, stopwords [])",
+      "source": "mode must be normal, observe-only or safe-disabled",
+      "translation": "모드는 normal, observe-only, safe-disabled 중 하나여야 합니다"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.uninstallFailed",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "Rill uninstall failed: %s\n",
+      "translation": "Rill 卸载失败：%s\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.unsupportedArch",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 19/26, stopwords [])",
+      "source": "Rill native helper does not support this CPU architecture\n",
+      "translation": "Rill native helper 不支持当前 CPU 架构\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.unsupportedArch",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 19/34, stopwords [])",
+      "source": "Rill native helper does not support this CPU architecture\n",
+      "translation": "Rill native helper가 이 CPU 아키텍처를 지원하지 않습니다\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.auto",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 27/33, stopwords ['status'])",
+      "source": "rill auto requires one of: status, confirm, revoke\n",
+      "translation": "rill auto 需要以下之一：status、confirm、revoke\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.auto",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 27/50, stopwords ['status'])",
+      "source": "rill auto requires one of: status, confirm, revoke\n",
+      "translation": "rill auto یکی از این مقادیر را می‌خواهد: status، confirm، revoke\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.auto",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 27/48, stopwords ['status'])",
+      "source": "rill auto requires one of: status, confirm, revoke\n",
+      "translation": "rill auto требует одно из значений: status, confirm, revoke\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.auto",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 27/38, stopwords ['status'])",
+      "source": "rill auto requires one of: status, confirm, revoke\n",
+      "translation": "rill auto에는 status, confirm, revoke 중 하나가 필요합니다\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.mode",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 37/43, stopwords [])",
+      "source": "rill mode requires one of: observe-only, normal, safe-disabled\n",
+      "translation": "rill mode 需要以下之一：observe-only、normal、safe-disabled\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.mode",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 37/60, stopwords [])",
+      "source": "rill mode requires one of: observe-only, normal, safe-disabled\n",
+      "translation": "rill mode یکی از این مقادیر را می‌خواهد: observe-only، normal، safe-disabled\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.mode",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 37/58, stopwords [])",
+      "source": "rill mode requires one of: observe-only, normal, safe-disabled\n",
+      "translation": "rill mode требует одно из значений: observe-only, normal, safe-disabled\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.mode",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 37/48, stopwords [])",
+      "source": "rill mode requires one of: observe-only, normal, safe-disabled\n",
+      "translation": "rill mode에는 observe-only, normal, safe-disabled 중 하나가 필요합니다\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.route",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 31/37, stopwords [])",
+      "source": "rill route-stage requires one of: observe, assist, auto\n",
+      "translation": "rill route-stage 需要以下之一：observe、assist、auto\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.route",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 31/54, stopwords [])",
+      "source": "rill route-stage requires one of: observe, assist, auto\n",
+      "translation": "rill route-stage یکی از این مقادیر را می‌خواهد: observe، assist، auto\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.route",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 31/52, stopwords [])",
+      "source": "rill route-stage requires one of: observe, assist, auto\n",
+      "translation": "rill route-stage требует одно из значений: observe, assist, auto\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.rill.usage.route",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 31/42, stopwords [])",
+      "source": "rill route-stage requires one of: observe, assist, auto\n",
+      "translation": "rill route-stage에는 observe, assist, auto 중 하나가 필요합니다\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.stats.nolisten",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/22, stopwords [])",
+      "source": "stats unavailable: stats/api.listen is not configured\n",
+      "translation": "统计不可用：未配置 stats/api.listen\n"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.tcp.apply.prompt",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Apply TCP profile %s? [y/N] ",
+      "translation": "应用 TCP 配置 %s？[y/N] "
+    },
+    {
+      "severity": "P2",
+      "key": "cli.usage.relayTarget",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/8, stopwords [])",
+      "source": "relay --target must be host:port",
+      "translation": "relay --target 必须是 host:port"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.xray.edit.rewriteInstead",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 32/48, stopwords ['config', 'install'])",
+      "source": "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+      "translation": "xray config edit 会就地修补配置；如需完整重写，请使用“idleleo xray install --rewrite-config”。"
+    },
+    {
+      "severity": "P2",
+      "key": "cli.xray.edit.rewriteInstead",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 32/85, stopwords ['config', 'install'])",
+      "source": "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+      "translation": "xray config edit پیکربندی را درجا اصلاح می‌کند؛ برای بازنویسی کامل از «idleleo xray install --rewrite-config» استفاده کنید."
+    },
+    {
+      "severity": "P2",
+      "key": "cli.xray.edit.rewriteInstead",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 32/89, stopwords ['config', 'install'])",
+      "source": "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+      "translation": "xray config edit изменяет конфигурацию на месте; для полной перезаписи используйте «idleleo xray install --rewrite-config»."
+    },
+    {
+      "severity": "P2",
+      "key": "cli.xray.edit.rewriteInstead",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 32/59, stopwords ['config', 'install'])",
+      "source": "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+      "translation": "xray config edit은 설정을 제자리에서 수정합니다. 전체 재작성에는 “idleleo xray install --rewrite-config”을 사용하세요."
+    },
+    {
+      "severity": "P2",
+      "key": "cli.xray.edit.uuid5Mismatch",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "--uuid does not match UUIDv5(%s)=%s",
+      "translation": "--uuid 与 UUIDv5(%s)=%s 不一致"
+    },
+    {
+      "severity": "P2",
+      "key": "help",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 458/544, stopwords ['config', 'install', 'service', 'status', 'update', 'user'])",
+      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "translation": "Idleleo · Xray 管理器 %s\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n"
+    },
+    {
+      "severity": "P2",
+      "key": "help",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 465/709, stopwords ['config', 'install', 'service', 'status', 'update', 'user'])",
+      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "translation": "Idleleo · مدیر Xray %s\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear (HTTP-01/DNS-01، EAB)، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats [--reset --yes]، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata import|export، repair، recover\nتنظیمات: language show|set، rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "help",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 458/792, stopwords ['config', 'install', 'service', 'status', 'update', 'user'])",
+      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "translation": "Idleleo · Менеджер Xray %s\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nНастройки: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "help",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 458/574, stopwords ['config', 'install', 'service', 'status', 'update', 'user'])",
+      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "translation": "Idleleo · Xray 관리자 %s\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear(HTTP-01/DNS-01, EAB), schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\n설정: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.fail2ban",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "View Fail2ban status",
+      "translation": "查看 Fail2ban 状态"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.fail2ban",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "View Fail2ban status",
+      "translation": "Fail2ban 상태 보기"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.fail2banInstall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Install Fail2ban rules",
+      "translation": "安装 Fail2ban 规则"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.fail2banInstall",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Install Fail2ban rules",
+      "translation": "Fail2ban 규칙 설치"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.fail2banUninstall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Remove Fail2ban rules",
+      "translation": "移除 Fail2ban 规则"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.fail2banUninstall",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Remove Fail2ban rules",
+      "translation": "Fail2ban 규칙 제거"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.geodataRefresh",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/9, stopwords [])",
+      "source": "Refresh GeoData",
+      "translation": "刷新 GeoData"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.geodataRefresh",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Refresh GeoData",
+      "translation": "GeoData 새로 고침"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.geodataScheduleInstall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Enable automatic GeoData refresh",
+      "translation": "启用 GeoData 自动刷新"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.geodataScheduleRemove",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Disable automatic GeoData refresh",
+      "translation": "停用 GeoData 自动刷新"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.geodataUpdate",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Update GeoData files…",
+      "translation": "更新 GeoData 文件…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.geodataUpdate",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Update GeoData files…",
+      "translation": "GeoData 파일 업데이트…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.guard",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "View Guard policy",
+      "translation": "查看 Guard 策略"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.guard",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "View Guard policy",
+      "translation": "Guard 정책 보기"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.guardStatus",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "View Guard status",
+      "translation": "查看 Guard 状态"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.guardStatus",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "View Guard status",
+      "translation": "Guard 상태 보기"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.rillml",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "RillML runtime",
+      "translation": "RillML 运行时"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.rillml",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 6/11, stopwords [])",
+      "source": "RillML runtime",
+      "translation": "Среда RillML"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.action.rillml",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "RillML runtime",
+      "translation": "RillML 런타임"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.component.digest",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "SHA-256 %s · %d bytes",
+      "translation": "SHA-256 %s · %d 字节"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.component.digest",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "SHA-256 %s · %d bytes",
+      "translation": "SHA-256 %s · %d بایت"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.component.digest",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "SHA-256 %s · %d bytes",
+      "translation": "SHA-256 %s · %d байт"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.component.digest",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/8, stopwords [])",
+      "source": "SHA-256 %s · %d bytes",
+      "translation": "SHA-256 %s · %d바이트"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.geodata",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "geo data",
+      "translation": "Geo 数据"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.relay-config",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "relay forwarding config",
+      "translation": "relay 转发配置"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.relay-config",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "relay forwarding config",
+      "translation": "relay 전달 구성"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.relay-probe",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/11, stopwords [])",
+      "source": "relay HTTP probe",
+      "translation": "relay HTTP 探测"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.relay-probe",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 9/14, stopwords [])",
+      "source": "relay HTTP probe",
+      "translation": "بررسی HTTP relay"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.relay-probe",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 9/17, stopwords [])",
+      "source": "relay HTTP probe",
+      "translation": "HTTP-проверка relay"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.relay-probe",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 9/12, stopwords [])",
+      "source": "relay HTTP probe",
+      "translation": "relay HTTP 프로브"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.doctor.area.validator",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 4/6, stopwords [])",
+      "source": "Xray configuration",
+      "translation": "Xray 구성"
+    },
+    {
+      "severity": "P1",
+      "key": "menu.doctor.probe.urlPrompt",
+      "lang": "zh",
+      "issue": "CLI flag/URL dropped in translation: ['http://']",
+      "source": "Origin URL (http://...):",
+      "translation": "Origin URL（http://...）："
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.domainInvalid",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/18, stopwords [])",
+      "source": "Enter a domain name such as example.com.",
+      "translation": "请输入形如 example.com 的域名。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.wsPath",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/11, stopwords [])",
+      "source": "WebSocket path",
+      "translation": "WebSocket 路径"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.wsPath",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 9/13, stopwords [])",
+      "source": "WebSocket path",
+      "translation": "مسیر WebSocket"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.wsPath",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 9/13, stopwords [])",
+      "source": "WebSocket path",
+      "translation": "Путь WebSocket"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.wsPath",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 9/11, stopwords [])",
+      "source": "WebSocket path",
+      "translation": "WebSocket 경로"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.xhttpPath",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "xHTTP path",
+      "translation": "xHTTP 路径"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.xhttpPath",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "xHTTP path",
+      "translation": "مسیر xHTTP"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.xhttpPath",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "xHTTP path",
+      "translation": "Путь xHTTP"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.field.xhttpPath",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "xHTTP path",
+      "translation": "xHTTP 경로"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.transportInvalid",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/21, stopwords [])",
+      "source": "Enter one of: ws, grpc, xhttp, raw.",
+      "translation": "请输入以下之一：ws、grpc、xhttp、raw。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.transportInvalid",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 14/27, stopwords [])",
+      "source": "Enter one of: ws, grpc, xhttp, raw.",
+      "translation": "Введите одно из: ws, grpc, xhttp, raw."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.transportInvalid",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 14/26, stopwords [])",
+      "source": "Enter one of: ws, grpc, xhttp, raw.",
+      "translation": "다음 중 하나를 입력하십시오: ws, grpc, xhttp, raw."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.transportPrompt",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/19, stopwords [])",
+      "source": "New transport (ws, grpc, xhttp, raw; 0 cancels)",
+      "translation": "新传输（ws、grpc、xhttp、raw；0 取消）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.edit.transportPrompt",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 14/20, stopwords [])",
+      "source": "New transport (ws, grpc, xhttp, raw; 0 cancels)",
+      "translation": "새 전송(ws, grpc, xhttp, raw, 0은 취소)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.failed",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 8/12, stopwords [])",
+      "source": "GeoData refresh failed: %s",
+      "translation": "GeoData 刷新失败：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.failed",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 8/14, stopwords [])",
+      "source": "GeoData refresh failed: %s",
+      "translation": "GeoData 새로 고침 실패: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.file",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "%s · %d bytes · sha256=%s",
+      "translation": "%s · %d 字节 · sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.file",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "%s · %d bytes · sha256=%s",
+      "translation": "%s · %d بایت · sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.file",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "%s · %d bytes · sha256=%s",
+      "translation": "%s · %d байт · sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.file",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "%s · %d bytes · sha256=%s",
+      "translation": "%s · %d바이트 · sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.ok",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "GeoData refresh finished.",
+      "translation": "GeoData 刷新已完成。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.ok",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "GeoData refresh finished.",
+      "translation": "GeoData 새로 고침 완료."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.skipped",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 8/13, stopwords [])",
+      "source": "GeoData refresh did not run: %s",
+      "translation": "GeoData 刷新未执行：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.title",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/9, stopwords [])",
+      "source": "GeoData update",
+      "translation": "GeoData 更新"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.geodata.title",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "GeoData update",
+      "translation": "GeoData 업데이트"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.group.componentsGeoData",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/10, stopwords [])",
+      "source": "Components & GeoData",
+      "translation": "组件与 GeoData"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.group.componentsGeoData",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "Components & GeoData",
+      "translation": "구성 요소 및 GeoData"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.installHint",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 18/20, stopwords ['install'])",
+      "source": "See: idleleo xray install --help",
+      "translation": "查看：idleleo xray install --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.installHint",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 18/24, stopwords ['install'])",
+      "source": "See: idleleo xray install --help",
+      "translation": "ببینید: idleleo xray install --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.installHint",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 18/20, stopwords ['install'])",
+      "source": "See: idleleo xray install --help",
+      "translation": "См.: idleleo xray install --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.installHint",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 18/20, stopwords ['install'])",
+      "source": "See: idleleo xray install --help",
+      "translation": "참고: idleleo xray install --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.relayInstallHint",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 23/25, stopwords ['install'])",
+      "source": "See: idleleo xray install --role relay --help",
+      "translation": "查看：idleleo xray install --role relay --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.relayInstallHint",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 23/29, stopwords ['install'])",
+      "source": "See: idleleo xray install --role relay --help",
+      "translation": "ببینید: idleleo xray install --role relay --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.relayInstallHint",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 23/25, stopwords ['install'])",
+      "source": "See: idleleo xray install --role relay --help",
+      "translation": "См.: idleleo xray install --role relay --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.relayInstallHint",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 23/25, stopwords ['install'])",
+      "source": "See: idleleo xray install --role relay --help",
+      "translation": "참고: idleleo xray install --role relay --help"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.rillHealthy",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 4/7, stopwords [])",
+      "source": "Rill: running",
+      "translation": "Rill：运行中"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.rillHealthy",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 4/7, stopwords [])",
+      "source": "Rill: running",
+      "translation": "Rill: 실행 중"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.rillMLInstalled",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "RillML: installed",
+      "translation": "RillML：已安装"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.rillMLInstalled",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "RillML: installed",
+      "translation": "RillML: 설치됨"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.rillMLMissing",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "RillML: not installed",
+      "translation": "RillML：未安装"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.rillMissing",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 4/7, stopwords [])",
+      "source": "Rill: not installed",
+      "translation": "Rill：未安装"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.title.legacy",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Idleleo / Legacy install",
+      "translation": "Idleleo / 旧版安装"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.home.title.legacy",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "Idleleo / Legacy install",
+      "translation": "Idleleo / 레거시 설치"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.firewall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Firewall and Fail2ban",
+      "translation": "防火墙与 Fail2ban"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.firewall",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Firewall and Fail2ban",
+      "translation": "방화벽 및 Fail2ban"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.firewallActions",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Firewall and Fail2ban actions",
+      "translation": "防火墙与 Fail2ban 操作"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.firewallActions",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Firewall and Fail2ban actions",
+      "translation": "방화벽 및 Fail2ban 작업"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.guard",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/8, stopwords [])",
+      "source": "Guard and blocking",
+      "translation": "Guard 与阻断"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.guard",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/8, stopwords [])",
+      "source": "Guard and blocking",
+      "translation": "Guard 및 차단"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.tcp",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/7, stopwords [])",
+      "source": "TCP and BBR",
+      "translation": "TCP 与 BBR"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.tcp",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 6/7, stopwords [])",
+      "source": "TCP and BBR",
+      "translation": "TCP و BBR"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.tcp",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 6/7, stopwords [])",
+      "source": "TCP and BBR",
+      "translation": "TCP и BBR"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ia.tcp",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/7, stopwords [])",
+      "source": "TCP and BBR",
+      "translation": "TCP 및 BBR"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.artifact.source",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Runtime: %s %s sha256=%s",
+      "translation": "运行文件：%s %s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.artifact.source",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Runtime: %s %s sha256=%s",
+      "translation": "اجرا: %s %s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.artifact.source",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "Runtime: %s %s sha256=%s",
+      "translation": "런타임: %s %s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.balance.backendPrompt",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 16/31, stopwords [])",
+      "source": "Initial secondary Reality backend host:port (optional; leave empty to add later)",
+      "translation": "初始 secondary Reality 后端地址 host:port（可选；留空可稍后添加）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.balance.previewBackend",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/14, stopwords [])",
+      "source": "Initial secondary backend: %s",
+      "translation": "初始 secondary 后端：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.balance.previewBackend",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 10/15, stopwords [])",
+      "source": "Initial secondary backend: %s",
+      "translation": "초기 secondary 백엔드: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.cert.auto",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 8/14, stopwords [])",
+      "source": "Issue certificate automatically (ACME HTTP-01)",
+      "translation": "自动签发证书（ACME HTTP-01）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.cert.auto",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 8/15, stopwords [])",
+      "source": "Issue certificate automatically (ACME HTTP-01)",
+      "translation": "인증서 자동 발급(ACME HTTP-01)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.containerWriteHint",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 44/60, stopwords [])",
+      "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+      "translation": "临时容器请设置 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY，与随附容器入口一致。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.containerWriteHint",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 44/73, stopwords [])",
+      "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+      "translation": "일회용 컨테이너에서는 제공되는 컨테이너 진입점처럼 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY를 설정하세요."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.invalidDomain",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/17, stopwords [])",
+      "source": "Enter a domain name such as example.com.",
+      "translation": "请输入域名，例如 example.com。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.invalidServerName",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 15/23, stopwords [])",
+      "source": "Enter a host name such as www.microsoft.com.",
+      "translation": "请输入主机名，例如 www.microsoft.com。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.invalidServerName",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 15/28, stopwords [])",
+      "source": "Enter a host name such as www.microsoft.com.",
+      "translation": "www.microsoft.com 같은 호스트 이름을 입력하세요."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.heading",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Reality deployment method",
+      "translation": "Reality 部署方式"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.heading",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Reality deployment method",
+      "translation": "Reality 배포 방식"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.nginx",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 12/18, stopwords [])",
+      "source": "Reality + Nginx front (recommended)",
+      "translation": "Reality + Nginx 前置保护（推荐）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.nginx",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 12/20, stopwords [])",
+      "source": "Reality + Nginx front (recommended)",
+      "translation": "Reality + Nginx (پیشنهادی)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.nginx",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 12/18, stopwords [])",
+      "source": "Reality + Nginx front (recommended)",
+      "translation": "Reality + Nginx 전면 보호(권장)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.standard",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/9, stopwords [])",
+      "source": "Standard Reality",
+      "translation": "标准 Reality"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.reality.standard",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/9, stopwords [])",
+      "source": "Standard Reality",
+      "translation": "표준 Reality"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.relay.preview",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 10/14, stopwords [])",
+      "source": "Listen %d → upstream %s",
+      "translation": "شنود %d ← upstream %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.relay.result.route",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 10/14, stopwords [])",
+      "source": "Listen %s → upstream %s",
+      "translation": "شنود %s ← upstream %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.result.config",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "Config: %s sha256=%s",
+      "translation": "配置：%s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.result.config",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "Config: %s sha256=%s",
+      "translation": "설정: %s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.result.nginx",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Nginx front verified: %s",
+      "translation": "Nginx 前置校验：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.result.nginx",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/11, stopwords [])",
+      "source": "Nginx front verified: %s",
+      "translation": "Nginx 프런트 검증: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.result.target",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "Mode: %s / %s / %s",
+      "translation": "模式：%s / %s / %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.result.target",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "Mode: %s / %s / %s",
+      "translation": "모드: %s / %s / %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.transport.heading",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "ws/gRPC/xHTTP deployment",
+      "translation": "ws/gRPC/xHTTP 部署方式"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.transport.heading",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "ws/gRPC/xHTTP deployment",
+      "translation": "ws/gRPC/xHTTP 배포 방식"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.transport.only",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/16, stopwords [])",
+      "source": "ONLY (no Nginx, no transport encryption)",
+      "translation": "ONLY（无 Nginx、无传输层加密）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.transport.tls",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "Nginx + TLS (recommended)",
+      "translation": "Nginx + TLS（推荐）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.transport.tls",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "Nginx + TLS (recommended)",
+      "translation": "Nginx + TLS(권장)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.type.reality",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Reality, no domain needed",
+      "translation": "Reality，无需域名"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.type.reality",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Reality, no domain needed",
+      "translation": "Reality, 도메인 불필요"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.type.realityBalancePrimary",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 12/21, stopwords [])",
+      "source": "Reality load balancer primary, manages Nginx",
+      "translation": "Reality 负载均衡主节点（管理 Nginx）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.type.realityBalanceSecondary",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/25, stopwords [])",
+      "source": "Reality balance secondary (Reality backend only)",
+      "translation": "Reality 负载均衡次级节点（仅 Reality 后端）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.type.realityBalanceSecondary",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 14/27, stopwords [])",
+      "source": "Reality balance secondary (Reality backend only)",
+      "translation": "Reality 부하 분산 보조 노드(Reality 백엔드 전용)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.install.type.tls",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "TLS + xHTTP, needs a domain",
+      "translation": "TLS + xHTTP，需要域名"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.logs.clean.noRestart",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/15, stopwords [])",
+      "source": "No Xray or Nginx service restart was performed.",
+      "translation": "未重启 Xray 或 Nginx 服务。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.logs.rotate.timerActive",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 20/27, stopwords [])",
+      "source": "logrotate.timer is active.",
+      "translation": "检测到 logrotate.timer 处于 active 状态。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.logs.rotate.timerActive",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 14/21, stopwords [])",
+      "source": "logrotate.timer is active.",
+      "translation": "logrotate.timer فعال است."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.logs.rotate.timerActive",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 14/21, stopwords [])",
+      "source": "logrotate.timer is active.",
+      "translation": "logrotate.timer активен."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.logs.rotate.timerActive",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 14/22, stopwords [])",
+      "source": "logrotate.timer is active.",
+      "translation": "logrotate.timer가 활성 상태입니다."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.logs.rotate.timerKept",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 20/39, stopwords [])",
+      "source": "logrotate.timer is active; this operation did not stop or disable it.",
+      "translation": "检测到 logrotate.timer 处于 active 状态；本次操作没有停止或禁用它。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.productionChoice",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 12/22, stopwords [])",
+      "source": "Production CA (real publicly trusted certificates)",
+      "translation": "Production CA（真实、受公网信任的证书）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.productionChoice",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 12/21, stopwords [])",
+      "source": "Production CA (real publicly trusted certificates)",
+      "translation": "Production CA(실제 공개 신뢰 인증서)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.productionShort",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/16, stopwords [])",
+      "source": "ACME directory: production",
+      "translation": "ACME 目录：production"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.productionShort",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 14/19, stopwords [])",
+      "source": "ACME directory: production",
+      "translation": "فهرست ACME: production"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.productionShort",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 14/21, stopwords [])",
+      "source": "ACME directory: production",
+      "translation": "Каталог ACME: production"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.productionShort",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 14/18, stopwords [])",
+      "source": "ACME directory: production",
+      "translation": "ACME 디렉터리: production"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.prompt",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 19/24, stopwords [])",
+      "source": "Choose CA [1 staging, 2 production], or 0 to cancel:",
+      "translation": "选择 CA [1 staging，2 production]，或 0 取消："
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.prompt",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 19/23, stopwords [])",
+      "source": "Choose CA [1 staging, 2 production], or 0 to cancel:",
+      "translation": "CA 선택 [1 staging, 2 production], 0 취소:"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.stagingShort",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 11/13, stopwords [])",
+      "source": "ACME directory: staging",
+      "translation": "ACME 目录：staging"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.stagingShort",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 11/16, stopwords [])",
+      "source": "ACME directory: staging",
+      "translation": "فهرست ACME: staging"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.stagingShort",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 11/18, stopwords [])",
+      "source": "ACME directory: staging",
+      "translation": "Каталог ACME: staging"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.cert.ca.stagingShort",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 11/15, stopwords [])",
+      "source": "ACME directory: staging",
+      "translation": "ACME 디렉터리: staging"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.schedule.remove.verifyTimer",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 27/49, stopwords [])",
+      "source": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+      "translation": "未确认计时器已停止。请检查 idleleo-schedule.timer 和 systemd 状态，确认是否已移除。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.verify.summary",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/18, stopwords [])",
+      "source": "%d entries · created %s · GeoData included: %s",
+      "translation": "%d 个条目 · 创建于 %s · 包含 GeoData：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.maintenance.verify.summary",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 10/17, stopwords [])",
+      "source": "%d entries · created %s · GeoData included: %s",
+      "translation": "항목 %d개 · 생성 %s · GeoData 포함: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.activate.services",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 11/13, stopwords [])",
+      "source": "Services: Xray %s · Nginx %s",
+      "translation": "服务：Xray %s · Nginx %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.activate.services",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 11/18, stopwords [])",
+      "source": "Services: Xray %s · Nginx %s",
+      "translation": "سرویس‌ها: Xray %s · Nginx %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.activate.services",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 11/17, stopwords [])",
+      "source": "Services: Xray %s · Nginx %s",
+      "translation": "Службы: Xray %s · Nginx %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.activate.services",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 11/14, stopwords [])",
+      "source": "Services: Xray %s · Nginx %s",
+      "translation": "서비스: Xray %s · Nginx %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.candidateLine",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "Candidate %s sha256=%s",
+      "translation": "候选 %s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.candidateLine",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "Candidate %s sha256=%s",
+      "translation": "후보 %s sha256=%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.validate.exits",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 12/23, stopwords [])",
+      "source": "Xray exit %d · Nginx exit %d · candidate exit %d",
+      "translation": "Xray 退出码 %d · Nginx 退出码 %d · 候选退出码 %d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.validate.exits",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 12/23, stopwords [])",
+      "source": "Xray exit %d · Nginx exit %d · candidate exit %d",
+      "translation": "کد خروج Xray %d · Nginx %d · نامزد %d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.migrate.validate.exits",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 12/18, stopwords [])",
+      "source": "Xray exit %d · Nginx exit %d · candidate exit %d",
+      "translation": "Xray 종료 코드 %d · Nginx %d · 후보 %d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.balance.error.noManagedUpstream",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 32/57, stopwords [])",
+      "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+      "translation": "TLS 模式 %q 没有受管 Nginx 上游。负载均衡管理需要 reality-balance primary，或受支持且带 Nginx 的 TLS 安装。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.balance.error.noManagedUpstream",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 40/77, stopwords [])",
+      "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+      "translation": "TLS 모드 %q에는 관리 Nginx upstream이 없습니다. 로드 밸런싱 관리에는 reality-balance primary 또는 Nginx가 있는 지원되는 TLS 설치가 필요합니다."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.balance.error.realityPrimary",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 47/86, stopwords [])",
+      "source": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+      "translation": "无法确认当前节点是 reality-balance primary，因此不能在这里管理其 Nginx 后端。请先以 reality-balance primary 安装或恢复节点，再添加或移除后端。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.balance.error.realityUpstream",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 59/97, stopwords [])",
+      "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+      "translation": "当前 Reality 安装不支持上游 %q。这里只管理 reality，不管理 reality 的 Nginx 配置；xray balance 不能用于该入口。请使用 reality-balance primary 安装进行负载均衡。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.balance.error.realityUpstream",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 67/117, stopwords [])",
+      "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+      "translation": "이 Reality 설치에서는 upstream %q을(를) 사용할 수 없습니다. 여기서는 reality만 관리하며 reality-nginx는 xray balance로 관리하지 않습니다. 로드 밸런싱에는 reality-balance primary 설치를 사용하세요."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.balance.result",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 11/17, stopwords [])",
+      "source": "Upstream: %s · backends: %d · changed: %t",
+      "translation": "Upstream: %s · 백엔드: %d · 변경됨: %t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.editSwitches",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 12/22, stopwords [])",
+      "source": "Edit ad/private-IP/BitTorrent rules",
+      "translation": "광고/사설 IP/BitTorrent 차단 규칙 편집"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.objects.countrySummary",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 2/3, stopwords [])",
+      "source": "%s · %d entries",
+      "translation": "%s · %d 项"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.objects.customSummary",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/4, stopwords [])",
+      "source": "%s · %s · %d entries",
+      "translation": "%s · %s · %d 项"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.status.policies",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 15/23, stopwords [])",
+      "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+      "translation": "广告：%t · 私网 IP 阻断：%t · BitTorrent 阻断：%t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.status.policies",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 15/23, stopwords [])",
+      "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+      "translation": "광고: %t · 사설 IP 차단: %t · BitTorrent 차단: %t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.switch.bittorrent",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/14, stopwords [])",
+      "source": "Block BitTorrent traffic",
+      "translation": "阻断 BitTorrent 流量"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.block.switch.bittorrent",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 10/15, stopwords [])",
+      "source": "Block BitTorrent traffic",
+      "translation": "BitTorrent 트래픽 차단"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.resultInstall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 15/25, stopwords [])",
+      "source": "Jails written: %d · skipped: %d · files: %d · Fail2ban restarted: %t",
+      "translation": "已写入 jail：%d · 跳过：%d · 文件：%d · Fail2ban 已重启：%t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.resultInstall",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 15/26, stopwords [])",
+      "source": "Jails written: %d · skipped: %d · files: %d · Fail2ban restarted: %t",
+      "translation": "작성된 jail: %d · 건너뜀: %d · 파일: %d · Fail2ban 재시작: %t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.resultRemoved",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/17, stopwords [])",
+      "source": "Removed files: %d · Fail2ban restarted: %t",
+      "translation": "已删除文件：%d · Fail2ban 已重启：%t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.resultRemoved",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 9/17, stopwords [])",
+      "source": "Removed files: %d · Fail2ban restarted: %t",
+      "translation": "제거된 파일: %d · Fail2ban 재시작: %t"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.resultStatus",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/11, stopwords [])",
+      "source": "Installed: %t · jails: %d",
+      "translation": "已安装：%t · jail 数量：%d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.resultStatus",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "Installed: %t · jails: %d",
+      "translation": "설치됨: %t · jail: %d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.fail2ban.warning.packageRemains",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 18/32, stopwords [])",
+      "source": "Only Idleleo-managed jails were removed; the Fail2ban package remains installed.",
+      "translation": "仅移除 Idleleo 管理的 jail；Fail2ban 软件包仍保留安装。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.firewall.familyDual",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Dual stack (IPv4 + IPv6)",
+      "translation": "双栈（IPv4 + IPv6）"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.firewall.familyDual",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Dual stack (IPv4 + IPv6)",
+      "translation": "듀얼 스택(IPv4 + IPv6)"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.firewall.familyIPv4",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/4, stopwords [])",
+      "source": "IPv4 only",
+      "translation": "仅 IPv4"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.firewall.familyIPv4",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 3/4, stopwords [])",
+      "source": "IPv4 only",
+      "translation": "IPv4만"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.firewall.status.ports",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/12, stopwords [])",
+      "source": "TCP: %s · UDP: %s · families: %s",
+      "translation": "TCP：%s · UDP：%s · 协议族：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.firewall.status.ports",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 9/13, stopwords [])",
+      "source": "TCP: %s · UDP: %s · families: %s",
+      "translation": "TCP: %s · UDP: %s · 주소 체계: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.guard.confirm",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Apply Guard policy: %s?",
+      "translation": "应用 Guard 策略：%s？"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.network.guard.status.denyPort",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 9/16, stopwords [])",
+      "source": "Deny upstream port: %d",
+      "translation": "درگاه upstream رد: %d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.node.inboundLine",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "#%d · %s · port %s · %s / %s · listen %s",
+      "translation": "#%[1]d · %[2]s · 端口 %[3]s · %[4]s / %[5]s · 监听 %[6]s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.node.inboundLine",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "#%d · %s · port %s · %s / %s · listen %s",
+      "translation": "#%[1]d · %[2]s · 포트 %[3]s · %[4]s / %[5]s · 수신 %[6]s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.failureLine",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "Failure: %s · %s · %s",
+      "translation": "失败：%s · %s · %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.failureLine",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "Failure: %s · %s · %s",
+      "translation": "실패: %s · %s · %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.restartCount",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "Xray restart count: %d",
+      "translation": "Xray 重启次数：%d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.services",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 12/16, stopwords [])",
+      "source": "Xray: %s · Nginx: %s · autostart: %s",
+      "translation": "Xray：%s · Nginx：%s · 开机启用：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.services",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 12/22, stopwords [])",
+      "source": "Xray: %s · Nginx: %s · autostart: %s",
+      "translation": "Xray: %s · Nginx: %s · شروع خودکار: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.services",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 12/22, stopwords [])",
+      "source": "Xray: %s · Nginx: %s · autostart: %s",
+      "translation": "Xray: %s · Nginx: %s · автозапуск: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.ops.services",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 12/16, stopwords [])",
+      "source": "Xray: %s · Nginx: %s · autostart: %s",
+      "translation": "Xray: %s · Nginx: %s · 자동 시작: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.prompt.webroot",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/9, stopwords [])",
+      "source": "Webroot directory",
+      "translation": "Webroot 目录"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.prompt.webroot",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Webroot directory",
+      "translation": "پوشه webroot"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.rotate.entry",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Rotate Reality private key…",
+      "translation": "轮换 Reality 私钥…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.rotate.entry",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "Rotate Reality private key…",
+      "translation": "Reality 개인 키 교체…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.rotate.title",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Rotate Reality private key",
+      "translation": "轮换 Reality 私钥"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.rotate.title",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "Rotate Reality private key",
+      "translation": "Reality 개인 키 교체"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.autoAdd",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Generate an additional short ID",
+      "translation": "额外生成一个 short ID"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.autoAdd",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/11, stopwords [])",
+      "source": "Generate an additional short ID",
+      "translation": "추가 short ID 생성"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.currentCount",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 8/15, stopwords [])",
+      "source": "Accepted short IDs after the operation: %d.",
+      "translation": "작업 후 허용된 short ID: %d개."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.list",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "View accepted short IDs",
+      "translation": "查看已接受的 short ID"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.list",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "View accepted short IDs",
+      "translation": "허용된 short ID 보기"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.manage",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 14/16, stopwords [])",
+      "source": "Manage Reality short IDs…",
+      "translation": "管理 Reality short ID…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.manage",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 14/23, stopwords [])",
+      "source": "Manage Reality short IDs…",
+      "translation": "مدیریت short IDهای Reality…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.manage",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 14/24, stopwords [])",
+      "source": "Manage Reality short IDs…",
+      "translation": "Управление short ID Reality…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.manage",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 14/16, stopwords [])",
+      "source": "Manage Reality short IDs…",
+      "translation": "Reality short ID 관리…"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.remove",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "Remove a selected short ID",
+      "translation": "移除选中的 short ID"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.remove",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/12, stopwords [])",
+      "source": "Remove a selected short ID",
+      "translation": "선택한 short ID 제거"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.removeTarget",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 8/11, stopwords [])",
+      "source": "Selected short ID: %s",
+      "translation": "选中的 short ID：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.removeTarget",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 8/11, stopwords [])",
+      "source": "Selected short ID: %s",
+      "translation": "선택한 short ID: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.reality.shortIds.title",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 14/17, stopwords [])",
+      "source": "Reality short IDs",
+      "translation": "short IDهای Reality"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rill.action.diagnose",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 4/6, stopwords [])",
+      "source": "Diagnose Rill",
+      "translation": "诊断 Rill"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rill.action.diagnose",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 4/6, stopwords [])",
+      "source": "Diagnose Rill",
+      "translation": "Rill 진단"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rill.action.install",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Install Rill AI engine",
+      "translation": "Rill AI 엔진 설치"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rill.action.rillml",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "RillML management",
+      "translation": "RillML 管理"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rill.action.rillml",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "RillML management",
+      "translation": "RillML 관리"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rill.action.timeline",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 4/7, stopwords [])",
+      "source": "Rill timeline",
+      "translation": "Rill 时间线"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.install",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Install RillML",
+      "translation": "安装 RillML"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.install",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "Install RillML",
+      "translation": "نصب RillML"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.install",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Install RillML",
+      "translation": "RillML 설치"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.reinstall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Reinstall RillML",
+      "translation": "重装 RillML"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.reinstall",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/9, stopwords [])",
+      "source": "Reinstall RillML",
+      "translation": "RillML 재설치"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.rollback",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Rollback RillML",
+      "translation": "回滚 RillML"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.rollback",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Rollback RillML",
+      "translation": "RillML 롤백"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.upgrade",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/8, stopwords [])",
+      "source": "Upgrade RillML",
+      "translation": "升级 RillML"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.action.upgrade",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/11, stopwords [])",
+      "source": "Upgrade RillML",
+      "translation": "RillML 업그레이드"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.confirm.install",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Install RillML now?",
+      "translation": "立即安装 RillML？"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.confirm.reinstall",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Reinstall RillML now?",
+      "translation": "立即重装 RillML？"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.rillml.confirm.upgrade",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "Upgrade RillML now?",
+      "translation": "立即升级 RillML？"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.settings.terminal.ascii",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "ASCII compatibility mode: %s",
+      "translation": "ASCII 兼容模式：%s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.settings.terminal.ascii",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "ASCII compatibility mode: %s",
+      "translation": "ASCII 호환 모드: %s"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.settings.terminal.envHint",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 47/76, stopwords ['no'])",
+      "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+      "translation": "NO_COLOR 关闭颜色；TERM=dumb 关闭屏幕控制；IDLELEO_ASCII=1 使用英文 ASCII 兼容标签。COLUMNS 和 LINES 用作非 PTY 输出的尺寸回退。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.settings.terminal.envHint",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 47/86, stopwords ['no'])",
+      "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+      "translation": "NO_COLOR는 색상을 끄고 TERM=dumb은 화면 제어를 끄며 IDLELEO_ASCII=1은 영어 ASCII 라벨을 사용합니다. COLUMNS와 LINES는 비PTY 출력의 크기 대체값입니다."
+    },
+    {
+      "severity": "P2",
+      "key": "menu.share.target",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/7, stopwords [])",
+      "source": "User %s · %s/%s · %s:%d",
+      "translation": "用户 %s · %s/%s · %s:%d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.share.target",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 5/8, stopwords [])",
+      "source": "User %s · %s/%s · %s:%d",
+      "translation": "사용자 %s · %s/%s · %s:%d"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.speedtest.result",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 5/9, stopwords [])",
+      "source": "Host download: %.2f Mbps",
+      "translation": "本机下载：%.2f Mbps"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.tcp.status.fileAbsent",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/19, stopwords [])",
+      "source": "No Idleleo-managed TCP configuration file is present.",
+      "translation": "尚无 Idleleo 托管的 TCP 配置文件。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.tcp.status.fileOwned",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 10/17, stopwords [])",
+      "source": "The TCP configuration file is managed by Idleleo.",
+      "translation": "TCP 配置文件由 Idleleo 托管。"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.title",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 11/14, stopwords [])",
+      "source": "Idleleo · Xray Manager",
+      "translation": "Idleleo · Xray 管理器"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.title",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 11/15, stopwords [])",
+      "source": "Idleleo · Xray Manager",
+      "translation": "Idleleo · مدیر Xray"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.title",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 11/19, stopwords [])",
+      "source": "Idleleo · Xray Manager",
+      "translation": "Idleleo · Менеджер Xray"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.title",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 11/14, stopwords [])",
+      "source": "Idleleo · Xray Manager",
+      "translation": "Idleleo · Xray 관리자"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.traffic.received",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "%s · Downlink: %.0f B",
+      "translation": "%s · 下行：%.0f B"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.traffic.sent",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 3/5, stopwords [])",
+      "source": "%s · Uplink: %.0f B",
+      "translation": "%s · 上行：%.0f B"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.reality",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 7/9, stopwords [])",
+      "source": "Reality backend",
+      "translation": "Reality 后端"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.reality",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 7/13, stopwords [])",
+      "source": "Reality backend",
+      "translation": "Сервер Reality"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.reality",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 7/10, stopwords [])",
+      "source": "Reality backend",
+      "translation": "Reality 백엔드"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.ws",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 9/11, stopwords [])",
+      "source": "WebSocket backend",
+      "translation": "WebSocket 后端"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.ws",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 9/16, stopwords [])",
+      "source": "WebSocket backend",
+      "translation": "بالادست WebSocket"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.ws",
+      "lang": "ru",
+      "issue": "possible untranslated English prose (Latin share 9/15, stopwords [])",
+      "source": "WebSocket backend",
+      "translation": "Сервер WebSocket"
+    },
+    {
+      "severity": "P2",
+      "key": "menu.upstream.ws",
+      "lang": "ko",
+      "issue": "possible untranslated English prose (Latin share 9/12, stopwords [])",
+      "source": "WebSocket backend",
+      "translation": "WebSocket 백엔드"
+    },
+    {
+      "severity": "P2",
+      "key": "schema_high",
+      "lang": "zh",
+      "issue": "possible untranslated English prose (Latin share 15/19, stopwords [])",
+      "source": "metadata schema is too new: %s\n",
+      "translation": "metadata schema 版本过新：%s\n"
+    },
+    {
+      "severity": "P2",
+      "key": "state.static",
+      "lang": "fa",
+      "issue": "possible untranslated English prose (Latin share 6/10, stopwords [])",
+      "source": "static",
+      "translation": "واحد static"
+    }
+  ],
+  "findingCount": 310
+}

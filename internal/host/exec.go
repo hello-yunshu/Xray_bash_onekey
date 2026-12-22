@@ -45,6 +45,9 @@ var probeQuerySecret = regexp.MustCompile(`(?i)([?&](?:pbk|sid)=)([^&#\s"']+)`)
 var authorizationValue = regexp.MustCompile(`(?i)("?(?:proxy-)?authorization"?\s*[:=]\s*"?)([^\r\n"]*)`)
 var cookieHeaderValue = regexp.MustCompile(`(?i)("?(?:set-)?cookie"?\s*[:=]\s*"?)([^\r\n"]*)`)
 var credentialField = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|secret[_-]?key))\s*["']?\s*[:=]\s*["']?([^\s"',;}]+)`)
+var extraSecretField = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:hmac|eab[_-]?hmac|tsig[_-]?key|secret|api[_-]?token|auth[_-]?token|session[_-]?id|sessionid|passwd|pass|credential|credentials|access[_-]?key|secret[_-]?access[_-]?key))\s*["']?\s*[:=]\s*["']?([^\s"',;}]+)`)
+var bearerValue = regexp.MustCompile(`(?i)\b(Bearer\s+)([A-Za-z0-9._~+/=-]{8,})`)
+var opaqueCredential = regexp.MustCompile(`\b(?:[A-Fa-f0-9]{32,}|[A-Za-z0-9+/]{40,}={0,2})\b`)
 var standardUUID = regexp.MustCompile(`(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
 var privateKeyBlock = regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----`)
 
@@ -135,8 +138,12 @@ func RedactDiagnostic(s string) string {
 	s = authorizationValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = cookieHeaderValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = credentialField.ReplaceAllString(s, "$1$2=[REDACTED]")
+	s = extraSecretField.ReplaceAllString(s, "$1$2=[REDACTED]")
+	s = bearerValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = probeQuerySecret.ReplaceAllString(s, "$1[REDACTED]")
-	return standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
+	s = standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
+	s = redactOpaqueCredentials(s)
+	return s
 }
 
 type limitedBuffer struct {
@@ -156,3 +163,16 @@ func (l *limitedBuffer) Write(p []byte) (int, error) {
 }
 
 func (l *limitedBuffer) String() string { return l.buf.String() }
+
+// redactOpaqueCredentials masks long hex digests and mixed base64 tokens but
+// deliberately leaves ordinary long words/identifiers readable.
+func redactOpaqueCredentials(s string) string {
+	return opaqueCredential.ReplaceAllStringFunc(s, func(tok string) string {
+		hasDigit := strings.ContainsAny(tok, "0123456789")
+		hasSymbol := strings.ContainsAny(tok, "+/=")
+		if hasDigit || hasSymbol {
+			return "[REDACTED TOKEN]"
+		}
+		return tok
+	})
+}

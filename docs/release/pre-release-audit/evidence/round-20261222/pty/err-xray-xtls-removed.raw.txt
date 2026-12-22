@@ -1,0 +1,5 @@
+XTLS 模式已移除，无法再安装。
+失败步骤：旧入口 -4/--install-xtls。
+原因：Xray 26.x 已不再支持 XTLS。
+影响：未做任何更改，无需回滚。
+下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。

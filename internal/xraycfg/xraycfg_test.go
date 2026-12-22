@@ -1018,3 +1018,37 @@ func TestTLSRedirectPortCustomAndConflict(t *testing.T) {
 		t.Fatal("out of range redirect port must fail")
 	}
 }
+
+func TestProxyPathsRejectNginxMetacharacters(t *testing.T) {
+	bad := []string{"/x;}", "/x}#", "/x$evil", "/x{y}", "/x#y", "/a/../b", "/a\ny"}
+	for _, in := range bad {
+		if err := ValidateXHTTPPath(in); err == nil {
+			t.Errorf("ValidateXHTTPPath(%q) accepted an Nginx-unsafe path", in)
+		}
+		if err := ValidateWSPath(in); err == nil {
+			t.Errorf("ValidateWSPath(%q) accepted an Nginx-unsafe path", in)
+		}
+	}
+	for _, in := range []string{"/ray/", "/ws?ed=2048", "/custom-path_1.0"} {
+		if err := ValidateXHTTPPath(in); err != nil {
+			t.Errorf("ValidateXHTTPPath(%q) rejected a safe path: %v", in, err)
+		}
+	}
+	if _, err := Generate(Spec{Mode: ModeReality, Domain: "node.example.com", Transport: TransportWS, Path: "/x;}"}); err == nil {
+		t.Fatal("ws generate accepted an Nginx directive injection path")
+	}
+}
+
+func TestGenerateRejectsUnsafeCertPaths(t *testing.T) {
+	for _, pair := range [][2]string{
+		{"cert.pem", "/etc/idleleo/cert/key.pem"},
+		{"/etc/idleleo/cert/x.crt;}", "/etc/idleleo/cert/x.key"},
+		{"/etc/../idleleo/cert/x.crt", "/etc/idleleo/cert/x.key"},
+	} {
+		_, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportWS, PublicPort: 443,
+			CertFile: pair[0], KeyFile: pair[1]})
+		if err == nil {
+			t.Fatalf("Generate accepted unsafe cert pair %q", pair)
+		}
+	}
+}

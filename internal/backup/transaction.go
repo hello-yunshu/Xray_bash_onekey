@@ -112,7 +112,8 @@ func saveRestoreRecord(root string, rec *restoreRecord) error {
 // restoreFault injects a real SIGKILL at a named point. It is only armed for a
 // disposable sandbox root so a production root can never be killed by accident.
 func restoreFault(root, name string) {
-	if root == "/" {
+	paths, err := host.NewPaths(root)
+	if err != nil || paths.RequireSandbox() != nil {
 		return
 	}
 	if os.Getenv("IDLELEO_RESTORE_FAULT") != name {

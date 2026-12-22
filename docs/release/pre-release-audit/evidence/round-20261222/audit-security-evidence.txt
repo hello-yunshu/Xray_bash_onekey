@@ -1,0 +1,542 @@
+## audit-security-evidence round-20261222 auditor F
+timestamp: 2026-12-22T03:23:27+08:00
+HEAD: a9e8564672281daeae9c7b4467f25023c836e59c
+HEAD subject: docs(audit): record successful RC pre-release, cleanup and final dispositions (#241)
+go: go version go1.27.4 linux/amd64
+go.mod module: module github.com/hello-yunshu/Xray_bash_onekey
+go.mod go directive: go 1.27.4
+
+### vendored dependencies (go.sum, deduplicated)
+github.com/cenkalti/backoff/v5 v5.0.3
+github.com/go-acme/lego/v5 v5.6.0
+github.com/go-jose/go-jose/v4 v4.1.6
+github.com/google/go-cmp v0.7.0
+github.com/miekg/dns v1.1.73
+github.com/stretchr/testify v1.12.1
+golang.org/x/crypto v0.58.0
+golang.org/x/net v0.62.0
+golang.org/x/sync v0.24.0
+golang.org/x/sys v0.49.0
+golang.org/x/text v0.43.0
+software.sslmate.com/src/go-pkcs12 v0.7.4
+
+### go vet / go test (isolated userns: unshare -rmun, tmpfs /tmp, GOFLAGS=-buildvcs=false -mod=vendor GOPROXY=off)
+vet-exit=0
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.215s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	1.617s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.078s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.116s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.017s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.032s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.029s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.042s
+test-exit=0
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.084s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.068s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.007s
+test-exit=0
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.056s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.194s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.042s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.043s
+test-exit=0
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	13.115s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	12.889s
+test-exit=0
+
+### standalone validator probe (docs/.../audit_probe/main.go)
+[OK] "ValidateXHTTPPath"                        wantErr=false gotErr=false err=<nil>
+[OK] "ValidateXHTTPPath"                        wantErr=false gotErr=false err=<nil>
+[OK] "ValidateXHTTPPath"                        wantErr=false gotErr=false err=<nil>
+[OK] "ValidateXHTTPPath"                        wantErr=false gotErr=false err=<nil>
+[OK] "ValidateGRPCServiceName"                  wantErr=true  gotErr=true  err=gRPC service name may contain only letters, digits, '.', '_' and '-'
+[OK] "ValidateGRPCServiceName"                  wantErr=false gotErr=false err=<nil>
+[OK] "ValidateManifestURL https"                wantErr=false gotErr=false err=<nil>
+[OK] "ValidateManifestURL http non-loopback"    wantErr=true  gotErr=true  err=manifest URL "http://203.0.113.9/manifest.json" must use HTTPS; plain HTTP is only allowed for loopback test origins
+[OK] "ValidateManifestURL http loopback"        wantErr=false gotErr=false err=<nil>
+[OK] "ValidateManifestURL embedded creds"       wantErr=true  gotErr=true  err=manifest URL must not contain credentials
+[OK] "ValidateManifestURL ftp"                  wantErr=true  gotErr=true  err=manifest URL scheme "ftp" is not allowed
+[INFO] ParseShareURI accepted path="" network="ws" security="reality"
+[INFO] ParseShareURI accepted non-RFC4122 UUID (uuid="not-a-uuid")
+probe-done, accepted-bad-paths= true
+probe-exit=0
+
+### static evidence: external process invocation (non-test)
+internal/acme/acme.go:991:	cmd := exec.CommandContext(ctx, "sh", "-c", command)
+internal/acme/dns.go:72:	cmd := exec.CommandContext(runCtx, p.program, action, fqdn, value)
+internal/cli/cert.go:516:	cmd := exec.CommandContext(ctx, "bash", bootstrap, "email=")
+internal/cli/cert.go:525:	cmd := exec.CommandContext(ctx, "bash", args...)
+internal/cli/xray.go:412:	cmd := exec.Command("qrencode", "-o", "-", "-t", "utf8")
+internal/clientprobe/clientprobe.go:137:	cmd := exec.CommandContext(runCtx, xrayBin, "run", "-c", cfgPath)
+internal/container/runtime.go:278:		cmd := exec.Command(svc.binary, svc.args()...)
+internal/deploy/fail2ban.go:61:		cmd := exec.CommandContext(jctx, "journalctl", "-u", unit, "--since", "1 hour ago", "--no-pager", "-q")
+internal/deploy/reality_probe.go:400:	c := exec.CommandContext(ctx, bin, "run", "-c", cfg)
+internal/doctor/doctor.go:482:	out, err := exec.CommandContext(ctx, bin, "-t", "-p", filepath.Dir(filepath.Dir(conf)), "-c", conf).CombinedOutput()
+internal/host/exec.go:95:	cmd := exec.CommandContext(cctx, bin, spec.Args...)
+internal/legacybridge/candidate.go:158:	cmd := exec.CommandContext(cctx, path, "version")
+internal/rill/uninstall.go:337:	cmd := exec.CommandContext(ctx, cli, args...)
+
+### static evidence: HTTP clients / redirect guards / manifest signature
+--- CheckRedirect present:
+internal/componentupdate/manifest.go:173:			CheckRedirect: func(req *http.Request, via []*http.Request) error {
+--- VerifyManifest call sites:
+internal/componentupdate/manifest.go:76:	if err := release.VerifyManifest(data); err != nil {
+internal/release/release.go:346:	if err := VerifyManifest(b); err != nil {
+internal/release/signature.go:74:// VerifyManifest verifies the detached Ed25519 signature embedded in the raw
+internal/release/signature.go:77:func VerifyManifest(raw []byte) error {
+--- http.Client without CheckRedirect (downloaders):
+internal/acme/lego.go:95:	legoCfg.HTTPClient = &http.Client{
+internal/cli/cert.go:488:	client := &http.Client{Timeout: 60 * time.Second}
+internal/cli/rill.go:30:	client := &http.Client{Timeout: 120 * time.Second}
+internal/componentupdate/manifest.go:169:		client := &http.Client{
+internal/geodata/apply.go:38:		c := &http.Client{Timeout: 30 * time.Second}
+internal/geodata/geodata.go:32:var client = &http.Client{Timeout: 120 * time.Second}
+internal/nginx/artifact.go:111:	return &http.Client{Timeout: 300 * time.Second}
+internal/nginx/artifact.go:220:		client = &http.Client{Timeout: 60 * time.Second}
+internal/nginx/artifact.go:293:		client = &http.Client{Timeout: 300 * time.Second}
+internal/release/release.go:322:	client := &http.Client{Timeout: 60 * time.Second}
+internal/release/release.go:390:	client := &http.Client{Timeout: 300 * time.Second}
+internal/schedule/alerts.go:132:	resp, err := (&http.Client{}).Do(req)
+internal/speedtest/speedtest.go:76:	client := &http.Client{Timeout: opts.Timeout}
+internal/xrayartifact/artifact.go:102:	return &http.Client{Timeout: 300 * time.Second}
+
+### static evidence: temp files / atomic writers / restore modes
+--- MkdirTemp/CreateTemp sites (non-test):
+internal/acme/acme.go:600:	tmp, err := os.CreateTemp(filepath.Dir(dest), ".idleleo-acme-*")
+internal/acme/lego.go:515:	f, err := os.CreateTemp(filepath.Dir(path), ".account-state-*")
+internal/acme/lego.go:550:	f, err := os.CreateTemp(filepath.Dir(path), ".account-import-*")
+internal/backup/backup.go:184:	tmp, err := os.CreateTemp(outDir, ".idleleo-backup-*.tar.gz")
+internal/backup/backup.go:713:	stage, err := os.MkdirTemp(filepath.Join(absRoot, "var/tmp"), "restore-")
+internal/backup/secure.go:127:	f, err := os.CreateTemp(dir, ".idleleo-restore-*")
+internal/backup/secure.go:174:	f, err := os.CreateTemp(dir, ".idleleo-journal-*")
+internal/change/change.go:261:	f, err := os.CreateTemp(dir, ".idleleo-phase01-candidate-*"+filepath.Ext(target))
+internal/change/change.go:301:	f, err := os.CreateTemp(dir, ".idleleo-phase01-*")
+internal/cli/language.go:100:	tmp, err := os.CreateTemp(dir, ".language.conf-*")
+internal/cli/menu_install.go:100:		if f, createErr := os.CreateTemp(paths.Root, ".idleleo-preflight-*"); createErr == nil {
+internal/cli/rill.go:383:	tmpDir, err := os.MkdirTemp("", "idleleo-rill-install-*")
+internal/clientprobe/clientprobe.go:315:	dir, err := os.MkdirTemp("", "idleleo-client-probe-")
+internal/componentupdate/channel.go:138:	tmp, err := os.CreateTemp(dir, ".component-channel-*")
+internal/componentupdate/preflight.go:249:		dir, err := os.MkdirTemp("", "idleleo-preflight-xray-")
+internal/componentupdate/preflight.go:276:		dir, err := os.MkdirTemp("", "idleleo-preflight-nginx-")
+internal/deploy/block.go:584:	tmp, err := os.CreateTemp(filepath.Dir(configPath), ".block-candidate-*.json")
+internal/deploy/deploy.go:512:	tmp, err := os.CreateTemp("", "idleleo-candidate-*.json")
+internal/deploy/deploy.go:930:	tmp, err := os.MkdirTemp("", "idleleo-nginx-*")
+internal/deploy/edit.go:338:	tmp, err := os.CreateTemp(filepath.Dir(configPath), ".edit-candidate-*.json")
+internal/deploy/fail2ban.go:928:	tmp, err := os.MkdirTemp("", "idleleo-fail2ban-")
+internal/deploy/logs.go:366:	tmp, err := os.CreateTemp(dir, ".xray_log_cleanup.*")
+internal/deploy/reality_probe.go:281:	dir, err := os.MkdirTemp("", "reality-probe-*")
+internal/geodata/apply.go:110:	tmp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".tmp-*")
+internal/hotuser/hotuser.go:312:	dir, err := os.MkdirTemp("", "idleleo-hotuser-")
+internal/netcfg/firewall.go:687:	tmp, err := os.CreateTemp(dir, ".idleleo-*")
+internal/nginx/install.go:288:	staging, err := os.MkdirTemp(parent, ".nginx.new.")
+internal/rill/uninstall.go:55:	tmp, err := os.CreateTemp(dir, ".rill-*")
+internal/schedule/schedule.go:1096:	stage, err := os.MkdirTemp("", "idleo-geodata-stage-")
+internal/schedule/schedule.go:1398:	f, err := os.CreateTemp(filepath.Dir(p), filepath.Base(p)+".tmp.*")
+internal/store/identity.go:93:	tmp, err := os.CreateTemp(dir, ".identity-*")
+internal/tcpcfg/backend.go:108:	tmp, err := os.CreateTemp(dir, ".idleleo-tcp-*")
+--- backup restore OpenFile mode (backup.go:787):
+		}
+		out, err := os.OpenFile(dst, os.O_CREATE|os.O_EXCL|os.O_WRONLY, os.FileMode(hdr.Mode)&0o777)
+		if err != nil {
+--- deploy writeFileAtomic (deploy.go:1570-1592):
+func writeFileAtomic(path string, data []byte, mode os.FileMode) error {
+	tmp := path + ".tmp"
+	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, mode)
+	if err != nil {
+		return err
+	}
+	if _, err := f.Write(data); err != nil {
+		f.Close()
+		os.Remove(tmp)
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		f.Close()
+		os.Remove(tmp)
+		return err
+	}
+	if err := f.Close(); err != nil {
+		os.Remove(tmp)
+		return err
+	}
+	return os.Rename(tmp, path)
+}
+
+--- release writeAtomic (release.go:827-855):
+func writeAtomic(p string, b []byte, mode os.FileMode) error {
+	if err := os.MkdirAll(filepath.Dir(p), 0o750); err != nil {
+		return err
+	}
+	tmp := p + ".tmp"
+	f, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, mode)
+	if err != nil {
+		return err
+	}
+	if _, err := f.Write(b); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	if err := os.Chmod(tmp, mode); err != nil {
+		return err
+	}
+	if err := os.Rename(tmp, p); err != nil {
+		return err
+	}
+	return syncDir(filepath.Dir(p))
+}
+
+
+### finding code anchors (excerpts)
+--- F-01 nginx artifact.go ParseManifest/validate (no signature field/verify):
+func ParseManifest(b []byte) (Manifest, error) {
+	var m Manifest
+	if err := json.Unmarshal(b, &m); err != nil {
+		return Manifest{}, fmt.Errorf("Nginx release manifest is not valid JSON: %w", err)
+	}
+	if m.SchemaVersion != 1 {
+		return Manifest{}, fmt.Errorf("unsupported Nginx manifest schema_version %d", m.SchemaVersion)
+	}
+	if !dottedVersion.MatchString(m.Versions.NginxBuild) {
+		return Manifest{}, fmt.Errorf("manifest nginx_build %q is not a dotted version", m.Versions.NginxBuild)
+	}
+	if m.Tag != "v"+m.Versions.NginxBuild {
+		return Manifest{}, fmt.Errorf("manifest tag %q does not match nginx_build %q", m.Tag, m.Versions.NginxBuild)
+	}
+	seen := map[string]bool{}
+	for _, a := range m.Assets {
+		if a.Arch == "" || a.Arch == "null" {
+			return Manifest{}, errors.New("manifest asset without arch")
+		}
+		if seen[a.Arch] {
+			return Manifest{}, fmt.Errorf("manifest has duplicate arch %q", a.Arch)
+		}
+		seen[a.Arch] = true
+	}
+	return m, nil
+}
+
+// AssetForArch returns the single asset for arch.
+func (m Manifest) AssetForArch(arch string) (Asset, error) {
+--- F-02 xrayartifact.go digest fetch/verify:
+	}
+	if lastErr == nil {
+		lastErr = fmt.Errorf("%w: no version endpoint configured", ErrSource)
+	}
+	return "", lastErr
+}
+
+func cachedArtifact(o Options, version string) (Artifact, bool) {
+	dir := o.cacheDir()
+	path := filepath.Join(dir, fmt.Sprintf("xray-%s-%s", version, o.arch()))
+	sidecar := path + ".sha256"
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return Artifact{}, false
+	}
+	want, err := os.ReadFile(sidecar)
+	if err != nil {
+		return Artifact{}, false
+	}
+	sum := sha256.Sum256(data)
+	got := hex.EncodeToString(sum[:])
+	if got != strings.TrimSpace(string(want)) {
+		return Artifact{}, false
+--- F-03 cert.go bootstrap download+exec:
+// mirrors/tests, but the default is the same public entrypoint Bash uses.
+func bootstrapLegacyACMESh(ctx context.Context, cfg config, home string) error {
+	url := os.Getenv("IDLELEO_ACME_SH_BOOTSTRAP_URL")
+	if url == "" {
+		url = "https://get.acme.sh"
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return fmt.Errorf("build acme.sh bootstrap request: %w", err)
+	}
+	client := &http.Client{Timeout: 60 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("download acme.sh bootstrap: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("download acme.sh bootstrap: HTTP %d", resp.StatusCode)
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 5<<20))
+	if err != nil {
+		return fmt.Errorf("read acme.sh bootstrap: %w", err)
+	}
+	if len(body) == 0 {
+		return errors.New("download acme.sh bootstrap: empty response")
+	}
+	if err := os.MkdirAll(filepath.Dir(home), 0o755); err != nil {
+		return fmt.Errorf("create acme.sh home parent: %w", err)
+	}
+	bootstrap := filepath.Join(filepath.Dir(home), "acme-bootstrap.sh")
+	if err := os.WriteFile(bootstrap, body, 0o700); err != nil {
+		return fmt.Errorf("write acme.sh bootstrap: %w", err)
+	}
+	defer os.Remove(bootstrap)
+	homeDir := "/root"
+	if cfg.root != "/" {
+		homeDir = filepath.Join(cfg.root, "root")
+	}
+	cmd := exec.CommandContext(ctx, "bash", bootstrap, "email=")
+	cmd.Env = append(os.Environ(), "HOME="+homeDir)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("run acme.sh bootstrap: %w: %s", err, lastOutputLine(string(out)))
+	}
+--- F-04 acme.go runReload sh -c:
+
+func runReload(ctx context.Context, command string) error {
+	cmd := exec.CommandContext(ctx, "sh", "-c", command)
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("reload command failed: %v: %s", err, out)
+	}
+	return nil
+}
+--- F-05 dns.go hook validation:
+		if hook == "" {
+			return nil, fmt.Errorf("--dns-provider exec requires --dns-hook (or IDLELEO_ACME_DNS_HOOK)")
+		}
+		info, err := os.Lstat(hook)
+		if err != nil {
+			return nil, fmt.Errorf("dns hook %s is unavailable: %w", hook, err)
+		}
+		if info.Mode()&os.ModeSymlink != 0 || !info.Mode().IsRegular() || info.Mode().Perm()&0o111 == 0 {
+			return nil, fmt.Errorf("dns hook %s must be a regular executable file", hook)
+		}
+		return &execDNSProvider{program: hook, propagationTimeout: propagation, pollingInterval: polling}, nil
+	case DNSProviderRFC2136:
+--- F-06 edit.go ValidateXHTTPPath:
+// ValidateXHTTPPath refuses any value that would render an unusable Xray path.
+// unicode.IsSpace covers NBSP, ideographic space and the other Unicode spaces a
+// plain ASCII ` \t\r\n` check silently accepts; control characters are refused
+// for the same reason.
+func ValidateXHTTPPath(p string) error {
+	if p == "" {
+		return fmt.Errorf("xhttp path must not be empty")
+	}
+	if i := strings.IndexFunc(p, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }); i >= 0 {
+		return fmt.Errorf("xhttp path must not contain whitespace or control characters (byte %d)", i)
+	}
+	return nil
+}
+
+--- F-06 xraycfg.go nginx location interpolation:
+        client_max_body_size 0;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        client_max_body_size 0;
+        grpc_set_header X-Real-IP $remote_addr;
+        grpc_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        grpc_set_header Early-Data $ssl_early_data;
+        proxy_set_header X-Real-IP $remote_addr;
+--- F-07 cli/xray.go cert flag passthrough:
+	if raw := flagValue(args, "--cert"); raw != "" {
+		spec.CertFile = raw
+	}
+	if raw := flagValue(args, "--cert-key"); raw != "" {
+		spec.KeyFile = raw
+	}
+--- F-08 backup.go restore mode:
+			return err
+		}
+		out, err := os.OpenFile(dst, os.O_CREATE|os.O_EXCL|os.O_WRONLY, os.FileMode(hdr.Mode)&0o777)
+		if err != nil {
+			return err
+--- F-09 componentupdate update.go restart failure:
+		return report, fmt.Errorf("%w: %v", ErrHealth, healthErr)
+	}
+	report.Health = true
+
+	if spec.NoRestart {
+		report.Warnings = append(report.Warnings, "restart disabled by --no-restart")
+	} else if paths.Root == "/" && systemdAvailable() {
+		if err := restart(ctx, spec.Component); err != nil {
+--- F-06/F-07 nginx template interpolation lines:
+			fmt.Fprintf(&sites, `    location %s {
+			fmt.Fprintf(&sites, `    location /%s {
+			fmt.Fprintf(&sites, `    location %s {
+    ssl_certificate       %[2]s;
+    ssl_certificate_key   %[3]s;
+    server_name %s;
+--- F-15 clientprobe ParseShareURI:
+func ParseShareURI(raw string) (Link, error) {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return Link{}, fmt.Errorf("share link is not a URI: %w", err)
+	}
+	if !strings.EqualFold(u.Scheme, "vless") {
+		return Link{}, fmt.Errorf("share link scheme %q is not vless", u.Scheme)
+	}
+	q := u.Query()
+	link := Link{
+		UUID:        u.User.Username(),
+		SNI:         q.Get("sni"),
+		PublicKey:   q.Get("pbk"),
+		ShortID:     q.Get("sid"),
+		Fingerprint: q.Get("fp"),
+		SpiderX:     q.Get("spx"),
+		Flow:        q.Get("flow"),
+		Network:     q.Get("type"),
+		Path:        q.Get("path"),
+		ServiceName: q.Get("serviceName"),
+		Security:    q.Get("security"),
+	}
+	if link.Fingerprint == "" {
+		link.Fingerprint = "chrome"
+	}
+	if link.Network == "" || link.Network == "tcp" {
+		link.Network = "raw"
+	}
+	if link.UUID == "" {
+		return Link{}, fmt.Errorf("share link is missing the user id")
+	}
+	switch link.Network {
+--- F-16 clientprobe parseOrigin (no userinfo/host restriction):
+func parseOrigin(raw string) (target, hostHeader, path string, err error) {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return "", "", "", fmt.Errorf("probe URL %q: %w", raw, err)
+	}
+	if u.Scheme != "http" {
+		return "", "", "", fmt.Errorf("probe URL must use http, got %q (TLS origin validation is not part of the probe)", u.Scheme)
+	}
+	if u.Host == "" {
+		return "", "", "", fmt.Errorf("probe URL has no host")
+	}
+	port := u.Port()
+	if port == "" {
+		port = "80"
+	}
+	path = u.RequestURI()
+	if path == "" {
+		path = "/"
+	}
+	return net.JoinHostPort(u.Hostname(), port), u.Host, path, nil
+}
+
+--- F-18 cli/rill.go optional pin:
+	}
+	var pin *rill.Pin
+	if pinPath != "" {
+		loaded, err := rill.LoadPin(pinPath)
+		if err != nil {
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.trustFailed", err.Error()))
+			return 8
+		}
+		pin = &loaded
+	}
+
+--- F-19 host/exec.go redact regexes:
+}
+
+var secretLine = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:privateKey|private_key|shortId|short_id|password|token|uuid|id))\s*["']?\s*[:=]\s*["']?([^\s"',}]+)`)
+var probeQuerySecret = regexp.MustCompile(`(?i)([?&](?:pbk|sid)=)([^&#\s"']+)`)
+var authorizationValue = regexp.MustCompile(`(?i)("?(?:proxy-)?authorization"?\s*[:=]\s*"?)([^\r\n"]*)`)
+var cookieHeaderValue = regexp.MustCompile(`(?i)("?(?:set-)?cookie"?\s*[:=]\s*"?)([^\r\n"]*)`)
+var credentialField = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|secret[_-]?key))\s*["']?\s*[:=]\s*["']?([^\s"',;}]+)`)
+var standardUUID = regexp.MustCompile(`(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
+var privateKeyBlock = regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----`)
+
+// ResolveBinary accepts an absolute executable or a bare name found in the
+// fixed PATH. It never consults the caller's PATH.
+func ResolveBinary(name string) (string, error) {
+	if strings.TrimSpace(name) == "" {
+		return "", errors.New("empty executable")
+--- F-21 InsecureSkipVerify sites:
+--- F-13 container runtime detached child:
+		cmd := exec.Command(svc.binary, svc.args()...)
+		cmd.Dir = report.Root
+		cmd.Env = append([]string{
+			"PATH=" + host.FixedPATH,
+			"HOME=/",
+			"LANG=C.UTF-8",
+			"LC_ALL=C.UTF-8",
+			"XRAY_LOCATION_ASSET=" + rootJoin(report.Root, "etc/idleleo/share/xray"),
+		}, "IDLELEO_CONTAINER=1")
+		cmd.Stdout = logFile
+		cmd.Stderr = logFile
+		if err := cmd.Start(); err != nil {
+			report.Warnings = append(report.Warnings, fmt.Sprintf("%s start failed: %s", svc.name, err))
+			continue
+		}
+		pid := cmd.Process.Pid
+		if err := writePid(pf, pid); err != nil {
+			_ = cmd.Process.Kill()
+			return report, &change.IOError{Msg: "write pid file: " + err.Error()}
+		}
+		time.Sleep(120 * time.Millisecond)
+		if !alive(pid) {
+			_ = os.Remove(pf)
+			report.Warnings = append(report.Warnings, svc.name+" exited during startup; see "+logPath)
+			continue
+		}
+		report.Started = append(report.Started, svc.name)
+		report.Pids[svc.name] = pid
+--- F-14 reality_probe stop:
+		return
+	}
+	if e.cmd.Process != nil {
+		_ = e.cmd.Process.Kill()
+	}
+	_ = e.cmd.Wait()
+}
+--- F-12 lock dir mode:
+	}
+	absPath, err := filepath.Abs(path)
+	if err != nil {
+		return nil, err
+	}
+	absPath = filepath.Clean(absPath)
+--- F-21 InsecureSkipVerify sites (grep -r):
+internal/acme/lego.go:98:			TLSClientConfig: &tls.Config{RootCAs: pool, InsecureSkipVerify: cfg.Insecure},
+internal/deploy/balance.go:348:	tc := tls.Client(conn, &tls.Config{ServerName: sni, MinVersion: tls.VersionTLS13, InsecureSkipVerify: true})
+internal/deploy/tls.go:126:		InsecureSkipVerify: true,
+internal/doctor/doctor.go:565:			tlsConn := tls.Client(conn, &tls.Config{ServerName: serverName, InsecureSkipVerify: true, MinVersion: tls.VersionTLS12})
+--- F-12 host/lock.go lock dir MkdirAll 0755:
+// the process exits, so a SIGKILL cannot strand the lock.
+func AcquireUpdate(path string) (*UpdateLock, error) {
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return nil, err
+	}
+--- F-23 schedule.go SetCertTarget preserves existing mode:
+	}
+	out = append(out, '\n')
+	info, err := os.Stat(cfgPath)
+	if err != nil {
+		return false, warnings, err
+	}
+	if err := writeAtomic(cfgPath, out, info.Mode().Perm()); err != nil {
+		return false, warnings, err
+	}
+--- F-24 acme.go migration: per-file partial failure, no whole-step rollback:
+		if info, err := os.Stat(dst); err == nil {
+			if !info.Mode().IsRegular() {
+				return fmt.Errorf("ACME state target %s is not a regular file; refusing to migrate", dst)
+			}
+			if err := os.Remove(src); err != nil {
+				return err
+			}
+			if err := tighten(dst); err != nil {
+				return err
+			}
+			continue
+		}
+		if err := os.Rename(src, dst); err != nil {
+			raw, readErr := os.ReadFile(src)
+			if readErr != nil {
+				return fmt.Errorf("migrate ACME state %s: %w", src, readErr)
+			}
+			if werr := os.WriteFile(dst, raw, 0o600); werr != nil {
+				return fmt.Errorf("migrate ACME state %s: %w", src, werr)

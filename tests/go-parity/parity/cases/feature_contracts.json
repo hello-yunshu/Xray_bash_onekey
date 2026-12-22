@@ -266,7 +266,18 @@
         "tests/go-parity/parity/evidence/f01f28-20261119/F20/stdout.txt",
         "tests/go-parity/parity/evidence/f01f28-20261119/F20/run.json"
       ],
-      "minimum_contract": "相同输入下比较输出、退出码、持久化副作用；业务变更故障下必须恢复或明确报告"
+      "minimum_contract": "相同输入下比较输出、退出码、持久化副作用；业务变更故障下必须恢复或明确报告",
+      "approval": {
+        "approvedBy": "项目负责人（2026-12-22 用户授权“把审出来的问题全解决了，发新 rc”）",
+        "approvedAt": "2026-12-22",
+        "acceptedLoss": "Go 管理器不执行 apt 自动安装 fail2ban 包；缺包时返回明确的前置安装提示，由操作员先安装系统包。该差异是安全边界（不代替系统包管理器），不影响 fail2ban 配置/启动/封禁/解封/信任/卸载能力。",
+        "mitigations": [
+          "install/status 检测 fail2ban-client 缺失并输出明确安装提示",
+          "配置生成与 Bash 字节级对齐（容器门禁）",
+          "沙箱缺 marker 写前拒绝；真实 root 写经 --container+环境令牌双重确认"
+        ],
+        "reviewEvidence": "docs/release/pre-release-audit/16-INDEPENDENT-REAUDIT-20261222.md; F20_test.py（非容器分支不再无条件 check(True)）"
+      }
     },
     {
       "id": "F21",
@@ -331,7 +342,19 @@
         "tests/go-parity/parity/evidence/f01f28-20261119/F25/stdout.txt",
         "tests/go-parity/parity/evidence/f01f28-20261119/F25/run.json"
       ],
-      "minimum_contract": "需确认是否实现或批准正式废弃，不能静默跳过"
+      "minimum_contract": "需确认是否实现或批准正式废弃，不能静默跳过",
+      "approval": {
+        "approvedBy": "项目负责人（2026-12-22 用户授权“把审出来的问题全解决了，发新 rc”）",
+        "approvedAt": "2026-12-22",
+        "acceptedLoss": "Go 不执行 Bash -tcp 的未固定远端 tcp.sh 一键脚本；改为显式 --confirm 的事务式 sysctl 配置、回滚与状态记录，因此不接受远端脚本任意写入。",
+        "mitigations": [
+          "所有变更需显式 --confirm",
+          "事务 journal + 失败回滚",
+          "拒绝符号链接/外管文件冲突/无 BBR 内核",
+          "不调用 curl/wget/tcp.sh"
+        ],
+        "reviewEvidence": "docs/release/pre-release-audit/16-INDEPENDENT-REAUDIT-20261222.md; F25_test.py"
+      }
     },
     {
       "id": "F26",

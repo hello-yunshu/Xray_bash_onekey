@@ -396,7 +396,7 @@ func TestPrepareLeavesRuntimeEntryCronUntouched(t *testing.T) {
 	entryBefore, _ := os.Readlink(filepath.Join(root, "usr/bin/idleleo"))
 
 	cand := elfCandidate(t)
-	rep, audit, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand})
+	rep, audit, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -446,7 +446,7 @@ func TestActivateSwitchesEntryAndCronOnly(t *testing.T) {
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
 
-	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand, Recovery: rec})
+	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand, Recovery: rec})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -509,7 +509,7 @@ func TestActivateRefusesWithoutRecoveryEntry(t *testing.T) {
 	cand := elfCandidate(t)
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Validate(context.Background(), ValidateOptions{Root: root, XrayBin: xray, NginxBin: nginx}); err != nil {
@@ -530,7 +530,7 @@ func TestValidateRejectsDrift(t *testing.T) {
 	cand := elfCandidate(t)
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand}); err != nil {
 		t.Fatal(err)
 	}
 	writeFile(t, filepath.Join(root, "etc/idleleo/conf/xray/config.json"), mustRead(t, filepath.Join(root, "etc/idleleo/conf/xray/config.json"))+"\n", 0o640)
@@ -551,7 +551,7 @@ func TestPrepareRefusesUnfinishedJournal(t *testing.T) {
 	if err := writeJournal(root, &j); err != nil {
 		t.Fatal(err)
 	}
-	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand})
+	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand})
 	if err == nil {
 		t.Fatal("prepare must refuse an unfinished transaction")
 	}
@@ -580,7 +580,7 @@ func TestPrepareDoesNotOverwriteRecoveryEvidence(t *testing.T) {
 				before[rel] = mustHash(t, filepath.Join(root, rel))
 			}
 			cand := elfCandidate(t)
-			_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand})
+			_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand})
 			if err == nil {
 				t.Fatal("prepare must refuse an unfinished transaction")
 			}
@@ -627,7 +627,7 @@ func TestActivateRefusesChangedEntry(t *testing.T) {
 	rec := stubBin(t, dir, "idleleo-recover")
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand, Recovery: rec}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand, Recovery: rec}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Validate(context.Background(), ValidateOptions{Root: root, XrayBin: xray, NginxBin: nginx}); err != nil {
@@ -658,7 +658,7 @@ func TestRecoverPreservesThirdPartyEntry(t *testing.T) {
 	rec := stubBin(t, dir, "idleleo-recover")
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand, Recovery: rec}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand, Recovery: rec}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Validate(context.Background(), ValidateOptions{Root: root, XrayBin: xray, NginxBin: nginx}); err != nil {
@@ -698,7 +698,7 @@ func TestRecoverPreservesThirdPartyEntry(t *testing.T) {
 func TestRecoverPreparedDiscards(t *testing.T) {
 	root := sandbox(t, "reality-direct")
 	cand := elfCandidate(t)
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand}); err != nil {
 		t.Fatal(err)
 	}
 	rep, err := Recover(RecoverOptions{Root: root})
@@ -721,7 +721,7 @@ func TestRecoverActivatingRestoresEntryAndCron(t *testing.T) {
 	rec := stubBin(t, dir, "idleleo-recover")
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand, Recovery: rec}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand, Recovery: rec}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Validate(context.Background(), ValidateOptions{Root: root, XrayBin: xray, NginxBin: nginx}); err != nil {
@@ -871,7 +871,7 @@ func TestRecoverCommittedRefuses(t *testing.T) {
 	rec := stubBin(t, dir, "idleleo-recover")
 	xray := stubBin(t, dir, "xray")
 	nginx := stubBin(t, dir, "nginx")
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand, Recovery: rec}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand, Recovery: rec}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Validate(context.Background(), ValidateOptions{Root: root, XrayBin: xray, NginxBin: nginx}); err != nil {
@@ -936,7 +936,7 @@ func asError(err error, target **Error) bool {
 func TestStatusReadsJournal(t *testing.T) {
 	root := sandbox(t, "reality-direct")
 	cand := elfCandidate(t)
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand}); err != nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand}); err != nil {
 		t.Fatal(err)
 	}
 	rep, err := Status(root)
@@ -966,7 +966,7 @@ func TestPrepareRejectsTextCandidateWithExecBit(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "idleleo")
 	writeFile(t, p, "#!/bin/sh\necho not-a-go-manager\n", 0o755)
 
-	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: p})
+	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: p})
 	if err == nil {
 		t.Fatal("a text file with the executable bit must not be accepted as the Go manager")
 	}
@@ -983,7 +983,7 @@ func TestPrepareRejectsTextCandidateWithExecBit(t *testing.T) {
 
 func TestPrepareRejectsWrongArchitectureCandidate(t *testing.T) {
 	root := sandbox(t, "reality-direct")
-	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: fakeELFWrongArch(t)})
+	_, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: fakeELFWrongArch(t)})
 	if err == nil {
 		t.Fatal("an ELF for another architecture must be rejected")
 	}
@@ -1020,7 +1020,7 @@ func TestPrepareAcceptsTrustedManifest(t *testing.T) {
 	manifest := writeCandidateManifest(t, cand, nil)
 
 	rep, _, err := Prepare(context.Background(), PrepareOptions{
-		Root: root, Candidate: cand, CandidateManifest: manifest,
+		Root: root, AcknowledgeCustom: true, Candidate: cand, CandidateManifest: manifest,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1040,7 +1040,7 @@ func TestPrepareRejectsManifestDigestMismatch(t *testing.T) {
 		m.SHA256 = strings.Repeat("0", 64)
 	})
 	_, _, err := Prepare(context.Background(), PrepareOptions{
-		Root: root, Candidate: cand, CandidateManifest: manifest,
+		Root: root, AcknowledgeCustom: true, Candidate: cand, CandidateManifest: manifest,
 	})
 	if err == nil {
 		t.Fatal("a candidate that does not match the trusted digest must be rejected")
@@ -1060,7 +1060,7 @@ func TestPrepareRejectsManifestVersionMismatch(t *testing.T) {
 		m.Version = "9.9.9"
 	})
 	_, _, err := Prepare(context.Background(), PrepareOptions{
-		Root: root, Candidate: cand, CandidateManifest: manifest,
+		Root: root, AcknowledgeCustom: true, Candidate: cand, CandidateManifest: manifest,
 	})
 	if err == nil {
 		t.Fatal("a candidate whose self-reported version differs from the manifest must be rejected")
@@ -1079,7 +1079,7 @@ func TestRecoverAfterMetadataCrashLeavesNoHalfMigration(t *testing.T) {
 	cand := elfCandidate(t)
 
 	_, _, err := Prepare(context.Background(), PrepareOptions{
-		Root: root, Candidate: cand, Fault: "crash-after-metadata",
+		Root: root, AcknowledgeCustom: true, Candidate: cand, Fault: "crash-after-metadata",
 	})
 	if err == nil {
 		t.Fatal("the crash fault must fail the prepare")
@@ -1106,7 +1106,7 @@ func TestRecoverAfterMetadataCrashLeavesNoHalfMigration(t *testing.T) {
 	if j.MetadataNewSHA256 != hashBytes(written) {
 		t.Fatalf("journal digest %q does not match the staged metadata", j.MetadataNewSHA256)
 	}
-	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand}); err == nil {
+	if _, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand}); err == nil {
 		t.Fatal("prepare must refuse to continue a PREPARING journal")
 	}
 
@@ -1124,7 +1124,7 @@ func TestRecoverAfterMetadataCrashLeavesNoHalfMigration(t *testing.T) {
 		t.Fatalf("entry changed during discard: %s", link)
 	}
 
-	rep2, _, err := Prepare(context.Background(), PrepareOptions{Root: root, Candidate: cand})
+	rep2, _, err := Prepare(context.Background(), PrepareOptions{Root: root, AcknowledgeCustom: true, Candidate: cand})
 	if err != nil {
 		t.Fatalf("prepare after recovery must work again: %v", err)
 	}
@@ -1140,7 +1140,7 @@ func TestRecoverAfterMetadataCrashRestoresPreviousMetadata(t *testing.T) {
 	before := mustHash(t, meta)
 
 	_, _, err := Prepare(context.Background(), PrepareOptions{
-		Root: root, Candidate: elfCandidate(t), Fault: "crash-after-metadata",
+		Root: root, AcknowledgeCustom: true, Candidate: elfCandidate(t), Fault: "crash-after-metadata",
 	})
 	if err == nil {
 		t.Fatal("the crash fault must fail the prepare")

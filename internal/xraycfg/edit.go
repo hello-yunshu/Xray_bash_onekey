@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"path/filepath"
 	"sort"
 	"strings"
 	"unicode"
@@ -393,15 +394,51 @@ func ValidateGRPCServiceName(name string) error {
 }
 
 // ValidateXHTTPPath refuses any value that would render an unusable Xray path.
-// unicode.IsSpace covers NBSP, ideographic space and the other Unicode spaces a
-// plain ASCII ` \t\r\n` check silently accepts; control characters are refused
-// for the same reason.
-func ValidateXHTTPPath(p string) error {
+// Besides whitespace/control characters (unicode.IsSpace covers NBSP and other
+// Unicode spaces), it rejects Nginx configuration metacharacters because the
+// path is interpolated verbatim into an unquoted `location` directive.
+func ValidateXHTTPPath(p string) error { return validateProxyPath("xhttp", p) }
+
+// ValidateWSPath applies the same containment rules to the WebSocket disguise
+// path, which is also interpolated into the managed Nginx location block.
+func ValidateWSPath(p string) error { return validateProxyPath("ws", p) }
+
+func validateProxyPath(kind, p string) error {
 	if p == "" {
-		return fmt.Errorf("xhttp path must not be empty")
+		return fmt.Errorf("%s path must not be empty", kind)
 	}
 	if i := strings.IndexFunc(p, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }); i >= 0 {
-		return fmt.Errorf("xhttp path must not contain whitespace or control characters (byte %d)", i)
+		return fmt.Errorf("%s path must not contain whitespace or control characters (byte %d)", kind, i)
+	}
+	if i := strings.IndexAny(p, ";{}#$\"\\`"); i >= 0 {
+		return fmt.Errorf("%s path contains a character that is unsafe in Nginx configuration: %q", kind, p[i])
+	}
+	for _, seg := range strings.Split(p, "/") {
+		if seg == "." || seg == ".." {
+			return fmt.Errorf("%s path must not contain '.' or '..' segments", kind)
+		}
+	}
+	return nil
+}
+
+// ValidateConfigFilePath checks a path interpolated into an unquoted Nginx
+// directive (ssl_certificate / ssl_certificate_key). It must be absolute,
+// clean, free of control characters and Nginx metacharacters.
+func ValidateConfigFilePath(kind, p string) error {
+	if p == "" {
+		return fmt.Errorf("%s path must not be empty", kind)
+	}
+	if !filepath.IsAbs(p) {
+		return fmt.Errorf("%s path must be absolute: %q", kind, p)
+	}
+	if i := strings.IndexFunc(p, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }); i >= 0 {
+		return fmt.Errorf("%s path must not contain whitespace or control characters", kind)
+	}
+	if i := strings.IndexAny(p, ";{}#$\"\\`"); i >= 0 {
+		return fmt.Errorf("%s path contains a character that is unsafe in Nginx configuration: %q", kind, p[i])
+	}
+	if filepath.Clean(p) != p {
+		return fmt.Errorf("%s path must be clean (no '.'/'..' or repeated separators): %q", kind, p)
 	}
 	return nil
 }

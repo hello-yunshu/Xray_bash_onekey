@@ -1,5 +1,8 @@
 # 11 — 历史测试与 CI 真实性审计
 
+
+> **2026-12-22 独立复核补充**：22 workflows 无 `continue-on-error`、无吞异常/硬编码 PASS；但 `tests/go-parity/parity/features/F02_test.py:772` 与 `F20_test.py:353` 有无条件 `check(True)`（F20 为非容器分支），F02 baseline-compare 的 divergent/gap/not-implemented 行不会使夹具失败；历史证据 `f01f28`/`rc-final-20261220`/`e2e-diff` 均绑定旧提交或旧二进制、未绑定当前 HEAD；ledger 中 F20(P0)/F25(P1) 两条 `APPROVED_SAFE_DIVERGENCE` 缺批准人/接受损失/缓解记录；当前 P0=20、P1=8（旧称 17）。详见 `16-INDEPENDENT-REAUDIT-20261222.md` §2.5。
+
 > 审计角色 H 独立检查 + 负责人逐条复核。原则：**不把固定/简化断言、环境跳过、旧提交证据、只判退出码的门禁、工作流绿灯当作业务通过证明；不伪造结果。**
 > 行号基于本地分支 `audit/pre-release-20261220`（已含本轮对 F02/F03/F07 的断言修正）；历史证据目录 `tests/go-parity/evidence/rc-final-20261220/` 与文档 `docs/release/RC_ACCEPTANCE.md`、`MIGRATION_E2E_RESULTS.md`、`KNOWN_LIMITATIONS.md`、`tests/go-parity/evidence/rc-final-20261220/README.md`。
 

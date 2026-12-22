@@ -1,0 +1,15 @@
+# local checkout hashes vs remote v3.3.7 manifest (2026-12-21T19:36:11Z)
+9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22  install.sh
+c38baf649ae8291eedc9471ca1b19e5a3f1cba0ed5a9bfe991678891afd3fba5  scripts/xray_stats.sh
+c1122311d38806862fc99d25ee084a96abe810ba8c1c2a191309a4ac327582a9  assets/rill-xray-agent-xray-bundle.tar.gz
+
+# local RILL_CANONICAL_PIN.json
+canonicalCommit e848ed00bb669e27749e5d49c8c057dde7203c98
+canonicalDigest cef02ddd8a17402291f08f162b6738bbef7d0b2ad9034c6fd47f2122dce8d669
+bundleSha256 c1122311d38806862fc99d25ee084a96abe810ba8c1c2a191309a4ac327582a9
+
+# local git HEAD / tag relationship
+HEAD=a9e8564672281daeae9c7b4467f25023c836e59c
+tag go-v0.3.0-rc.1=82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7 (commit)
+commits after tag:
+a9e856467 docs(audit): record successful RC pre-release, cleanup and final dispositions (#241)

@@ -766,7 +766,7 @@ PY
 }
 update_env() {
     env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u all_proxy \
-        IDLELEO_RELEASE_PUBKEY_FILE="$WORK/release-test-pub.pem" "$@"
+        IDLELEO_RELEASE_PUBKEY_FILE="$WORK/release-test-pub.pem" IDLELEO_ALLOW_TEST_PUBKEY=1 "$@"
 }
 
 # W04 / C18: install real Xray, reinstall via legacy -x, update to a synthetic

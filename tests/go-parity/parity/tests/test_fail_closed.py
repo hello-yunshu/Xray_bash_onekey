@@ -93,14 +93,26 @@ class FailClosedTests(unittest.TestCase):
   self.assertIn('check_release_gate.py',release)
   self.assertIn('workflow_call:',release)
 
- def test_preview_refuses_signed_ledger(self):
+ def test_preview_refuses_non_final_ledger(self):
+  # The release ledger is finalized at this commit, so the preview gate's
+  # fail-closed contract is exercised on an isolated copy with one feature
+  # reverted to the pending state.
   import hashlib
-  gate=ROOT/'scripts/check_release_gate.py'
-  env=dict(os.environ);env['RELEASE_GATE_SHA256']=hashlib.sha256(gate.read_bytes()).hexdigest()
-  res=self.invoke(ROOT/'scripts/check_preview_gate.py','--go-bin',sys.executable,
-                  '--bash-repo',ROOT.parents[2],env=env)
-  self.assertEqual(res.returncode,2,res.stdout+res.stderr)
-  self.assertIn('no longer all PENDING',res.stderr)
+  with tempfile.TemporaryDirectory() as tmp:
+   t=Path(tmp)
+   (t/'scripts').mkdir();(t/'cases').mkdir()
+   for rel in ('scripts/check_preview_gate.py','scripts/check_release_gate.py',
+               'cases/preview_contract.json','cases/feature_contracts.json'):
+    shutil.copy2(ROOT/rel,t/rel)
+   ledger=json.loads((t/'cases/feature_contracts.json').read_text())
+   ledger['features'][0]['status']='PENDING_GO_IMPLEMENTATION'
+   (t/'cases/feature_contracts.json').write_text(json.dumps(ledger))
+   env=dict(os.environ)
+   env['RELEASE_GATE_SHA256']=hashlib.sha256((t/'scripts/check_release_gate.py').read_bytes()).hexdigest()
+   res=self.invoke(t/'scripts/check_preview_gate.py','--go-bin',sys.executable,
+                   '--bash-repo',ROOT.parents[2],env=env)
+   self.assertEqual(res.returncode,2,res.stdout+res.stderr)
+   self.assertIn('non-final statuses',res.stderr)
 
  def test_signed_stage_smoke_runs_without_claiming_preview(self):
   with tempfile.TemporaryDirectory() as tmp:

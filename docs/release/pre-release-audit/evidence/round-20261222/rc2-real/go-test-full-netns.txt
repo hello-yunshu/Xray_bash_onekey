@@ -1,0 +1,33 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.013s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	1.580s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.007s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.105s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.021s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	10.333s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.057s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.050s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.192s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	12.993s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.024s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.016s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.209s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.046s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	1.245s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.038s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.063s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.507s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.035s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.213s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.015s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.059s

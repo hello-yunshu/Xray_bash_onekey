@@ -1471,7 +1471,8 @@ func unitContent(bin, config, account string) string {
 	}
 	return fmt.Sprintf(`[Unit]
 Description=Xray Service
-After=network.target nss-lookup.target
+After=network-online.target nss-lookup.target
+Wants=network-online.target
 
 [Service]
 %sCapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE

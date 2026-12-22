@@ -5,9 +5,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
 	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/pem"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -342,14 +347,32 @@ func TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper(t *testing.T
 	}
 	sums := fmt.Sprintf("%s  rill-xray-agent-xray-bundle.tar.gz\n%s  %s\n", bundleSHA, helperSHA, asset)
 	tamper := false
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	der, err := x509.MarshalPKIXPublicKey(pub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pubPath := filepath.Join(t.TempDir(), "release-test-pub.pem")
+	if err := os.WriteFile(pubPath, pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: der}), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("IDLELEO_RELEASE_PUBKEY_FILE", pubPath)
+	signSums := func(body string) string {
+		return "ed25519:" + base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte(body)))
+	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body := sums
+		if tamper {
+			body = strings.Repeat("0", 64) + "  rill-xray-agent-xray-bundle.tar.gz\n" + helperSHA + "  " + asset + "\n"
+		}
 		switch r.URL.Path {
 		case "/SHA256SUMS":
-			body := sums
-			if tamper {
-				body = strings.Repeat("0", 64) + "  rill-xray-agent-xray-bundle.tar.gz\n" + helperSHA + "  " + asset + "\n"
-			}
 			_, _ = w.Write([]byte(body))
+		case "/SHA256SUMS.sig":
+			_, _ = w.Write([]byte(signSums(body)))
 		case "/rill-xray-agent-xray-bundle.tar.gz":
 			_, _ = w.Write(bundleRaw)
 		case "/" + asset:

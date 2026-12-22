@@ -620,6 +620,9 @@ func TestRestoreRejectsTraversalWithoutTouchingCanary(t *testing.T) {
 func versionedRoots(t *testing.T, old, new string) (root, archive, want string) {
 	t.Helper()
 	root = t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, host.SandboxMarker), []byte(host.SandboxMarkerValue+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	src := t.TempDir()
 	files := map[string]string{
 		"etc/idleleo/conf/xray/config.json": `{"v":"` + old + `"}`,

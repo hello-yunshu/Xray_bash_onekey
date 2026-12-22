@@ -5,9 +5,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
 	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/pem"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -17,7 +22,57 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
+
+var nginxTestPriv ed25519.PrivateKey
+
+func TestMain(m *testing.M) {
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		panic(err)
+	}
+	nginxTestPriv = priv
+	der, err := x509.MarshalPKIXPublicKey(pub)
+	if err != nil {
+		panic(err)
+	}
+	dir, err := os.MkdirTemp("", "nginx-manifest-key-*")
+	if err != nil {
+		panic(err)
+	}
+	defer os.RemoveAll(dir)
+	path := filepath.Join(dir, "pub.pem")
+	pemBytes := pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: der})
+	if err := os.WriteFile(path, pemBytes, 0o600); err != nil {
+		panic(err)
+	}
+	os.Setenv("IDLELEO_RELEASE_PUBKEY_FILE", path)
+	os.Exit(m.Run())
+}
+
+// signedManifestBytes signs the canonical manifest with the test-only Ed25519
+// key whose public anchor is installed by TestMain.
+func signedManifestBytes(t *testing.T, m Manifest) []byte {
+	t.Helper()
+	m.Signature = ""
+	raw, err := json.Marshal(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	canonical, err := release.CanonicalManifest(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sig := ed25519.Sign(nginxTestPriv, canonical)
+	m.Signature = "ed25519:" + base64.StdEncoding.EncodeToString(sig)
+	out, err := json.Marshal(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
 
 func fakeELF(arch string) []byte {
 	b := make([]byte, 64)
@@ -125,7 +180,7 @@ func TestResolveDownloadsAndVerifies(t *testing.T) {
 		{name: "nginx/conf/nginx.conf", typ: tar.TypeReg, mode: 0o644, body: []byte("events {}\n")},
 	})
 	m := manifestFor(t, "arm", artifact, bin)
-	mRaw, _ := json.Marshal(m)
+	mRaw := signedManifestBytes(t, m)
 
 	var srv *httptest.Server
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -268,7 +323,7 @@ func TestResolveRejectsBadDigest(t *testing.T) {
 	artifact := tarGz(t, []tarEntry{{name: "nginx/sbin/nginx", typ: tar.TypeReg, mode: 0o755, body: bin}})
 	m := manifestFor(t, "x86", artifact, bin)
 	m.Assets[0].SHA256 = strings.Repeat("0", 64)
-	mRaw, _ := json.Marshal(m)
+	mRaw := signedManifestBytes(t, m)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case strings.HasSuffix(r.URL.Path, "versions.json"):
@@ -345,7 +400,7 @@ func writeArtifactCache(t *testing.T, dir, arch string, m Manifest, artifact []b
 		t.Fatal(err)
 	}
 	versions, _ := json.Marshal(BuildVersion{NginxBuildOnlineVersion: m.Versions.NginxBuild})
-	manifest, _ := json.Marshal(m)
+	manifest := signedManifestBytes(t, m)
 	files := map[string][]byte{
 		"versions.json":         versions,
 		"release-manifest.json": manifest,

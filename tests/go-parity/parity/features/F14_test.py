@@ -175,11 +175,11 @@ def main(f):
     f.check(r.rc == 0, "ed25519 release key generated", (r.err or "")[:200])
     r = f.run(["openssl", "pkey", "-in", str(key), "-pubout", "-out", str(pub)], timeout=30)
     f.check(r.rc == 0, "ed25519 public key exported", (r.err or "")[:200])
-    env = dict(f.env, IDLELEO_RELEASE_PUBKEY_FILE=str(pub))
+    env = dict(f.env, IDLELEO_RELEASE_PUBKEY_FILE=str(pub), IDLELEO_ALLOW_TEST_PUBKEY="1")
 
     version_run = f.run([f.go, "--version"], timeout=20)
     output = (version_run.out or "").strip()
-    match = re.search(r"\d+\.\d+\.\d+(?:[-+]\S+)?", output)
+    match = re.search(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", output)
     current = match.group(0) if match else ""
     f.check(version_run.rc == 0 and "idleleo" in output and bool(current),
             "manager reports its release version", output)

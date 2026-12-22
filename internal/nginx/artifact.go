@@ -20,6 +20,9 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
 
 // Repository is the release repository that builds the managed Nginx artifact.
@@ -57,6 +60,10 @@ type Manifest struct {
 	GeneratedAt   string   `json:"generated_at"`
 	Versions      Versions `json:"versions"`
 	Assets        []Asset  `json:"assets"`
+	// Signature is the detached Ed25519 signature over the canonical manifest
+	// (same canonicalisation as the Go release manifest). It is mandatory and
+	// verified against the repository trust anchor before any field is used.
+	Signature string `json:"signature,omitempty"`
 }
 
 // Versions records the upstream component versions baked into the artifact.
@@ -108,7 +115,7 @@ func (o Options) client() *http.Client {
 	if o.Client != nil {
 		return o.Client
 	}
-	return &http.Client{Timeout: 300 * time.Second}
+	return host.NewDownloadClient(300 * time.Second)
 }
 
 func (o Options) versionsURLs() []string {
@@ -217,13 +224,23 @@ func FetchBuildVersion(ctx context.Context, opts Options) (string, error) {
 // FetchManifest downloads and parses the release manifest.
 func FetchManifest(ctx context.Context, client *http.Client, manifestURL string) (Manifest, error) {
 	if client == nil {
-		client = &http.Client{Timeout: 60 * time.Second}
+		client = host.NewDownloadClient(60 * time.Second)
 	}
 	b, err := fetchLimited(ctx, client, manifestURL, maxManifestSize)
 	if err != nil {
 		return Manifest{}, fmt.Errorf("Nginx release manifest unavailable: %w", err)
 	}
+	if err := VerifyManifestSignature(b); err != nil {
+		return Manifest{}, fmt.Errorf("Nginx release manifest signature verification failed: %w", err)
+	}
 	return ParseManifest(b)
+}
+
+// VerifyManifestSignature fails closed unless raw carries a valid Ed25519
+// signature from the release trust anchor. It is used for both network and
+// cache manifests before any version/digest fields are trusted.
+func VerifyManifestSignature(raw []byte) error {
+	return release.VerifyManifest(raw)
 }
 
 // ParseManifest decodes a release manifest.
@@ -290,7 +307,7 @@ func (m Manifest) validate(build string, a Asset) error {
 // DownloadVerified fetches one artifact and rejects size or digest mismatch.
 func DownloadVerified(ctx context.Context, client *http.Client, assetURL string, a Asset) ([]byte, error) {
 	if client == nil {
-		client = &http.Client{Timeout: 300 * time.Second}
+		client = host.NewDownloadClient(300 * time.Second)
 	}
 	if err := validateHTTPS(assetURL); err != nil {
 		return nil, err
@@ -340,6 +357,9 @@ func ResolveFromCache(dir, arch string) (Artifact, error) {
 	mb, err := readCachedFile(manifestPath, maxManifestSize)
 	if err != nil {
 		return Artifact{}, fmt.Errorf("Nginx cache is incomplete: %w", err)
+	}
+	if err := VerifyManifestSignature(mb); err != nil {
+		return Artifact{}, fmt.Errorf("Nginx cached manifest signature verification failed: %w", err)
 	}
 	manifest, err := ParseManifest(mb)
 	if err != nil {

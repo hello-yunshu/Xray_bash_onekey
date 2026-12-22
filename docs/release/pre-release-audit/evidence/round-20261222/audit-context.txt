@@ -1,0 +1,15 @@
+# 审计环境与基线（round-20261222，E+H）
+
+## 基线
+- HEAD: a9e8564672281daeae9c7b4467f25023c836e59c
+- HEAD 时间: 2026-12-22 02:21:47 +0800
+- install.sh sha256: 9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22
+- 工具链: go version go1.27.4 linux/amd64
+- 环境: 无 root 实际权限（unshare user+mount+net 隔离）、无 Docker/systemd/nginx/xray；GOPROXY=off, GOFLAGS=-buildvcs=false -mod=vendor, GOTOOLCHAIN=local
+
+## 实际执行命令
+1. go test -count=1 ./internal/legacybridge/ ./internal/backup/ ./internal/change/ ./internal/compat/ ./internal/store/ ./internal/release/  (证据: go-test-six-packages.txt)
+2. go test -count=1 -v -run <10 个迁移关键用例> ./internal/legacybridge/  (证据: bridge-key-tests.txt)
+3. go test -count=1 ./internal/legacybridge/ ... ./internal/runtime/  (共享主机；端口冲突失败，证据: go-test-data-packages.txt)
+4. unshare -rmun 隔离网络命名空间后 go test -count=1 ./internal/xraycfg/ ./internal/deploy/  (证据: go-test-xraycfg-deploy-namespace.txt)
+5. go test -count=1 -v -run TestUUIDv5 ./internal/xraycfg/  (证据: uuidv5-test.txt)

@@ -1,0 +1,9 @@
+## go vet
+vet-exit=0
+
+## go test release/container/service/nginx/schedule
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.155s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.194s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.104s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.164s

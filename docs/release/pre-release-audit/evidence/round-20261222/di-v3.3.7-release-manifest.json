@@ -1,0 +1,26 @@
+{
+  "bundleSha256": "c1122311d38806862fc99d25ee084a96abe810ba8c1c2a191309a4ac327582a9",
+  "candidateCommit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc",
+  "canonicalCommit": "e848ed00bb669e27749e5d49c8c057dde7203c98",
+  "canonicalDigest": "cef02ddd8a17402291f08f162b6738bbef7d0b2ad9034c6fd47f2122dce8d669",
+  "installSha256": "9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22",
+  "nativeHelpers": {
+    "aarch64-linux-musl": {
+      "asset": "rill-xray-agent-install-aarch64-linux-musl",
+      "sha256": "c60666e523d7a226b683a8328ad41f939a491d4d0629f3ea545aa990823be9a5"
+    },
+    "arm-linux-musleabihf": {
+      "asset": "rill-xray-agent-install-arm-linux-musleabihf",
+      "sha256": "53f51f00e6fa0c3971dc2e5d032ef794c62df6d58e11a40cc8a09b48cf0c3cb9"
+    },
+    "x86_64-linux-musl": {
+      "asset": "rill-xray-agent-install-x86_64-linux-musl",
+      "sha256": "886208283522e996706ab2a83ce9d46cbddfebbc286bae9bba524efee0c6bf7d"
+    }
+  },
+  "qualificationRunId": "50746178003",
+  "qualificationWorkflow": ".github/workflows/test-install.yml",
+  "schemaVersion": 2,
+  "statsScriptSha256": "c38baf649ae8291eedc9471ca1b19e5a3f1cba0ed5a9bfe991678891afd3fba5",
+  "version": "3.3.7"
+}

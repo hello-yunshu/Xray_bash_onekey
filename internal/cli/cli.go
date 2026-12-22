@@ -167,7 +167,7 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 		}
 	}
 	if key != "" {
-		fmt.Fprint(opts.Out, i18n.T(lang, key))
+		printWrappedHelp(opts, i18n.T(lang, key))
 		return true
 	}
 	path := commandHelpPath(cmd, args)
@@ -193,7 +193,7 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 		}
 		sort.Strings(children)
 		usageLine := path + " <subcommand> [options]"
-		fmt.Fprint(opts.Out, i18n.T(lang, "cli.help.command", usageLine, strings.Join(children, " ")))
+		printWrappedHelp(opts, i18n.T(lang, "cli.help.command", usageLine, strings.Join(children, " ")))
 		return true
 	}
 	flags := make([]string, 0, len(spec.values)+len(spec.bools)+1)
@@ -208,8 +208,24 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 	flags = append(flags, "--help")
 	sort.Strings(flags)
 	usageLine := path + " [options]"
-	fmt.Fprint(opts.Out, i18n.T(lang, "cli.help.command", usageLine, strings.Join(flags, " ")))
+	printWrappedHelp(opts, i18n.T(lang, "cli.help.command", usageLine, strings.Join(flags, " ")))
 	return true
+}
+
+// printWrappedHelp renders command help with the same terminal-width wrapping
+// as the top-level help. Non-TTY output is left verbatim for scripts.
+func printWrappedHelp(opts Options, text string) {
+	if !opts.TTY {
+		fmt.Fprint(opts.Out, text)
+		return
+	}
+	for _, line := range strings.Split(strings.TrimSuffix(text, "\n"), "\n") {
+		if line == "" {
+			fmt.Fprintln(opts.Out)
+			continue
+		}
+		writeWrapped(opts.Out, line, terminalColumns(opts))
+	}
 }
 
 // commandHelpPath resolves the longest known command path from the tokens
@@ -543,7 +559,11 @@ func fail(opts Options, cfg config, err error) int {
 		case store.KindUnsupported:
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "unsupported", se.Msg))
 		case store.KindPermission:
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "permission", se.Msg))
+			msg := se.Msg
+			if msg == "root required" {
+				msg = strings.TrimSpace(i18n.T(cfg.lang, "root_required"))
+			}
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "permission", msg))
 		case store.KindDrift:
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "drift", se.Msg))
 		}

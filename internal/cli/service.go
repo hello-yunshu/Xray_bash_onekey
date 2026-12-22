@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/service"
 )
 
@@ -40,7 +41,7 @@ func serviceCommand(ctx context.Context, opts Options, cfg config, args []string
 		return 0
 	case "start", "stop", "restart", "reload":
 		if cfg.root != "/" {
-			fmt.Fprint(opts.Err, service.ErrRealRootOnly.Error()+"\n")
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.service.realRootOnly")+"\n")
 			return 2
 		}
 		if err := host.RequireSystemWrite(cfg.root, hasFlag(rest, "--container")); err != nil {

@@ -1,5 +1,11 @@
 # 14 — 发布就绪裁决（Release Readiness）
 
+> **2026-12-22 rc.2 修复轮（优先于下文）**：用户已授权发布新 RC `go-v0.3.0-rc.2`（仅 Pre-release，不发布 stable、不改 Bash v3.3.7 默认入口、不手工签名）。当前分支已关闭 SEC-01/I-01、SEC-02/03/04/11/12、GO-B-01/02/04/05/10、D-01/L06、迁移 M-02/M-04/M-05/M-07、F02/F20 夹具与门禁、F20/F25 批准记录等；详见 `17-RC2-FIX-ROUND-20261222.md`。**正式版裁决仍为 NO-GO**；RC 预发布需由 MainAgent 推送分支后经受保护 `publish-go-bridge.yml` 生产签名通道完成，当前尚无 rc.2 CI 发布结果，不得把修复轮当作已发布。
+
+
+
+> **2026-12-22 独立复核更正（优先于下文）**：正式版仍 **NO-GO**；默认入口仍 Bash `v3.3.7`。`go-v0.3.0-rc.1` 仅维持 Pre-release 测试候选，不得提升为正式版/重打新 RC。本轮确认 P1 `SEC-01`（Nginx 清单无 Ed25519 验签）、GO-B-04/05 信任根与故障钩子、历史门禁不绑定当前 HEAD、F02/F20 夹具过松、F20/F25 批准记录缺失、迁移 M-02/M-04/M-05 等残余阻断；矩阵修正为 FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 5 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2（goParityAchieved 163/171，verifiedRows 175/183，p3Open 0）。R11/N11 已于 2026-12-22 经用户确认维持“不做”，作为用户批准的设计差异统一记为 `INTENTIONAL_DIFFERENCE`（不影响正式版仍 NO-GO 的裁决）。本轮已在分支 `audit/pre-release-20261222` 提交 `cc7b9813e` 修复 14 项并全量单测/race 通过，但未运行真实 root 门禁、未改 main/未推远端/未发 Release。详见 `16-INDEPENDENT-REAUDIT-20261222.md`；下文为 2026-12-21 历史记录，与本节冲突处以本节为准。
+
 更新：2026-12-21（最终收尾；main `82ecb1ac7`，#240 合并后；最终文档/证据/矩阵同步提交见本文件所在提交）。
 
 ## 0. 当前状态与裁决
@@ -15,8 +21,8 @@
 - 矩阵（`recompute_stats.py` → `MATCHES 05-FEATURE-PARITY-STATS.json`）：total 183；FULL_EQUIVALENT 167 / FULL_BETTER 13 / PARTIAL 3 / MISSING 0 / UNVERIFIED 0；verifiedRows 180/183（98.4%）；bashImplemented 171/171；goParityAchieved 168/171；p0Open 0、p1Open 0、p2Open 0、p3Open 2；fixed 158。
 - 3 个 PARTIAL：
   - `R07`（发布边界）：RC 预发布全链路已实测成功；因用户决策只发 RC、不发 Go 正式版，stable 发布边界未执行，故**不把 PARTIAL 写成 FULL/GO**，仍保持 PARTIAL 并如实记录 RC 成功。
-  - `N11`/`R11`（按任务授权维持“不做”，待用户最终拍板；不影响功能依据见 13 §6 / 15 §2）。
-- P2 99 项已无“不做/未修复”：98 项 FULL_EQUIVALENT/FULL_BETTER（含虚拟容器/仿真/设计边界豁免），R07 为 RC 发布边界。P3 9 项：7 项 FULL_BETTER（GO01/02/03 仿真环境 + GO04/09/10/12），N11/R11 维持不做待拍板。
+  - `N11`/`R11`（2026-12-22 用户已确认维持“不做”，记为 `INTENTIONAL_DIFFERENCE` 已批准设计差异；不影响功能依据见 13 §6 / 15 §2 / 16 §0）。
+- P2 99 项已无“不做/未修复”：98 项 FULL_EQUIVALENT/FULL_BETTER（含虚拟容器/仿真/设计边界豁免），R07 为 RC 发布边界。P3 9 项：7 项 FULL_BETTER（GO01/02/03 仿真环境 + GO04/09/10/12），N11/R11 已于 2026-12-22 经用户确认维持不做并记为 `INTENTIONAL_DIFFERENCE`（已批准设计差异）。
 - 生产签名：`internal/release/signature.go` 内嵌公钥 SPKI SHA256 `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`；GitHub secrets `IDLELEO_RELEASE_ED25519_KEY` / `IDLELEO_VERSIONS_ED25519_KEY` 已配置且本次 RC 实测与内嵌公钥匹配。生产签名长期托管不再作为阻塞。
 - 清理：远端仅保留 `main` 与必要审计分支 `audit/pre-release-20261220`；本地仅 `main`、无旧 worktree/分支/`refs/remotes/pr/*`；临时日志/下载资产/虚拟容器网络/测试密钥已清理，工作树干净。证据：`evidence/round-20261221-cleanup.txt`。
 
@@ -58,10 +64,10 @@
 
 ## 2. 离 GO 还差什么
 
-**技术/流程项已全部完成，无待处理 PR、无失败 CI、无未关闭 RC 阻塞。** 剩余仅为用户拍板与正式版边界：
+**（历史记录，与顶部 2026-12-22 独立复核冲突处以顶部更正与 16 §4 为准；“已全部完成/无未关闭阻塞”不再成立。）** 原轮记录的剩余边界为正式版审批与已决设计差异：
 
-1. **用户拍板：是否批准 Go 正式版（stable）**。当前裁决 **NO-GO for stable**；本轮受硬约束只发布 RC。若用户批准正式版，需另按正常流程以 `channel=stable` 触发 `publish-go-bridge.yml`（届时才会执行 API 仓库稳定 bridge 清单发布步骤并创建正式 `go-v` Release）；在此之前不创建正式 tag/Release、不覆盖 API 仓库。
-2. **用户拍板：N11/R11 是否维持“不做”**。当前按任务授权保留 PARTIAL“不做”并写清不影响功能依据（13 §6 / 15 §2）；如要求实现则另开后续 PR，不阻塞 RC。
+1. **正式版审批：是否批准 Go 正式版（stable）**。当前裁决 **NO-GO for stable**；本轮受硬约束只发布 RC。若用户批准正式版，需另按正常流程以 `channel=stable` 触发 `publish-go-bridge.yml`（届时才会执行 API 仓库稳定 bridge 清单发布步骤并创建正式 `go-v` Release）；在此之前不创建正式 tag/Release、不覆盖 API 仓库。
+2. **已决（2026-12-22）：N11/R11 维持“不做”**。用户明确确认按推荐方案接受 Go 现有设计（参数/沙箱模型替代 Bash 外壳环境变量；不写 SNI Guard 隐藏默认值、按当前配置显式设置策略），矩阵结果统一为 `INTENTIONAL_DIFFERENCE`，作为用户批准的设计差异关闭，不再属于待决事项。
 3. 用户已接受的仿真/虚拟环境豁免继续按 13 记录，不冒充真实公网/物理宿主；若批准正式版前需升级为真实 VPS/公网 CA/真实 Bash 存量迁移验证，另行安排。
 4. 生产签名长期托管不再是阻塞；若后续轮换 secret，须保持与仓库内嵌公钥匹配并由流水线 fail-closed 校验。
 

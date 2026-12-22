@@ -1,0 +1,3 @@
+--version n=20 rc=0 median_ms=61.36 p95_ms=64.13 min=58.73 max=67.34
+--lang zh --help n=20 rc=0 median_ms=60.30 p95_ms=62.09 min=54.91 max=62.10
+--lang en xray --help n=20 rc=0 median_ms=56.82 p95_ms=59.19 min=54.85 max=59.52
