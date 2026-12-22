@@ -134,6 +134,9 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 		}
 		return editFail(opts, cfg, err)
 	}
+	if _, _, perr := persistShareInfo(cfg.root, report.ConfigPath, xraycfg.ShareOptions{}); perr != nil {
+		report.Warnings = append(report.Warnings, "share-info: "+perr.Error())
+	}
 	if cfg.json {
 		return writeJSON(opts, report)
 	}

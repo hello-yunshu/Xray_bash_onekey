@@ -118,7 +118,7 @@ var commandFlags = map[string]flagSpec{
 		"keep-config", "rewrite-config", "external-nginx-managed", "no-service", "container", "allow-non-loopback", "no-freedom-allow-rule"),
 	"xray uninstall":      specOf(nil, "purge", "keep-nginx-conf", "container"),
 	"xray recover":        specOf(nil, "container"),
-	"xray share":          specOf([]string{"path", "inbound", "public-port", "host", "public-security", "user"}, "qr"),
+	"xray share":          specOf([]string{"path", "inbound", "public-port", "host", "public-security", "user"}, "qr", "write-info"),
 	"xray relay":          specOf([]string{"target", "listen-port", "listen-address", "out"}, "force"),
 	"xray user list":      specOf([]string{"path", "inbound"}),
 	"xray balance list":   specOf([]string{"upstream"}),

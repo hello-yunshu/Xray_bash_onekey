@@ -28,17 +28,20 @@ type App struct {
 
 // StatusReport is the JSON contract for `status`.
 type StatusReport struct {
-	SchemaVersion int                  `json:"schemaVersion"`
-	Installed     bool                 `json:"installed"`
-	Engine        string               `json:"engine,omitempty"`
-	Role          string               `json:"role,omitempty"`
-	TLS           string               `json:"tls,omitempty"`
-	Transport     string               `json:"transport,omitempty"`
-	Config        ConfigStatus         `json:"config"`
-	Service       runtime.ServiceState `json:"service"`
-	Drift         []string             `json:"drift"`
-	Warnings      []string             `json:"warnings"`
-	Alerts        []schedule.Alert     `json:"alerts,omitempty"`
+	SchemaVersion               int                         `json:"schemaVersion"`
+	Installed                   bool                        `json:"installed"`
+	Engine                      string                      `json:"engine,omitempty"`
+	Role                        string                      `json:"role,omitempty"`
+	TLS                         string                      `json:"tls,omitempty"`
+	Transport                   string                      `json:"transport,omitempty"`
+	Config                      ConfigStatus                `json:"config"`
+	Service                     runtime.ServiceState        `json:"service"`
+	Drift                       []string                    `json:"drift"`
+	Warnings                    []string                    `json:"warnings"`
+	Alerts                      []schedule.Alert            `json:"alerts,omitempty"`
+	ComponentFailures           []schedule.ComponentFailure `json:"componentFailures,omitempty"`
+	ComponentFailuresUnreadable bool                        `json:"componentFailuresUnreadable,omitempty"`
+	ComponentFailuresError      string                      `json:"componentFailuresError,omitempty"`
 	// AlertsUnreadable marks a read failure rather than an empty alert list, so
 	// a script can tell "nothing wrong" apart from "the alert store is broken".
 	AlertsUnreadable bool   `json:"alertsUnreadable,omitempty"`
@@ -57,11 +60,17 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 	// Alerts are loaded first and attached to every return path so a failed
 	// renewal stays visible even when metadata or config cannot be read.
 	alerts, alertsErr := schedule.Alerts(a.Paths.Root)
+	componentFailures, componentFailuresErr := schedule.ComponentFailures(a.Paths.Root)
 	withAlerts := func(r StatusReport) StatusReport {
 		r.Alerts = alerts
+		r.ComponentFailures = componentFailures
 		if alertsErr != nil {
 			r.AlertsUnreadable = true
 			r.AlertsError = alertsErr.Error()
+		}
+		if componentFailuresErr != nil {
+			r.ComponentFailuresUnreadable = true
+			r.ComponentFailuresError = componentFailuresErr.Error()
 		}
 		return r
 	}
@@ -74,10 +83,15 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 		Role: meta.Role, TLS: meta.TLS, Transport: meta.Transport,
 		Service: runtime.InspectServices(ctx, a.Paths.Root),
 		Drift:   []string{}, Warnings: []string{}, Alerts: alerts,
+		ComponentFailures: componentFailures,
 	}
 	if alertsErr != nil {
 		report.AlertsUnreadable = true
 		report.AlertsError = alertsErr.Error()
+	}
+	if componentFailuresErr != nil {
+		report.ComponentFailuresUnreadable = true
+		report.ComponentFailuresError = componentFailuresErr.Error()
 	}
 	// Relay installations have no Xray runtime config; status must still work
 	// so the bridge can pre-validate a converted relay metadata. The check has
