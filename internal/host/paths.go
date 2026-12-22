@@ -95,6 +95,7 @@ func (p Paths) RuntimeConfig() string   { return "etc/idleleo/conf/xray/config.j
 func (p Paths) StatusConfig() string    { return "etc/idleleo/conf/status_config.json" }
 func (p Paths) RelayConfig() string     { return "etc/idleleo/conf/nginx/relay-stream.conf" }
 func (p Paths) InfoFile() string        { return "etc/idleleo/info/xray_info.inf" }
+func (p Paths) InfoClashFile() string   { return "etc/idleleo/info/xray_info_clash.yaml" }
 func (p Paths) TransactionsDir() string { return "var/lib/idleleo/transactions" }
 
 // GeodataDir is where GeoIP/GeoSite assets live and the value of

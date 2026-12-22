@@ -49,6 +49,7 @@ var dottedVersion = regexp.MustCompile(`^[0-9]+(\.[0-9]+)+$`)
 // BuildVersion is the subset of xray_shell_versions.json the installer needs.
 type BuildVersion struct {
 	NginxBuildOnlineVersion string `json:"nginx_build_online_version"`
+	NginxBuildTestedVersion string `json:"nginx_build_tested_version"`
 }
 
 // Manifest is the Nginx release manifest. Every field that gates an install is
@@ -195,6 +196,17 @@ func Resolve(ctx context.Context, opts Options) (Artifact, error) {
 
 // FetchBuildVersion reads nginx_build_online_version, trying each URL in order.
 func FetchBuildVersion(ctx context.Context, opts Options) (string, error) {
+	v, err := FetchVersions(ctx, opts)
+	if err != nil {
+		return "", err
+	}
+	return v.NginxBuildOnlineVersion, nil
+}
+
+// FetchVersions reads both online and tested Nginx build versions from the
+// shared versions endpoint. The tested field is optional for compatibility
+// with older metadata, but when present it must be a dotted version.
+func FetchVersions(ctx context.Context, opts Options) (BuildVersion, error) {
 	client := opts.client()
 	var lastErr error
 	for _, u := range opts.versionsURLs() {
@@ -208,17 +220,22 @@ func FetchBuildVersion(ctx context.Context, opts Options) (string, error) {
 			lastErr = fmt.Errorf("%s: versions JSON is invalid: %w", u, err)
 			continue
 		}
-		build := strings.TrimSpace(v.NginxBuildOnlineVersion)
-		if !dottedVersion.MatchString(build) {
-			lastErr = fmt.Errorf("%s: nginx_build_online_version %q is not a dotted version", u, build)
+		v.NginxBuildOnlineVersion = strings.TrimSpace(v.NginxBuildOnlineVersion)
+		v.NginxBuildTestedVersion = strings.TrimSpace(v.NginxBuildTestedVersion)
+		if !dottedVersion.MatchString(v.NginxBuildOnlineVersion) {
+			lastErr = fmt.Errorf("%s: nginx_build_online_version %q is not a dotted version", u, v.NginxBuildOnlineVersion)
 			continue
 		}
-		return build, nil
+		if v.NginxBuildTestedVersion != "" && !dottedVersion.MatchString(v.NginxBuildTestedVersion) {
+			lastErr = fmt.Errorf("%s: nginx_build_tested_version %q is not a dotted version", u, v.NginxBuildTestedVersion)
+			continue
+		}
+		return v, nil
 	}
 	if lastErr == nil {
 		lastErr = errors.New("no versions URL configured")
 	}
-	return "", fmt.Errorf("Nginx build version unavailable: %w", lastErr)
+	return BuildVersion{}, fmt.Errorf("Nginx build version unavailable: %w", lastErr)
 }
 
 // FetchManifest downloads and parses the release manifest.

@@ -1,0 +1,27 @@
+2026-12-22 G08/N02/W03 closure evidence (commit 27c5926fd)
+
+$ go test ./internal/componentupdate ./internal/nginx ./internal/schedule ./internal/xraycfg ./internal/host ./internal/store ./internal/cli -run 'TestRollbackLayer|TestLoadTestedNginxManifest|TestApplyNginxUpdateAndRollback|TestComponentFailures|TestRunRecordsDegraded|TestFetchVersions|TestXrayShareMultiInbound|TestXrayShareWriteInfo' -count=1
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli
+
+Focused verbose assertions:
+- TestRollbackLayer2RestoresTestedVersion PASS (layer 1 unhealthy -> signed external Nginx manifest tested_version installed + config preserved)
+- TestRollbackLayer3FailsClosedWithDiagnostics PASS (layer 1+2 fail -> ErrRollback, RollbackLayer=3, diagnostics)
+- TestLoadTestedNginxManifestRejectsMismatchedVersion PASS
+- TestFetchVersionsIncludesTestedVersion / TestFetchVersionsRejectsInvalidTestedVersion PASS
+- TestComponentFailuresPersistPerComponentAndStatus PASS (0640 atomic per-component JSON, attempts increment, clear, status summary/JSON)
+- TestXrayShareWriteInfoPersistsSensitiveFiles PASS
+- TestXrayShareMultiInboundSurvivesIdentityRebinding PASS
+
+VM sandbox install (Reality raw+ws+grpc+xhttp, fake xray version/test stub):
+xray_info.inf mode=0600
+xray_info_clash.yaml mode=0600
+shares=4
+clash proxies=3
+warning=additional inbound 3: clash-xhttp-unsupported
+`show` parsed host/mode/uuid and listed 4 inbounds.

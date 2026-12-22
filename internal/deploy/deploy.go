@@ -694,6 +694,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			EngineVersion: engineVersion(ctx, installedBin),
 			Port:          port,
 			RedirectPort:  effectiveRedirectPort,
+			Host:          publicShareHost(spec, serverNames, target),
 			Target:        target,
 			ServerNames:   serverNames,
 			IDC:           rep.IDC,
@@ -1918,4 +1919,30 @@ func tlsLabel(mode string) string {
 	default:
 		return "None"
 	}
+}
+
+// publicShareHost mirrors Bash install_config.json host selection: an explicit
+// --domain wins; None mode may use a concrete listen address/local IP; 否则
+// serverName/target are the only public-looking identifiers left.
+func publicShareHost(spec InstallSpec, serverNames []string, target string) string {
+	if d := strings.TrimSpace(spec.Domain); d != "" {
+		return d
+	}
+	if strings.EqualFold(spec.Mode, xraycfg.ModeNone) {
+		if l := strings.TrimSpace(spec.Listen); l != "" && l != "0.0.0.0" && l != "::" && l != "[::]" {
+			return l
+		}
+		if li := strings.TrimSpace(spec.LocalIP); li != "" {
+			return li
+		}
+	}
+	for _, sn := range serverNames {
+		if sn = strings.TrimSpace(sn); sn != "" {
+			return sn
+		}
+	}
+	if host, _, ok := strings.Cut(strings.TrimSpace(target), ":"); ok && host != "" {
+		return host
+	}
+	return ""
 }

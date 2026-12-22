@@ -1,0 +1,14 @@
+2026-12-22 SEC-01 external Nginx manifest signing closure
+
+Code/CI:
+- Xray_bash_onekey PR #246 merged (workflow sign-nginx-manifest.yml).
+- Xray_bash_onekey_Nginx PR #3 merged (release workflow signs release-manifest.json with same Ed25519 contract/public anchor and updates SHA256SUMS; Phase 1 test passed).
+- Workflow run 51012636374 sign job: SUCCESS.
+- provision-secret job: FAILED (RELEASE_AUTOMATION_TOKEN returned HTTP 403 on external repo actions/secrets/public-key). Current release was signed via workflow artifact; future automated external-repo builds require manually adding IDLELEO_RELEASE_ED25519_KEY to hello-yunshu/Xray_bash_onekey_Nginx (or granting actions:secrets write to the automation token).
+
+Live release update:
+- Signed release-manifest.json and regenerated SHA256SUMS uploaded to hello-yunshu/Xray_bash_onekey_Nginx release v2026.10.15.7679.
+- Diff SHA256SUMS vs original: only release-manifest.json digest changed; artifact tarball digests unchanged.
+- Local preflight on downloaded release asset: `preflight: manifest carries a valid ed25519 signature`.
+- Remote asset after upload matches signed artifact byte-for-byte (MANIFEST_MATCHES).
+- Go verification with embedded public anchor (internal/nginx.FetchManifest against GitHub release URL): `ok tag=v2026.10.15.7679 build=2026.10.15.7679 assets=2`.

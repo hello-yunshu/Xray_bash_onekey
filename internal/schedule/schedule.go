@@ -37,6 +37,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/geodata"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
 
@@ -604,6 +605,12 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				parts = append(parts, component+"=failed: "+loadErr.Error())
 				if !errors.Is(loadErr, componentupdate.ErrComponentMismatch) {
 					upgradeFailed("")
+					manual := fmt.Sprintf("idleleo update %s --manifest <signed-manifest-url>", component)
+					if rec, recErr := RecordComponentFailure(root, component, "", loadErr.Error(), at, manual); recErr == nil {
+						parts = append(parts, component+"-retry="+rec.RetryHint)
+					} else {
+						parts = append(parts, component+"-failure-record=failed: "+recErr.Error())
+					}
 				}
 				continue
 			}
@@ -615,19 +622,36 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				continue
 			}
 			anyConfigured = true
-			crep, applyErr := componentupdate.ApplyWithLock(ctx, componentupdate.Spec{
-				Root: root, Component: component, ManifestSource: url,
-			}, lock)
+			spec := componentupdate.Spec{Root: root, Component: component, ManifestSource: url}
+			if component == componentupdate.KindNginx {
+				// Layer-2 rollback target: API advertised known-good build. Best
+				// effort: unavailable metadata simply disables layer 2 while
+				// layer 1/3 still run.
+				if versions, verr := nginx.FetchVersions(ctx, nginx.Options{}); verr == nil {
+					spec.TestedVersion = versions.NginxBuildTestedVersion
+				}
+			}
+			crep, applyErr := componentupdate.ApplyWithLock(ctx, spec, lock)
 			if applyErr != nil {
 				if errors.Is(applyErr, componentupdate.ErrDowngrade) {
 					parts = append(parts, component+"=skipped: "+applyErr.Error())
 				} else {
 					parts = append(parts, component+"=failed: "+applyErr.Error())
 					upgradeFailed("")
+					manual := fmt.Sprintf("idleleo update %s --manifest %s", component, url)
+					if rec, recErr := RecordComponentFailure(root, component, manifest.Version, applyErr.Error(), at, manual); recErr == nil {
+						parts = append(parts, fmt.Sprintf("%s-retry=%s (attempts=%d, manual: %s)", component, rec.RetryHint, rec.Attempts, manual))
+					} else {
+						parts = append(parts, component+"-failure-record=failed: "+recErr.Error())
+					}
 				}
 				continue
 			}
-			parts = append(parts, component+"="+crep.Action+" "+crep.PreviousVersion+"->"+crep.NewVersion)
+			if clearErr := ClearComponentFailure(root, component); clearErr == nil {
+				parts = append(parts, component+"="+crep.Action+" "+crep.PreviousVersion+"->"+crep.NewVersion)
+			} else {
+				parts = append(parts, component+"="+crep.Action+" "+crep.PreviousVersion+"->"+crep.NewVersion+" (failure-record clear failed: "+clearErr.Error()+")")
+			}
 		}
 	} else if !errors.Is(chErr, componentupdate.ErrChannelNotConfigured) {
 		parts = append(parts, "components=failed: "+chErr.Error())
@@ -1266,17 +1290,20 @@ func writeState(root string, results []JobResult) error {
 
 // StatusReport is the read-only scheduler view.
 type StatusReport struct {
-	SchemaVersion   int      `json:"schemaVersion"`
-	Installed       bool     `json:"installed"`
-	IntervalSeconds int      `json:"intervalSeconds"`
-	Jobs            []string `json:"jobs"`
-	DegradedJobs    []string `json:"degradedJobs"`
-	UnitPath        string   `json:"unitPath"`
-	TimerPath       string   `json:"timerPath"`
-	Timer           string   `json:"timer"`
-	ReleaseChannel  bool     `json:"releaseChannelConfigured"`
-	State           State    `json:"state"`
-	Alerts          []Alert  `json:"alerts,omitempty"`
+	SchemaVersion               int                `json:"schemaVersion"`
+	Installed                   bool               `json:"installed"`
+	IntervalSeconds             int                `json:"intervalSeconds"`
+	Jobs                        []string           `json:"jobs"`
+	DegradedJobs                []string           `json:"degradedJobs"`
+	UnitPath                    string             `json:"unitPath"`
+	TimerPath                   string             `json:"timerPath"`
+	Timer                       string             `json:"timer"`
+	ReleaseChannel              bool               `json:"releaseChannelConfigured"`
+	State                       State              `json:"state"`
+	Alerts                      []Alert            `json:"alerts,omitempty"`
+	ComponentFailures           []ComponentFailure `json:"componentFailures,omitempty"`
+	ComponentFailuresUnreadable bool               `json:"componentFailuresUnreadable,omitempty"`
+	ComponentFailuresError      string             `json:"componentFailuresError,omitempty"`
 	// AlertsUnreadable distinguishes "no alerts" from "alerts could not be
 	// read". Both used to print nothing, so a lost alert was invisible.
 	AlertsUnreadable bool   `json:"alertsUnreadable,omitempty"`
@@ -1298,13 +1325,15 @@ func Status(ctx context.Context, root string) (StatusReport, error) {
 	// Alerts are loaded before anything that can fail so `idleleo status` still
 	// surfaces a failed renewal even when metadata or config is unreadable.
 	alerts, alertsErr := Alerts(root)
+	componentFailures, componentFailuresErr := ComponentFailures(root)
 	cfg, err := loadConfig(root)
 	if err != nil {
-		return StatusReport{SchemaVersion: SchemaVersion, Alerts: alerts, AlertsUnreadable: alertsErr != nil, AlertsError: alertErrText(alertsErr)}, err
+		return StatusReport{SchemaVersion: SchemaVersion, Alerts: alerts, AlertsUnreadable: alertsErr != nil, AlertsError: alertErrText(alertsErr), ComponentFailures: componentFailures, ComponentFailuresUnreadable: componentFailuresErr != nil, ComponentFailuresError: alertErrText(componentFailuresErr)}, err
 	}
 	report := StatusReport{
 		SchemaVersion: SchemaVersion, IntervalSeconds: cfg.IntervalSeconds,
 		Jobs: cfg.Jobs, DegradedJobs: DegradedJobs, Alerts: alerts,
+		ComponentFailures: componentFailures, ComponentFailuresUnreadable: componentFailuresErr != nil, ComponentFailuresError: alertErrText(componentFailuresErr),
 		AlertsUnreadable: alertsErr != nil, AlertsError: alertErrText(alertsErr),
 		UnitPath: path(root, UnitRel), TimerPath: path(root, TimerRel),
 		Timer: "not-installed", State: State{SchemaVersion: SchemaVersion, Jobs: map[string]JobState{}},
@@ -1349,6 +1378,13 @@ func (r StatusReport) SummaryLines() []string {
 	}
 	for _, a := range r.Alerts {
 		out = append(out, fmt.Sprintf("alert=%s result=%s at=%s %s", a.Job, a.Result, a.At, a.Detail))
+	}
+	if r.ComponentFailuresUnreadable {
+		out = append(out, "component-failures=unreadable "+r.ComponentFailuresError)
+	}
+	for _, f := range r.ComponentFailures {
+		out = append(out, fmt.Sprintf("component-failure=%s version=%s at=%s attempts=%d error=%s hint=%s manual=%s",
+			f.Component, f.Version, f.FailedAt, f.Attempts, f.Error, f.RetryHint, f.ManualRetry))
 	}
 	out = append(out,
 		fmt.Sprintf("installed=%t interval=%ds timer=%s releaseChannel=%t", r.Installed, r.IntervalSeconds, r.Timer, r.ReleaseChannel),

@@ -152,7 +152,7 @@ func scheduleCommand(ctx context.Context, opts Options, cfg config, args []strin
 				fmt.Fprintln(opts.Out, line)
 			}
 		}
-		if rep.AlertsUnreadable {
+		if rep.AlertsUnreadable || rep.ComponentFailuresUnreadable {
 			return 1
 		}
 		return 0

@@ -65,11 +65,14 @@ type ShareLinkPrefs struct {
 // install_config.json: engine version, public entry port and the effective
 // Reality origin. Metadata written before this field existed simply lacks it.
 type InstallSnapshot struct {
-	EngineVersion string   `json:"engineVersion,omitempty"`
-	Port          int      `json:"port"`
-	RedirectPort  int      `json:"redirectPort,omitempty"`
-	Target        string   `json:"target,omitempty"`
-	ServerNames   []string `json:"serverNames,omitempty"`
+	EngineVersion string `json:"engineVersion,omitempty"`
+	Port          int    `json:"port"`
+	RedirectPort  int    `json:"redirectPort,omitempty"`
+	// Host is the operator-visible public address used in share links
+	// (Bash install_config.json host). It is not exported to the runtime config.
+	Host        string   `json:"host,omitempty"`
+	Target      string   `json:"target,omitempty"`
+	ServerNames []string `json:"serverNames,omitempty"`
 	// IDC is the non-secret UUIDv5 mapping string Bash keeps as .idc.
 	IDC string `json:"idc,omitempty"`
 	// SpiderX is the primary client's Reality disguise path.

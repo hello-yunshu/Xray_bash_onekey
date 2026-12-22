@@ -295,109 +295,14 @@ func xrayShare(opts Options, cfg config, args []string) int {
 		PublicSecurity:  flagValue(args, "--public-security"),
 		User:            flagValue(args, "--user"),
 	}
-	// Metadata carries the trusted public topology: Bash TLS nodes keep Xray on
-	// loopback with stream security=none, so the runtime config alone cannot
-	// tell an Nginx TLS front from a plain public port. It may only describe the
-	// config it owns; metadata from another root or for different bytes is never
-	// applied, because a stale public port/security would render a wrong link.
-	meta, managed, stale := managedShareMetadata(cfg.root, path, raw)
-	primaryInbound := xraycfg.PrimaryProxyInbound(raw)
-	// Metadata describes the primary public entry (Reality raw / TLS backend).
-	// Added transports (ws/xhttp) are plain public ports with their own listen
-	// and port; applying the primary public port/security to them produced wrong
-	// links (fixed share metadata defaults).
-	effectiveInbound := inbound
-	if !inboundSet {
-		effectiveInbound = primaryInbound
-	}
-	if managed {
-		// Metadata describes the public entry. Attached transports listening
-		// only on loopback are behind that same entry; a plain public
-		// listener (non-loopback added inbound) keeps its own security.
-		listenAddr := xraycfg.InboundListen(raw, effectiveInbound)
-		loopback := listenAddr == "127.0.0.1" || listenAddr == "::1" || listenAddr == "localhost"
-		if effectiveInbound == primaryInbound || (loopback && meta.TLS != "" && meta.TLS != "None") {
-			applyShareMetadataDefaults(&shareOpts, meta)
-		}
-		if effectiveInbound == primaryInbound && meta.ShareLinkOnly != nil {
-			// Link-only preferences persisted by `xray config edit --fp/--spx`.
-			shareOpts.Fingerprint = meta.ShareLinkOnly.Fingerprint
-			shareOpts.SpiderX = meta.ShareLinkOnly.SpiderX
-		}
-	}
-	info, err := xraycfg.ShareConfig(raw, shareOpts)
+	info, err := collectShareInfo(cfg.root, path, raw, shareOpts, inbound, inboundSet)
 	if err != nil {
 		return fail(opts, cfg, err)
 	}
-	// A single default share on a multi-inbound config (reality-nginx plus
-	// added ws/grpc/xhttp) must still expose every usable transport. Render the
-	// remaining VLESS inbounds with the same trusted public topology; failures
-	// are reported per inbound instead of hiding them.
-	if !inboundSet {
-		indices := xraycfg.VLESSInboundIndices(raw)
-		for _, idx := range indices {
-			if idx == effectiveInbound {
-				continue
-			}
-			altOpts := shareOpts
-			altOpts.InboundIndex = idx
-			altOpts.InboundIndexSet = true
-			if managed {
-				la := xraycfg.InboundListen(raw, idx)
-				if (la == "127.0.0.1" || la == "::1" || la == "localhost") && meta.TLS != "" && meta.TLS != "None" {
-					applyShareMetadataDefaults(&altOpts, meta)
-				}
-			}
-			alt, altErr := xraycfg.ShareConfig(raw, altOpts)
-			if altErr != nil || alt.ShareURI == "" {
-				msg := "inbound not shareable"
-				if altErr != nil {
-					msg = altErr.Error()
-				}
-				info.AdditionalShares = append(info.AdditionalShares, xraycfg.AdditionalShare{Inbound: idx, Warning: msg})
-				info.Warnings = append(info.Warnings, fmt.Sprintf("additional inbound %d: %s (pass --inbound %d --public-security/--public-port explicitly)", idx, msg, idx))
-				continue
-			}
-			share := xraycfg.AdditionalShare{
-				Inbound: idx, Transport: alt.Transport, ShareURI: alt.ShareURI, ClashYAML: alt.ClashYAML,
-			}
-			if len(alt.Warnings) > 0 {
-				share.Warning = strings.Join(alt.Warnings, "; ")
-				info.Warnings = append(info.Warnings, fmt.Sprintf("additional inbound %d: %s", idx, share.Warning))
-			}
-			info.AdditionalShares = append(info.AdditionalShares, share)
+	if hasFlag(args, "--write-info") {
+		if _, _, werr := writeShareInfoFiles(cfg.root, info); werr != nil {
+			return fail(opts, cfg, werr)
 		}
-	}
-	// Per-user Reality bindings (Bash .reality_clients): a user's own shortId
-	// and spiderX take precedence over the shared/default link decoration.
-	if managed {
-		if paths, pathErr := host.NewPaths(cfg.root); pathErr == nil {
-			if identity, idErr := store.LoadIdentity(paths); idErr == nil {
-				if binding, ok := identity.RealityClients[info.UUID]; ok {
-					changed := false
-					if binding.ShortIDs != "" {
-						shareOpts.ShortID = binding.ShortIDs
-						changed = true
-					}
-					if binding.SpiderXPath != "" {
-						shareOpts.SpiderX = binding.SpiderXPath
-						changed = true
-					}
-					if changed {
-						if rebound, reboundErr := xraycfg.ShareConfig(raw, shareOpts); reboundErr == nil {
-							info = rebound
-						}
-					}
-				}
-			}
-		}
-	}
-	// A direct edit of config.json leaves the metadata hash behind. The runtime
-	// config is still authoritative for everything that can be derived from it,
-	// so share keeps working; the caller is told the public-side defaults were
-	// skipped instead of silently rendering a link from stale facts.
-	if stale != "" {
-		info.Warnings = append(info.Warnings, stale)
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	if cfg.json {
@@ -769,6 +674,9 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				}
 			}
 		}
+		if sharePath, pathErr := store.ResolveRuntimePath(a.Paths, flagValue(rest, "--path")); pathErr == nil {
+			_, _, _ = persistShareInfo(cfg.root, sharePath, xraycfg.ShareOptions{})
+		}
 		if cfg.json {
 			return writeJSON(opts, map[string]any{"entry": entry, "change": result})
 		}
@@ -1016,6 +924,9 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				notice = xraycfg.ShortIDRemovalNotice(fresh, inbound)
 			}
 		}
+		if sharePath, pathErr := store.ResolveRuntimePath(a.Paths, flagValue(rest, "--path")); pathErr == nil {
+			_, _, _ = persistShareInfo(cfg.root, sharePath, xraycfg.ShareOptions{})
+		}
 		if cfg.json {
 			payload := map[string]any{"entry": entry, "user": view}
 			if hot {
@@ -1130,6 +1041,9 @@ func xrayInstall(ctx context.Context, opts Options, cfg config, args []string) i
 	})
 	if err != nil {
 		return fail(opts, cfg, err)
+	}
+	if _, _, perr := persistShareInfo(cfg.root, report.ConfigPath, xraycfg.ShareOptions{Host: spec.Domain}); perr != nil {
+		report.Warnings = append(report.Warnings, "share-info: "+perr.Error())
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	if cfg.json {

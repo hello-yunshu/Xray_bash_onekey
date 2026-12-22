@@ -302,8 +302,8 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		} else {
 			printStatus(opts.Out, report)
 		}
-		if report.AlertsUnreadable {
-			// A broken alert store is not a clean state; make it script-visible.
+		if report.AlertsUnreadable || report.ComponentFailuresUnreadable {
+			// A broken alert/failure store is not a clean state; make it script-visible.
 			return 1
 		}
 		return 0
@@ -501,6 +501,13 @@ func printAlertsUnreadable(out io.Writer, unreadable bool, errText string) {
 func printStatus(out io.Writer, r app.StatusReport) {
 	printAlerts(out, r.Alerts)
 	printAlertsUnreadable(out, r.AlertsUnreadable, r.AlertsError)
+	if r.ComponentFailuresUnreadable {
+		fmt.Fprintf(out, "component-failures: unreadable: %s\n", r.ComponentFailuresError)
+	}
+	for _, f := range r.ComponentFailures {
+		fmt.Fprintf(out, "component-failure: component=%s version=%s at=%s attempts=%d error=%s hint=%s manual=%s\n",
+			f.Component, f.Version, f.FailedAt, f.Attempts, f.Error, f.RetryHint, f.ManualRetry)
+	}
 	fmt.Fprintf(out, "installed: %t\nengine: %s\nrole: %s\ntls: %s\ntransport: %s\n",
 		r.Installed, r.Engine, r.Role, r.TLS, r.Transport)
 	fmt.Fprintf(out, "config: %s\nsha256: %s\nmatchesMetadata: %t\n", r.Config.Path, r.Config.SHA256, r.Config.MatchesMetadata)
