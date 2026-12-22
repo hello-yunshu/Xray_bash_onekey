@@ -179,7 +179,7 @@ def main(f):
 
     version_run = f.run([f.go, "--version"], timeout=20)
     output = (version_run.out or "").strip()
-    match = re.search(r"\d+\.\d+\.\d+(?:[-+]\S+)?", output)
+    match = re.search(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", output)
     current = match.group(0) if match else ""
     f.check(version_run.rc == 0 and "idleleo" in output and bool(current),
             "manager reports its release version", output)

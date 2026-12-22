@@ -26,6 +26,7 @@ GO = "/work/bin/idleleo"
 XRAY_SRC = "/opt/xray/xray"
 INSTALLED_BIN = Path("/usr/local/bin/xray")
 UNIT = Path("/etc/systemd/system/xray.service")
+START_LIMIT_DROPIN = Path("/etc/systemd/system/xray.service.d/10-test-no-start-limit.conf")
 CONFIG = Path("/etc/idleleo/conf/xray/config.json")
 META = Path("/etc/idleleo/v1/metadata.json")
 JOURNAL = Path("/var/lib/idleleo/transactions/phase01.json")
@@ -170,6 +171,7 @@ def cleanup_install():
     sh(["systemctl", "stop", "xray"], timeout=30, ack=False)
     sh(["systemctl", "disable", "xray"], timeout=30, ack=False)
     UNIT.unlink(missing_ok=True)
+    shutil.rmtree(START_LIMIT_DROPIN.parent, ignore_errors=True)
     INSTALLED_BIN.unlink(missing_ok=True)
     for path in (Path("/etc/idleleo"), Path("/var/lib/idleleo"), Path("/var/log/idleleo")):
         shutil.rmtree(path, ignore_errors=True)
@@ -226,6 +228,12 @@ def phase_install():
                 f"metadata runtimeSha256={meta.get('runtimeSha256')} != {sha256(CONFIG)}")
         ident = service_identity()
         require_active(ident, "install")
+        # This fixture restarts the service many times within a couple of
+        # seconds; disable systemd's burst limiter so test timing cannot trip
+        # start-limit-hit during the rollback/recover checks.
+        START_LIMIT_DROPIN.parent.mkdir(parents=True, exist_ok=True)
+        START_LIMIT_DROPIN.write_text("[Unit]\nStartLimitIntervalSec=0\n")
+        sh(["systemctl", "daemon-reload"], timeout=30, ack=False)
         write_hooks()
         audit = AUDIT.read_text() if AUDIT.is_file() else ""
         require("mode=container" in audit, "install did not record a container write in the audit log")
