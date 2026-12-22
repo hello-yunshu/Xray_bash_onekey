@@ -25,7 +25,7 @@ Gate command (run as real root via `sudo -n`, bash repo fixed commit present wit
       --require-package github.com/hello-yunshu/Xray_bash_onekey/internal/service \
       --adapter-require-package github.com/hello-yunshu/Xray_bash_onekey/internal/compat
 
-Result (full output in vm-realroot-gate.log):
+Result (full output in vm-realroot-gate.log; ANSI escapes stripped for evidence hygiene):
   LIVE_PINNED_CLEAN: 83/83 MATCH; SOURCE_BUILT_NATIVE_GO_L0; release_certified=False
   PASS lines: 2538, FAIL lines: 0
   F01..F28 all PASS

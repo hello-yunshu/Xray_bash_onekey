@@ -5683,7 +5683,7 @@ PASS no-TTY fr prints French help on stdout: len=1093
 PASS no-TTY fr uses its localized notice without fallback: 'aucun TTY : le menu interactif n’est pas ouvert\n'
 PASS zh menu exits 0 in a 45-column PTY: rc=0
 PASS zh menu shows the localized first category: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray 未知 · Nginx 不适用
   ws
@@ -5703,7 +5703,7 @@ PASS zh menu shows the localized first category: 0
   5  运行与诊断
   6  维护与更
 PASS zh menu shows the localized exit label: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray 未知 · Nginx 不适用
   ws
@@ -5726,7 +5726,7 @@ PASS zh menu uses the task-based menu instead of the legacy status-first layout
 PASS zh NO_COLOR menu has no colour or unsupported ANSI
 PASS en menu exits 0 in a 45-column PTY: rc=0
 PASS en menu shows the localized first category: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray Unknown · Nginx N/A
   ws
@@ -5738,7 +5738,7 @@ PASS en menu shows the localized first category: 0
   Service state was not detected. Recheck
   st
 PASS en menu shows the localized exit label: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray Unknown · Nginx N/A
   ws
@@ -5753,7 +5753,7 @@ PASS en menu uses the task-based menu instead of the legacy status-first layout
 PASS en NO_COLOR menu has no colour or unsupported ANSI
 PASS fr menu exits 0 in a 45-column PTY: rc=0
 PASS fr menu shows the localized first category: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray Inconnu · Nginx S/O
   ws
@@ -5764,7 +5764,7 @@ PASS fr menu shows the localized first category: 0
 
   État du service non détecté. Rev
 PASS fr menu shows the localized exit label: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray Inconnu · Nginx S/O
   ws
@@ -5778,7 +5778,7 @@ PASS fr menu uses the task-based menu instead of the legacy status-first layout
 PASS fr NO_COLOR menu has no colour or unsupported ANSI
 PASS fa menu exits 0 in a 45-column PTY: rc=0
 PASS fa menu shows the localized first category: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   سرویس Xray نامشخص · سرویس Nginx نامرتبط
   ws
@@ -5789,7 +5789,7 @@ PASS fa menu shows the localized first category: 0
 
   وضعیت سرویس شناسایی نشد. وضعیت را دوباره
 PASS fa menu shows the localized exit label: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   سرویس Xray نامشخص · سرویس Nginx نامرتبط
   ws
@@ -5803,7 +5803,7 @@ PASS fa menu uses the task-based menu instead of the legacy status-first layout
 PASS fa NO_COLOR menu has no colour or unsupported ANSI
 PASS ru menu exits 0 in a 45-column PTY: rc=0
 PASS ru menu shows the localized first category: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray Неизвестно · Nginx н/п
   ws
@@ -5814,7 +5814,7 @@ PASS ru menu shows the localized first category: 0
 
   Состояние службы не определено
 PASS ru menu shows the localized exit label: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray Неизвестно · Nginx н/п
   ws
@@ -5828,7 +5828,7 @@ PASS ru menu uses the task-based menu instead of the legacy status-first layout
 PASS ru NO_COLOR menu has no colour or unsupported ANSI
 PASS ko menu exits 0 in a 45-column PTY: rc=0
 PASS ko menu shows the localized first category: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray 알 수 없음 · Nginx 해당 없음
   ws
@@ -5844,7 +5844,7 @@ PASS ko menu shows the localized first category: 0
   1  노드 및 공유
   2  
 PASS ko menu shows the localized exit label: 0
-[2J[H  Idleleo / Xray 0.2.0-phase04
+  Idleleo / Xray 0.2.0-phase04
 
   Xray 알 수 없음 · Nginx 해당 없음
   ws
