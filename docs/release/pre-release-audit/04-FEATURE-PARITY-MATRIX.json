@@ -1675,8 +1675,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/round-20261222/rc2-local/remaining-fixes.txt",
       "严重级别": "P2",
-      "修复提交": "665533a3f",
-      "复测结果": "已修复（665533a3f）：实现 Bash 式三层恢复—layer1 本地备份恢复并验证版本/健康/重启；layer2 仅 Nginx 按 API tested_version 验签下载并安装已知良好版本（验证版本/健康/重启）；layer3 失败关闭、停止服务并输出 layer1/2/3 诊断与备份保留情况；返回值始终为错误并携带 RollbackLayer/RestoredVersion/Diagnostics；测试覆盖 layer2 成功、layer3 诊断与 manifest 版本不匹配拒绝。",
+      "修复提交": "27c5926fd",
+      "复测结果": "已修复（27c5926fd）：实现 Bash 式三层恢复—layer1 本地备份恢复并验证版本/健康/重启；layer2 仅 Nginx 按 API tested_version 验签下载并安装已知良好版本（验证版本/健康/重启）；layer3 失败关闭、停止服务并输出 layer1/2/3 诊断与备份保留情况；返回值始终为错误并携带 RollbackLayer/RestoredVersion/Diagnostics；测试覆盖 layer2 成功、layer3 诊断与 manifest 版本不匹配拒绝。",
       "基线来源": "A+B",
       "Go独有": "否"
     },
@@ -2675,8 +2675,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/round-20261222/rc2-local/vm-g08-share-multi.txt; evidence/round-20261222/rc2-local/remaining-fixes.txt",
       "严重级别": "P2",
-      "修复提交": "665533a3f",
-      "复测结果": "已修复（665533a3f）：install/edit/user 及 xray share --write-info 自动落盘 xray_info.inf 与 xray_info_clash.yaml（均 0600），包含主/附加入站分享 URI、警告与合并去重 Clash proxies；修复 identity 绑定重渲染覆盖 additionalShares 的问题；VM 沙箱 install（Reality raw+ws+grpc+xhttp）实测 shares=4 / proxies=3 / warning=additional inbound 3: clash-xhttp-unsupported，show 可解析 info。",
+      "修复提交": "27c5926fd",
+      "复测结果": "已修复（27c5926fd）：install/edit/user 及 xray share --write-info 自动落盘 xray_info.inf 与 xray_info_clash.yaml（均 0600），包含主/附加入站分享 URI、警告与合并去重 Clash proxies；修复 identity 绑定重渲染覆盖 additionalShares 的问题；VM 沙箱 install（Reality raw+ws+grpc+xhttp）实测 shares=4 / proxies=3 / warning=additional inbound 3: clash-xhttp-unsupported，show 可解析 info。",
       "基线来源": "A+BR",
       "Go独有": "否"
     },
@@ -2895,8 +2895,8 @@
       "结果": "FULL_EQUIVALENT",
       "证据引用": "evidence/round-20261222/rc2-local/remaining-fixes.txt",
       "严重级别": "P1",
-      "修复提交": "665533a3f",
-      "复测结果": "已修复（665533a3f）：auto-update 在 manifest 读取失败或 Apply 失败时按组件写入持久化失败记录（含 version/error/attempts/firstFailedAt/retryHint/manualRetry），同组件同版本重试递增次数；成功后清理记录；写入原子 0640；Status/SummaryLines/JSON/status CLI 展示组件失败与重试提示；损坏记录/目录不可读标记 componentFailuresUnreadable 并使 status 非零退出。",
+      "修复提交": "27c5926fd",
+      "复测结果": "已修复（27c5926fd）：auto-update 在 manifest 读取失败或 Apply 失败时按组件写入持久化失败记录（含 version/error/attempts/firstFailedAt/retryHint/manualRetry），同组件同版本重试递增次数；成功后清理记录；写入原子 0640；Status/SummaryLines/JSON/status CLI 展示组件失败与重试提示；损坏记录/目录不可读标记 componentFailuresUnreadable 并使 status 非零退出。",
       "基线来源": "A+BR",
       "Go独有": "否"
     },
