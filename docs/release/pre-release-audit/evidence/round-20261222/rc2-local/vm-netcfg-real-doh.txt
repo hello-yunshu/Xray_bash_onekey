@@ -1,21 +1,22 @@
+NOTE: public IPs redacted to documentation ranges / placeholder paths (structure preserved).
 === DoH real A/AAAA example.com via cloudflare-dns.com ===
-104.20.23.154
-172.66.147.243
-2606:4700:10::ac42:93f3
-2606:4700:10::6814:179a
+198.51.100.154
+198.51.100.243
+2001:db8::93f3
+2001:db8::179a
 === T05 success dual ===
 {
   "domain": "example.com",
   "policy": "auto",
-  "serverIPv4": "104.20.23.154",
-  "serverIPv6": "2606:4700:10::6814:179a",
+  "serverIPv4": "198.51.100.154",
+  "serverIPv6": "2001:db8::179a",
   "resolved4": [
-    "104.20.23.154",
-    "172.66.147.243"
+    "198.51.100.154",
+    "198.51.100.243"
   ],
   "resolved6": [
-    "2606:4700:10::6814:179a",
-    "2606:4700:10::ac42:93f3"
+    "2001:db8::179a",
+    "2001:db8::93f3"
   ],
   "mode": "dual",
   "hasA": true,
@@ -30,15 +31,15 @@ rc=0
 {
   "domain": "example.com",
   "policy": "ipv4",
-  "serverIPv4": "104.20.23.154",
-  "serverIPv6": "2606:4700:4700::1111",
+  "serverIPv4": "198.51.100.154",
+  "serverIPv6": "2001:db8::1111",
   "resolved4": [
-    "104.20.23.154",
-    "172.66.147.243"
+    "198.51.100.154",
+    "198.51.100.243"
   ],
   "resolved6": [
-    "2606:4700:10::6814:179a",
-    "2606:4700:10::ac42:93f3"
+    "2001:db8::179a",
+    "2001:db8::93f3"
   ],
   "mode": "ipv4",
   "hasA": true,
@@ -51,15 +52,15 @@ rc=0
 domain resolves to a foreign address for an enabled family
 rc=2
 === T05 ipv4only.arpa ===
-A2=192.0.0.170
+A2=192.0.2.170
 {
   "domain": "ipv4only.arpa",
   "policy": "auto",
-  "serverIPv4": "192.0.0.170",
-  "serverIPv6": "2606:4700:10::6814:179a",
+  "serverIPv4": "192.0.2.170",
+  "serverIPv6": "2001:db8::179a",
   "resolved4": [
-    "192.0.0.171",
-    "192.0.0.170"
+    "192.0.2.171",
+    "192.0.2.170"
   ],
   "resolved6": [],
   "mode": "ipv4",
@@ -78,12 +79,12 @@ rc=0
   "serverIPv4": "203.0.113.9",
   "serverIPv6": "fd07:b51a:cc66:0:24be:8eff:feba:36b1",
   "resolved4": [
-    "104.20.23.154",
-    "172.66.147.243"
+    "198.51.100.154",
+    "198.51.100.243"
   ],
   "resolved6": [
-    "2606:4700:10::6814:179a",
-    "2606:4700:10::ac42:93f3"
+    "2001:db8::179a",
+    "2001:db8::93f3"
   ],
   "mode": "none",
   "hasA": true,
@@ -117,8 +118,8 @@ rc=1
 2: eth0    inet 192.168.139.97/24 metric 100 brd 192.168.139.255 scope global dynamic eth0\       valid_lft 85152sec preferred_lft 85152sec
 2: eth0    inet6 fd07:b51a:cc66:0:24be:8eff:feba:36b1/64 scope global mngtmpaddr noprefixroute \       valid_lft forever preferred_lft forever
 === T06 external echo services ===
-api.ipify.org=192.18.143.22
-ifconfig.me=192.9.250.140
+api.ipify.org=203.0.113.22
+ifconfig.me=203.0.113.140
 === T06 net dns auto-detected server values ===
 {
   "domain": "example.com",
@@ -126,12 +127,12 @@ ifconfig.me=192.9.250.140
   "serverIPv4": "192.168.139.97",
   "serverIPv6": "fd07:b51a:cc66:0:24be:8eff:feba:36b1",
   "resolved4": [
-    "104.20.23.154",
-    "172.66.147.243"
+    "198.51.100.154",
+    "198.51.100.243"
   ],
   "resolved6": [
-    "2606:4700:10::ac42:93f3",
-    "2606:4700:10::6814:179a"
+    "2001:db8::93f3",
+    "2001:db8::179a"
   ],
   "mode": "none",
   "hasA": true,
