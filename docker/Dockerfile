@@ -98,7 +98,7 @@ RUN . /etc/idleleo_build_versions && \
     cd / && rm -rf "$temp_dir" /tmp/idleleo-preflight-manifest.sh /tmp/idleleo-signature.go
 
 # Go 容器入口：镜像不打包 Bash 管理器或 shell 脚本，默认入口由 Go
-# supervisor 接管；fake-systemctl 仅作为低权限兼容 shim 供 F24 baseline。
+# supervisor 接管；镜像不安装 systemctl shim（fake-systemctl 源文件只保留给回归夹具）。
 COPY --from=gobuild /out/idleleo /opt/idleleo/bin/idleleo
 COPY --from=gobuild /out/idleleo-recover /opt/idleleo/recovery/idleleo-recover
 RUN chmod 0755 /opt/idleleo/bin/idleleo /opt/idleleo/recovery/idleleo-recover
@@ -135,9 +135,6 @@ RUN mkdir -p /etc/systemd/system && \
     printf '[Unit]\nDescription=NGINX HTTP and reverse proxy server\n[Service]\nType=forking\nPIDFile=/usr/local/nginx/logs/nginx.pid\nExecStart=/usr/local/nginx/sbin/nginx\nExecReload=/usr/local/nginx/sbin/nginx -s reload\nExecStop=/bin/kill -s QUIT \\$MAINPID\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/nginx.service && \
     echo '* soft nofile 65536' >> /etc/security/limits.conf && \
     echo '* hard nofile 65536' >> /etc/security/limits.conf
-
-COPY docker/fake-systemctl /usr/local/bin/systemctl
-RUN chmod +x /usr/local/bin/systemctl
 
 COPY docker/docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh

@@ -698,6 +698,12 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		// service group the unit's User=xray cannot traverse to it and the next
 		// restart fails. Align the directory with the same account.
 		ensureServiceReadableDir(filepath.Dir(configPath), gid)
+		// Creating the first journal/snapshot directory uses MkdirAll(..., 0700),
+		// which also creates /etc/idleleo and /etc/idleleo/conf with 0700 on a
+		// fresh host. Add traversal only (no listing), matching the Bash
+		// xray_config_directory_permissions loop.
+		ensureDirectoryTraverse(filepath.Dir(filepath.Dir(configPath)))
+		ensureDirectoryTraverse(filepath.Dir(filepath.Dir(filepath.Dir(configPath))))
 		// Xray (User=xray) writes access.log/error.log itself, so the directory
 		// and any leftover log files must belong to the service account.
 		if err := os.Chown(logDir, uid, gid); err == nil {
@@ -1508,6 +1514,14 @@ func groupID(name string) int {
 // ensureServiceReadableDir gives the service account's group traverse+read on
 // a directory that holds files the unit must open, without widening it to
 // other users. Ownership stays root-owned; only the group changes.
+func ensureDirectoryTraverse(dir string) {
+	fi, err := os.Stat(dir)
+	if err != nil || !fi.IsDir() {
+		return
+	}
+	_ = os.Chmod(dir, fi.Mode().Perm()|0o111)
+}
+
 func ensureServiceReadableDir(dir string, gid int) {
 	if gid < 0 {
 		return

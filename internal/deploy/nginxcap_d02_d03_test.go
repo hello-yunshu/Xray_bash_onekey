@@ -257,7 +257,7 @@ func TestD02LegacySitePassesRealNginxT(t *testing.T) {
 	cert, key := writeSelfSignedCert(t, tmp)
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
-		Port: 10080, WSPort: 10080, CertFile: cert, KeyFile: key,
+		Port: 10080, PublicPort: 8443, RedirectPort: 8080, WSPort: 10080, CertFile: cert, KeyFile: key,
 		FrontNginx: xraycfg.NginxCapabilities{Probed: true},
 	})
 	if err != nil {

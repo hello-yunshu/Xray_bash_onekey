@@ -131,6 +131,7 @@ jobs:
           IDLELEO_PREVIEW_EVIDENCE: ${{ runner.temp }}/release-evidence
         run: |
           set -euo pipefail
+          sudo chmod a+x /etc/idleleo /etc/idleleo/share 2>/dev/null || true
           if [ -d "$IDLELEO_PREVIEW_EVIDENCE" ]; then
             sudo chmod -R a+rX "$IDLELEO_PREVIEW_EVIDENCE"
           fi

@@ -106,8 +106,11 @@ def main(f):
     if DROPIN.exists():
         DROPIN.unlink()
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
+    for d in (ASSET_DIR.parent.parent, ASSET_DIR.parent, ASSET_DIR):
+        os.chmod(d, 0o755)
     for name in ("geoip.dat", "geosite.dat"):
         shutil.copyfile(geo / name, ASSET_DIR / name)
+        os.chmod(ASSET_DIR / name, 0o644)
 
     install = write_go(
         "xray", "install", "--binary", str(xray), "--mode", "none",
