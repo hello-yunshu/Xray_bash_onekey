@@ -149,7 +149,11 @@ func Run(ctx context.Context, args []string, opts Options) int {
 			return 0
 		}
 	}
-	return dispatch(ctx, opts, cfg, cmd, rest)
+	rc := dispatch(ctx, opts, cfg, cmd, rest)
+	if isMutatingInvocation(cmd, rest) {
+		logInvocation(cfg.root, cmd, rest, rc, opts.Err)
+	}
+	return rc
 }
 
 // printCommandHelp provides task-specific usage and the exact flag vocabulary
@@ -635,18 +639,18 @@ func fail(opts Options, cfg config, err error) int {
 	case errors.As(err, new(*runtime.ValidationError)):
 		var ve *runtime.ValidationError
 		_ = errors.As(err, &ve)
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "validation", ve.ExitCode, ve.Output))
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "validation", ve.ExitCode, host.StripTerminalEscapes(host.RedactDiagnostic(ve.Output))))
 		return 8
 	case errors.As(err, new(*runtime.ServiceError)):
 		var se *runtime.ServiceError
 		_ = errors.As(err, &se)
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "service_failed", se.ExitCode, se.Output))
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "service_failed", se.ExitCode, host.StripTerminalEscapes(host.RedactDiagnostic(se.Output))))
 		return 9
 	case errors.Is(err, host.ErrLocked):
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))
 		return 7
 	default:
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "operation_failed", err.Error()))
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "operation_failed", host.StripTerminalEscapes(host.RedactDiagnostic(err.Error()))))
 		return 1
 	}
 }

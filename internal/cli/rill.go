@@ -386,7 +386,7 @@ func rillInstallCommand(ctx context.Context, opts Options, cfg config, args []st
 		return rillPrintError(opts, "%s\n", err.Error())
 	}
 	_ = os.Chmod(tmpDir, 0o700)
-	defer os.RemoveAll(tmpDir)
+	defer host.SecureRemove(tmpDir)
 
 	var (
 		bundleSHA string
