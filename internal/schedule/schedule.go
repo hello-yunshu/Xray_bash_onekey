@@ -1188,6 +1188,12 @@ func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResu
 		restore()
 		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
 	}
+	if err := geodata.WriteAssetManifest(root, version); err != nil {
+		restore()
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
+	_, _ = geodata.RemoveLegacyCronLines(root)
+	_ = geodata.ResetFailureMarker(root)
 	detail := fmt.Sprintf("%sgeoip.dat=%d bytes geosite.dat=%d bytes version=%s", detailPrefix, len(payloads["geoip.dat"]), len(payloads["geosite.dat"]), version)
 	if validationDetail != "" {
 		detail += "; " + validationDetail

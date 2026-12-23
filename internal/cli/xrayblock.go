@@ -44,6 +44,8 @@ func xrayBlock(ctx context.Context, opts Options, cfg config, args []string) int
 		return blockCountry(opts, cfg, args[1:])
 	case "custom":
 		return blockCustom(opts, cfg, args[1:])
+	case "geo":
+		return xrayBlockGeo(opts, cfg, args[1:])
 	}
 	return usage(opts, cfg.lang, "help")
 }
