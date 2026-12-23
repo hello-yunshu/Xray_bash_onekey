@@ -97,41 +97,26 @@ RUN . /etc/idleleo_build_versions && \
     mv ./nginx /usr/local/nginx && \
     cd / && rm -rf "$temp_dir" /tmp/idleleo-preflight-manifest.sh /tmp/idleleo-signature.go
 
-COPY docker/fake-systemctl /usr/local/bin/systemctl
-RUN chmod +x /usr/local/bin/systemctl
-
-# Go 容器入口：/usr/bin/idleleo 仍是 Bash 菜单，这两个路径互不覆盖。
+# Go 容器入口：镜像不再打包 Bash 管理器、shell 脚本或 fake-systemctl。
 COPY --from=gobuild /out/idleleo /opt/idleleo/bin/idleleo
 COPY --from=gobuild /out/idleleo-recover /opt/idleleo/recovery/idleleo-recover
 RUN chmod 0755 /opt/idleleo/bin/idleleo /opt/idleleo/recovery/idleleo-recover
 
-# BuildKit 的 RUN 环境没有运行时容器自带的 /.dockerenv；提前创建标记并提供
-# fake-systemctl，让 Xray 官方安装器按其 Docker 分支安装服务文件。
+# BuildKit 的 RUN 环境没有运行时容器自带的 /.dockerenv；提前创建标记并在
+# 构建期临时提供系统工具占位，让 Xray 官方安装器按其 Docker 分支安装服务
+# 文件；安装完成后立即删除占位，最终镜像不包含 fake-systemctl。
 RUN touch /.dockerenv && \
     . /etc/idleleo_build_versions && \
+    printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/systemctl && chmod +x /usr/local/bin/systemctl && \
     curl -fL -o /tmp/xray-install-release.sh "https://raw.githubusercontent.com/XTLS/Xray-install/${XRAY_INSTALLER_REF}/install-release.sh" && \
     echo "${XRAY_INSTALLER_SHA256}  /tmp/xray-install-release.sh" | sha256sum -c - && \
     bash -n /tmp/xray-install-release.sh && \
     bash /tmp/xray-install-release.sh install -f --version v${XRAY_VERSION} && \
-    rm -f /tmp/xray-install-release.sh /usr/local/etc/xray/config.json
+    rm -f /tmp/xray-install-release.sh /usr/local/bin/systemctl /usr/local/etc/xray/config.json
 
 WORKDIR /etc/idleleo
 
-COPY install.sh /etc/idleleo/install.sh
-COPY scripts/auto_update.sh /etc/idleleo/scripts/auto_update.sh
-COPY scripts/fail2ban_manager.sh /etc/idleleo/scripts/fail2ban_manager.sh
-COPY scripts/file_manager.sh /etc/idleleo/scripts/file_manager.sh
-COPY scripts/traffic_blocker.sh /etc/idleleo/scripts/traffic_blocker.sh
-COPY scripts/ssl_update.sh /etc/idleleo/scripts/ssl_update.sh
-COPY scripts/geo_update.sh /etc/idleleo/scripts/geo_update.sh
-COPY i18n/languages/ /etc/idleleo/languages/
-
-RUN ln -sf /etc/idleleo/install.sh /usr/bin/idleleo && \
-    ln -sf /etc/idleleo/conf/xray/config.json /usr/local/etc/xray/config.json && \
-    chmod +x /etc/idleleo/install.sh /etc/idleleo/scripts/auto_update.sh \
-    /etc/idleleo/scripts/fail2ban_manager.sh \
-    /etc/idleleo/scripts/file_manager.sh /etc/idleleo/scripts/traffic_blocker.sh \
-    /etc/idleleo/scripts/ssl_update.sh /etc/idleleo/scripts/geo_update.sh && \
+RUN ln -sf /etc/idleleo/conf/xray/config.json /usr/local/etc/xray/config.json && \
     mkdir -p /etc/idleleo/conf/xray /etc/idleleo/conf/nginx \
     /etc/idleleo/cert /etc/idleleo/info /etc/idleleo/logs \
     /etc/idleleo/tmp /etc/idleleo/share/xray /etc/idleleo/scripts \

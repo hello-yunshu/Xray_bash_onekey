@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs on a GitHub ubuntu-24.04 runner (Docker available).
 # Verifies R01 image build/layout, R02 entrypoint + systemd-free Go container
-# lifecycle (up/down/status, idempotency, watchdog restart, stop cleanup), and
+# lifecycle (up/down/status, idempotency, Go supervisor restart, stop cleanup), and
 # R03 docker-compose definition + real `docker compose up`.
 set -euo pipefail
 
@@ -61,15 +61,15 @@ grep -Eq "^XRAY_VERSION=[0-9]" /etc/idleleo_build_versions
 grep -Eq "^NGINX_BUILD_VERSION=[0-9]" /etc/idleleo_build_versions
 grep -Eq "^XRAY_INSTALLER_REF=[0-9a-f]{40}$" /etc/idleleo_build_versions
 grep -Eq "^XRAY_INSTALLER_SHA256=[0-9a-f]{64}$" /etc/idleleo_build_versions
-test -x /etc/idleleo/install.sh
-test -L /usr/bin/idleleo
-test "$(readlink /usr/bin/idleleo)" = /etc/idleleo/install.sh
+test ! -e /etc/idleleo/install.sh
+test ! -e /etc/idleleo/scripts
+test ! -e /usr/bin/idleleo
+test ! -e /usr/local/bin/systemctl
 test "$(readlink /usr/local/etc/xray/config.json)" = /etc/idleleo/conf/xray/config.json
 test -L /usr/local/share/xray
 test "$(readlink /usr/local/share/xray)" = /etc/idleleo/share/xray
 test -f /usr/local/share/xray/geoip.dat
 test -f /usr/local/share/xray/geosite.dat
-test -x /usr/local/bin/systemctl
 test -x /docker-entrypoint.sh
 for d in conf cert info logs tmp v1 acme alerts schedule backup; do
     test -d "/etc/idleleo/$d" || { echo "missing /etc/idleleo/$d"; exit 1; }
@@ -197,23 +197,23 @@ PY
 echo "PASS R02 container down stops xray and is idempotent"
 
 # ---------------------------------------------------------------------------
-# R02 entrypoint: start mode boots managed services, watchdog restarts a
-# killed service, SIGTERM stops cleanly; arbitrary command is exec'd.
+# R02 entrypoint: Go supervisor boots managed services, restarts a killed
+# service, SIGTERM stops cleanly; arbitrary command is exec'd.
 # ---------------------------------------------------------------------------
-log "R02 entrypoint start mode + watchdog + graceful stop"
+log "R02 entrypoint start mode + Go supervisor restart + graceful stop"
 docker rm -f audit-docker >/dev/null
 docker run -d --name audit-docker-entry --cap-add NET_ADMIN -p 18444:18444 "${VOLARGS[@]}" \
     "$image" start >/dev/null
 WAITED=0
 for i in $(seq 1 30); do
     docker logs audit-docker-entry > /tmp/audit-docker/entry-start.log 2>&1 || true
-    if grep -q 'Services started. Daemon mode.' /tmp/audit-docker/entry-start.log; then WAITED=1; break; fi
+    if grep -q 'container supervisor: services started' /tmp/audit-docker/entry-start.log; then WAITED=1; break; fi
     sleep 1
 done
 cat /tmp/audit-docker/entry-start.log || true
 [ "$WAITED" = "1" ]
 cat /tmp/audit-docker/entry-start.log
-grep -q 'Starting managed services (Go container mode)' /tmp/audit-docker/entry-start.log
+grep -q 'container supervisor: services started' /tmp/audit-docker/entry-start.log
 assert "entrypoint started xray from persisted config" bash -c '
 for i in $(seq 1 15); do
   if docker exec audit-docker-entry /opt/idleleo/bin/idleleo --root / --lang en --json container status | grep -q "\"alive\": true"; then exit 0; fi
@@ -222,12 +222,12 @@ done
 exit 1'
 echo "PASS R02 entrypoint start mode auto-started xray via Go container mode"
 
-log "R02 watchdog restart after killing xray"
+log "R02 supervisor restart after killing xray"
 docker exec audit-docker-entry pkill -9 -f '/usr/local/bin/xray run' || true
 RESTARTED=0
 for i in $(seq 1 50); do
     docker logs audit-docker-entry > /tmp/audit-docker/entry-watchdog.log 2>&1 || true
-    if grep -q '\[watchdog\] Xray not running, restarting' /tmp/audit-docker/entry-watchdog.log; then RESTARTED=1; break; fi
+    if grep -q 'container supervisor: restarting drifted services' /tmp/audit-docker/entry-watchdog.log; then RESTARTED=1; break; fi
     sleep 1
 done
 [ "$RESTARTED" = "1" ]
@@ -238,12 +238,12 @@ for i in $(seq 1 15); do
     sleep 0.5
 done
 [ "$ALIVE" = "1" ]
-echo "PASS R02 watchdog noticed dead xray and restarted it"
+echo "PASS R02 supervisor noticed dead xray and restarted it"
 
 docker stop -t 45 audit-docker-entry >/dev/null
 docker logs audit-docker-entry > /tmp/audit-docker/entry-stop.log 2>&1 || true
-grep -q 'Stopping services' /tmp/audit-docker/entry-stop.log
-grep -q 'Services stopped' /tmp/audit-docker/entry-stop.log
+grep -q 'container supervisor: stopping services' /tmp/audit-docker/entry-stop.log
+grep -q 'container supervisor: services stopped' /tmp/audit-docker/entry-stop.log
 echo "PASS R02 SIGTERM stopped managed services cleanly"
 
 log "R02 entrypoint arbitrary command passthrough"
@@ -252,18 +252,19 @@ echo "$CMD_OUT"
 grep -Eq 'idleleo|version' <<<"$CMD_OUT"
 echo "PASS R02 entrypoint exec passthrough"
 
-log "R02 default idleleo mode with no config enters install script and daemon mode"
+log "R02 default idleleo mode with no config stays Go-supervised without legacy installer"
 docker run -d --name audit-docker-default -i "$image" >/dev/null
 WAITED=0
 for i in $(seq 1 20); do
     docker logs audit-docker-default > /tmp/audit-docker/entry-default.log 2>&1 || true
-    if grep -q 'No config found. Launching install script.' /tmp/audit-docker/entry-default.log; then WAITED=1; break; fi
+    if grep -q 'container supervisor: services started' /tmp/audit-docker/entry-default.log; then WAITED=1; break; fi
     sleep 1
 done
 cat /tmp/audit-docker/entry-default.log
 [ "$WAITED" = "1" ]
+docker exec audit-docker-default /opt/idleleo/bin/idleleo --root / --lang en --json container status | grep -q '"container": true'
 docker rm -f audit-docker-default >/dev/null
-echo "PASS R02 default idleleo entrypoint entered installer on empty conf"
+echo "PASS R02 default idleleo entrypoint runs Go supervisor on empty conf"
 
 # ---------------------------------------------------------------------------
 # R03: docker-compose definition and real compose up

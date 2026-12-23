@@ -250,9 +250,10 @@ var commandFlags = map[string]flagSpec{
 	"update xray":  specOf([]string{"manifest"}, "json", "container", "no-restart"),
 	"update nginx": specOf([]string{"manifest", "tested-version", "tested-manifest-url"}, "json", "container", "no-restart"),
 
-	"container status": specOf(nil),
-	"container up":     specOf(nil, "container", "dry-run"),
-	"container down":   specOf(nil, "container"),
+	"container status":    specOf(nil),
+	"container supervise": specOf(nil),
+	"container up":        specOf(nil, "container", "dry-run"),
+	"container down":      specOf(nil, "container"),
 
 	"net dns":             specOf([]string{"domain", "resolver", "policy", "server-ipv4", "server-ipv6"}),
 	"net firewall status": specOf(nil),

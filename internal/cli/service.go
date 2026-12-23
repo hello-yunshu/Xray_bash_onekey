@@ -114,10 +114,17 @@ func stopAllServices(ctx context.Context, opts Options, cfg config, args []strin
 		fmt.Fprint(opts.Err, err.Error()+"\n")
 		return 2
 	}
+	return stopAllWith(ctx, opts, cfg, service.Units, service.Apply)
+}
+
+// stopAllWith is the pure orchestration half of stopAllServices so the
+// all-units aggregation and per-unit failure accounting can be tested without
+// touching the real host.
+func stopAllWith(ctx context.Context, opts Options, cfg config, units []string, apply func(context.Context, string, service.Action, string) (service.ActionReport, error)) int {
 	results := []service.ActionReport{}
 	failed := 0
-	for _, unit := range service.Units {
-		rep, err := service.Apply(ctx, cfg.root, service.ActionStop, unit)
+	for _, unit := range units {
+		rep, err := apply(ctx, cfg.root, service.ActionStop, unit)
 		if err != nil {
 			failed++
 			results = append(results, service.ActionReport{Unit: unit, Action: "stop", ExitCode: 1, Output: err.Error()})

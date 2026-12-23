@@ -94,6 +94,7 @@ func TestResolveDownloadsVerifiesAndCaches(t *testing.T) {
 	cache := t.TempDir()
 
 	art, err := Resolve(context.Background(), Options{
+		Root:         t.TempDir(),
 		VersionsURLs: []string{ts.URL + "/versions.json"},
 		ReleaseBase:  ts.URL + "/dl",
 		Arch:         "amd64",
@@ -122,6 +123,7 @@ func TestResolveDownloadsVerifiesAndCaches(t *testing.T) {
 	// A second resolve must reuse the verified cache without new downloads.
 	before := srv.hits["archive"]
 	again, err := Resolve(context.Background(), Options{
+		Root:         t.TempDir(),
 		VersionsURLs: []string{ts.URL + "/versions.json"},
 		ReleaseBase:  ts.URL + "/dl",
 		Arch:         "amd64",
@@ -158,6 +160,7 @@ func TestResolveRejectsDigestMismatch(t *testing.T) {
 	defer ts.Close()
 
 	_, err := Resolve(context.Background(), Options{
+		Root:         t.TempDir(),
 		VersionsURLs: []string{ts.URL + "/versions.json"},
 		ReleaseBase:  ts.URL + "/dl",
 		Arch:         "amd64",
@@ -175,6 +178,7 @@ func TestResolveRejectsWrongArchitecture(t *testing.T) {
 	defer ts.Close()
 
 	_, err := Resolve(context.Background(), Options{
+		Root:         t.TempDir(),
 		VersionsURLs: []string{ts.URL + "/versions.json"},
 		ReleaseBase:  ts.URL + "/dl",
 		Arch:         "amd64",
@@ -214,6 +218,7 @@ func TestResolveReportsUnusableVersionFeed(t *testing.T) {
 	defer ts.Close()
 
 	_, err := Resolve(context.Background(), Options{
+		Root:         t.TempDir(),
 		VersionsURLs: []string{ts.URL},
 		CacheDir:     t.TempDir(),
 		Arch:         "amd64",

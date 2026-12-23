@@ -10196,6 +10196,48 @@
       "literal": "email %q is already used by inbound %d client %d",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container up failed: %v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Supervisor startup failure diagnostic mirrors the wrapped Go error."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container down failed: %v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Supervisor shutdown failure diagnostic mirrors the wrapped Go error."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container converge failed: %v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Supervisor restart convergence diagnostic mirrors the wrapped Go error."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: services started",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: stopping services",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: services stopped",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: restarting drifted services",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
     }
   ],
   "dynamicKeyAllowlist": [
