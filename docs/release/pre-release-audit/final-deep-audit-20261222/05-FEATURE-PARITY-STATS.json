@@ -3,8 +3,11 @@
   "go_only_rows": 15,
   "by_result": {
     "FULL_BETTER": 15,
-    "FULL_EQUIVALENT": 325,
-    "INTENTIONAL_DIFFERENCE": 66
+    "FULL_EQUIVALENT": 205,
+    "INTENTIONAL_DIFFERENCE": 66,
+    "MISSING": 1,
+    "PARTIAL": 118,
+    "UNVERIFIED": 1
   },
   "by_severity": {
     "N/A": 220,
@@ -12,20 +15,20 @@
     "P3": 134
   },
   "open_results": {
-    "PARTIAL": 0,
-    "MISSING": 0,
-    "UNVERIFIED": 0
+    "MISSING": 1,
+    "PARTIAL": 118,
+    "UNVERIFIED": 1
   },
   "open_by_severity": {
     "P0": 0,
     "P1": 0,
-    "P2": 0,
-    "P3": 0
+    "P2": 52,
+    "P3": 68
   },
-  "open_total": 0,
-  "missing": 0,
-  "partial": 0,
-  "unverified": 0,
+  "open_total": 120,
+  "missing": 1,
+  "partial": 118,
+  "unverified": 1,
   "a_coverage": {
     "total": 434,
     "mapped_primary": 434,
