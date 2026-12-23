@@ -2,7 +2,7 @@
 
 ## OWN-01 [候选 P1] 自动分享 Host 使用链路本地/私网源地址，未做公网出口探测
 
-- 证据（2026-12-23 vm 实测）：`curl -4 -fsSL https://ip.me` = `39.97.249.145`；`ip -4 route get 1.1.1.1` = `src 169.254.118.127`。
+- 证据（2026-12-23 vm 实测）：`curl -4 -fsSL https://ip.me` = `203.0.113.10`；`ip -4 route get 1.1.1.1` = `src 169.254.118.127`。
 - 源码：`internal/nginx/localip.go:16-43` 返回路由源地址（只排除 loopback/unspecified，不排除 link-local/private）；`internal/deploy/deploy.go:372-387` 只调用 `nginx.LocalAddress`；`publicShareHost` (`deploy.go:1941-1966`) Reality/None 直接返回 `spec.LocalIP`。
 - 基准：Bash `get_public_ip` (`install.sh:2173-2181`) 用 `curl -4 ip.me || ip.im` 获取公网出口 IP；`install_config_reality` (`install.sh:10011`) 写 `host: local_ip`（公网 IP）。
 - 影响：默认 Reality 安装在 NAT/云主机上把私网或 `169.254.x.x` 写进安装元数据与分享链接，客户端无法连接；与 Bash 默认行为相比是用户可感知退化。

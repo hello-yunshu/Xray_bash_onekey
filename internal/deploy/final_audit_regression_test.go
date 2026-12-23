@@ -18,7 +18,7 @@ func TestInstallMetadataSnapshotUsesPublicEgressIP(t *testing.T) {
 	localAddress = func(context.Context) (string, error) { return "169.254.118.127", nil }
 	t.Cleanup(func() { localAddress = oldLocal })
 	oldPublic := publicAddress
-	publicAddress = func(context.Context) (string, error) { return "39.97.249.145", nil }
+	publicAddress = func(context.Context) (string, error) { return "203.0.113.10", nil }
 	t.Cleanup(func() { publicAddress = oldPublic })
 
 	if _, err := Install(context.Background(), InstallSpec{
@@ -35,8 +35,8 @@ func TestInstallMetadataSnapshotUsesPublicEgressIP(t *testing.T) {
 	if meta.Install == nil {
 		t.Fatal("missing install snapshot")
 	}
-	if meta.Install.Host != "39.97.249.145" {
-		t.Fatalf("Reality share host = %q, want public egress IP 39.97.249.145 (not link-local %q)", meta.Install.Host, "169.254.118.127")
+	if meta.Install.Host != "203.0.113.10" {
+		t.Fatalf("Reality share host = %q, want public egress IP 203.0.113.10 (not link-local %q)", meta.Install.Host, "169.254.118.127")
 	}
 }
 
@@ -45,13 +45,13 @@ func TestPublicShareHostPrefersResolvedShareHostForNoneAndReality(t *testing.T) 
 		name string
 		spec InstallSpec
 	}{
-		{name: "reality", spec: InstallSpec{Mode: xraycfg.ModeReality, LocalIP: "169.254.118.127", ShareHost: "39.97.249.145"}},
-		{name: "reality-nginx", spec: InstallSpec{Mode: xraycfg.ModeRealityNginx, LocalIP: "10.0.0.5", ShareHost: "39.97.249.145"}},
-		{name: "none-wildcard", spec: InstallSpec{Mode: xraycfg.ModeNone, Listen: "0.0.0.0", LocalIP: "10.0.0.5", ShareHost: "39.97.249.145"}},
+		{name: "reality", spec: InstallSpec{Mode: xraycfg.ModeReality, LocalIP: "169.254.118.127", ShareHost: "203.0.113.10"}},
+		{name: "reality-nginx", spec: InstallSpec{Mode: xraycfg.ModeRealityNginx, LocalIP: "10.0.0.5", ShareHost: "203.0.113.10"}},
+		{name: "none-wildcard", spec: InstallSpec{Mode: xraycfg.ModeNone, Listen: "0.0.0.0", LocalIP: "10.0.0.5", ShareHost: "203.0.113.10"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := publicShareHost(tc.spec, []string{"www.example.org"}, "www.example.org:443"); got != "39.97.249.145" {
-				t.Fatalf("publicShareHost() = %q, want 39.97.249.145", got)
+			if got := publicShareHost(tc.spec, []string{"www.example.org"}, "www.example.org:443"); got != "203.0.113.10" {
+				t.Fatalf("publicShareHost() = %q, want 203.0.113.10", got)
 			}
 		})
 	}

@@ -120,7 +120,7 @@ WORKDIR /etc/idleleo
 RUN ln -sf /etc/idleleo/conf/xray/config.json /usr/local/etc/xray/config.json && \
     mkdir -p /etc/idleleo/conf/xray /etc/idleleo/conf/nginx \
     /etc/idleleo/cert /etc/idleleo/info /etc/idleleo/logs \
-    /etc/idleleo/tmp /etc/idleleo/share/xray /etc/idleleo/scripts \
+    /etc/idleleo/tmp /etc/idleleo/share/xray \
     /etc/idleleo/v1 /etc/idleleo/acme /etc/idleleo/alerts \
     /etc/idleleo/schedule /etc/idleleo/backup /var/lib/idleleo \
     /var/log/xray /root/.acme.sh && \

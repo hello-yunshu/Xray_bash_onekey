@@ -11,7 +11,7 @@ vtext = open(os.path.join(AUD, 'work/P2P3-final/VERIFICATION.md'), encoding='utf
 anchors = set(re.findall(r'^### (C-\d{3})\s*$', vtext, re.M))
 targets = []
 # 目标清单来自 Goal 提示词；若不在仓库内，接受由调用方导出的 120 个 anchor 集合。
-goal = '/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray-Go-P2-P3-全量收口-Goal提示词.md'
+goal = os.environ.get('P2P3_GOAL_PROMPT', '')
 if os.path.exists(goal):
     text = open(goal, encoding='utf-8').read()
     sec = text.split('## 五、必须处理的 120 项完整清单')[1].split('## 六、最终门禁')[0]

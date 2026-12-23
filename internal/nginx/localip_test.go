@@ -8,8 +8,8 @@ import (
 )
 
 func TestIsPublicIPv4(t *testing.T) {
-	public := []string{"8.8.8.8", "1.1.1.1", "39.97.249.145"}
-	private := []string{"127.0.0.1", "10.0.0.5", "172.16.4.2", "192.168.1.20", "169.254.118.127", "100.64.0.1", "0.0.0.0", "2001:4860:4860::8888", "not-an-ip", ""}
+	public := []string{"8.8.8.8", "1.1.1.1", "203.0.113.10"}
+	private := []string{"127.0.0.1", "10.0.0.5", "172.16.4.2", "192.168.1.20", "169.254.118.127", "100.64.0.1", "0.0.0.0", "2001:db8::8888", "not-an-ip", ""}
 	for _, s := range public {
 		if !IsPublicIPv4(s) {
 			t.Errorf("IsPublicIPv4(%q) = false, want true", s)

@@ -2,7 +2,7 @@
 
 - 审计日期：2026-12-22 / 2026-12-23 / 2026-12-24（Asia/Shanghai）
 - 仓库：`Xray_bash_onekey`；审计分支：`audit/final-deep-audit-20261223`
-- 主 worktree：`/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey`
+- 主 worktree：审计工作树（`Xray_bash_onekey` 仓库检出，分支见下）
 - 审计起点 `main`：`50a277cbb4a10ba5f1359d65e9439b02073cfa6a`
 - 上一轮退回提交：`e9310bf52`（120 项统一 FULL_EQUIVALENT 与模板证据无效）
 - 恢复矩阵基线：`d18f3daaa` 以常规提交恢复 `c3b24bdb8` 基线（未使用 force-push，未改写历史）
