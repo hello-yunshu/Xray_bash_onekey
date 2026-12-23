@@ -69,10 +69,7 @@ func FrontNginxCapabilities(ctx context.Context, root, explicitBin string) xrayc
 	if bin := managedNginxBinary(root); bin != "" {
 		return detectFrontNginx(ctx, bin)
 	}
-	// External front installs (and container images) validate with the host
-	// nginx on PATH. Probe it instead of assuming the bundled modern build, or
-	// a stock nginx 1.24 rejects the split `http2 on;` directive.
-	return detectFrontNginx(ctx, "")
+	return xraycfg.NginxCapabilities{}
 }
 
 // editFrontNginxCapabilities probes the front that will re-render a site on

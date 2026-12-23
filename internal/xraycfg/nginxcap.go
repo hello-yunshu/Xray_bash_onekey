@@ -158,23 +158,33 @@ func RetargetTLSFrontListen(conf string, port int, cap NginxCapabilities) string
 		return conf
 	}
 	const marker = "server {\n"
-	start := strings.Index(conf, marker)
-	if start < 0 {
-		return conf
-	}
-	bodyStart := start + len(marker)
-	rest := conf[bodyStart:]
-	consumed := 0
-	for _, line := range strings.SplitAfter(rest, "\n") {
-		trimmed := strings.TrimSpace(line)
-		if strings.HasPrefix(trimmed, "listen ") || trimmed == "http2 on;" {
-			consumed += len(line)
-			continue
+	search := 0
+	for {
+		rel := strings.Index(conf[search:], marker)
+		if rel < 0 {
+			return conf
 		}
-		break
+		start := search + rel
+		bodyStart := start + len(marker)
+		rest := conf[bodyStart:]
+		consumed := 0
+		hasSSL := false
+		for _, line := range strings.SplitAfter(rest, "\n") {
+			trimmed := strings.TrimSpace(line)
+			if strings.HasPrefix(trimmed, "listen ") || trimmed == "http2 on;" {
+				if strings.Contains(trimmed, " ssl") || trimmed == "http2 on;" {
+					hasSSL = true
+				}
+				consumed += len(line)
+				continue
+			}
+			break
+		}
+		// A redirect server block (listen 80) may precede the TLS server. Skip
+		// it and retarget the block that actually carries ssl/http2.
+		if consumed > 0 && hasSSL {
+			return conf[:bodyStart] + frontListenDirectives(port, cap) + rest[consumed:]
+		}
+		search = bodyStart
 	}
-	if consumed == 0 {
-		return conf
-	}
-	return conf[:bodyStart] + frontListenDirectives(port, cap) + rest[consumed:]
 }
