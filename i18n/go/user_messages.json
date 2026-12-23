@@ -9796,12 +9796,6 @@
       "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
     },
     {
-      "path": "internal/cli/nginxtls.go",
-      "literal": "mode=%s version=%s file=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
       "path": "internal/cli/ops.go",
       "literal": "system=%s version=%s family=%s major=%d kernel=%s arch=%s supported=%t supportedArch=%t\n",
       "kind": "machine",
