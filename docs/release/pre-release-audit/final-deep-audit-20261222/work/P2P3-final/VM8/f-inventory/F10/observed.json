@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "compatSha256": "f21bfd6c7b060932c1c1f8a70903a2bd163be59d502b4763ddb36005bb2134b9",
+    "secureSha256": "88028cd8e4e88d1cfdf0fc505ee99cc369e990365c6578d628635b578c68435a"
+  },
+  "reality": {
+    "compatBytes": 2029,
+    "compatFileSha256": "f21bfd6c7b060932c1c1f8a70903a2bd163be59d502b4763ddb36005bb2134b9",
+    "nginxTest": 0,
+    "secureFileSha256": "88028cd8e4e88d1cfdf0fc505ee99cc369e990365c6578d628635b578c68435a"
+  },
+  "tls": {
+    "refusalRc": 1,
+    "secureSha256": "aa6dd713cae9144d1d7a9f444d7529c778d65c85e8e4362df0d2ea0d119509c4"
+  }
+}

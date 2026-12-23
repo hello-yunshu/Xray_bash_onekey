@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "activeEngine": "xray",
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+  "ownedResources": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service",
+    "etc/idleleo/cert"
+  ],
+  "updatedAt": "2026-12-23T17:14:46Z",
+  "install": {
+    "engineVersion": "26.10.31",
+    "port": 9443,
+    "host": "203.0.113.10"
+  },
+  "sniGuard": {
+    "enabled": false,
+    "policy": ""
+  }
+}

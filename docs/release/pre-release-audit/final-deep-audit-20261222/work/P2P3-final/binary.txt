@@ -1,8 +1,11 @@
-product_commit 2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea
-sha256 b1c50a9e4080e3720f9335788e40001942c2fb7fa5494b1773109f8aac860888
-binary /tmp/gates-r8-idleleo
+product_commit 4be66828eced67b47cfac8ca1037d09e042b9f95
+sha256 2cb4efa8e41f4b4c3613541e0f137a246fcc534b4a86c92913372432541ac1ad
+binary /tmp/gates-r9-idleleo
 go_version go1.27.4 linux/arm64
-build: CGO_ENABLED=0 go build -mod=vendor -trimpath -o /tmp/gates-r8-idleleo ./cmd/idleleo
-provenance: vcs.revision=2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea; vcs.modified=false
-adapter_sha256 1ca61188a1926a08fa45e8f5efc64acd423035cdb8b6b28463332996c433bf08
+build: CGO_ENABLED=0 go build -mod=vendor -trimpath -o /tmp/gates-r9-idleleo ./cmd/idleleo
+provenance: vcs.revision=4be66828eced67b47cfac8ca1037d09e042b9f95; vcs.modified=false
+adapter_sha256 78a0751305770ef91b95e8c7499bd4940b6075e0fdac28d11f9348dd04f2e91b
 bash_oracle 380175139a0cae4bcad6f4ce4e0bd3b9006a87fc (v3.3.7; install.sh sha256 9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22)
+evidence: work/P2P3-final/VM8 (L0 + F01-F28, current); work/P2P3-final/VM7 (previous candidate historical only)
+docs_commit: docs-only commit after product_commit on audit/final-deep-audit-20261223 (resolved by final HEAD; see delivery report)
+matrix: 406 rows; FE 322 / FB 16 / ID 66 / PARTIAL 2; open_total 2 (P3 2: C-256, C-315 pending user approval)

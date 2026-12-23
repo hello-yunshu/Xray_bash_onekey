@@ -1,0 +1,2 @@
+2026-12-23T17:14:27Z job=stats-collect result=ok detail=server=127.0.0.1:56973 bytes=452
+2026-12-23T17:14:34Z job=stats-collect result=failed detail=statsquery exit 1: failed to dial 127.0.0.1:56973

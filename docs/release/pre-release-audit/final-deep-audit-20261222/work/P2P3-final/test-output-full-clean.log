@@ -2,7 +2,7 @@
 === RUN   TestParseAccountKeyAcmeShPEMEncodings/EC_SEC1
 === RUN   TestParseAccountKeyAcmeShPEMEncodings/RSA_PKCS1
 === RUN   TestParseAccountKeyAcmeShPEMEncodings/PKCS8
---- PASS: TestParseAccountKeyAcmeShPEMEncodings (0.08s)
+--- PASS: TestParseAccountKeyAcmeShPEMEncodings (0.03s)
     --- PASS: TestParseAccountKeyAcmeShPEMEncodings/EC_SEC1 (0.00s)
     --- PASS: TestParseAccountKeyAcmeShPEMEncodings/RSA_PKCS1 (0.00s)
     --- PASS: TestParseAccountKeyAcmeShPEMEncodings/PKCS8 (0.00s)
@@ -73,7 +73,7 @@
     --- PASS: TestValidateConfigDNS01AndEAB/eab_accepts_valid_pair (0.00s)
     --- PASS: TestValidateConfigDNS01AndEAB/unknown_challenge_rejected (0.00s)
 === RUN   TestExecDNSProviderRunsHookWithChallengeRecord
---- PASS: TestExecDNSProviderRunsHookWithChallengeRecord (0.01s)
+--- PASS: TestExecDNSProviderRunsHookWithChallengeRecord (0.00s)
 === RUN   TestRFC2136ProviderPresentCleanupAndTSIG
 --- PASS: TestRFC2136ProviderPresentCleanupAndTSIG (0.01s)
 === RUN   TestNewDNSProviderRejectsMissingExecutable
@@ -81,9 +81,9 @@
 === RUN   TestEABRegistrationSucceedsAndMissingEABReportsHint
 --- PASS: TestEABRegistrationSucceedsAndMissingEABReportsHint (0.01s)
 === RUN   TestEABLoginUsesPersistedAccountWithoutRebinding
---- PASS: TestEABLoginUsesPersistedAccountWithoutRebinding (0.00s)
+--- PASS: TestEABLoginUsesPersistedAccountWithoutRebinding (0.01s)
 === RUN   TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure
---- PASS: TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure (1.50s)
+--- PASS: TestExecDNSProviderTimeoutAndCleanupAfterPresentFailure (1.51s)
 === RUN   TestNewDNSProviderNormalizesTSIGAlgorithm
 --- PASS: TestNewDNSProviderNormalizesTSIGAlgorithm (0.00s)
 === RUN   TestNewDNSProviderRejectsUnsafeHookPaths
@@ -107,43 +107,43 @@
 === RUN   TestIssueRefusesUnmarkedExistingAndUserManaged
 --- PASS: TestIssueRefusesUnmarkedExistingAndUserManaged (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	1.631s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	1.595s
 === RUN   TestStatusLoadsAlertsWithoutMetadata
 --- PASS: TestStatusLoadsAlertsWithoutMetadata (0.00s)
 === RUN   TestStatusPermissionIsNotReportedAsPlainNotInstalled
 --- PASS: TestStatusPermissionIsNotReportedAsPlainNotInstalled (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.007s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.003s
 === RUN   TestCreateRecordsSourceAndRestoreLimits
 --- PASS: TestCreateRecordsSourceAndRestoreLimits (0.00s)
 === RUN   TestRestoreDryRunReportsChangesWithoutWriting
---- PASS: TestRestoreDryRunReportsChangesWithoutWriting (0.00s)
+--- PASS: TestRestoreDryRunReportsChangesWithoutWriting (0.01s)
 === RUN   TestVerifyRejectsDuplicateEntries
 --- PASS: TestVerifyRejectsDuplicateEntries (0.00s)
 === RUN   TestCreateAndVerify
---- PASS: TestCreateAndVerify (0.00s)
+--- PASS: TestCreateAndVerify (0.01s)
 === RUN   TestVerifyRejectsTampering
 --- PASS: TestVerifyRejectsTampering (0.00s)
 === RUN   TestVerifyRejectsTrailingGarbage
---- PASS: TestVerifyRejectsTrailingGarbage (0.01s)
+--- PASS: TestVerifyRejectsTrailingGarbage (0.00s)
 === RUN   TestRestorePreBackupNamesAreUniqueWithinASecond
 --- PASS: TestRestorePreBackupNamesAreUniqueWithinASecond (0.01s)
 === RUN   TestVerifyRejectsPathEscape
 --- PASS: TestVerifyRejectsPathEscape (0.00s)
 === RUN   TestRestoreRoundTripKeepsPreRestoreBackup
---- PASS: TestRestoreRoundTripKeepsPreRestoreBackup (0.01s)
+--- PASS: TestRestoreRoundTripKeepsPreRestoreBackup (0.02s)
 === RUN   TestRestoreAbortsWhenStagedConfigIsRejected
---- PASS: TestRestoreAbortsWhenStagedConfigIsRejected (0.00s)
+--- PASS: TestRestoreAbortsWhenStagedConfigIsRejected (0.01s)
 === RUN   TestRestoreFileModeNeverWidensSensitiveFiles
 --- PASS: TestRestoreFileModeNeverWidensSensitiveFiles (0.00s)
 === RUN   TestRestoreRejectsCrossArchitectureUnlessExplicit
---- PASS: TestRestoreRejectsCrossArchitectureUnlessExplicit (0.00s)
+--- PASS: TestRestoreRejectsCrossArchitectureUnlessExplicit (0.01s)
 === RUN   TestVerifyRejectsUndeclaredEntry
 --- PASS: TestVerifyRejectsUndeclaredEntry (0.00s)
 === RUN   TestVerifyRejectsModeMismatch
 --- PASS: TestVerifyRejectsModeMismatch (0.00s)
 === RUN   TestVerifyRejectsDuplicateManifest
---- PASS: TestVerifyRejectsDuplicateManifest (0.00s)
+--- PASS: TestVerifyRejectsDuplicateManifest (0.01s)
 === RUN   TestVerifyRejectsConcatenatedGzipMember
 --- PASS: TestVerifyRejectsConcatenatedGzipMember (0.01s)
 === RUN   TestVerifyRejectsOversizedManifest
@@ -151,7 +151,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.007s
 === RUN   TestVerifyRejectsNonCanonicalPath
 --- PASS: TestVerifyRejectsNonCanonicalPath (0.00s)
 === RUN   TestCreateRefusesArchiveInsideManagedTree
---- PASS: TestCreateRefusesArchiveInsideManagedTree (0.00s)
+--- PASS: TestCreateRefusesArchiveInsideManagedTree (0.01s)
 === RUN   TestCreateLeavesNoPartialArchiveWhenCancelled
 --- PASS: TestCreateLeavesNoPartialArchiveWhenCancelled (0.00s)
 === RUN   TestCreateRefusesSymlinkedManagedDir
@@ -163,13 +163,13 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.007s
 === RUN   TestRestoreRefusesSymlinkComponent
 --- PASS: TestRestoreRefusesSymlinkComponent (0.00s)
 === RUN   TestRestoreRollsBackWhenServiceApplyFails
---- PASS: TestRestoreRollsBackWhenServiceApplyFails (0.02s)
+--- PASS: TestRestoreRollsBackWhenServiceApplyFails (0.01s)
 === RUN   TestRestoreRefusesWhileJournalIsInterrupted
 --- PASS: TestRestoreRefusesWhileJournalIsInterrupted (0.00s)
 === RUN   TestRecoverPreparedDoesNotTouchFiles
 --- PASS: TestRecoverPreparedDoesNotTouchFiles (0.00s)
 === RUN   TestRestoreHardKillConvergesWithExplicitRecover
---- PASS: TestRestoreHardKillConvergesWithExplicitRecover (0.01s)
+--- PASS: TestRestoreHardKillConvergesWithExplicitRecover (0.00s)
 === RUN   TestRestoreKillHelper
 --- PASS: TestRestoreKillHelper (0.00s)
 === RUN   TestRestoreHardKillAtEveryDurablePointConverges
@@ -181,19 +181,19 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.007s
 === RUN   TestRestoreHardKillAtEveryDurablePointConverges/after-service
 --- PASS: TestRestoreHardKillAtEveryDurablePointConverges (0.04s)
     --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/prepared (0.00s)
-    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/first-file (0.00s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/first-file (0.01s)
     --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/half (0.01s)
     --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/before-commit (0.01s)
-    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/before-service (0.00s)
-    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/after-service (0.01s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/before-service (0.01s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/after-service (0.00s)
 === RUN   TestRestoreRollsBackOnFilesystemErrors
 === RUN   TestRestoreRollsBackOnFilesystemErrors/enospc
 === RUN   TestRestoreRollsBackOnFilesystemErrors/read-only
 === RUN   TestRestoreRollsBackOnFilesystemErrors/permission
---- PASS: TestRestoreRollsBackOnFilesystemErrors (0.03s)
+--- PASS: TestRestoreRollsBackOnFilesystemErrors (0.02s)
     --- PASS: TestRestoreRollsBackOnFilesystemErrors/enospc (0.01s)
-    --- PASS: TestRestoreRollsBackOnFilesystemErrors/read-only (0.01s)
-    --- PASS: TestRestoreRollsBackOnFilesystemErrors/permission (0.02s)
+    --- PASS: TestRestoreRollsBackOnFilesystemErrors/read-only (0.00s)
+    --- PASS: TestRestoreRollsBackOnFilesystemErrors/permission (0.01s)
 === RUN   TestRestoreLeavesThirdPartyFilesAlone
 --- PASS: TestRestoreLeavesThirdPartyFilesAlone (0.01s)
 === RUN   TestRestoreRefusesWhileAnotherProcessHoldsLock
@@ -205,15 +205,15 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.007s
 === RUN   TestBackupScopeCoversHostAssetsAndRestoreHardens
 --- PASS: TestBackupScopeCoversHostAssetsAndRestoreHardens (0.00s)
 === RUN   TestVerifyRejectsDisallowedSymlink
---- PASS: TestVerifyRejectsDisallowedSymlink (0.01s)
+--- PASS: TestVerifyRejectsDisallowedSymlink (0.00s)
 === RUN   TestRecoverCleansLeftoverRestoreStages
 --- PASS: TestRecoverCleansLeftoverRestoreStages (0.00s)
 === RUN   TestRecoverDryRunReportsLeftoverStagesWithoutRemoving
 --- PASS: TestRecoverDryRunReportsLeftoverStagesWithoutRemoving (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.196s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.193s
 === RUN   TestApplyCommitsAndPreservesCustomFields
---- PASS: TestApplyCommitsAndPreservesCustomFields (0.01s)
+--- PASS: TestApplyCommitsAndPreservesCustomFields (0.00s)
 === RUN   TestApplyValidatorFailureLeavesTargetUntouched
 --- PASS: TestApplyValidatorFailureLeavesTargetUntouched (0.00s)
 === RUN   TestApplyWriteFaultLeavesTargetUntouched
@@ -221,7 +221,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.196s
 === RUN   TestApplyExternalDriftIsRefused
 --- PASS: TestApplyExternalDriftIsRefused (0.00s)
 === RUN   TestApplyServiceFailureRollsBackWithoutStart
---- PASS: TestApplyServiceFailureRollsBackWithoutStart (0.01s)
+--- PASS: TestApplyServiceFailureRollsBackWithoutStart (0.02s)
 === RUN   TestApplyLockConflict
 --- PASS: TestApplyLockConflict (0.00s)
 === RUN   TestSetInboundPortRejectsInvalid
@@ -243,7 +243,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.196s
 === RUN   TestRecoverLockConflict
 --- PASS: TestRecoverLockConflict (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.046s
 === RUN   TestBackupCreateVerifyRestoreRoundTrip
 --- PASS: TestBackupCreateVerifyRestoreRoundTrip (0.01s)
 === RUN   TestBackupRefusesUnmarkedSandbox
@@ -297,17 +297,21 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestRunLegacyScriptDoesNotInheritCallerEnv
 --- PASS: TestRunLegacyScriptDoesNotInheritCallerEnv (0.00s)
 === RUN   TestChangeHardKillIsRecovered
---- PASS: TestChangeHardKillIsRecovered (0.34s)
+--- PASS: TestChangeHardKillIsRecovered (0.36s)
 === RUN   TestChangeRealRootIsRefusedWithoutContainerAck
---- PASS: TestChangeRealRootIsRefusedWithoutContainerAck (0.00s)
+    change_crash_test.go:113: container-only gate
+--- SKIP: TestChangeRealRootIsRefusedWithoutContainerAck (0.00s)
 === RUN   TestChangeRealRootIsRefusedWithoutEnvAck
---- PASS: TestChangeRealRootIsRefusedWithoutEnvAck (0.00s)
+    change_crash_test.go:125: container-only gate
+--- SKIP: TestChangeRealRootIsRefusedWithoutEnvAck (0.00s)
 === RUN   TestChangeRollsBackWhenMetadataRefreshFails
 --- PASS: TestChangeRollsBackWhenMetadataRefreshFails (0.00s)
 === RUN   TestChangeRealRootRequiresManagerMetadata
---- PASS: TestChangeRealRootRequiresManagerMetadata (0.00s)
+    change_crash_test.go:196: container-only gate
+--- SKIP: TestChangeRealRootRequiresManagerMetadata (0.00s)
 === RUN   TestChangeRefusesFaultOnRealRoot
---- PASS: TestChangeRefusesFaultOnRealRoot (0.00s)
+    change_crash_test.go:215: container-only gate
+--- SKIP: TestChangeRefusesFaultOnRealRoot (0.00s)
 === RUN   TestXrayUserAddInSandbox
 --- PASS: TestXrayUserAddInSandbox (0.00s)
 === RUN   TestDoctorJSONReportsUnhealthyRoot
@@ -387,7 +391,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestChangeRequiresSandboxMarker
 --- PASS: TestChangeRequiresSandboxMarker (0.00s)
 === RUN   TestChangeSuccessInSandbox
---- PASS: TestChangeSuccessInSandbox (0.00s)
+--- PASS: TestChangeSuccessInSandbox (0.01s)
 === RUN   TestUnknownCommand
 --- PASS: TestUnknownCommand (0.00s)
 === RUN   TestInteractiveMenuExitsOnEOF
@@ -397,9 +401,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestSpecFromFlagsExplicitPortFillsPublicPort
 --- PASS: TestSpecFromFlagsExplicitPortFillsPublicPort (0.00s)
 === RUN   TestInstallWiresFreedomAllowRuleSwitch
---- PASS: TestInstallWiresFreedomAllowRuleSwitch (2.19s)
+--- PASS: TestInstallWiresFreedomAllowRuleSwitch (0.00s)
 === RUN   TestManualComponentUpdateClearsPersistedFailure
---- PASS: TestManualComponentUpdateClearsPersistedFailure (0.01s)
+--- PASS: TestManualComponentUpdateClearsPersistedFailure (0.00s)
 === RUN   TestDepsInstallRequiresYesBeforeRunningPackageManager
 --- PASS: TestDepsInstallRequiresYesBeforeRunningPackageManager (0.00s)
 === RUN   TestDepsInstallInvokesWhitelistedPackageManagerWithYes
@@ -413,7 +417,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestManualNginxTestedVersionHonorsExplicitFlags
 --- PASS: TestManualNginxTestedVersionHonorsExplicitFlags (0.00s)
 === RUN   TestUnknownFlagIsRejectedForEveryCommand
---- PASS: TestUnknownFlagIsRejectedForEveryCommand (0.02s)
+--- PASS: TestUnknownFlagIsRejectedForEveryCommand (0.01s)
 === RUN   TestMisspelledScheduleFlagNoLongerBecomesADefault
 --- PASS: TestMisspelledScheduleFlagNoLongerBecomesADefault (0.00s)
 === RUN   TestKnownFlagFormsAreAccepted
@@ -451,7 +455,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestLegacyUpdateScriptAllowMajorCLIExitCodes
 --- PASS: TestLegacyUpdateScriptAllowMajorCLIExitCodes (0.00s)
 === RUN   TestLegacyUpdateScriptTamperedSignatureLeavesInstallUntouched
---- PASS: TestLegacyUpdateScriptTamperedSignatureLeavesInstallUntouched (0.01s)
+--- PASS: TestLegacyUpdateScriptTamperedSignatureLeavesInstallUntouched (0.00s)
 === RUN   TestMenuBlockObjectListParsesTypedJSONAndRejectsMissing
 --- PASS: TestMenuBlockObjectListParsesTypedJSONAndRejectsMissing (0.00s)
 === RUN   TestMenuBlockObjectAddRemoveAndToggleDispatchExistingCore
@@ -524,7 +528,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow/diagnostics
 === RUN   TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow/migration_ladder_only
 === RUN   TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow/eof
---- PASS: TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow (0.01s)
+--- PASS: TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow (0.00s)
     --- PASS: TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow/details_and_back (0.00s)
     --- PASS: TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow/recheck (0.00s)
     --- PASS: TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow/diagnostics (0.00s)
@@ -765,28 +769,28 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestMenuFail2banStatusNotInstalledAndInvalidReport
 --- PASS: TestMenuFail2banStatusNotInstalledAndInvalidReport (0.00s)
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports
+=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/string_counter
+=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/not-installed_casts
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/wrong_jails_type
-=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/non-object_jail
+=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/unsafe_name
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_current
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_total
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/fractional_total
-=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/string_counter
-=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/not-installed_casts
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_jails
+=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/non-object_jail
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_name
-=== RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/unsafe_name
 === RUN   TestMenuFail2banRejectsIncompleteOrContradictoryReports/negative_current
 --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports (0.00s)
+    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/string_counter (0.00s)
+    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/not-installed_casts (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/wrong_jails_type (0.00s)
-    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/non-object_jail (0.00s)
+    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/unsafe_name (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_current (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_total (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/fractional_total (0.00s)
-    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/string_counter (0.00s)
-    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/not-installed_casts (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_jails (0.00s)
+    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/non-object_jail (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/missing_name (0.00s)
-    --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/unsafe_name (0.00s)
     --- PASS: TestMenuFail2banRejectsIncompleteOrContradictoryReports/negative_current (0.00s)
 === RUN   TestMenuFail2banFailurePageHidesRawDiagnosticAndCanRecheck
 --- PASS: TestMenuFail2banFailurePageHidesRawDiagnosticAndCanRecheck (0.00s)
@@ -1760,11 +1764,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestMenuUpdateApplyRequiresConfirmationAndCallsSharedCore
 --- PASS: TestMenuUpdateApplyRequiresConfirmationAndCallsSharedCore (0.00s)
 === RUN   TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit
---- PASS: TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit (0.01s)
+--- PASS: TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit (0.00s)
 === RUN   TestMenuUninstallDefaultsToCancelAcrossLanguages
 --- PASS: TestMenuUninstallDefaultsToCancelAcrossLanguages (0.00s)
 === RUN   TestMenuUninstallUsesSharedCoreAndKeepsConfiguration
---- PASS: TestMenuUninstallUsesSharedCoreAndKeepsConfiguration (0.00s)
+--- PASS: TestMenuUninstallUsesSharedCoreAndKeepsConfiguration (0.01s)
 === RUN   TestMenuCertificateCleanupDefaultsToCancelAcrossLanguages
 --- PASS: TestMenuCertificateCleanupDefaultsToCancelAcrossLanguages (0.01s)
 === RUN   TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles
@@ -1994,7 +1998,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage/ko/c
 === RUN   TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage/ko/u
 === RUN   TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage/ko/r
---- PASS: TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage (0.01s)
+--- PASS: TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage (0.00s)
     --- PASS: TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage/zh/s (0.00s)
     --- PASS: TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage/zh/c (0.00s)
     --- PASS: TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage/zh/u (0.00s)
@@ -2259,6 +2263,8 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 --- PASS: TestMenuUninstallInvalidSuccessDoesNotClaimConfigPreserved (0.00s)
 === RUN   TestMenuUninstallFailureHidesPath
 --- PASS: TestMenuUninstallFailureHidesPath (0.00s)
+=== RUN   TestNetPublicCommandJSONAndText
+--- PASS: TestNetPublicCommandJSONAndText (0.00s)
 === RUN   TestMutatingInvocationDetection
 --- PASS: TestMutatingInvocationDetection (0.00s)
 === RUN   TestLogInvocationAppendsRedactedRecordWithPrivatePermissions
@@ -2268,25 +2274,25 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestConfigEditAddTransportPreservesPrimaryAndShare
 === RUN   TestConfigEditAddTransportPreservesPrimaryAndShare/duplicate_added_transport
 === RUN   TestConfigEditAddTransportPreservesPrimaryAndShare/duplicate_primary_transport
---- PASS: TestConfigEditAddTransportPreservesPrimaryAndShare (3.23s)
+--- PASS: TestConfigEditAddTransportPreservesPrimaryAndShare (0.01s)
     --- PASS: TestConfigEditAddTransportPreservesPrimaryAndShare/duplicate_added_transport (0.00s)
     --- PASS: TestConfigEditAddTransportPreservesPrimaryAndShare/duplicate_primary_transport (0.00s)
 === RUN   TestConfigEditAddTransportSelfCheckFailureLeavesConfigUntouched
---- PASS: TestConfigEditAddTransportSelfCheckFailureLeavesConfigUntouched (0.65s)
+--- PASS: TestConfigEditAddTransportSelfCheckFailureLeavesConfigUntouched (0.00s)
 === RUN   TestEditRequestFromFlagsAcceptsAddTransportAlone
 --- PASS: TestEditRequestFromFlagsAcceptsAddTransportAlone (0.00s)
 === RUN   TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting
 === RUN   TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting/json
 === RUN   TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting/text
---- PASS: TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting (0.02s)
-    --- PASS: TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting/json (0.01s)
-    --- PASS: TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting/text (0.01s)
+--- PASS: TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting (0.01s)
+    --- PASS: TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting/json (0.00s)
+    --- PASS: TestInstallRiskWarningsEmitInJSONAndTextWithoutPrompting/text (0.00s)
 === RUN   TestInstallRiskWarningsCleanSpecStaysEmpty
 === RUN   TestInstallRiskWarningsCleanSpecStaysEmpty/json
 === RUN   TestInstallRiskWarningsCleanSpecStaysEmpty/text
 --- PASS: TestInstallRiskWarningsCleanSpecStaysEmpty (0.01s)
-    --- PASS: TestInstallRiskWarningsCleanSpecStaysEmpty/json (0.01s)
-    --- PASS: TestInstallRiskWarningsCleanSpecStaysEmpty/text (0.00s)
+    --- PASS: TestInstallRiskWarningsCleanSpecStaysEmpty/json (0.00s)
+    --- PASS: TestInstallRiskWarningsCleanSpecStaysEmpty/text (0.01s)
 === RUN   TestLegacyFlagAliasesTranslate
 --- PASS: TestLegacyFlagAliasesTranslate (0.00s)
 === RUN   TestConfigEditUUID5DerivesAndValidates
@@ -2321,6 +2327,8 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 --- PASS: TestRillReloadManagerCLIForwardsTryRestart (0.00s)
 === RUN   TestRillMLCLIForwardsLifecycleCommand
 --- PASS: TestRillMLCLIForwardsLifecycleCommand (0.00s)
+=== RUN   TestRillManagerArgsMapsVerifyToLiveVerify
+--- PASS: TestRillManagerArgsMapsVerifyToLiveVerify (0.00s)
 === RUN   TestRillManagerSubcommandsForwardToNativeManager
 --- PASS: TestRillManagerSubcommandsForwardToNativeManager (0.01s)
 === RUN   TestRillMutationRequiresSandboxMarkerAndManagerPresence
@@ -2328,9 +2336,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
 === RUN   TestRillInstallWithPinExtractsAndInstallsThenUpgrades
 --- PASS: TestRillInstallWithPinExtractsAndInstallsThenUpgrades (0.01s)
 === RUN   TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper
---- PASS: TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper (0.01s)
+--- PASS: TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper (0.00s)
 === RUN   TestRillUninstallAbsentNoopConfirmAndPurge
---- PASS: TestRillUninstallAbsentNoopConfirmAndPurge (0.00s)
+--- PASS: TestRillUninstallAbsentNoopConfirmAndPurge (0.01s)
+=== RUN   TestRillStaticVerifyRequiresCompleteTree
+--- PASS: TestRillStaticVerifyRequiresCompleteTree (0.00s)
 === RUN   TestXrayShareUsesMetadataForPublicTLS
 --- PASS: TestXrayShareUsesMetadataForPublicTLS (0.00s)
 === RUN   TestXrayShareUsesMetadataForReality
@@ -2451,10 +2461,12 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.030s
     --- PASS: TestXrayEditPortValidationUsesSelectedLanguage/fa (0.00s)
     --- PASS: TestXrayEditPortValidationUsesSelectedLanguage/ru (0.00s)
     --- PASS: TestXrayEditPortValidationUsesSelectedLanguage/ko (0.00s)
+=== RUN   TestXrayTargetProbeCommandJSON
+--- PASS: TestXrayTargetProbeCommandJSON (0.01s)
 === RUN   TestXrayShareMultiInboundPropagatesXHTTPClashWarning
 --- PASS: TestXrayShareMultiInboundPropagatesXHTTPClashWarning (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	8.373s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	2.322s
 === RUN   TestParseShareURIRealityTransports
 === RUN   TestParseShareURIRealityTransports/raw
 === RUN   TestParseShareURIRealityTransports/ws
@@ -2496,9 +2508,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	8.373s
 === RUN   TestWithClientLogRedactsCredentialCanaries
 --- PASS: TestWithClientLogRedactsCredentialCanaries (0.00s)
 === RUN   TestProbeFailureIncludesBoundedClientLogWithoutCredentials
---- PASS: TestProbeFailureIncludesBoundedClientLogWithoutCredentials (8.09s)
+--- PASS: TestProbeFailureIncludesBoundedClientLogWithoutCredentials (8.01s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.093s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.013s
 === RUN   TestVersionCompare
 --- PASS: TestVersionCompare (0.00s)
 === RUN   TestVersionSeriesDifference
@@ -2538,11 +2550,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.002s
 === RUN   TestPreflightRefusesDowngrade
 --- PASS: TestPreflightRefusesDowngrade (0.00s)
 === RUN   TestPreflightRejectsScriptForRealRoot
---- PASS: TestPreflightRejectsScriptForRealRoot (0.01s)
+--- PASS: TestPreflightRejectsScriptForRealRoot (0.02s)
 === RUN   TestPreflightWithoutInstalledConfigIsUnverifiedNotCompatible
 --- PASS: TestPreflightWithoutInstalledConfigIsUnverifiedNotCompatible (0.00s)
 === RUN   TestPreflightNginxTestsCandidateAgainstInstalledConfig
---- PASS: TestPreflightNginxTestsCandidateAgainstInstalledConfig (0.00s)
+--- PASS: TestPreflightNginxTestsCandidateAgainstInstalledConfig (0.01s)
 === RUN   TestRollbackLayer2RestoresTestedVersion
 --- PASS: TestRollbackLayer2RestoresTestedVersion (0.01s)
 === RUN   TestRollbackLayer3FailsClosedWithDiagnostics
@@ -2574,17 +2586,17 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.002s
 === RUN   TestApplyNginxUpdateAndRollback
 --- PASS: TestApplyNginxUpdateAndRollback (0.01s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.080s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.083s
 === RUN   TestDockerAssetsUseGoSupervisorWithCompatibilityShim
 --- PASS: TestDockerAssetsUseGoSupervisorWithCompatibilityShim (0.00s)
 === RUN   TestStatusEmptyRootIsReadOnly
 --- PASS: TestStatusEmptyRootIsReadOnly (0.00s)
 === RUN   TestUpDownDirectAndIdempotent
---- PASS: TestUpDownDirectAndIdempotent (1.13s)
+--- PASS: TestUpDownDirectAndIdempotent (1.17s)
 === RUN   TestDryRunWritesNothing
 --- PASS: TestDryRunWritesNothing (0.00s)
 === RUN   TestMissingConfigIsSkipped
---- PASS: TestMissingConfigIsSkipped (1.02s)
+--- PASS: TestMissingConfigIsSkipped (1.01s)
 === RUN   TestRealRootNeedsAcknowledgement
 --- PASS: TestRealRootNeedsAcknowledgement (0.00s)
 === RUN   TestStalePidFileIsReported
@@ -2594,7 +2606,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.080s
 === RUN   TestOwnedByRejectsForeignProcess
 --- PASS: TestOwnedByRejectsForeignProcess (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.191s
 === RUN   TestBalanceRefusesRealityNginx
 --- PASS: TestBalanceRefusesRealityNginx (0.00s)
 === RUN   TestBalanceRefusesLegacyMetadata
@@ -2634,29 +2646,29 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestBlockStateAbsentKeepsEditStrict
 --- PASS: TestBlockStateAbsentKeepsEditStrict (0.00s)
 === RUN   TestClearCertificatesFailsClosedOnBraceVariablePath
---- PASS: TestClearCertificatesFailsClosedOnBraceVariablePath (0.04s)
+--- PASS: TestClearCertificatesFailsClosedOnBraceVariablePath (0.02s)
 === RUN   TestClearCertificatesRequiresIdentityBoundOwnership
 --- PASS: TestClearCertificatesRequiresIdentityBoundOwnership (0.00s)
 === RUN   TestClearCertificatesRemovesIdentityBoundUnusedPair
---- PASS: TestClearCertificatesRemovesIdentityBoundUnusedPair (0.10s)
+--- PASS: TestClearCertificatesRemovesIdentityBoundUnusedPair (0.02s)
 === RUN   TestClearCertificatesRejectsChangedReviewedPlanBeforeMutation
---- PASS: TestClearCertificatesRejectsChangedReviewedPlanBeforeMutation (0.04s)
+--- PASS: TestClearCertificatesRejectsChangedReviewedPlanBeforeMutation (0.03s)
 === RUN   TestClearCertificatesKeepsThirdPartyACMESameDomain
---- PASS: TestClearCertificatesKeepsThirdPartyACMESameDomain (0.01s)
+--- PASS: TestClearCertificatesKeepsThirdPartyACMESameDomain (0.06s)
 === RUN   TestClearCertificatesKeepsUnmatchedACMEState
---- PASS: TestClearCertificatesKeepsUnmatchedACMEState (0.13s)
+--- PASS: TestClearCertificatesKeepsUnmatchedACMEState (0.10s)
 === RUN   TestClearCertificatesDirectoryMarkerIsNotBlanketOwnership
 --- PASS: TestClearCertificatesDirectoryMarkerIsNotBlanketOwnership (0.00s)
 === RUN   TestClearCertificatesKeepsUnregisteredIdenticalCopy
---- PASS: TestClearCertificatesKeepsUnregisteredIdenticalCopy (0.07s)
+--- PASS: TestClearCertificatesKeepsUnregisteredIdenticalCopy (0.02s)
 === RUN   TestClearCertificatesKeepsSubtreeWithNestedUserMarker
 --- PASS: TestClearCertificatesKeepsSubtreeWithNestedUserMarker (0.00s)
 === RUN   TestClearCertificatesKeepsIdenticalACMEWithoutOwnershipRecord
---- PASS: TestClearCertificatesKeepsIdenticalACMEWithoutOwnershipRecord (0.02s)
+--- PASS: TestClearCertificatesKeepsIdenticalACMEWithoutOwnershipRecord (0.12s)
 === RUN   TestClearCertificatesKeepsOwnedLookingACMEStateAndExtraFiles
---- PASS: TestClearCertificatesKeepsOwnedLookingACMEStateAndExtraFiles (0.01s)
+--- PASS: TestClearCertificatesKeepsOwnedLookingACMEStateAndExtraFiles (0.04s)
 === RUN   TestClearCertificatesFailsClosedOnDeepIncludeChain
---- PASS: TestClearCertificatesFailsClosedOnDeepIncludeChain (0.08s)
+--- PASS: TestClearCertificatesFailsClosedOnDeepIncludeChain (0.02s)
 === RUN   TestClearCertificatesKeepsInUseCertificate
 --- PASS: TestClearCertificatesKeepsInUseCertificate (0.00s)
 === RUN   TestClearCertificatesRemovesOnlyUnusedProjectMaterial
@@ -2690,11 +2702,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestClearCertificatesScansEveryXrayConfig
 --- PASS: TestClearCertificatesScansEveryXrayConfig (0.00s)
 === RUN   TestReinstallRollbackRestoresFilesAndService
---- PASS: TestReinstallRollbackRestoresFilesAndService (4.01s)
+--- PASS: TestReinstallRollbackRestoresFilesAndService (0.00s)
 === RUN   TestPromoteFrontModeRestoresManagedNginx
 --- PASS: TestPromoteFrontModeRestoresManagedNginx (0.00s)
 === RUN   TestFreshInstallRollbackRemovesNewFiles
---- PASS: TestFreshInstallRollbackRemovesNewFiles (1.66s)
+--- PASS: TestFreshInstallRollbackRemovesNewFiles (0.00s)
 === RUN   TestCaptureRestorePreservesOwnershipAndMode
 --- PASS: TestCaptureRestorePreservesOwnershipAndMode (0.00s)
 === RUN   TestRestoreRootXray0640ReadableByRuntimeUser
@@ -2703,7 +2715,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestCaptureRestoreSymlink
 --- PASS: TestCaptureRestoreSymlink (0.00s)
 === RUN   TestNginxModesInstallManagedFrontByDefault
---- PASS: TestNginxModesInstallManagedFrontByDefault (0.02s)
+--- PASS: TestNginxModesInstallManagedFrontByDefault (0.01s)
 === RUN   TestManagedNginxFailureReportsResidualInstall
 --- PASS: TestManagedNginxFailureReportsResidualInstall (0.00s)
 === RUN   TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit
@@ -2711,9 +2723,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestManagedNginxResolveFailureClaimsNothing
 --- PASS: TestManagedNginxResolveFailureClaimsNothing (0.00s)
 === RUN   TestReinstallWithManagedNginxPresent
---- PASS: TestReinstallWithManagedNginxPresent (0.00s)
+--- PASS: TestReinstallWithManagedNginxPresent (0.01s)
 === RUN   TestFinalizeFailureMentionsManagedNginx
---- PASS: TestFinalizeFailureMentionsManagedNginx (0.00s)
+--- PASS: TestFinalizeFailureMentionsManagedNginx (0.01s)
 === RUN   TestUninstallReportsIgnoredComponentRemovalFailure
 --- PASS: TestUninstallReportsIgnoredComponentRemovalFailure (0.00s)
 === RUN   TestUninstallDirectContainerStopsContainerRuntime
@@ -2723,23 +2735,23 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestNginxModesRequireAndVerifyRealBinary
 --- PASS: TestNginxModesRequireAndVerifyRealBinary (0.01s)
 === RUN   TestRealityBalanceSecondaryNeedsNoNginx
---- PASS: TestRealityBalanceSecondaryNeedsNoNginx (0.00s)
+--- PASS: TestRealityBalanceSecondaryNeedsNoNginx (0.01s)
 === RUN   TestExistingConfigIsAdoptedByDefault
---- PASS: TestExistingConfigIsAdoptedByDefault (0.83s)
+--- PASS: TestExistingConfigIsAdoptedByDefault (0.00s)
 === RUN   TestKeepConfigUpgradeAddsFreedomAllowRule
---- PASS: TestKeepConfigUpgradeAddsFreedomAllowRule (2.46s)
+--- PASS: TestKeepConfigUpgradeAddsFreedomAllowRule (0.81s)
 === RUN   TestKeepConfigNoFreedomAllowRuleOptsOut
---- PASS: TestKeepConfigNoFreedomAllowRuleOptsOut (1.87s)
+--- PASS: TestKeepConfigNoFreedomAllowRuleOptsOut (0.41s)
 === RUN   TestKeepConfigMigrationRollsBackOnServiceFailure
---- PASS: TestKeepConfigMigrationRollsBackOnServiceFailure (0.60s)
+--- PASS: TestKeepConfigMigrationRollsBackOnServiceFailure (0.00s)
 === RUN   TestRewriteConfigIsExplicitAndReported
---- PASS: TestRewriteConfigIsExplicitAndReported (0.59s)
+--- PASS: TestRewriteConfigIsExplicitAndReported (0.00s)
 === RUN   TestRewriteConfigReusesIdentityFromExistingRuntime
 === RUN   TestRewriteConfigReusesIdentityFromExistingRuntime/reuses-existing
 === RUN   TestRewriteConfigReusesIdentityFromExistingRuntime/explicit-values-win
---- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime (5.37s)
-    --- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime/reuses-existing (4.19s)
-    --- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime/explicit-values-win (1.18s)
+--- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime (0.00s)
+    --- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime/reuses-existing (0.00s)
+    --- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime/explicit-values-win (0.00s)
 === RUN   TestWriteMigrationBackupRemovesPartialDirectory
 === RUN   TestWriteMigrationBackupRemovesPartialDirectory/config-write-fails
 === RUN   TestWriteMigrationBackupRemovesPartialDirectory/manifest-write-fails
@@ -2769,7 +2781,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestRealityBalanceMetadataIsReality
 --- PASS: TestRealityBalanceMetadataIsReality (0.00s)
 === RUN   TestRollbackFailureIsReportedNotHidden
---- PASS: TestRollbackFailureIsReportedNotHidden (0.62s)
+--- PASS: TestRollbackFailureIsReportedNotHidden (0.00s)
 === RUN   TestWriteNginxArtifactsRemovesStaleManagedFiles
 --- PASS: TestWriteNginxArtifactsRemovesStaleManagedFiles (0.00s)
 === RUN   TestEnsureServiceReadableDirGivesGroupTraverse
@@ -2783,11 +2795,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups
 --- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.00s)
 === RUN   TestStreamModuleProbeReadsNginxVersionFromStderr
---- PASS: TestStreamModuleProbeReadsNginxVersionFromStderr (0.01s)
+--- PASS: TestStreamModuleProbeReadsNginxVersionFromStderr (0.00s)
 === RUN   TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents
 --- PASS: TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents (0.00s)
 === RUN   TestInstallMetadataIsOwnerOnly
---- PASS: TestInstallMetadataIsOwnerOnly (0.81s)
+--- PASS: TestInstallMetadataIsOwnerOnly (0.40s)
 === RUN   TestEditConfigAddTransportSuccessAndRollback
 --- PASS: TestEditConfigAddTransportSuccessAndRollback (0.00s)
 === RUN   TestEditRefusesBashManagedRoot
@@ -2807,7 +2819,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestEditPlanMatchesDryRunAndApply
 --- PASS: TestEditPlanMatchesDryRunAndApply (0.00s)
 === RUN   TestEditRealityBalanceLeavesUpstreamTreeUntouched
---- PASS: TestEditRealityBalanceLeavesUpstreamTreeUntouched (0.01s)
+--- PASS: TestEditRealityBalanceLeavesUpstreamTreeUntouched (0.00s)
 === RUN   TestEditConfigSelfCheckFailureWritesNothing
 --- PASS: TestEditConfigSelfCheckFailureWritesNothing (0.00s)
 === RUN   TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure
@@ -2827,9 +2839,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestEditConfigDirectTLSRefusesMismatchedPairBeforeWriting
 --- PASS: TestEditConfigDirectTLSRefusesMismatchedPairBeforeWriting (0.00s)
 === RUN   TestEditConfigDirectTLSProbesItsOwnListener
---- PASS: TestEditConfigDirectTLSProbesItsOwnListener (0.75s)
+--- PASS: TestEditConfigDirectTLSProbesItsOwnListener (0.76s)
 === RUN   TestEditConfigDirectTLSProbeFailureRollsBack
---- PASS: TestEditConfigDirectTLSProbeFailureRollsBack (5.80s)
+--- PASS: TestEditConfigDirectTLSProbeFailureRollsBack (5.81s)
 === RUN   TestEditConfigDirectTLSKeepsMetadataLabel
 --- PASS: TestEditConfigDirectTLSKeepsMetadataLabel (0.00s)
 === RUN   TestParseRelayConf
@@ -2841,23 +2853,23 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestFail2banSSHMatrix/ssh_service_active_with_readable_journal_writes_sshd_jail
 === RUN   TestFail2banSSHMatrix/no_active_ssh_unit_skips_sshd_jail_even_if_logs_exist
 === RUN   TestFail2banSSHMatrix/active_unit_without_readable_SSH_journal_skips_sshd_jail
---- PASS: TestFail2banSSHMatrix (0.24s)
-    --- PASS: TestFail2banSSHMatrix/sshd_service_active_with_readable_journal_writes_sshd_jail (0.07s)
+--- PASS: TestFail2banSSHMatrix (0.26s)
+    --- PASS: TestFail2banSSHMatrix/sshd_service_active_with_readable_journal_writes_sshd_jail (0.08s)
     --- PASS: TestFail2banSSHMatrix/ssh_service_active_with_readable_journal_writes_sshd_jail (0.06s)
     --- PASS: TestFail2banSSHMatrix/no_active_ssh_unit_skips_sshd_jail_even_if_logs_exist (0.06s)
-    --- PASS: TestFail2banSSHMatrix/active_unit_without_readable_SSH_journal_skips_sshd_jail (0.05s)
+    --- PASS: TestFail2banSSHMatrix/active_unit_without_readable_SSH_journal_skips_sshd_jail (0.06s)
 === RUN   TestFail2banReusesPackageSSHDJail
---- PASS: TestFail2banReusesPackageSSHDJail (0.05s)
+--- PASS: TestFail2banReusesPackageSSHDJail (0.06s)
 === RUN   TestFail2banSandboxRootSkipsSystemdJournal
---- PASS: TestFail2banSandboxRootSkipsSystemdJournal (0.05s)
+--- PASS: TestFail2banSandboxRootSkipsSystemdJournal (0.06s)
 === RUN   TestFail2banNotInstalledState
 --- PASS: TestFail2banNotInstalledState (0.00s)
 === RUN   TestFail2banInstalledButNotRunning
---- PASS: TestFail2banInstalledButNotRunning (0.05s)
+--- PASS: TestFail2banInstalledButNotRunning (0.06s)
 === RUN   TestFail2banRepeatInstallIsIdempotent
 --- PASS: TestFail2banRepeatInstallIsIdempotent (0.11s)
 === RUN   TestFail2banForeignSSHDJailIsNotClobbered
---- PASS: TestFail2banForeignSSHDJailIsNotClobbered (0.05s)
+--- PASS: TestFail2banForeignSSHDJailIsNotClobbered (0.06s)
 === RUN   TestFail2banUninstallPreservesOperatorConfigWithSSHD
 --- PASS: TestFail2banUninstallPreservesOperatorConfigWithSSHD (0.06s)
 === RUN   TestAddFail2banCustomRuleRollsBackWhenManifestCommitFails
@@ -2867,7 +2879,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestFail2banModulesToggleAndCustomRule
 --- PASS: TestFail2banModulesToggleAndCustomRule (0.00s)
 === RUN   TestFail2banInstallWritesBashJailsAndSkipsMissingLogs
---- PASS: TestFail2banInstallWritesBashJailsAndSkipsMissingLogs (0.05s)
+--- PASS: TestFail2banInstallWritesBashJailsAndSkipsMissingLogs (0.06s)
 === RUN   TestFail2banInstallRespectsDisableFlags
 --- PASS: TestFail2banInstallRespectsDisableFlags (0.00s)
 === RUN   TestFail2banInstallRequiresTheBinary
@@ -2891,23 +2903,23 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
     --- PASS: TestFail2banBannedRejectsMissingOrDuplicateJailList/duplicate_list (0.00s)
     --- PASS: TestFail2banBannedRejectsMissingOrDuplicateJailList/missing_list (0.00s)
 === RUN   TestFail2banBannedRequiresBothNonNegativeCounters
-=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/numeric_suffix
-=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/extra_text
 === RUN   TestFail2banBannedRequiresBothNonNegativeCounters/missing_current
 === RUN   TestFail2banBannedRequiresBothNonNegativeCounters/missing_total
 === RUN   TestFail2banBannedRequiresBothNonNegativeCounters/negative
 === RUN   TestFail2banBannedRequiresBothNonNegativeCounters/not_numeric
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/numeric_suffix
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/extra_text
 --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters (0.00s)
-    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/numeric_suffix (0.00s)
-    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/extra_text (0.00s)
     --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/missing_current (0.00s)
     --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/missing_total (0.00s)
     --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/negative (0.00s)
     --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/not_numeric (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/numeric_suffix (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/extra_text (0.00s)
 === RUN   TestFail2banUnbanVerifiesLiveList
 --- PASS: TestFail2banUnbanVerifiesLiveList (0.00s)
 === RUN   TestFail2banJailToggleEditsOnlyManagedFile
---- PASS: TestFail2banJailToggleEditsOnlyManagedFile (0.05s)
+--- PASS: TestFail2banJailToggleEditsOnlyManagedFile (0.06s)
 === RUN   TestFail2banTrustPersistsAndRollsBackOnReloadFailure
 --- PASS: TestFail2banTrustPersistsAndRollsBackOnReloadFailure (0.00s)
 === RUN   TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed
@@ -2947,7 +2959,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestSetSNIGuardIsolateRestoresFragment
 --- PASS: TestSetSNIGuardIsolateRestoresFragment (0.00s)
 === RUN   TestSetSNIGuardDecoyGeneratesSite
---- PASS: TestSetSNIGuardDecoyGeneratesSite (0.14s)
+--- PASS: TestSetSNIGuardDecoyGeneratesSite (0.24s)
 === RUN   TestSetSNIGuardRefusesDirectReality
 --- PASS: TestSetSNIGuardRefusesDirectReality (0.00s)
 === RUN   TestSetSNIGuardRestoresOnNginxTestFailure
@@ -2971,17 +2983,17 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestInspectSNIGuardUnreadableFrontIsUnknownNotNotApplicable
 --- PASS: TestInspectSNIGuardUnreadableFrontIsUnknownNotNotApplicable (0.00s)
 === RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified
+=== RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name
 === RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/missing_server_name
 === RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/invalid_domain
-=== RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name
---- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified (0.14s)
-    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/missing_server_name (0.02s)
-    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/invalid_domain (0.04s)
-    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name (0.08s)
+--- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified (0.07s)
+    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name (0.04s)
+    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/missing_server_name (0.01s)
+    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/invalid_domain (0.02s)
 === RUN   TestInspectSNIGuardNonDecoyHidesStaleMetadataDomain
 --- PASS: TestInspectSNIGuardNonDecoyHidesStaleMetadataDomain (0.00s)
 === RUN   TestInspectSNIGuardDecoyRequiresMetadataDomain
---- PASS: TestInspectSNIGuardDecoyRequiresMetadataDomain (0.02s)
+--- PASS: TestInspectSNIGuardDecoyRequiresMetadataDomain (0.09s)
 === RUN   TestInspectSNIGuardReportsUnsyncedMetadata
 --- PASS: TestInspectSNIGuardReportsUnsyncedMetadata (0.00s)
 === RUN   TestInstallRiskWarningsRealityNginxModeStillEmitsDialHostReminder
@@ -3007,11 +3019,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestRecoverRefusesPathOutsideRoot
 --- PASS: TestRecoverRefusesPathOutsideRoot (0.00s)
 === RUN   TestInstallConvergesPendingJournal
---- PASS: TestInstallConvergesPendingJournal (1.30s)
+--- PASS: TestInstallConvergesPendingJournal (0.00s)
 === RUN   TestRecoverRequiresDeployLock
 --- PASS: TestRecoverRequiresDeployLock (0.00s)
 === RUN   TestShowLogBoundsSnapshotAndFollowsAppends
---- PASS: TestShowLogBoundsSnapshotAndFollowsAppends (0.20s)
+--- PASS: TestShowLogBoundsSnapshotAndFollowsAppends (0.21s)
 === RUN   TestShowLogSnapshotCancellationStopsLargeRead
 --- PASS: TestShowLogSnapshotCancellationStopsLargeRead (0.00s)
 === RUN   TestCleanLogsTruncatesOnlyRegularLogFiles
@@ -3053,7 +3065,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestD03RelayInstallRefusedWithoutStreamModule
 --- PASS: TestD03RelayInstallRefusedWithoutStreamModule (0.00s)
 === RUN   TestD02LegacySitePassesRealNginxT
---- PASS: TestD02LegacySitePassesRealNginxT (0.01s)
+--- PASS: TestD02LegacySitePassesRealNginxT (0.00s)
 === RUN   TestFrontNginxCapabilitiesPrefersExplicitThenManaged
 --- PASS: TestFrontNginxCapabilitiesPrefersExplicitThenManaged (0.00s)
 === RUN   TestInstallManagedNginxReprobesInstalledBinaryForTLSSite
@@ -3077,7 +3089,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestMarkKeptCertificateCreatesUserManagedMarker
 --- PASS: TestMarkKeptCertificateCreatesUserManagedMarker (0.00s)
 === RUN   TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding
---- PASS: TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding (0.76s)
+--- PASS: TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding (0.75s)
 === RUN   TestEditTargetProbesEffectiveOrigin
 --- PASS: TestEditTargetProbesEffectiveOrigin (0.00s)
 === RUN   TestEditTargetProbeFailureWritesNothing
@@ -3087,7 +3099,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestEditNoProbeSkipsOriginProbe
 --- PASS: TestEditNoProbeSkipsOriginProbe (0.00s)
 === RUN   TestDefaultProbeOriginRejectsUntrustedChain
---- PASS: TestDefaultProbeOriginRejectsUntrustedChain (0.00s)
+--- PASS: TestDefaultProbeOriginRejectsUntrustedChain (0.01s)
 === RUN   TestDefaultProbeOriginTrustedCA
 --- PASS: TestDefaultProbeOriginTrustedCA (0.00s)
 === RUN   TestProbeTLSConfigIsOrdinaryClient
@@ -3097,7 +3109,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/custom-8080
 --- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront (0.01s)
     --- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/default-80 (0.00s)
-    --- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/custom-8080 (0.00s)
+    --- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/custom-8080 (0.01s)
 === RUN   TestAdoptRedirectPortKeepsLiveFrontAndExplicitFlag
 --- PASS: TestAdoptRedirectPortKeepsLiveFrontAndExplicitFlag (0.00s)
 === RUN   TestEditTLSTracksRedirectPortMetadataAndRollback
@@ -3127,7 +3139,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestInspectTLSPairWarnsNearExpiryAndLooseKey
 --- PASS: TestInspectTLSPairWarnsNearExpiryAndLooseKey (0.00s)
 === RUN   TestProbeLocalTLSRetriesTheReloadRace
---- PASS: TestProbeLocalTLSRetriesTheReloadRace (0.30s)
+--- PASS: TestProbeLocalTLSRetriesTheReloadRace (0.31s)
 === RUN   TestProbeLocalTLSCancelStopsRetrying
 --- PASS: TestProbeLocalTLSCancelStopsRetrying (0.00s)
 === RUN   TestProbeLocalTLSRecordsVerifiedHandshake
@@ -3141,7 +3153,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.150s
 === RUN   TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities
 --- PASS: TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	32.354s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	13.956s
 === RUN   TestProbeLinkTLSPinsManagedCertificateInsideSandbox
 --- PASS: TestProbeLinkTLSPinsManagedCertificateInsideSandbox (0.00s)
 === RUN   TestRunHealthySandbox
@@ -3173,7 +3185,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	32.354s
 === RUN   TestRunMissingInstall
 --- PASS: TestRunMissingInstall (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.011s
 === RUN   TestResolveVersionPinsCustomPathAndMetadataPreservesKeys
 --- PASS: TestResolveVersionPinsCustomPathAndMetadataPreservesKeys (0.00s)
 === RUN   TestValidateStagedRunsXrayTestWithStagedAssets
@@ -3205,7 +3217,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.008s
 === RUN   TestSelfHealMigratesLegacyDirAndWritesManagedBlock
 --- PASS: TestSelfHealMigratesLegacyDirAndWritesManagedBlock (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.010s
 === RUN   TestRunTimeoutSurvivesChildHoldingStdout
 --- PASS: TestRunTimeoutSurvivesChildHoldingStdout (1.21s)
 === RUN   TestRedactKeepsNginxConfigureArguments
@@ -3249,7 +3261,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.011s
 === RUN   TestSecureRemoveIgnoresMissingTargets
 --- PASS: TestSecureRemoveIgnoresMissingTargets (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.211s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.210s
 === RUN   TestLocateRequiresAPI
 --- PASS: TestLocateRequiresAPI (0.00s)
 === RUN   TestEnableAPIAddsLoopbackInboundAndRule
@@ -3289,9 +3301,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.002s
 === RUN   TestAllBuiltInMessagesHaveValidFormatContracts
 --- PASS: TestAllBuiltInMessagesHaveValidFormatContracts (0.01s)
 === RUN   TestEmbeddedCatalogSchemaAndCoverage
---- PASS: TestEmbeddedCatalogSchemaAndCoverage (0.01s)
+--- PASS: TestEmbeddedCatalogSchemaAndCoverage (0.02s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.049s
 === RUN   TestRestoreCronPreservesOriginalRowOrder
 --- PASS: TestRestoreCronPreservesOriginalRowOrder (0.00s)
 === RUN   TestRestoreCronAppendsPostSnapshotThirdPartyLines
@@ -3328,7 +3340,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 === RUN   TestActivateSwitchesEntryAndCronOnly
 --- PASS: TestActivateSwitchesEntryAndCronOnly (0.02s)
 === RUN   TestActivateRefusesWithoutRecoveryEntry
---- PASS: TestActivateRefusesWithoutRecoveryEntry (0.01s)
+--- PASS: TestActivateRefusesWithoutRecoveryEntry (0.02s)
 === RUN   TestValidateRejectsDrift
 --- PASS: TestValidateRejectsDrift (0.01s)
 === RUN   TestPrepareRefusesUnfinishedJournal
@@ -3341,7 +3353,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence (0.01s)
     --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/ACTIVATING (0.00s)
     --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/ROLLBACK_REQUIRED (0.00s)
-    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED (0.00s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED (0.01s)
     --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/COMMITTED (0.00s)
 === RUN   TestRequireWriteAccessDelegatesToHostGate
 --- PASS: TestRequireWriteAccessDelegatesToHostGate (0.00s)
@@ -3350,7 +3362,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 === RUN   TestRecoverPreservesThirdPartyEntry
 --- PASS: TestRecoverPreservesThirdPartyEntry (0.01s)
 === RUN   TestRecoverPreparedDiscards
---- PASS: TestRecoverPreparedDiscards (0.00s)
+--- PASS: TestRecoverPreparedDiscards (0.01s)
 === RUN   TestRecoverActivatingRestoresEntryAndCron
 --- PASS: TestRecoverActivatingRestoresEntryAndCron (0.01s)
 === RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff
@@ -3362,13 +3374,13 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 === RUN   TestRollbackRemovesOnlyIdentityBoundStagedCertAccount
 --- PASS: TestRollbackRemovesOnlyIdentityBoundStagedCertAccount (0.04s)
 === RUN   TestRecoverCommittedRefuses
---- PASS: TestRecoverCommittedRefuses (0.03s)
+--- PASS: TestRecoverCommittedRefuses (0.04s)
 === RUN   TestRecoverCorruptJournal
 --- PASS: TestRecoverCorruptJournal (0.00s)
 === RUN   TestRecoverIdempotentRolledBack
 --- PASS: TestRecoverIdempotentRolledBack (0.00s)
 === RUN   TestStatusReadsJournal
---- PASS: TestStatusReadsJournal (0.01s)
+--- PASS: TestStatusReadsJournal (0.00s)
 === RUN   TestPrepareRejectsTextCandidateWithExecBit
 --- PASS: TestPrepareRejectsTextCandidateWithExecBit (0.00s)
 === RUN   TestPrepareRejectsWrongArchitectureCandidate
@@ -3378,9 +3390,9 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 === RUN   TestPrepareRejectsManifestDigestMismatch
 --- PASS: TestPrepareRejectsManifestDigestMismatch (0.00s)
 === RUN   TestPrepareRejectsManifestVersionMismatch
---- PASS: TestPrepareRejectsManifestVersionMismatch (0.00s)
+--- PASS: TestPrepareRejectsManifestVersionMismatch (0.01s)
 === RUN   TestRecoverAfterMetadataCrashLeavesNoHalfMigration
---- PASS: TestRecoverAfterMetadataCrashLeavesNoHalfMigration (0.01s)
+--- PASS: TestRecoverAfterMetadataCrashLeavesNoHalfMigration (0.02s)
 === RUN   TestRecoverAfterMetadataCrashRestoresPreviousMetadata
 --- PASS: TestRecoverAfterMetadataCrashRestoresPreviousMetadata (0.01s)
 === RUN   TestNginxMainConfPrefersInstalledBashLayout
@@ -3440,7 +3452,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 === RUN   TestBuildMetadataPreservesHostAndBalanceRole
 --- PASS: TestBuildMetadataPreservesHostAndBalanceRole (0.00s)
 === RUN   TestPrepareRefusesUnfinishedPreparedTransaction
---- PASS: TestPrepareRefusesUnfinishedPreparedTransaction (0.01s)
+--- PASS: TestPrepareRefusesUnfinishedPreparedTransaction (0.03s)
 === RUN   TestRollbackCleansStagedGoArtifacts
 --- PASS: TestRollbackCleansStagedGoArtifacts (0.02s)
 === RUN   TestDeactivateArchivesIdentitySidecar
@@ -3466,7 +3478,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.035s
 === RUN   TestRillStatusInvalidConfigDegrades
 --- PASS: TestRillStatusInvalidConfigDegrades (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	0.396s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	0.443s
 === RUN   TestInitCreatesPrivateLogAndRecordsRedactedSafeLines
 --- PASS: TestInitCreatesPrivateLogAndRecordsRedactedSafeLines (0.00s)
 === RUN   TestLegacyLogPermissionsAreTightenedOnInit
@@ -3480,7 +3492,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	0.396s
 === RUN   TestInitRefusesSymlinkLogFile
 --- PASS: TestInitRefusesSymlinkLogFile (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/logging	0.015s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/logging	0.010s
 === RUN   TestClassifyLiterals
 --- PASS: TestClassifyLiterals (0.00s)
 === RUN   TestClassifyKeepsOrderAndDuplicates
@@ -3550,7 +3562,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/logging	0.015s
 === RUN   TestPortListenersRejectsInvalidAndDecodesProcAddress
 --- PASS: TestPortListenersRejectsInvalidAndDecodesProcAddress (0.00s)
 === RUN   TestIsProjectServicePIDIdentifiesOwnExecutableCopy
---- PASS: TestIsProjectServicePIDIdentifiesOwnExecutableCopy (0.00s)
+--- PASS: TestIsProjectServicePIDIdentifiesOwnExecutableCopy (0.01s)
 === RUN   TestNetcfgHelperProcess
 --- PASS: TestNetcfgHelperProcess (0.00s)
 === RUN   TestEnsureRuntimeStateAutoAndConfigured
@@ -3561,8 +3573,14 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/logging	0.015s
 --- PASS: TestPrefixListAndOverlap (0.00s)
 === RUN   TestListsOverlapReportsPair
 --- PASS: TestListsOverlapReportsPair (0.00s)
+=== RUN   TestDetectPublicNetworkCapabilitiesModes
+--- PASS: TestDetectPublicNetworkCapabilitiesModes (0.00s)
+=== RUN   TestProbePublicIPValidatesAndFallsBackAcrossEndpoints
+--- PASS: TestProbePublicIPValidatesAndFallsBackAcrossEndpoints (0.00s)
+=== RUN   TestFetchPublicIPRejectsNon200AndInvalidURL
+--- PASS: TestFetchPublicIPRejectsNon200AndInvalidURL (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.006s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.016s
 === RUN   TestParseManifestRejectsInvalidRecords
 --- PASS: TestParseManifestRejectsInvalidRecords (0.00s)
 === RUN   TestResolveDownloadsAndVerifies
@@ -3642,7 +3660,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.006s
 === RUN   TestFetchVersionsRejectsInvalidTestedVersion
 --- PASS: TestFetchVersionsRejectsInvalidTestedVersion (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.048s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.064s
 === RUN   TestParsePortsSkipsZeroAndKeepsOrder
 --- PASS: TestParsePortsSkipsZeroAndKeepsOrder (0.00s)
 === RUN   TestJournalReadsArrayAndJSONL
@@ -3668,7 +3686,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.002s
 === RUN   TestRollbackOnReturnRestoresAfterFailure
 --- PASS: TestRollbackOnReturnRestoresAfterFailure (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/reinstall	0.003s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/reinstall	0.006s
 === RUN   TestNoUnsignedManifestInReleaseInputPath
 --- PASS: TestNoUnsignedManifestInReleaseInputPath (0.00s)
 === RUN   TestUnsignedTemplateFailsPreflight
@@ -3704,7 +3722,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/reinstall	0.003s
 === RUN   TestVerifyManifestRejectsMalformedJSON
 --- PASS: TestVerifyManifestRejectsMalformedJSON (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.011s
 === RUN   TestRepairRefusesSymlinkedPaths
 --- PASS: TestRepairRefusesSymlinkedPaths (0.00s)
 === RUN   TestRepairRefusesSymlinkedStagingEntry
@@ -3722,7 +3740,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.009s
 === RUN   TestRepairRemovesOldStagingDir
 --- PASS: TestRepairRemovesOldStagingDir (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.003s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.002s
 === RUN   TestCandidateGuardAcceptsValidRejectsBad
 --- PASS: TestCandidateGuardAcceptsValidRejectsBad (0.00s)
 === RUN   TestEnsureUnitsSelfCheckAndHealth
@@ -3749,6 +3767,12 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.003s
 --- PASS: TestExtractHelperVerifiesMemberAndMode (0.00s)
 === RUN   TestSHA256AndValidateScriptFile
 --- PASS: TestSHA256AndValidateScriptFile (0.00s)
+=== RUN   TestStaticVerifyRunsSyntaxAndNativeVerifyStatic
+--- PASS: TestStaticVerifyRunsSyntaxAndNativeVerifyStatic (0.00s)
+=== RUN   TestStaticVerifyRejectsMissingFilesAndStaging
+--- PASS: TestStaticVerifyRejectsMissingFilesAndStaging (0.00s)
+=== RUN   TestStaticVerifyPropagatesCommandFailures
+--- PASS: TestStaticVerifyPropagatesCommandFailures (0.00s)
 === RUN   TestLoadIntentParsesNativeRill110NDJSON
 --- PASS: TestLoadIntentParsesNativeRill110NDJSON (0.00s)
 === RUN   TestChildEnvWhitelistsOnlyNeededVariables
@@ -3762,7 +3786,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.003s
 === RUN   TestRillMLRejectsSymlinkedManagerBinary
 --- PASS: TestRillMLRejectsSymlinkedManagerBinary (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.007s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.011s
 === RUN   TestSystemdXrayServiceRequiresActiveUnitBeforeMutation
 --- PASS: TestSystemdXrayServiceRequiresActiveUnitBeforeMutation (0.00s)
 === RUN   TestSystemdXrayServiceRestartsAndVerifiesOnlyFixedUnit
@@ -3776,7 +3800,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.007s
 === RUN   TestSystemdXrayServiceDescriptorSurvivesTransactionJournalRecovery
 --- PASS: TestSystemdXrayServiceDescriptorSurvivesTransactionJournalRecovery (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.504s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.506s
 === RUN   TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget
 --- PASS: TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget (0.01s)
 === RUN   TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd
@@ -3812,7 +3836,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.504s
 === RUN   TestAssertCertRenewalSchedulerStatesAndFailures
 --- PASS: TestAssertCertRenewalSchedulerStatesAndFailures (0.00s)
 === RUN   TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure
---- PASS: TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure (0.00s)
+--- PASS: TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure (0.01s)
 === RUN   TestGeodataJobMigratesLegacyDirectoryBeforeRefresh
 --- PASS: TestGeodataJobMigratesLegacyDirectoryBeforeRefresh (0.00s)
 === RUN   TestCertRenewJobReportsClearAlertFailure
@@ -3870,13 +3894,13 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.504s
 === RUN   TestFetchNginxVersionsSeamIsReplaceable
 --- PASS: TestFetchNginxVersionsSeamIsReplaceable (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.028s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.032s
 === RUN   TestApplyAcceptsEnableDisable
 --- PASS: TestApplyAcceptsEnableDisable (0.00s)
 === RUN   TestApplyRejectsSandboxRootAndUnsupportedAction
 --- PASS: TestApplyRejectsSandboxRootAndUnsupportedAction (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/service	0.002s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/service	0.003s
 === RUN   TestRunMeasuresThroughput
 --- PASS: TestRunMeasuresThroughput (0.00s)
 === RUN   TestRunFailsWhenEverySampleFails
@@ -3890,7 +3914,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/service	0.002s
 === RUN   TestRunRejectsRedirectLoop
 --- PASS: TestRunRejectsRedirectLoop (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.209s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.207s
 === RUN   TestIdentityRoundTripIsPrivateAndImportsLegacy
 --- PASS: TestIdentityRoundTripIsPrivateAndImportsLegacy (0.00s)
 === RUN   TestLoadMetadataErrors
@@ -3960,7 +3984,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.004s
 === RUN   TestApplyRefusesSymlinkedManagedFile
 --- PASS: TestApplyRefusesSymlinkedManagedFile (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.003s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.007s
 === RUN   TestResolveDownloadsVerifiesAndCaches
 --- PASS: TestResolveDownloadsVerifiesAndCaches (0.00s)
 === RUN   TestResolveRejectsDigestMismatch
@@ -3974,7 +3998,7 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.003s
 === RUN   TestAssetNameCoversSupportedArchitectures
 --- PASS: TestAssetNameCoversSupportedArchitectures (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.005s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.009s
 === RUN   TestGenerateExtraTransportsKeepNonePrimaryInbound
 --- PASS: TestGenerateExtraTransportsKeepNonePrimaryInbound (0.00s)
 === RUN   TestGenerateExtraTransportsKeepTLSPrimaryInbound
@@ -4012,8 +4036,11 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.005s
 === RUN   TestProbeCamouflageRequiresHost
 --- PASS: TestProbeCamouflageRequiresHost (0.00s)
 === RUN   TestProbeCamouflageReachesLocalTLSFront
-2026/12/23 23:17:26 http: TLS handshake error from 127.0.0.1:48072: read tcp 127.0.0.1:37079->127.0.0.1:48072: use of closed network connection
 --- PASS: TestProbeCamouflageReachesLocalTLSFront (0.00s)
+=== RUN   TestProbeCamouflageReportsRedirectAsDegraded
+--- PASS: TestProbeCamouflageReportsRedirectAsDegraded (0.01s)
+=== RUN   TestProbeCamouflageRejectsUnreachableFront
+--- PASS: TestProbeCamouflageRejectsUnreachableFront (0.00s)
 === RUN   TestEditPortPreservesExistingNonLoopbackListenAuthorization
 --- PASS: TestEditPortPreservesExistingNonLoopbackListenAuthorization (0.00s)
 === RUN   TestEditExplicitNonLoopbackListenStillNeedsConfirmation
@@ -4285,10 +4312,10 @@ ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.005s
 === RUN   TestGenerateRejectsUnsafeCertPaths
 --- PASS: TestGenerateRejectsUnsafeCertPaths (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.041s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.048s
 === RUN   TestIsTTYRejectsCharacterDevicesWithoutTerminalWindow
 --- PASS: TestIsTTYRejectsCharacterDevicesWithoutTerminalWindow (0.00s)
 PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.003s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.002s
 ?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
 ?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]

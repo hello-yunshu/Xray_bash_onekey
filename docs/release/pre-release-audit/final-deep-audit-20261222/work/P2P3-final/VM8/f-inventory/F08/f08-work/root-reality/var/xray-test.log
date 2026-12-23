@@ -1,0 +1,5 @@
+-test -config /tmp/VM8-f2/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-1238345963.json
+-test -config /tmp/VM8-f2/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-3775917592.json
+-test -config /tmp/VM8-f2/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-1617769297.json
+-test -config /tmp/VM8-f2/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-4206240847.json
+-test -config /tmp/VM8-f2/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-1743857285.json

@@ -1,0 +1,5 @@
+2026-12-24 01:14:25 [INFO] cmd=update args=[apply --json] rc=0
+2026-12-24 01:14:25 [INFO] cmd=update args=[apply --json] rc=0
+2026-12-24 01:14:25 [INFO] cmd=update args=[apply --manifest-url http://127.0.0.1:58205/manifest-rollback.json --json] rc=1
+2026-12-24 01:14:25 [INFO] cmd=update args=[apply --manifest-url http://127.0.0.1:58205/manifest-downgrade.json --json] rc=4
+2026-12-24 01:14:25 [INFO] cmd=schedule args=[install --json] rc=0

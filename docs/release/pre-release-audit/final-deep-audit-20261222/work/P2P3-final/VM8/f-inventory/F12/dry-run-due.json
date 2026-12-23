@@ -1,0 +1,14 @@
+{
+  "certificateFile": "/tmp/VM8-f2/F12/acme-work/standalone/xray.crt",
+  "domain": "example.com",
+  "due": true,
+  "elapsedDays": 0,
+  "expired": false,
+  "keyFile": "/tmp/VM8-f2/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-23T17:14:20Z",
+  "notBefore": "2026-12-23T17:14:20Z",
+  "reason": "renew window reached (expires in 2160h0m0s)",
+  "remainingDays": 89,
+  "renewAt": "2026-12-23T16:14:20Z",
+  "renewBefore": "2161h0m0s"
+}

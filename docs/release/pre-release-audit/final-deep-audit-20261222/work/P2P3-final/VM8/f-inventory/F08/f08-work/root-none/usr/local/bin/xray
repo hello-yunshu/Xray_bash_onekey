@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' "$*" >> '/tmp/VM8-f2/F08/f08-work/root-none/var/xray-test.log'
+exit 0

@@ -1,0 +1,356 @@
+== F11 go=/tmp/gates-r9-idleleo bash=/tmp/bashpin host=aarch64
+$ systemctl is-system-running (rc=0 0.0s)
+  stdout: running
+PASS systemd is usable running after 0.0s
+$ systemctl stop xray (rc=5 0.01s)
+  stderr: Failed to stop xray.service: Unit xray.service not loaded.
+$ systemctl disable xray (rc=1 0.01s)
+  stderr: Failed to disable unit: Unit file xray.service does not exist.
+$ systemctl daemon-reload (rc=0 0.06s)
+$ systemctl reset-failed xray (rc=1 0.01s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.
+$ systemctl daemon-reload (rc=0 0.07s)
+$ systemctl enable --now xray (rc=0 0.06s)
+  stderr: Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+PASS probe unit enabled and started rc=0
+$ /tmp/gates-r9-idleleo service status --json (rc=0 0.01s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "active",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS service status exit 0 rc=0
+PASS status reports xray active active
+PASS status reports xray enabled enabled
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.0s)
+  stdout: Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210382]: idleleo-f11-start 1798039117389236090
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210423]: idleleo-f11-start 1798039117412515813
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:38 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...
+          Dec 23 23:18:38 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:38 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:39 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...
+          Dec 23 23:18:39 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:39 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.
+          Dec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm xray[217237]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:14 audit-vm xray[217237]: A unified platform for anti-censorship.
+          Dec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.078028 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.080460 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:14 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:14 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:14 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm xray[217512]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:14 audit-vm xray[217512]: A unified platform for anti-censorship.
+          Dec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.795188 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.798458 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm xray[217564]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:15 audit-vm xray[217564]: A unified platform for anti-censorship.
+          Dec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.464587 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.465303 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm xray[217595]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:15 audit-vm xray[217595]: A unified platform for anti-censorship.
+          Dec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.891877 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.895599 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:16 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:16 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:16 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:16 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:16 audit-vm xray[217746]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:16 audit-vm xray[217746]: A unified platform for anti-censorship.
+          Dec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.575750 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.578628 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:17 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:17 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:17 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:17 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:17 audit-vm xray[217785]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:17 audit-vm xray[217785]: A unified platform for anti-censorship.
+          Dec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.127241 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.131436 [Warning] common/errors: The feature WebSocket transport (with ALPN htt
+PASS journal contains the probe start marker count=7
+$ /tmp/gates-r9-idleleo service restart --container --json (rc=0 0.01s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "restart",
+            "unit": "xray.service",
+            "systemctl": "systemctl restart xray.service",
+            "exitCode": 0
+          }
+PASS service restart exit 0 rc=0 
+PASS restart report action restart
+PASS restart targets xray.service xray.service
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.01s)
+  stdout: Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210382]: idleleo-f11-start 1798039117389236090
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210423]: idleleo-f11-start 1798039117412515813
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:38 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...
+          Dec 23 23:18:38 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:38 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:39 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...
+          Dec 23 23:18:39 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:39 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.
+          Dec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm xray[217237]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:14 audit-vm xray[217237]: A unified platform for anti-censorship.
+          Dec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.078028 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.080460 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:14 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:14 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:14 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm xray[217512]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:14 audit-vm xray[217512]: A unified platform for anti-censorship.
+          Dec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.795188 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.798458 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm xray[217564]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:15 audit-vm xray[217564]: A unified platform for anti-censorship.
+          Dec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.464587 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.465303 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm xray[217595]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:15 audit-vm xray[217595]: A unified platform for anti-censorship.
+          Dec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.891877 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.895599 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:16 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:16 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:16 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:16 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:16 audit-vm xray[217746]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:16 audit-vm xray[217746]: A unified platform for anti-censorship.
+          Dec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.575750 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.578628 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:17 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:17 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:17 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:17 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:17 audit-vm xray[217785]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:17 audit-vm xray[217785]: A unified platform for anti-censorship.
+          Dec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.127241 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.131436 [Warning] common/errors: The feature WebSocket transport (with ALPN htt
+PASS restart added exactly one start 7 -> 8
+$ /tmp/gates-r9-idleleo service stop --container --json (rc=0 0.0s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "stop",
+            "unit": "xray.service",
+            "systemctl": "systemctl stop xray.service",
+            "exitCode": 0
+          }
+PASS service stop exit 0 rc=0
+$ /tmp/gates-r9-idleleo service status --json (rc=0 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "inactive",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS status reports xray inactive inactive
+$ /tmp/gates-r9-idleleo service start --container --json (rc=0 0.0s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "start",
+            "unit": "xray.service",
+            "systemctl": "systemctl start xray.service",
+            "exitCode": 0
+          }
+PASS service start exit 0 rc=0
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.0s)
+  stdout: Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210382]: idleleo-f11-start 1798039117389236090
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210423]: idleleo-f11-start 1798039117412515813
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:38 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...
+          Dec 23 23:18:38 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:38 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.
+          Dec 23 23:18:39 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...
+          Dec 23 23:18:39 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:39 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.
+          Dec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm xray[217237]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:14 audit-vm xray[217237]: A unified platform for anti-censorship.
+          Dec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.078028 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.080460 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:14 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:14 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:14 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:14 audit-vm xray[217512]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:14 audit-vm xray[217512]: A unified platform for anti-censorship.
+          Dec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.795188 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.798458 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm xray[217564]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:15 audit-vm xray[217564]: A unified platform for anti-censorship.
+          Dec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.464587 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.465303 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:15 audit-vm xray[217595]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:15 audit-vm xray[217595]: A unified platform for anti-censorship.
+          Dec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.891877 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.895599 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:16 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:16 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:16 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:16 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:16 audit-vm xray[217746]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:16 audit-vm xray[217746]: A unified platform for anti-censorship.
+          Dec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.575750 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.578628 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.
+          Dec 23 23:19:17 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:19:17 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:19:17 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:19:17 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:19:17 audit-vm xray[217785]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:19:17 audit-vm xray[217785]: A unified platform for anti-censorship.
+          Dec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.127241 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.131436 [Warning] common/errors: The feature WebSocket transport (with ALPN htt
+PASS start added exactly one start 8 -> 9
+$ /tmp/gates-r9-idleleo service logs --lines 100 --json (rc=0 0.01s)
+  stdout: {
+            "schemaVersion": 1,
+            "unit": "xray.service",
+            "lines": 100,
+            "journalctl": "journalctl -u xray.service -n 100 --no-pager",
+            "output": "Dec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.\nDec 23 23:18:38 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...\nDec 23 23:18:38 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:18:38 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.\nDec 23 23:18:38 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.\nDec 23 23:18:39 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xray...\nDec 23 23:18:39 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:18:39 audit-vm systemd[1]: Stopped xray.service - idleleo F12 probe xray.\nDec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:19:14 audit-vm xray[217237]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:19:14 audit-vm xray[217237]: A unified platform for anti-censorship.\nDec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.078028 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:19:14 audit-vm xray[217237]: 2026/12/23 23:19:14.080460 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 23 23:19:14 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 23 23:19:14 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:19:14 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 23 23:19:14 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:19:14 audit-vm xray[217512]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:19:14 audit-vm xray[217512]: A unified platform for anti-censorship.\nDec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.795188 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:19:14 audit-vm xray[217512]: 2026/12/23 23:19:14.798458 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:19:15 audit-vm xray[217564]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:19:15 audit-vm xray[217564]: A unified platform for anti-censorship.\nDec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.464587 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:19:15 audit-vm xray[217564]: 2026/12/23 23:19:15.465303 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 23 23:19:15 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 23 23:19:15 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:19:15 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 23 23:19:15 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:19:15 audit-vm xray[217595]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:19:15 audit-vm xray[217595]: A unified platform for anti-censorship.\nDec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.891877 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:19:15 audit-vm xray[217595]: 2026/12/23 23:19:15.895599 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 23 23:19:16 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 23 23:19:16 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:19:16 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 23 23:19:16 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:19:16 audit-vm xray[217746]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:19:16 audit-vm xray[217746]: A unified platform for anti-censorship.\nDec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.575750 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:19:16 audit-vm xray[217746]: 2026/12/23 23:19:16.578628 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 23 23:19:17 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 23 23:19:17 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:19:17 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 23 23:19:17 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:19:17 audit-vm xray[217785]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:19:17 audit-vm xray[217785]: A unified platform for anti-censorship.\nDec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.127241 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:19:17 audit-vm xray[217785]: 2026/12/23 23:19:17.131436 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 24 01:12:38 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 24 01:12:38 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 24 01:12:38 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 24 01:12:38 audit-vm systemd[1]: xray.service: Consumed 1.149s CPU time, 48.8M memory peak, 0B memory swap peak.\nDec 24 01:12:42 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 24 01:12:42 audit-vm idleleo-f11-probe[240544]: idleleo-f11-start 1798045962379489490\nDec 24 01:12:42 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 24 01:12:42 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 24 01:12:42 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 24 01:12:42 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 24 01:12:42 audit-vm idleleo-f11-probe[240574]: idleleo-f11-start 1798045962410739043\nDec 24 01:12:42 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 24 01:12:42 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 24 01:12:42 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 24 01:12:42 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 24 01:12:42 audit-vm idleleo-f11-probe[240616]: idleleo-f11-start 1798045962442377637\nDec 24 01:12:42 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 24 01:12:42 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 24 01:12:42 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 24 01:12:43 audit-vm systemd[1]: Started xray.service - idleleo F12 probe xray.\nDec 24 01:12:43 audit-vm systemd[1]: Stopping xray.service - idleleo F12 probe xra
+PASS service logs exit 0 rc=0
+PASS logs target xray.service xray.service
+PASS logs include the probe marker 
+$ /tmp/gates-r9-idleleo service restart --unit sshd --container --json (rc=2 0.0s)
+  stderr: unit "sshd" is not managed by idleleo
+PASS unmanaged unit refused with exit 2 rc=2
+PASS unmanaged unit error is explicit unit "sshd" is not managed by idleleo
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F11/sandbox-root service status --json (rc=2 0.0s)
+  stderr: service commands operate on the real system only (--root must be /)
+PASS sandbox root refused with exit 2 rc=2
+PASS sandbox refusal is explicit service commands operate on the real system only (--root must be /)
+$ systemctl stop xray (rc=0 0.0s)
+$ systemctl disable xray (rc=0 0.07s)
+  stderr: Removed "/etc/systemd/system/multi-user.target.wants/xray.service".
+$ systemctl daemon-reload (rc=0 0.07s)
+$ systemctl reset-failed xray (rc=1 0.01s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.

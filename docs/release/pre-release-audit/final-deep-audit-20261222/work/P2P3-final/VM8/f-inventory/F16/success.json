@@ -1,0 +1,46 @@
+{
+  "install": {
+    "alertServicePath": "/tmp/VM8-f2/F16/geodata-work/success/etc/systemd/system/idleleo-alert.service",
+    "configPath": "/tmp/VM8-f2/F16/geodata-work/success/etc/idleleo/schedule/jobs.json",
+    "degradedJobs": [
+      "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+    ],
+    "intervalSeconds": 3600,
+    "jobs": [
+      "auto-update",
+      "cert-renew",
+      "geodata-refresh",
+      "stats-collect"
+    ],
+    "schemaVersion": 1,
+    "servicePath": "/tmp/VM8-f2/F16/geodata-work/success/etc/systemd/system/idleleo-schedule.service",
+    "systemd": "sandbox-not-queried",
+    "timerPath": "/tmp/VM8-f2/F16/geodata-work/success/etc/systemd/system/idleleo-schedule.timer"
+  },
+  "run": {
+    "results": [
+      {
+        "at": "2026-12-23T17:14:44Z",
+        "detail": "migrated legacy GeoData directory to /tmp/VM8-f2/F16/geodata-work/success/etc/idleleo/share/xray; conflicting legacy copies kept in /tmp/VM8-f2/F16/geodata-work/success/usr/local/share/xray.legacy-migrate.256754; geoip.dat=381 bytes geosite.dat=631 bytes version=good; xray binary unavailable; skipped staged asset pre-validation; sandbox root, no service reload",
+        "job": "geodata-refresh",
+        "result": "ok"
+      }
+    ],
+    "root": "/tmp/VM8-f2/F16/geodata-work/success",
+    "schemaVersion": 1,
+    "startedAt": "2026-12-23T17:14:44Z"
+  },
+  "secondRun": {
+    "results": [
+      {
+        "at": "2026-12-23T17:14:44Z",
+        "detail": "geoip.dat=381 bytes geosite.dat=631 bytes version=good; xray binary unavailable; skipped staged asset pre-validation; sandbox root, no service reload",
+        "job": "geodata-refresh",
+        "result": "ok"
+      }
+    ],
+    "root": "/tmp/VM8-f2/F16/geodata-work/success",
+    "schemaVersion": 1,
+    "startedAt": "2026-12-23T17:14:44Z"
+  }
+}

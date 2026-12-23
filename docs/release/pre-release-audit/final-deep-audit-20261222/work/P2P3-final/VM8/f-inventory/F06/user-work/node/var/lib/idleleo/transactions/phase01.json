@@ -1,0 +1,109 @@
+[
+  {
+    "id": "1798046057837972160-252414",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865",
+    "newSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057840511088-252424",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+    "newSha256": "85cf7500451204506ce9ecbb6d193c5c3e7e73e317bcaac3debb718ff54a8290",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057922088088-252501",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "85cf7500451204506ce9ecbb6d193c5c3e7e73e317bcaac3debb718ff54a8290",
+    "newSha256": "a08ca5f0576a1511366c28cf8798829fbabf2b6becc8bda07d2acb821ffa3265",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057928682535-252525",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "a08ca5f0576a1511366c28cf8798829fbabf2b6becc8bda07d2acb821ffa3265",
+    "newSha256": "793eda3cda102cd6e09e1c50992d4352e1f8341155e4df33fd95fd5f75122a5c",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057951511890-252555",
+    "state": "ROLLED_BACK",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "793eda3cda102cd6e09e1c50992d4352e1f8341155e4df33fd95fd5f75122a5c",
+    "newSha256": "4aa75fc72895428b3524c062c413391d33088b6483e86c447b4c1e9c7294dba4",
+    "serviceExit": 1,
+    "reason": "injected service failure",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057960171430-252569",
+    "state": "REJECTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "793eda3cda102cd6e09e1c50992d4352e1f8341155e4df33fd95fd5f75122a5c",
+    "newSha256": "fdbf717d399a34809d50fed44829ec170b92af5b70c34144035a5fd44c810bef",
+    "validatorExit": 1,
+    "reason": "candidate rejected by validator (exit 1): ",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057969449556-252581",
+    "state": "FAILED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "793eda3cda102cd6e09e1c50992d4352e1f8341155e4df33fd95fd5f75122a5c",
+    "newSha256": "835db65abe23de0122dc5564f83cc3de053307a464334f3c51c50af818df4c67",
+    "reason": "injected write failure",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057982001364-252590",
+    "state": "ROLLED_BACK",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "793eda3cda102cd6e09e1c50992d4352e1f8341155e4df33fd95fd5f75122a5c",
+    "newSha256": "919b6bd2c3575613c5b080ab3c9e80bdae35a221d9f6bf9c2ae6e8223778a818",
+    "serviceExit": 1,
+    "reason": "injected service failure",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046057998995525-252614",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "793eda3cda102cd6e09e1c50992d4352e1f8341155e4df33fd95fd5f75122a5c",
+    "newSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+    "startedAt": "2026-12-23T17:14:17Z",
+    "updatedAt": "2026-12-23T17:14:17Z"
+  },
+  {
+    "id": "1798046058001549537-252624",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+    "newSha256": "7e71728c7ca5fb1d396fe108c7294cbfe94ea21447469b0ec3cf45223e0b1146",
+    "startedAt": "2026-12-23T17:14:18Z",
+    "updatedAt": "2026-12-23T17:14:18Z"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "action": "rolled-back",
+  "backupPath": "/tmp/VM8-f2/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "true (GNU coreutils) 9.4\nCopyright (C) 2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Jim Meyering.",
+  "installPath": "/tmp/VM8-f2/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:58205/manifest-rollback.json",
+  "newSha256": "a82c1b5fd392d72148d53992a860224ff3753cb2dc8909e9bdd1620e54ee1b88",
+  "newVersion": "0.2.1",
+  "platform": "linux-arm64",
+  "previousSha256": "2cb4efa8e41f4b4c3613541e0f137a246fcc534b4a86c92913372432541ac1ad",
+  "previousVersion": "0.2.0-phase04",
+  "schemaVersion": 1
+}

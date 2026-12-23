@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1798046058145494240-252804",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "fc69f4960acbf1dfdd753b3f3102a1a2104e714db605eb5050f533c02511f927",
+    "newSha256": "c87cd6d166be98868a1e24c4247c7043205963087465d698b585dba272fd7a17",
+    "startedAt": "2026-12-23T17:14:18Z",
+    "updatedAt": "2026-12-23T17:14:18Z"
+  },
+  {
+    "id": "1798046058147803043-252814",
+    "state": "COMMITTED",
+    "target": "/tmp/VM8-f2/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "c87cd6d166be98868a1e24c4247c7043205963087465d698b585dba272fd7a17",
+    "newSha256": "8e910d4207ff4e8756f9f59d148958b084f563074c49a456c22616d35bbb949a",
+    "startedAt": "2026-12-23T17:14:18Z",
+    "updatedAt": "2026-12-23T17:14:18Z"
+  }
+]

@@ -1,0 +1,143 @@
+== F27 go=/tmp/gates-r9-idleleo bash=/tmp/bashpin host=aarch64
+$ /tmp/gates-r9-idleleo --version (rc=0 0.01s)
+  stdout: idleleo 0.2.0-phase04（Go）
+PASS --version exit 0 rc=0
+PASS --version prints the candidate version expected='0.2.0-phase04' actual='idleleo 0.2.0-phase04（Go）'
+$ /tmp/gates-r9-idleleo version (rc=0 0.01s)
+  stdout: idleleo 0.2.0-phase04（Go）
+PASS version subcommand exit 0 rc=0
+PASS version subcommand prints the candidate version expected='0.2.0-phase04' actual='idleleo 0.2.0-phase04（Go）'
+$ /tmp/gates-r9-idleleo --help (rc=0 0.01s)
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS --help exit 0 rc=0
+$ /tmp/gates-r9-idleleo xray generate --help (rc=0 0.01s)
+  stdout: 用法：idleleo xray generate [options]
+          可用参数：--allow-non-loopback --backend VALUE --cert VALUE --cert-key VALUE --domain VALUE --email VALUE --flow VALUE --force --fragments-out VALUE --from-config VALUE --grpc-port VALUE --help --json --listen VALUE --mode VALUE --nginx-bin VALUE --nginx-out VALUE --out VALUE --path VALUE --port VALUE --private-key VALUE --private-key-file VALUE --public-port VALUE --redirect-port VALUE --role VALUE --server-names VALUE --service-name VALUE --short-id VALUE --target VALUE --transport VALUE --unknown-sni-policy VALUE --uuid VALUE --uuid5 VALUE --ws-port VALUE --xhttp-port VALUE
+          此帮助不会做任何更改。
+PASS xray generate --help exits before generating rc=0
+PASS help paths wrote nothing to the working dir found=[]
+$ /tmp/gates-r9-idleleo xray generate (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          reality mode requires --server-name or --domain
+PASS xray generate without --out exits 2 expected=2 actual=2
+$ /tmp/gates-r9-idleleo definitely-not-a-command (rc=2 0.01s)
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS unknown command exits 2 expected=2 actual=2
+$ /tmp/gates-r9-idleleo xray user add --uuid 11111111-2222-4333-8444-555555555555 --validator /bin/true (rc=2 0.01s)
+  stderr: 变更仅允许在带标记的一次性沙箱中执行
+PASS xray user add without --sandbox exits 2 expected=2 actual=2
+PASS sandbox refusal has a message 变更仅允许在带标记的一次性沙箱中执行
+PASS usage errors wrote nothing to the working dir found=[]
+$ /tmp/gates-r9-idleleo xray backup (rc=2 0.01s)
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS xray backup is absent (not_verified) expected=2 actual=2
+$ /tmp/gates-r9-idleleo xray restore (rc=2 0.01s)
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS xray restore is absent (not_verified) expected=2 actual=2
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F27/uninstall-root xray uninstall --container --json (rc=0 0.0s)
+  stdout: {
+            "removed": [
+              "etc/systemd/system/xray.service",
+              "usr/local/bin/xray",
+              "etc/idleleo/v1/metadata.json"
+            ],
+            "serviceStopped": false,
+            "serviceDisabled": false,
+            "configPreserved": true,
+            "warnings": []
+          }
+PASS sandbox uninstall exit 0 rc=0 
+PASS uninstall removed the systemd unit expected='etc/systemd/system/xray.service' removed=['etc/idleleo/v1/metadata.json', 'etc/systemd/system/xray.service', 'usr/local/bin/xray']
+PASS uninstall removed the managed binary expected='usr/local/bin/xray' removed=['etc/idleleo/v1/metadata.json', 'etc/systemd/system/xray.service', 'usr/local/bin/xray']
+PASS uninstall removed the manager metadata expected='etc/idleleo/v1/metadata.json' removed=['etc/idleleo/v1/metadata.json', 'etc/systemd/system/xray.service', 'usr/local/bin/xray']
+PASS uninstall preserves the config by default expected=True actual=True
+PASS sandbox uninstall stops no host service expected=False actual=False
+PASS config still exists after uninstall /tmp/VM8-f2/F27/uninstall-root/etc/idleleo/conf/xray/config.json
+PASS unit and binary are gone after uninstall unit/binary
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F27/uninstall-root xray uninstall --purge --container --json (rc=0 0.0s)
+  stdout: {
+            "removed": [
+              "etc/idleleo/conf/xray/config.json",
+              "etc/idleleo/conf/xray/traffic_blocker.json",
+              "etc/idleleo/conf/nginx",
+              "var/log/xray",
+              "etc/idleleo/backup"
+            ],
+            "serviceStopped": false,
+            "serviceDisabled": false,
+            "configPreserved": false,
+            "warnings": []
+          }
+PASS sandbox purge exit 0 rc=0 
+PASS purge reports the config as not preserved expected=False actual=False
+PASS purge removed the runtime config /tmp/VM8-f2/F27/uninstall-root/etc/idleleo/conf/xray/config.json
+PASS purge removed the managed nginx directory etc/idleleo/conf/nginx
+PASS purge removed the log directory var/log/xray
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F27/uninstall-root xray uninstall --purge --container --json (rc=0 0.0s)
+  stdout: {
+            "removed": [
+              "etc/idleleo/conf/xray/config.json",
+              "etc/idleleo/conf/xray/traffic_blocker.json",
+              "etc/idleleo/conf/nginx",
+              "var/log/xray",
+              "etc/idleleo/backup"
+            ],
+            "serviceStopped": false,
+            "serviceDisabled": false,
+            "configPreserved": false,
+            "warnings": []
+          }
+PASS second purge exit 0 rc=0 
+PASS second purge leaves no config /tmp/VM8-f2/F27/uninstall-root/etc/idleleo/conf/xray/config.json

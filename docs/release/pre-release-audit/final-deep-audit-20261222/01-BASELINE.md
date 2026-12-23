@@ -1,22 +1,31 @@
 # 01 — 基线、分支与环境
 
-- 审计日期：2026-12-22 / 2026-12-23（Asia/Shanghai）
+- 审计日期：2026-12-22 / 2026-12-23 / 2026-12-24（Asia/Shanghai）
 - 仓库：`Xray_bash_onekey`；审计分支：`audit/final-deep-audit-20261223`
 - 主 worktree：`/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey`
 - 审计起点 `main`：`50a277cbb4a10ba5f1359d65e9439b02073cfa6a`
 - 上一轮退回提交：`e9310bf52`（120 项统一 FULL_EQUIVALENT 与模板证据无效）
 - 恢复矩阵基线：`d18f3daaa` 以常规提交恢复 `c3b24bdb8` 基线（未使用 force-push，未改写历史）
-- 收口提交链：`159c74cc7`（实现/测试）、`6ea92373e`（收口与证据）、`b111ce6b6`（F 夹具修复）、`71784ec3e`（恢复 F10/F16/F21/F24 原期望并补齐 C-035/C-088/C-125/C-126/C-146/C-155 等测试）、`b3b8788a2`（删除 nginxtls stale i18n allowlist 条目）、**`2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea`（最终代码候选：保留 F14 原始期望且不声称旧 cron 保留的 degraded 文案）**
-- 远端审计分支推送前 HEAD：`d82fb948b064995666d0b67df4a8208a4ef382c1`；最终以常规 `git push origin audit/final-deep-audit-20261223` 更新（无 force-push、不改 main、不打 tag/Release）
-- Bash 稳定入口：v3.3.7 = `380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`（VM `/tmp/bashpin`）
+- 历史收口提交链：`159c74cc7`（实现/测试）、`6ea92373e`（收口与证据）、`b111ce6b6`（F 夹具修复）、`71784ec3e`、`b3b8788a2`、`2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea`（上一轮候选，历史记录，不再作为本轮最终候选）
+- 本轮返工起点（旧审计 HEAD）：`4e4057fd285b4ef9a655ea805c1cdfcc52ac64a1`
+- **本轮产品候选：`4be66828eced67b47cfac8ca1037d09e042b9f95`**（`feat(cli): add parity commands for audit rework`；15 files changed, 917 insertions(+), 52 deletions(-)）
+- 本轮审计矩阵、统计与文档作为产品候选之后的 docs-only 常规提交落盘；不整体回退此前 114 个已通过项，不修改 F01–F28 夹具期望。
+- Bash 稳定入口：v3.3.7 = `380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`（VM `/tmp/bashpin`；`install.sh` SHA256 `9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22`）
 - Go 预发布基线：`go-v0.3.0-rc.2`；本轮未创建任何 Go 正式 tag/Release
-- 约束：Go 通道仅允许 RC 预发布；Bash v3.3.7 继续为默认入口；不修改远程 API bridge 清单、不使用生产签名私钥；N11/R11 维持已批准 `INTENTIONAL_DIFFERENCE`；不将静态核对写成真机实测。
+- 约束：Go 通道仅允许 RC 预发布；Bash v3.3.7 继续为默认入口；不修改远程 API bridge 清单、不使用生产签名私钥；不将静态核对写成真机实测。
+
+## 本轮退工修正结论（基线状态）
+
+- 10 项未批准 `INTENTIONAL_DIFFERENCE` 已逐项处置：8 项实现等价/改判为 `FULL_EQUIVALENT` 或 `FULL_BETTER`；**C-256、C-315 属设计差异，未获用户批准，保持开放（`PARTIAL`）**。
+- 矩阵 406 行：`FULL_EQUIVALENT 322` / `FULL_BETTER 16` / `INTENTIONAL_DIFFERENCE 66` / `PARTIAL 2`；`open_total=2`（均为 P3）。
+- 基线既有 66 项 `INTENTIONAL_DIFFERENCE` 保留原有批准状态；本轮新增用户批准项：**0**；不得将未获批准的差异计为已批准，也不得宣称全部目标项关闭。
 
 ## 最终干净候选与环境
 
-- 干净 worktree：`/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/p2p3-r8`（detached `2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea`，`git status` 为空）
-- 二进制：VM `/tmp/gates-r8-idleleo`，SHA256 `b1c50a9e4080e3720f9335788e40001942c2fb7fa5494b1773109f8aac860888`，`vcs.revision=2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea`，`vcs.modified=false`
-- 构建命令：`CGO_ENABLED=0 go build -mod=vendor -trimpath -o /tmp/gates-r8-idleleo ./cmd/idleleo`
-- 验证环境：OrbStack VM `audit-vm`（Linux arm64，root + systemd + 真实 xray `/opt/xray/xray`、GeoData `/opt/idleleo-geodata`、Rill 管理二进制 `/opt/rill-xray-agent/bin/rill-xray-agent-manage`）
-- 证据目录：`work/P2P3-final/VM7/`（`l0/`、`f-inventory/`、`l0.log`、`f.log`）、`test-output-full-clean.log`、`test-output.log`
-- 未提交旧失败目录 `work/P2P3-final/VM6/` 不纳入交付、不宣称通过。
+- 产品候选：`4be66828eced67b47cfac8ca1037d09e042b9f95`（干净 checkout，detached；L0 证据由该候选源码构建 adapter）
+- 二进制：VM `/tmp/gates-r9-idleleo`，SHA256 `2cb4efa8e41f4b4c3613541e0f137a246fcc534b4a86c92913372432541ac1ad`，`vcs.revision=4be66828eced67b47cfac8ca1037d09e042b9f95`，`vcs.modified=false`
+- 构建命令：`CGO_ENABLED=0 go build -mod=vendor -trimpath -o /tmp/gates-r9-idleleo ./cmd/idleleo`（go1.27.4 linux/arm64）
+- L0 adapter 二进制 SHA256：`78a0751305770ef91b95e8c7499bd4940b6075e0fdac28d11f9348dd04f2e91b`（`SOURCE_BUILT_NATIVE_GO_L0`，`productCommit=4be66828eced67b47cfac8ca1037d09e042b9f95`）
+- 验证环境：OrbStack VM `audit-vm`（Linux arm64，Ubuntu 24.04.5，root + systemd + 真实 xray `/opt/xray/xray`、GeoData `/opt/idleleo-geodata`、Rill 管理二进制 `/opt/rill-xray-agent/bin/rill-xray-agent-manage`）
+- 最终证据目录：`work/P2P3-final/VM8/`（`l0/`、`f-inventory/`、`l0.log`、`f.log`）、`test-output-full-clean.log`（4321 行）、`test-output.log`、`VERIFICATION.md`
+- `work/P2P3-final/VM7/` 为上一轮（旧候选 `2a161ed4d...` / 旧二进制 `b1c50a9e...`）历史证据，仅作背景保留，不作为本轮最终证据。

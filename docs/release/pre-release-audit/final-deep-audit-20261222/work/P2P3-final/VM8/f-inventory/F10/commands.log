@@ -1,0 +1,283 @@
+== F10 go=/tmp/gates-r9-idleleo bash=/tmp/bashpin host=aarch64
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray generate --mode reality-balance --role primary --uuid eeeeeeee-4444-4444-8444-444444444444 --short-id abcd1234 --server-names example.com --out /tmp/VM8-f2/F10/f10-work/reality-root/config.json --nginx-out /tmp/VM8-f2/F10/f10-work/reality-nginx.conf --fragments-out /tmp/VM8-f2/F10/f10-work/reality-root/fragments --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality-balance",
+            "transport": "raw",
+            "port": 9443,
+            "publicPort": 443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+            "spiderX": "/api/status/m7cwcp0c",
+            "shortId": "abcd1234",
+            "shortIds": [
+              "abcd1234"
+            ],
+            "privateKey": "7z0GU6Zufiwy8zeday6_GN67QCv_QSwjHALOUgcUtOM",
+            "publicKey": "2xeo4JJ39upicLFQJKrLTaCvBJkA_2tV3_ghqOBOwEU",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://eeeeeeee-4444-4444-8444-444444444444@example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=2xeo4JJ39upicLFQJKrLTaCvBJkA_2tV3_ghqOBOwEU&sid=abcd1234&type=raw#idleleo-reality-balance",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality-balance\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: eeeeeeee-4444-4444-8444-444444444444\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: 2xeo4JJ39upicLFQJKrLTaCvBJkA_2tV3_ghqOBOwEU\n      short-id: abcd1234\n",
+            "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
+            "nginxFragments": {
+              "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
+              "127.0.0.1.realityServers": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n",
+              "example.com.serverNames": "example.com reality;\n"
+            },
+            "balanceRole": "primary",
+            "warnings": []
+          }
+PASS generate reality-balance rc=0 {
+  "mode": "reality-balance",
+  "transport": "raw",
+  "port": 9443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary"
+PASS generated Reality anchor keeps the commented TLSv1.2 map entry 
+stream {
+    map $ssl_preread_protocol $is_valid_protocol {
+        #TLSv1.2    1;
+        TLSv1.3    1;
+        default    0;
+    }
+
+    map $ssl_preread_server_name $sni_upstream {
+        include /tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/*.serverNames;
+        default deny;
+    }
+
+    map "$sni_upstream:$is_valid_protocol" $final_upstream {
+        # 格式：上游名称:协议标记 => 最终上游
+   
+$ /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/sbin/nginx -t -p /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/ -c /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf (rc=0 0.01s)
+  stderr: nginx: the configuration file /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf syntax is ok
+          nginx: configuration file /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf test is successful
+PASS real nginx -t accepts the generated Reality install nginx: the configuration file /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf test is successful
+
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.2+ --json (rc=0 0.0s)
+  stdout: {
+            "mode": "Reality",
+            "version": "1.2+",
+            "changed": true,
+            "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+            "reloaded": false,
+            "warnings": [
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS reality tls 1.2+ rc=0 {
+  "mode": "Reality",
+  "version": "1.2+",
+  "changed": true,
+  "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+  "reloaded": false,
+  "warnings": [
+    "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+  
+PASS 1.2+ uncomments the Reality map entry 
+stream {
+    map $ssl_preread_protocol $is_valid_protocol {
+        TLSv1.2    1;
+        TLSv1.3    1;
+        default    0;
+    }
+
+    map $ssl_preread_server_name $sni_upstream {
+        include /tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/*.serverNames;
+        default deny;
+    }
+
+    map "$sni_upstream:$is_valid_protocol" $final_upstream {
+        # 格式：上游名称:协议标记 => 最终上游
+    
+PASS json mode=Reality {"mode": "Reality", "version": "1.2+", "changed": true, "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf", "reloaded": false, "warnings": ["managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]}
+PASS json version=1.2+ 
+PASS json changed=true 
+PASS json file is the stream anchor 
+PASS sandbox root does not reload 
+PASS json warns about the skipped reload ["managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.2+ --json (rc=0 0.0s)
+  stdout: {
+            "mode": "Reality",
+            "version": "1.2+",
+            "changed": false,
+            "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+            "reloaded": false,
+            "warnings": []
+          }
+PASS repeating 1.2+ is a no-op {
+  "mode": "Reality",
+  "version": "1.2+",
+  "changed": false,
+  "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+  "reloaded": false,
+  "warnings": []
+}
+
+PASS no-op repeat leaves the config tree unchanged 
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.3 --json (rc=0 0.0s)
+  stdout: {
+            "mode": "Reality",
+            "version": "1.3",
+            "changed": true,
+            "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+            "reloaded": false,
+            "warnings": [
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS 1.3 comments the Reality map entry back {
+  "mode": "Reality",
+  "version": "1.3",
+  "changed": true,
+  "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+  "reloaded": false,
+  "warnings": [
+    "managed nginx service is not managed on this root
+PASS 1.3 reports changed {"mode": "Reality", "version": "1.3", "changed": true, "file": "/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf", "reloaded": false, "warnings": ["managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]}
+PASS 1.3 round-trips to the generated bytes 
+PASS Bash tls_type choice 2 rc=0 
+PASS Bash TLSv1.2+ output is byte-identical to Go bash=f21bfd6c7b060932c1c1f8a70903a2bd163be59d502b4763ddb36005bb2134b9 go=f21bfd6c7b060932c1c1f8a70903a2bd163be59d502b4763ddb36005bb2134b9
+PASS Bash tls_type choice 1 rc=0 
+PASS Bash TLSv1.3 output is byte-identical to Go bash=88028cd8e4e88d1cfdf0fc505ee99cc369e990365c6578d628635b578c68435a go=88028cd8e4e88d1cfdf0fc505ee99cc369e990365c6578d628635b578c68435a
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 9.9 (rc=2 0.01s)
+  stdout: 用法：idleleo xray tls [options]
+          可用参数：--container --help --json --version VALUE
+          此帮助不会做任何更改。
+PASS invalid version exits 2 用法：idleleo xray tls [options]
+可用参数：--container --help --json --version VALUE
+此帮助不会做任何更改。
+
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls (rc=2 0.01s)
+  stdout: 用法：idleleo xray tls [options]
+          可用参数：--container --help --json --version VALUE
+          此帮助不会做任何更改。
+PASS missing --version exits 2 用法：idleleo xray tls [options]
+可用参数：--container --help --json --version VALUE
+此帮助不会做任何更改。
+
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.3 --bogus (rc=2 0.01s)
+  stderr: unknown flag: --bogus
+PASS unknown flag exits 2 unknown flag: --bogus
+
+PASS rejected TLS commands leave the tree unchanged 
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.2+ (rc=1 0.01s)
+  stderr: 操作失败：nginx -t rejected the configuration (exit 1): 2026/12/24 01:14:19 [emerg] 253553#253553: unknown directive "bogus_directive" in /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf:7
+          nginx: configuration file /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf test failed; the TLS setting was restored
+PASS broken nginx makes the switch fail and restores 操作失败：nginx -t rejected the configuration (exit 1): 2026/12/24 01:14:19 [emerg] 253553#253553: unknown directive "bogus_directive" in /tmp/VM8-f2/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf:7
+nginx: configuration file /tmp/VM8-f2/F10/f10-work/real
+PASS failed switch leaves the previous TLS bytes in place 
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.2+ (rc=0 0.0s)
+  stdout: mode=Reality version=1.2+ changed=true file=/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf reloaded=false
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+PASS restored nginx lets the same switch succeed mode=Reality version=1.2+ changed=true file=/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf reloaded=false
+warning=managed nginx service is not managed on this root; reload s
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/reality-root xray tls --version 1.3 (rc=0 0.01s)
+  stdout: mode=Reality version=1.3 changed=true file=/tmp/VM8-f2/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf reloaded=false
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/tls-root xray generate --mode tls --transport ws --domain example.com --port 443 --uuid eeeeeeee-4444-4444-8444-444444444444 --out /tmp/VM8-f2/F10/f10-work/tls-root/config.json --nginx-out /tmp/VM8-f2/F10/f10-work/tls-server.conf --fragments-out /tmp/VM8-f2/F10/f10-work/tls-root/fragments --json (rc=0 0.0s)
+  stdout: {
+            "mode": "tls",
+            "transport": "ws",
+            "port": 10000,
+            "publicPort": 443,
+            "listen": "127.0.0.1",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+                "email": "me@hey.run",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+            "privateKey": "",
+            "publicKey": "",
+            "serverName": "example.com",
+            "shareUri": "vless://eeeeeeee-4444-4444-8444-444444444444@example.com:443?encryption=none&security=tls&sni=example.com&type=ws&path=/211398/&host=example.com#idleleo-tls",
+            "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: eeeeeeee-4444-4444-8444-444444444444\n    network: ws\n    udp: true\n    tls: true\n    servername: example.com\n    ws-opts:\n      path: /211398/\n      headers:\n        Host: example.com\n",
+            "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 443 ssl reuseport;\n    listen [::]:443 ssl reuseport;\n    http2 on;\n    listen 443 quic reuseport;\n    listen [::]:443 quic reuseport;\n\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       /etc/idleleo/cert/xray.crt;\n    ssl_certificate_key   /etc/idleleo/cert/xray.key;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           example.com;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /211398/ {\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $http_host;\n        proxy_pass http://xray-ws-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
+            "nginxFragments": {
+              "01-xray-80.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 80;\n    listen [::]:80;\n    server_name example.com;\n\n    location ^~ /.well-known/acme-challenge/ {\n        root /etc/idleleo/conf;\n        default_type \"text/plain\";\n        allow all;\n    }\n    location = /.well-known/acme-challenge/ {\n        return 404;\n    }\n\n    location / {\n        return 301 https://example.com$request_uri;\n    }\n}\n",
+              "02-xray-server.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nupstream xray-ws-server {\n    include /etc/idleleo/conf/nginx/*.wsServers;\n}\n\n",
+              "127.0.0.1.wsServers": "server 127.0.0.1:10000 weight=50 max_fails=2 fail_timeout=10;\n"
+            },
+            "warnings": []
+          }
+PASS generate TLS ws rc=0 {
+  "mode": "tls",
+  "transport": "ws",
+  "port": 10000,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+      "email": "me@hey.run",
+      "level": 0,
+$ /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/sbin/nginx -t -p /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/ -c /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/conf/nginx.conf (rc=0 0.01s)
+  stderr: nginx: the configuration file /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/conf/nginx.conf syntax is ok
+          nginx: configuration file /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/conf/nginx.conf test is successful
+PASS real nginx -t accepts the TLS install nginx: the configuration file /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /tmp/VM8-f2/F10/f10-work/tls-root/usr/local/nginx/conf/nginx.conf test is successful
+
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/tls-root xray tls --version 1.2+ (rc=1 0.01s)
+  stderr: 操作失败：TLS mode serves h3/quic, which requires TLS 1.3; TLSv1.2 cannot be enabled
+PASS TLS install refuses TLSv1.2 (h3/quic) 操作失败：TLS mode serves h3/quic, which requires TLS 1.3; TLSv1.2 cannot be enabled
+
+PASS refused TLSv1.2 leaves the server block untouched 
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/tls-root xray tls --version 1.3 --json (rc=0 0.01s)
+  stdout: {
+            "mode": "TLS",
+            "version": "1.3",
+            "changed": true,
+            "file": "/tmp/VM8-f2/F10/f10-work/tls-root/etc/idleleo/conf/nginx/03-xray-https.conf",
+            "reloaded": false,
+            "warnings": [
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS TLS install pins ssl_protocols to TLSv1.3 {
+  "mode": "TLS",
+  "version": "1.3",
+  "changed": true,
+  "file": "/tmp/VM8-f2/F10/f10-work/tls-root/etc/idleleo/conf/nginx/03-xray-https.conf",
+  "reloaded": false,
+  "warnings": [
+    "managed nginx service is not managed on this root; 
+PASS TLS json mode/file {"mode": "TLS", "version": "1.3", "changed": true, "file": "/tmp/VM8-f2/F10/f10-work/tls-root/etc/idleleo/conf/nginx/03-xray-https.conf", "reloaded": false, "warnings": ["managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]}
+PASS Bash tls_type TLS choice 2 rc=0 
+PASS Bash TLSv1.3 ssl_protocols line is byte-identical to Go bash=aa6dd713cae9144d1d7a9f444d7529c778d65c85e8e4362df0d2ea0d119509c4 go=aa6dd713cae9144d1d7a9f444d7529c778d65c85e8e4362df0d2ea0d119509c4
+$ /tmp/gates-r9-idleleo --lang en --root /tmp/VM8-f2/F10/f10-work/gate-no-metadata xray tls --version 1.3 (rc=3 0.01s)
+  stderr: not installed: manager metadata is missing; read-only commands create no files
+PASS root without metadata exits 3 not installed: manager metadata is missing; read-only commands create no files
+
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/gate-no-front xray tls --version 1.3 (rc=1 0.01s)
+  stderr: 操作失败：this install is not a managed Nginx front: no $ssl_preread_protocol map under /tmp/VM8-f2/F10/f10-work/gate-no-front/etc/idleleo/conf/nginx
+PASS root without a managed front exits 1 操作失败：this install is not a managed Nginx front: no $ssl_preread_protocol map under /tmp/VM8-f2/F10/f10-work/gate-no-front/etc/idleleo/conf/nginx
+
+$ /tmp/gates-r9-idleleo --root /tmp/VM8-f2/F10/f10-work/gate-one-mode xray tls --version 1.3 (rc=1 0.01s)
+  stderr: 操作失败：the current install mode "None" has no managed Nginx TLS front
+PASS ws-only install exits 1 操作失败：the current install mode "None" has no managed Nginx TLS front
+
