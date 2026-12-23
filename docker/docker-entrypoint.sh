@@ -66,7 +66,7 @@ _stop_services() {
 
 case "${1:-idleleo}" in
     idleleo|start|supervise)
-        exec "$GO_IDLELEO" container supervise --container
+        exec env IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY "$GO_IDLELEO" container supervise --container
         ;;
     shell|bash)
         shift
