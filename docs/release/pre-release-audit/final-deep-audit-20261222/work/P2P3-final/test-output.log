@@ -1,0 +1,19 @@
+# command: go test ./internal/logging ./internal/host ./internal/geodata ./internal/netcfg ./internal/tcpcfg ./internal/schedule ./internal/xraycfg ./internal/rill ./internal/reinstall -count=1
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/logging	0.465s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.968s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.841s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.810s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.607s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	2.695s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.386s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	1.129s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/reinstall	0.831s
+EXIT=0
+
+# command: go test ./internal/cli -run 'TestMutatingInvocation|TestLogInvocation|TestXrayBalance|TestRillUninstall|TestRill' -count=1
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	1.420s
+EXIT=0
+
+# command: go build -trimpath -o /tmp/idleleo-p2p3-final ./cmd/idleleo
+d26408d2d0456881418aabd6c00ed4c35256d2a6d867af92b6eaebb235ecf294  /tmp/idleleo-p2p3-final
+BUILD_EXIT=0
