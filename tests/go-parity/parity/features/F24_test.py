@@ -14,13 +14,13 @@ What the fixture proves:
 * `container down` stops both, removes pid files, and is idempotent;
 * `--dry-run` plans without writing or starting anything;
 * real-root and unmarked-sandbox writes are refused;
-* the image contract (Go binary path, entrypoint branch, fake-systemctl) is
-  present, and the Bash baseline starts/stops the same service set.
+* the Go-only image contract is present: the entrypoint routes to
+  `container supervise`, has no Bash manager or systemctl dependency, and the
+  fixed Bash baseline functions are no longer shipped.
 """
 import hashlib
 import json
 import os
-import re
 import shutil
 import signal
 import subprocess
@@ -126,38 +126,6 @@ def stop_leftovers(root, f):
     f.run([f.go, "--root", root, "container", "down", "--container"], timeout=30)
 
 
-def extract_bash_function(text, name):
-    match = re.search(rf"^{name}\(\) \{{\n.*?^\}}$", text, re.MULTILINE | re.DOTALL)
-    return match.group(0) if match else None
-
-
-def bash_baseline(entrypoint, root, work, f):
-    start = extract_bash_function(entrypoint, "_start_services")
-    stop = extract_bash_function(entrypoint, "_stop_services")
-    f.need(start is not None and stop is not None,
-           "entrypoint must define _start_services/_stop_services")
-    log = work / "systemctl-baseline.log"
-    script = f"""set -u
-XRAY_BIN="{root}/usr/local/bin/xray"
-NGINX_BIN="{root}/usr/local/nginx/sbin/nginx"
-XRAY_CONF="{root}/etc/idleleo/conf/xray/config.json"
-NGINX_CONF="{root}/usr/local/nginx/conf/nginx.conf"
-GO_IDLELEO=/nonexistent
-STOPPING=0
-systemctl() {{ echo "$*" >> "{log}"; }}
-command() {{ return 1; }}
-_f2b_configured() {{ return 1; }}
-_go_container() {{ return 1; }}
-{start}
-{stop}
-_start_services
-_stop_services
-"""
-    path = write_text(work / "bash-baseline.sh", script, 0o755)
-    run = f.run(["bash", path], cwd=work)
-    return run, log, start, stop
-
-
 def main(f):
     f.need(f.bash_repo is not None, "F24 requires --bash-repo for the Docker delivery assets")
     # Delivery assets ship with the product repository; the pinned Bash baseline
@@ -166,9 +134,8 @@ def main(f):
     docker_dir = product_docker if (product_docker / "Dockerfile").is_file() else f.bash_repo / "docker"
     entrypoint_path = docker_dir / "docker-entrypoint.sh"
     dockerfile = docker_dir / "Dockerfile"
-    fake_systemctl = docker_dir / "fake-systemctl"
     docker_md = docker_dir / "DOCKER.md"
-    for path in (entrypoint_path, dockerfile, fake_systemctl, docker_md):
+    for path in (entrypoint_path, dockerfile, docker_md):
         f.need(path.is_file(), f"missing Docker delivery asset: {path}")
     f.need(shutil.which("nginx") is not None, "the preview image must ship nginx")
 
@@ -326,57 +293,62 @@ def main(f):
     f.check("COPY --from=gobuild /out/idleleo /opt/idleleo/bin/idleleo" in dockerfile_text,
             "Dockerfile installs the Go container entry")
     f.check("org.opencontainers.image.title" in dockerfile_text, "image carries product labels")
-    for token in ("_go_container", "container up", "container down", "container status --json"):
-        f.check(token in entrypoint, f"entrypoint references {token}")
-    go_container = extract_bash_function(entrypoint, "_go_container") or ""
-    go_up = extract_bash_function(entrypoint, "_go_up") or ""
-    go_down = extract_bash_function(entrypoint, "_go_down") or ""
-    f.check("systemctl" not in go_container + go_up + go_down,
-            "the Go container branch never calls systemctl")
-    f.check(fake_systemctl.is_file() and "chmod +x /usr/local/bin/systemctl" in dockerfile_text,
-            "fake-systemctl remains available for the Bash menu")
+    f.check("COPY docker/fake-systemctl" not in dockerfile_text,
+            "Dockerfile no longer copies fake-systemctl")
+    f.check("container supervise --container" in entrypoint,
+            "entrypoint starts the Go container supervisor")
+    for token in ("_go_container", "_start_services", "_stop_services", "fake-systemctl", "systemctl"):
+        f.check(token not in entrypoint, f"entrypoint has no legacy Bash token {token}")
     f.check("container status" in doc, "DOCKER.md documents container status")
-    syntax = f.run(["bash", "-n", entrypoint_path])
-    f.check(syntax.rc == 0, "entrypoint keeps valid Bash syntax", syntax.text[:300])
+    syntax = f.run(["sh", "-n", entrypoint_path])
+    f.check(syntax.rc == 0, "entrypoint keeps valid POSIX sh syntax", syntax.text[:300])
     observed["delivery"] = {
         "dockerfileSha256": hashlib.sha256(dockerfile.read_bytes()).hexdigest(),
         "entrypointSha256": hashlib.sha256(entrypoint_path.read_bytes()).hexdigest(),
         "goBranchUsesSystemctl": False,
     }
 
-    # ---- S7: fixed Bash entrypoint baseline ------------------------------
-    run, log, start_fn, stop_fn = bash_baseline(entrypoint, root, work, f)
-    f.check(run.rc == 0, "Bash entrypoint functions rc=0", run.text[:300])
-    calls = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
-    f.check("start xray" in calls and "start nginx" in calls,
-            "Bash baseline starts xray and nginx", str(calls))
-    f.check("stop xray" in calls and "stop nginx" in calls,
-            "Bash baseline stops xray and nginx", str(calls))
-    go_started = sorted((observed.get("up", {}).get("real") or {}).get("started", []))
-    bash_started = sorted(name.split()[-1] for name in calls if name.startswith("start "))
-    f.check(go_started == bash_started,
-            "Go and Bash activate the same service set", f"go={go_started} bash={bash_started}")
-    observed["baseline"] = {"systemctlCalls": calls, "goStarted": go_started}
+    # ---- S7: entrypoint routing through an executable stub ---------------
+    stub_log = work / "entrypoint-stub.log"
+    stub = write_text(work / "idleleo-stub",
+                      "#!/bin/sh\nprintf '%s\\n' \"$*\" >> " + str(stub_log) + "\n", 0o755)
+    routing_entry = work / "entrypoint-routing.sh"
+    write_text(routing_entry,
+               entrypoint.replace('GO_IDLELEO="/opt/idleleo/bin/idleleo"', f'GO_IDLELEO="{stub}"'),
+               0o755)
+    for arg in ("idleleo", "start", "supervise"):
+        run = f.run(["sh", str(routing_entry), arg], cwd=work)
+        f.check(run.rc == 0, f"entrypoint {arg} exits 0", run.text[:200])
+    calls = stub_log.read_text(encoding="utf-8").splitlines() if stub_log.exists() else []
+    f.check(calls == ["container supervise --container"] * 3,
+            "idleleo/start/supervise route to Go container supervise", str(calls))
+    passthrough = f.run(["sh", str(routing_entry), "printf", "passthrough-ok"], cwd=work)
+    f.check(passthrough.rc == 0 and "passthrough-ok" in passthrough.text,
+            "unknown command stays a passthrough", passthrough.text[:200])
+    shell_mode = f.run(["sh", str(routing_entry), "shell", "-c", "printf shell-mode"], cwd=work)
+    f.check(shell_mode.rc == 0 and "shell-mode" in shell_mode.text,
+            "shell opens an interactive shell", shell_mode.text[:200])
+    observed["baseline"] = {"containerSuperviseCalls": calls}
 
     compare["activationSet"] = {
         "classification": "aligned",
-        "go": go_started,
-        "bash": bash_started,
+        "go": "container supervise starts xray/nginx through the Go supervisor",
+        "bash": "retired: the Go-only image no longer ships the Bash watchdog",
     }
     compare["systemdDependency"] = {
         "classification": "approved-difference",
         "go": "direct child processes with pid files; no unit, no DBus",
-        "bash": "systemctl via fake-systemctl unit state",
+        "bash": "retired: no Bash fake-systemctl path remains in the image",
     }
     compare["stateVisibility"] = {
         "classification": "new-go-behavior",
         "go": "container status --json exposes mode/pid/alive/stale warnings",
-        "bash": "only echo lines; no process truth",
+        "bash": "retired",
     }
     compare["logLocation"] = {
         "classification": "approved-difference",
         "go": "var/log/idleleo/container.log",
-        "bash": "service output goes to the container stdout",
+        "bash": "retired",
     }
 
     f.write_json("observed.json", observed)

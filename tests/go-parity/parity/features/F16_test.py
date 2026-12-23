@@ -249,8 +249,14 @@ def success_path(f, origin, work):
                 f"{asset} is 0644", mode_of(path) if path.exists() else "missing")
     f.check(target.is_dir() and (target.stat().st_mode & 0o777) == 0o755,
             "geodata dir is 0755", mode_of(target) if target.exists() else "missing")
-    f.check(entries(target) == sorted(ASSETS),
-            "geodata dir holds exactly the two assets", str(entries(target)))
+    f.check(entries(target) == sorted(list(ASSETS) + [".managed-manifest.json"]),
+            "geodata dir holds the two assets and managed manifest", str(entries(target)))
+    manifest = read_json(target / ".managed-manifest.json")
+    f.check(manifest.get("version") == "good"
+            and manifest.get("assets", {}).get("geoip.dat") == hashlib.sha256(GEOIP_GOOD).hexdigest()
+            and manifest.get("assets", {}).get("geosite.dat") == hashlib.sha256(GEOSITE_GOOD).hexdigest(),
+            "managed manifest pins the installed version and asset digests",
+            json.dumps(manifest)[:200])
 
     f.check(state_path.is_file(), "state.json exists", str(state_path))
     f.check(state_path.is_file() and (state_path.stat().st_mode & 0o777) == 0o640,
@@ -285,7 +291,7 @@ def success_path(f, origin, work):
                 f"{asset} is unchanged by the second run")
     state2 = read_json(state_path)
     f.check(state2.get("runs") == 2, "state records the second run", str(state2.get("runs")))
-    f.check(entries(target) == sorted(ASSETS), "second run leaves no residue",
+    f.check(entries(target) == sorted(list(ASSETS) + [".managed-manifest.json"]), "second run leaves no residue",
             str(entries(target)))
 
     metadata = read_json(sb / "etc/idleleo/conf/xray/geo_version.json")
@@ -326,7 +332,8 @@ def failure_matrix(f, origin, work):
         f.check(bool(detail), f"{tag}: failure detail is recorded", detail[:200])
         f.check(before == after, f"{tag}: previous assets stay byte-identical",
                 f"{before[:12]} != {after[:12]}")
-        f.check(names == sorted(ASSETS), f"{tag}: no temp or stage residue", str(names))
+        f.check(set(ASSETS) <= set(names) <= set(ASSETS) | {".managed-manifest.json"},
+                f"{tag}: no temp or stage residue", str(names))
         f.check(job_state.get("result") == "failed",
                 f"{tag}: state records the failure", json.dumps(job_state)[:200])
 

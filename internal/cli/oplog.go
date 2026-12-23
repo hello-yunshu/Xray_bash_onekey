@@ -15,7 +15,7 @@ var mutatingSubcommands = map[string]map[string]bool{
 	"xray": {
 		"install": true, "reinstall": true, "uninstall": true, "edit": true,
 		"update": true, "block": true, "tls": true, "balance": true,
-		"ws": true, "port": true, "email": true, "relay": true,
+		"ws": true, "port": true, "email": true,
 	},
 	"change":    {"port": true, "uuid": true, "transport": true, "mode": true, "path": true, "email": true, "domain": true, "sni": true},
 	"stats":     {"enable": true, "disable": true, "reset": true, "repair-listen": true, "cleanup-legacy": true},

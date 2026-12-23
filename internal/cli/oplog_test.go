@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
@@ -47,5 +48,27 @@ func TestLogInvocationAppendsRedactedRecordWithPrivatePermissions(t *testing.T) 
 	}
 	if warn.Len() != 0 {
 		t.Fatalf("warnings: %s", warn.String())
+	}
+}
+
+func TestRefusedFail2banInstallWithoutBinaryLeavesNoOperationLog(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, ".idleleo-phase01-sandbox"),
+		[]byte("I_ACCEPT_DISPOSABLE_SANDBOX\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", t.TempDir())
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "fail2ban", "install", "--json"},
+		Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if code != 1 {
+		t.Fatalf("rc=%d out=%q err=%q", code, out.String(), errOut.String())
+	}
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 1 || entries[0].Name() != ".idleleo-phase01-sandbox" {
+		t.Fatalf("refused install must not write files: %v", entries)
 	}
 }

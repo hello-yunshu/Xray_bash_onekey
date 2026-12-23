@@ -42,6 +42,13 @@ type config struct {
 	langExplicit bool
 	// Capture typed config-edit errors for the menu before CLI formatting.
 	onConfigEditFailure func(error)
+	logState            *operationLogState
+}
+
+// operationLogState lets a command that refused before making any change
+// suppress the append-only operation log, keeping refused calls byte-free.
+type operationLogState struct {
+	suppressed bool
 }
 
 // Run returns a stable Phase 01 exit code.
@@ -53,7 +60,7 @@ func Run(ctx context.Context, args []string, opts Options) int {
 	if opts.Err == nil {
 		opts.Err = os.Stderr
 	}
-	cfg := config{root: "/", lang: "zh"}
+	cfg := config{root: "/", lang: "zh", logState: &operationLogState{}}
 	langExplicit := false
 	var cmd string
 	var rest []string
@@ -150,7 +157,7 @@ func Run(ctx context.Context, args []string, opts Options) int {
 		}
 	}
 	rc := dispatch(ctx, opts, cfg, cmd, rest)
-	if isMutatingInvocation(cmd, rest) {
+	if isMutatingInvocation(cmd, rest) && (cfg.logState == nil || !cfg.logState.suppressed) {
 		logInvocation(cfg.root, cmd, rest, rc, opts.Err)
 	}
 	return rc

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Go-native container entrypoint: no Bash manager, no shell watchdog and no
-# fake systemctl. The Go supervisor owns start, liveness convergence and
-# graceful stop (SIGTERM/SIGINT).
+# host unit manager shim. The Go supervisor owns start, liveness convergence
+# and graceful stop (SIGTERM/SIGINT).
 set -eu
 GO_IDLELEO="/opt/idleleo/bin/idleleo"
 case "${1:-idleleo}" in
@@ -9,7 +9,8 @@ case "${1:-idleleo}" in
         exec "$GO_IDLELEO" container supervise --container
         ;;
     shell|bash)
-        exec /bin/sh
+        shift
+        exec /bin/sh "$@"
         ;;
     *)
         exec "$@"
