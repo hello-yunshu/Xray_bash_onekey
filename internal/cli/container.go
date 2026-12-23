@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/signal"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/container"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
 // containerCommand activates the managed services without assuming systemd.
@@ -101,6 +103,11 @@ func containerSupervise(ctx context.Context, opts Options, cfg config, spec cont
 	up := func() int {
 		rep, err := container.Up(ctx, spec)
 		if err != nil {
+			var se *store.Error
+			if errors.As(err, &se) && se.Kind == store.KindNotFound {
+				fmt.Fprintf(opts.Err, "container supervisor: no managed configuration installed: %v\n", err)
+				return 0
+			}
 			fmt.Fprintf(opts.Err, "container up failed: %v\n", err)
 			return 1
 		}

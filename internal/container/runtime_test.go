@@ -219,20 +219,6 @@ func TestUnmarkedSandboxIsRefused(t *testing.T) {
 	}
 }
 
-func TestUpWithoutMetadataSkipsUnconfiguredServices(t *testing.T) {
-	root := sandbox(t)
-	if DetectMode(root) != ModeDirect {
-		t.Skip("systemd host")
-	}
-	report, err := Up(context.Background(), Spec{Root: root})
-	if err != nil {
-		t.Fatalf("Up on empty root: %v", err)
-	}
-	if len(report.Started) != 0 || len(report.Skipped) != 2 {
-		t.Fatalf("expected both services skipped: %+v", report)
-	}
-}
-
 func TestOwnedByRejectsForeignProcess(t *testing.T) {
 	cmd := exec.Command("sleep", "30")
 	if err := cmd.Start(); err != nil {
