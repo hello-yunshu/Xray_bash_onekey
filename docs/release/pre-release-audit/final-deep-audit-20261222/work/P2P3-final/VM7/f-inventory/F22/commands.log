@@ -1,0 +1,272 @@
+== F22 go=/tmp/gates-r8-idleleo bash=/tmp/bashpin host=aarch64
+PASS Bash install.sh --rill-agent-status baseline is present /tmp/bashpin/install.sh
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/absent rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": false,
+              "observationAgeSeconds": 0,
+              "status": "absent",
+              "enabled": false
+            },
+            "schemaVersion": 1
+          }
+PASS absent status exits 0 rc=0 
+PASS absent reports installed=false {"installed": false, "observationAgeSeconds": 0, "status": "absent", "enabled": false}
+PASS absent reports status=absent absent
+PASS absent reports enabled=false 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/absent rill status (rc=0 0.0s)
+  stdout: installed=false status=absent enabled=false mode= observationAge=0s
+PASS absent text projection is stable installed=false status=absent enabled=false mode= observationAge=0s
+PASS absent status does not create or modify files 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/active rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+              "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+              "observationSha256": "1d6ce4c2f1922602d3a62e76fd3a5a6d3264742bd69d52d0a194fc751ee290ab",
+              "observationAgeSeconds": 30,
+              "status": "active",
+              "mode": "normal",
+              "enabled": true
+            },
+            "schemaVersion": 1
+          }
+PASS active status exits 0 rc=0
+PASS active reports installed=true 
+PASS fresh capturedAt wins over an old mtime active
+PASS active reports enabled=true 
+PASS active reports the configured mode normal
+PASS active observation age is fresh 30
+PASS config hash matches the file 
+PASS observation hash matches the file 
+PASS projection exposes canonical relative paths opt/rill-xray-agent/bin/rill-xray-agent etc/rill-xray-agent/config.json
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/active rill status (rc=0 0.0s)
+  stdout: installed=true status=active enabled=true mode=normal observationAge=30s
+          binary=opt/rill-xray-agent/bin/rill-xray-agent config=etc/rill-xray-agent/config.json observation=var/lib/rill-xray-agent-xray/status/xray-observation.json
+PASS active text projection includes paths installed=true status=active enabled=true mode=normal observationAge=30s
+binary=opt/rill-xray-agent/bin/rill-xray-agent config=etc/rill-xray-agent/config.json observation=var/lib/rill-xray-agent-xray/
+PASS active status is read-only 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/stale rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "1c529dabc9ea1cd987e61dd8bb7eea50a17f635be314c94c1f35450355010ae7",
+              "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+              "observationSha256": "c8a752be03c7043ff228ecd5df298c62773f66b7068f2242330155382ca03098",
+              "observationAgeSeconds": 1200,
+              "status": "stale",
+              "mode": "observe-only",
+              "enabled": true,
+              "warning": "last observation is 1200 seconds old"
+            },
+            "schemaVersion": 1
+          }
+PASS stale status exits 0 rc=0
+PASS old capturedAt wins over a fresh mtime stale
+PASS stale observation age is reported 1200
+PASS stale warning is explicit last observation is 1200 seconds old
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/stale rill status (rc=0 0.0s)
+  stdout: installed=true status=stale enabled=true mode=observe-only observationAge=1200s
+          binary=opt/rill-xray-agent/bin/rill-xray-agent config=etc/rill-xray-agent/config.json observation=var/lib/rill-xray-agent-xray/status/xray-observation.json
+          warning=last observation is 1200 seconds old
+PASS stale text output carries the warning installed=true status=stale enabled=true mode=observe-only observationAge=1200s
+binary=opt/rill-xray-agent/bin/rill-xray-agent config=etc/rill-xray-agent/config.json observation=var/lib/rill-xray-agen
+PASS stale status is read-only 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/unobserved rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+              "observationAgeSeconds": 0,
+              "status": "installed-unobserved",
+              "mode": "normal",
+              "enabled": true,
+              "warning": "no xray-observation.json yet"
+            },
+            "schemaVersion": 1
+          }
+PASS missing observation is reported explicitly {"installed": true, "binary": "opt/rill-xray-agent/bin/rill-xray-agent", "configPath": "etc/rill-xray-agent/config.json", "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c
+PASS missing-observation warning is exact no xray-observation.json yet
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/unobserved rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+              "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+              "observationSha256": "245701567f8057874564eedbde8e01896312f36a217f8d4a3baf305cda811c26",
+              "observationAgeSeconds": 0,
+              "status": "active",
+              "mode": "normal",
+              "enabled": true
+            },
+            "schemaVersion": 1
+          }
+PASS status flips to active once observed active
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/unobserved rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+              "observationAgeSeconds": 0,
+              "status": "installed-unobserved",
+              "mode": "normal",
+              "enabled": true,
+              "warning": "no xray-observation.json yet"
+            },
+            "schemaVersion": 1
+          }
+PASS status returns to installed-unobserved when the observation is removed installed-unobserved
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/badconfig rill status --json (rc=0 0.0s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+              "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+              "observationSha256": "b8f57bb84cfe00a478bbc97ab683637181cff4dc12a5cb671738007295d199a7",
+              "observationAgeSeconds": 10,
+              "status": "active",
+              "enabled": true,
+              "warning": "config.json is not valid JSON"
+            },
+            "schemaVersion": 1
+          }
+PASS corrupt config exits 0 rc=0
+PASS corrupt config still projects installed state {"installed": true, "binary": "opt/rill-xray-agent/bin/rill-xray-agent", "configPath": "etc/rill-xray-agent/config.json", "configSha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097
+PASS corrupt config warning is explicit config.json is not valid JSON
+PASS corrupt-config status is read-only 
+$ setpriv --reuid=65534 --regid=65534 --clear-groups /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/rootless rill status --json (rc=0 0.01s)
+  stdout: {
+            "rill": {
+              "installed": true,
+              "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+              "configPath": "etc/rill-xray-agent/config.json",
+              "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+              "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+              "observationSha256": "018493e95b0594e97d4d0c3caad4255f4138324f42f1d69877ebd9e0692581f8",
+              "observationAgeSeconds": 20,
+              "status": "active",
+              "mode": "normal",
+              "enabled": true
+            },
+            "schemaVersion": 1
+          }
+PASS non-root rill status exits 0 rc=0 
+PASS non-root status reads the same state active
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill verify --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"verify-live"}
+PASS rill verify exits 0 rc=0 
+PASS rill verify forwards 'verify-live' {'ok': True, 'args': 'verify-live'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill diagnose --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"runtime-forward diagnose"}
+PASS rill diagnose exits 0 rc=0 
+PASS rill diagnose forwards 'runtime-forward diagnose' {'ok': True, 'args': 'runtime-forward diagnose'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill timeline --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"runtime-forward timeline"}
+PASS rill timeline exits 0 rc=0 
+PASS rill timeline forwards 'runtime-forward timeline' {'ok': True, 'args': 'runtime-forward timeline'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill auto status --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"auto-status"}
+PASS rill auto status exits 0 rc=0 
+PASS rill auto status forwards 'auto-status' {'ok': True, 'args': 'auto-status'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill mode observe-only --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"apply-mode observe-only"}
+PASS rill mode observe-only exits 0 rc=0 
+PASS rill mode observe-only forwards 'apply-mode observe-only' {'ok': True, 'args': 'apply-mode observe-only'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill route-stage assist --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"route-stage assist"}
+PASS rill route-stage assist exits 0 rc=0 
+PASS rill route-stage assist forwards 'route-stage assist' {'ok': True, 'args': 'route-stage assist'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill auto confirm --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"auto-confirm"}
+PASS rill auto confirm exits 0 rc=0 
+PASS rill auto confirm forwards 'auto-confirm' {'ok': True, 'args': 'auto-confirm'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill auto revoke --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"auto-revoke"}
+PASS rill auto revoke exits 0 rc=0 
+PASS rill auto revoke forwards 'auto-revoke' {'ok': True, 'args': 'auto-revoke'}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill fuse-ack --json (rc=0 0.0s)
+  stdout: {"ok":true,"args":"fuse-ack"}
+PASS rill fuse-ack exits 0 rc=0 
+PASS rill fuse-ack forwards 'fuse-ack' {'ok': True, 'args': 'fuse-ack'}
+PASS native manager saw exactly one call per subcommand verify-live
+runtime-forward diagnose
+runtime-forward timeline
+auto-status
+apply-mode observe-only
+route-stage assist
+auto-confirm
+auto-revoke
+fuse-ack
+
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill mode bogus (rc=2 0.01s)
+  stderr: rill mode 需要以下之一：observe-only、normal、safe-disabled
+PASS invalid rill mode exits 2 rc=2
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/active rill verify (rc=6 0.01s)
+  stderr: Rill 管理器不可用：/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/active/opt/rill-xray-agent/bin/rill-xray-agent-manage
+PASS missing Rill manager exits 6 rc=6
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill install (rc=1 0.01s)
+  stderr: 安装或升级 Rill 代理需要 --yes 确认
+PASS rill install without --yes exits 1 rc=1
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill install --yes (rc=2 0.01s)
+  stderr: 请提供带可信摘要/Pin 的 --bundle 文件，或 --release-version X.Y.Z
+PASS rill install without bundle/release exits 2 rc=2
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage --lang en rill install --bundle /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/bad-bundle.tar.gz --bundle-sha256 0000000000000000000000000000000000000000000000000000000000000000 --yes (rc=8 0.01s)
+  stderr: Rill install trust check failed: SHA-256 mismatch for /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/bad-bundle.tar.gz: got 914756c899adf27285146ff421c0d2924e5112ed2f6bc0266d1adbd0101a2064 want 0000000000000000000000000000000000000000000000000000000000000000
+PASS rill install rejects a bad bundle digest rc=8 Rill install trust check failed: SHA-256 mismatch for /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-de
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/uninstall-absent rill uninstall --json (rc=0 0.01s)
+  stdout: {
+            "action": "uninstall",
+            "installed": false,
+            "purged": false,
+            "schemaVersion": 1
+          }
+PASS rill uninstall on an absent agent is a no-op rc=0 {
+  "action": "uninstall",
+  "installed": false,
+  "purged": false,
+  "schemaVersion": 1
+}
+
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/manage rill uninstall (rc=1 0.01s)
+  stderr: 卸载 Rill 代理需要 --yes 确认
+PASS rill uninstall on an installed agent requires --yes rc=1
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/active rill (rc=2 0.01s)
+  stderr: 用法：idleleo rill <命令> [选项]
+            status | verify | diagnose | timeline | auto status
+            mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+            auto confirm|revoke | fuse-ack
+            install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes
+            uninstall [--purge] --yes
+          只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。
+          install 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。
+PASS rill without a subcommand exits 2 rc=2
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F22/rill-work/active rill status --bogus (rc=2 0.01s)
+  stderr: unknown flag: --bogus
+PASS unknown status flag exits 2 unknown flag: --bogus
+$ bash /tmp/bashpin/install.sh --rill-agent-status (rc=0 0.03s)
+  stdout: {"agentActive":false,"boundedAutoAllowed":false,"installed":true,"mode":"normal","routeAssistEnabled":false,"routeStage":"observe","runtimeActive":false,"schemaVersion":1}
+PASS Bash rill status exits 0 rc=0 
+PASS Bash status keeps schemaVersion 1 
+PASS Bash reports installed=true 
+PASS Bash and Go agree on the configured mode bash=normal go=normal
+PASS Bash keeps route assist and bounded auto disabled False False
+PASS Bash status has no observation freshness surface 
+PASS Bash status leaves a pre-created root unchanged unchanged
+$ bash /tmp/bashpin/install.sh --rill-agent-status (rc=0 0.03s)
+  stdout: {"agentActive":false,"boundedAutoAllowed":false,"installed":true,"mode":"observe-only","routeAssistEnabled":false,"routeStage":"observe","runtimeActive":false,"schemaVersion":1}
+PASS Bash status on an empty root exits 0 rc=0
+PASS Bash status creates a default config when none exists 
+PASS Bash reports installed=true on an empty root (documented divergence) True

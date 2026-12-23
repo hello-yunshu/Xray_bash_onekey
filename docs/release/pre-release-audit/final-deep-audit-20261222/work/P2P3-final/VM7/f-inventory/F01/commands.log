@@ -1,0 +1,157 @@
+== F01 go=/tmp/gates-r8-idleleo bash=/tmp/bashpin host=aarch64
+$ systemctl is-system-running (rc=0 0.0s)
+  stdout: running
+PASS systemd is usable running after 0.0s
+$ /opt/xray/xray version (rc=0 0.01s)
+  stdout: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          A unified platform for anti-censorship.
+$ systemctl stop xray (rc=5 0.01s)
+  stderr: Failed to stop xray.service: Unit xray.service not loaded.
+$ systemctl disable xray (rc=1 0.01s)
+  stderr: Failed to disable unit: Unit file xray.service does not exist.
+$ systemctl daemon-reload (rc=0 0.06s)
+$ systemctl reset-failed xray (rc=1 0.0s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.
+$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout /tmp/f01-pki-o6fsgsi0/ca.key -out /tmp/f01-pki-o6fsgsi0/ca.crt -days 2 -subj /CN=f01-local-ca (rc=0 0.01s)
+  stderr: -----
+$ openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout /tmp/f01-pki-o6fsgsi0/server.key -out /tmp/f01-pki-o6fsgsi0/server.csr -subj /CN=example.com (rc=0 0.01s)
+  stderr: -----
+$ openssl x509 -req -in /tmp/f01-pki-o6fsgsi0/server.csr -CA /tmp/f01-pki-o6fsgsi0/ca.crt -CAkey /tmp/f01-pki-o6fsgsi0/ca.key -CAcreateserial -out /tmp/f01-pki-o6fsgsi0/server.crt -days 2 -extfile /tmp/f01-pki-o6fsgsi0/server.ext (rc=0 0.01s)
+  stderr: Certificate request self-signature ok
+          subject=CN = example.com
+PASS local CA and TLS certificate created /tmp/f01-pki-o6fsgsi0/server.crt
+$ update-ca-certificates (rc=0 0.09s)
+  stdout: Updating certificates in /etc/ssl/certs...
+          0 added, 0 removed; done.
+          Running hooks in /etc/ca-certificates/update.d...
+          done.
+PASS local HTTP origin is listening 127.0.0.1:18080
+PASS local TLS 1.3 target is listening 127.0.0.1:18443
+$ /tmp/gates-r8-idleleo xray install --binary /opt/xray/xray --mode reality --server-names bad name! --port 8443 --container --json (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          invalid server name "bad name!"
+PASS invalid serverName refused with exit 2 rc=2
+PASS invalid request wrote nothing config=False unit=False bin=False
+$ /tmp/gates-r8-idleleo xray install --binary /opt/xray/xray --mode reality --domain example.com --target 127.0.0.1:18443 --port 8443 --container --json (rc=0 0.58s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "tls": "Reality",
+            "binaryPath": "/usr/local/bin/xray",
+            "configPath": "/etc/idleleo/conf/xray/config.json",
+            "unitPath": "/etc/systemd/system/xray.service",
+            "metadataPath": "/etc/idleleo/v1/metadata.json",
+            "configSha256": "c608ad5afa55036b7045bb54ec3816f9e99e30eb23f5cb0638b65729f1c90fc0",
+            "uuid": "7d876a9b-55f1-5459-924a-7fd5c39d871b",
+            "idc": "ddca7873758e5e4b",
+            "shortId": "63dca7ab250bb874",
+            "spiderX": "/api/status/jyitqpnw",
+            "serviceActive": "active",
+            "serviceEnabled": "enabled",
+            "preservedConfig": false,
+            "freedomAllowRule": "added",
+            "validatorExit": 0,
+            "ownedResources": [
+              "usr/local/bin/xray",
+              "etc/idleleo/conf/xray/config.json",
+              "etc/systemd/system/xray.service"
+            ],
+            "warnings": [
+              "share links require --host <address clients dial>; Reality serverNames/Domain is the SNI/camouflage identity, not necessarily the address clients connect to"
+            ],
+            "nginxManaged": false,
+            "nginxVerified": false
+          }
+PASS reality install exit 0 rc=0 
+PASS report mode=reality reality
+PASS report tls=Reality Reality
+PASS report validatorExit=0 0
+PASS report serviceActive=active active
+PASS report serviceEnabled=enabled enabled
+PASS runtime config exists /etc/idleleo/conf/xray/config.json
+PASS report configSha256 matches file c608ad5afa55036b7045bb54ec3816f9e99e30eb23f5cb0638b65729f1c90fc0 vs c608ad5afa55036b7045bb54ec3816f9e99e30eb23f5cb0638b65729f1c90fc0
+$ systemctl is-active xray (rc=0 0.01s)
+  stdout: active
+PASS systemctl is-active active active
+$ systemctl is-enabled xray (rc=0 0.01s)
+  stdout: enabled
+PASS systemctl is-enabled enabled enabled
+PASS unit runs as User=xray 
+$ ps -eo user=,comm= (rc=0 0.01s)
+  stdout: root     systemd
+          root     orbstack-agent:
+          root     systemd-journal
+          root     systemd-udevd
+          systemd+ systemd-network
+          root     cron
+          message+ dbus-daemon
+          root     systemd-logind
+          root     agetty
+          syslog   rsyslogd
+          yunshu   systemd
+          yunshu   (sd-pam)
+          yunshu   curl
+          root     fail2ban-server
+          root     sleep
+          root     sudo
+          root     bash
+          root     python3
+          root     python3
+          xray     xray
+          root     ps
+PASS xray process is owned by user xray {"xray": 1}
+$ /usr/local/bin/xray -test -config /etc/idleleo/conf/xray/config.json (rc=0 0.01s)
+  stdout: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          A unified platform for anti-censorship.
+          2026/12/23 23:18:21.498306 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          2026/12/23 23:18:21.498340 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Configuration OK.
+PASS installed xray -test accepts the config rc=0 
+$ /tmp/gates-r8-idleleo xray share --path /etc/idleleo/conf/xray/config.json --host 127.0.0.1 --public-port 8443 --json (rc=0 0.0s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "uuid": "7d876a9b-55f1-5459-924a-7fd5c39d871b",
+            "email": "me@hey.run",
+            "flow": "xtls-rprx-vision",
+            "host": "127.0.0.1",
+            "port": 8443,
+            "shareUri": "vless://7d876a9b-55f1-5459-924a-7fd5c39d871b@127.0.0.1:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=Tka_d7sDjmXkCPQip5QWQWuhpl4sqUK-eONgTh3ohQE&sid=63dca7ab250bb874&spx=/api/status/jyitqpnw&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 127.0.0.1\n    port: 8443\n    uuid: 7d876a9b-55f1-5459-924a-7fd5c39d871b\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: Tka_d7sDjmXkCPQip5QWQWuhpl4sqUK-eONgTh3ohQE\n      short-id: 63dca7ab250bb874\n      spider-x: /api/status/jyitqpnw\n",
+            "warnings": []
+          }
+PASS share exit 0 rc=0
+PASS shareUri is a vless URI vless://7d876a9b-55f1-5459-924a-7fd5c39d871b@127.0.0.1:8443?encryption=none&flow
+PASS client SOCKS listener ready 127.0.0.1:10808
+$ curl -sS --max-time 15 --socks5-hostname 127.0.0.1:10808 -o /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F01/origin-body.txt -w %{http_code} http://127.0.0.1:18080/f01-probe-08cee5fd (rc=0 5.03s)
+  stdout: 200
+PASS real handshake fetched HTTP bytes attempt=1 status=200 bytes=13
+PASS Reality data path works end to end http://127.0.0.1:18080/
+PASS origin saw exactly one tunnelled request hits=1 path=/f01-probe-08cee5fd
+PASS xray access log records the proxied destination 2026/12/23 23:18:26.734454 from 127.0.0.1:58786 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: me@hey.run
+
+PASS Reality server completed a TLS 1.3 handshake with the local target .0.1: [SSL: UNEXPECTED_CCS_MESSAGE] unexpected ccs message (_ssl.c:1001)
+tls handshake error peer=127.0.0.1: [SSL: UNEXPECTED_CCS_MESSAGE] unexpected ccs message (_ssl.c:1001)
+tls handshake error peer=127.0.0.1: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)
+
+$ curl -sS --max-time 8 --socks5-hostname 127.0.0.1:10809 -o /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F01/origin-body-wrong-public-key.txt -w %{http_code} http://127.0.0.1:18080/f01-negative-wrong-public-key-08cee5fd (rc=56 2.05s)
+  stdout: 000
+  stderr: curl: (56) Recv failure: Connection reset by peer
+PASS negative wrong-public-key is rejected rc=56 status=000 bytes=0
+PASS negative wrong-public-key never reaches the origin hits=0
+$ curl -sS --max-time 8 --socks5-hostname 127.0.0.1:10810 -o /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F01/origin-body-wrong-short-id.txt -w %{http_code} http://127.0.0.1:18080/f01-negative-wrong-short-id-08cee5fd (rc=56 2.04s)
+  stdout: 000
+  stderr: curl: (56) Recv failure: Connection reset by peer
+PASS negative wrong-short-id is rejected rc=56 status=000 bytes=0
+PASS negative wrong-short-id never reaches the origin hits=0
+$ curl -sS --max-time 8 --socks5-hostname 127.0.0.1:10811 -o /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F01/origin-body-wrong-server-name.txt -w %{http_code} http://127.0.0.1:18080/f01-negative-wrong-server-name-08cee5fd (rc=56 2.04s)
+  stdout: 000
+  stderr: curl: (56) Recv failure: Connection reset by peer
+PASS negative wrong-server-name is rejected rc=56 status=000 bytes=0
+PASS negative wrong-server-name never reaches the origin hits=0
+$ systemctl stop xray (rc=0 0.0s)
+$ systemctl disable xray (rc=0 0.06s)
+  stderr: Removed "/etc/systemd/system/multi-user.target.wants/xray.service".
+$ systemctl daemon-reload (rc=0 0.06s)
+$ systemctl reset-failed xray (rc=1 0.0s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.

@@ -1,0 +1,19 @@
+{
+  "operation": "edit-runtime-config",
+  "resource": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "4f1bc7b4744121c1e8fdfc341703d3338711b166806ff5c942c21f7c7e0da87a",
+  "newSha256": "f70df4cb76e637d15ba2eab20c29a5556ea1c3c76fa011402ac1d7d23d102867",
+  "changed": [
+    "target"
+  ],
+  "affectedServices": [
+    "xray"
+  ],
+  "disconnectRisk": "none: no live session is dropped",
+  "validationSteps": [
+    "xray -test"
+  ],
+  "rollbackScope": "runtime config",
+  "ownership": "idleleo-managed",
+  "fingerprint": "a1ff93723a8ef4e4"
+}

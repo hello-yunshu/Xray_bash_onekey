@@ -1,0 +1,20 @@
+{
+  "applied": [
+    {
+      "key": "net.core.default_qdisc",
+      "new": "fq_codel",
+      "old": "fq"
+    },
+    {
+      "key": "net.ipv4.tcp_congestion_control",
+      "new": "cubic",
+      "old": "bbr"
+    }
+  ],
+  "changed": true,
+  "filePath": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F25/tcp-work/primary/etc/sysctl.d/90-idleleo-tcp.conf",
+  "message": "rollback complete",
+  "noop": false,
+  "profile": "bbr-fq",
+  "statePath": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F25/tcp-work/primary/var/lib/idleleo/tcp/state.json"
+}

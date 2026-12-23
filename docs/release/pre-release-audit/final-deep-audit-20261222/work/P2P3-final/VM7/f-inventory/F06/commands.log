@@ -1,0 +1,850 @@
+== F06 go=/tmp/gates-r8-idleleo bash=/tmp/bashpin host=aarch64
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user list --path /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json (rc=0 0.0s)
+  stdout: [
+            {
+              "index": 0,
+              "uuid": "aaaaaaaa-1111-4111-8111-111111111111",
+              "email": "primary@example.invalid",
+              "level": 0,
+              "primary": true
+            },
+            {
+              "index": 1,
+              "uuid": "bbbbbbbb-2222-4222-8222-222222222222",
+              "email": "alice@example.invalid",
+              "level": 0,
+              "primary": false
+            }
+          ]
+PASS list exits 0 rc=0 
+PASS list reports two clients [{"index": 0, "uuid": "aaaaaaaa-1111-4111-8111-111111111111", "email": "primary@example.invalid", "level": 0, "primary": true}, {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-222222222222", "email": "alice@example.invalid", "level": 0, "primary": false}]
+PASS list marks index 0 as primary {"index": 0, "uuid": "aaaaaaaa-1111-4111-8111-111111111111", "email": "primary@example.invalid", "level": 0, "primary": true}
+PASS list reports the secondary client {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-222222222222", "email": "alice@example.invalid", "level": 0, "primary": false}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user list (rc=2 0.01s)
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS list without --path exits 2 rc=2
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid cccccccc-3333-4333-8333-333333333333 --email carol@example.invalid --flow xtls-rprx-vision --level 2 --short-id 2222222222222222 (rc=0 0.01s)
+  stdout: {
+            "entry": {
+              "id": "1798039115613960835-208765",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865",
+              "newSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            },
+            "user": {
+              "index": 2,
+              "uuid": "cccccccc-3333-4333-8333-333333333333",
+              "email": "carol@example.invalid",
+              "flow": "xtls-rprx-vision",
+              "level": 2,
+              "primary": false
+            }
+          }
+PASS add exits 0 rc=0 
+PASS add: entry is COMMITTED COMMITTED
+PASS add: new user index is the last client 2
+PASS add: new user is not primary False
+PASS add reports the explicit uuid cccccccc-3333-4333-8333-333333333333
+PASS add reports the email carol@example.invalid
+PASS add reports the flow xtls-rprx-vision
+PASS add reports the level 2
+PASS add targets the runtime config /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json
+PASS add records the service command /bin/true
+PASS add records the old digest 6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865
+PASS add records the committed digest 402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259
+PASS add appends exactly one client 3
+PASS add writes the client fields {"email": "carol@example.invalid", "flow": "xtls-rprx-vision", "id": "cccccccc-3333-4333-8333-333333333333", "level": 2}
+PASS add appends one Reality shortId ['1111111111111111', '2222222222222222']
+PASS add leaves the other inbound shortIds alone ['1111111111111111']
+PASS add changes nothing outside clients/shortIds 
+PASS add keeps the config 0640 0o640
+PASS add leaves no rollback/candidate file []
+PASS add records a COMMITTED journal entry [{"id": "1798039115613960835-208765", "state": "COMMITTED", "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/b
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --email dave@example.invalid (rc=0 0.01s)
+  stdout: {
+            "entry": {
+              "id": "1798039115623067648-208777",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+              "newSha256": "183bacc8c6490eda6f974369bdbcf3b40d011f73cd6087e4a0f260df9c1e508f",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            },
+            "user": {
+              "index": 3,
+              "uuid": "0adb7d36-cd0a-53af-9594-15937ff52e07",
+              "email": "dave@example.invalid",
+              "flow": "xtls-rprx-vision",
+              "level": 0,
+              "primary": false
+            }
+          }
+PASS add without --uuid exits 0 rc=0 
+PASS generated uuid is RFC4122 v5 0adb7d36-cd0a-53af-9594-15937ff52e07
+PASS generated uuid reaches the runtime config {"email": "dave@example.invalid", "flow": "xtls-rprx-vision", "id": "0adb7d36-cd0a-53af-9594-15937ff52e07", "level": 0}
+PASS generated Reality user sets level=0 and vision flow {"email": "dave@example.invalid", "flow": "xtls-rprx-vision", "id": "0adb7d36-cd0a-53af-9594-15937ff52e07", "level": 0}
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid ffffffff-6666-4666-8666-666666666666 --email alice@example.invalid (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          email already exists at index 1
+PASS duplicate email: add exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+email already exists at index 1
+
+PASS duplicate email: add explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+email already exists at index 1
+
+PASS duplicate email: config is byte-identical 
+PASS duplicate email: no journal entry is written 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid bbbbbbbb-2222-4222-8222-222222222222 --email unique@example.invalid (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          uuid already exists at index 1
+PASS duplicate uuid: add exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+uuid already exists at index 1
+
+PASS duplicate uuid: add explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+uuid already exists at index 1
+
+PASS duplicate uuid: config is byte-identical 
+PASS duplicate uuid: no journal entry is written 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid not-a-uuid --email bad@example.invalid (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          uuid is not a valid RFC4122 value
+PASS invalid uuid: add exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+uuid is not a valid RFC4122 value
+
+PASS invalid uuid: add explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+uuid is not a valid RFC4122 value
+
+PASS invalid uuid: config is byte-identical 
+PASS invalid uuid: no journal entry is written 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid ffffffff-6666-4666-8666-666666666666 --email sid@example.invalid --short-id xyz (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId must be 1-16 hex characters with even length
+PASS invalid shortId: add exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length
+
+PASS invalid shortId: add explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length
+
+PASS invalid shortId: config is byte-identical 
+PASS invalid shortId: no journal entry is written 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid ffffffff-6666-4666-8666-666666666666 --email dup@example.invalid --short-id 1111111111111111 (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId already present
+PASS duplicate shortId: add exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId already present
+
+PASS duplicate shortId: add explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId already present
+
+PASS duplicate shortId: config is byte-identical 
+PASS duplicate shortId: no journal entry is written 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --validator /bin/true --email nosandbox@example.invalid (rc=2 0.01s)
+  stderr: 变更仅允许在带标记的一次性沙箱中执行
+PASS add without --sandbox exits 2 rc=2 变更仅允许在带标记的一次性沙箱中执行
+
+PASS add without --sandbox writes nothing 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/unmarked --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/unmarked --validator /bin/true --service /bin/true --email x@example.invalid (rc=2 0.01s)
+  stdout: {
+            "id": "",
+            "state": "",
+            "target": "",
+            "oldSha256": "",
+            "startedAt": "",
+            "updatedAt": ""
+          }
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          sandbox marker required: open /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/unmarked/.idleleo-phase01-sandbox: no such file or directory
+PASS add in an unmarked root exits 2 rc=2 {
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+sandbox marker required: open /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-fina
+PASS unmarked add names the write gate {
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+sandbox marker required: open /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-fina
+PASS unmarked add writes nothing 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --email alice@example.invalid --new-uuid bbbbbbbb-2222-4222-8222-333333333333 --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=0 0.01s)
+  stdout: {
+            "change": {
+              "Ident": "alice@example.invalid",
+              "NewUUID": "bbbbbbbb-2222-4222-8222-333333333333",
+              "Previous": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-222222222222",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-222222222222",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "Updated": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "NoChanges": false
+            },
+            "entry": {
+              "id": "1798039115693290671-208856",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "183bacc8c6490eda6f974369bdbcf3b40d011f73cd6087e4a0f260df9c1e508f",
+              "newSha256": "4bd1b966b0a3320ef36d8b8fd4dd55c3af5d595e7c1b65b8d623ea5829676a1e",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            }
+          }
+PASS uuid rotation exits 0 rc=0 
+PASS uuid rotation is COMMITTED COMMITTED
+PASS uuid rotation records the committed digest 4bd1b966b0a3320ef36d8b8fd4dd55c3af5d595e7c1b65b8d623ea5829676a1e
+PASS uuid rotation matches both inbounds 2/2
+PASS uuid rotation reports both inbound indices [0, 1]
+PASS uuid rotation reports the old credential [{"Inbound": 0, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-222222222222", "email": "alice@example.invalid", "level": 0, "primary": false}}, {"Inbound": 1, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-222222222222", "email": "alice@example.invalid", "level": 0, "primary": false}}]
+PASS uuid rotation reports the new credential [{"Inbound": 0, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-333333333333", "email": "alice@example.invalid", "level": 0, "primary": false}}, {"Inbound": 1, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-333333333333", "email": "alice@example.invalid", "level": 0, "primary": false}}]
+PASS inbound 0 carries the new alice uuid bbbbbbbb-2222-4222-8222-333333333333
+PASS inbound 0 keeps the primary uuid aaaaaaaa-1111-4111-8111-111111111111
+PASS inbound 1 carries the new alice uuid bbbbbbbb-2222-4222-8222-333333333333
+PASS inbound 1 keeps the primary uuid aaaaaaaa-1111-4111-8111-111111111111
+PASS uuid rotation changes nothing outside clients[].id 
+PASS uuid rotation keeps the config 0640 0o640
+PASS uuid rotation leaves no temporary files []
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --email alice@example.invalid --new-uuid bbbbbbbb-2222-4222-8222-333333333333 --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=0 0.01s)
+  stdout: {
+            "change": {
+              "Ident": "alice@example.invalid",
+              "NewUUID": "bbbbbbbb-2222-4222-8222-333333333333",
+              "Previous": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "Updated": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "NoChanges": true
+            },
+            "noChanges": true
+          }
+PASS no-change uuid exits 0 rc=0 
+PASS no-change uuid is reported True
+PASS no-change uuid writes nothing 
+PASS no-change uuid records no journal entry 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --email alice@example.invalid --new-uuid ffffffff-7777-4777-8777-777777777777 --dry-run --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=0 0.0s)
+  stdout: {
+            "change": {
+              "Ident": "alice@example.invalid",
+              "NewUUID": "ffffffff-7777-4777-8777-777777777777",
+              "Previous": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "Updated": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 1,
+                    "uuid": "ffffffff-7777-4777-8777-777777777777",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "ffffffff-7777-4777-8777-777777777777",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "NoChanges": false
+            },
+            "dryRun": true
+          }
+PASS dry-run uuid exits 0 rc=0 
+PASS dry-run uuid reports dryRun True
+PASS dry-run uuid writes nothing 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --uuid bbbbbbbb-2222-4222-8222-333333333333 --new-uuid bbbbbbbb-2222-4222-8222-444444444444 --inbound 1 --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=0 0.01s)
+  stdout: {
+            "change": {
+              "Ident": "bbbbbbbb-2222-4222-8222-333333333333",
+              "NewUUID": "bbbbbbbb-2222-4222-8222-444444444444",
+              "Previous": [
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "Updated": [
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 1,
+                    "uuid": "bbbbbbbb-2222-4222-8222-444444444444",
+                    "email": "alice@example.invalid",
+                    "level": 0,
+                    "primary": false
+                  }
+                }
+              ],
+              "NoChanges": false
+            },
+            "entry": {
+              "id": "1798039115708300854-208880",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "4bd1b966b0a3320ef36d8b8fd4dd55c3af5d595e7c1b65b8d623ea5829676a1e",
+              "newSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            }
+          }
+PASS narrowed uuid rotation exits 0 rc=0 
+PASS narrowed rotation only reports inbound 1 [{"Inbound": 1, "User": {"index": 1, "uuid": "bbbbbbbb-2222-4222-8222-333333333333", "email": "alice@example.invalid", "level": 0, "primary": false}}]
+PASS narrowed rotation leaves inbound 0 on the old uuid bbbbbbbb-2222-4222-8222-333333333333 / bbbbbbbb-2222-4222-8222-444444444444
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --email alice@example.invalid --new-uuid aaaaaaaa-1111-4111-8111-111111111111 --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          uuid already used by inbound 0 client 0 (primary@example.invalid)
+PASS uuid rotation onto another user exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+uuid already used by inbound 0 client 0 (primary@example.invalid)
+
+PASS duplicate uuid explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+uuid already used by inbound 0 client 0 (primary@example.invalid)
+
+PASS duplicate uuid leaves the config untouched 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --email alice@example.invalid --new-uuid nope --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          --new-uuid is not a valid RFC4122 value
+PASS invalid --new-uuid exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+--new-uuid is not a valid RFC4122 value
+
+PASS invalid --new-uuid leaves the config untouched 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user uuid --email alice@example.invalid --new-uuid ffffffff-7777-4777-8777-777777777777 --fault service-fail --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true (rc=9 0.01s)
+  stdout: {
+            "id": "1798039115737599126-208909",
+            "state": "ROLLED_BACK",
+            "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+            "servicePath": "/bin/true",
+            "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+            "newSha256": "36a823b86a7dcafa9b9f8d569ff6b737f6aac798a86c67b8f0be3c0fc8a3cb07",
+            "serviceExit": 1,
+            "reason": "injected service failure",
+            "startedAt": "2026-12-23T15:18:35Z",
+            "updatedAt": "2026-12-23T15:18:35Z"
+          }
+  stderr: 服务应用失败（退出码 1），已回滚：injected service failure
+PASS uuid service failure exits 9 rc=9 {
+  "id": "1798039115737599126-208909",
+  "state": "ROLLED_BACK",
+  "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+  "service
+PASS uuid service failure is ROLLED_BACK ROLLED_BACK
+PASS uuid service failure restores every inbound 
+PASS uuid service failure removes the rollback snapshot []
+PASS uuid scenarios actually rewrote the config 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/false --service /bin/true --uuid eeeeeeee-5555-4555-8555-555555555555 --email eve@example.invalid (rc=8 0.01s)
+  stdout: {
+            "id": "1798039115751155037-208924",
+            "state": "REJECTED",
+            "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+            "servicePath": "/bin/true",
+            "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+            "newSha256": "7a49950e67f83d659d890686856c400fa7ebd24bac562fd79fd5a74b6480e67d",
+            "validatorExit": 1,
+            "reason": "candidate rejected by validator (exit 1): ",
+            "startedAt": "2026-12-23T15:18:35Z",
+            "updatedAt": "2026-12-23T15:18:35Z"
+          }
+  stderr: 候选配置校验失败（退出码 1）：candidate rejected by validator (exit 1):
+PASS validator rejection exits 8 rc=8 {
+  "id": "1798039115751155037-208924",
+  "state": "REJECTED",
+  "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+  "servicePat
+PASS validator rejection is REJECTED REJECTED
+PASS validator rejection records exit 1 1
+PASS validator rejection leaves the config byte-identical 
+PASS validator rejection cleans candidates []
+PASS validator rejection records REJECTED [{"id": "1798039115751155037-208924", "state": "REJECTED", "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bi
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid eeeeeeee-5555-4555-8555-555555555555 --email eve@example.invalid --fault write-fail (rc=13 0.01s)
+  stdout: {
+            "id": "1798039115761912365-208937",
+            "state": "FAILED",
+            "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+            "servicePath": "/bin/true",
+            "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+            "newSha256": "c53cde8ab01590c99aa280abca0267a446fe2c7c9cb0ae0f21f7e36984549ad7",
+            "reason": "injected write failure",
+            "startedAt": "2026-12-23T15:18:35Z",
+            "updatedAt": "2026-12-23T15:18:35Z"
+          }
+  stderr: 文件操作失败：injected write failure
+PASS injected write failure exits 13 rc=13 {
+  "id": "1798039115761912365-208937",
+  "state": "FAILED",
+  "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+  "servicePath"
+PASS write failure is FAILED FAILED
+PASS write failure leaves the config byte-identical 
+PASS write failure records FAILED [{"id": "1798039115761912365-208937", "state": "FAILED", "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "/bin/
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid eeeeeeee-5555-4555-8555-555555555555 --email eve@example.invalid --fault service-fail (rc=9 0.01s)
+  stdout: {
+            "id": "1798039115772210769-208947",
+            "state": "ROLLED_BACK",
+            "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+            "servicePath": "/bin/true",
+            "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+            "newSha256": "8ba5043a5af5906ab462a3677133cd6e5cc88a2e33aaec4f6d4b1b8af6c5df5c",
+            "serviceExit": 1,
+            "reason": "injected service failure",
+            "startedAt": "2026-12-23T15:18:35Z",
+            "updatedAt": "2026-12-23T15:18:35Z"
+          }
+  stderr: 服务应用失败（退出码 1），已回滚：injected service failure
+PASS injected service failure exits 9 rc=9 {
+  "id": "1798039115772210769-208947",
+  "state": "ROLLED_BACK",
+  "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+  "service
+PASS service failure is ROLLED_BACK ROLLED_BACK
+PASS service failure restores the config byte-identical 
+PASS service failure removes the rollback snapshot []
+PASS service failure records ROLLED_BACK [{"id": "1798039115772210769-208947", "state": "ROLLED_BACK", "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json", "servicePath": "
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user add --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid eeeeeeee-5555-4555-8555-555555555555 --email eve@example.invalid --fault bogus (rc=2 0.01s)
+  stdout: {
+            "id": "",
+            "state": "",
+            "target": "",
+            "oldSha256": "",
+            "startedAt": "",
+            "updatedAt": ""
+          }
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          unknown fault injector
+PASS unknown fault injector exits 2 rc=2 {
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+unknown fault injector
+
+PASS unknown fault injector writes nothing 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user remove --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --email dave@example.invalid (rc=0 0.01s)
+  stdout: {
+            "entry": {
+              "id": "1798039115792906495-208972",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+              "newSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            },
+            "user": {
+              "index": 3,
+              "uuid": "0adb7d36-cd0a-53af-9594-15937ff52e07",
+              "email": "dave@example.invalid",
+              "flow": "xtls-rprx-vision",
+              "level": 0,
+              "primary": false
+            }
+          }
+PASS remove by email exits 0 rc=0 
+PASS remove entry is COMMITTED COMMITTED
+PASS remove reports the removed uuid 0adb7d36-cd0a-53af-9594-15937ff52e07
+PASS remove deletes exactly the requested user ['aaaaaaaa-1111-4111-8111-111111111111', 'bbbbbbbb-2222-4222-8222-333333333333', 'cccccccc-3333-4333-8333-333333333333']
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user remove --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --uuid bbbbbbbb-2222-4222-8222-333333333333 (rc=0 0.01s)
+  stdout: {
+            "entry": {
+              "id": "1798039115800410649-208984",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+              "newSha256": "7e71728c7ca5fb1d396fe108c7294cbfe94ea21447469b0ec3cf45223e0b1146",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            },
+            "notice": "note: Reality shortIds are inbound-level and not attributable to one user; all shortIds were kept. Run `xray edit --short-id-remove <sid>` only if you have verified the sid is unused.",
+            "user": {
+              "index": 1,
+              "uuid": "bbbbbbbb-2222-4222-8222-333333333333",
+              "email": "alice@example.invalid",
+              "level": 0,
+              "primary": false
+            }
+          }
+PASS remove by uuid exits 0 rc=0 
+PASS remove by uuid deletes exactly that client [{"email": "primary@example.invalid", "id": "aaaaaaaa-1111-4111-8111-111111111111", "level": 0}, {"email": "carol@example.invalid", "flow": "xtls-rprx-vision", "id": "cccccccc-3333-4333-8333-333333333333", "level": 2}]
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user remove --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --email primary@example.invalid (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          refusing to remove the primary user (index 0)
+PASS removing the primary user exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+refusing to remove the primary user (index 0)
+
+PASS primary removal explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+refusing to remove the primary user (index 0)
+
+PASS primary removal writes nothing 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --json xray user remove --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node --validator /bin/true --service /bin/true --email ghost@example.invalid (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          user not found: ghost@example.invalid
+PASS removing an unknown user exits 2 rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+user not found: ghost@example.invalid
+
+PASS unknown removal explains the refusal 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+user not found: ghost@example.invalid
+
+PASS unknown removal writes nothing 
+PASS Bash baseline implements UUIDv5_tranc 
+PASS Bash baseline advertises --uuid-reset 
+$ /tmp/gates-r8-idleleo help (rc=0 0.02s)
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS Go help documents user list|add|remove 
+$ /tmp/gates-r8-idleleo xray generate --mode reality --domain example.com --port 8443 --uuid5 custom-map --out /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-generated.json --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 8443,
+            "publicPort": 8443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+            "idc": "custom-map",
+            "spiderX": "/api/status/awdmbfka",
+            "shortId": "ef70397018700c19",
+            "shortIds": [
+              "ef70397018700c19"
+            ],
+            "privateKey": "8kldYfbOcd87nbiSkjDMPySdJ4HVmMOdNKktY-Gu9Uo",
+            "publicKey": "7Kp_LPN2dpZJ0q-FXcxdttjwJgEzz_bEvUQFWPzeJlY",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://69ffa669-8744-5bf1-af97-9e23ba6dc6d4@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=7Kp_LPN2dpZJ0q-FXcxdttjwJgEzz_bEvUQFWPzeJlY&sid=ef70397018700c19&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: 69ffa669-8744-5bf1-af97-9e23ba6dc6d4\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: 7Kp_LPN2dpZJ0q-FXcxdttjwJgEzz_bEvUQFWPzeJlY\n      short-id: ef70397018700c19\n",
+            "warnings": []
+          }
+PASS generate --uuid5 succeeds {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+      "email": "me@hey.run",
+      "flow": 
+PASS generate --uuid5 derives Bash-compatible UUIDv5 69ffa669-8744-5bf1-af97-9e23ba6dc6d4
+PASS generated config carries derived UUID 69ffa669-8744-5bf1-af97-9e23ba6dc6d4
+PASS generated payload records the mapping string custom-map
+$ /tmp/gates-r8-idleleo xray generate --mode reality --domain example.com --port 8443 --uuid5 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --out /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-too-long.json --json (rc=2 0.02s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          UUIDv5 mapping string must be at most 30 characters
+PASS mapping longer than 30 is refused 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+UUIDv5 mapping string must be at most 30 characters
+
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single --json xray user uuid --email primary@example.invalid --uuid5 custom-map --dry-run --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single --validator /bin/true --service /bin/true (rc=0 0.01s)
+  stdout: {
+            "change": {
+              "Ident": "primary@example.invalid",
+              "NewUUID": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+              "Previous": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 0,
+                    "uuid": "aaaaaaaa-1111-4111-8111-111111111111",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 0,
+                    "uuid": "aaaaaaaa-1111-4111-8111-111111111111",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                }
+              ],
+              "Updated": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 0,
+                    "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 0,
+                    "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                }
+              ],
+              "NoChanges": false
+            },
+            "dryRun": true
+          }
+PASS single-user uuid --uuid5 dry-run succeeds {
+  "change": {
+    "Ident": "primary@example.invalid",
+    "NewUUID": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+    "Previous": [
+      {
+        "Inbound": 0,
+        "User": {
+          "index": 0,
+          "uuid": "aaaaaaaa-1111-4111-811
+PASS uuid --uuid5 dry-run leaves the config untouched 
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single --json xray user uuid --email primary@example.invalid --uuid5 custom-map --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single --validator /bin/true --service /bin/true (rc=0 0.01s)
+  stdout: {
+            "change": {
+              "Ident": "primary@example.invalid",
+              "NewUUID": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+              "Previous": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 0,
+                    "uuid": "aaaaaaaa-1111-4111-8111-111111111111",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 0,
+                    "uuid": "aaaaaaaa-1111-4111-8111-111111111111",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                }
+              ],
+              "Updated": [
+                {
+                  "Inbound": 0,
+                  "User": {
+                    "index": 0,
+                    "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                },
+                {
+                  "Inbound": 1,
+                  "User": {
+                    "index": 0,
+                    "uuid": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+                    "email": "primary@example.invalid",
+                    "level": 0,
+                    "primary": true
+                  }
+                }
+              ],
+              "NoChanges": false
+            },
+            "entry": {
+              "id": "1798039115891898101-209049",
+              "state": "COMMITTED",
+              "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "bc54cd856e2e99b57f46c918dd8ead6c77f8ebad1bbe5d803bdd0abe802b92c1",
+              "newSha256": "91a33f328a2a39e88f477a5b61ace7f82a5ed4bf684d57442d6a508fe015aac5",
+              "startedAt": "2026-12-23T15:18:35Z",
+              "updatedAt": "2026-12-23T15:18:35Z"
+            }
+          }
+PASS single-user uuid --uuid5 commits {
+  "change": {
+    "Ident": "primary@example.invalid",
+    "NewUUID": "69ffa669-8744-5bf1-af97-9e23ba6dc6d4",
+    "Previous": [
+      {
+        "Inbound": 0,
+        "User": {
+          "index": 0,
+          "uuid": "aaaaaaaa-1111-4111-811
+PASS uuid --uuid5 updates every inbound to derived UUID ['69ffa669-8744-5bf1-af97-9e23ba6dc6d4', '69ffa669-8744-5bf1-af97-9e23ba6dc6d4']
+PASS identity sidecar written /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single/etc/idleleo/v1/identity.json
+PASS identity sidecar records mapping string custom-map
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-multi --json xray user uuid --email primary@example.invalid --uuid5 another-map --sandbox /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-multi --validator /bin/true --service /bin/true (rc=2 0.01s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          拒绝重置 UUIDv5：存在其他用户；请使用 --new-uuid 逐个重置
+PASS multi-user UUIDv5 reset is refused 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+拒绝重置 UUIDv5：存在其他用户；请使用 --new-uuid 逐个重置
+
+PASS multi-user refusal explains the limit 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+拒绝重置 UUIDv5：存在其他用户；请使用 --new-uuid 逐个重置
+
+PASS refused UUIDv5 reset leaves the config untouched 
+PASS the final config still matches the original skeleton 

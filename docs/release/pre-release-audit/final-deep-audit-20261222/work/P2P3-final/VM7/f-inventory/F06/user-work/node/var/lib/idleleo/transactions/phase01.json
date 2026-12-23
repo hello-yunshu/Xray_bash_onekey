@@ -1,0 +1,109 @@
+[
+  {
+    "id": "1798039115613960835-208765",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865",
+    "newSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115623067648-208777",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+    "newSha256": "183bacc8c6490eda6f974369bdbcf3b40d011f73cd6087e4a0f260df9c1e508f",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115693290671-208856",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "183bacc8c6490eda6f974369bdbcf3b40d011f73cd6087e4a0f260df9c1e508f",
+    "newSha256": "4bd1b966b0a3320ef36d8b8fd4dd55c3af5d595e7c1b65b8d623ea5829676a1e",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115708300854-208880",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "4bd1b966b0a3320ef36d8b8fd4dd55c3af5d595e7c1b65b8d623ea5829676a1e",
+    "newSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115737599126-208909",
+    "state": "ROLLED_BACK",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+    "newSha256": "36a823b86a7dcafa9b9f8d569ff6b737f6aac798a86c67b8f0be3c0fc8a3cb07",
+    "serviceExit": 1,
+    "reason": "injected service failure",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115751155037-208924",
+    "state": "REJECTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+    "newSha256": "7a49950e67f83d659d890686856c400fa7ebd24bac562fd79fd5a74b6480e67d",
+    "validatorExit": 1,
+    "reason": "candidate rejected by validator (exit 1): ",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115761912365-208937",
+    "state": "FAILED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+    "newSha256": "c53cde8ab01590c99aa280abca0267a446fe2c7c9cb0ae0f21f7e36984549ad7",
+    "reason": "injected write failure",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115772210769-208947",
+    "state": "ROLLED_BACK",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+    "newSha256": "8ba5043a5af5906ab462a3677133cd6e5cc88a2e33aaec4f6d4b1b8af6c5df5c",
+    "serviceExit": 1,
+    "reason": "injected service failure",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115792906495-208972",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "7aeb2e9eb622a337e2e1172487adbe36b9895c59e6a4cd59812afedc8f5289df",
+    "newSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  },
+  {
+    "id": "1798039115800410649-208984",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+    "newSha256": "7e71728c7ca5fb1d396fe108c7294cbfe94ea21447469b0ec3cf45223e0b1146",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  }
+]

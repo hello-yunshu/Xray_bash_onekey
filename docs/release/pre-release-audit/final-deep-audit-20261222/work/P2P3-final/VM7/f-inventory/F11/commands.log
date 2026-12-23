@@ -1,0 +1,174 @@
+== F11 go=/tmp/gates-r8-idleleo bash=/tmp/bashpin host=aarch64
+$ systemctl is-system-running (rc=0 0.01s)
+  stdout: running
+PASS systemd is usable running after 0.0s
+$ systemctl stop xray (rc=5 0.01s)
+  stderr: Failed to stop xray.service: Unit xray.service not loaded.
+$ systemctl disable xray (rc=1 0.01s)
+  stderr: Failed to disable unit: Unit file xray.service does not exist.
+$ systemctl daemon-reload (rc=0 0.06s)
+$ systemctl reset-failed xray (rc=1 0.0s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.
+$ systemctl daemon-reload (rc=0 0.06s)
+$ systemctl enable --now xray (rc=0 0.06s)
+  stderr: Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+PASS probe unit enabled and started rc=0
+$ /tmp/gates-r8-idleleo service status --json (rc=0 0.01s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "active",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS service status exit 0 rc=0
+PASS status reports xray active active
+PASS status reports xray enabled enabled
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.0s)
+  stdout: Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184
+PASS journal contains the probe start marker count=1
+$ /tmp/gates-r8-idleleo service restart --container --json (rc=0 0.0s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "restart",
+            "unit": "xray.service",
+            "systemctl": "systemctl restart xray.service",
+            "exitCode": 0
+          }
+PASS service restart exit 0 rc=0 
+PASS restart report action restart
+PASS restart targets xray.service xray.service
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.0s)
+  stdout: Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210382]: idleleo-f11-start 1798039117389236090
+PASS restart added exactly one start 1 -> 2
+$ /tmp/gates-r8-idleleo service stop --container --json (rc=0 0.0s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "stop",
+            "unit": "xray.service",
+            "systemctl": "systemctl stop xray.service",
+            "exitCode": 0
+          }
+PASS service stop exit 0 rc=0
+$ /tmp/gates-r8-idleleo service status --json (rc=0 0.01s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "inactive",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS status reports xray inactive inactive
+$ /tmp/gates-r8-idleleo service start --container --json (rc=0 0.01s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "start",
+            "unit": "xray.service",
+            "systemctl": "systemctl start xray.service",
+            "exitCode": 0
+          }
+PASS service start exit 0 rc=0
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.0s)
+  stdout: Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.
+          Dec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+          Dec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...
+          Dec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210382]: idleleo-f11-start 1798039117389236090
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.
+          Dec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 23 23:18:37 audit-vm idleleo-f11-probe[210423]: idleleo-f11-start 1798039117412515813
+PASS start added exactly one start 2 -> 3
+$ /tmp/gates-r8-idleleo service logs --lines 100 --json (rc=0 0.0s)
+  stdout: {
+            "schemaVersion": 1,
+            "unit": "xray.service",
+            "lines": 100,
+            "journalctl": "journalctl -u xray.service -n 100 --no-pager",
+            "output": "Dec 23 23:18:21 audit-vm systemd[1]: Started xray.service - Xray Service.\nDec 23 23:18:21 audit-vm xray[205941]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nDec 23 23:18:21 audit-vm xray[205941]: A unified platform for anti-censorship.\nDec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.052797 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 23 23:18:21 audit-vm xray[205941]: 2026/12/23 23:18:21.053263 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 23 23:18:33 audit-vm systemd[1]: Stopping xray.service - Xray Service...\nDec 23 23:18:33 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:18:33 audit-vm systemd[1]: Stopped xray.service - Xray Service.\nDec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 23 23:18:37 audit-vm idleleo-f11-probe[210354]: idleleo-f11-start 1798039117370457184\nDec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 23 23:18:37 audit-vm idleleo-f11-probe[210382]: idleleo-f11-start 1798039117389236090\nDec 23 23:18:37 audit-vm systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 23 23:18:37 audit-vm systemd[1]: xray.service: Deactivated successfully.\nDec 23 23:18:37 audit-vm systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 23 23:18:37 audit-vm systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 23 23:18:37 audit-vm idleleo-f11-probe[210423]: idleleo-f11-start 1798039117412515813"
+          }
+PASS service logs exit 0 rc=0
+PASS logs target xray.service xray.service
+PASS logs include the probe marker 
+$ /tmp/gates-r8-idleleo service restart --unit sshd --container --json (rc=2 0.0s)
+  stderr: unit "sshd" is not managed by idleleo
+PASS unmanaged unit refused with exit 2 rc=2
+PASS unmanaged unit error is explicit unit "sshd" is not managed by idleleo
+$ /tmp/gates-r8-idleleo --root /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F11/sandbox-root service status --json (rc=2 0.0s)
+  stderr: service commands operate on the real system only (--root must be /)
+PASS sandbox root refused with exit 2 rc=2
+PASS sandbox refusal is explicit service commands operate on the real system only (--root must be /)
+$ systemctl stop xray (rc=0 0.0s)
+$ systemctl disable xray (rc=0 0.07s)
+  stderr: Removed "/etc/systemd/system/multi-user.target.wants/xray.service".
+$ systemctl daemon-reload (rc=0 0.06s)
+$ systemctl reset-failed xray (rc=1 0.01s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.

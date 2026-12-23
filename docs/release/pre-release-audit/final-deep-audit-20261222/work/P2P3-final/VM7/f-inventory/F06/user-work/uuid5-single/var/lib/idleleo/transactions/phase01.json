@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1798039115891898101-209049",
+    "state": "COMMITTED",
+    "target": "/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F06/user-work/uuid5-single/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "bc54cd856e2e99b57f46c918dd8ead6c77f8ebad1bbe5d803bdd0abe802b92c1",
+    "newSha256": "91a33f328a2a39e88f477a5b61ace7f82a5ed4bf684d57442d6a508fe015aac5",
+    "startedAt": "2026-12-23T15:18:35Z",
+    "updatedAt": "2026-12-23T15:18:35Z"
+  }
+]

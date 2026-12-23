@@ -1,0 +1,101 @@
+PASS Bash xray_stats.sh baseline is present: /tmp/bashpin/scripts/xray_stats.sh
+PASS real Xray Stats API is listening: 127.0.0.1:35779
+PASS real Xray HTTP inbound is listening: 41265
+PASS HTTP proxy request reached the origin: HTTP/1.1 200 OK
+Content-Length: 65536
+Connection: keep-alive
+Content-Type: ap
+PASS origin body came back through Xray
+PASS StatsService recorded inbound uplink: 83
+PASS StatsService recorded inbound downlink >= body size: 65769
+PASS stats --json exit 0: rc=0 
+PASS Go --json passes the raw stat array through: <class 'list'>
+PASS Go JSON uplink equals direct statsquery: 83 vs 83
+PASS Go JSON downlink equals direct statsquery: 65769 vs 65769
+PASS Go JSON is passthrough, not the Bash schema
+PASS direct statssys returns Uptime: {
+    "Alloc": 2244104,
+    "Frees": 5198,
+    "LiveObjects": 10086,
+    "Mallocs": 15284,
+    "NumGC": 4,
+    "NumGoroutine": 46,
+    "PauseTotalNs": 5468622,
+
+PASS Bash stats baseline exit 0: rc=0 
+PASS Bash uplink equals direct statsquery: 83 vs 83
+PASS Bash downlink equals direct statsquery: 65769 vs 65769
+PASS Bash total is uplink+downlink: 65852
+PASS Bash reports the same API server: 127.0.0.1:35779
+PASS Bash reports the traffic inbound tag: ['api-in', 'http-in']
+PASS Bash and Go observe the same inbound tag set: bash=['api-in', 'http-in'] go=['api-in', 'http-in']
+PASS stats text exit 0: rc=0
+PASS text uplink matches statsquery: 83
+PASS text downlink matches statsquery: 65769
+PASS stats --pattern exit 0: rc=0
+PASS pattern returns exactly the requested counter: ['inbound>>>http-in>>>traffic>>>downlink']
+PASS stats queries leave the root tree byte-identical: 29ccfd25eb78 -> 29ccfd25eb78
+PASS stats --watch exits 0: rc=0 
+PASS stats --watch emits both bounded samples: sample=1/2 at=2026-12-23T15:18:45.558556956Z
+inbound>>>http-in>>>traffic>>>uplink=83
+inbound>>>http-in>>>traffic>>>downlink=65769
+inbound>>>api-in>>>traffic>>>uplink=4362
+inbound>>>api-in>>>traffic>>>downlink=176
+sample=2/2 at=2026-12-23T15:18:45.817621833Z
+inbound>>>http-in>>>traffic>>>uplink=83 rate=0.00 B/s
+inbound>>>http-in>>>traffic>>>downlink=65769 rate=0.00 B/s
+inbound>>>api-in>>>traffic>>>uplink=4451 rate=343.54 B/s
+inbound>>>api-in>>>traffic>>>downlink=349 rate=667.79 B/s
+
+PASS stats --watch includes live inbound counters: sample=1/2 at=2026-12-23T15:18:45.558556956Z
+inbound>>>http-in>>>traffic>>>uplink=83
+inbound>>>http-in>>>traffic>>>downlink=65769
+inbound>>>api-in>>>traffic>>>uplink=4362
+inbound>>>api-in>>>traffic>>>downlink=176
+sample=2/2 at=2026-12-23T15:18:45.817621833Z
+inbound>>>http-in>>>traffic>>>uplink=83 rate=0.00 B/s
+inbound>>>http-in>>>traffic>>>downlink=65769 rate=0.00 B/s
+inbound>>>api-in>>>traffic>>>uplink=4451 rate=343.54 B/s
+inbound>>>api-in>>>traffic>>>downlink=349 rate=667.79 B/s
+
+PASS unknown stats flag exits 2: rc=2 unknown flag: --bogus
+PASS invalid --timeout exits 2: rc=2
+PASS path traversal exits 2: rc=2
+PASS path traversal error is explicit: stats --path 必须是 --root 内的相对路径（unsafe relative path）
+PASS missing api.listen exits 3: rc=3
+PASS missing api.listen is explained: 统计不可用：未配置 stats/api.listen
+PASS invalid config JSON exits 3: rc=3
+PASS invalid JSON is explained in the selected language: 运行时配置不是合法的 JSON
+PASS missing runtime config exits 3: rc=3
+PASS non-root stats exits 5: rc=5
+PASS non-root refusal is explicit in the selected language: 统计查询需要 root 权限
+PASS Bash non-root baseline also exits 5: rc=5
+PASS schedule stats-collect exits 0: rc=0 
+PASS schedule ran stats-collect: stats-collect
+PASS schedule stats-collect result ok: ok
+PASS schedule wrote stats.json: /Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F15/stats-work/schedule-root/var/lib/idleleo/schedule/stats.json
+PASS saved stats.json retains the inbound uplink: 83
+PASS stats.json is 0640: 0o640
+PASS schedule stats-collect leaves the runtime config untouched
+PASS stats --reset without --yes exits 1: rc=1 --reset 会清零入站计数；请传入 --yes 确认
+PASS counters still hold traffic before confirmed reset: 83
+PASS reset plus watch exits 2: rc=2
+PASS --yes without --reset exits 2: rc=2
+PASS stats --reset --yes exits 0: rc=0 
+PASS reset JSON reports reset=true: True
+PASS reset response reports zeroed inbound counters: {'inbound>>>api-in>>>traffic>>>uplink': 178, 'inbound>>>api-in>>>traffic>>>downlink': 0, 'inbound>>>http-in>>>traffic>>>uplink': 0, 'inbound>>>http-in>>>traffic>>>downlink': 0}
+PASS direct statsquery confirms traffic counters were cleared: {'inbound>>>http-in>>>traffic>>>uplink': 0, 'inbound>>>http-in>>>traffic>>>downlink': 0, 'inbound>>>api-in>>>traffic>>>uplink': 178, 'inbound>>>api-in>>>traffic>>>downlink': 0}
+PASS repeat confirmed reset is idempotent: reset=true
+inbound>>>http-in>>>traffic>>>uplink=0
+inbound>>>http-in>>>traffic>>>downlink=0
+inbound>>>api-in>>>traffic>>>uplink=0
+inbound>>>api-in>>>traffic>>>downlink=0
+
+PASS confirmed reset leaves the root tree byte-identical: bb1d0a3b08a5 -> bb1d0a3b08a5
+PASS Xray API is down
+PASS stats with the API down exits 8: rc=8
+PASS API-down error is explicit in the selected language: 统计查询失败（退出码 1）：failed to dial 127.0.0.1:35779
+PASS Bash API-down baseline exits 2 (documented divergence): rc=2
+PASS schedule stats-collect fails when the API is down: rc=1
+PASS schedule reports the Stats failure explicitly: failed
+== F15: 64 passed, 0 failed, 18.78s ==

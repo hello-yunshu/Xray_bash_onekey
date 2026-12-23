@@ -1,0 +1,2 @@
+2026-12-23T15:18:43Z job=auto-update result=degraded detail=manager=degraded: no Go release channel is configured; no automatic update runs (explicit product degradation, see `idleleo update configure`); no Go or component release channel configured; automatic Go/Xray/Nginx updates are disabled (explicit product degradation)
+2026-12-23T15:18:43Z job=auto-update result=ok detail=manager=ok: updated  -> 0.2.0-phase04 sha256=b1c50a9e4080e3720f9335788e40001942c2fb7fa5494b1773109f8aac860888 health=idleleo 0.2.0-phase04（Go）
