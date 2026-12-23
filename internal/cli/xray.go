@@ -713,13 +713,18 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				}
 			}
 		}
-		if sharePath, pathErr := store.ResolveRuntimePath(a.Paths, flagValue(rest, "--path")); pathErr == nil {
-			_, _, _ = persistShareInfo(cfg.root, sharePath, xraycfg.ShareOptions{})
-		}
+		shareWarning := refreshShareInfo(cfg.root, a.Paths, flagValue(rest, "--path"))
 		if cfg.json {
-			return writeJSON(opts, map[string]any{"entry": entry, "change": result})
+			payload := map[string]any{"entry": entry, "change": result}
+			if shareWarning != "" {
+				payload["warnings"] = []string{shareWarning}
+			}
+			return writeJSON(opts, payload)
 		}
 		fmt.Fprintf(opts.Out, "state: %s (%s)\n", entry.State, entry.ID)
+		if shareWarning != "" {
+			fmt.Fprintln(opts.Out, "warning: "+shareWarning)
+		}
 		for _, ref := range result.Previous {
 			fmt.Fprintf(opts.Out, "rollback: idleleo xray user uuid --email %s --new-uuid %s --validator %s",
 				ref.User.Email, ref.User.UUID, validator)
@@ -773,10 +778,18 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			}
 			return fail(opts, cfg, err)
 		}
+		shareWarning := refreshShareInfo(cfg.root, a.Paths, flagValue(rest, "--path"))
 		if cfg.json {
-			return writeJSON(opts, map[string]any{"entry": entry, "change": result})
+			payload := map[string]any{"entry": entry, "change": result}
+			if shareWarning != "" {
+				payload["warnings"] = []string{shareWarning}
+			}
+			return writeJSON(opts, payload)
 		}
 		fmt.Fprintf(opts.Out, "state: %s (%s)\nemail: %s -> %s\n", entry.State, entry.ID, ident, newEmail)
+		if shareWarning != "" {
+			fmt.Fprintln(opts.Out, "warning: "+shareWarning)
+		}
 		return 0
 	case "add", "remove":
 		sandbox := flagValue(rest, "--sandbox")
@@ -1011,9 +1024,7 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				notice = xraycfg.ShortIDRemovalNotice(fresh, inbound)
 			}
 		}
-		if sharePath, pathErr := store.ResolveRuntimePath(a.Paths, flagValue(rest, "--path")); pathErr == nil {
-			_, _, _ = persistShareInfo(cfg.root, sharePath, xraycfg.ShareOptions{})
-		}
+		shareWarning := refreshShareInfo(cfg.root, a.Paths, flagValue(rest, "--path"))
 		if cfg.json {
 			payload := map[string]any{"entry": entry, "user": view}
 			if hot {
@@ -1022,11 +1033,17 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			if notice != "" {
 				payload["notice"] = notice
 			}
+			if shareWarning != "" {
+				payload["warnings"] = []string{shareWarning}
+			}
 			return writeJSON(opts, payload)
 		}
 		fmt.Fprintf(opts.Out, "%s: %s (%s)\n", entry.State, view.UUID, entry.ID)
 		if notice != "" {
 			fmt.Fprintln(opts.Out, notice)
+		}
+		if shareWarning != "" {
+			fmt.Fprintln(opts.Out, "warning: "+shareWarning)
 		}
 		if hot {
 			fmt.Fprintf(opts.Out, "hot: applied to %s without restart\n", endpoint.Server)

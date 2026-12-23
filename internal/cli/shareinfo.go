@@ -336,3 +336,19 @@ func persistShareInfo(root, path string, overrides xraycfg.ShareOptions) (string
 	}
 	return infoPath, clashPath, nil
 }
+
+// refreshShareInfo updates the informational share files after a committed
+// user mutation. The mutation has already succeeded, so a failure is returned
+// as an operator-visible warning instead of turning success into a false CLI
+// error; silently discarding it would leave stale credentials on disk without
+// any hint that the files must be regenerated.
+func refreshShareInfo(root string, paths host.Paths, configOverride string) string {
+	sharePath, err := store.ResolveRuntimePath(paths, configOverride)
+	if err != nil {
+		return "share-info: " + err.Error()
+	}
+	if _, _, err := persistShareInfo(root, sharePath, xraycfg.ShareOptions{}); err != nil {
+		return "share-info: " + err.Error()
+	}
+	return ""
+}
