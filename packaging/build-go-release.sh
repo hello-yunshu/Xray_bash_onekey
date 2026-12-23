@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${1:-/tmp/idleleo-go-release}"
-VERSION="${VERSION:-0.3.0-rc.2}"
+VERSION="${VERSION:-0.3.0-rc.3}"
 GO="${GO:-go}"
 if ! command -v "$GO" >/dev/null 2>&1; then
     GO=/tmp/gotoolchain/go/bin/go

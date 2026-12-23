@@ -1,10 +1,20 @@
 # CHANGELOG
 
-## 未发布 — Go 0.3.0-rc.2 候选修复轮（2026-12-22）
+## Go 0.3.0-rc.3 预发布（2026-12-23）
 
-> 状态：本地分支 `audit/pre-release-20261222` 上的 **rc.2 候选**，仅允许经受保护
-> `publish-go-bridge.yml` 以 `channel=rc` 生产签名发布为 Pre-release，不发布 stable、
-> 不替换 Bash `v3.3.7` 默认入口、不手工使用生产私钥签名。详见
+> 状态：已由受保护 `publish-go-bridge.yml`（run `51414260352`，`channel=rc`）完成生产签名并发布为 GitHub **Pre-release**，来源 `main` 合并提交 `71b81185de159c36d7e4590a651b58a7a5d169ec`。仅 RC 预发布；Bash `v3.3.7` 保持默认入口，未切换普通用户，正式稳定版仍为 NO-GO。
+
+### 本轮收口
+
+- 合并 PR #252：P2/P3 审计项收口、矩阵开放项 `open_total=0`、历史证据/构建产物深度清理（约 9.6 万文件，`tests/` 约 2.0G→26M）。
+- 修复 CI 链：离线 Nginx 缓存清单 Ed25519 测试签名、systemd 检查持久化到 `/opt/audit`、Docker/systemctl 兼容契约、空配置容器监督启动与 `container up` fail-closed 保持、`supervise --container` 参数白名单。
+- 修复部署与运行时：全新根目录遍历权限、Nginx TLS 前端重定位、F01/F21/F22 夹具兼容 Xray 26.12.22。
+- 打包默认版本与镜像 `ARG VERSION` 更新为 `0.3.0-rc.3`。
+
+## Go 0.3.0-rc.2 预发布与修复轮（2026-12-22）
+
+> 状态：`go-v0.3.0-rc.2` 已于 2026-12-22 经受保护 `publish-go-bridge.yml`（`channel=rc`）生产签名并作为 GitHub **Pre-release** 发布（目标提交 `cf6d5b6e62cf9cc3fb3e10350a252c00fd257b35`）；不发布 stable、不替换 Bash `v3.3.7` 默认入口、不手工使用生产私钥签名。详见
+> `docs/release/pre-release-audit/18-RC2-RELEASE-EVIDENCE-20261222.md` 与
 > `docs/release/pre-release-audit/17-RC2-FIX-ROUND-20261222.md`。
 
 ### 修复
@@ -26,7 +36,7 @@
   打包默认版本改为 `0.3.0-rc.2`。
 
 
-## 未发布 — Go 0.3.0-rc.1 预发布与独立复核（2026-12-22）
+## Go 0.3.0-rc.1 预发布与独立复核（2026-12-22）
 
 > 状态：`go-v0.3.0-rc.1` 已于 2026-12-21 作为 GitHub **Pre-release** 发布
 > （目标提交 `82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7`，Ed25519 签名清单与
