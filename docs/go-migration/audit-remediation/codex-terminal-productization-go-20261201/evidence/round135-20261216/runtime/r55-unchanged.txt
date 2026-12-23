@@ -1,7 +1,0 @@
-active
-active
-MainPID=3915
-
-MainPID=208
-38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b  /etc/idleleo/conf/xray/config.json
-22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb  /etc/idleleo/conf/nginx/00-xray.conf

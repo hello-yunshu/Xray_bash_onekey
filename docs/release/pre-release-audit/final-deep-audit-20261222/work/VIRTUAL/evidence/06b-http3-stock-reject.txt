@@ -1,3 +1,0 @@
-nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
-2026/12/23 19:08:44 [emerg] 33840#33840: unknown directive "http3" in /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/VIRTUAL/scripts/../sandboxes/nginx-quic/http3-stock.conf:9
-nginx: configuration file /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/VIRTUAL/scripts/../sandboxes/nginx-quic/http3-stock.conf test failed

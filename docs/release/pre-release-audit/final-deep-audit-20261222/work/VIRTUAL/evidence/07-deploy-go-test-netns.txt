@@ -1,1 +1,0 @@
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	16.081s

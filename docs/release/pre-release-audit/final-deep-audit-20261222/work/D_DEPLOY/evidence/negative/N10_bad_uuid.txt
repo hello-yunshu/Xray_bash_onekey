@@ -1,8 +1,0 @@
-argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N10_bad_uuid xray generate --mode none --transport ws --uuid not-a-uuid --out /tmp/idleleo-d-neg/N10_bad_uuid/config.json --nginx-out /tmp/idleleo-d-neg/N10_bad_uuid/nginx.conf --fragments-out /tmp/idleleo-d-neg/N10_bad_uuid/frags --json
-exit: 2
---stdout--
-
---stderr--
-操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
-uuid is not a valid RFC4122 value
-

@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "<stdin>", line 5, in <module>
-  File "<sanitized-host-path>/r109-update/capture_update_menu.py", line 110, in run_session
-    category_end = read_until(PROMPT, result_end if mode in ("status", "check") else result_end)
-  File "<sanitized-host-path>/r109-update/capture_update_menu.py", line 59, in read_until
-    raise TimeoutError(f"waiting for {token!r} in {mode}; got {len(transcript)} bytes")
-TimeoutError: waiting for b'Choose an action' in status; got 1232 bytes

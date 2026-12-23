@@ -1,1 +1,0 @@
-prepare_exit=0

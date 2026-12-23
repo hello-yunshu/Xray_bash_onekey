@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "version": "good",
-  "sourceBase": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download",
-  "assets": {
-    "geoip.dat": "dda4ad00390e4f2fc5831a615d745562159ee6335c35f213d83ca0856240d544",
-    "geosite.dat": "2b960e29fb549e7a676059100db701891823cf3b0c9a5d418f9473c950152765"
-  }
-}

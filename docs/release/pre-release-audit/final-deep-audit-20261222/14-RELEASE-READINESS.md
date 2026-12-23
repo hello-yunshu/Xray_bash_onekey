@@ -12,7 +12,7 @@
 - 最终门禁：Go 33 包 ok / 0 FAIL；gofmt/vet/i18n（186 sources / 0 findings，1707 messages）通过；Native L0 83/83 MATCH；F01–F28 28/28 PASS；`recompute_stats.py --verify` MATCHES；`verify_refs.py` errors=0
 - 矩阵统计：FULL_EQUIVALENT 322 / FULL_BETTER 16 / INTENTIONAL_DIFFERENCE 68 / PARTIAL 0；open_total=0（P0–P3 均为 0）
 - 适配器 SHA256：`78a0751305770ef91b95e8c7499bd4940b6075e0fdac28d11f9348dd04f2e91b`（L0 native provenance 绑定 `4be66828eced67b47cfac8ca1037d09e042b9f95`）
-- 证据目录：`work/P2P3-final/`（`VERIFICATION.md`、`STATUS.md`、`REVIEW.md`、`binary.txt`、`test-output.log`、`test-output-full-clean.log`、`VM8/`；`VM7/` 为上一轮历史证据）
+- 证据目录：`work/P2P3-final/`（`VERIFICATION.md`、`STATUS.md`、`REVIEW.md`、`binary.txt`、`test-output.log`、`test-output-full-clean.log`、`VM8/`；`VM7/` 历史证据已在发布前清理中移除）
 
 ## 放行前仍需人工/外部完成
 

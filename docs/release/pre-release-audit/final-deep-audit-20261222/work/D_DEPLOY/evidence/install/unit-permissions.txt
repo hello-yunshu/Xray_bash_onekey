@@ -1,9 +1,0 @@
-## 文件权限（一次性 --root 沙箱，uid 1234 非 root）
-
-```
-755 user:user /tmp/idleleo-d-unit/usr/local/bin/xray
-600 user:user /tmp/idleleo/conf/xray/config.json
-644 user:user /tmp/idleleo-d-unit/etc/systemd/system/xray.service
-```
-
-注：非 root 沙箱根（非系统根目录）不创建 xray 服务账户，unit 无 User=/Group=；真实 root 安装由 ensureServiceAccount 创建 xray 用户/组，并写 User=/Group=、chown 配置与日志目录。

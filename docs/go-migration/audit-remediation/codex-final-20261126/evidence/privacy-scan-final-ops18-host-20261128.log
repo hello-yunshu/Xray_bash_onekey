@@ -1,3 +1,0 @@
-command: python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
-exit: 0
-hygiene: 0 finding(s) in 77538 file(s)

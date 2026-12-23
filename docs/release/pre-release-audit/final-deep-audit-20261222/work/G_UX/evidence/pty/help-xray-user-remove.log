@@ -1,6 +1,0 @@
-用法：idleleo xray user remove [options]
-可用参数：--api-server VALUE --container --email VALUE --experimental-hot
---fault VALUE --flow VALUE --help --inbound VALUE --json --level VALUE
---managed-systemd --path VALUE --sandbox VALUE --service VALUE --short-id VALUE
---uuid VALUE --validator VALUE --xray VALUE
-此帮助不会做任何更改。

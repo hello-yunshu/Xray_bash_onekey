@@ -1,2 +1,0 @@
-productHead=6629c8a671314b4e8427756aefe6a5050a9d04f7
-worktreeStatus=CLEAN

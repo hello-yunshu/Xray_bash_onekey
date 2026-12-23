@@ -1,5 +1,0 @@
-Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
-A unified platform for anti-censorship.
-2026/12/23 23:18:21.515444 [Info] infra/conf/serial: Reading config: &{Name:/Users/yunshu/Doubao/chats/2026-12-23/new-chat-19/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/P2P3-final/VM7/f-inventory/F01/client.json Format:json}
-2026/12/23 23:18:21.516320 [Warning] core: Xray 26.11.9 started
-2026/12/23 23:18:21.721597 from tcp:127.0.0.1:38254 accepted tcp:127.0.0.1:18080

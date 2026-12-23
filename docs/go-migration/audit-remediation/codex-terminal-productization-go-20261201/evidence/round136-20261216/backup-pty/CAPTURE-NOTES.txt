@@ -1,6 +1,0 @@
-Round136 backup capture process notes
-
-The first successful backup creation was observed, but the collector waited for "Verify this archive" while the actual button is "Verify backup", so its created frame was not flushed to disk. That attempt is not used as a final screenshot.
-A second final capture saved backup-menu, create-confirm and created raw frames. It then waited for the nonexistent token "Archive verified" after pressing 1; the terminal output shows verification passed, but the collector timed out before saving a separate verify raw frame or records.json.
-A separate verification session opened Verify backup, selected the newest archive manual-20261216T012803Z.tar.gz created by that same second final capture, and saved archive-list and verified raw frames with records.json.
-Final evidence therefore uses create-final-raw/created.pty.log plus verify-final-raw/archive-list and verified frames. It does not claim the second final collector exited cleanly. No restore was executed.

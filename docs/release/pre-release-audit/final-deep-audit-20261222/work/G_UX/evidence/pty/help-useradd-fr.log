@@ -1,5 +1,0 @@
-Utilisation : idleleo xray user add [options]
-Options disponibles : --api-server VALUE --container --email VALUE --experimental-hot --fault VALUE --flow VALUE --help --inbound VALUE --json --level VALUE --managed-systemd --path VALUE --sandbox VALUE --service VALUE --short-id VALUE --uuid VALUE --validator VALUE --xray VALUE
-Cette aide n’effectue aucune modification.
-
-[stderr]

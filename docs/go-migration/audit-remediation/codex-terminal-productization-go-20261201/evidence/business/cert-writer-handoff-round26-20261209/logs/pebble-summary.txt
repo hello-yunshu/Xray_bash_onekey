@@ -1,2 +1,0 @@
-new_account_requests=1
-validated_http01_challenges=3

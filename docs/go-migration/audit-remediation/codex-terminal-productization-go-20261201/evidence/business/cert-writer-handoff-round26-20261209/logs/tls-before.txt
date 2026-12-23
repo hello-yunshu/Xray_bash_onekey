@@ -1,2 +1,0 @@
-httpStatus=200
-sslVerify=0

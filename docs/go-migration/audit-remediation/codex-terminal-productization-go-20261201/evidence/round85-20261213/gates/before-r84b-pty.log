@@ -1,6 +1,0 @@
-Real r84b before/after capture harness result (sanitized summary; original traceback not archived).
-
-The zh 80x24 raw-audit frame was captured and verified to contain `verdict:`.
-The old generic pause did not exit within the harness timeout; process cleanup was performed by the main agent.
-No clean-exit claim is made for this before-capture attempt.
-See before-r84b/before-r84b-zh-80-raw-audit.pty.log and its rendered text for the actual product output.

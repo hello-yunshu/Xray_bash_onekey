@@ -1,3 +1,0 @@
-用法：idleleo fail2ban <subcommand> [options]
-可用参数：banned install jail status trust unban uninstall
-此帮助不会做任何更改。

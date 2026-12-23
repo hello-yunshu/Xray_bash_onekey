@@ -1,8 +1,0 @@
-argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N11_balance_secondary_grpc xray generate --mode reality-balance --transport grpc --role secondary --server-names www.example.com --out /tmp/idleleo-d-neg/N11_balance_secondary_grpc/config.json --nginx-out /tmp/idleleo-d-neg/N11_balance_secondary_grpc/nginx.conf --fragments-out /tmp/idleleo-d-neg/N11_balance_secondary_grpc/frags --json
-exit: 2
---stdout--
-
---stderr--
-操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
-reality-balance does not support transport "grpc"
-

@@ -1,3 +1,0 @@
-relay=pass
-bytes=17
-relay-backend-ok

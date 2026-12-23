@@ -1,9 +1,0 @@
- › [0m1
-[2J[H[1;36m  Apply a release update[0m
-
-[32m  The Go manager binary passed its health check and the update was applied. Xray client connectivity was not verified.[0m
-[2m  Update versions · before: 109.1.0-abcde · after: 109.3.0-abcde[0m
-
-[2m  0  Back[0m
-
-[1m  Choose an action

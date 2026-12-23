@@ -28,4 +28,4 @@
 - L0 adapter 二进制 SHA256：`78a0751305770ef91b95e8c7499bd4940b6075e0fdac28d11f9348dd04f2e91b`（`SOURCE_BUILT_NATIVE_GO_L0`，`productCommit=4be66828eced67b47cfac8ca1037d09e042b9f95`）
 - 验证环境：OrbStack VM `audit-vm`（Linux arm64，Ubuntu 24.04.5，root + systemd + 真实 xray `/opt/xray/xray`、GeoData `/opt/idleleo-geodata`、Rill 管理二进制 `/opt/rill-xray-agent/bin/rill-xray-agent-manage`）
 - 最终证据目录：`work/P2P3-final/VM8/`（`l0/`、`f-inventory/`、`l0.log`、`f.log`）、`test-output-full-clean.log`（4321 行）、`test-output.log`、`VERIFICATION.md`
-- `work/P2P3-final/VM7/` 为上一轮（旧候选 `2a161ed4d...` / 旧二进制 `b1c50a9e...`）历史证据，仅作背景保留，不作为本轮最终证据。
+- `work/P2P3-final/VM7/`（旧候选 `2a161ed4d...` / 旧二进制 `b1c50a9e...`）历史证据已在发布前清理中移除，不作为本轮最终证据。

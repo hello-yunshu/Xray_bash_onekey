@@ -1,3 +1,0 @@
-用法：idleleo service <subcommand> [options]
-可用参数：logs reload restart start status stop
-此帮助不会做任何更改。

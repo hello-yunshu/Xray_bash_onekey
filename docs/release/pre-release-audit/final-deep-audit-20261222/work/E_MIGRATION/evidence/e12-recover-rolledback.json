@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "previousState": "ROLLED_BACK",
-  "state": "ROLLED_BACK",
-  "actions": [],
-  "requiresManual": false,
-  "rillUnchanged": true,
-  "message": "already rolled back"
-}

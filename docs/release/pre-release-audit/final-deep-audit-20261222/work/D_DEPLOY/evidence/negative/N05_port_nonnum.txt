@@ -1,7 +1,0 @@
-argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N05_port_nonnum xray generate --mode none --transport ws --port abc --out /tmp/idleleo-d-neg/N05_port_nonnum/config.json --nginx-out /tmp/idleleo-d-neg/N05_port_nonnum/nginx.conf --fragments-out /tmp/idleleo-d-neg/N05_port_nonnum/frags --json
-exit: 2
---stdout--
-
---stderr--
---port 必须是整数
-

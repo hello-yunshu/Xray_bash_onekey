@@ -1,9 +1,0 @@
-Users / Add a user…
-
-  Node: VLESS-Reality-in · 443
-  User name
-  UUID: generated automatically by the core
-
-  0  Cancel   ·   ?  Help   ·   L  Change language
-
-  Enter the user name

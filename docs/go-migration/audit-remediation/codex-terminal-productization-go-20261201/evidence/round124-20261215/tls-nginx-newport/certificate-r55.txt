@@ -1,5 +1,0 @@
-subject=CN = node.example.invalid
-issuer=CN = node.example.invalid
-notBefore=Dec 12 01:39:39 2026 GMT
-notAfter=Dec 14 01:39:39 2026 GMT
-sha256 Fingerprint=A1:82:47:1B:A2:BD:0B:89:6A:8A:A2:D1:3A:5B:5D:D8:BA:DE:BC:19:00:20:4D:17:64:BE:C9:79:A4:4B:80:8E

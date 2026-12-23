@@ -1,6 +1,0 @@
-[Unit]
-Description=idleleo scheduled-job failure alert
-
-[Service]
-Type=oneshot
-ExecStart=/tmp/VM8-f2/F16/geodata-work/fail-truncated/usr/bin/idleleo schedule alert --job service-failure --detail idleleo-schedule.service_failed

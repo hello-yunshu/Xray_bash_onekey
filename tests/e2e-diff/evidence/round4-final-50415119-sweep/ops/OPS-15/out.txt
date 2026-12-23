@@ -1,1 +1,0 @@
-systemctl restart xray.service exit=0 output=

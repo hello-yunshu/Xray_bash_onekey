@@ -1,8 +1,0 @@
-=== RUN   TestPersistentLanguagePreferenceAndOverride
---- PASS: TestPersistentLanguagePreferenceAndOverride (0.01s)
-=== RUN   TestLanguagePreferenceRejectsUnsafeOrMismatchedConfig
---- PASS: TestLanguagePreferenceRejectsUnsafeOrMismatchedConfig (0.01s)
-=== RUN   TestLanguagePageMarksCurrentChoiceAndPersistence
---- PASS: TestLanguagePageMarksCurrentChoiceAndPersistence (0.00s)
-PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.052s

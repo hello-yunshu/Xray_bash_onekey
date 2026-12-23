@@ -1,1 +1,0 @@
-UNSUPPORTED_ENVIRONMENT: F17 needs root inside the container to install the PATH shims

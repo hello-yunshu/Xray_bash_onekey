@@ -1,6 +1,0 @@
-{
-  "caCert": "/tmp/VM8-f2/F12/acme-work/ca/ca.crt",
-  "directory": "https://127.0.0.1:58391/directory",
-  "level": "ACME_LOCAL_CA",
-  "port": 58391
-}

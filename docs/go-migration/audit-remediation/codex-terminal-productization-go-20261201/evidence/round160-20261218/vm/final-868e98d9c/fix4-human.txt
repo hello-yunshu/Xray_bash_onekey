@@ -1,4 +1,0 @@
-inbound>>>api>>>traffic>>>uplink=995
-inbound>>>api>>>traffic>>>downlink=986
-inbound>>>VLESS-Reality-in>>>traffic>>>uplink=0
-inbound>>>VLESS-Reality-in>>>traffic>>>downlink=0

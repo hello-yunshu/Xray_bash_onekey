@@ -1,1 +1,0 @@
-xray 组件操作未完成。详情：invalid component manifest: signature verification failed: manifest has no signature

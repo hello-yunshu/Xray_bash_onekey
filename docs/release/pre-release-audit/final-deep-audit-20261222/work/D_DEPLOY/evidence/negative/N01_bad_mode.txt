@@ -1,8 +1,0 @@
-argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N01_bad_mode xray generate --mode bogus --transport raw --out /tmp/idleleo-d-neg/N01_bad_mode/config.json --nginx-out /tmp/idleleo-d-neg/N01_bad_mode/nginx.conf --fragments-out /tmp/idleleo-d-neg/N01_bad_mode/frags --json
-exit: 2
---stdout--
-
---stderr--
-操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
-unsupported mode "bogus"
-

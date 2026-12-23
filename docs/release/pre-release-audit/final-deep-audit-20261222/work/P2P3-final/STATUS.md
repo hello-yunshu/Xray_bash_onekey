@@ -30,7 +30,7 @@
 
 - 矩阵与统计：`parity-matrix.csv`、`04-FEATURE-PARITY-MATRIX.csv/.json`、`stats.json`、`05-FEATURE-PARITY-STATS.json`、`05-FEATURE-PARITY-MATRIX.md`
 - 验证与证据：`work/P2P3-final/VERIFICATION.md`、`REVIEW.md`、`binary.txt`、`verify_refs.py`、`test-output.log`、`test-output-full-clean.log`、`VM8/`（`l0.log`、`l0/`、`f.log`、`f-inventory/`）
-- 历史证据：`work/P2P3-final/VM7/`（旧候选 `2a161ed4d...`，仅作背景）
+- 历史证据：`VM7/`（旧候选 `2a161ed4d...`）已在发布前清理中移除
 - 审计文档：`01-BASELINE.md`、`06-REGRESSIONS.md`、`11-TEST-INTEGRITY.md`、`12-FIXES-AND-RETEST.md`、`13-REMAINING-LIMITATIONS.md`、`14-RELEASE-READINESS.md`、`../15-P2-P3-FINAL-DISPOSITIONS.md`
 
 ## 状态边界

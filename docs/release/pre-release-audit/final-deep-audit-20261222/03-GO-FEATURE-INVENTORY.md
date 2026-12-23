@@ -18,4 +18,4 @@
 - Nginx layer2 与调度自动更新 tested version 来源问题（B-R2 仍为 P2 未修；手动路径已修）。
 - Rill 仍执行外部 bash 安装器，Go 侧只编排验签/解包。
 - 历史 B 报告称“auto-update 仅自更新管理器”与 `internal/schedule/schedule.go:580-680` 不符：实际也更新 Xray/Nginx；本最终审计按源码更正，不沿用该错误结论。
-- Rill/备份/调度边界的单元与静态证据见 `work/B_GO/evidence/`。
+- Rill/备份/调度边界的单元与静态证据结论保留；原始临时日志已在发布前清理中移除。

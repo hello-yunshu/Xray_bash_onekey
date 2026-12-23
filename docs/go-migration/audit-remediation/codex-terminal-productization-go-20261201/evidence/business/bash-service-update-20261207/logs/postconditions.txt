@@ -1,3 +1,0 @@
-xray_active_after=active
-xray_enabled=enabled
-listen_443=yes

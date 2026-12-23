@@ -1,3 +1,0 @@
-#!/bin/sh
-printf '%s\n' "$*" >> '/tmp/VM8-f2/F22/rill-work/manager-calls.log'
-printf '{"ok":true,"args":"%s"}\n' "$*"

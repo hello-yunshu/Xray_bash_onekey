@@ -1,3 +1,0 @@
-go vet ./internal/... ./cmd/... (GOFLAGS=-mod=vendor GOPROXY=off)
-结果：无输出 = 无告警（clean）。
-证据生成时间：2026-12-23。

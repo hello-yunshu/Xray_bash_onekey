@@ -1,6 +1,0 @@
-=== RUN   TestMenuUninstallDefaultsToCancelAcrossLanguages
---- PASS: TestMenuUninstallDefaultsToCancelAcrossLanguages (0.04s)
-=== RUN   TestMenuUninstallUsesSharedCoreAndKeepsConfiguration
---- PASS: TestMenuUninstallUsesSharedCoreAndKeepsConfiguration (0.03s)
-PASS
-ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.097s

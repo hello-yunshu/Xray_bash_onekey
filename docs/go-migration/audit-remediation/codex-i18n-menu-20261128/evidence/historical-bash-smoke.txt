@@ -1,2 +1,0 @@
-bash_syntax_rc=0
-help_rc=0
