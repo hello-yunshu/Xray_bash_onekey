@@ -40,7 +40,9 @@ type depPackage struct {
 var depsRequired = []depPackage{
 	{binary: "bc", deb: "bc", rpm: "bc", alpine: "bc", suse: "bc"},
 	{binary: "curl", deb: "curl", rpm: "curl", alpine: "curl", suse: "curl"},
-	{binary: "dbus", deb: "dbus", rpm: "dbus", alpine: "dbus", suse: "dbus-1"},
+	// Debian/Ubuntu/Fedora dbus packages install dbus-daemon, not a `dbus`
+	// binary; probing `dbus` reported the package missing forever.
+	{binary: "dbus-daemon", deb: "dbus", rpm: "dbus", alpine: "dbus", suse: "dbus-1"},
 	{binary: "git", deb: "git", rpm: "git", alpine: "git", suse: "git"},
 	{binary: "jq", deb: "jq", rpm: "jq", alpine: "jq", suse: "jq"},
 	{binary: "lsof", deb: "lsof", rpm: "lsof", alpine: "lsof", suse: "lsof"},

@@ -89,3 +89,23 @@ func TestDepsInstallRefusesNonRoot(t *testing.T) {
 		t.Fatalf("rc=%d want 6; stderr=%s", rc, errOut.String())
 	}
 }
+
+func TestDepsCheckLooksForDbusDaemonBinary(t *testing.T) {
+	oldResolve := depsResolveBinary
+	defer func() { depsResolveBinary = oldResolve }()
+	seen := map[string]bool{}
+	depsResolveBinary = func(name string) error {
+		seen[name] = true
+		if name == "dbus-daemon" {
+			return errBinaryNotFound
+		}
+		return nil
+	}
+	missing := missingDeps()
+	if len(missing) != 1 || missing[0].binary != "dbus-daemon" {
+		t.Fatalf("missing=%+v, want a single dbus-daemon entry", missing)
+	}
+	if seen["dbus"] {
+		t.Fatal("deps check must not probe a non-existent `dbus` binary")
+	}
+}
