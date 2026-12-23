@@ -723,7 +723,7 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 		}
 		fmt.Fprintf(opts.Out, "state: %s (%s)\n", entry.State, entry.ID)
 		if shareWarning != "" {
-			fmt.Fprintln(opts.Out, "warning: "+shareWarning)
+			fmt.Fprintln(opts.Out, shareWarning)
 		}
 		for _, ref := range result.Previous {
 			fmt.Fprintf(opts.Out, "rollback: idleleo xray user uuid --email %s --new-uuid %s --validator %s",
@@ -788,7 +788,7 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 		}
 		fmt.Fprintf(opts.Out, "state: %s (%s)\nemail: %s -> %s\n", entry.State, entry.ID, ident, newEmail)
 		if shareWarning != "" {
-			fmt.Fprintln(opts.Out, "warning: "+shareWarning)
+			fmt.Fprintln(opts.Out, shareWarning)
 		}
 		return 0
 	case "add", "remove":
@@ -1043,7 +1043,7 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			fmt.Fprintln(opts.Out, notice)
 		}
 		if shareWarning != "" {
-			fmt.Fprintln(opts.Out, "warning: "+shareWarning)
+			fmt.Fprintln(opts.Out, shareWarning)
 		}
 		if hot {
 			fmt.Fprintf(opts.Out, "hot: applied to %s without restart\n", endpoint.Server)
