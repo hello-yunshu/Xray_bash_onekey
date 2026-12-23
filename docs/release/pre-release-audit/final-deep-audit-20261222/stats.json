@@ -4,8 +4,7 @@
   "by_result": {
     "FULL_BETTER": 16,
     "FULL_EQUIVALENT": 322,
-    "INTENTIONAL_DIFFERENCE": 66,
-    "PARTIAL": 2
+    "INTENTIONAL_DIFFERENCE": 68
   },
   "by_severity": {
     "N/A": 220,
@@ -14,18 +13,18 @@
   },
   "open_results": {
     "MISSING": 0,
-    "PARTIAL": 2,
+    "PARTIAL": 0,
     "UNVERIFIED": 0
   },
   "open_by_severity": {
     "P0": 0,
     "P1": 0,
     "P2": 0,
-    "P3": 2
+    "P3": 0
   },
-  "open_total": 2,
+  "open_total": 0,
   "missing": 0,
-  "partial": 2,
+  "partial": 0,
   "unverified": 0,
   "a_coverage": {
     "total": 434,

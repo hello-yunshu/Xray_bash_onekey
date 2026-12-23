@@ -7,5 +7,5 @@ provenance: vcs.revision=4be66828eced67b47cfac8ca1037d09e042b9f95; vcs.modified=
 adapter_sha256 78a0751305770ef91b95e8c7499bd4940b6075e0fdac28d11f9348dd04f2e91b
 bash_oracle 380175139a0cae4bcad6f4ce4e0bd3b9006a87fc (v3.3.7; install.sh sha256 9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22)
 evidence: work/P2P3-final/VM8 (L0 + F01-F28, current); work/P2P3-final/VM7 (previous candidate historical only)
-docs_commit: 63b1137e22f779b27ee56a9df1b7d42dac453705 (docs-only content commit after product_commit; final binding-update HEAD shown in delivery report)
-matrix: 406 rows; FE 322 / FB 16 / ID 66 / PARTIAL 2; open_total 2 (P3 2: C-256, C-315 pending user approval)
+docs_commit: 63b1137e22f779b27ee56a9df1b7d42dac453705 (rework docs-only content commit; 2026-12-24 approval sync commit shown in delivery report)
+matrix: 406 rows; FE 322 / FB 16 / ID 68 / PARTIAL 0; open_total 0; C-256 and C-315 approved as INTENTIONAL_DIFFERENCE on 2026-12-24

@@ -1,5 +1,7 @@
 # 15 — P2/P3 最终去向表（2026-12-21 RC 预发布完成轮）
 
+> **2026-12-24 用户批准补充（优先于下文）**：用户明确批准 **C-256、C-315 按 Go 现有设计作为 `INTENTIONAL_DIFFERENCE` 处理**，要求记录批准依据并同步文档与统计，不改代码、不发布。批准记录：C-256（P3，脚本发布包）——Go 采用签名 JSON manifest + 二进制资产发布（`internal/release/release.go:Apply`、`signature.go`），不复刻 Bash shell 发布包，具备签名、摘要、原子替换与失败回滚测试；C-315（P3，Shell 版本配置同步）——Go 无 `shell_version` 字段，使用 `internal/store/metadata.go:InstallSnapshot` 与 `internal/deploy/deploy.go:Install` 记录实际 EngineVersion/Port/Target 安装快照，不新增 `shell_version` 字段；Go 安装/更新逻辑不依赖 shell_version 字段。二者均不要求代码改动；批准后矩阵结果由 `PARTIAL` 改为 `INTENTIONAL_DIFFERENCE`，当前统计为 406 行：FULL_EQUIVALENT 322 / FULL_BETTER 16 / INTENTIONAL_DIFFERENCE 68 / PARTIAL 0，`open_total=0`。
+
 
 > **2026-12-22 独立复核更正（优先于下文）**：下文“P2 已无未修复项/仅余 3 PARTIAL”不再成立。新增/复核出 P1 SEC-01（未修）、P2 多项（GO-B-01/02/03/04/05/10、SEC-02/03/04/11/12、D-01/I-01、L01/L03/L04/L06/L11 等均未修）；已在 `cc7b9813e` 修复 14 项并更新矩阵 5 行（T03/W03/N02/G08→PARTIAL，I09→UNVERIFIED）。2026-12-22 用户确认 R11/N11 维持“不做”，二者结果统一记为 `INTENTIONAL_DIFFERENCE`（用户批准的设计差异/已决事项）；最终统计 FULL_EQUIVALENT 162 / FULL_BETTER 13 / PARTIAL 5 / UNVERIFIED 1 / INTENTIONAL_DIFFERENCE 2，p3Open 0。完整去向见 `16-INDEPENDENT-REAUDIT-20261222.md` §3–§4；下文为历史轮记录。
 
@@ -52,6 +54,7 @@
 
 1. **是否批准 Go 正式版（stable）**：当前裁决为 **NO-GO for stable**（未宣布 GO）；RC 预发布 `0.3.0-rc.1` 已完成全链路实测并发布（run `50865502795`，`prerelease=true`），未创建 Go 正式 tag/Release，API 稳定 bridge 清单未覆盖，Bash v3.3.7 仍为默认入口。若批准正式版，另按正常流程以 `channel=stable` 触发流水线。
 2. **已决（2026-12-22）：N11/R11 维持“不做”**：用户明确确认按推荐方案接受 Go 现有设计（参数/沙箱模型替代 Bash 外壳环境变量；不写 SNI Guard 隐藏默认值、按当前配置显式设置策略），矩阵结果统一为 `INTENTIONAL_DIFFERENCE`，作为用户批准的设计差异关闭；不再属于待决事项，如未来要求实现另开后续 PR。
+3. **已决（2026-12-24）：C-256/C-315 按 Go 现有设计作为已批准 `INTENTIONAL_DIFFERENCE`**：用户明确批准两者不再等待实现等价；C-256 接受签名 JSON manifest + 二进制发布形态（不复刻 Bash shell 发布包），C-315 接受以 `metadata.Install` 实际安装快照替代 `shell_version` 字段同步（不新增兼容字段）。批准依据为上述 Go 现有实现与既有测试证据；本轮不改代码、不发布。矩阵结果已由 `PARTIAL` 同步为 `INTENTIONAL_DIFFERENCE`，`open_total=0`；不再作为待决事项，如未来要求兼容另开后续 PR。
 
 ## 4. 验证环境声明
 

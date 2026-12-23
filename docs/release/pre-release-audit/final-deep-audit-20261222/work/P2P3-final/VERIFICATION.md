@@ -6,9 +6,9 @@
 - 二进制：`/tmp/gates-r9-idleleo`，SHA256 `2cb4efa8e41f4b4c3613541e0f137a246fcc534b4a86c92913372432541ac1ad`，Linux arm64 go1.27.4，`vcs.revision=`4be66828eced67b47cfac8ca1037d09e042b9f95，`vcs.modified=false`
 - L0 adapter SHA256：`78a0751305770ef91b95e8c7499bd4940b6075e0fdac28d11f9348dd04f2e91b`（SOURCE_BUILT_NATIVE_GO_L0，productCommit 绑定产品候选）
 - Bash oracle：`/tmp/bashpin` @ `380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`（v3.3.7；install.sh SHA256 `9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22`）
-- 矩阵：406 行；`FULL_EQUIVALENT 322` / `FULL_BETTER 16` / `INTENTIONAL_DIFFERENCE 66` / `PARTIAL 2`；open_total=2（C-256、C-315，均待用户批准、保持开放）
-- 基线既有 66 项 `INTENTIONAL_DIFFERENCE` 保持原有批准状态；本轮新增用户批准项：0；本轮未获批准设计差异：2（C-256、C-315）。
-- 结论：本地可验证门禁通过（Go 33 包 ok / 0 FAIL；gofmt/vet/i18n 通过；L0 83/83 MATCH；F01–F28 28/28 PASS；`recompute_stats.py --verify` MATCHES）；**不得宣称全部目标项关闭**，2 项待用户批准保持开放；正式稳定版仍 NO-GO。
+- 矩阵：406 行；`FULL_EQUIVALENT 322` / `FULL_BETTER 16` / `INTENTIONAL_DIFFERENCE 68` / `PARTIAL 0`；open_total=0（无开放项）
+- 基线既有 66 项 `INTENTIONAL_DIFFERENCE` 保留原有批准状态；2026-12-24 用户批准 C-256、C-315 为 `INTENTIONAL_DIFFERENCE`（新增批准 2 项）；当前 ID 合计 68 项，open_total=0。
+- 结论：本地可验证门禁通过（Go 33 包 ok / 0 FAIL；gofmt/vet/i18n 通过；L0 83/83 MATCH；F01–F28 28/28 PASS；`recompute_stats.py --verify` MATCHES）；120 个目标行均已处置（FE 117 / FB 1 / ID 2），open_total=0；正式稳定版仍 NO-GO（外部验证与发布审批边界）。
 
 ## 最终门禁
 
@@ -21,12 +21,12 @@
 | `go test ./internal/... ./cmd/... -count=1 -v`（rootless user+net+mount 命名空间，空 `/etc/idleleo`，过滤 xray 账户，dummy 192.0.2.10） | 33 包 ok / 0 FAIL，rc=0 | `test-output-full-clean.log`、`test-output.log` |
 | Native L0 `run_parity.py --require-live --native-go-dir <clean> ...` | `LIVE_PINNED_CLEAN: 83/83 MATCH; SOURCE_BUILT_NATIVE_GO_L0; release_certified=False` | `VM8/l0.log`、`VM8/l0/functional_parity.json` |
 | F01–F28 `run_gate_inventory.py --go-bin /tmp/gates-r9-idleleo --bash-repo /tmp/bashpin --product-commit ...` | PASS=28 FAIL=0 BLOCKED=0 | `VM8/f.log`、`VM8/f-inventory/summary.json` 与各 F 目录 |
-| 矩阵统计 `python3 recompute_stats.py --verify` | MATCHES；open_total=2（PARTIAL=2） | `stats.json`、`05-FEATURE-PARITY-STATS.json` |
+| 矩阵统计 `python3 recompute_stats.py --verify` | MATCHES；open_total=0（PARTIAL=0） | `stats.json`、`05-FEATURE-PARITY-STATS.json` |
 | F 夹具完整性 | `tests/go-parity/parity/features` 相对 `c3b24bdb8` 零差异 | `git diff --stat` 为空 |
 
 ## 逐行证据索引（120 个目标行 + 4 个恢复行）
 
-120 个目标行中：FULL_EQUIVALENT 117 / FULL_BETTER 1（C-304）/ PARTIAL 2（C-256、C-315，待用户批准）；另有 4 个非目标行（C-274、C-295、C-296、C-380）在前一轮被误降级，本轮恢复 FULL_EQUIVALENT 并补齐锚点。
+120 个目标行中：FULL_EQUIVALENT 117 / FULL_BETTER 1（C-304）/ INTENTIONAL_DIFFERENCE 2（C-256、C-315，2026-12-24 用户批准）；另有 4 个非目标行（C-274、C-295、C-296、C-380）在前一轮被误降级，本轮恢复 FULL_EQUIVALENT 并补齐锚点。
 
 以下每条锚点 `### C-xxx` 均对应矩阵 `证据引用` 中的 `work/P2P3-final/VERIFICATION.md#C-xxx`；测试名均出现在 `test-output-full-clean.log`，源码路径均存在于产品候选。
 
@@ -1066,12 +1066,12 @@
 
 ### C-256
 
-- 状态：`PARTIAL（待用户批准，保持开放）`
+- 状态：`INTENTIONAL_DIFFERENCE`
 - 功能：脚本发布包
 - 代码位置：internal/release/release.go:Apply; internal/release/signature.go
-- 测试名/命令：源码核对 + release apply/验签/回滚测试；发布形态差异待用户批准。 命令：`go test ./internal/... ./cmd/... -count=1 -v`（全量日志见 `work/P2P3-final/test-output-full-clean.log`）
-- 断言要点：Bash 下载并校验 shell 脚本发布包；Go 发布物为管理器/组件二进制与签名 JSON manifest（version/asset URL/sha256/signature），原子替换。发布形态属架构设计差异，未获用户批准，保持开放。
-- 真实复测结果：待用户批准（开放）：Go 签名二进制 manifest 与 shell 发布包属产品发布形态差异；未获批准前不计为已批准 INTENTIONAL_DIFFERENCE，保持 PARTIAL。
+- 测试名/命令：源码核对 + release apply/验签/回滚测试；2026-12-24 用户批准按 Go 现有设计作为 INTENTIONAL_DIFFERENCE（记录见 docs/release/pre-release-audit/15-P2-P3-FINAL-DISPOSITIONS.md）。 命令：`go test ./internal/... ./cmd/... -count=1 -v`（全量日志见 `work/P2P3-final/test-output-full-clean.log`）
+- 断言要点：Bash 下载并校验 shell 脚本发布包；Go 发布物为管理器/组件二进制与签名 JSON manifest（version/asset URL/sha256/signature），原子替换并保留失败回滚。该发布形态属设计差异，已于 2026-12-24 获用户批准按 Go 现有设计作为 INTENTIONAL_DIFFERENCE，不复刻 shell 发布包。
+- 真实复测结果：2026-12-24 用户批准（已批准设计差异）：签名 JSON manifest + 二进制发布为 Go 现有设计，保留 release apply/验签/回滚测试证据，不改代码、不发布。
 - 修复提交：`ab66a64422b1e36c6da5e656a80e402567dd9846`
 - 证据路径：internal/release/release_test.go:TestApplyRejectsTamperedManifest; TestApplyAllowMajorCrossesDowngradeOnlyForDifferentMajor; TestManifestURLRequiresHTTPSOutsideLoopback; TestApplyRestoresPreviousBinaryWhenStateCannotBeWritten; TestApplyCanceledDownloadLeavesPreviousBinary; work/P2P3-final/VERIFICATION.md#C-256; work/P2P3-final/test-output-full-clean.log
 
@@ -1103,7 +1103,7 @@
 - 功能：端口监听信息
 - 代码位置：internal/netcfg
 - 测试名/命令：源码核对。 命令：`go test ./internal/... ./cmd/... -count=1 -v`（全量日志见 `work/P2P3-final/test-output-full-clean.log`）
-- 断言要点：TestPortListeners 解析 /proc 地址并拒绝非法端口/地址，支持 IPv4/IPv6 端口监听枚举。
+- 断言要点：TestPortListenersRejectsInvalidAndDecodesProcAddress 解析 /proc 地址并拒绝非法端口/地址，支持 IPv4/IPv6 端口监听枚举。
 - 真实复测结果：第七轮核对：合法/非法 /proc 地址解码测试通过。
 - 修复提交：`159c74cc733d94749e5087e1eefc033858c21c6a`
 - 证据路径：internal/netcfg/inspect_more_test.go:TestPortListenersRejectsInvalidAndDecodesProcAddress; work/P2P3-final/VERIFICATION.md#C-277
@@ -1231,12 +1231,12 @@
 
 ### C-315
 
-- 状态：`PARTIAL（待用户批准，保持开放）`
+- 状态：`INTENTIONAL_DIFFERENCE`
 - 功能：Shell 版本配置同步
 - 代码位置：internal/store/metadata.go; internal/deploy/deploy.go:Install
-- 测试名/命令：源码核对 + metadata 快照测试；版本同步语义差异待用户批准。 命令：`go test ./internal/... ./cmd/... -count=1 -v`（全量日志见 `work/P2P3-final/test-output-full-clean.log`）
-- 断言要点：Bash 将 install_config.shell_version 同步为 install.sh 实际版本；Go 无 shell_version 字段，改为安装时把实际 EngineVersion/Port/Target 写入 metadata 快照供后续读取。该字段与同步机制差异未获用户批准，保持开放。
-- 真实复测结果：待用户批准（开放）：Go 无 shell_version 字段，使用 metadata.Install 实际快照；未获批准前不计为已批准 INTENTIONAL_DIFFERENCE，保持 PARTIAL。
+- 测试名/命令：源码核对 + metadata 快照测试；2026-12-24 用户批准按 Go 现有设计作为 INTENTIONAL_DIFFERENCE（记录见 docs/release/pre-release-audit/15-P2-P3-FINAL-DISPOSITIONS.md）。 命令：`go test ./internal/... ./cmd/... -count=1 -v`（全量日志见 `work/P2P3-final/test-output-full-clean.log`）
+- 断言要点：Bash 将 install_config.shell_version 同步为 install.sh 实际版本；Go 无 shell_version 字段，安装时把实际 EngineVersion/Port/Target 写入 metadata.Install 快照供后续读取。该字段与同步机制差异已于 2026-12-24 获用户批准按 Go 现有设计作为 INTENTIONAL_DIFFERENCE，不新增 shell_version 字段。
+- 真实复测结果：2026-12-24 用户批准（已批准设计差异）：Go 无 shell_version 字段，使用 metadata.Install 实际快照；保留 TestInstallMetadataSnapshot 等证据，不改代码、不发布。
 - 修复提交：`71784ec3e84c6fba2db38462a41dab7144e0d40e`
 - 证据路径：internal/deploy/deploy_test.go:TestInstallMetadataSnapshot; TestInstallMetadataSnapshotUsesDetectedLocalIPForReality; internal/store/metadata.go; work/P2P3-final/VERIFICATION.md#C-315; work/P2P3-final/test-output-full-clean.log
 

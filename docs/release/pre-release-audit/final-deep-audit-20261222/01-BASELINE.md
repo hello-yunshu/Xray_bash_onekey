@@ -16,9 +16,9 @@
 
 ## 本轮退工修正结论（基线状态）
 
-- 10 项未批准 `INTENTIONAL_DIFFERENCE` 已逐项处置：8 项实现等价/改判为 `FULL_EQUIVALENT` 或 `FULL_BETTER`；**C-256、C-315 属设计差异，未获用户批准，保持开放（`PARTIAL`）**。
-- 矩阵 406 行：`FULL_EQUIVALENT 322` / `FULL_BETTER 16` / `INTENTIONAL_DIFFERENCE 66` / `PARTIAL 2`；`open_total=2`（均为 P3）。
-- 基线既有 66 项 `INTENTIONAL_DIFFERENCE` 保留原有批准状态；本轮新增用户批准项：**0**；不得将未获批准的差异计为已批准，也不得宣称全部目标项关闭。
+- 10 项未批准 `INTENTIONAL_DIFFERENCE` 已逐项处置：8 项实现等价/改判为 `FULL_EQUIVALENT` 或 `FULL_BETTER`；**C-256、C-315 已于 2026-12-24 经用户批准按 Go 现有设计作为 `INTENTIONAL_DIFFERENCE` 处理**（批准依据见 `docs/release/pre-release-audit/15-P2-P3-FINAL-DISPOSITIONS.md`；不改代码、不发布）。
+- 矩阵 406 行：`FULL_EQUIVALENT 322` / `FULL_BETTER 16` / `INTENTIONAL_DIFFERENCE 68` / `PARTIAL 0`；`open_total=0`（无开放项）。
+- 基线既有 66 项 `INTENTIONAL_DIFFERENCE` 保留原有批准状态；2026-12-24 新增用户批准 2 项（C-256、C-315），当前 `INTENTIONAL_DIFFERENCE` 合计 68 项；不再作为待批准开放项。
 
 ## 最终干净候选与环境
 
