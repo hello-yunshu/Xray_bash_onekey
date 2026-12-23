@@ -72,3 +72,17 @@ G-04 状态权限区分、D-02/D-03 deploy 侧 Nginx 能力探测与兼容渲染
 ## 第四轮修复摘要（58a6b01fbedf5c6622a74038adde600e22f9c57c）
 
 i18n 干净树门禁修复（1699 键/171 源通过）；D-02/D-03 运行期 nginx 探测、post-install retarget、edit/generate stream 闸门；未探测 profile 恢复 Bash 现代默认（F02 通过）；deps 探测 `dbus-daemon`。干净候选 L0 83/83、F01–F28 26/28（两项环境边界）。
+
+
+---
+
+# 第五轮 P2/P3 返工记录（2026-12-23，审计分支）
+
+- 基线恢复提交：`d18f3daaa5cd673a2c7e14300142fbe4d1debdf8`（常规提交，从 `c3b24bdb8` 恢复 `04`/`parity-matrix`/`05`/`stats`；未 force-push）
+- i18n 修复提交：`6cb17db55`、`3a1ee9834`（补齐新诊断 allowlist、8 条 usage catalog 六语言条目与 `usageMessageKeys`）
+- **最终候选（product_commit）：`c68165865837b17f4a6e9bed92b0299d0f9eb5d2`**
+- 候选二进制（Linux arm64，`go build -trimpath -o /tmp/idleleo-p2p3-r5 ./cmd/idleleo`，`go version -m` mod 版本含 `c68165865837`）SHA256：`11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755`
+- 本轮关闭 **66 / 120** 项（均有独立源码位置、测试名、命令与断言并在 Linux audit-vm 实跑 PASS）；**54 项仍开放**（P2=26、P3=28：PARTIAL 52 / MISSING 1 / UNVERIFIED 1），未宣称全部完成。
+- 最终结论：**未完成 / NO-GO**（未满足 120 项全部关闭、独立审核 120 PASS、干净候选 L0 与 F01–F28 重跑）；Bash v3.3.7 仍为默认入口，未改 main、未打 tag、未发 Release。
+
+- P2/P3 候选改动（`5b6a2fee3..3a1ee9834`）本轮逐项复核：66 项有真实实现+测试通过并关闭；54 项保留基线开放，详见 `work/P2P3-final/VERIFICATION.md` 与 `STATUS.md`。

@@ -73,3 +73,25 @@ H 的独立测试真实性审计判定 NO-GO，本轮接受该结论：历史 re
 - **正式稳定版：NO-GO（硬禁止）。**
 - **新 RC 预发布：当前仍 NO-GO；本地/虚拟可做项已尽量收口（P0=0、P1=0），仅剩受保护 CI 在干净 `58a6b01fbedf5c6622a74038adde600e22f9c57c` 上重跑 release gate / 六类 audit-verify / F01–F28 并绑定 commit+二进制 SHA+UTC，以及 F21/F22 两项环境边界在 CI 预览镜像复核。**
 - 不得宣称 Bash↔Go 全量对等（118 PARTIAL、1 MISSING、1 UNVERIFIED；N11/R11 维持已批准 INTENTIONAL_DIFFERENCE）；Bash v3.3.7 保持默认入口。
+
+
+---
+
+# 第五轮 P2/P3 返工记录（2026-12-23，审计分支）
+
+- 基线恢复提交：`d18f3daaa5cd673a2c7e14300142fbe4d1debdf8`（常规提交，从 `c3b24bdb8` 恢复 `04`/`parity-matrix`/`05`/`stats`；未 force-push）
+- i18n 修复提交：`6cb17db55`、`3a1ee9834`（补齐新诊断 allowlist、8 条 usage catalog 六语言条目与 `usageMessageKeys`）
+- **最终候选（product_commit）：`c68165865837b17f4a6e9bed92b0299d0f9eb5d2`**
+- 候选二进制（Linux arm64，`go build -trimpath -o /tmp/idleleo-p2p3-r5 ./cmd/idleleo`，`go version -m` mod 版本含 `c68165865837`）SHA256：`11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755`
+- 本轮关闭 **66 / 120** 项（均有独立源码位置、测试名、命令与断言并在 Linux audit-vm 实跑 PASS）；**54 项仍开放**（P2=26、P3=28：PARTIAL 52 / MISSING 1 / UNVERIFIED 1），未宣称全部完成。
+- 最终结论：**未完成 / NO-GO**（未满足 120 项全部关闭、独立审核 120 PASS、干净候选 L0 与 F01–F28 重跑）；Bash v3.3.7 仍为默认入口，未改 main、未打 tag、未发 Release。
+
+
+---
+
+# 第五轮 P2/P3 返工裁决（候选 `c68165865837b17f4a6e9bed92b0299d0f9eb5d2`，二进制 `11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755`）
+
+- 本轮关闭 66 / 120，仍开放 54（P2=26、P3=28）；`recompute_stats.py --verify` → MATCHES（406 行，FULL_EQUIVALENT 271、FULL_BETTER 15、INTENTIONAL_DIFFERENCE 66、PARTIAL 52、MISSING 1、UNVERIFIED 1）。
+- i18n 两项检查通过；gofmt/vet 通过；定向包测试通过；全量测试环境性失败与 L0/F01–F28 未重跑已如实记录。
+- **最终裁决：NO-GO（未完成 P2/P3 全量收口；不允许宣称 Bash↔Go 全量对等；正式稳定版硬禁止；新 RC 亦不放行）。**
+- 交付仅常规提交到审计分支；未改 main、未打 tag、未发 Release、未使用生产私钥；Bash v3.3.7 保持默认入口。

@@ -1,0 +1,3 @@
+product_commit c68165865837b17f4a6e9bed92b0299d0f9eb5d2
+sha256 11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755
+build: Linux arm64 go1.27.4 go build -trimpath -o /tmp/idleleo-p2p3-r5 ./cmd/idleleo

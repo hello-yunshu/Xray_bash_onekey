@@ -37,3 +37,17 @@ H-03 证据绑定、H-04 弱断言扫描、H-05 L0 v3.3.7 对齐、H-07 文案�
 - 干净候选（audit-vm 独立 checkout，工作树干净）实测：L0 `83/83 MATCH; SOURCE_BUILT_NATIVE_GO_L0; release_certified=False`；F01–F28 **PASS=26 / FAIL=2 / BLOCKED=0**。F21 仅因 VM 外网访问 `ip.im` 返回 403 触发分享地址告警；F22 仅 Bash 基线对比因缺预编译 zig `rill-xray-agent-manage` rc=127（Go 侧 64 项通过）。证据 `work/VM4/`。
 - 此前第三轮“i18n 1695 通过”在干净 `6b0a2e977` 上不成立（`catalog_keys.json` 改动未提交）；第四轮提交 `7433f3cc` 修复后干净树 `translate_go.py --check` 1699 messages、`check_go_user_messages.py` 171 sources 通过。
 - 受保护 CI（release gate/六类 audit-verify/证据上传）仍需在干净 `58a6b01fbedf5c6622a74038adde600e22f9c57c` 上由 GitHub Actions 重跑并绑定 SHA/UTC；本地无法触发。
+
+
+---
+
+# 第五轮 P2/P3 返工记录（2026-12-23，审计分支）
+
+- 基线恢复提交：`d18f3daaa5cd673a2c7e14300142fbe4d1debdf8`（常规提交，从 `c3b24bdb8` 恢复 `04`/`parity-matrix`/`05`/`stats`；未 force-push）
+- i18n 修复提交：`6cb17db55`、`3a1ee9834`（补齐新诊断 allowlist、8 条 usage catalog 六语言条目与 `usageMessageKeys`）
+- **最终候选（product_commit）：`c68165865837b17f4a6e9bed92b0299d0f9eb5d2`**
+- 候选二进制（Linux arm64，`go build -trimpath -o /tmp/idleleo-p2p3-r5 ./cmd/idleleo`，`go version -m` mod 版本含 `c68165865837`）SHA256：`11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755`
+- 本轮关闭 **66 / 120** 项（均有独立源码位置、测试名、命令与断言并在 Linux audit-vm 实跑 PASS）；**54 项仍开放**（P2=26、P3=28：PARTIAL 52 / MISSING 1 / UNVERIFIED 1），未宣称全部完成。
+- 最终结论：**未完成 / NO-GO**（未满足 120 项全部关闭、独立审核 120 PASS、干净候选 L0 与 F01–F28 重跑）；Bash v3.3.7 仍为默认入口，未改 main、未打 tag、未发 Release。
+
+- 第五轮 i18n 干净树门禁修复：`translate_go.py --check` 1707 messages；`check_go_user_messages.py` 183 源码 0 findings。全量 `go test` 在 macOS/audit-vm 仍有既有环境性失败（ELF 夹具、root/组权限、预装 xray、bridge 权限夹具），未改写为通过；原始日志 `work/P2P3-final/test-output.log`。独立审核子 Agent 未启用，`REVIEW.md` 仅主 Agent 自审。

@@ -81,3 +81,23 @@
 - Nginx HTTP/3 真实握手：用最终候选生成的现代 TLS site（`listen 443 ssl reuseport; listen 443 quic reuseport; http2 on;`）加载进 `nginx:mainline`（1.31.11，`--with-http_v3_module --with-stream`）`nginx -t` 通过；容器 UDP/TCP 443 监听；aioquic 客户端真实 QUIC/HTTP3 GET 返回 `HTTP/3 status: 302`（`location /` 403 被 `error_page https://hey.run/helloworld` 改写为 302）。证据见 `work/VM4/QUIC/`。
 - Docker：`docker build --target gobuild` 在 `golang:1.27.4` 中 vendor 构建通过；完整运行时镜像构建在 `debian:bookworm` apt 源多次超时重试后被 280s 超时取消（外部镜像源网络边界，未完成）。
 - 矩阵回写：C-295 修复提交更新为 `58a6b01fbedf5c6622a74038adde600e22f9c57c`，复测记录补 apt 实测与 `dbus-daemon` 修复；`recompute_stats.py --verify` → **MATCHES**（406 行，FULL_EQUIVALENT 205 / FULL_BETTER 15 / INTENTIONAL_DIFFERENCE 66 / PARTIAL 118 / MISSING 1 / UNVERIFIED 1，开放 120：P0=0、P1=0、P2=52、P3=68，A 434/434）。
+
+
+---
+
+# 第五轮 P2/P3 返工记录（2026-12-23，审计分支）
+
+- 基线恢复提交：`d18f3daaa5cd673a2c7e14300142fbe4d1debdf8`（常规提交，从 `c3b24bdb8` 恢复 `04`/`parity-matrix`/`05`/`stats`；未 force-push）
+- i18n 修复提交：`6cb17db55`、`3a1ee9834`（补齐新诊断 allowlist、8 条 usage catalog 六语言条目与 `usageMessageKeys`）
+- **最终候选（product_commit）：`c68165865837b17f4a6e9bed92b0299d0f9eb5d2`**
+- 候选二进制（Linux arm64，`go build -trimpath -o /tmp/idleleo-p2p3-r5 ./cmd/idleleo`，`go version -m` mod 版本含 `c68165865837`）SHA256：`11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755`
+- 本轮关闭 **66 / 120** 项（均有独立源码位置、测试名、命令与断言并在 Linux audit-vm 实跑 PASS）；**54 项仍开放**（P2=26、P3=28：PARTIAL 52 / MISSING 1 / UNVERIFIED 1），未宣称全部完成。
+- 最终结论：**未完成 / NO-GO**（未满足 120 项全部关闭、独立审核 120 PASS、干净候选 L0 与 F01–F28 重跑）；Bash v3.3.7 仍为默认入口，未改 main、未打 tag、未发 Release。
+
+
+## 第五轮 P2/P3 逐项复核（候选 `c68165865837b17f4a6e9bed92b0299d0f9eb5d2`）
+
+- 66 项关闭：详见 `work/P2P3-final/VERIFICATION.md` 的逐项源码/测试/断言表（每项独立文案，无模板化）。
+- 54 项保留开放；未修改任何 F01–F28 夹具期望，未 skip。
+- 定向测试（audit-vm Linux arm64）：logging/host/geodata/netcfg/tcpcfg/schedule/xraycfg/rill/reinstall 全包通过；deploy system 用例与 cli stats/block/log/menu 用例通过；输出见 `work/P2P3-final/test-output.log`。
+- 二进制 SHA256 `11a9fb4ca8d0728bc24f2ab27f590b882600af08aedc4c4e025a86510f539755`。
