@@ -64,7 +64,7 @@ grep -Eq "^XRAY_INSTALLER_SHA256=[0-9a-f]{64}$" /etc/idleleo_build_versions
 test ! -e /etc/idleleo/install.sh
 test ! -e /etc/idleleo/scripts
 test ! -e /usr/bin/idleleo
-test ! -e /usr/local/bin/systemctl
+test -x /usr/local/bin/systemctl
 test "$(readlink /usr/local/etc/xray/config.json)" = /etc/idleleo/conf/xray/config.json
 test -L /usr/local/share/xray
 test "$(readlink /usr/local/share/xray)" = /etc/idleleo/share/xray

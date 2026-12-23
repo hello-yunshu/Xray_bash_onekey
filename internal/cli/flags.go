@@ -253,7 +253,7 @@ var commandFlags = map[string]flagSpec{
 	"update nginx": specOf([]string{"manifest", "tested-version", "tested-manifest-url"}, "json", "container", "no-restart"),
 
 	"container status":    specOf(nil),
-	"container supervise": specOf(nil),
+	"container supervise": specOf(nil, "container"),
 	"container up":        specOf(nil, "container", "dry-run"),
 	"container down":      specOf(nil, "container"),
 

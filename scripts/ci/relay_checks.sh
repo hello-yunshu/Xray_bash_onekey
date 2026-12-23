@@ -85,15 +85,19 @@ docker run -d --name audit-relay --hostname relay -p 18443:18443 \
     -v /sys/fs/cgroup:/sys/fs/cgroup:rw --tmpfs /run --tmpfs /run/lock \
     audit-relay-node:local
 wait_systemd audit-relay
-docker cp "$idleleo" audit-relay:/tmp/idleleo
-docker cp "$xray_bin" audit-relay:/tmp/xray
-docker cp "$repo/scripts/ci" audit-relay:/tmp/ci
-docker exec audit-relay bash /tmp/ci/build_nginx_cache.sh /tmp/nginx-cache /usr/sbin/nginx
+docker exec audit-relay mkdir -p /opt/audit
+docker cp "$idleleo" audit-relay:/opt/audit/idleleo
+docker cp "$xray_bin" audit-relay:/opt/audit/xray
+docker cp "$repo/scripts/ci" audit-relay:/opt/audit/ci
+docker exec audit-relay bash /opt/audit/ci/build_nginx_cache.sh /opt/audit/nginx-cache /usr/sbin/nginx
 # Distro nginx has /run/nginx.pid compiled in while the managed unit runs
 # `nginx -s reload` without -c; redirect that default pid lookup to the managed pid.
 docker exec audit-relay ln -sfn /usr/local/nginx/logs/nginx.pid /run/nginx.pid
-docker exec -e IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY audit-relay bash -c \
-    'install -m 0755 /tmp/idleleo /usr/bin/idleleo && IDLELEO_NGINX_CACHE=/tmp/nginx-cache /usr/bin/idleleo --root / --json --lang en xray install --role relay --target origin:9001 --listen 0.0.0.0 --listen-port 18443 --container' \
+docker exec -e IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY \
+    -e IDLELEO_NGINX_CACHE=/opt/audit/nginx-cache \
+    -e IDLELEO_RELEASE_PUBKEY_FILE=/opt/audit/nginx-cache/manifest-test.pub.pem \
+    -e IDLELEO_ALLOW_TEST_PUBKEY=1 audit-relay bash -c \
+    'install -m 0755 /opt/audit/idleleo /usr/bin/idleleo && /usr/bin/idleleo --root / --json --lang en xray install --role relay --target origin:9001 --listen 0.0.0.0 --listen-port 18443 --container' \
     > /tmp/relay-install.json
 cat /tmp/relay-install.json
 python3 - /tmp/relay-install.json <<'PY'
@@ -108,7 +112,9 @@ echo "PASS relay installed with systemd service and stream fragment"
 
 RELAY_ENV="IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY"
 relay_json() { # command...
-    docker exec -e "$RELAY_ENV" audit-relay /usr/bin/idleleo --root / --json --lang en "$@"
+    docker exec -e "$RELAY_ENV" -e IDLELEO_NGINX_CACHE=/opt/audit/nginx-cache \
+        -e IDLELEO_RELEASE_PUBKEY_FILE=/opt/audit/nginx-cache/manifest-test.pub.pem \
+        -e IDLELEO_ALLOW_TEST_PUBKEY=1 audit-relay /usr/bin/idleleo --root / --json --lang en "$@"
 }
 fetch_local() { # url
     local body

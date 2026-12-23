@@ -11,6 +11,11 @@ xray_src=${3:?xray-bin}
 cache=${4:?cache-dir}
 
 export IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY
+export IDLELEO_NGINX_CACHE="$cache"
+if [ -f "$cache/manifest-test.pub.pem" ]; then
+    export IDLELEO_RELEASE_PUBKEY_FILE="$cache/manifest-test.pub.pem"
+    export IDLELEO_ALLOW_TEST_PUBKEY=1
+fi
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 trap 'echo "SYSTEMD_CHECK_FAIL line $LINENO (phase=$phase)" >&2' ERR

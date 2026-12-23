@@ -123,13 +123,14 @@ jobs:
       - name: Install managed services and assert systemd lifecycle
         run: |
           set -euo pipefail
-          docker cp dist/idleleo audit-systemd:/tmp/idleleo
-          docker cp dist/xray audit-systemd:/tmp/xray-input
-          docker cp scripts/ci audit-systemd:/tmp/ci
-          docker exec audit-systemd bash /tmp/ci/build_nginx_cache.sh /tmp/nginx-cache /usr/sbin/nginx
+          docker exec audit-systemd mkdir -p /opt/audit
+          docker cp dist/idleleo audit-systemd:/opt/audit/idleleo
+          docker cp dist/xray audit-systemd:/opt/audit/xray-input
+          docker cp scripts/ci audit-systemd:/opt/audit/ci
+          docker exec audit-systemd bash /opt/audit/ci/build_nginx_cache.sh /opt/audit/nginx-cache /usr/sbin/nginx
           set -o pipefail
-          docker exec audit-systemd bash /tmp/ci/systemd_container_checks.sh install \
-            /tmp/idleleo /tmp/xray-input /tmp/nginx-cache 2>&1 | tee "systemd-install-${{ matrix.name }}.log"
+          docker exec audit-systemd bash /opt/audit/ci/systemd_container_checks.sh install \
+            /opt/audit/idleleo /opt/audit/xray-input /opt/audit/nginx-cache 2>&1 | tee "systemd-install-${{ matrix.name }}.log"
       - name: Restart container and assert boot recovery and timers
         run: |
           set -euo pipefail
@@ -139,8 +140,8 @@ jobs:
             case "$state" in running|degraded) break ;; esac
             sleep 1
           done
-          docker exec audit-systemd bash /tmp/ci/systemd_container_checks.sh post-restart \
-            /tmp/idleleo /tmp/xray-input /tmp/nginx-cache 2>&1 | tee "systemd-post-restart-${{ matrix.name }}.log"
+          docker exec audit-systemd bash /opt/audit/ci/systemd_container_checks.sh post-restart \
+            /opt/audit/idleleo /opt/audit/xray-input /opt/audit/nginx-cache 2>&1 | tee "systemd-post-restart-${{ matrix.name }}.log"
           docker exec audit-systemd journalctl -b -u xray.service -u nginx.service \
             -u idleleo-schedule.timer -u logrotate.timer --no-pager > "systemd-journal-${{ matrix.name }}.log" 2>&1 || true
       - name: Collect container diagnostics
