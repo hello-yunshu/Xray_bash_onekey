@@ -1,2 +1,0 @@
-decoy.crt
-decoy.key

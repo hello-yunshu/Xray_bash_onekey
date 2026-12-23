@@ -45,3 +45,8 @@ e::  # regex artifact from the apt option "Acquire::Retries" in the rill PID1 Do
 77.91.127.244  # exact IP entry in historical S6 GeoData fixture; preserve fixture bytes, not a capture host
 85.17.73.31  # exact IP entry in historical S6 GeoData fixture; preserve fixture bytes, not a capture host
 94.242.58.19  # exact IP entry in historical S6 GeoData fixture; preserve fixture bytes, not a capture host
+::b  # scanner artifact: C++-style scope separator in go-inventory source references, not an address
+::c  # scanner artifact: C++-style scope separator in go-inventory source references, not an address
+::d  # scanner artifact: C++-style scope separator in go-inventory source references, not an address
+::fa  # scanner artifact: scope separator fragment in go-inventory, not an address
+::bac  # scanner artifact: scope separator fragment in go-inventory, not an address

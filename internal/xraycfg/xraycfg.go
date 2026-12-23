@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"os"
 	"strconv"
 	"strings"
 
@@ -126,6 +127,12 @@ type Spec struct {
 	XHTTPPort int
 	// SkipPortProbe disables the pre-flight bind check for config adoption.
 	SkipPortProbe bool
+	// FrontNginx describes the installed front Nginx build's capabilities. A
+	// zero value means "no front was probed" and renders the Bash-parity
+	// default profile (split `http2 on;` + QUIC listeners). A probed older
+	// build reports HTTP2Directive/HTTP3 false and gets the legacy
+	// `listen ... ssl http2;` form without QUIC.
+	FrontNginx NginxCapabilities
 	// PreservedPorts lists listener ports owned by the live config being
 	// edited. The service restart releases them before the new config starts,
 	// so the picker skips their bind probe; duplicate assignments are still
@@ -325,6 +332,9 @@ func Generate(spec Spec) (Generated, error) {
 	if spec.Mode == ModeTLS && spec.RedirectPort == spec.PublicPort {
 		return Generated{}, fmt.Errorf("redirect port %d conflicts with the TLS public port", spec.RedirectPort)
 	}
+	if spec.Mode == ModeNone && spec.RedirectPort != 0 && spec.RedirectPort == spec.Port {
+		return Generated{}, fmt.Errorf("redirect port %d conflicts with the none mode main port", spec.RedirectPort)
+	}
 	if spec.PublicPort < 1 || spec.PublicPort > 65535 {
 		return Generated{}, fmt.Errorf("public port must be between 1 and 65535")
 	}
@@ -336,17 +346,35 @@ func Generate(spec Spec) (Generated, error) {
 		isRealityReservedPort(spec.PublicPort) {
 		return Generated{}, &RealityReservedPortError{Port: spec.PublicPort, Public: true}
 	}
+	envListen := false
+	var listenWarnings []string
 	if spec.Listen == "" {
 		if spec.Mode == ModeReality || spec.Mode == ModeRealityBalance {
 			spec.Listen = "0.0.0.0"
 		} else {
 			spec.Listen = "127.0.0.1"
+			// Bash resolves WS_BACKEND_LISTEN_ADDR for new unencrypted
+			// ws/gRPC/xHTTP deployments (TLS mode keeps loopback). An invalid
+			// value falls back to 127.0.0.1 with a warning.
+			if spec.Mode == ModeNone {
+				if raw := strings.TrimSpace(os.Getenv("WS_BACKEND_LISTEN_ADDR")); raw != "" {
+					if err := validateListenAddress(raw); err == nil {
+						spec.Listen = raw
+						envListen = true
+					} else {
+						listenWarnings = append(listenWarnings, "invalid WS_BACKEND_LISTEN_ADDR "+raw+", falling back to 127.0.0.1")
+					}
+				}
+			}
 		}
+	}
+	for _, w := range listenWarnings {
+		g.Warnings = append(g.Warnings, w)
 	}
 	if err := validateListenAddress(spec.Listen); err != nil {
 		return Generated{}, err
 	}
-	if spec.Mode == ModeNone && !isLoopback(spec.Listen) && !spec.AllowNonLoopback {
+	if spec.Mode == ModeNone && !isLoopback(spec.Listen) && !spec.AllowNonLoopback && !envListen {
 		return Generated{}, fmt.Errorf("non-loopback listen %q requires explicit confirmation", spec.Listen)
 	}
 	if spec.Email == "" {
@@ -515,8 +543,12 @@ func Generate(spec Spec) (Generated, error) {
 			realityTarget = net.JoinHostPort(serverName, "443")
 		}
 		targetHost := realityTarget
-		if host, _, splitErr := net.SplitHostPort(realityTarget); splitErr == nil {
+		if host, port, splitErr := net.SplitHostPort(realityTarget); splitErr == nil {
 			targetHost = host
+			portNumber, convErr := strconv.Atoi(port)
+			if convErr != nil || portNumber < 1 || portNumber > 65535 {
+				return Generated{}, fmt.Errorf("invalid reality target %q: port must be 1-65535", realityTarget)
+			}
 		} else if strings.Contains(realityTarget, ":") && !strings.HasPrefix(realityTarget, "[") {
 			return Generated{}, fmt.Errorf("invalid reality target %q: expected host:port", realityTarget)
 		} else {
@@ -636,7 +668,10 @@ func Generate(spec Spec) (Generated, error) {
 	base := defs[0]
 	g.ShareURI = buildShareURI(spec, base.transport, shareHost, publicKey, shortID, serverName)
 	g.ClashYAML = buildClash(spec, base.transport, shareHost, publicKey, shortID, serverName, &g)
-	g.NginxConf = buildNginx(spec, defs, serverName)
+	// D-02: render the front listen lines with the detected capability profile.
+	// A zero (unprobed) profile keeps the parity-default modern frontend.
+	cap := spec.FrontNginx
+	g.NginxConf = buildNginx(spec, cap, defs, serverName)
 	if spec.Mode == ModeTLS {
 		g.NginxFragments = buildTLSServerFragments(defs)
 		g.NginxFragments["01-xray-80.conf"] = buildTLSRedirectNginx(spec, serverName)
@@ -1141,7 +1176,7 @@ func yamlValue(v string) string {
 	return strings.TrimRight(q, "\n")
 }
 
-func buildNginx(spec Spec, defs []inboundDef, serverName string) string {
+func buildNginx(spec Spec, cap NginxCapabilities, defs []inboundDef, serverName string) string {
 	if spec.Mode != ModeTLS {
 		return ""
 	}
@@ -1201,14 +1236,14 @@ func buildNginx(spec Spec, defs []inboundDef, serverName string) string {
 `, def.path)
 		}
 	}
+	// D-02: legacy builds (stock 1.18) speak `listen ... ssl http2;` and reject
+	// the standalone `http2 on;` directive and any QUIC listener. Modern builds
+	// (>="1.25.1) split the http2 flag onto its own directive; QUIC listeners
+	// are only emitted when HTTP/3 was compiled in.
+	listen := frontListenDirectives(spec.PublicPort, cap)
 	return fmt.Sprintf(`# Managed by Xray_bash_onekey (Go). Do not edit by hand.
 server {
-    listen %[1]d ssl reuseport;
-    listen [::]:%[1]d ssl reuseport;
-    listen %[1]d quic reuseport;
-    listen [::]:%[1]d quic reuseport;
-
-    http2 on;
+%s
     set_real_ip_from      127.0.0.1;
     real_ip_header        X-Forwarded-For;
     real_ip_recursive     on;
@@ -1227,12 +1262,12 @@ server {
     ssl_prefer_server_ciphers on;
     add_header Strict-Transport-Security "max-age=31536000";
 
-%s
+%[5]s
     location / {
         return 403;
     }
 }
-`, spec.PublicPort, spec.CertFile, spec.KeyFile, serverName, sites.String())
+`, listen, spec.CertFile, spec.KeyFile, serverName, sites.String())
 }
 
 // buildTLSRedirectNginx renders the Bash 01-xray-80.conf ACME + redirect site.

@@ -1,0 +1,88 @@
+=== RUN   TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget
+--- PASS: TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget (0.04s)
+=== RUN   TestSetCertTargetRewritesTheRenewalTarget
+--- PASS: TestSetCertTargetRewritesTheRenewalTarget (0.00s)
+=== RUN   TestSetCertTargetReportsPathsOutsideRoot
+--- PASS: TestSetCertTargetReportsPathsOutsideRoot (0.00s)
+=== RUN   TestSetCertTargetWithoutScheduleIsANoOp
+--- PASS: TestSetCertTargetWithoutScheduleIsANoOp (0.00s)
+=== RUN   TestObserveCertPrefersTheConfiguredFile
+--- PASS: TestObserveCertPrefersTheConfiguredFile (0.00s)
+=== RUN   TestObserveCertFallsBackToTheLegacyDirectory
+--- PASS: TestObserveCertFallsBackToTheLegacyDirectory (0.00s)
+=== RUN   TestObserveCertChecksTheConfiguredKeyMode
+--- PASS: TestObserveCertChecksTheConfiguredKeyMode (0.00s)
+=== RUN   TestComponentFailuresPersistPerComponentAndStatus
+--- PASS: TestComponentFailuresPersistPerComponentAndStatus (0.01s)
+=== RUN   TestComponentFailureSuppressesIdenticalTargetOnly
+--- PASS: TestComponentFailureSuppressesIdenticalTargetOnly (0.00s)
+=== RUN   TestComponentFailuresRejectsFilenameComponentMismatch
+--- PASS: TestComponentFailuresRejectsFilenameComponentMismatch (0.00s)
+=== RUN   TestTakeOverLegacyCronRemovesProjectLines
+--- PASS: TestTakeOverLegacyCronRemovesProjectLines (0.00s)
+=== RUN   TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt
+--- PASS: TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt (0.01s)
+=== RUN   TestAutoUpdateJobReportsExplicitDegradationWithoutChannels
+--- PASS: TestAutoUpdateJobReportsExplicitDegradationWithoutChannels (0.00s)
+=== RUN   TestAssertCertRenewalSchedulerStatesAndFailures
+--- PASS: TestAssertCertRenewalSchedulerStatesAndFailures (0.00s)
+=== RUN   TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure
+--- PASS: TestGeodataJobPrevalidatesWithXrayAndRollsBackOnFailure (0.02s)
+=== RUN   TestGeodataJobMigratesLegacyDirectoryBeforeRefresh
+--- PASS: TestGeodataJobMigratesLegacyDirectoryBeforeRefresh (0.01s)
+=== RUN   TestCertRenewJobReportsClearAlertFailure
+--- PASS: TestCertRenewJobReportsClearAlertFailure (0.00s)
+=== RUN   TestCertRenewJobReportsClearAlertFailureWhenNoRenewalIsDue
+--- PASS: TestCertRenewJobReportsClearAlertFailureWhenNoRenewalIsDue (0.00s)
+=== RUN   TestRunReportsLogWarningWithoutChangingResults
+--- PASS: TestRunReportsLogWarningWithoutChangingResults (0.00s)
+=== RUN   TestUnsafeConfigPathIsRejectedAtLoad
+--- PASS: TestUnsafeConfigPathIsRejectedAtLoad (0.00s)
+=== RUN   TestInstallRejectsUnsafeCertPath
+--- PASS: TestInstallRejectsUnsafeCertPath (0.00s)
+=== RUN   TestWriteAtomicCleansTempFilesOnFailure
+--- PASS: TestWriteAtomicCleansTempFilesOnFailure (0.00s)
+=== RUN   TestWriteAtomicConcurrentWritersKeepOneCompleteVersion
+--- PASS: TestWriteAtomicConcurrentWritersKeepOneCompleteVersion (0.08s)
+=== RUN   TestRunRecordsDegradedAndSkippedJobs
+--- PASS: TestRunRecordsDegradedAndSkippedJobs (0.01s)
+=== RUN   TestGeodataInterruptedDownloadKeepsOldAssets
+--- PASS: TestGeodataInterruptedDownloadKeepsOldAssets (0.00s)
+=== RUN   TestGeodataDownloadReplacesBothAssetsAtomically
+--- PASS: TestGeodataDownloadReplacesBothAssetsAtomically (0.01s)
+=== RUN   TestInstallAndRemoveUnitsInSandbox
+--- PASS: TestInstallAndRemoveUnitsInSandbox (0.01s)
+=== RUN   TestRunRejectsUnknownJobAndMissingRoot
+--- PASS: TestRunRejectsUnknownJobAndMissingRoot (0.00s)
+=== RUN   TestStatusDefaultsAndLastLog
+--- PASS: TestStatusDefaultsAndLastLog (0.00s)
+=== RUN   TestCertRenewJobRenewsInsideWindow
+--- PASS: TestCertRenewJobRenewsInsideWindow (0.00s)
+=== RUN   TestCertRenewJobRestoresOldPairWhenServiceReloadFails
+--- PASS: TestCertRenewJobRestoresOldPairWhenServiceReloadFails (0.00s)
+=== RUN   TestCertRenewJobFailureWritesAlertAndPostsWebhook
+--- PASS: TestCertRenewJobFailureWritesAlertAndPostsWebhook (0.00s)
+=== RUN   TestCertRenewJobStaysFailedWhenAlertCannotBePersisted
+--- PASS: TestCertRenewJobStaysFailedWhenAlertCannotBePersisted (0.00s)
+=== RUN   TestCertRenewJobSuccessClearsAlert
+--- PASS: TestCertRenewJobSuccessClearsAlert (0.00s)
+=== RUN   TestCertRenewJobRequiresDomain
+--- PASS: TestCertRenewJobRequiresDomain (0.00s)
+=== RUN   TestDegradedJobsExcludesCertRenew
+--- PASS: TestDegradedJobsExcludesCertRenew (0.00s)
+=== RUN   TestInstallWritesOnFailureAndAlertUnit
+--- PASS: TestInstallWritesOnFailureAndAlertUnit (0.01s)
+=== RUN   TestStatusReturnsAlertsWhenConfigIsBroken
+--- PASS: TestStatusReturnsAlertsWhenConfigIsBroken (0.00s)
+=== RUN   TestWriteAlertReturnsPersistenceError
+--- PASS: TestWriteAlertReturnsPersistenceError (0.00s)
+=== RUN   TestAlertsDistinguishesMissingFromUnreadable
+--- PASS: TestAlertsDistinguishesMissingFromUnreadable (0.00s)
+=== RUN   TestStatusMarksUnreadableAlertStore
+--- PASS: TestStatusMarksUnreadableAlertStore (0.00s)
+=== RUN   TestNginxVersionsOptionsForwardsChannelSource
+--- PASS: TestNginxVersionsOptionsForwardsChannelSource (0.00s)
+=== RUN   TestFetchNginxVersionsSeamIsReplaceable
+--- PASS: TestFetchNginxVersionsSeamIsReplaceable (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.274s

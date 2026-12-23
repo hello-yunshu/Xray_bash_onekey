@@ -1,1 +1,0 @@
-FAIL	M1 R1 bash install exits 0 (rc=124)

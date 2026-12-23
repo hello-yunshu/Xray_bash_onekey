@@ -91,8 +91,25 @@ def rill(f, root, *args):
 
 
 def bash_status(f, root):
+    fake_manage = f.evidence / "bash-fake-manage.sh"
+    if not fake_manage.exists():
+        # The checkout has no installed native manager; provide a minimal
+        # status-json stand-in (matching rxa_manage's ABI) so the Bash
+        # baseline does not depend on a host-contaminated /opt tree.
+        fake_manage.write_text(
+            "#!/bin/sh\n"
+            'if [ "${1:-}" != "status-json" ]; then exit 64; fi\n'
+            'cfg="${RILL_XRAY_AGENT_CONFIG:-/etc/rill-xray-agent/config.json}"\n'
+            'if [ ! -f "$cfg" ]; then\n'
+            '  mkdir -p "$(dirname "$cfg")"\n'
+            "  jq -n '{schemaVersion:1,mode:\"normal\",sentinelEnabled:false,routeStage:\"observe\",routeAssistEnabled:false,boundedAutoAllowed:false}' > \"$cfg\"\n"
+            'fi\n'
+            "jq -c '{schemaVersion:1,installed:true,mode:(.mode // \"normal\"),routeAssistEnabled:(.routeAssistEnabled // false),boundedAutoAllowed:(.boundedAutoAllowed // false)}' \"$cfg\"\n",
+            encoding="utf-8")
+        os.chmod(fake_manage, 0o755)
     env = dict(
         f.env,
+        RILL_XRAY_AGENT_MANAGE=str(fake_manage),
         RILL_XRAY_AGENT_HOME=str(root / "etc/rill-xray-agent"),
         RILL_XRAY_AGENT_CONFIG=str(root / CONFIG_REL),
         RILL_XRAY_AGENT_STATUS=str(root / OBS_REL),

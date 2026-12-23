@@ -1,5 +1,0 @@
-[
-  "me@hey.run",
-  "visual-user",
-  "qa-go-added@example.test"
-]

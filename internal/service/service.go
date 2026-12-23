@@ -57,8 +57,11 @@ func Status(ctx context.Context, root string) (StatusReport, error) {
 	return rep, nil
 }
 
+// serviceExec is the test seam for systemctl invocations.
+var serviceExec = host.Run
+
 func query(ctx context.Context, verb, unit string) string {
-	res, err := host.Run(ctx, host.ExecSpec{Path: "systemctl", Args: []string{verb, unit}, Timeout: 10 * time.Second})
+	res, err := serviceExec(ctx, host.ExecSpec{Path: "systemctl", Args: []string{verb, unit}, Timeout: 10 * time.Second})
 	if err != nil {
 		return "error"
 	}
@@ -77,6 +80,8 @@ const (
 	ActionStop    Action = "stop"
 	ActionRestart Action = "restart"
 	ActionReload  Action = "reload"
+	ActionEnable  Action = "enable"
+	ActionDisable Action = "disable"
 )
 
 // ActionReport records exactly what ran.
@@ -115,7 +120,7 @@ func Apply(ctx context.Context, root string, action Action, unit string) (Action
 		return rep, ErrRealRootOnly
 	}
 	switch action {
-	case ActionStart, ActionStop, ActionRestart, ActionReload:
+	case ActionStart, ActionStop, ActionRestart, ActionReload, ActionEnable, ActionDisable:
 	default:
 		return rep, fmt.Errorf("unsupported action %q", action)
 	}
@@ -124,7 +129,7 @@ func Apply(ctx context.Context, root string, action Action, unit string) (Action
 	}
 	full := fullName(unit)
 	rep.Unit = full
-	res, err := host.Run(ctx, host.ExecSpec{Path: "systemctl", Args: []string{string(action), full}, Timeout: 60 * time.Second})
+	res, err := serviceExec(ctx, host.ExecSpec{Path: "systemctl", Args: []string{string(action), full}, Timeout: 60 * time.Second})
 	rep.Systemctl = fmt.Sprintf("systemctl %s %s", action, full)
 	if err != nil {
 		return rep, err

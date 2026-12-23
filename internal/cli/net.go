@@ -4,11 +4,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg"
 )
+
+var netPublicProbe = netcfg.DetectPublicNetworkCapabilities
 
 // netCommand owns the read-only dual-stack qualification and the transactional
 // managed-firewall reconciliation.
@@ -17,6 +20,18 @@ func netCommand(ctx context.Context, opts Options, cfg config, args []string) in
 		return usage(opts, cfg.lang, "help")
 	}
 	switch args[0] {
+	case "public":
+		if rc, ok := checkFlags(opts, cfg, args[1:], "net public"); ok && rc != 0 {
+			return rc
+		}
+		cfg.json = cfg.json || hasFlag(args, "--json")
+		report := netPublicProbe(ctx)
+		if cfg.json {
+			return writeJSON(opts, report)
+		}
+		fmt.Fprintf(opts.Out, "networkMode=%s publicIPv4=%s publicIPv6=%s\n",
+			report.NetworkMode, report.IPv4Address, report.IPv6Address)
+		return 0
 	case "dns":
 		if rc, ok := checkFlags(opts, cfg, args[1:], "net dns"); ok && rc != 0 {
 			return rc
@@ -31,6 +46,66 @@ func netCommand(ctx context.Context, opts Options, cfg config, args []string) in
 			return rc
 		}
 		return netFirewall(ctx, opts, cfg, action, args[2:])
+	case "overlap":
+		cfg.json = cfg.json || hasFlag(args, "--json")
+		left := flagValue(args, "--left")
+		right := flagValue(args, "--right")
+		if strings.TrimSpace(left) == "" || strings.TrimSpace(right) == "" {
+			return fail(opts, cfg, &change.UsageError{Msg: "usage: idleleo net overlap --left <ip,cidr> --right <ip,cidr>"})
+		}
+		overlap, a, b, err := netcfg.ListsOverlap([]string{left}, []string{right})
+		if err != nil {
+			return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
+		}
+		rep := map[string]any{"schemaVersion": 1, "overlap": overlap, "left": a, "right": b}
+		if cfg.json {
+			return writeJSON(opts, rep)
+		}
+		if overlap {
+			fmt.Fprintf(opts.Out, "overlap=true left=%s right=%s\n", a, b)
+		} else {
+			fmt.Fprintln(opts.Out, "overlap=false")
+		}
+		return 0
+	case "runtime":
+		cfg.json = cfg.json || hasFlag(args, "--json")
+		if root := flagValue(args, "--root"); root != "" {
+			cfg.root = root
+		}
+		state, err := netcfg.EnsureRuntimeState(cfg.root)
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, state)
+		}
+		fmt.Fprintf(opts.Out, "networkMode=%s ipv4=%s ipv6=%s localIPv4=%s localIPv6=%s\n",
+			state.NetworkMode, state.IPv4Address, state.IPv6Address, state.LocalIPv4, state.LocalIPv6)
+		return 0
+	case "listeners":
+		cfg.json = cfg.json || hasFlag(args, "--json")
+		rawPort := flagValue(args, "--port")
+		port, err := strconv.Atoi(rawPort)
+		if err != nil || port < 1 || port > 65535 {
+			return fail(opts, cfg, &change.UsageError{Msg: "--port must be between 1 and 65535"})
+		}
+		listeners, err := netcfg.PortListeners(port)
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		for i := range listeners {
+			listeners[i].ProjectService = netcfg.IsProjectServicePID(cfg.root, listeners[i].PID)
+		}
+		if cfg.json {
+			return writeJSON(opts, map[string]any{"schemaVersion": 1, "port": port, "listeners": listeners})
+		}
+		for _, l := range listeners {
+			fmt.Fprintf(opts.Out, "%s %s:%d pid=%d process=%s project=%t\n", l.Proto, l.Address, l.Port, l.PID, l.Process, l.ProjectService)
+		}
+		if len(listeners) == 0 {
+			fmt.Fprintf(opts.Out, "port=%d listeners=0\n", port)
+		}
+		return 0
 	default:
 		return usage(opts, cfg.lang, "help")
 	}

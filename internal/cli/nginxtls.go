@@ -11,8 +11,16 @@ import (
 // interactive `-tls` entry: no sed-in-place without a rollback.
 func xrayTLS(ctx context.Context, opts Options, cfg config, args []string) int {
 	version := flagValue(args, "--version")
+	if version == "" {
+		// Selecting a TLS version requires an explicit value; keep the
+		// documented CLI contract (usage + exit 2) for a missing option.
+		printCommandHelp(opts, cfg.lang, "xray tls", args)
+		return 2
+	}
 	if version != deploy.TLSVersion13 && version != deploy.TLSVersion12Plus {
-		return usage(opts, cfg.lang, "help")
+		// Unsupported value: print the TLS command's own usage.
+		printCommandHelp(opts, cfg.lang, "xray tls", args)
+		return 2
 	}
 	rep, err := deploy.SetTLSVersion(ctx, deploy.TLSSpec{
 		Root:                 cfg.root,

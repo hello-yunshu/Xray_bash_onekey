@@ -76,6 +76,52 @@ func TestRedactProtectsSecretFieldsWithoutMaskingMainPID(t *testing.T) {
 	}
 }
 
+// TestRedactMasksAuthorizationAndCredentialHeaders pins F-03: the narrow redact
+// path used by Run() must mask Authorization/Cookie/credential/bearer/UUID
+// shapes, not only private-key and password fields.
+func TestRedactMasksAuthorizationAndCredentialHeaders(t *testing.T) {
+	in := "Authorization: Bearer bearer-secret\n" +
+		"proxy-authorization=Basic basic-secret\n" +
+		`"Authorization": "Bearer json-secret",` + "\n" +
+		"api_key=api-secret\n" +
+		"Cookie: session=cookie-secret; other=second-cookie-secret\n" +
+		"Set-Cookie: session=set-cookie-secret; HttpOnly\n" +
+		"client_secret: client-secret-value\n" +
+		"uuid 123e4567-e89b-12d3-a456-426614174000\n" +
+		"normal=kept\n"
+	out := redact(in)
+	for _, secret := range []string{"bearer-secret", "basic-secret", "json-secret", "api-secret", "cookie-secret", "second-cookie-secret", "set-cookie-secret", "client-secret-value", "123e4567-e89b-12d3-a456-426614174000"} {
+		if strings.Contains(out, secret) {
+			t.Fatalf("credential %q leaked: %q", secret, out)
+		}
+	}
+	if !strings.Contains(out, "normal=kept") || !strings.Contains(out, "[REDACTED]") {
+		t.Fatalf("non-secret field or redaction marker missing: %q", out)
+	}
+}
+
+// TestRunRedactsChildOutput proves Run applies the expanded redaction rules to
+// the spawned command's combined stdout/stderr, not only the diagnostic helper.
+func TestRunRedactsChildOutput(t *testing.T) {
+	bin := filepath.Join(t.TempDir(), "shim")
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\nprintf 'Authorization: Bearer child-bearer-secret\\npassword=child-password-secret\\n'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	res, err := Run(context.Background(), ExecSpec{Path: bin})
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+	combined := res.Stdout + res.Stderr
+	for _, secret := range []string{"child-bearer-secret", "child-password-secret"} {
+		if strings.Contains(combined, secret) {
+			t.Fatalf("child output leaked secret %q: %q", secret, combined)
+		}
+	}
+	if !strings.Contains(combined, "[REDACTED]") {
+		t.Fatalf("redaction marker missing: %q", combined)
+	}
+}
+
 func TestRedactDiagnosticMasksExtendedSecretShapes(t *testing.T) {
 	in := "EAB_HMAC=0123456789abcdef0123456789abcdef\n" +
 		"tsig_key: dGVzaWcta2V5LW1hdGVyaWFs\n" +

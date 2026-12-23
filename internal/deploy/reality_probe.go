@@ -391,15 +391,20 @@ func tail(body string) string {
 
 // execCommand wraps the client process so tests can stub it if they need to.
 type execCommand struct {
-	cmd *exec.Cmd
+	cmd     *exec.Cmd
+	stopErr error
 }
 
 // start/stop keep process handling in one place; the probe never inherits the
 // editor's stdin/stdout.
 func (e *execCommand) start(ctx context.Context, bin, cfg string, stderr *bytes.Buffer) error {
 	c := exec.CommandContext(ctx, bin, "run", "-c", cfg)
+	c.Stdin = nil
 	c.Stderr = stderr
 	c.Stdout = io.Discard
+	// Close held pipes shortly after the probe context ends so a forked child
+	// cannot defeat the probe timeout.
+	c.WaitDelay = time.Second
 	if err := c.Start(); err != nil {
 		return err
 	}
@@ -414,5 +419,7 @@ func (e *execCommand) stop() {
 	if e.cmd.Process != nil {
 		_ = e.cmd.Process.Kill()
 	}
-	_ = e.cmd.Wait()
+	// Keep the wait result (including a non-zero exit / signal) instead of
+	// discarding it; callers/tests can inspect stopErr for a failing probe.
+	e.stopErr = e.cmd.Wait()
 }

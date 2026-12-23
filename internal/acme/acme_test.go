@@ -533,3 +533,34 @@ func TestInspectReportsValidityWindow(t *testing.T) {
 		t.Fatalf("inspection = %+v, want valid, dated, and inside the 30-day renewal window", ins)
 	}
 }
+
+// TestReloadCommandDoesNotInheritCallerEnv pins F-02: the reload subprocess
+// receives only the fixed minimal env; caller proxy/BASH_ENV/operator variables
+// must not leak through.
+func TestReloadCommandDoesNotInheritCallerEnv(t *testing.T) {
+	dir := t.TempDir()
+	envLog := filepath.Join(dir, "env.log")
+	hook := filepath.Join(dir, "hook.sh")
+	if err := os.WriteFile(hook, []byte("#!/bin/sh\n/usr/bin/env >> '"+envLog+"'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("IDLELEO_AUDIT_LEAK", "present")
+	t.Setenv("BASH_ENV", "/tmp/should-not-load")
+	if err := runReload(context.Background(), hook); err != nil {
+		t.Fatalf("run reload: %v", err)
+	}
+	raw, err := os.ReadFile(envLog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, leak := range []string{"IDLELEO_AUDIT_LEAK", "BASH_ENV"} {
+		if strings.Contains(string(raw), leak) {
+			t.Fatalf("caller env leaked into reload subprocess: %q in %q", leak, raw)
+		}
+	}
+	for _, want := range []string{"HOME=/", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LANG=C.UTF-8"} {
+		if !strings.Contains(string(raw), want) {
+			t.Fatalf("minimal env missing %q in %q", want, raw)
+		}
+	}
+}

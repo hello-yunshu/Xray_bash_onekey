@@ -416,6 +416,12 @@ def ansi_category(rel, line):
         # remove them from untrusted log records. It never writes them. Keep
         # the exception on that one declaration, not the whole Go file.
         return "input-sanitizer"
+    if (posix == "internal/host/exec.go"
+            and "ansiEscape" in line
+            and "regexp.MustCompile" in line):
+        # Host command capture strips terminal escape sequences from untrusted
+        # output; the regular expression matches input and never emits it.
+        return "input-sanitizer"
     return "production-output-risk"
 
 

@@ -1,1 +1,0 @@
-privileged=true image=idleleo-e2e:24.04

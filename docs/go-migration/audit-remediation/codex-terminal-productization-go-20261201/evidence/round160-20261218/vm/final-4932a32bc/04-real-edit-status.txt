@@ -1,3 +1,0 @@
-real_edit_rc=0
-3063690bca8da693ca8a70a0db7d62488d1221d949c33233347747fb9bdd8140  /etc/idleleo/conf/xray/config.json
-finalRules_count=1

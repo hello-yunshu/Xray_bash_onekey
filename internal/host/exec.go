@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -50,6 +51,10 @@ var bearerValue = regexp.MustCompile(`(?i)\b(Bearer\s+)([A-Za-z0-9._~+/=-]{8,})`
 var opaqueCredential = regexp.MustCompile(`\b(?:[A-Fa-f0-9]{32,}|[A-Za-z0-9+/]{40,}={0,2})\b`)
 var standardUUID = regexp.MustCompile(`(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
 var privateKeyBlock = regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----`)
+var shareLinkValue = regexp.MustCompile(`(?i)\b(vless|vmess|trojan|ss|ssr|hysteria2?|tuic)://[^\s"'<>]+`)
+var githubTokenValue = regexp.MustCompile(`\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b`)
+var privateKeyField = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:private[_-]?key|pre[_-]?shared[_-]?key|short[_-]?id))\s*["']?\s*[:=]\s*["']?([^\s"',;}]+)`)
+var ansiEscape = regexp.MustCompile(`\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]`)
 
 // ResolveBinary accepts an absolute executable or a bare name found in the
 // fixed PATH. It never consults the caller's PATH.
@@ -128,13 +133,10 @@ func Run(ctx context.Context, spec ExecSpec) (ExecResult, error) {
 
 func redact(s string) string {
 	s = privateKeyBlock.ReplaceAllString(s, "[REDACTED PRIVATE KEY BLOCK]")
-	return secretLine.ReplaceAllString(s, "$1$2=[REDACTED]")
-}
-
-// RedactDiagnostic applies the command-output secret rules plus standalone
-// UUID and share-link query masking to real-client diagnostic tails.
-func RedactDiagnostic(s string) string {
-	s = redact(s)
+	s = shareLinkValue.ReplaceAllString(s, "[REDACTED SHARE LINK]")
+	s = githubTokenValue.ReplaceAllString(s, "[REDACTED TOKEN]")
+	s = secretLine.ReplaceAllString(s, "$1$2=[REDACTED]")
+	s = privateKeyField.ReplaceAllString(s, "$1$2=[REDACTED]")
 	s = authorizationValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = cookieHeaderValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = credentialField.ReplaceAllString(s, "$1$2=[REDACTED]")
@@ -144,6 +146,105 @@ func RedactDiagnostic(s string) string {
 	s = standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
 	s = redactOpaqueCredentials(s)
 	return s
+}
+
+// RedactDiagnostic applies the command-output secret rules plus standalone
+// UUID and share-link query masking to real-client diagnostic tails.
+func RedactDiagnostic(s string) string {
+	return redact(s)
+}
+
+// StripTerminalEscapes removes ANSI/VT escape sequences and C0 control bytes
+// (except newline and tab) so untrusted output cannot drive the terminal.
+func StripTerminalEscapes(s string) string {
+	s = ansiEscape.ReplaceAllString(s, "")
+	var b strings.Builder
+	b.Grow(len(s))
+	for _, r := range s {
+		if r == '\n' || r == '\t' {
+			b.WriteRune(r)
+			continue
+		}
+		if r < 0x20 || r == 0x7f || (r >= 0x80 && r <= 0x9f) {
+			continue
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
+}
+
+// EchoSafe writes text that is safe for a terminal or log file: redacted and
+// stripped of terminal escape/control sequences. Newlines are preserved.
+func EchoSafe(w io.Writer, s string) (int, error) {
+	return io.WriteString(w, StripTerminalEscapes(RedactDiagnostic(s)))
+}
+
+// SecureRemove overwrites regular files with zeros before unlinking them. It
+// walks directories without following symlinks. Non-regular entries are
+// removed normally. Best-effort: the first removal error is returned.
+func SecureRemove(paths ...string) error {
+	var firstErr error
+	for _, path := range paths {
+		if path == "" {
+			continue
+		}
+		info, err := os.Lstat(path)
+		if err != nil {
+			if !os.IsNotExist(err) && firstErr == nil {
+				firstErr = err
+			}
+			continue
+		}
+		if info.IsDir() {
+			entries, err := os.ReadDir(path)
+			if err != nil {
+				if firstErr == nil {
+					firstErr = err
+				}
+				continue
+			}
+			for _, entry := range entries {
+				if err := SecureRemove(filepath.Join(path, entry.Name())); err != nil && firstErr == nil {
+					firstErr = err
+				}
+			}
+			if err := os.RemoveAll(path); err != nil && firstErr == nil {
+				firstErr = err
+			}
+			continue
+		}
+		if info.Mode().IsRegular() {
+			zeroFile(path, info.Size())
+		}
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) && firstErr == nil {
+			firstErr = err
+		}
+	}
+	return firstErr
+}
+
+func zeroFile(path string, size int64) {
+	if size <= 0 {
+		return
+	}
+	f, err := os.OpenFile(path, os.O_WRONLY, 0)
+	if err != nil {
+		return
+	}
+	defer f.Close()
+	buf := make([]byte, 32*1024)
+	remaining := size
+	for remaining > 0 {
+		n := int64(len(buf))
+		if n > remaining {
+			n = remaining
+		}
+		if _, err := f.Write(buf[:n]); err != nil {
+			return
+		}
+		remaining -= n
+	}
+	_ = f.Sync()
 }
 
 type limitedBuffer struct {

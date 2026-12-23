@@ -108,15 +108,15 @@ def client_config(uri, socks_port, overrides=None):
         }],
         "outbounds": [{
             "protocol": "vless",
-            "settings": {"vnext": [{
+            # Xray 26.12 removed VLESS outbound `settings.vnext`; the flat
+            # single-user form is also accepted by the pinned older releases.
+            "settings": {
                 "address": parsed.hostname,
                 "port": parsed.port,
-                "users": [{
-                    "id": urllib.parse.unquote(parsed.username or ""),
-                    "encryption": "none",
-                    "flow": one("flow"),
-                }],
-            }]},
+                "id": urllib.parse.unquote(parsed.username or ""),
+                "encryption": "none",
+                **({"flow": one("flow")} if one("flow") else {}),
+            },
             "streamSettings": {
                 "network": network,
                 "security": security,

@@ -205,7 +205,10 @@ func TestGenerateMultiTransportTLSRoutesEachInbound(t *testing.T) {
 }
 
 func TestGenerateTLSMatchesBashFront(t *testing.T) {
-	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportWS, Port: 10080, WSPort: 10080})
+	g, err := Generate(Spec{
+		Mode: ModeTLS, Domain: "example.com", Transport: TransportWS, Port: 10080, WSPort: 10080,
+		FrontNginx: NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true},
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -251,7 +254,10 @@ func TestGenerateTLSMatchesBashFront(t *testing.T) {
 }
 
 func TestGenerateTLSHonoursPublicPort(t *testing.T) {
-	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Port: 10080, PublicPort: 8443})
+	g, err := Generate(Spec{
+		Mode: ModeTLS, Domain: "example.com", Port: 10080, PublicPort: 8443,
+		FrontNginx: NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true},
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

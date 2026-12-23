@@ -2,9 +2,15 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/container"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
 // containerCommand activates the managed services without assuming systemd.
@@ -49,6 +55,8 @@ func containerCommand(ctx context.Context, opts Options, cfg config, args []stri
 			fmt.Fprintf(opts.Out, "warning=%s\n", w)
 		}
 		return 0
+	case "supervise":
+		return containerSupervise(ctx, opts, cfg, spec)
 	case "down":
 		report, err := container.Down(ctx, spec)
 		if err != nil {
@@ -81,5 +89,68 @@ func printContainerStatus(opts Options, root, mode string, inContainer bool, xra
 	}
 	for _, w := range warnings {
 		fmt.Fprintf(opts.Out, "warning=%s\n", w)
+	}
+}
+
+// containerSupervise is the Go-native container PID 1 supervisor. It replaces
+// the legacy Bash menu/watchdog entrypoint: bring managed services up, poll
+// their liveness, converge drifted services back up, and stop cleanly on
+// SIGTERM/SIGINT.
+func containerSupervise(ctx context.Context, opts Options, cfg config, spec container.Spec) int {
+	if !spec.AllowContainerWrites {
+		return usage(opts, cfg.lang, "help")
+	}
+	up := func() int {
+		rep, err := container.Up(ctx, spec)
+		if err != nil {
+			var se *store.Error
+			if errors.As(err, &se) && se.Kind == store.KindNotFound {
+				fmt.Fprintf(opts.Err, "container supervisor: no managed configuration installed: %v\n", err)
+				return 0
+			}
+			fmt.Fprintf(opts.Err, "container up failed: %v\n", err)
+			return 1
+		}
+		for _, w := range rep.Warnings {
+			fmt.Fprintf(opts.Err, "warning=%s\n", w)
+		}
+		return 0
+	}
+	if rc := up(); rc != 0 {
+		return rc
+	}
+	fmt.Fprintln(opts.Err, "container supervisor: services started")
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM, syscall.SIGQUIT)
+	defer stop()
+	ticker := time.NewTicker(30 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			fmt.Fprintln(opts.Err, "container supervisor: stopping services")
+			if _, err := container.Down(context.Background(), spec); err != nil {
+				fmt.Fprintf(opts.Err, "container down failed: %v\n", err)
+				return 1
+			}
+			fmt.Fprintln(opts.Err, "container supervisor: services stopped")
+			return 0
+		case <-ticker.C:
+			rep, err := container.Status(spec.Root)
+			if err != nil {
+				continue
+			}
+			drifted := false
+			for _, svc := range []container.ServiceState{rep.Xray, rep.Nginx} {
+				if svc.Required && svc.Config && !svc.Alive {
+					drifted = true
+				}
+			}
+			if drifted {
+				fmt.Fprintln(opts.Err, "container supervisor: restarting drifted services")
+				if _, err := container.Up(ctx, spec); err != nil {
+					fmt.Fprintf(opts.Err, "container converge failed: %v\n", err)
+				}
+			}
+		}
 	}
 }

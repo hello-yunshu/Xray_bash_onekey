@@ -14,7 +14,7 @@
 - **recover 纳入签名发布链（I-01）**：打包清单与 `internal/release` 校验
   `idleleo-recover-linux-{amd64,arm64}`。
 - **供应链与脚本执行**：Xray 下载 HTTPS/环回限制与可选 `IDLELEO_XRAY_PIN_SHA256`；
-  acme.sh 引导 HTTPS+SHA256 固定+`bash -n`+最小环境；ACME reload 去除 `sh -c`，
+  acme.sh 引导 HTTPS+`bash -n`+最小环境，安装器摘要可经 `IDLELEO_ACME_INSTALLER_SHA256` 固定（未设置时不做摘要比对）；ACME reload 去除 `sh -c`，
   按无 shell 的 `&&` argv 分段直执；Rill 无 pin 时验证 `SHA256SUMS.sig`，
   发布工作流生成并上传该签名；诊断脱敏扩展字段与 token 形态兜底。
 - **可靠性与状态一致性**：identity/metadata 镜像写盘错误不再吞；变更回滚后重载旧配置；

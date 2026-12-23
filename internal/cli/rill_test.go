@@ -42,21 +42,61 @@ func runRillCLI(t *testing.T, root string, args ...string) (int, string, string)
 	return code, out.String(), errOut.String()
 }
 
-func TestRillManagerSubcommandsForwardToNativeManager(t *testing.T) {
-	root := rillSandboxRoot(t)
-	manageDir := filepath.Join(root, "opt", "rill-xray-agent", "bin")
-	if err := os.MkdirAll(manageDir, 0o755); err != nil {
+func seedRillStaticTree(t *testing.T, root, manageScript string) string {
+	t.Helper()
+	required := []string{
+		"etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh",
+		"opt/rill-xray-agent/bin/rill-xray-agent",
+		"opt/rill-xray-agent/bin/rill-xray-agent-runtime",
+		"opt/rill-xray-agent/bin/rill-xray-agent-agent",
+		"opt/rill-xray-agent/bin/rill-xray-agent-auto-evaluate",
+		"opt/rill-xray-agent/bin/rill-xray-agent-manage",
+		"etc/systemd/system/rill-xray-agent-runtime.service",
+		"etc/systemd/system/rill-xray-agent-agent.service",
+		"etc/systemd/system/rill-xray-agent-apply.path",
+		"etc/systemd/system/rill-xray-agent-apply.service",
+		"etc/systemd/system/rill-xray-agent-auto-evaluate.path",
+		"etc/systemd/system/rill-xray-agent-auto-evaluate.service",
+		"opt/rill-xray-agent/share/release-capabilities.json",
+	}
+	for _, rel := range required {
+		path := filepath.Join(root, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		body := "stub\n"
+		mode := os.FileMode(0o644)
+		switch rel {
+		case "etc/rill-xray-agent/scripts/rill_xray_agent_manager.sh":
+			body = "#!/bin/sh\nexit 0\n"
+		case "opt/rill-xray-agent/bin/rill-xray-agent-manage":
+			body, mode = manageScript, 0o755
+		}
+		if err := os.WriteFile(path, []byte(body), mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.MkdirAll(filepath.Join(root, "var", "spool", "rill-xray-agent-apply"), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	return filepath.Join(root, "opt", "rill-xray-agent", "bin", "rill-xray-agent-manage")
+}
+
+func TestRillManagerArgsMapsVerifyToLiveVerify(t *testing.T) {
+	got := rillManagerArgs("verify", nil)
+	if len(got) != 1 || got[0] != "verify-live" {
+		t.Fatalf("rillManagerArgs(verify) = %v, want [verify-live]", got)
+	}
+}
+
+func TestRillManagerSubcommandsForwardToNativeManager(t *testing.T) {
+	root := rillSandboxRoot(t)
 	logPath := filepath.Join(root, "manager.log")
 	script := fmt.Sprintf(`#!/bin/sh
 printf '%%s\n' "$*" >> %q
 printf '{"ok":true,"args":"%%s"}\n' "$*"
 `, logPath)
-	manage := filepath.Join(manageDir, "rill-xray-agent-manage")
-	if err := os.WriteFile(manage, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
-	}
+	_ = seedRillStaticTree(t, root, script)
 
 	readOnly := [][]string{
 		{"verify"},
@@ -69,7 +109,7 @@ printf '{"ok":true,"args":"%%s"}\n' "$*"
 		if code != 0 {
 			t.Fatalf("%v code=%d out=%s err=%s", args, code, out, errOut)
 		}
-		if !strings.Contains(out, `"ok":true`) {
+		if !strings.Contains(out, `"ok":true`) && !strings.Contains(out, `"ok": true`) {
 			t.Fatalf("%v did not forward manager JSON: %s", args, out)
 		}
 	}
@@ -454,5 +494,32 @@ if [ -f "$DESTDIR/fail-uninstall" ]; then exit 7; fi
 	_ = os.Remove(scriptPath)
 	if code, _, _ := runRillCLI(t, root, "uninstall", "--yes"); code != 6 {
 		t.Fatalf("missing uninstall script code=%d, want 6", code)
+	}
+}
+
+func TestRillStaticVerifyRequiresCompleteTree(t *testing.T) {
+	root := rillSandboxRoot(t)
+	manageDir := filepath.Join(root, "opt", "rill-xray-agent", "bin")
+	if err := os.MkdirAll(manageDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(manageDir, "rill-xray-agent-manage"), []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errOut := runRillCLI(t, root, "verify-static")
+	if code != 8 {
+		t.Fatalf("incomplete static tree code=%d err=%s, want 8", code, errOut)
+	}
+	if !strings.Contains(errOut, "missing required Rill file") {
+		t.Fatalf("missing static tree error = %q", errOut)
+	}
+
+	_ = seedRillStaticTree(t, root, "#!/bin/sh\nexit 0\n")
+	code, out, errOut := runRillCLI(t, root, "verify-static")
+	if code != 0 {
+		t.Fatalf("complete static tree code=%d out=%s err=%s", code, out, errOut)
+	}
+	if !strings.Contains(out, "mode=static") || !strings.Contains(out, "status=ok") {
+		t.Fatalf("static verify output = %q", out)
 	}
 }

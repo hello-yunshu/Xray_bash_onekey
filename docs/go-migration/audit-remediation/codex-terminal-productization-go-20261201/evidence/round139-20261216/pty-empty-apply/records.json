@@ -1,9 +1,0 @@
-[
-  {
-    "id": "empty-policy-rejected",
-    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
-    "text": "  Apply saved blocking rules\n\n  No effective blocking object is enabled. Add an object, enable a built-in switch, or disable the\n  empty list before applying.\n\n  0  Back\n\n  Choose an action ›\n",
-    "raw": "raw/empty-policy-rejected.pty.log",
-    "kind": "A refused before confirmation or dispatch"
-  }
-]

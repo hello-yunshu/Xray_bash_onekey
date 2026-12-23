@@ -1,0 +1,306 @@
+=== RUN   TestGenerateExtraTransportsKeepNonePrimaryInbound
+--- PASS: TestGenerateExtraTransportsKeepNonePrimaryInbound (0.00s)
+=== RUN   TestGenerateExtraTransportsKeepTLSPrimaryInbound
+--- PASS: TestGenerateExtraTransportsKeepTLSPrimaryInbound (0.00s)
+=== RUN   TestGenerateRejectsDuplicateAndUnsupportedExtraTransports
+=== RUN   TestGenerateRejectsDuplicateAndUnsupportedExtraTransports/extra_repeats_primary
+=== RUN   TestGenerateRejectsDuplicateAndUnsupportedExtraTransports/extra_repeats_extra
+=== RUN   TestGenerateRejectsDuplicateAndUnsupportedExtraTransports/unknown_extra
+--- PASS: TestGenerateRejectsDuplicateAndUnsupportedExtraTransports (0.00s)
+    --- PASS: TestGenerateRejectsDuplicateAndUnsupportedExtraTransports/extra_repeats_primary (0.00s)
+    --- PASS: TestGenerateRejectsDuplicateAndUnsupportedExtraTransports/extra_repeats_extra (0.00s)
+    --- PASS: TestGenerateRejectsDuplicateAndUnsupportedExtraTransports/unknown_extra (0.00s)
+=== RUN   TestRealitySingleTransportKeepsRawPrimaryPlusRequested
+--- PASS: TestRealitySingleTransportKeepsRawPrimaryPlusRequested (0.01s)
+=== RUN   TestRealityExtraTransportsIgnoredWithoutDuplication
+--- PASS: TestRealityExtraTransportsIgnoredWithoutDuplication (0.00s)
+=== RUN   TestBuildBlockRulesMatchesBashOrder
+--- PASS: TestBuildBlockRulesMatchesBashOrder (0.00s)
+=== RUN   TestBuildBlockRulesRejectsBadInput
+--- PASS: TestBuildBlockRulesRejectsBadInput (0.00s)
+=== RUN   TestApplyRoutingBlockIsIdempotent
+--- PASS: TestApplyRoutingBlockIsIdempotent (0.00s)
+=== RUN   TestApplyRoutingBlockRefusesCatchAllUserRule
+--- PASS: TestApplyRoutingBlockRefusesCatchAllUserRule (0.00s)
+=== RUN   TestRemoveRoutingBlockRestoresPreviousValues
+--- PASS: TestRemoveRoutingBlockRestoresPreviousValues (0.00s)
+=== RUN   TestEditUUIDKeepsTrafficBlock
+--- PASS: TestEditUUIDKeepsTrafficBlock (0.00s)
+=== RUN   TestApplyReplacesBashRulesOnFirstRun
+--- PASS: TestApplyReplacesBashRulesOnFirstRun (0.00s)
+=== RUN   TestEditWithoutBlockStateStillRefusesRoutingChanges
+--- PASS: TestEditWithoutBlockStateStillRefusesRoutingChanges (0.00s)
+=== RUN   TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters
+--- PASS: TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters (0.00s)
+=== RUN   TestProbeCamouflageRequiresHost
+--- PASS: TestProbeCamouflageRequiresHost (0.00s)
+=== RUN   TestProbeCamouflageReachesLocalTLSFront
+--- PASS: TestProbeCamouflageReachesLocalTLSFront (0.00s)
+=== RUN   TestEditPortPreservesExistingNonLoopbackListenAuthorization
+--- PASS: TestEditPortPreservesExistingNonLoopbackListenAuthorization (0.00s)
+=== RUN   TestEditExplicitNonLoopbackListenStillNeedsConfirmation
+--- PASS: TestEditExplicitNonLoopbackListenStillNeedsConfirmation (0.00s)
+=== RUN   TestPatchDirectTLSRotatesOnlyThePair
+--- PASS: TestPatchDirectTLSRotatesOnlyThePair (0.00s)
+=== RUN   TestPatchDirectTLSUpdatesExistingServerName
+--- PASS: TestPatchDirectTLSUpdatesExistingServerName (0.00s)
+=== RUN   TestPatchDirectTLSMovesListener
+--- PASS: TestPatchDirectTLSMovesListener (0.00s)
+=== RUN   TestPatchDirectTLSNoChanges
+--- PASS: TestPatchDirectTLSNoChanges (0.00s)
+=== RUN   TestPatchDirectTLSRejectsPartialPair
+--- PASS: TestPatchDirectTLSRejectsPartialPair (0.00s)
+=== RUN   TestPatchDirectTLSRejectsGeneratedFields
+--- PASS: TestPatchDirectTLSRejectsGeneratedFields (0.00s)
+=== RUN   TestPatchDirectTLSRejectsNonTLSConfig
+--- PASS: TestPatchDirectTLSRejectsNonTLSConfig (0.00s)
+=== RUN   TestPatchDirectTLSRejectsMultiInboundPortMove
+--- PASS: TestPatchDirectTLSRejectsMultiInboundPortMove (0.00s)
+=== RUN   TestEditRuntimeDirectTLSResult
+--- PASS: TestEditRuntimeDirectTLSResult (0.00s)
+=== RUN   TestEditRuntimeDirectTLSNoChanges
+--- PASS: TestEditRuntimeDirectTLSNoChanges (0.00s)
+=== RUN   TestEditUUIDKeepsEveryOtherValue
+--- PASS: TestEditUUIDKeepsEveryOtherValue (0.00s)
+=== RUN   TestEditPortOnlyTouchesPort
+--- PASS: TestEditPortOnlyTouchesPort (0.00s)
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/direct_xray_listener
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/nginx_public_listener
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/added_transport_listener
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/direct_tls_listener
+--- PASS: TestEditRuntimeRejectsOccupiedNewPorts (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/direct_xray_listener (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/nginx_public_listener (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/added_transport_listener (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/direct_tls_listener (0.00s)
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/direct_reality
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/listen_change_keeps_existing_transport_exemptions
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/removed_transport_port_can_be_reused
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/released_transport_port_can_become_primary
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/new_primary_cannot_collide_with_retained_transport
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/direct_tls
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/reality_nginx_front
+--- PASS: TestEditRuntimeAllowsPreservedLivePorts (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/direct_reality (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/listen_change_keeps_existing_transport_exemptions (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/removed_transport_port_can_be_reused (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/released_transport_port_can_become_primary (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/new_primary_cannot_collide_with_retained_transport (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/direct_tls (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/reality_nginx_front (0.00s)
+=== RUN   TestEditTransportRebuildsInbounds
+--- PASS: TestEditTransportRebuildsInbounds (0.00s)
+=== RUN   TestEditGRPCServiceNameValidation
+--- PASS: TestEditGRPCServiceNameValidation (0.00s)
+=== RUN   TestEditXHTTPPathNormalizesSlashesAndPreservesTrailingSlash
+--- PASS: TestEditXHTTPPathNormalizesSlashesAndPreservesTrailingSlash (0.00s)
+=== RUN   TestEditXHTTPPathRejectsBlankInput
+--- PASS: TestEditXHTTPPathRejectsBlankInput (0.00s)
+=== RUN   TestEditXHTTPPathRejectsUnicodeWhitespace
+--- PASS: TestEditXHTTPPathRejectsUnicodeWhitespace (0.00s)
+=== RUN   TestGenerateRejectsUnicodeWhitespaceXHTTPPath
+--- PASS: TestGenerateRejectsUnicodeWhitespaceXHTTPPath (0.00s)
+=== RUN   TestEditTargetAndServerNames
+--- PASS: TestEditTargetAndServerNames (0.00s)
+=== RUN   TestEditRefusesUnknownTopLevelChanges
+--- PASS: TestEditRefusesUnknownTopLevelChanges (0.00s)
+=== RUN   TestEditRefusesMultiUserUUID
+--- PASS: TestEditRefusesMultiUserUUID (0.00s)
+=== RUN   TestEditMultiUserUUIDPointsAtUserCommand
+--- PASS: TestEditMultiUserUUIDPointsAtUserCommand (0.00s)
+=== RUN   TestEditRejectsFrontOwnedFields
+--- PASS: TestEditRejectsFrontOwnedFields (0.00s)
+=== RUN   TestEditNoOpWhenNothingRequested
+--- PASS: TestEditNoOpWhenNothingRequested (0.00s)
+=== RUN   TestEditPublicPortOnNginxFrontIsNotANoOp
+--- PASS: TestEditPublicPortOnNginxFrontIsNotANoOp (0.00s)
+=== RUN   TestEditTLSDomainRewritesNginxWithoutRuntimeDiff
+--- PASS: TestEditTLSDomainRewritesNginxWithoutRuntimeDiff (0.00s)
+=== RUN   TestEditTLSCertificatePairIsAFrontOwnedChange
+--- PASS: TestEditTLSCertificatePairIsAFrontOwnedChange (0.00s)
+=== RUN   TestEditTLSNoOpWhenValuesMatch
+--- PASS: TestEditTLSNoOpWhenValuesMatch (0.00s)
+=== RUN   TestEditRejectsTLSOwnedFieldsOutsideTLSMode
+--- PASS: TestEditRejectsTLSOwnedFieldsOutsideTLSMode (0.00s)
+=== RUN   TestEditPublicPortWithAPIInbound
+--- PASS: TestEditPublicPortWithAPIInbound (0.00s)
+=== RUN   TestEditKeepsAuxiliaryInboundOrder
+--- PASS: TestEditKeepsAuxiliaryInboundOrder (0.00s)
+=== RUN   TestEditPreservesFreedomSettings
+--- PASS: TestEditPreservesFreedomSettings (0.00s)
+=== RUN   TestEditAddTransportPreservesPrimaryInbound
+--- PASS: TestEditAddTransportPreservesPrimaryInbound (0.00s)
+=== RUN   TestGenerateRejectsInvalidRealityTargetPort
+--- PASS: TestGenerateRejectsInvalidRealityTargetPort (0.00s)
+=== RUN   TestDetectNginxCapabilitiesStock118IsLegacyProfile
+--- PASS: TestDetectNginxCapabilitiesStock118IsLegacyProfile (0.00s)
+=== RUN   TestDetectNginxCapabilitiesModernBuild
+--- PASS: TestDetectNginxCapabilitiesModernBuild (0.00s)
+=== RUN   TestRenderFrontListenLegacyVsModern
+--- PASS: TestRenderFrontListenLegacyVsModern (0.00s)
+=== RUN   TestUUIDv5DefaultMatchesRFC4122Vector
+--- PASS: TestUUIDv5DefaultMatchesRFC4122Vector (0.00s)
+=== RUN   TestGenerateUUIDv5AndIDC
+--- PASS: TestGenerateUUIDv5AndIDC (0.00s)
+=== RUN   TestGenerateRandomDefaultPaths
+    p1_regression_test.go:54: ws: ws port 10080 is already in use on 127.0.0.1
+--- FAIL: TestGenerateRandomDefaultPaths (0.00s)
+=== RUN   TestGenerateRejectsInvalidListenAndLoneCert
+--- PASS: TestGenerateRejectsInvalidListenAndLoneCert (0.00s)
+=== RUN   TestGenerateWSXHTTP
+    p1_regression_test.go:126: tls: ws port 10000 is already in use on 127.0.0.1
+--- FAIL: TestGenerateWSXHTTP (0.00s)
+=== RUN   TestNewShortIDIs16Hex
+--- PASS: TestNewShortIDIs16Hex (0.00s)
+=== RUN   TestRemoveUserRemovesBoundShortID
+--- PASS: TestRemoveUserRemovesBoundShortID (0.00s)
+=== RUN   TestStatsEnableRepairDisable
+--- PASS: TestStatsEnableRepairDisable (0.00s)
+=== RUN   TestEditShortIDAppendKeepsOldClients
+--- PASS: TestEditShortIDAppendKeepsOldClients (0.00s)
+=== RUN   TestEditRealityLinkKeepsPortWithoutPublicDefault
+--- PASS: TestEditRealityLinkKeepsPortWithoutPublicDefault (0.00s)
+=== RUN   TestEditHostBecomesTheDialAddress
+--- PASS: TestEditHostBecomesTheDialAddress (0.00s)
+=== RUN   TestEditShortIDLinksUseTheExplicitHost
+--- PASS: TestEditShortIDLinksUseTheExplicitHost (0.00s)
+=== RUN   TestEditRejectsURLAsHost
+--- PASS: TestEditRejectsURLAsHost (0.00s)
+=== RUN   TestEditShortIDEmptyClearsExplicitly
+--- PASS: TestEditShortIDEmptyClearsExplicitly (0.00s)
+=== RUN   TestEditShortIDAutoIsSeparateFromClear
+--- PASS: TestEditShortIDAutoIsSeparateFromClear (0.00s)
+=== RUN   TestEditShortIDRemove
+--- PASS: TestEditShortIDRemove (0.00s)
+=== RUN   TestEditLinkPreferencesDoNotTouchRuntime
+--- PASS: TestEditLinkPreferencesDoNotTouchRuntime (0.00s)
+=== RUN   TestEditRotatePrivateKeyChangesCredential
+--- PASS: TestEditRotatePrivateKeyChangesCredential (0.00s)
+=== RUN   TestValidShortIDAcceptsEmptyAndHex
+--- PASS: TestValidShortIDAcceptsEmptyAndHex (0.00s)
+=== RUN   TestEditKeepsUsersAddedAfterInstall
+--- PASS: TestEditKeepsUsersAddedAfterInstall (0.00s)
+=== RUN   TestEditRuntimePreservesTLSRedirectPortOnUnrelatedPatch
+--- PASS: TestEditRuntimePreservesTLSRedirectPortOnUnrelatedPatch (0.00s)
+=== RUN   TestEditRuntimeChangesTLSRedirectPortAndRejectsConflict
+--- PASS: TestEditRuntimeChangesTLSRedirectPortAndRejectsConflict (0.00s)
+=== RUN   TestRelayConfKeepsExplicitListenAddress
+--- PASS: TestRelayConfKeepsExplicitListenAddress (0.00s)
+=== RUN   TestRelayConfBracketsIPv6Backend
+--- PASS: TestRelayConfBracketsIPv6Backend (0.00s)
+=== RUN   TestRelayConfRejectsInvalidInput
+--- PASS: TestRelayConfRejectsInvalidInput (0.00s)
+=== RUN   TestShareDefaultsToProxyInAPIFirstConfig
+--- PASS: TestShareDefaultsToProxyInAPIFirstConfig (0.00s)
+=== RUN   TestShareExplicitInboundZeroStaysLiteral
+--- PASS: TestShareExplicitInboundZeroStaysLiteral (0.00s)
+=== RUN   TestShareRefusesAmbiguousLoopbackNone
+--- PASS: TestShareRefusesAmbiguousLoopbackNone (0.00s)
+=== RUN   TestSharePublicSecurityTLS
+--- PASS: TestSharePublicSecurityTLS (0.00s)
+=== RUN   TestSharePublicSecurityNone
+--- PASS: TestSharePublicSecurityNone (0.00s)
+=== RUN   TestShareSelectsUserByEmailAndUUID
+--- PASS: TestShareSelectsUserByEmailAndUUID (0.00s)
+=== RUN   TestShareRealityRequiresExplicitHost
+--- PASS: TestShareRealityRequiresExplicitHost (0.00s)
+=== RUN   TestSetUserUUIDUpdatesEveryInboundAtomically
+--- PASS: TestSetUserUUIDUpdatesEveryInboundAtomically (0.00s)
+=== RUN   TestSetUserUUIDRejectsDuplicate
+--- PASS: TestSetUserUUIDRejectsDuplicate (0.00s)
+=== RUN   TestSetUserUUIDNoOp
+--- PASS: TestSetUserUUIDNoOp (0.00s)
+=== RUN   TestSetUserUUIDRestrictedInboundKeepsOther
+--- PASS: TestSetUserUUIDRestrictedInboundKeepsOther (0.00s)
+=== RUN   TestSetUserUUIDNotFoundListsUsers
+--- PASS: TestSetUserUUIDNotFoundListsUsers (0.00s)
+=== RUN   TestSetUserUUIDRefusesAmbiguousEmail
+--- PASS: TestSetUserUUIDRefusesAmbiguousEmail (0.00s)
+=== RUN   TestSetUserUUIDRejectsBadUUID
+--- PASS: TestSetUserUUIDRejectsBadUUID (0.00s)
+=== RUN   TestPortAvailableSeesOccupiedLoopback
+--- PASS: TestPortAvailableSeesOccupiedLoopback (0.00s)
+=== RUN   TestGenerateReality
+--- PASS: TestGenerateReality (0.00s)
+=== RUN   TestGenerateTLSRequiresDomainAndLoopback
+--- PASS: TestGenerateTLSRequiresDomainAndLoopback (0.00s)
+=== RUN   TestGenerateXHTTPClashIsExplicit
+--- PASS: TestGenerateXHTTPClashIsExplicit (0.00s)
+=== RUN   TestGenerateXHTTPPathMatchesNginxSlashNormalization
+--- PASS: TestGenerateXHTTPPathMatchesNginxSlashNormalization (0.00s)
+=== RUN   TestGenerateMultiTransportNone
+--- PASS: TestGenerateMultiTransportNone (0.00s)
+=== RUN   TestGenerateNoneMultiTransportHonoursListen
+--- PASS: TestGenerateNoneMultiTransportHonoursListen (0.00s)
+=== RUN   TestGenerateMultiTransportTLSRoutesEachInbound
+    xraycfg_test.go:187: ws port 10080 is already in use on 127.0.0.1
+--- FAIL: TestGenerateMultiTransportTLSRoutesEachInbound (0.00s)
+=== RUN   TestGenerateTLSMatchesBashFront
+    xraycfg_test.go:210: ws port 10080 is already in use on 127.0.0.1
+--- FAIL: TestGenerateTLSMatchesBashFront (0.00s)
+=== RUN   TestGenerateTLSHonoursPublicPort
+--- PASS: TestGenerateTLSHonoursPublicPort (0.00s)
+=== RUN   TestGenerateTLSReportsBackendPort
+    xraycfg_test.go:284: ws port 10080 is already in use on 127.0.0.1
+--- FAIL: TestGenerateTLSReportsBackendPort (0.00s)
+=== RUN   TestGenerateRealityNginxFrontsBackendPort
+--- PASS: TestGenerateRealityNginxFrontsBackendPort (0.00s)
+=== RUN   TestGenerateMultiTransportRealityKeepsRawPrimary
+--- PASS: TestGenerateMultiTransportRealityKeepsRawPrimary (0.00s)
+=== RUN   TestGenerateIPv6ShareAuthority
+--- PASS: TestGenerateIPv6ShareAuthority (0.00s)
+=== RUN   TestRemoveUserKeepsUnattributableShortIDs
+--- PASS: TestRemoveUserKeepsUnattributableShortIDs (0.00s)
+=== RUN   TestUserLifecyclePreservesCustomFields
+--- PASS: TestUserLifecyclePreservesCustomFields (0.00s)
+=== RUN   TestA1HostnameValidation
+--- PASS: TestA1HostnameValidation (0.00s)
+=== RUN   TestA1BindIPv4IPv6
+--- PASS: TestA1BindIPv4IPv6 (0.00s)
+=== RUN   TestA1UserScaleOneFourTwenty
+--- PASS: TestA1UserScaleOneFourTwenty (0.00s)
+=== RUN   TestUserRejectsDuplicate
+--- PASS: TestUserRejectsDuplicate (0.00s)
+=== RUN   TestAdoptRuntimePreservesEveryValue
+--- PASS: TestAdoptRuntimePreservesEveryValue (0.00s)
+=== RUN   TestAdoptRuntimeRefusesUnusableConfig
+--- PASS: TestAdoptRuntimeRefusesUnusableConfig (0.00s)
+=== RUN   TestShareFromExistingConfig
+--- PASS: TestShareFromExistingConfig (0.00s)
+=== RUN   TestGenerateRealityBalancePrimary
+--- PASS: TestGenerateRealityBalancePrimary (0.00s)
+=== RUN   TestGenerateRealityBalanceSecondary
+--- PASS: TestGenerateRealityBalanceSecondary (0.00s)
+=== RUN   TestGenerateRejectsReservedPublicPort
+--- PASS: TestGenerateRejectsReservedPublicPort (0.00s)
+=== RUN   TestGenerateRealityBalanceBackendsAndRefusals
+--- PASS: TestGenerateRealityBalanceBackendsAndRefusals (0.00s)
+=== RUN   TestRealitySingleTransportKeepsRealityPrimary
+--- PASS: TestRealitySingleTransportKeepsRealityPrimary (0.00s)
+=== RUN   TestExtraPortsUseBashPools
+--- PASS: TestExtraPortsUseBashPools (0.00s)
+=== RUN   TestExtraPortsSkipBusyCandidates
+--- PASS: TestExtraPortsSkipBusyCandidates (0.00s)
+=== RUN   TestExtraPortsHonourExplicitOverrides
+--- PASS: TestExtraPortsHonourExplicitOverrides (0.00s)
+=== RUN   TestExtraPortsRejectBusyDuplicateAndReservedExplicit
+--- PASS: TestExtraPortsRejectBusyDuplicateAndReservedExplicit (0.00s)
+=== RUN   TestExtraPortsDoNotWrapAt65535
+--- PASS: TestExtraPortsDoNotWrapAt65535 (0.00s)
+=== RUN   TestFreedomAllowRuleIsAppliedAtInstallTime
+--- PASS: TestFreedomAllowRuleIsAppliedAtInstallTime (0.00s)
+=== RUN   TestAdoptRuntimeRejectsLegacyXTLSWithActionableError
+--- PASS: TestAdoptRuntimeRejectsLegacyXTLSWithActionableError (0.00s)
+=== RUN   TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting
+--- PASS: TestEnsureMinClientVerAddsDefaultWithoutOverwritingExisting (0.00s)
+=== RUN   TestTLSRedirectPortCustomAndConflict
+--- PASS: TestTLSRedirectPortCustomAndConflict (0.00s)
+=== RUN   TestProxyPathsRejectNginxMetacharacters
+--- PASS: TestProxyPathsRejectNginxMetacharacters (0.00s)
+=== RUN   TestGenerateRejectsUnsafeCertPaths
+--- PASS: TestGenerateRejectsUnsafeCertPaths (0.00s)
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.082s
+FAIL

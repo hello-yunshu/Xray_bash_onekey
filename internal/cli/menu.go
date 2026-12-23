@@ -308,9 +308,13 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				}
 			}
 			if data.Installation.State == menuDataNotInstalled {
-				// The first-run page intentionally offers only I/R/M/D. Keep the
-				// stable numeric categories for managed installations; accepting
-				// them here would route newcomers into pages that are all disabled.
+				// G-05: an unknown top-level key must read as "invalid choice".
+				// notApplicable is reserved for actions that exist but are disabled
+				// in this state; the only legacy numeric category is "2".
+				if _, known := menuActions[choice]; !known && choice != "2" {
+					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.invalid"))
+					continue
+				}
 				fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.notApplicable"))
 				continue
 			}

@@ -90,6 +90,9 @@ def main(f):
 
     # ---------------------------------------------------------------- S1 setup
     go("xray", "uninstall", "--purge", "--container", "--json", env=write_env)
+    # The qualification image starts stock nginx on 443; this fixture installs
+    # a real Xray listener on 443 and needs the port released first.
+    f.run(["systemctl", "stop", "nginx"], timeout=30)
     # The base image ships /usr/local/bin/xray as a symlink to the mounted
     # binary. The manager refuses to replace symlinks (safety property), so a
     # fixture that exercises a real-root install starts from a clean slot.
@@ -103,8 +106,11 @@ def main(f):
     if DROPIN.exists():
         DROPIN.unlink()
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
+    for d in (ASSET_DIR.parent.parent, ASSET_DIR.parent, ASSET_DIR):
+        os.chmod(d, 0o755)
     for name in ("geoip.dat", "geosite.dat"):
         shutil.copyfile(geo / name, ASSET_DIR / name)
+        os.chmod(ASSET_DIR / name, 0o644)
 
     install = write_go(
         "xray", "install", "--binary", str(xray), "--mode", "none",

@@ -1,0 +1,22 @@
+=== RUN   TestCatalogHasEveryCanonicalMessageInAllLanguages
+--- PASS: TestCatalogHasEveryCanonicalMessageInAllLanguages (0.02s)
+=== RUN   TestChineseCatalogHasNoAccidentalKoreanOrJapaneseText
+--- PASS: TestChineseCatalogHasNoAccidentalKoreanOrJapaneseText (0.00s)
+=== RUN   TestDoctorRuntimeParseRussianSaysParsedNotMerelyReadable
+--- PASS: TestDoctorRuntimeParseRussianSaysParsedNotMerelyReadable (0.00s)
+=== RUN   TestDoctorRuntimeParseKoreanKeepsWordBoundary
+--- PASS: TestDoctorRuntimeParseKoreanKeepsWordBoundary (0.00s)
+=== RUN   TestCatalogFormatStringsFormatWithoutDiagnostics
+--- PASS: TestCatalogFormatStringsFormatWithoutDiagnostics (0.00s)
+=== RUN   TestValidateFormatAllowsPositionalReordering
+--- PASS: TestValidateFormatAllowsPositionalReordering (0.00s)
+=== RUN   TestValidateFormatChecksGoWidthAndPrecisionArguments
+--- PASS: TestValidateFormatChecksGoWidthAndPrecisionArguments (0.00s)
+=== RUN   TestValidateFormatRejectsLostChangedOrInvalidArguments
+--- PASS: TestValidateFormatRejectsLostChangedOrInvalidArguments (0.00s)
+=== RUN   TestAllBuiltInMessagesHaveValidFormatContracts
+--- PASS: TestAllBuiltInMessagesHaveValidFormatContracts (0.02s)
+=== RUN   TestEmbeddedCatalogSchemaAndCoverage
+--- PASS: TestEmbeddedCatalogSchemaAndCoverage (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.063s

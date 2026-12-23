@@ -76,6 +76,13 @@ func menuStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 }
 
 func menuStatusSummaryRows(lang string, report app.StatusReport) []menuRow {
+	if report.MetadataUnreadable {
+		msg := sanitizeMenuText(report.MetadataError)
+		if msg == "" {
+			msg = "manager metadata"
+		}
+		return []menuRow{{Text: strings.TrimSpace(i18n.T(lang, "permission", msg)), Tone: menuToneError, Wrap: true, Card: true}}
+	}
 	if !report.Installed {
 		return []menuRow{{Text: i18n.T(lang, "menu.ops.notInstalled"), Tone: menuToneWarning, Wrap: true, Card: true}}
 	}

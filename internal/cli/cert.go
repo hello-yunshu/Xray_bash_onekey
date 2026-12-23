@@ -457,12 +457,12 @@ func xrayCertWithLegacyACMESh(ctx context.Context, opts Options, cfg config, act
 	if takeover {
 		issueArgs = append(issueArgs, "--force")
 	}
-	if out, err := runLegacyScript(ctx, issueArgs); err != nil {
+	if out, err := runLegacyScript(ctx, home, issueArgs); err != nil {
 		return fail(opts, cfg, fmt.Errorf("acme.sh issue failed: %w: %s", err, lastOutputLine(out)))
 	}
 	installArgs := []string{script, "--home", home, "--install-cert", "-d", domain, "--ecc",
 		"--key-file", keyFile, "--fullchain-file", certFile}
-	if out, err := runLegacyScript(ctx, installArgs); err != nil {
+	if out, err := runLegacyScript(ctx, home, installArgs); err != nil {
 		return fail(opts, cfg, fmt.Errorf("acme.sh install-cert failed: %w: %s", err, lastOutputLine(out)))
 	}
 	if err := acme.AdoptManaged(certFile, keyFile, ""); err != nil {
@@ -558,8 +558,25 @@ func bootstrapLegacyACMESh(ctx context.Context, cfg config, home string) error {
 	return nil
 }
 
-func runLegacyScript(ctx context.Context, args []string) (string, error) {
+// minimalSubprocessEnv keeps only what a controlled external script needs.
+// The caller's proxy variables, BASH_ENV, shell options and operator environment
+// must not leak into the spawned process.
+func minimalSubprocessEnv(home string) []string {
+	if home == "" {
+		home = "/"
+	}
+	return []string{
+		"HOME=" + home,
+		"PATH=" + host.FixedPATH,
+		"LANG=C.UTF-8",
+		"LC_ALL=C.UTF-8",
+		"TMPDIR=/tmp",
+	}
+}
+
+func runLegacyScript(ctx context.Context, home string, args []string) (string, error) {
 	cmd := exec.CommandContext(ctx, "bash", args...)
+	cmd.Env = minimalSubprocessEnv(home)
 	out, err := cmd.CombinedOutput()
 	return string(out), err
 }

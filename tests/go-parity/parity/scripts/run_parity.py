@@ -16,7 +16,14 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = '3b2a5045fec4535e189a0b25ca27dc534945bab5'
+# L0 oracle baseline: Bash release v3.3.7 (commit 380175139a0...). The previous
+# v3.3.6 pin 3b2a5045... is not available as a local Git object in this sandbox,
+# so old fixture evidence captured against v3.3.6 cannot be re-bound here; it
+# stays historical and must be re-run on the frozen final HEAD (audit item H-01).
+PIN = '380175139a0cae4bcad6f4ce4e0bd3b9006a87fc'
+# install.sh bytes pinned together with the v3.3.7 commit (sha256 of
+# `git show 380175139a0:install.sh`), verified locally against the working tree.
+PINNED_INSTALL_SH_SHA256 = '9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22'
 
 
 def run(cmd, **kwargs):
@@ -41,6 +48,8 @@ def clean_pinned_bash(repo):
     blob = subprocess.run(['git', '-C', str(repo), 'show', f'{PIN}:install.sh'], capture_output=True, timeout=120)
     if blob.returncode or hashlib.sha256(blob.stdout).hexdigest() != sha256(repo / 'install.sh'):
         raise ValueError('Bash install.sh bytes differ from pinned Git object')
+    if sha256(repo / 'install.sh') != PINNED_INSTALL_SH_SHA256:
+        raise ValueError('Bash install.sh bytes differ from the v3.3.7 pinned digest')
     return {'git_commit': PIN, 'install_sh_sha256': sha256(repo / 'install.sh'), 'clean_file': True}
 
 
@@ -178,12 +187,21 @@ def main():
         bad=[x for x in rows if not x['match']]
         live=bool(baseline)
         native=provenance['mode']=='SOURCE_BUILT_NATIVE_GO_L0'
+        generated_at=datetime.datetime.now(datetime.timezone.utc).isoformat()
+        product_commit=provenance.get('source_commit') or ''
+        go_bin_sha256=provenance.get('binary_sha256') or ''
+        scope_limit=(f'{len(rows)} pure function contracts; FS snapshot limited to CWD/HOME/TMPDIR; '
+             'no host isolation; '
+             f'{len(rows)-len(bad)}/{len(rows)} does NOT imply full behavioral equivalence '
+             'with the Bash baseline')
         report={'schema_version':2,'baseline_commit':PIN,'pinned_bash':baseline,
              'oracle_mode':'LIVE_PINNED_CLEAN' if live else 'EXTRACTED_SNAPSHOT',
              'go_provenance':provenance,'native_l0_only':native and live and not bad,
              'release_certified':False,'total':len(rows),'passed':len(rows)-len(bad),
-             'failed':len(bad),'rows':rows,'generated_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-             'scope_limit':'Only 7 pure function contracts; FS snapshot limited to CWD/HOME/TMPDIR; no host isolation'}
+             'failed':len(bad),'rows':rows,
+             'productCommit':product_commit,'goBinSha256':go_bin_sha256,
+             'generatedAt':generated_at,'generated_utc':generated_at,
+             'scope_limit':scope_limit}
         (output/'functional_parity.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
         (output/'functional_parity.md').write_text(f'# L0差分报告\n\n- Oracle: {report["oracle_mode"]}\n- Go: {provenance["mode"]}\n- 对照: {report["passed"]}/{report["total"]}\n- Release认证: **否**\n- 限制: {report["scope_limit"]}\n')
         print(f'{report["oracle_mode"]}: {report["passed"]}/{report["total"]} MATCH; {provenance["mode"]}; release_certified=False')

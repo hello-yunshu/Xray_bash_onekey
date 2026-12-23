@@ -1,0 +1,90 @@
+PASS Bash install.sh --rill-agent-status baseline is present: /tmp/bashpin/install.sh
+PASS absent status exits 0: rc=0 
+PASS absent reports installed=false: {"installed": false, "observationAgeSeconds": 0, "status": "absent", "enabled": false}
+PASS absent reports status=absent: absent
+PASS absent reports enabled=false
+PASS absent text projection is stable: installed=false status=absent enabled=false mode= observationAge=0s
+PASS absent status does not create or modify files
+PASS active status exits 0: rc=0
+PASS active reports installed=true
+PASS fresh capturedAt wins over an old mtime: active
+PASS active reports enabled=true
+PASS active reports the configured mode: normal
+PASS active observation age is fresh: 30
+PASS config hash matches the file
+PASS observation hash matches the file
+PASS projection exposes canonical relative paths: opt/rill-xray-agent/bin/rill-xray-agent etc/rill-xray-agent/config.json
+PASS active text projection includes paths: installed=true status=active enabled=true mode=normal observationAge=30s
+binary=opt/rill-xray-agent/bin/rill-xray-agent config=etc/rill-xray-agent/config.json observation=var/lib/rill-xray-agent-xray/
+PASS active status is read-only
+PASS stale status exits 0: rc=0
+PASS old capturedAt wins over a fresh mtime: stale
+PASS stale observation age is reported: 1200
+PASS stale warning is explicit: last observation is 1200 seconds old
+PASS stale text output carries the warning: installed=true status=stale enabled=true mode=observe-only observationAge=1200s
+binary=opt/rill-xray-agent/bin/rill-xray-agent config=etc/rill-xray-agent/config.json observation=var/lib/rill-xray-agen
+PASS stale status is read-only
+PASS missing observation is reported explicitly: {"installed": true, "binary": "opt/rill-xray-agent/bin/rill-xray-agent", "configPath": "etc/rill-xray-agent/config.json", "configSha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c
+PASS missing-observation warning is exact: no xray-observation.json yet
+PASS status flips to active once observed: active
+PASS status returns to installed-unobserved when the observation is removed: installed-unobserved
+PASS corrupt config exits 0: rc=0
+PASS corrupt config still projects installed state: {"installed": true, "binary": "opt/rill-xray-agent/bin/rill-xray-agent", "configPath": "etc/rill-xray-agent/config.json", "configSha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097
+PASS corrupt config warning is explicit: config.json is not valid JSON
+PASS corrupt-config status is read-only
+PASS non-root rill status exits 0: rc=0 
+PASS non-root status reads the same state: active
+PASS rill verify exits 0: rc=0 
+PASS rill verify forwards 'verify-live': {'ok': True, 'args': 'verify-live'}
+PASS rill diagnose exits 0: rc=0 
+PASS rill diagnose forwards 'runtime-forward diagnose': {'ok': True, 'args': 'runtime-forward diagnose'}
+PASS rill timeline exits 0: rc=0 
+PASS rill timeline forwards 'runtime-forward timeline': {'ok': True, 'args': 'runtime-forward timeline'}
+PASS rill auto status exits 0: rc=0 
+PASS rill auto status forwards 'auto-status': {'ok': True, 'args': 'auto-status'}
+PASS rill mode observe-only exits 0: rc=0 
+PASS rill mode observe-only forwards 'apply-mode observe-only': {'ok': True, 'args': 'apply-mode observe-only'}
+PASS rill route-stage assist exits 0: rc=0 
+PASS rill route-stage assist forwards 'route-stage assist': {'ok': True, 'args': 'route-stage assist'}
+PASS rill auto confirm exits 0: rc=0 
+PASS rill auto confirm forwards 'auto-confirm': {'ok': True, 'args': 'auto-confirm'}
+PASS rill auto revoke exits 0: rc=0 
+PASS rill auto revoke forwards 'auto-revoke': {'ok': True, 'args': 'auto-revoke'}
+PASS rill fuse-ack exits 0: rc=0 
+PASS rill fuse-ack forwards 'fuse-ack': {'ok': True, 'args': 'fuse-ack'}
+PASS native manager saw exactly one call per subcommand: verify-live
+runtime-forward diagnose
+runtime-forward timeline
+auto-status
+apply-mode observe-only
+route-stage assist
+auto-confirm
+auto-revoke
+fuse-ack
+
+PASS invalid rill mode exits 2: rc=2
+PASS missing Rill manager exits 6: rc=6
+PASS rill install without --yes exits 1: rc=1
+PASS rill install without bundle/release exits 2: rc=2
+PASS rill install rejects a bad bundle digest: rc=8 Rill install trust check failed: SHA-256 mismatch for /tmp/VM8-f2/F22/rill-work/bad-bundle.tar.gz: got 914756c899adf27285146ff421c0d2924e5112ed2f6bc0266d1adbd01
+PASS rill uninstall on an absent agent is a no-op: rc=0 {
+  "action": "uninstall",
+  "installed": false,
+  "purged": false,
+  "schemaVersion": 1
+}
+
+PASS rill uninstall on an installed agent requires --yes: rc=1
+PASS rill without a subcommand exits 2: rc=2
+PASS unknown status flag exits 2: unknown flag: --bogus
+PASS Bash rill status exits 0: rc=0 
+PASS Bash status keeps schemaVersion 1
+PASS Bash reports installed=true
+PASS Bash and Go agree on the configured mode: bash=normal go=normal
+PASS Bash keeps route assist and bounded auto disabled: False False
+PASS Bash status has no observation freshness surface
+PASS Bash status leaves a pre-created root unchanged: unchanged
+PASS Bash status on an empty root exits 0: rc=0
+PASS Bash status creates a default config when none exists
+PASS Bash reports installed=true on an empty root (documented divergence): True
+== F22: 72 passed, 0 failed, 0.17s ==

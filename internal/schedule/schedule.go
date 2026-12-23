@@ -30,6 +30,7 @@ import (
 	"os/user"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -88,7 +89,7 @@ var Jobs = []string{"auto-update", "cert-renew", "geodata-refresh", "stats-colle
 // form. cert-renew is no longer degraded: it runs the same ACME executor as the
 // CLI inside the renewal window.
 var DegradedJobs = []string{
-	"auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)",
+	"auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded",
 }
 
 // Config is the persisted schedule definition.
@@ -313,13 +314,17 @@ func Install(ctx context.Context, opts InstallOptions) (InstallReport, error) {
 	if geoURL == "" {
 		geoURL = DefaultGeodataURL
 	}
+	alertWebhook := opts.AlertWebhook
+	if alertWebhook == "" {
+		alertWebhook = AlertWebhookEnvOverride()
+	}
 	cfg := Config{
 		SchemaVersion: SchemaVersion, IntervalSeconds: interval, Jobs: Jobs,
 		GeodataURL: geoURL, GeodataDir: GeodataDirRel,
 		CertDomain: opts.CertDomain, CertWebroot: opts.CertWebroot,
 		CertFile: opts.CertFile, CertKeyFile: opts.CertKeyFile,
 		ACMEDirectory: opts.ACMEDirectory, ACMEEmail: opts.ACMEEmail,
-		AlertWebhook: opts.AlertWebhook,
+		AlertWebhook: alertWebhook,
 	}
 	cfg.applyDefaults()
 	if err := cfg.validatePaths(); err != nil {
@@ -630,11 +635,17 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 			}
 			spec := componentupdate.Spec{Root: root, Component: component, ManifestSource: url}
 			if component == componentupdate.KindNginx {
-				// Layer-2 rollback target: API advertised known-good build. Best
-				// effort: unavailable metadata simply disables layer 2 while
-				// layer 1/3 still run.
-				if versions, verr := nginx.FetchVersions(ctx, nginx.Options{}); verr == nil {
+				// Layer-2 rollback target: the channel's advertised known-good
+				// build. The versions metadata source follows the channel identity
+				// (B-R2); an unset channel source keeps the production default
+				// endpoints. When metadata cannot be read the degradation is made
+				// explicit in the report instead of silently skipping layer 2.
+				versionsOpts := nginxVersionsOptions(ch)
+				versions, verr := fetchNginxVersions(ctx, versionsOpts)
+				if verr == nil {
 					spec.TestedVersion = versions.NginxBuildTestedVersion
+				} else {
+					parts = append(parts, "nginx-layer2=skipped: versions metadata unavailable ("+verr.Error()+")")
 				}
 			}
 			crep, applyErr := componentupdate.ApplyWithLock(ctx, spec, lock)
@@ -904,7 +915,22 @@ func saveCertState(root string, obs certObservation, at string) error {
 var (
 	renewCertificate = acme.Renew
 	reloadServices   = reloadForCert
+	// fetchNginxVersions resolves the layer-2 known-good build metadata. It is
+	// a seam so tests can prove the automatic-update path forwards the channel
+	// versions source without touching the network.
+	fetchNginxVersions = nginx.FetchVersions
 )
+
+// nginxVersionsOptions forwards the channel's versions metadata source to the
+// Nginx build resolver (B-R2). An empty channel source leaves the production
+// default endpoints in place.
+func nginxVersionsOptions(ch componentupdate.Channel) nginx.Options {
+	opts := nginx.Options{}
+	if versionsURL := ch.VersionsURLFor(componentupdate.KindNginx); versionsURL != "" {
+		opts.VersionsURLs = []string{versionsURL}
+	}
+	return opts
+}
 
 // certFailure records a durable alert and returns the failed job result. A
 // persistence failure never downgrades the result, but it is appended to the
@@ -1167,6 +1193,12 @@ func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResu
 		restore()
 		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
 	}
+	if err := geodata.WriteAssetManifest(root, version); err != nil {
+		restore()
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
+	_, _ = geodata.RemoveLegacyCronLines(root)
+	_ = geodata.ResetFailureMarker(root)
 	detail := fmt.Sprintf("%sgeoip.dat=%d bytes geosite.dat=%d bytes version=%s", detailPrefix, len(payloads["geoip.dat"]), len(payloads["geosite.dat"]), version)
 	if validationDetail != "" {
 		detail += "; " + validationDetail
@@ -1315,6 +1347,11 @@ type StatusReport struct {
 	AlertsUnreadable bool   `json:"alertsUnreadable,omitempty"`
 	AlertsError      string `json:"alertsError,omitempty"`
 	LastLogLine      string `json:"lastLogLine,omitempty"`
+	// Certificate renewal scheduler inventory (legacy acme.sh/ssl_update cron,
+	// native job, timers) and the post-issuance assertion outcome.
+	CertRenewalEntries   []string `json:"certRenewalEntries,omitempty"`
+	CertRenewalWarnings  []string `json:"certRenewalWarnings,omitempty"`
+	CertRenewalAssertErr string   `json:"certRenewalAssertError,omitempty"`
 }
 
 // alertErrText renders an alerts read failure for the report. It returns "" so
@@ -1373,6 +1410,13 @@ func Status(ctx context.Context, root string) (StatusReport, error) {
 			report.LastLogLine = lines[len(lines)-1]
 		}
 	}
+	report.CertRenewalEntries = CertRenewalSchedulerEntries(root)
+	if assertion, err := AssertCertRenewalScheduler(root); err != nil {
+		report.CertRenewalAssertErr = err.Error()
+		report.CertRenewalWarnings = append(report.CertRenewalWarnings, assertion.Warnings...)
+	} else {
+		report.CertRenewalWarnings = append(report.CertRenewalWarnings, assertion.Warnings...)
+	}
 	return report, nil
 }
 
@@ -1410,6 +1454,21 @@ func (r StatusReport) SummaryLines() []string {
 	}
 	if r.LastLogLine != "" {
 		out = append(out, "log="+r.LastLogLine)
+	}
+	if len(r.CertRenewalEntries) == 0 {
+		out = append(out, "certRenewalSchedulers=none")
+	} else {
+		for _, entry := range r.CertRenewalEntries {
+			out = append(out, "certRenewalScheduler="+entry)
+		}
+	}
+	if r.CertRenewalAssertErr != "" {
+		out = append(out, "certRenewalAssert=failed "+r.CertRenewalAssertErr)
+	} else {
+		out = append(out, "certRenewalAssert=ok")
+	}
+	for _, w := range r.CertRenewalWarnings {
+		out = append(out, "certRenewalWarning="+w)
 	}
 	return out
 }
@@ -1536,6 +1595,9 @@ func AssertCertRenewalScheduler(root string) (CertRenewalAssertion, error) {
 		return rep, nil
 	}
 	entry := rep.Entries[0]
+	if err := checkLegacyRenewalDays(root); err != nil {
+		return rep, err
+	}
 	if strings.HasPrefix(entry, "ssl_update: ") {
 		cronPath := strings.TrimPrefix(entry, "ssl_update: ")
 		raw, err := os.ReadFile(cronPath)
@@ -1544,4 +1606,36 @@ func AssertCertRenewalScheduler(root string) (CertRenewalAssertion, error) {
 		}
 	}
 	return rep, nil
+}
+
+// checkLegacyRenewalDays validates the optional Le_RenewalDays setting from an
+// acme.sh account.conf. Values above 60 days are rejected because the Bash
+// manager asserts the renewal cycle stays <= 60 days.
+func checkLegacyRenewalDays(root string) error {
+	candidates := []string{
+		filepath.Join(root, "root/.acme.sh/account.conf"),
+		filepath.Join(root, "etc/acme.sh/account.conf"),
+	}
+	for _, p := range candidates {
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(raw), "\n") {
+			line = strings.TrimSpace(line)
+			if !strings.HasPrefix(line, "Le_RenewalDays=") && !strings.HasPrefix(line, "Le_RenewalDays =") {
+				continue
+			}
+			_, val, _ := strings.Cut(line, "=")
+			val = strings.Trim(strings.TrimSpace(val), `"'`)
+			days, err := strconv.Atoi(val)
+			if err != nil {
+				return fmt.Errorf("certificate renewal assertion failed: invalid Le_RenewalDays %q in %s", val, p)
+			}
+			if days <= 0 || days > 60 {
+				return fmt.Errorf("certificate renewal assertion failed: Le_RenewalDays=%d in %s exceeds the 60-day window", days, p)
+			}
+		}
+	}
+	return nil
 }

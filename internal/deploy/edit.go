@@ -205,6 +205,11 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if err != nil {
 		return EditReport{}, err
 	}
+	// D-02: a managed front re-renders the site from the probed profile of the
+	// binary that serves it, not from the zero (legacy) profile.
+	if nginxDir != "" {
+		base.FrontNginx = editFrontNginxCapabilities(ctx, paths.Root)
+	}
 	// shareLinkOnly preferences decorate the share URI only. They are loaded
 	// here so a key/shortId edit keeps the operator's fp/spx in the new link.
 	if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.ShareLinkOnly != nil {
@@ -318,6 +323,12 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	frontDir := nginxDir
 	if res.Mode == xraycfg.ModeRealityBalance {
 		frontDir = ""
+	}
+	// D-03: a re-rendered Reality+Nginx front keeps its top-level stream block.
+	// Refuse a front whose probe positively reports the stream module missing,
+	// before the plan is reported or any file is written.
+	if frontDir != "" && needsStreamFront(res.Mode, "") && base.FrontNginx.Probed && !base.FrontNginx.StreamModule {
+		return report, fmt.Errorf("nginx stream module is not available on this build; %s requires the stream module", res.Mode)
 	}
 	// The plan is built from the same generator output a real apply uses, so a
 	// dry run and the write that follows it carry the same fingerprint.
@@ -1162,7 +1173,7 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	meta.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 	body, _ := json.MarshalIndent(meta, "", "  ")
 	body = append(body, '\n')
-	if err := writeFileAtomic(path, body, 0o644); err != nil {
+	if err := writeFileAtomic(path, body, store.MetadataFileMode); err != nil {
 		rep.Warnings = append(rep.Warnings, "manager metadata not updated: "+err.Error())
 	}
 }
@@ -1216,7 +1227,7 @@ func updateIdentityAfterEdit(paths host.Paths, res xraycfg.EditResult, req xrayc
 			return fmt.Errorf("identity updated but metadata mirror could not be encoded: %w", err)
 		}
 		body = append(body, '\n')
-		if err := writeFileAtomic(p, body, 0o644); err != nil {
+		if err := writeFileAtomic(p, body, store.MetadataFileMode); err != nil {
 			return fmt.Errorf("identity updated but metadata mirror write failed: %w", err)
 		}
 	}

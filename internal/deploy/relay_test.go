@@ -80,3 +80,48 @@ func TestInstallRelayWritesConfAndInclude(t *testing.T) {
 		t.Fatalf("relay fragment missing after reinstall: %v", err)
 	}
 }
+
+func TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue(t *testing.T) {
+	root := sandbox(t)
+	stubManagedNginx(t, nil, nil)
+	if _, err := InstallRelay(context.Background(), RelayInstallSpec{
+		Root: root, BackendHost: "origin.example.com", BackendPort: 443,
+		ListenPort: 8443, ListenAddress: "0.0.0.0", NoService: true,
+	}); err != nil {
+		t.Fatalf("relay install: %v", err)
+	}
+	// Simulate a host that also has a misinstalled Xray binary/config/unit;
+	// the generic uninstall path must clean both relay front and residue.
+	for rel, body := range map[string]string{
+		"usr/local/bin/xray":                         "#!/bin/sh\n",
+		"etc/idleleo/conf/xray/config.json":          "{}\n",
+		"etc/systemd/system/xray.service":            "[Unit]\n",
+		"usr/local/nginx/conf.d/relay-leftover.conf": "server {}\n",
+	} {
+		p := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, err := Uninstall(context.Background(), UninstallSpec{Root: root, Purge: true})
+	if err != nil {
+		t.Fatalf("relay uninstall: %v", err)
+	}
+	for _, rel := range []string{
+		"etc/idleleo/conf/nginx/relay-stream.conf",
+		"usr/local/bin/xray",
+		"etc/idleleo/conf/xray/config.json",
+		"etc/systemd/system/xray.service",
+	} {
+		if _, statErr := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(statErr) {
+			t.Fatalf("relay uninstall left %s (stat err=%v)", rel, statErr)
+		}
+	}
+	mainBody, err := os.ReadFile(filepath.Join(root, "usr/local/nginx/conf/nginx.conf"))
+	if err == nil && strings.Contains(string(mainBody), "relay-stream.conf") {
+		t.Fatalf("relay include survived uninstall:\n%s", mainBody)
+	}
+}

@@ -1,1 +1,0 @@
-Операция с компонентом xray не завершена. Подробности: invalid component manifest: signature verification failed: manifest signature verification failed

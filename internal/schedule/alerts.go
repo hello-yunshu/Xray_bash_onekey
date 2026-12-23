@@ -40,6 +40,9 @@ func alertRel(job string) string {
 // be able to tell "no alert" apart from "alert lost".
 func WriteAlert(ctx context.Context, root string, cfg Config, job, result, detail, at string) (Alert, error) {
 	a := Alert{SchemaVersion: SchemaVersion, Job: job, Result: result, Detail: detail, At: at}
+	if override := AlertWebhookEnvOverride(); override != "" {
+		cfg.AlertWebhook = override
+	}
 	if cfg.AlertWebhook != "" {
 		a.Webhook = postAlertWebhook(ctx, cfg.AlertWebhook, a)
 	}
@@ -51,6 +54,18 @@ func WriteAlert(ctx context.Context, root string, cfg Config, job, result, detai
 		return a, fmt.Errorf("persist alert %s: %w", job, err)
 	}
 	return a, nil
+}
+
+// AlertWebhookEnvOverride returns the environment override for the alert
+// webhook URL. Both the Bash-compatible ALERT_WEBHOOK and the namespaced
+// IDLELEO_ALERT_WEBHOOK are recognized; the namespaced one wins.
+func AlertWebhookEnvOverride() string {
+	for _, key := range []string{"IDLELEO_ALERT_WEBHOOK", "ALERT_WEBHOOK"} {
+		if v := strings.TrimSpace(os.Getenv(key)); v != "" {
+			return v
+		}
+	}
+	return ""
 }
 
 // RecordAlert loads the persisted config and writes a failed-job alert. It is

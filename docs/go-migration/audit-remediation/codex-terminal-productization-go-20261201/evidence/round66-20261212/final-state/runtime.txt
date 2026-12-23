@@ -1,3 +1,0 @@
-active
-LISTEN 0      511          0.0.0.0:18443      0.0.0.0:*          
-relay-backend-ok

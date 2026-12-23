@@ -326,6 +326,12 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 		rep.Warnings = append(rep.Warnings, "sandbox root: systemd service not touched")
 	}
 
+	for _, check := range Fail2banRegexSelfCheck(ctx, paths.Root) {
+		if check.Tested && !check.OK {
+			rep.Warnings = append(rep.Warnings, fmt.Sprintf("fail2ban regex self-check failed for %s: %s", check.Jail, check.Error))
+		}
+	}
+
 	if err := saveFail2banManifest(paths, manifest); err != nil {
 		return Fail2banReport{}, err
 	}
@@ -924,6 +930,61 @@ RestartSec=10
 
 // validateFail2banConfig copies the live tree, applies the candidates and asks
 // fail2ban itself whether the result parses. Nothing is written on failure.
+// Fail2banRegexCheck is one diagnostic run of fail2ban-regex against a jail
+// filter and its live log. Mirrors Bash mf_regex_self_check: an absent binary
+// or an empty/missing log is skipped, never treated as a failure.
+type Fail2banRegexCheck struct {
+	Jail       string
+	Log        string
+	Filter     string
+	LogPresent bool
+	Tested     bool
+	OK         bool
+	Error      string
+}
+
+// Fail2banRegexSelfCheck validates the two Nginx filters with fail2ban-regex
+// when the binary and a non-empty log are present.
+func Fail2banRegexSelfCheck(ctx context.Context, root string) []Fail2banRegexCheck {
+	bin, err := exec.LookPath("fail2ban-regex")
+	if err != nil {
+		return nil
+	}
+	checks := []Fail2banRegexCheck{
+		{Jail: "nginx-no-host"},
+		{Jail: "nginx-tls-error"},
+	}
+	for i := range checks {
+		c := &checks[i]
+		c.Filter = filepath.Join(root, fail2banFilterDirRel, c.Jail+".conf")
+		c.Log = filepath.Join(root, nginx.InstallDirRel, "logs", strings.TrimPrefix(c.Jail, "nginx-")+"_error.log")
+		if c.Jail == "nginx-no-host" {
+			c.Log = filepath.Join(root, nginx.InstallDirRel, "logs", "sni_error.log")
+		}
+		if info, statErr := os.Stat(c.Filter); statErr != nil || !info.Mode().IsRegular() {
+			continue
+		}
+		info, statErr := os.Stat(c.Log)
+		if statErr != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+			continue
+		}
+		c.LogPresent = true
+		c.Tested = true
+		runCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+		out, runErr := exec.CommandContext(runCtx, bin, c.Log, c.Filter).CombinedOutput()
+		cancel()
+		if runErr != nil {
+			c.Error = strings.TrimSpace(string(out))
+			if c.Error == "" {
+				c.Error = runErr.Error()
+			}
+			continue
+		}
+		c.OK = true
+	}
+	return checks
+}
+
 func validateFail2banConfig(ctx context.Context, bin string, paths host.Paths, files map[string]string) error {
 	tmp, err := os.MkdirTemp("", "idleleo-fail2ban-")
 	if err != nil {

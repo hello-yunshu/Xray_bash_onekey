@@ -47,7 +47,7 @@ EOF
 
 tar -C "$stage" -czf "$cache/xray-nginx-custom-x86.tar.gz" nginx
 python3 - "$cache" "$stage/nginx/sbin/nginx" <<'PY'
-import hashlib, json, os, sys
+import base64, hashlib, json, os, subprocess, sys
 base, binp = sys.argv[1], sys.argv[2]
 tarp = os.path.join(base, "xray-nginx-custom-x86.tar.gz")
 data = open(tarp, "rb").read()
@@ -58,6 +58,19 @@ m = {"schema_version": 1, "tag": "v2026.10.15.7679", "generated_at": "2026-12-20
      "assets": [{"arch": "x86", "filename": "xray-nginx-custom-x86.tar.gz", "sha256": sha(data), "size_bytes": len(data),
                  "binary_sha256": sha(binb), "link_mode": "glibc", "versions": vers}]}
 open(os.path.join(base, "versions.json"), "w").write(json.dumps({"nginx_build_online_version": "2026.10.15.7679"}))
-open(os.path.join(base, "release-manifest.json"), "w").write(json.dumps(m))
+key = os.path.join(base, "manifest-test.key")
+pub = os.path.join(base, "manifest-test.pub.pem")
+subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", key], check=True, stderr=subprocess.DEVNULL)
+subprocess.run(["openssl", "pkey", "-in", key, "-pubout", "-out", pub], check=True, stderr=subprocess.DEVNULL)
+canon = json.dumps(m, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+canon_path = os.path.join(base, "manifest.canonical")
+sig_path = os.path.join(base, "manifest.sig")
+open(canon_path, "wb").write(canon)
+subprocess.run(["openssl", "pkeyutl", "-sign", "-inkey", key, "-rawin", "-in", canon_path, "-out", sig_path], check=True, stderr=subprocess.DEVNULL)
+signed = dict(m)
+signed["signature"] = "ed25519:" + base64.b64encode(open(sig_path, "rb").read()).decode()
+open(os.path.join(base, "release-manifest.json"), "w").write(json.dumps(signed))
+for leftover in (key, canon_path, sig_path):
+    os.remove(leftover)
 PY
 echo "nginx cache ready: $cache"

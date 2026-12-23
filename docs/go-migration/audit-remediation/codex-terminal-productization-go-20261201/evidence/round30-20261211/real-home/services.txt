@@ -1,3 +1,0 @@
-xray=active
-nginx=inactive
-LISTEN 0      4096               *:443             *:*          

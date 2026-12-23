@@ -5,11 +5,40 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
+
+// manualNginxTestedVersion resolves the layer-2 rollback target for a manual
+// `update nginx`. The scheduled path already does this; without it a failed
+// manual upgrade would skip layer 2 and stop the service instead of restoring
+// the last known-good build. A short timeout keeps an offline host on layers
+// 1/3 without delaying the update indefinitely. The versions metadata source
+// follows the persisted channel, matching the automatic-update path (B-R2).
+func manualNginxTestedVersion(ctx context.Context, root string, rest []string) (version, source string) {
+	version = strings.TrimSpace(flagValue(rest, "--tested-version"))
+	source = strings.TrimSpace(flagValue(rest, "--tested-manifest-url"))
+	if version != "" || source != "" {
+		return version, source
+	}
+	opts := nginx.Options{}
+	if ch, chErr := componentupdate.LoadChannel(root); chErr == nil {
+		if versionsURL := ch.VersionsURLFor(componentupdate.KindNginx); versionsURL != "" {
+			opts.VersionsURLs = []string{versionsURL}
+		}
+	}
+	fetchCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+	versions, err := nginx.FetchVersions(fetchCtx, opts)
+	if err != nil {
+		return "", ""
+	}
+	return strings.TrimSpace(versions.NginxBuildTestedVersion), ""
+}
 
 // componentUpdateCommand upgrades the managed Xray or Nginx artifact.
 func componentUpdateCommand(ctx context.Context, opts Options, cfg config, component string, rest []string) int {
@@ -18,13 +47,17 @@ func componentUpdateCommand(ctx context.Context, opts Options, cfg config, compo
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.component.update.manifestRequired"))
 		return 2
 	}
-	report, err := componentupdate.Apply(ctx, componentupdate.Spec{
+	spec := componentupdate.Spec{
 		Root:                 cfg.root,
 		Component:            component,
 		ManifestSource:       manifest,
 		AllowContainerWrites: hasFlag(rest, "--container"),
 		NoRestart:            hasFlag(rest, "--no-restart"),
-	})
+	}
+	if component == componentupdate.KindNginx {
+		spec.TestedVersion, spec.TestedManifestSource = manualNginxTestedVersion(ctx, cfg.root, rest)
+	}
+	report, err := componentupdate.Apply(ctx, spec)
 	if err != nil {
 		if cfg.json {
 			_ = writeJSONNoExit(opts.Out, report)

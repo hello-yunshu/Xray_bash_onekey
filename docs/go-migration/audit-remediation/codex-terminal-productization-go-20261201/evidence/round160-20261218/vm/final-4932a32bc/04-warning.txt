@@ -1,1 +1,0 @@
-existing runtime config /etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in /etc/idleleo/backup/edit-20261218T143926; --no-freedom-allow-rule opts out

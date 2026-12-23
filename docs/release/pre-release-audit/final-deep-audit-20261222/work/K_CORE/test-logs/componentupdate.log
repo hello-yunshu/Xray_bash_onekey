@@ -1,0 +1,64 @@
+=== RUN   TestComponentChannelConfigureAndLoad
+--- PASS: TestComponentChannelConfigureAndLoad (0.01s)
+=== RUN   TestComponentChannelRejectsUnsafeURLsAndSchema
+--- PASS: TestComponentChannelRejectsUnsafeURLsAndSchema (0.00s)
+=== RUN   TestChannelVersionsURLFallsBackToShared
+--- PASS: TestChannelVersionsURLFallsBackToShared (0.00s)
+=== RUN   TestChannelLoadAcceptsVersionsURLAndRejectsUnsafe
+--- PASS: TestChannelLoadAcceptsVersionsURLAndRejectsUnsafe (0.00s)
+=== RUN   TestCompareVersionsTable
+--- PASS: TestCompareVersionsTable (0.00s)
+=== RUN   TestLoadManifestRejectsBadRecords
+--- PASS: TestLoadManifestRejectsBadRecords (0.01s)
+=== RUN   TestLoadManifestRequiresValidSignature
+--- PASS: TestLoadManifestRequiresValidSignature (0.00s)
+=== RUN   TestCompareVersionsMatchesBashTable
+--- PASS: TestCompareVersionsMatchesBashTable (0.00s)
+=== RUN   TestFetchAssetVerifiesDigestAndSize
+--- PASS: TestFetchAssetVerifiesDigestAndSize (0.00s)
+=== RUN   TestComponentChannelPerComponentManifestURLs
+--- PASS: TestComponentChannelPerComponentManifestURLs (0.00s)
+=== RUN   TestPreflightQualifiesXrayWithoutTouchingInstalledBinary
+--- PASS: TestPreflightQualifiesXrayWithoutTouchingInstalledBinary (0.01s)
+=== RUN   TestPreflightRejectsCandidateThatCannotParseInstalledConfig
+--- PASS: TestPreflightRejectsCandidateThatCannotParseInstalledConfig (0.01s)
+=== RUN   TestPreflightRefusesDowngrade
+--- PASS: TestPreflightRefusesDowngrade (0.00s)
+=== RUN   TestPreflightRejectsScriptForRealRoot
+--- PASS: TestPreflightRejectsScriptForRealRoot (0.00s)
+=== RUN   TestPreflightWithoutInstalledConfigIsUnverifiedNotCompatible
+--- PASS: TestPreflightWithoutInstalledConfigIsUnverifiedNotCompatible (0.00s)
+=== RUN   TestPreflightNginxTestsCandidateAgainstInstalledConfig
+--- PASS: TestPreflightNginxTestsCandidateAgainstInstalledConfig (0.01s)
+=== RUN   TestRollbackLayer2RestoresTestedVersion
+--- PASS: TestRollbackLayer2RestoresTestedVersion (0.03s)
+=== RUN   TestRollbackLayer3FailsClosedWithDiagnostics
+--- PASS: TestRollbackLayer3FailsClosedWithDiagnostics (0.01s)
+=== RUN   TestLoadTestedNginxManifestRejectsMismatchedVersion
+--- PASS: TestLoadTestedNginxManifestRejectsMismatchedVersion (0.00s)
+=== RUN   TestLoadTestedNginxManifestUsesCustomSourceDirectory
+--- PASS: TestLoadTestedNginxManifestUsesCustomSourceDirectory (0.00s)
+=== RUN   TestRollbackLayer1RestartFailureFallsToLayer2AndKeepsBackup
+--- PASS: TestRollbackLayer1RestartFailureFallsToLayer2AndKeepsBackup (0.02s)
+=== RUN   TestRollbackLayer3RestartFailureReportsUnhealthyAndRetainsBackup
+--- PASS: TestRollbackLayer3RestartFailureReportsUnhealthyAndRetainsBackup (0.02s)
+=== RUN   TestApplyXrayUpdateAndReinstall
+--- PASS: TestApplyXrayUpdateAndReinstall (0.02s)
+=== RUN   TestApplyRefusesWhenSharedUpdateLockIsHeld
+--- PASS: TestApplyRefusesWhenSharedUpdateLockIsHeld (0.00s)
+=== RUN   TestApplyWithLockReusesAndPreservesCallerLock
+--- PASS: TestApplyWithLockReusesAndPreservesCallerLock (0.01s)
+=== RUN   TestApplyWithLockRejectsNilOrWrongRootBeforeWrites
+--- PASS: TestApplyWithLockRejectsNilOrWrongRootBeforeWrites (0.00s)
+=== RUN   TestApplyXrayRefusesDowngrade
+--- PASS: TestApplyXrayRefusesDowngrade (0.00s)
+=== RUN   TestApplyXrayDigestMismatchTouchesNothing
+--- PASS: TestApplyXrayDigestMismatchTouchesNothing (0.00s)
+=== RUN   TestApplyXrayHealthFailureRollsBack
+--- PASS: TestApplyXrayHealthFailureRollsBack (0.01s)
+=== RUN   TestApplyRejectsWrongComponentAndRealRoot
+--- PASS: TestApplyRejectsWrongComponentAndRealRoot (0.00s)
+=== RUN   TestApplyNginxUpdateAndRollback
+--- PASS: TestApplyNginxUpdateAndRollback (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.227s

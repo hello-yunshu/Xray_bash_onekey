@@ -598,9 +598,10 @@ func safeEntryName(name string) bool {
 
 // RestoreOptions controls the safety net around an extraction.
 type RestoreOptions struct {
-	NoPreBackup bool
-	DryRun      bool
-	Validate    func(ctx context.Context, configPath string) error
+	NoPreBackup    bool
+	AllowCrossArch bool
+	DryRun         bool
+	Validate       func(ctx context.Context, configPath string) error
 	// Apply runs after the files are committed but before the transaction is
 	// recorded COMMITTED, so a failed service restart rolls the tree back.
 	Apply func(ctx context.Context) error
@@ -619,6 +620,12 @@ func Restore(ctx context.Context, root, archive string, opts RestoreOptions) (Re
 		return Report{}, err
 	}
 	rep := Report{SchemaVersion: SchemaVersion, Archive: archive, Files: len(manifest.Entries), Sensitive: true, DryRun: opts.DryRun}
+	if manifest.SourceArch != "" && manifest.SourceArch != runtime.GOARCH {
+		if !opts.AllowCrossArch {
+			return rep, fmt.Errorf("backup was created on %s, this host is %s; cross-architecture restore requires explicit --allow-cross-arch and may restore an incompatible xray binary", manifest.SourceArch, runtime.GOARCH)
+		}
+		rep.Warnings = append(rep.Warnings, fmt.Sprintf("cross-architecture restore: archive=%s host=%s", manifest.SourceArch, runtime.GOARCH))
+	}
 	if sum, _, err := digestFile(archive); err == nil {
 		rep.ArchiveSHA256 = sum
 	}

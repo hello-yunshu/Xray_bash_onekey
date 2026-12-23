@@ -1,5 +1,0 @@
-Unable to find image 'debian:12-slim' locally
-docker: Error response from daemon: error from registry: failed to resolve reference "docker.io/library/debian:12-slim": failed to authorize: failed to fetch oauth token: unexpected status from POST request to https://auth.docker.io/token: 429 Too Many Requests
-
-Run 'docker run --help' for more information
-##[error]Process completed with exit code 125.

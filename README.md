@@ -181,7 +181,7 @@ idleleo --update --yes --allow-major  # 跨发布序列，需显式解除限制
 - 唯一入口是显式的 `--internal-bridge-offer`，仅用于维护者验证，不面向普通用户。
 - Go 0.3.0-rc.1 已于 2026-12-21 以生产私钥签名作为 GitHub Pre-release 发布；0.3.0-rc.2 候选已修复本轮审计缺陷，待 CI 生产签名流水线发布（本地不手工签名）；正式稳定发布与默认渠道切换仍需另行人工确认。
   在此之前请继续使用现有的 Bash 管理脚本（当前 `v3.3.7`）。
-- 验收状态与外部延期项见 `docs/release/RC_ACCEPTANCE.md`、`docs/release/GO_RELEASE_CANDIDATE.md`。
+- 验收状态与外部延期项：`docs/release/RC_ACCEPTANCE.md`、`docs/release/GO_RELEASE_CANDIDATE.md` 均为 2026-12-21 历史快照（旧基线 `v3.3.6` / `0.2.0-phase04`，仅作证据保留）；当前审计口径与证据见 `docs/release/pre-release-audit/final-deep-audit-20261222/`（`Bash v3.3.7`、`Go 0.3.0-rc.2` 后修复轮）。
 
 ## 重配置
 

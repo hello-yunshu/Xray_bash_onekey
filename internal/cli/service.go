@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -24,6 +25,20 @@ func serviceCommand(ctx context.Context, opts Options, cfg config, args []string
 	if unit == "" {
 		unit = "xray"
 	}
+	// Accept a bare positional unit as well ("service stop all").
+	for _, a := range rest {
+		if strings.HasPrefix(a, "-") {
+			continue
+		}
+		if a == "all" {
+			unit = "all"
+			break
+		}
+		if !strings.HasPrefix(a, "--") && len(a) > 0 && (a[0] >= 'a' && a[0] <= 'z') {
+			unit = a
+			break
+		}
+	}
 
 	switch sub {
 	case "status":
@@ -39,7 +54,10 @@ func serviceCommand(ctx context.Context, opts Options, cfg config, args []string
 			fmt.Fprintf(opts.Out, "%s active=%s enabled=%s\n", u.Unit, u.Active, u.Enabled)
 		}
 		return 0
-	case "start", "stop", "restart", "reload":
+	case "start", "stop", "restart", "reload", "enable", "disable":
+		if sub == "stop" && unit == "all" {
+			return stopAllServices(ctx, opts, cfg, rest)
+		}
 		if cfg.root != "/" {
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.service.realRootOnly")+"\n")
 			return 2
@@ -82,4 +100,46 @@ func serviceCommand(ctx context.Context, opts Options, cfg config, args []string
 	default:
 		return usage(opts, cfg.lang, "help")
 	}
+}
+
+// stopAllServices converges every managed unit to stopped/inactive. It stops
+// Xray and Nginx first, then disables/stops the schedule timer; failures are
+// collected per unit instead of aborting halfway.
+func stopAllServices(ctx context.Context, opts Options, cfg config, args []string) int {
+	if cfg.root != "/" {
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.service.realRootOnly")+"\n")
+		return 2
+	}
+	if err := host.RequireSystemWrite(cfg.root, hasFlag(args, "--container")); err != nil {
+		fmt.Fprint(opts.Err, err.Error()+"\n")
+		return 2
+	}
+	return stopAllWith(ctx, opts, cfg, service.Units, service.Apply)
+}
+
+// stopAllWith is the pure orchestration half of stopAllServices so the
+// all-units aggregation and per-unit failure accounting can be tested without
+// touching the real host.
+func stopAllWith(ctx context.Context, opts Options, cfg config, units []string, apply func(context.Context, string, service.Action, string) (service.ActionReport, error)) int {
+	results := []service.ActionReport{}
+	failed := 0
+	for _, unit := range units {
+		rep, err := apply(ctx, cfg.root, service.ActionStop, unit)
+		if err != nil {
+			failed++
+			results = append(results, service.ActionReport{Unit: unit, Action: "stop", ExitCode: 1, Output: err.Error()})
+			continue
+		}
+		results = append(results, rep)
+	}
+	if cfg.json {
+		return writeJSON(opts, map[string]any{"schemaVersion": 1, "stopped": results, "failed": failed})
+	}
+	for _, rep := range results {
+		fmt.Fprintf(opts.Out, "%s %s exit=%d output=%s\n", rep.Unit, rep.Action, rep.ExitCode, rep.Output)
+	}
+	if failed > 0 {
+		return 1
+	}
+	return 0
 }

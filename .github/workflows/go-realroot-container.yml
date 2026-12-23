@@ -29,10 +29,20 @@ jobs:
           IDLELEO_REALROOT_EVIDENCE: ${{ runner.temp }}/realroot-evidence
         run: bash tests/go-parity/parity/run_realroot_container.sh
 
+      - name: Require real-root evidence to be present
+        env:
+          IDLELEO_REALROOT_EVIDENCE: ${{ runner.temp }}/realroot-evidence
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$IDLELEO_REALROOT_EVIDENCE" -type f -print -quit)" ]; then
+            echo "real-root acceptance produced no evidence files; refusing to upload an empty artifact" >&2
+            exit 2
+          fi
+
       - name: Upload real-root evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: realroot-evidence
           path: ${{ runner.temp }}/realroot-evidence
-          if-no-files-found: warn
+          if-no-files-found: error

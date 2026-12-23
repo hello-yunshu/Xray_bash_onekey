@@ -1,0 +1,98 @@
+=== RUN   TestCreateRecordsSourceAndRestoreLimits
+--- PASS: TestCreateRecordsSourceAndRestoreLimits (0.02s)
+=== RUN   TestRestoreDryRunReportsChangesWithoutWriting
+--- PASS: TestRestoreDryRunReportsChangesWithoutWriting (0.01s)
+=== RUN   TestVerifyRejectsDuplicateEntries
+--- PASS: TestVerifyRejectsDuplicateEntries (0.00s)
+=== RUN   TestCreateAndVerify
+--- PASS: TestCreateAndVerify (0.01s)
+=== RUN   TestVerifyRejectsTampering
+--- PASS: TestVerifyRejectsTampering (0.01s)
+=== RUN   TestVerifyRejectsTrailingGarbage
+--- PASS: TestVerifyRejectsTrailingGarbage (0.00s)
+=== RUN   TestRestorePreBackupNamesAreUniqueWithinASecond
+--- PASS: TestRestorePreBackupNamesAreUniqueWithinASecond (0.05s)
+=== RUN   TestVerifyRejectsPathEscape
+--- PASS: TestVerifyRejectsPathEscape (0.00s)
+=== RUN   TestRestoreRoundTripKeepsPreRestoreBackup
+--- PASS: TestRestoreRoundTripKeepsPreRestoreBackup (0.03s)
+=== RUN   TestRestoreAbortsWhenStagedConfigIsRejected
+--- PASS: TestRestoreAbortsWhenStagedConfigIsRejected (0.01s)
+=== RUN   TestRestoreFileModeNeverWidensSensitiveFiles
+--- PASS: TestRestoreFileModeNeverWidensSensitiveFiles (0.00s)
+=== RUN   TestRestoreRejectsCrossArchitectureUnlessExplicit
+--- PASS: TestRestoreRejectsCrossArchitectureUnlessExplicit (0.00s)
+=== RUN   TestVerifyRejectsUndeclaredEntry
+--- PASS: TestVerifyRejectsUndeclaredEntry (0.00s)
+=== RUN   TestVerifyRejectsModeMismatch
+--- PASS: TestVerifyRejectsModeMismatch (0.00s)
+=== RUN   TestVerifyRejectsDuplicateManifest
+--- PASS: TestVerifyRejectsDuplicateManifest (0.00s)
+=== RUN   TestVerifyRejectsConcatenatedGzipMember
+--- PASS: TestVerifyRejectsConcatenatedGzipMember (0.01s)
+=== RUN   TestVerifyRejectsOversizedManifest
+--- PASS: TestVerifyRejectsOversizedManifest (0.00s)
+=== RUN   TestVerifyRejectsNonCanonicalPath
+--- PASS: TestVerifyRejectsNonCanonicalPath (0.00s)
+=== RUN   TestCreateRefusesArchiveInsideManagedTree
+--- PASS: TestCreateRefusesArchiveInsideManagedTree (0.00s)
+=== RUN   TestCreateLeavesNoPartialArchiveWhenCancelled
+--- PASS: TestCreateLeavesNoPartialArchiveWhenCancelled (0.00s)
+=== RUN   TestCreateRefusesSymlinkedManagedDir
+--- PASS: TestCreateRefusesSymlinkedManagedDir (0.00s)
+=== RUN   TestCreateSkipsAbsentGeodataTree
+--- PASS: TestCreateSkipsAbsentGeodataTree (0.00s)
+=== RUN   TestCreateStillRefusesSymlinkedGeodataParent
+--- PASS: TestCreateStillRefusesSymlinkedGeodataParent (0.00s)
+=== RUN   TestRestoreRefusesSymlinkComponent
+--- PASS: TestRestoreRefusesSymlinkComponent (0.01s)
+=== RUN   TestRestoreRollsBackWhenServiceApplyFails
+--- PASS: TestRestoreRollsBackWhenServiceApplyFails (0.03s)
+=== RUN   TestRestoreRefusesWhileJournalIsInterrupted
+--- PASS: TestRestoreRefusesWhileJournalIsInterrupted (0.01s)
+=== RUN   TestRecoverPreparedDoesNotTouchFiles
+--- PASS: TestRecoverPreparedDoesNotTouchFiles (0.01s)
+=== RUN   TestRestoreHardKillConvergesWithExplicitRecover
+--- PASS: TestRestoreHardKillConvergesWithExplicitRecover (0.05s)
+=== RUN   TestRestoreKillHelper
+--- PASS: TestRestoreKillHelper (0.00s)
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges/prepared
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges/first-file
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges/half
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges/before-commit
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges/before-service
+=== RUN   TestRestoreHardKillAtEveryDurablePointConverges/after-service
+--- PASS: TestRestoreHardKillAtEveryDurablePointConverges (0.31s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/prepared (0.04s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/first-file (0.05s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/half (0.05s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/before-commit (0.05s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/before-service (0.06s)
+    --- PASS: TestRestoreHardKillAtEveryDurablePointConverges/after-service (0.05s)
+=== RUN   TestRestoreRollsBackOnFilesystemErrors
+=== RUN   TestRestoreRollsBackOnFilesystemErrors/enospc
+=== RUN   TestRestoreRollsBackOnFilesystemErrors/read-only
+=== RUN   TestRestoreRollsBackOnFilesystemErrors/permission
+--- PASS: TestRestoreRollsBackOnFilesystemErrors (0.06s)
+    --- PASS: TestRestoreRollsBackOnFilesystemErrors/enospc (0.02s)
+    --- PASS: TestRestoreRollsBackOnFilesystemErrors/read-only (0.02s)
+    --- PASS: TestRestoreRollsBackOnFilesystemErrors/permission (0.02s)
+=== RUN   TestRestoreLeavesThirdPartyFilesAlone
+--- PASS: TestRestoreLeavesThirdPartyFilesAlone (0.03s)
+=== RUN   TestRestoreRefusesWhileAnotherProcessHoldsLock
+--- PASS: TestRestoreRefusesWhileAnotherProcessHoldsLock (0.00s)
+=== RUN   TestRecoverRefusesCorruptJournalWithoutTouchingFiles
+--- PASS: TestRecoverRefusesCorruptJournalWithoutTouchingFiles (0.00s)
+=== RUN   TestRestoreRejectsTraversalWithoutTouchingCanary
+--- PASS: TestRestoreRejectsTraversalWithoutTouchingCanary (0.00s)
+=== RUN   TestBackupScopeCoversHostAssetsAndRestoreHardens
+--- PASS: TestBackupScopeCoversHostAssetsAndRestoreHardens (0.03s)
+=== RUN   TestVerifyRejectsDisallowedSymlink
+--- PASS: TestVerifyRejectsDisallowedSymlink (0.00s)
+=== RUN   TestRecoverCleansLeftoverRestoreStages
+--- PASS: TestRecoverCleansLeftoverRestoreStages (0.00s)
+=== RUN   TestRecoverDryRunReportsLeftoverStagesWithoutRemoving
+--- PASS: TestRecoverDryRunReportsLeftoverStagesWithoutRemoving (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.713s

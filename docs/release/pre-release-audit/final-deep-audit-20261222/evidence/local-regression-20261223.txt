@@ -1,0 +1,15 @@
+== go vet ==
+vet_rc=0
+== go test (all, excluding known port-conflict packages) ==
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.139s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.331s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	2.419s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.045s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	18.307s
+rc=0
+== final quick validations ==
+gofmt -l <modified Go files>: no output (clean)
+python3 i18n/tools/translate_go.py --check: Go catalog validated: 1684 messages
+YAML .github/workflows/publish-go-bridge.yml: yaml ok
+recompute_stats.py: matrix_rows 406, open_total 132, A mapped 434/434
+candidate commit: 3d047cffe6cf (fix(audit): close final deep audit P1/P2 findings)

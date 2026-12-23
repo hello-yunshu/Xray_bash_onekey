@@ -86,7 +86,7 @@ func rillCommand(ctx context.Context, opts Options, cfg config, args []string) i
 		return rillStatusCommand(opts, cfg, rest)
 	case "rillml":
 		return rillMLCommand(ctx, opts, cfg, rest)
-	case "verify", "diagnose", "timeline", "fuse-ack":
+	case "verify", "verify-static", "diagnose", "timeline", "fuse-ack":
 		if rc, ok := checkFlags(opts, cfg, rest, "rill "+sub); ok && rc != 0 {
 			return rc
 		}
@@ -135,6 +135,10 @@ func rillCommand(ctx context.Context, opts Options, cfg config, args []string) i
 		}
 		cfg.json = cfg.json || hasFlag(flags, "--json")
 		return rillInvokeCommand(ctx, opts, cfg, "auto "+mode, managerArgs, write, flags)
+	case "self-check", "host-health", "post-verify", "reload-manager", "sync-helpers",
+		"candidate-guard", "reconcile", "reconfigure", "download-candidate",
+		"replace-candidate", "refresh-main", "units", "candidate-failure":
+		return rillNativeCommand(ctx, opts, cfg, sub, rest)
 	case "install":
 		if rc, ok := checkFlags(opts, cfg, rest, "rill install"); ok && rc != 0 {
 			return rc
@@ -286,6 +290,24 @@ func rillInvokeCommand(ctx context.Context, opts Options, cfg config, sub string
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.managerUnavailable", p.Manage))
 		return 6
 	}
+	if sub == "verify-static" {
+		if err := rill.StaticVerify(ctx, p.Root, rillRun, rillManagerEnv(p)); err != nil {
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.commandFailed", 1, err.Error()))
+			return 8
+		}
+		if cfg.json {
+			return writeJSON(opts, map[string]any{
+				"schemaVersion": 1,
+				"ok":            true,
+				"subcommand":    "verify-static",
+				"mode":          "static",
+				"root":          p.Root,
+				"exitCode":      0,
+			})
+		}
+		fmt.Fprintf(opts.Out, "rill verify-static: mode=static root=%s status=ok\n", p.Root)
+		return 0
+	}
 	res, err := rillRun(ctx, host.ExecSpec{
 		Path:    p.Manage,
 		Args:    managerArgs,
@@ -386,7 +408,7 @@ func rillInstallCommand(ctx context.Context, opts Options, cfg config, args []st
 		return rillPrintError(opts, "%s\n", err.Error())
 	}
 	_ = os.Chmod(tmpDir, 0o700)
-	defer os.RemoveAll(tmpDir)
+	defer host.SecureRemove(tmpDir)
 
 	var (
 		bundleSHA string
@@ -609,6 +631,14 @@ func errString(err error) string {
 func rillUninstallCommand(ctx context.Context, opts Options, cfg config, args []string) int {
 	cfg.root = rillRoot(cfg, args)
 	p := rill.NewPaths(cfg.root)
+	if hasFlag(args, "--abort") {
+		rill.AbortUninstall(cfg.root, "operator aborted")
+		if cfg.json {
+			return writeJSON(opts, map[string]any{"schemaVersion": 1, "action": "uninstall-abort", "status": "aborted"})
+		}
+		fmt.Fprintln(opts.Out, "rill uninstall: state=aborted data=preserved")
+		return 0
+	}
 	if !p.Installed() {
 		if cfg.json {
 			return writeJSON(opts, map[string]any{"schemaVersion": 1, "action": "uninstall", "installed": false, "purged": hasFlag(args, "--purge")})
@@ -627,8 +657,20 @@ func rillUninstallCommand(ctx context.Context, opts Options, cfg config, args []
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.uninstallScriptUnavailable", err.Error()))
 		return 6
 	}
-	scriptArgs := []string{p.UninstallScript}
 	purge := hasFlag(args, "--purge")
+	// Go-native two-phase intent: freeze Rill in observe-only and persist the
+	// durable prepared intent BEFORE invoking the bundle uninstall script.
+	prep, prepared, prepErr := rill.PrepareUninstall(cfg.root)
+	if prepErr != nil {
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.uninstallFailed", prepErr.Error()))
+		return 8
+	}
+	_ = prep
+	if !prepared {
+		// No config file exists; still continue with best-effort script cleanup
+		// without a prepared intent.
+	}
+	scriptArgs := []string{p.UninstallScript}
 	if purge {
 		scriptArgs = append(scriptArgs, "--purge")
 	}
@@ -639,6 +681,7 @@ func rillUninstallCommand(ctx context.Context, opts Options, cfg config, args []
 		Timeout: 180 * time.Second,
 	})
 	if err != nil {
+		rill.AbortUninstall(cfg.root, err.Error())
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.uninstallFailed", err.Error()))
 		return 8
 	}
@@ -650,13 +693,26 @@ func rillUninstallCommand(ctx context.Context, opts Options, cfg config, args []
 		if detail != "" {
 			fmt.Fprintln(opts.Err, detail)
 		}
+		rill.AbortUninstall(cfg.root, fmt.Sprintf("uninstall script exit %d", res.ExitCode))
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.uninstallFailed", fmt.Sprintf("uninstall script exit %d", res.ExitCode)))
 		return 8
 	}
-	if cfg.json {
-		return writeJSON(opts, map[string]any{"schemaVersion": 1, "action": "uninstall", "installed": true, "purged": purge, "exitCode": 0})
+	// Persist the committed intent and converge any remaining Go-managed
+	// artifacts (units, runtime dirs) after the bundle script succeeds.
+	commit, commitErr := rill.CommitUninstall(cfg.root, false)
+	if commitErr != nil {
+		rill.AbortUninstall(cfg.root, commitErr.Error())
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.uninstallFailed", commitErr.Error()))
+		return 8
 	}
-	fmt.Fprintf(opts.Out, "rill uninstall: state=removed purged=%t\n", purge)
+	if cfg.json {
+		return writeJSON(opts, map[string]any{
+			"schemaVersion": 1, "action": "uninstall", "installed": true,
+			"purged": purge, "exitCode": 0, "phases": commit.Phases,
+			"intentPath": commit.IntentPath, "removed": commit.Removed,
+		})
+	}
+	fmt.Fprintf(opts.Out, "rill uninstall: state=removed purged=%t phases=%s\n", purge, strings.Join(commit.Phases, ","))
 	return 0
 }
 

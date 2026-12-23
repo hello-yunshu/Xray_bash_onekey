@@ -262,7 +262,7 @@ func TestWithClientLogRedactsCredentialCanaries(t *testing.T) {
 			t.Fatalf("client log leaked credential canary %q: %s", secret, text)
 		}
 	}
-	if !strings.Contains(text, "[REDACTED UUID]") || !strings.Contains(text, "[REDACTED]") {
+	if !strings.Contains(text, "id=[REDACTED]") || !strings.Contains(text, "privateKey=[REDACTED]") || !strings.Contains(text, "[REDACTED SHARE LINK]") {
 		t.Fatalf("redaction markers missing: %s", text)
 	}
 }

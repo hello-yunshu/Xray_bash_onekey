@@ -1,1 +1,0 @@
-INVALID www/manifests/0.2.0-phase04.json

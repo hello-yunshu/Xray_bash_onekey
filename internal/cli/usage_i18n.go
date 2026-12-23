@@ -30,12 +30,23 @@ var usageMessageKeys = map[string]string{
 	"inbound index out of range":                                                                                                      "cli.usage.inboundIndexRange",
 	"inbound is not an object":                                                                                                        "cli.usage.inboundNotObject",
 	"runtime config must be an object":                                                                                                "cli.usage.runtimeConfigObject",
+	"usage: idleleo net overlap --left <ip,cidr> --right <ip,cidr>":                                                                   "cli.usage.netOverlapUsage",
+	"--port must be between 1 and 65535":                                                                                              "cli.usage.netPortRange",
+	"usage: idleleo xray reinstall restore --dir <backup>":                                                                            "cli.usage.reinstallRestoreUsage",
+	"usage: idleleo rill candidate-guard --file <script>":                                                                             "cli.usage.rillCandidateGuardUsage",
+	"usage: idleleo rill reconfigure enter|leave [--force]":                                                                           "cli.usage.rillReconfigureUsage",
+	"usage: idleleo rill units [ensure] --payload <dir>":                                                                              "cli.usage.rillUnitsUsage",
+	"usage: idleleo tcp base status|apply":                                                                                            "cli.usage.tcpBaseUsage",
+	"usage: idleleo xray block geo status|manifest|heal|cleanup-cron|reset":                                                           "cli.usage.geoUsage",
+	"--fault is only permitted with a disposable sandbox --root":                                                                      "cli.usage.faultSandboxOnly",
 }
 
 // usageMessagePrefixes covers the texts that carry a value the translation must
 // keep in place rather than swallow.
 var usageMessagePrefixes = []struct{ prefix, key string }{
 	{"cannot combine --from-config with ", "cli.usage.fromConfigConflict"},
+	{"deactivate identity archive already exists; refusing to overwrite ", "cli.usage.deactivateArchiveExists"},
+	{"hand-back completed but identity sidecar could not be archived; remove it manually after verifying the entry is correct: ", "cli.usage.identityArchiveFailed"},
 }
 
 // localizedUsageMessage returns the operator-facing form of one argument

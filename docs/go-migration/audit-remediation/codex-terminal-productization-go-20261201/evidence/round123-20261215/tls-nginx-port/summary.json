@@ -1,9 +1,0 @@
-{
-  "topology": "Nginx 8443 TLS managed self-signed node.local -> Xray 127.0.0.1:10000 VLESS WS none",
-  "mutation": "real menu preview/confirm 8443->18446; Nginx listened 18446 and metadata port updated; core returned COMMITTED but no client verdict",
-  "restore": "real menu partial flow 18446->8443; Xray/Nginx active; Nginx 8443; metadata port 8443; Xray config SHA unchanged 38211bee...a95b",
-  "clientEvidence": "Round116 same topology had real Xray client HTTP 200/64 with pinned managed leaf; this round did not prove 18446 client data plane",
-  "certificate": "self-signed expired node.local; public ACME/trusted validity not proven",
-  "originalR55": "not stopped or modified",
-  "overall": "PARTIAL_TOPOLOGY_EVIDENCE"
-}

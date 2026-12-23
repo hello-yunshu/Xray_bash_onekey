@@ -121,3 +121,32 @@ func TestLoadConfigRefusesSymlinkAndBadJSON(t *testing.T) {
 		t.Fatalf("bad json accepted: %v", err)
 	}
 }
+
+func TestMetadataFileModeIsOwnerOnly(t *testing.T) {
+	if MetadataFileMode != 0o600 {
+		t.Fatalf("MetadataFileMode=%o, want 0600", MetadataFileMode)
+	}
+	root := t.TempDir()
+	paths := host.Paths{Root: root}
+	metaPath, err := paths.Join(paths.ManagerMetadata(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := []byte(`{"schemaVersion":1,"activeEngine":"xray","role":"node","tls":"None","transport":"tcp"}` + "\n")
+	if err := os.MkdirAll(filepath.Dir(metaPath), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(metaPath, body, MetadataFileMode); err != nil {
+		t.Fatal(err)
+	}
+	fi, err := os.Stat(metaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fi.Mode().Perm() != MetadataFileMode {
+		t.Fatalf("metadata mode=%o, want %o", fi.Mode().Perm(), MetadataFileMode)
+	}
+	if _, _, err := LoadMetadata(paths); err != nil {
+		t.Fatalf("LoadMetadata on owner-only metadata failed: %v", err)
+	}
+}

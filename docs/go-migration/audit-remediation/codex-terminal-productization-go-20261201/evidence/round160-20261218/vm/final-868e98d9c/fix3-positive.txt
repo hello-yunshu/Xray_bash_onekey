@@ -1,2 +1,0 @@
-private-target-ok
-curl rc=0

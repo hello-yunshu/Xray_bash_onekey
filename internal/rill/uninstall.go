@@ -318,10 +318,17 @@ func removeRillUnits(root string, rep *UninstallReport) {
 }
 
 // RillML invokes the installed native agent CLI's root-only rillml subcommand.
+// The external agent binary cannot be removed from this boundary today, so the
+// invocation is tightened to a minimal environment, a pinned working
+// directory and a bounded timeout (Rill boundary hardening).
 func RillML(ctx context.Context, root, action string) ([]byte, error) {
 	cli := rooted(root, RelBinary)
-	if _, err := os.Stat(cli); err != nil {
+	info, err := os.Lstat(cli)
+	if err != nil {
 		return nil, fmt.Errorf("Rill agent binary is not installed: %w", err)
+	}
+	if info.Mode()&os.ModeSymlink != 0 || !info.Mode().IsRegular() {
+		return nil, fmt.Errorf("Rill agent binary is not a regular file")
 	}
 	args := []string{"--json", "--rillml-root", rooted(root, "var/lib/rill-xray-agent-rillml"), "rillml"}
 	switch action {
@@ -334,10 +341,30 @@ func RillML(ctx context.Context, root, action string) ([]byte, error) {
 	default:
 		return nil, fmt.Errorf("unsupported RillML action %q", action)
 	}
-	cmd := exec.CommandContext(ctx, cli, args...)
+	runCtx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(runCtx, cli, args...)
+	cmd.Dir = root
+	cmd.Env = rillChildEnv()
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		return out, fmt.Errorf("RillML %s failed: %w", action, err)
 	}
 	return out, nil
+}
+
+// rillChildEnv keeps only the variables a read-only agent CLI needs; the child
+// must not inherit the parent's full process environment (secrets, proxy
+// settings, developer paths).
+func rillChildEnv() []string {
+	keep := map[string]bool{
+		"PATH": true, "HOME": true, "LANG": true, "LC_ALL": true, "TZ": true,
+	}
+	env := make([]string, 0, len(keep))
+	for _, kv := range os.Environ() {
+		if k, _, ok := strings.Cut(kv, "="); ok && keep[k] {
+			env = append(env, kv)
+		}
+	}
+	return env
 }

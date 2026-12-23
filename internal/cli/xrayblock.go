@@ -15,7 +15,8 @@ import (
 // commands that rewrite the config and restart the service.
 func xrayBlock(ctx context.Context, opts Options, cfg config, args []string) int {
 	if len(args) == 0 {
-		return usage(opts, cfg.lang, "help")
+		// Bash -tb opens the traffic-block overview; expose it as the default view.
+		args = []string{"status"}
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	switch args[0] {
@@ -44,6 +45,8 @@ func xrayBlock(ctx context.Context, opts Options, cfg config, args []string) int
 		return blockCountry(opts, cfg, args[1:])
 	case "custom":
 		return blockCustom(opts, cfg, args[1:])
+	case "geo":
+		return xrayBlockGeo(opts, cfg, args[1:])
 	}
 	return usage(opts, cfg.lang, "help")
 }

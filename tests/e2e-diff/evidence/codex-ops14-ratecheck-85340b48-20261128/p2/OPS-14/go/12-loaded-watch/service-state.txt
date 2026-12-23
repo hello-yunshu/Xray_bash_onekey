@@ -1,3 +1,0 @@
-idleleo 0.2.0-phase04 (go)
-active
-inactive

@@ -102,3 +102,21 @@ func TestRunKeepsPartialSamples(t *testing.T) {
 		t.Fatalf("samples = %d, want 1", len(result.Samples))
 	}
 }
+
+func TestRunRejectsRedirectLoop(t *testing.T) {
+	var hops int
+	var server *httptest.Server
+	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hops++
+		http.Redirect(w, r, server.URL+"/__down", http.StatusFound)
+	}))
+	defer server.Close()
+
+	_, err := Run(context.Background(), Options{Server: server.URL, Bytes: 1024, Samples: 1})
+	if err == nil {
+		t.Fatal("Run followed an open-ended redirect loop")
+	}
+	if !strings.Contains(err.Error(), "too many redirects") {
+		t.Fatalf("error = %q, want redirect-limit error", err)
+	}
+}

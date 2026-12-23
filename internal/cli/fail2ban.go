@@ -54,6 +54,9 @@ func fail2banCommand(ctx context.Context, opts Options, cfg config, args []strin
 			DisableTLSError:      hasFlag(rest, "--no-nginx-tls-error"),
 		})
 		if err != nil {
+			if err.Error() == deploy.Fail2banInstallHint && cfg.logState != nil {
+				cfg.logState.suppressed = true
+			}
 			return fail(opts, cfg, err)
 		}
 		if cfg.json {

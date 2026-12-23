@@ -1,9 +1,0 @@
-update-status: rc=0 bytes=1982 screens=home.screen,result.screen
-update-check: rc=0 bytes=2200 screens=home.screen,result.screen
-Traceback (most recent call last):
-  File "<stdin>", line 6, in <module>
-  File "<sanitized-host-path>/r109-update/capture_update_menu.py", line 96, in run_session
-    confirm_end = read_until(CONFIRM, category_end, timeout=60)
-  File "<sanitized-host-path>/r109-update/capture_update_menu.py", line 59, in read_until
-    raise TimeoutError(f"waiting for {token!r} in {mode}; got {len(transcript)} bytes")
-TimeoutError: waiting for b'Confirm action' in apply-cancel; got 1173 bytes

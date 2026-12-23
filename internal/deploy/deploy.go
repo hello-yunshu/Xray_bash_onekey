@@ -80,6 +80,10 @@ type InstallSpec struct {
 	NginxBin             string
 	// LocalIP is the host address that the managed front answers with 403.
 	LocalIP string
+	// ShareHost is the public address written to share metadata/link fallback.
+	// It is resolved separately from LocalIP so a NAT/cloud host can keep the
+	// local-IP Nginx guard while clients receive the public egress address.
+	ShareHost string
 	// RewriteConfig is the explicit opt-in for replacing an existing runtime
 	// config. Without it (or KeepConfig) Install refuses to overwrite a live
 	// config, so a migration cannot silently change ports, paths, UUIDs or keys.
@@ -161,7 +165,8 @@ var (
 	// localAddress is the same non-loopback IPv4 probe used by the managed
 	// Nginx 403 guard. Reality/no-TLS share metadata also needs it even when
 	// no managed front is installed.
-	localAddress = nginx.LocalAddress
+	localAddress  = nginx.LocalAddress
+	publicAddress = nginx.PublicAddress
 )
 
 func Install(ctx context.Context, spec InstallSpec) (Report, error) {
@@ -269,6 +274,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// Generate even when the runtime config is preserved: Nginx-front modes need
 	// fresh fragments for verification, and a preserved config must not block
 	// the reinstall (Bash rewrites its fragments on every run as well).
+	// D-02/D-03: probe the front Nginx build once before rendering. An
+	// explicit --nginx-bin or an already installed managed binary is probed;
+	// a fresh managed install is probed again right after it lands, because
+	// the binary that will serve the front did not exist yet. A probe failure
+	// leaves the all-false conservative legacy profile.
+	frontCaps := FrontNginxCapabilities(ctx, paths.Root, spec.NginxBin)
+	// Refuse only when the probe positively reports the stream module missing;
+	// an inconclusive probe falls through to the post-install `nginx -t` check.
+	if needsStreamFront(spec.Mode, spec.BalanceRole) && frontCaps.Probed && !frontCaps.StreamModule {
+		return Report{}, fmt.Errorf("nginx stream module is not available on this build; %s requires the stream module", spec.Mode)
+	}
 	{
 		g, genErr := xraycfg.Generate(xraycfg.Spec{
 			Mode: spec.Mode, Transport: spec.Transport, Port: spec.Port,
@@ -284,6 +300,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			// An adopted runtime already owns its ports; probing them would
 			// report the live service as a conflict.
 			SkipPortProbe: spec.KeepConfig,
+			FrontNginx:    frontCaps,
 		})
 		if genErr != nil {
 			return Report{}, genErr
@@ -370,6 +387,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		managedNginx = !spec.ExternalNginxManaged
 	}
 	localIP := strings.TrimSpace(spec.LocalIP)
+	localIPExplicit := localIP != ""
 	needsShareLocalIP := strings.EqualFold(spec.Mode, xraycfg.ModeNone) ||
 		strings.EqualFold(spec.Mode, xraycfg.ModeReality) ||
 		strings.EqualFold(spec.Mode, xraycfg.ModeRealityNginx) ||
@@ -379,12 +397,24 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			if managedNginx {
 				rep.Warnings = append(rep.Warnings, "managed nginx: local IP detection failed, local-IP 403 guard skipped: "+ipErr.Error())
 			} else if needsShareLocalIP {
-				rep.Warnings = append(rep.Warnings, "share host: local IP detection failed; pass --host to render public links: "+ipErr.Error())
+				rep.Warnings = append(rep.Warnings, "share host: local IP detection failed; pass --local-ip or --domain to render public links: "+ipErr.Error())
 			}
 		} else {
 			localIP = detected
 			spec.LocalIP = detected
 		}
+	}
+	// Share links need the public egress address, not the interface address.
+	// On NAT/cloud hosts LocalAddress may return RFC1918 or 169.254.x.x; Bash
+	// used an HTTPS public-IP probe for this. Only probe when the operator did
+	// not pin --local-ip/--domain and the detected address is not public.
+	if needsShareLocalIP && !localIPExplicit && strings.TrimSpace(spec.Domain) == "" &&
+		localIP != "" && !nginx.IsPublicIPv4(localIP) {
+		if publicIP, pubErr := publicAddress(ctx); pubErr == nil {
+			spec.ShareHost = publicIP
+		}
+		// A failed optional probe keeps the local address, matching the
+		// Bash baseline: install still succeeds without a public-egress warning.
 	}
 	// Install the managed front before the Xray transaction. This ordering keeps
 	// the Xray runtime files untouched until Nginx is in place, but the managed
@@ -443,6 +473,24 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		rep.NginxDir = installed.ConfDir
 		rep.NginxVerified = installed.Verified
 		rep.Warnings = append(rep.Warnings, installed.Warnings...)
+		// D-02/D-03: the pre-install probe could not see a genuinely fresh
+		// managed binary. Probe the binary that was just installed: a build
+		// without the stream module is refused before any site or runtime file
+		// is written, and a different TLS-front profile retargets only the
+		// listen directives of the site generated a moment ago.
+		probeBin := installed.BinaryPath
+		if probeBin == "" {
+			probeBin = managedNginxBinary(paths.Root)
+		}
+		if probeBin != "" {
+			installedCaps := detectFrontNginx(ctx, probeBin)
+			if installedCaps.Probed && needsStreamFront(spec.Mode, spec.BalanceRole) && !installedCaps.StreamModule {
+				return rep, fmt.Errorf("installed managed Nginx lacks the stream module required by %s; managed Nginx is installed at %s and can be removed with 'idleleo xray uninstall'", spec.Mode, rep.NginxDir)
+			}
+			if installedCaps != frontCaps && generated != nil && generated.NginxConf != "" {
+				generated.NginxConf = xraycfg.RetargetTLSFrontListen(generated.NginxConf, generated.PublicPort, installedCaps)
+			}
+		}
 	}
 
 	installedBin, err := paths.Join(binaryRel, true)
@@ -650,6 +698,12 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		// service group the unit's User=xray cannot traverse to it and the next
 		// restart fails. Align the directory with the same account.
 		ensureServiceReadableDir(filepath.Dir(configPath), gid)
+		// Creating the first journal/snapshot directory uses MkdirAll(..., 0700),
+		// which also creates /etc/idleleo and /etc/idleleo/conf with 0700 on a
+		// fresh host. Add traversal only (no listing), matching the Bash
+		// xray_config_directory_permissions loop.
+		ensureDirectoryTraverse(filepath.Dir(filepath.Dir(configPath)))
+		ensureDirectoryTraverse(filepath.Dir(filepath.Dir(filepath.Dir(configPath))))
 		// Xray (User=xray) writes access.log/error.log itself, so the directory
 		// and any leftover log files must belong to the service account.
 		if err := os.Chown(logDir, uid, gid); err == nil {
@@ -745,7 +799,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
 		return fail(err)
 	}
-	if err := writeFileAtomic(metaPath, metaBytes, 0o644); err != nil {
+	if err := writeFileAtomic(metaPath, metaBytes, store.MetadataFileMode); err != nil {
 		return fail(err)
 	}
 
@@ -1460,6 +1514,14 @@ func groupID(name string) int {
 // ensureServiceReadableDir gives the service account's group traverse+read on
 // a directory that holds files the unit must open, without widening it to
 // other users. Ownership stays root-owned; only the group changes.
+func ensureDirectoryTraverse(dir string) {
+	fi, err := os.Stat(dir)
+	if err != nil || !fi.IsDir() {
+		return
+	}
+	_ = os.Chmod(dir, fi.Mode().Perm()|0o111)
+}
+
 func ensureServiceReadableDir(dir string, gid int) {
 	if gid < 0 {
 		return
@@ -1583,26 +1645,43 @@ func copyExecutable(src, dst string) error {
 }
 
 func writeFileAtomic(path string, data []byte, mode os.FileMode) error {
-	tmp := path + ".tmp"
-	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, mode)
+	dir := filepath.Dir(path)
+	f, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
 	if err != nil {
 		return err
 	}
+	tmp := f.Name()
+	cleanup := func() {
+		_ = f.Close()
+		_ = os.Remove(tmp)
+	}
+	if err := f.Chmod(mode); err != nil {
+		cleanup()
+		return err
+	}
 	if _, err := f.Write(data); err != nil {
-		f.Close()
-		os.Remove(tmp)
+		cleanup()
 		return err
 	}
 	if err := f.Sync(); err != nil {
-		f.Close()
-		os.Remove(tmp)
+		cleanup()
 		return err
 	}
 	if err := f.Close(); err != nil {
-		os.Remove(tmp)
+		_ = os.Remove(tmp)
 		return err
 	}
-	return os.Rename(tmp, path)
+	if err := os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	// Best-effort directory durability; some filesystems do not support fsync
+	// on a directory even though the rename itself succeeded.
+	if d, err := os.Open(dir); err == nil {
+		_ = d.Sync()
+		_ = d.Close()
+	}
+	return nil
 }
 
 func classifyConfig(raw []byte) (mode, transport string, err error) {
@@ -1947,11 +2026,17 @@ func publicShareHost(spec InstallSpec, serverNames []string, target string) stri
 		if l := strings.TrimSpace(spec.Listen); l != "" && l != "0.0.0.0" && l != "::" && l != "[::]" {
 			return l
 		}
+		if sh := strings.TrimSpace(spec.ShareHost); sh != "" {
+			return sh
+		}
 		if li := strings.TrimSpace(spec.LocalIP); li != "" {
 			return li
 		}
 	}
 	if mode == xraycfg.ModeReality || mode == xraycfg.ModeRealityNginx || mode == xraycfg.ModeRealityBalance {
+		if sh := strings.TrimSpace(spec.ShareHost); sh != "" {
+			return sh
+		}
 		return strings.TrimSpace(spec.LocalIP)
 	}
 	for _, sn := range serverNames {

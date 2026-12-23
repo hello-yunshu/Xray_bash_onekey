@@ -1,0 +1,143 @@
+{
+  "auditor": "Agent E — Migration & Data Integrity",
+  "auditDate": "2026-12-23",
+  "scope": "Bash→Go bridge prepare/audit/activate/deactivate/status/recover; Go own backup/restore/verify; metadata import/export; identity/metadata mirror; transaction journal and crash recovery",
+  "build": {
+    "binaries": ["/tmp/idleleo-audit-e/idleleo", "/tmp/idleleo-audit-e/idleleo-recover"],
+    "goFlags": "GOMAXPROCS=1 GOFLAGS=-mod=vendor GOPROXY=off -buildvcs=false",
+    "unitTests": "internal/legacybridge ok 5.953s; internal/backup ok 0.343s (e13-unit-tests.txt)"
+  },
+  "severityLegend": {
+    "P0": "Data loss / silent success / migrated service broken without warning",
+    "P1": "Migration-critical field lost or role misclassified, affecting later operation or sharing",
+    "P2": "Transaction state or residual files impair recoverability or audit evidence",
+    "P3": "Hygiene, consistency, or explicitly unverified item"
+  },
+  "findings": [
+    {
+      "id": "E-01",
+      "severity": "P1",
+      "title": "install_config.json 的 host、reality_balance_role、redirectPort 未导入 metadata，分享主机名与负载均衡角色丢失",
+      "file": "internal/legacybridge/bridge.go",
+      "line": "554-604",
+      "related": [
+        "internal/store/metadata.go:40",
+        "internal/store/metadata.go:67-80",
+        "internal/cli/shareinfo.go:286-302"
+      ],
+      "evidence": [
+        "e03-prepare.json: metadataPath=/tmp/idleleo-audit-e/work/rootA/etc/idleleo/v1/metadata.json",
+        "rootA2 etc/idleleo/v1/metadata.json install 段仅含 engineVersion/port/target/idc/spiderX/serverNames；无 host、balanceRole、redirectPort",
+        "install.sh:9975/10011 写入 \"host\"（domain 或 local_ip），install.sh:10031 写入 \"reality_balance_role\"（primary/secondary）",
+        "shareinfo.go:286-302 fallbackShareHost 优先使用 meta.Install.Host；Reality 下 inbound listen 为 0.0.0.0 会被跳过，回退可能拿不到主机"
+      ],
+      "impact": "迁移后 Reality 分享链接的拨号主机可能缺失；balance primary/secondary 角色未镜像，Nginx 前端归属与后续 balance 操作可能误判。运行期服务本身不受影响（runtime config 原样保留）。",
+      "recommendation": "legacyInstallSnapshot 补齐 Host、BalanceRole、RedirectPort（及 ws/grpc/xhttp 路径与端口，如适用）；补充 round-trip 夹具：Reality balance primary、Reality balance secondary、TLS 各一，校验 metadata↔identity↔runtime 三者一致；share 链接在迁移后抽查主机名正确。",
+      "status": "open"
+    },
+    {
+      "id": "E-02",
+      "severity": "P2",
+      "title": "Prepare 在 PREPARED/VALIDATED 状态可重入，覆盖快照/计划/元数据并把 VALIDATED 重置为 PREPARED",
+      "file": "internal/legacybridge/bridge.go",
+      "line": "196-207",
+      "evidence": [
+        "e03b-prepare-repeat.json: 第二次 prepare 退出 0，state=PREPARED",
+        "e05-activate.err: \"activation requires state VALIDATED, got PREPARED\"（validate 之后重跑 prepare 导致状态被降级）",
+        "rootA var/lib/idleleo/bridge/journal.json steps 出现重复 PREPARING/PREPARED，VALIDATED 被覆盖"
+      ],
+      "impact": "已完成校验的事务被静默降级；重入覆盖 snapshot/plan 以及 metadata.prev，回滚证据链被改写；激活前必须重新 validate，流程上容易漏。",
+      "recommendation": "将 Prepared/Validated 纳入未完成事务拒绝集合；若确需支持 restage，应保留首次快照与 validate 结论的不可变副本，并在报告中明示 restage 语义。",
+      "status": "open"
+    },
+    {
+      "id": "E-03",
+      "severity": "P2",
+      "title": "Activating 故障回滚成功后，暂存的 Go 二进制、metadata、identity、计划与快照未清理",
+      "file": "internal/legacybridge/bridge.go",
+      "line": "1337-1464",
+      "related": ["internal/legacybridge/bridge.go:346-380 (discardStagedState)"],
+      "evidence": [
+        "e07-post-recover-B.snapshot 与 e07-pre-prepare-B.snapshot 差异：opt/idleleo/bin/idleleo、idleleo.candidate、opt/idleleo/recovery/idleleo-recover、legacy-install.sh、etc/idleleo/v1/identity.json、etc/idleleo/v1/metadata.json 仍残留在回滚后的 Bash 环境",
+        "e07d-recover-B.json: actions=['restored 1 file mode(s)','restored entry','restored project cron lines'], requiresManual=false"
+      ],
+      "impact": "回滚交回 Bash 后残留 Go 侧状态；下次 prepare 会把残留 metadata 当作既有事实备份；排障与审计时难以区分“迁移过”和“原始 Bash”。",
+      "recommendation": "回滚成功后归档或删除暂存 Go 状态（候选/恢复二进制、v1 元数据与身份侧car、计划、快照），仅保留 journal 与必要回滚证据；status 中标识残留项。",
+      "status": "open"
+    },
+    {
+      "id": "E-04",
+      "severity": "P2",
+      "title": "备份清单记录 SourceArch/SourceOS，但恢复时不做架构/系统校验，跨架构恢复静默通过",
+      "file": "internal/backup/backup.go",
+      "line": "111-127, 318-325",
+      "evidence": [
+        "backup.go:114 SourceArch、147 SourceArch 写入 manifest；restore 路径无 runtime.GOARCH/GOOS 比对（grep 仅命中 create 侧）",
+        "e08-restore-D.json / e08-restore-E-prune.json 恢复流程未校验来源架构"
+      ],
+      "impact": "备份包含 usr/local/bin/xray、opt/idleleo/bin/idleleo 等 ELF；跨架构/跨系统恢复时二进制不匹配且无任何警告，可能导致恢复后服务起不来。",
+      "recommendation": "restore/verify 校验 SourceArch/SourceOS 与当前主机；不一致时显式拒绝，或降级为仅恢复数据文件并给出明确警告。",
+      "status": "open"
+    },
+    {
+      "id": "E-05",
+      "severity": "P3",
+      "title": "Deactivate 仅归档 metadata，identity.json 残留在 v1/ 目录",
+      "file": "internal/legacybridge/metadata.go",
+      "line": "156-223",
+      "evidence": [
+        "e10-deactivate-H.json actions: 'archived manager metadata to .../snapshot/metadata.deactivated.json'",
+        "rootH etc/idleleo/v1/ 目录仍保留 identity.json（含 Reality shortIds/spiderx_path）"
+      ],
+      "impact": "交回 Bash 后残留 Reality 身份侧car；下次 Go 导入合并时可能与 install_config 产生新旧差异。",
+      "recommendation": "随 metadata 一并归档 identity sidecar；若保留是有意为之，在归档记录与 status 中注明原因。",
+      "status": "open"
+    },
+    {
+      "id": "E-06",
+      "severity": "P3",
+      "title": "被中断的恢复在 var/tmp/restore-<id>/ 留下暂存目录，recover 不清理",
+      "file": "internal/backup/backup.go",
+      "line": "restoreApply stage 目录",
+      "related": ["internal/backup/transaction.go:113-131"],
+      "evidence": [
+        "e09-post-recover-F.snapshot: var/tmp/restore-2474520868/ 下残留 4 个暂存文件",
+        "rootF var/lib/idleleo/transactions/restore.json state=ROLLED_BACK, reason='recovered from an interrupted restore'"
+      ],
+      "impact": "多次中断恢复会累积临时 payload；磁盘占用与排障噪音。",
+      "recommendation": "recover 收敛回滚后删除残留 stage 目录；journal 记录清理结果。",
+      "status": "open"
+    },
+    {
+      "id": "E-07",
+      "severity": "P3",
+      "title": "restoreCron 将非项目行整体前置，恢复后 crontab 与原件行序不同（内容集合一致）",
+      "file": "internal/legacybridge/bridge.go",
+      "line": "1629-1666",
+      "evidence": [
+        "e07-pre-prepare-B.snapshot 与 e07-post-recover-B.snapshot 中 var/spool/cron/crontabs/root 哈希不同",
+        "回滚后 housekeeping 非项目行被移到 4 条项目行之前；项目行与非项目行内容集合与原件一致"
+      ],
+      "impact": "crontab 语义等价，但不是字节级还原；依赖行序的外部 diff/审计工具会看到噪音。",
+      "recommendation": "保留原始行相对顺序重建 crontab；或在文档/报告中明确说明重排行为。",
+      "status": "open"
+    },
+    {
+      "id": "E-08",
+      "severity": "P3",
+      "title": "未验证项（非代码缺陷）：ACME/证书交接、真实校验器、非 raw 传输、服务属主与 geo 备份范围未在夹具中端到端跑通",
+      "file": "internal/legacybridge/certplan.go",
+      "line": "1-260",
+      "evidence": [
+        "e01-audit.json certRenewalInventory.inventoryComplete=false, blockers=['current entry is not the Bash-managed legacy script']",
+        "e05c-activate-A2.json certRenewalWriterHandedOff=false",
+        "e08-backup-verify.json includeGeo=false；夹具旧目录 etc/idleleo/geo 不在默认备份范围（备份 geo 目录为 etc/idleleo/share/xray）",
+        "validate 使用 /tmp/idleleo-audit-e/work/bin/xray、nginx stub（退出 0）；真实 schema/配置校验未覆盖",
+        "fixture 仅覆盖 raw/Reality、raw/TLS、relay/stream；ws/grpc/xhttp 迁移未验证；systemd 启用与服务账号 chown 在沙箱内为 sandbox-not-queried"
+      ],
+      "impact": "上述路径在本次审计中仅有源码级推断或 stub 验证，不能视为已交付结论。",
+      "recommendation": "补充：真实 acme.sh 账户布局夹具验证账户交接与续期回滚；接入真实 xray/nginx 校验器；ws/grpc/xhttp 传输迁移夹具；非 root 服务账号属主恢复验证；geo 目录备份范围与旧目录迁移说明。",
+      "status": "unverified"
+    }
+  ]
+}

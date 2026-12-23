@@ -1,1 +1,0 @@
-Bash renewed certificate served through Xray TLS and Nginx WebSocket.

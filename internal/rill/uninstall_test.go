@@ -27,6 +27,26 @@ func TestLoadIntentParsesNativeRill110NDJSON(t *testing.T) {
 	}
 }
 
+func TestChildEnvWhitelistsOnlyNeededVariables(t *testing.T) {
+	t.Setenv("RILL_TEST_SECRET", "do-not-leak")
+	t.Setenv("PATH", "/usr/bin:/bin")
+	t.Setenv("HOME", "/root")
+	env := rillChildEnv()
+	seen := map[string]bool{}
+	for _, kv := range env {
+		k, _, _ := strings.Cut(kv, "=")
+		seen[k] = true
+	}
+	if seen["RILL_TEST_SECRET"] {
+		t.Error("child env inherited a secret variable")
+	}
+	for _, want := range []string{"PATH", "HOME"} {
+		if !seen[want] {
+			t.Errorf("child env missing %s", want)
+		}
+	}
+}
+
 func TestPrepareAndCommitWriteNativeCompatibleIntentLedger(t *testing.T) {
 	root := t.TempDir()
 	cfgPath := rooted(root, UninstallConfigRel)
@@ -91,5 +111,53 @@ func TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData(t *testing.T) {
 		if _, err := os.Lstat(rooted(root, rel)); !os.IsNotExist(err) {
 			t.Fatalf("purge left %s behind: %v", rel, err)
 		}
+	}
+}
+
+func TestRillMLLifecycleForwardsRootedBinaryAndArguments(t *testing.T) {
+	root := t.TempDir()
+	cli := rooted(root, RelBinary)
+	if err := os.MkdirAll(filepath.Dir(cli), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cli, []byte("#!/bin/sh\nprintf '%s\\n' \"$@\"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	expected := map[string]string{
+		"status":    "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nstatus\n",
+		"install":   "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\ninstall\n--probe\nlightweight\n",
+		"upgrade":   "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nupgrade\n--probe\nlightweight\n",
+		"reinstall": "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nreinstall\n--probe\nlightweight\n",
+		"rollback":  "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nrollback\n",
+	}
+	for action, want := range expected {
+		out, err := RillML(t.Context(), root, action)
+		if err != nil {
+			t.Fatalf("RillML(%s): %v (%s)", action, err, out)
+		}
+		if string(out) != want {
+			t.Fatalf("RillML(%s) args:\n%s\nwant:\n%s", action, out, want)
+		}
+	}
+	if _, err := RillML(t.Context(), root, "bogus"); err == nil {
+		t.Fatal("unsupported action must fail")
+	}
+}
+
+func TestRillMLRejectsSymlinkedManagerBinary(t *testing.T) {
+	root := t.TempDir()
+	target := filepath.Join(t.TempDir(), "real-rill")
+	if err := os.WriteFile(target, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cli := rooted(root, RelBinary)
+	if err := os.MkdirAll(filepath.Dir(cli), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(target, cli); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := RillML(t.Context(), root, "status"); err == nil || !strings.Contains(err.Error(), "regular file") {
+		t.Fatalf("symlink must be rejected, err=%v", err)
 	}
 }

@@ -1,0 +1,50 @@
+{
+  "matrix_rows": 406,
+  "go_only_rows": 15,
+  "by_result": {
+    "FULL_BETTER": 16,
+    "FULL_EQUIVALENT": 322,
+    "INTENTIONAL_DIFFERENCE": 68
+  },
+  "by_severity": {
+    "N/A": 220,
+    "P2": 52,
+    "P3": 134
+  },
+  "open_results": {
+    "MISSING": 0,
+    "PARTIAL": 0,
+    "UNVERIFIED": 0
+  },
+  "open_by_severity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "open_total": 0,
+  "missing": 0,
+  "partial": 0,
+  "unverified": 0,
+  "a_coverage": {
+    "total": 434,
+    "mapped_primary": 434,
+    "unmapped": [],
+    "duplicate_ownership": [],
+    "coverage_ratio": 1.0
+  },
+  "b_disposition": {
+    "mapped": 129,
+    "not_explicitly_cited": 49,
+    "unreachable": 1,
+    "residual-shell-dep": 4
+  },
+  "allowed_results": [
+    "FULL_BETTER",
+    "FULL_EQUIVALENT",
+    "INTENTIONAL_DIFFERENCE",
+    "MISSING",
+    "PARTIAL",
+    "UNVERIFIED"
+  ]
+}

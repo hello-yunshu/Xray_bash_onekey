@@ -333,8 +333,8 @@ def main(f):
     go_down = extract_bash_function(entrypoint, "_go_down") or ""
     f.check("systemctl" not in go_container + go_up + go_down,
             "the Go container branch never calls systemctl")
-    f.check(fake_systemctl.is_file() and "chmod +x /usr/local/bin/systemctl" in dockerfile_text,
-            "fake-systemctl remains available for the Bash menu")
+    f.check(fake_systemctl.is_file() and "COPY docker/fake-systemctl /usr/local/bin/systemctl" in dockerfile_text and "chmod +x /usr/local/bin/systemctl" in dockerfile_text,
+            "fake-systemctl low-privilege shim remains in image; Go supervisor path never calls it")
     f.check("container status" in doc, "DOCKER.md documents container status")
     syntax = f.run(["bash", "-n", entrypoint_path])
     f.check(syntax.rc == 0, "entrypoint keeps valid Bash syntax", syntax.text[:300])

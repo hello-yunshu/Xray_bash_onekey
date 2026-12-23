@@ -1,1 +1,0 @@
-certificate fixture served by Nginx

@@ -1000,12 +1000,27 @@ func runReload(ctx context.Context, command string) error {
 	}
 	for _, argv := range segments {
 		cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+		// Isolate the reload process from the caller's proxy variables,
+		// BASH_ENV, shell options and other operator environment.
+		cmd.Env = minimalSubprocessEnv()
 		out, err := cmd.CombinedOutput()
 		if err != nil {
 			return fmt.Errorf("reload command failed (%s): %v: %s", argv[0], err, out)
 		}
 	}
 	return nil
+}
+
+// minimalSubprocessEnv keeps only the fixed PATH, HOME and locale that a
+// controlled reload/hook command needs. Nothing from the caller's environment
+// is inherited.
+func minimalSubprocessEnv() []string {
+	return []string{
+		"HOME=/",
+		"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+		"LANG=C.UTF-8",
+		"LC_ALL=C.UTF-8",
+	}
 }
 
 func parseReloadCommand(command string) ([][]string, error) {

@@ -74,6 +74,16 @@ func InstallRelay(ctx context.Context, spec RelayInstallSpec) (RelayReport, erro
 		spec.ListenAddress = "0.0.0.0"
 	}
 
+	// D-03: the relay fragment is a top-level stream{} block. A build without
+	// the stream module rejects it at nginx -t. Probe an explicit or already
+	// installed managed front here; a fresh managed install is probed again
+	// right after it lands. An inconclusive probe falls through to the
+	// post-install `nginx -t` verification.
+	frontCaps := FrontNginxCapabilities(ctx, paths.Root, "")
+	if frontCaps.Probed && !frontCaps.StreamModule {
+		return rep, fmt.Errorf("nginx stream module is not available on this build; a relay requires the stream module")
+	}
+
 	configPath, err := paths.Join(configRel, false)
 	if err == nil {
 		if _, statErr := os.Lstat(configPath); statErr == nil {
@@ -112,6 +122,18 @@ func InstallRelay(ctx context.Context, spec RelayInstallSpec) (RelayReport, erro
 	rep.NginxDir = installed.ConfDir
 	rep.NginxManaged = true
 	rep.Warnings = append(rep.Warnings, installed.Warnings...)
+
+	// D-03: probe the managed binary that was actually installed. A fresh
+	// install was not on disk during the pre-install probe above.
+	probeBin := installed.BinaryPath
+	if probeBin == "" {
+		probeBin = managedNginxBinary(paths.Root)
+	}
+	if probeBin != "" {
+		if installedCaps := detectFrontNginx(ctx, probeBin); installedCaps.Probed && !installedCaps.StreamModule {
+			return rep, fmt.Errorf("installed managed Nginx lacks the stream module required by a relay; managed Nginx is installed at %s and can be removed with 'idleleo xray uninstall'", rep.NginxDir)
+		}
+	}
 
 	relayDir, err := joinDir(paths, nginxDirRel)
 	if err != nil {

@@ -42,7 +42,7 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 	}
 	switch sub {
 	case "generate":
-		return xrayGenerate(opts, cfg, rest)
+		return xrayGenerate(ctx, opts, cfg, rest)
 	case "share":
 		return xrayShare(opts, cfg, rest)
 	case "relay":
@@ -57,6 +57,8 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 		return xrayUninstall(ctx, opts, cfg, rest)
 	case "recover":
 		return xrayRecover(ctx, opts, cfg, rest)
+	case "reinstall":
+		return xrayReinstall(ctx, opts, cfg, rest)
 	case "cert":
 		return xrayCert(ctx, opts, cfg, rest)
 	case "config":
@@ -75,12 +77,14 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 		return xrayTraffic(ctx, opts, cfg, rest)
 	case "nginx-files":
 		return xrayNginxFiles(ctx, opts, cfg, rest)
+	case "target-probe":
+		return xrayTargetProbe(ctx, opts, cfg, rest)
 	default:
 		return usage(opts, cfg.lang, "help")
 	}
 }
 
-func xrayGenerate(opts Options, cfg config, args []string) int {
+func xrayGenerate(ctx context.Context, opts Options, cfg config, args []string) int {
 	if from := flagValue(args, "--from-config"); from != "" {
 		return xrayAdopt(opts, cfg, args, from)
 	}
@@ -88,6 +92,14 @@ func xrayGenerate(opts Options, cfg config, args []string) int {
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 	}
+	// D-02/D-03: render the site for the front Nginx build the operator targets
+	// (--nginx-bin) or the managed binary already installed under the root. No
+	// front present keeps the conservative legacy profile.
+	caps := deploy.FrontNginxCapabilities(ctx, cfg.root, flagValue(args, "--nginx-bin"))
+	if deploy.NeedsStreamFront(spec.Mode, spec.BalanceRole) && caps.Probed && !caps.StreamModule {
+		return fail(opts, cfg, &change.UsageError{Msg: fmt.Sprintf("nginx stream module is not available on this build; %s requires the stream module", spec.Mode)})
+	}
+	spec.FrontNginx = caps
 	g, err := xraycfg.Generate(spec)
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
@@ -421,10 +433,15 @@ func terminalQR(link, lang string) (string, error) {
 	if _, err := exec.LookPath("qrencode"); err != nil {
 		return "", errors.New("qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)")
 	}
-	cmd := exec.Command("qrencode", "-o", "-", "-t", "utf8")
+	// Bound the QR helper with a context timeout and capped buffers so a hung
+	// or noisy subprocess cannot hold the CLI open or flood diagnostic output.
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "qrencode", "-o", "-", "-t", "utf8")
 	cmd.Stdin = strings.NewReader(link)
-	var out, stderr bytes.Buffer
+	var out, stderr boundedBuffer
 	cmd.Stdout, cmd.Stderr = &out, &stderr
+	cmd.WaitDelay = time.Second
 	if err := cmd.Run(); err != nil {
 		if msg := strings.TrimSpace(stderr.String()); msg != "" {
 			return "", fmt.Errorf("qrencode failed: %v: %s", err, msg)
@@ -433,6 +450,28 @@ func terminalQR(link, lang string) (string, error) {
 	}
 	return out.String(), nil
 }
+
+// boundedBuffer caps captured subprocess output so a noisy helper cannot grow
+// an unbounded buffer inside the CLI.
+type boundedBuffer struct {
+	buf bytes.Buffer
+}
+
+const boundedBufferCap = 64 << 10
+
+func (b *boundedBuffer) Write(p []byte) (int, error) {
+	room := boundedBufferCap - b.buf.Len()
+	if room <= 0 {
+		return len(p), nil
+	}
+	if len(p) > room {
+		p = p[:room]
+	}
+	_, _ = b.buf.Write(p)
+	return len(p), nil
+}
+
+func (b *boundedBuffer) String() string { return b.buf.String() }
 
 func xrayRelay(opts Options, cfg config, args []string) int {
 	target := flagValue(args, "--target")
@@ -690,6 +729,54 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			fmt.Fprintln(opts.Out)
 			break
 		}
+		return 0
+	case "email":
+		validator := flagValue(rest, "--validator")
+		ident := flagValue(rest, "--email")
+		newEmail := flagValue(rest, "--new-email")
+		if validator == "" || ident == "" || newEmail == "" {
+			return usage(opts, cfg.lang, "help")
+		}
+		restrict := hasFlag(rest, "--inbound")
+		targetPath, pathErr := store.ResolveRuntimePath(a.Paths, flagValue(rest, "--path"))
+		if pathErr != nil {
+			return fail(opts, cfg, pathErr)
+		}
+		raw, readErr := os.ReadFile(targetPath)
+		if readErr != nil {
+			return fail(opts, cfg, readErr)
+		}
+		_, preview, err := xraycfg.SetUserEmail(raw, ident, newEmail, inbound, restrict)
+		if err != nil {
+			return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
+		}
+		if preview.NoChanges {
+			if cfg.json {
+				return writeJSON(opts, map[string]any{"change": preview, "noChanges": true})
+			}
+			fmt.Fprintf(opts.Out, "no changes for %s\n", ident)
+			return 0
+		}
+		if hasFlag(rest, "--dry-run") {
+			if cfg.json {
+				return writeJSON(opts, map[string]any{"dryRun": true, "change": preview})
+			}
+			fmt.Fprintf(opts.Out, "dry-run: %s -> %s\n", ident, newEmail)
+			return 0
+		}
+		service := flagValue(rest, "--service")
+		entry, result, err := a.ChangeUserEmail(ctx, flagValue(rest, "--path"), ident, newEmail, inbound, restrict,
+			validator, service, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+		if err != nil {
+			if cfg.json {
+				_ = writeJSONNoExit(opts.Out, entry)
+			}
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, map[string]any{"entry": entry, "change": result})
+		}
+		fmt.Fprintf(opts.Out, "state: %s (%s)\nemail: %s -> %s\n", entry.State, entry.ID, ident, newEmail)
 		return 0
 	case "add", "remove":
 		sandbox := flagValue(rest, "--sandbox")
@@ -1224,6 +1311,9 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 		if err != nil {
 			return xraycfg.Spec{}, fmt.Errorf("--port must be an integer")
 		}
+		if v < 1 || v > 65535 {
+			return xraycfg.Spec{}, fmt.Errorf("--port must be between 1 and 65535")
+		}
 		spec.Port = v
 		// Bash has a single operator port; the front is what clients dial. For
 		// TLS the generator otherwise kept its 443 default and silently rewrote
@@ -1237,6 +1327,9 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 		v, err := strconv.Atoi(raw)
 		if err != nil {
 			return xraycfg.Spec{}, fmt.Errorf("--public-port must be an integer")
+		}
+		if v < 1 || v > 65535 {
+			return xraycfg.Spec{}, fmt.Errorf("--public-port must be between 1 and 65535")
 		}
 		spec.PublicPort = v
 	}
@@ -1259,6 +1352,9 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 			v, err := strconv.Atoi(raw)
 			if err != nil {
 				return xraycfg.Spec{}, fmt.Errorf("%s must be an integer", port.flag)
+			}
+			if v < 1 || v > 65535 {
+				return xraycfg.Spec{}, fmt.Errorf("%s must be between 1 and 65535", port.flag)
 			}
 			*port.dst = v
 		}

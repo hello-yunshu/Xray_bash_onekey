@@ -396,7 +396,11 @@ func TestContextualHelpIsLocalizedAndDoesNotExecuteTheCommand(t *testing.T) {
 		for _, command := range commands {
 			args := append([]string{"--lang", language}, command.args...)
 			code, out, errOut := run(t, args...)
-			if code != 0 || out != i18n.T(language, command.key) || errOut != "" {
+			want := i18n.T(language, command.key)
+			if children := helpChildren(command.args[0]); len(children) > 0 {
+				want += i18n.T(language, "cli.help.command", command.args[0]+" <subcommand> [options]", strings.Join(children, " "))
+			}
+			if code != 0 || out != want || errOut != "" {
 				t.Errorf("%s %v: code=%d output=%q stderr=%q", language, command.args, code, out, errOut)
 			}
 		}

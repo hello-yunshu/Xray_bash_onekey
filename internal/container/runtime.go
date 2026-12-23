@@ -284,6 +284,10 @@ func upDirect(ctx context.Context, report UpReport, list []service) (UpReport, e
 			"LC_ALL=C.UTF-8",
 			"XRAY_LOCATION_ASSET=" + rootJoin(report.Root, "etc/idleleo/share/xray"),
 		}, "IDLELEO_CONTAINER=1")
+		cmd.Stdin = nil
+		// Bound the wait for inherited stdio after the service stops or this
+		// manager exits; a child holding the log pipe cannot hang reaping.
+		cmd.WaitDelay = time.Second
 		cmd.Stdout = logFile
 		cmd.Stderr = logFile
 		if err := cmd.Start(); err != nil {

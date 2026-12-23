@@ -239,6 +239,12 @@ func ShareConfig(raw []byte, opts ShareOptions) (ShareInfo, error) {
 	if mode == ModeTLS && (host == "" || host == listen) {
 		return ShareInfo{}, fmt.Errorf("--host is required to render a public TLS share link (runtime listen is %q)", listen)
 	}
+	// D-05: a plaintext (none) inbound with no explicit public host falls back
+	// to the listen address, which is normally loopback. Surface that as a
+	// share-link warning instead of silently producing a non-reachable link.
+	if mode == ModeNone && (host == "" || isLoopback(host)) {
+		warnings = append(warnings, "share link targets a loopback address; set --host to the publicly reachable address")
+	}
 	publicKey := ""
 	if privateKey != "" {
 		publicKey, err = DerivePublicKey(privateKey)

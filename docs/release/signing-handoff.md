@@ -1,5 +1,10 @@
 # 发布签名交接（Ed25519，单密钥，本机执行）——2026-12-21 已执行生产签名
 
+> **⚠️ 历史快照（2026-12-21，产品提交 `1c05b26a8`，版本 `0.2.0-phase04` / Bash `v3.3.6`）**：
+> 本文件仅作为审计证据保留，不代表当前发布状态。当前基线以
+> `docs/release/pre-release-audit/final-deep-audit-20261222/` 与本分支 HEAD
+> （Bash `v3.3.7`、Go `0.3.0-rc.2` 后修复轮）为准。
+
 > **状态：已执行**。2026-12-21 由持钥人在本机用生产单密钥（公钥指纹
 > `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`，与 `internal/release/signature.go`
 > 及 `install.sh` 元数据锚点同一把）签署 `dist/rc-1c05b26a8/manifest.json`，生产锚点 preflight `rc=0`，

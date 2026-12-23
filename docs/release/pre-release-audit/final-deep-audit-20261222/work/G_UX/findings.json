@@ -1,0 +1,131 @@
+{
+  "agent": "G",
+  "role": "终端 UX 与国际化审计",
+  "audit_date": "2026-12-23",
+  "scope": "Go 候选（cmd/idleleo、internal/cli、internal/i18n）的终端渲染、交互流程与六语言 catalog；只读审计，未修改任何产品代码，未打 tag/发布/推送。",
+  "baseline": {
+    "bash_release": "v3.3.7",
+    "bash_commit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc",
+    "go_main": "50a277cbb4a10ba5f1359d65e9439b02073cfa6a",
+    "go_rc": "go-v0.3.0-rc.2 cf6d5b6e62cf9cc3fb3e10350a252c00fd257b35"
+  },
+  "findings": [
+    {
+      "id": "G-01",
+      "severity": "P2",
+      "title": "法语（fr）在统计/Rill/RillML/安装流程存在成块未翻译英文正文",
+      "category": "国际化/文案",
+      "status": "new",
+      "files": [
+        "internal/i18n/catalog.json#menu.stats.confirmEnable",
+        "internal/i18n/catalog.json#menu.stats.confirmDisable",
+        "internal/i18n/catalog.json#menu.stats.confirmReset",
+        "internal/i18n/catalog.json#menu.stats.actionDone",
+        "internal/i18n/catalog.json#menu.rill.action.upgrade",
+        "internal/i18n/catalog.json#menu.rill.action.failed",
+        "internal/i18n/catalog.json#menu.rill.action.done",
+        "internal/i18n/catalog.json#menu.rill.confirm.install",
+        "internal/i18n/catalog.json#menu.rill.confirm.uninstall",
+        "internal/i18n/catalog.json#menu.rillml.unavailable",
+        "internal/i18n/catalog.json#menu.rillml.confirm.install",
+        "internal/i18n/catalog.json#menu.rillml.confirm.upgrade",
+        "internal/i18n/catalog.json#menu.rillml.confirm.reinstall",
+        "internal/i18n/catalog.json#menu.rillml.confirm.rollback",
+        "internal/i18n/catalog.json#menu.install.type.realitySub",
+        "internal/i18n/catalog.json#menu.install.only.warning",
+        "internal/i18n/catalog.json#menu.install.listenPrompt",
+        "internal/i18n/catalog.json#menu.install.invalidListen",
+        "internal/i18n/catalog.json#menu.install.certPathPrompt",
+        "internal/i18n/catalog.json#menu.install.keyPathPrompt",
+        "internal/i18n/catalog.json#menu.install.invalidCertPath",
+        "internal/i18n/catalog.json#menu.doctor.page"
+      ],
+      "trigger": "切换 --lang fr（或菜单 L 切到 fr）后，进入统计 API 启用/停用/重置、Rill 安装/卸载/升级/状态、RillML 安装/升级/重装/回滚、安装方式选择、ONLY 风险提示、监听地址/证书路径/密钥路径输入与校验提示页。",
+      "impact": "法语用户在关键操作确认、动作结果反馈、安装输入提示上直接看到英文正文；与 zh/en/ru/ko/fa 的本地化体验断裂。其中确认页文案未译会让法语操作员在危险操作前读到非母语说明，属可用性而非安全问题。",
+      "fix": "补译上述 fr 条目；保留 Rill/RillML/Reality/VLESS/gRPC/xHTTP/ONLY/Cloudflare/AI、命令名（xray balance、xray install 等）、路径与参数名 token 不译；补完后跑 `python3 i18n/tools/translate_go.py --check` 与 `go test -buildvcs=false ./internal/i18n ./internal/cli`，并把这组 key 纳入 glossary 回归。",
+      "evidence": "evidence/i18n_matrix_report.json：fr residue_prose=25（其中 4 条为格式/产品名不变量，见 REPORT §3.2）。catalog 对照：menu.stats.confirmEnable、menu.install.listenPrompt、menu.rillml.confirm.rollback 三处 fr 与 en 逐字相同而 zh 已译；menu.doctor.page 为 'Page %d / %d'（fr 沿用英文 Page）。ru/ko/fa/zh 的 residue_prose 经核验全部为格式不变量（'%s = %s'、'%s: %s'、'idleleo %s (Go)'），不构成缺陷。"
+    },
+    {
+      "id": "G-02",
+      "severity": "P3",
+      "title": "`idleleo language --help` 无专用帮助，回落顶层帮助；show/set 用法不可发现",
+      "category": "终端帮助/可发现性",
+      "status": "new",
+      "files": [
+        "internal/cli/cli.go:152-197",
+        "internal/cli/flags.go:104-260"
+      ],
+      "trigger": "执行 `idleleo language --help`（任意 --lang）。",
+      "impact": "language 命令既不在 commandFlags 白名单、也没有专用帮助键，printCommandHelp 未匹配到子命令清单时返回 false，调用方打印顶层帮助。语言切换的 show/set 子命令、参数与 --container 开关在帮助中不可见，只能靠菜单 L 或读源码发现。",
+      "fix": "在 commandFlags 增加 \"language\" 条目（values: 子命令/ locale；或新增 cli.help.language 键），帮助列出 `language show`、`language set <locale>`、`set <locale> --container` 与只读/写入门禁说明；参照已有 cli.help.rill / cli.help.stats 模板。",
+      "evidence": "evidence/pty/help-language-en.log、help-language.log：输出为顶层帮助而非 language 专用说明；cli.go:174-193 子命令清单为空时返回 false。"
+    },
+    {
+      "id": "G-03",
+      "severity": "P3",
+      "title": "ASCII 降级只覆盖菜单流程，帮助/CLI 正文未做字符降级",
+      "category": "终端能力降级",
+      "status": "new",
+      "files": [
+        "internal/cli/menu.go:3996-4008",
+        "internal/cli/cli.go:217-221"
+      ],
+      "trigger": "设置 IDLELEO_ASCII=1、默认语言 zh，运行顶层帮助或子命令帮助（pty/help-ascii 场景）。",
+      "impact": "menuSessionConfig 在 ASCII 模式把嵌套任务页与反馈强制为 en（menu.go:3997-4003），但顶层/子命令帮助按 cfg.lang 渲染，默认 zh 下仍输出 CJK 与全角标点；在纯 ASCII 终端可能显示为乱码或替换字符。属设计限制，不会崩溃。",
+      "fix": "二选一：(a) ASCII 模式下帮助与提示也回退 en，与菜单流程保持一致；(b) 若维持现状，在终端能力文档中明确标注 IDLELEO_ASCII 仅对菜单生效、帮助仍按首选语言输出。事实部分见 evidence/pty/help-ascii.log；建议部分为主观 UX 取舍，不强制。",
+      "evidence": "evidence/pty/help-ascii.log：40 列、IDLELEO_ASCII=1，帮助正文仍含「用法/可用参数/节点与分享」等 CJK；对照 menu.go:3997-4003 的 ASCII 会话语言覆盖逻辑。"
+    },
+    {
+      "id": "G-04",
+      "severity": "P3",
+      "title": "非 root 在真实根运行只读 `status`：权限不可读与“未安装”被合并为同一提示",
+      "category": "错误体验/状态区分",
+      "status": "new",
+      "files": [
+        "internal/cli/menu_status.go:29-37",
+        "internal/store/metadata.go:110-131"
+      ],
+      "trigger": "以非 root 身份在真实根（Root==\"/\"）运行 `status`（只读命令）。",
+      "impact": "元数据因权限不足不可读时，与“确实未安装”走同一 KindNotFound 分支，提示「未安装：缺少管理器 metadata；只读命令不会创建文件」(exit 3)。操作员可能把“无权读取”误判为“环境未安装”；与 `show` 显式权限不足提示（exit 6）口径不一致。置信度偏低：fixture 沙箱有 marker 门禁，未能在真实 root 复核。",
+      "fix": "在状态加载处区分 os permission denied 与 NotFound：Root==\"/\" 且 euid!=0 时，对权限类错误返回独立提示（无法读取安装信息，需要 root/相应权限），不再并入 not-installed；补一条非 root 真实根的单测/用例。",
+      "evidence": "evidence/pty/err-status-nonroot.log（exit 3，未安装提示）；对照 evidence/pty/err-show-nonroot.log（exit 6，权限不足提示）。"
+    },
+    {
+      "id": "G-05",
+      "severity": "P3",
+      "title": "未安装菜单上未知按键回退到“不适用”而非“无效选择”，输入错误语义被误读",
+      "category": "菜单反馈文案",
+      "status": "new",
+      "files": [
+        "internal/cli/menu.go:363-370"
+      ],
+      "trigger": "首启/未安装页（menu-empty-*）输入无效按键（如 zzz）。",
+      "impact": "未知选择落入 menu.notApplicable（「不适用」）提示，而不是 menu.invalid（「无效选择」）；“输入不合法”被表达成“该功能不可用”，与被禁用的适用项状态混淆。",
+      "fix": "未安装/通用未知输入使用 menu.invalid；menu.notApplicable 仅保留给 menuActionState 判定为 NotApplicable/NotInstalled 的禁用项（menu.go:365-368）。",
+      "evidence": "evidence/pty/menu-invalid-input.log：输入 zzz 后打印「不适用」并回到首启页；对照 menu.go:363-370 的分支选择。"
+    },
+    {
+      "id": "G-06",
+      "severity": "P3",
+      "title": "观察项（非缺陷）：英文 stderr 契约保留；六语言结构性检查结论",
+      "category": "审计结论记录",
+      "status": "accepted",
+      "files": [
+        "internal/cli/flags.go:270",
+        "internal/i18n/i18n.go:65",
+        "internal/i18n/format.go:18"
+      ],
+      "trigger": "审计边界核对。",
+      "impact": "`unknown flag: %s`（flags.go:270）为被 parity 套件 F08/F18/F19 钉住的英文 stderr 契约，已登记 i18n/go/user_messages.json，属有意保留，不计入本地化缺陷。六语言结构性核查：0 缺失、0 空译、0 占位符位置/类型分歧、0 受保护技术 token 丢失、0 RTL 控制符、0 key 泄露/格式化错误。fa 为 RTL：LTR 终端下快捷键标签排序已做适配（menu.go:735-740），catalog 内无 RTL 控制符。",
+      "fix": "无需修改；发布评审时确认该英文 stderr 契约与 Bash 基准保持一致即可。",
+      "evidence": "evidence/i18n_matrix_report.json（stats 块）；evidence/validation.txt（translate_go --check 1684 messages、go test ./internal/i18n ./internal/cli 通过）。"
+    }
+  ],
+  "limitations": [
+    "未在真实 VPS/容器/上游设备上动态验证；菜单确认页（uninstall/backup/create/update apply）在 fixture 沙箱内被 marker 门禁拦截，未逐帧 PTY 到达；共享 menuConfirm 的默认否语义（仅 1 确认；空/0/q/b/back 取消；无效重提示）在源码 menu.go:3966-3985 核对。",
+    "未联网，未对照 CVE/NVD/OSV；本审计不覆盖供应链漏洞匹配。",
+    "长域名/路径/错误/链接/提示符的极端长度截断未在 fixture 中灌入；宽度矩阵覆盖 40×24 至 160×50 下的换行与溢出提示，超长 token 行为属待补验证项。",
+    "i18n/tools/check_go_user_messages.py 在本环境因 git 遍历未跟踪目录挂起（timeout RC=124），未跑通；产品消息纪律由 catalog_test、ValidateCatalog 与 internal/cli 单测兜底，离线 catalog 矩阵见 evidence/i18n_matrix_report.json。",
+    "N11/R11 维持“不做”为用户裁决的 INTENTIONAL_DIFFERENCE，本审计未将其重开为缺陷。"
+  ]
+}

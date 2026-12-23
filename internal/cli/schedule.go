@@ -156,6 +156,34 @@ func scheduleCommand(ctx context.Context, opts Options, cfg config, args []strin
 			return 1
 		}
 		return 0
+	case "cert-assert":
+		// Post-issuance renewal scheduler assertion (legacy acme.sh/ssl_update
+		// cron enumeration, window check, duplicate warning).
+		assertion, err := schedule.AssertCertRenewalScheduler(cfg.root)
+		if cfg.json {
+			payload := map[string]any{"schemaVersion": 1, "ok": err == nil, "entries": assertion.Entries, "warnings": assertion.Warnings}
+			if err != nil {
+				payload["error"] = err.Error()
+			}
+			if rc := writeJSON(opts, payload); rc != 0 {
+				return rc
+			}
+		} else {
+			for _, entry := range assertion.Entries {
+				fmt.Fprintf(opts.Out, "certRenewalScheduler=%s\n", entry)
+			}
+			for _, w := range assertion.Warnings {
+				fmt.Fprintf(opts.Out, "certRenewalWarning=%s\n", w)
+			}
+			if err == nil {
+				fmt.Fprintln(opts.Out, "certRenewalAssert=ok")
+			}
+		}
+		if err != nil {
+			fmt.Fprint(opts.Err, err.Error()+"\n")
+			return 1
+		}
+		return 0
 	default:
 		return usage(opts, cfg.lang, "help")
 	}
