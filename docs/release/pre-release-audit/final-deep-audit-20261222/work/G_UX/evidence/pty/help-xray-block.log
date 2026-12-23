@@ -1,0 +1,4 @@
+用法：idleleo xray block [options]
+可用参数：--container --dry-run --geodata-url VALUE --help --json --kind VALUE
+--no-probe --no-restart --path VALUE --value VALUE --yes
+此帮助不会做任何更改。

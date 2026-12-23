@@ -1,0 +1,5 @@
+用法：idleleo xray <subcommand> [options]
+可用参数：api balance block cert config generate guard install logs nginx-files recover relay share tls traffic uninstall user
+此帮助不会做任何更改。
+
+[stderr]

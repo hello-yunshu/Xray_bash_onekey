@@ -1,0 +1,13 @@
+Usage : idleleo rill <commande> [options]
+status | verify | diagnose | timeline | auto status
+mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+auto confirm|revoke | fuse-ack
+install (--bundle FICHIER [--bundle-sha256 HEX] [--helper FICHIER
+--helper-sha256 HEX] [--pin FICHIER] | --release-version X.Y.Z
+[--release-base-url URL]) --yes
+uninstall [--purge] --yes
+Les commandes en lecture seule n’exigent pas root. Les mutations exigent root et
+--yes lorsque indiqué ; une racine de conteneur exige aussi --container.
+install vérifie l’archive avec un pin canonique ou les SHA256SUMS immuables
+d’une release, puis exécute le helper natif épinglé avant l’installateur
+officiel.

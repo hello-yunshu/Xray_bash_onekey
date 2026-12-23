@@ -1,0 +1,29 @@
+## Rill bundle on-disk sha256 vs RILL_CANONICAL_PIN.json
+c1122311d38806862fc99d25ee084a96abe810ba8c1c2a191309a4ac327582a9  assets/rill-xray-agent-xray-bundle.tar.gz
+pin.bundleSha256= c1122311d38806862fc99d25ee084a96abe810ba8c1c2a191309a4ac327582a9
+pin.canonicalCommit= e848ed00bb669e27749e5d49c8c057dde7203c98
+pin.canonicalDigest= cef02ddd8a17402291f08f162b6738bbef7d0b2ad9034c6fd47f2122dce8d669
+nativeHelpers= ['aarch64-linux-musl', 'arm-linux-musleabihf', 'x86_64-linux-musl']
+
+## CI GeoData pin (publish-go-bridge.yml)
+          sudo mkdir -p /opt/idleleo-geodata
+          # Pin the GeoData release and its checksums: /releases/latest moves,
+          # so a mutable URL paired with a fixed checksum breaks new releases.
+          geo_tag="202612212203"
+          geo_base="https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${geo_tag}"
+          curl -fsSL --retry 3 -o /tmp/geoip.dat "${geo_base}/geoip.dat"
+          curl -fsSL --retry 3 -o /tmp/geosite.dat "${geo_base}/geosite.dat"
+          echo "ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef  /tmp/geoip.dat" | sha256sum -c -
+          echo "a5cb3b92ad037a8dd2c7e92e6e73ee108113df53a31ef40dd1fbe4dacb84c376  /tmp/geosite.dat" | sha256sum -c -
+          sudo install -m 0644 /tmp/geoip.dat /opt/idleleo-geodata/geoip.dat
+          sudo install -m 0644 /tmp/geosite.dat /opt/idleleo-geodata/geosite.dat
+          rm -f /tmp/geoip.dat /tmp/geosite.dat
+
+## qualification/preview workflows permissions (read-only, never publish)
+.github/workflows/go-release-qualification.yml:7:# pull_request covers review runs; neither can publish (contents: read).
+.github/workflows/go-release-qualification.yml:19:permissions:
+.github/workflows/go-release-qualification.yml:20:  contents: read
+.github/workflows/go-preview-qualification.yml:14:permissions:
+.github/workflows/go-preview-qualification.yml:15:  contents: read
+.github/workflows/go-native-artifacts.yml:12:permissions:
+.github/workflows/go-native-artifacts.yml:13:  contents: read

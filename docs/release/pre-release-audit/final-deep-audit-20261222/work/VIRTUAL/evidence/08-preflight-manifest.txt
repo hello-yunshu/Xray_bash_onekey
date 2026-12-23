@@ -1,0 +1,8 @@
+== rc-1c05b26a8
+preflight: manifest carries a valid ed25519 signature
+preflight-rc=0
+== rc-e4067146c
+preflight: manifest has no signature
+preflight-rc=1
+== signing-handoff-2f25ba3
+no manifest.json (unsigned handoff)

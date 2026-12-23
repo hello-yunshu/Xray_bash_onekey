@@ -1,0 +1,6 @@
+# 脏工作树清单（H-01/H-02）
+# 本地沙箱 overlay 文件系统极慢，git status 在 120s 内未能完成，未取得完整 dirty 列表。
+# 历史审计记录的脏路径见上一级 H_TESTS/evidence/dirty-tree-files.txt。
+# 必须在冻结提交上由受保护 CI 重跑 check_clean_snapshot.py 复核干净工作树；本文件不代表
+# 当前工作树是干净的。
+# HEAD: 3d047cffe6cf6a6199d7a32e210ed322dfdaf9a3

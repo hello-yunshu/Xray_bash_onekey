@@ -1,0 +1,4 @@
+用法：idleleo xray relay [options]
+可用参数：--force --help --json --listen-address VALUE --listen-port VALUE --out
+VALUE --target VALUE
+此帮助不会做任何更改。

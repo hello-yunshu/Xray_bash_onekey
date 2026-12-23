@@ -1,0 +1,23 @@
+{
+  "mode": "none",
+  "transport": "grpc",
+  "port": 10086,
+  "publicPort": 10086,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "0e5f13ec-0990-591e-b9fc-a578be4e4885",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "0e5f13ec-0990-591e-b9fc-a578be4e4885",
+  "idc": "232337fab098d8ca",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://0e5f13ec-0990-591e-b9fc-a578be4e4885@127.0.0.1:10086?encryption=none&security=none&type=grpc&serviceName=d45f362f5#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 10086\n    uuid: 0e5f13ec-0990-591e-b9fc-a578be4e4885\n    network: grpc\n    udp: true\n    grpc-opts:\n      grpc-service-name: d45f362f5\n",
+  "warnings": []
+}

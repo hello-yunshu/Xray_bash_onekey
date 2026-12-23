@@ -1,0 +1,19 @@
+{
+  "name": "help-xray-block",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "xray",
+    "block",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 217,
+  "log": "pty/help-xray-block.log"
+}

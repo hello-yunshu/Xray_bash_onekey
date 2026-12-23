@@ -1,0 +1,220 @@
+{
+  "auditRole": "H_TESTS - 测试真实性审计（独立）",
+  "candidateHead": "50a277cbb4a10ba5f1359d65e9439b02073cfa6a",
+  "branch": "audit/final-deep-audit-20261223",
+  "generatedAt": "2026-12-23",
+  "severityLegend": {
+    "P0": "门禁可被绕过 / 证据伪造仍放行 / 阻断发布",
+    "P1": "重要结论未与当前 HEAD 绑定，或关键验收未在候选上复跑",
+    "P2": "实测缺陷、断言/校验强度不足",
+    "P3": "卫生、文案、可维护性问题"
+  },
+  "findings": [
+    {
+      "id": "H-01",
+      "severity": "P1",
+      "title": "历史验收证据绑定旧提交/旧二进制，未覆盖最终 HEAD 50a277cbb",
+      "status": "verified",
+      "files": [
+        "tests/go-parity/evidence/rc-final-20261220/README.md",
+        "tests/go-parity/evidence/rc-final-20261220/gate/summary.json",
+        "tests/go-parity/evidence/rc-final-20261220/l0/functional_parity.json",
+        "docs/release/pre-release-audit/evidence/round-20261222/audit-context.txt",
+        "docs/release/pre-release-audit/evidence/round-20261222/rc2-local/vm-realroot-gate-notes.txt",
+        "docs/release/pre-release-audit/evidence/round-20261222/di-rc-manifest.json"
+      ],
+      "evidence": [
+        "rc-final gate/summary.json productCommit=1c05b26a831fc9781aadf2a791ef3b5522304c37，manager sha256=88c683fb3a427bddf0d1ca955028d18f592ffdaa4a01f39dc1c47630e92cb62c（旧草稿 PR #201 构建）",
+        "rc-final l0/functional_parity.json total=83 passed=83，baseline oracle=3b2a5045（Bash v3.3.6，install.sh a8e4d850）",
+        "round-20261222/audit-context.txt 记录 HEAD=a9e8564672281daeae9c7b4467f25023c836e59c（早于 rc.2 cf6d5b6e6，更不等于最终 50a277cbb）",
+        "rc2-local/vm-realroot-gate-notes.txt 绑定 cf6d5b6e62cf9cc3fb3e10350a252c00fd257b35；di-rc-manifest.json sourceCommit=82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7（rc.1）",
+        "rc.2 之后合入的修复（27c5926fd、e8e7755eb、2cad06d7d、90efd4e0a、83d72ee8f 等）仅有定向单测记录，未见完整 release gate 在最终 HEAD 上复跑"
+      ],
+      "why": "28/28、L0 83/83、双机中转 6/6、51/0 等历史结论均来自旧快照；最终候选包含后续 41 文件修复，旧证据不能外推为当前 HEAD 通过。",
+      "fix": "在最终 HEAD 干净检出上复跑完整 release gate 与六类 CI，证据记录 HEAD SHA、源码构建二进制 SHA256、运行时间；放行依据必须绑定 50a277cbb，不得复用 rc-final / round-20261222 旧记录。",
+      "confidence": "high"
+    },
+    {
+      "id": "H-02",
+      "severity": "P1",
+      "title": "本地工作树含 10 个未提交产品代码改动（含 publish-go-bridge.yml 工作流），未被任何 HEAD 证据覆盖",
+      "status": "verified",
+      "files": [
+        "docs/release/pre-release-audit/final-deep-audit-20261222/work/H_TESTS/evidence/dirty-tree-files.txt",
+        "docs/release/pre-release-audit/final-deep-audit-20261222/work/H_TESTS/evidence/dirty-tree-numstat.txt",
+        "tests/go-parity/parity/scripts/run_parity.py:59-68"
+      ],
+      "evidence": [
+        "git diff --name-only HEAD（排除本轮 work 目录）列出 11 条路径：.github/workflows/publish-go-bridge.yml(+23/-42)、internal/backup/backup.go(+10/-3)、internal/cli/backup.go(+5/-4)、internal/cli/componentupdate.go(+28/-2)、internal/cli/flags.go(+2/-5)、internal/cli/xray.go(+9/0)、internal/deploy/deploy.go(+51/-10)、internal/legacybridge/bridge.go(+106/-4)、internal/legacybridge/metadata.go(+1/-1)、internal/nginx/localip.go(+67/0)、internal/xraycfg/xraycfg.go(+5/-1)",
+        "internal/backup/backup.go 实测 diff 新增 AllowCrossArch 字段与跨架构恢复拒绝逻辑，属真实代码改动而非行尾差异",
+        "run_parity.py clean_native_source 要求 native Go 源码为干净 Git 检出（status 为空），脏检出会抛错并被 release gate 拒绝"
+      ],
+      "why": "当前树与记录 HEAD 不一致；脏树构建出的二进制未经过干净检出认证，且其中包含工作流文件改动，本轮读到的工作流行为以脏树版本为准。",
+      "fix": "明确这 10 个文件改动的归属（WIP/待提交/误改）；发布前在干净 50a277cbb 检出重新构建并复跑门禁；认证产物必须来自干净检出，不得使用脏树二进制。",
+      "confidence": "high"
+    },
+    {
+      "id": "H-03",
+      "severity": "P2",
+      "title": "ledger 证据 run.json 不绑定 commit/二进制 SHA/时间戳；signed-stage 信任证据内 rc，不重跑夹具",
+      "status": "verified",
+      "files": [
+        "tests/go-parity/parity/features/fixture_support.py:225-241",
+        "tests/go-parity/parity/scripts/check_signed_stage.py:55-76",
+        "tests/go-parity/parity/evidence/f01f28-20261119/F01/run.json",
+        "tests/go-parity/parity/evidence/f01f28-20261119/F01/fixture-result.json"
+      ],
+      "evidence": [
+        "run.json 仅含 {\"fixture\":\"F01\",\"rc\":0,\"seconds\":7}，无 productCommit、无 goBinSha256、无 generatedAt",
+        "fixture-result.json 记录 goBin=/work/bin/idleleo、goBinSha256=e9e4f359…、hostMachine=aarch64（2026-11-19 旧二进制），但 check_signed_stage.py 只校验 run.json fixture 名与 rc==0、rc.txt==0，不比对本次构建二进制摘要",
+        "check_signed_stage.py 二进制探测仅执行 --help/version 且要求 stdout 含 idleleo（82-88 行），不验证真实命令行为"
+      ],
+      "why": "旧二进制/旧提交产出的证据可被反复引用而不被该 smoke 发现；signed-stage 不重跑夹具，证据与当前 HEAD 脱钩。",
+      "fix": "证据文件增加 productCommit、goBinSha256、generatedAt 字段；signed-stage 校验证据二进制摘要与本次 CI 构建一致，或在受保护 CI 重跑 F01-F28 夹具，而非信任历史证据 JSON。",
+      "confidence": "high"
+    },
+    {
+      "id": "H-04",
+      "severity": "P2",
+      "title": "夹具弱断言静态扫描仅匹配字面量 check(True；恒真/空断言/只查命令存在等变体不检测",
+      "status": "verified",
+      "files": [
+        "tests/go-parity/parity/scripts/check_release_gate.py:50-53"
+      ],
+      "evidence": [
+        "门禁对每个夹具仅做子串扫描：if 'check(True' in fixture.read_text(...) → 拒绝",
+        "assert True、ok = True、恒真布尔条件、测试函数无任何 check/need 调用、仅断言命令存在/退出码而不校验输出内容，均不在检测范围",
+        "脚本注释自述‘CI must review this fixture to ensure it tests actual system behavior, not exit(0)’，即真实行为覆盖依赖人工评审而非自动化门禁"
+      ],
+      "why": "存在弱断言夹具时静态扫描可放行；门禁缺少对‘每条夹具 passed>0 且包含关键负向用例’的强制校验。",
+      "fix": "扩大静态/结构检查：禁止 assert True 与恒真条件；要求每个夹具至少 N 条断言且声明负向用例；CI 报告夹具 passed/failed 计数并对 passed=0 直接失败。",
+      "confidence": "medium"
+    },
+    {
+      "id": "H-05",
+      "severity": "P2",
+      "title": "L0 oracle 固定旧 Bash 提交 3b2a5045（v3.3.6），与交付默认入口 v3.3.7 3801751 不一致；L0 仅覆盖 83 个纯函数契约",
+      "status": "verified",
+      "files": [
+        "tests/go-parity/parity/scripts/run_parity.py:19",
+        "tests/go-parity/evidence/rc-final-20261220/README.md",
+        "tests/go-parity/parity/cases/functional_cases.json"
+      ],
+      "evidence": [
+        "run_parity.py PIN='3b2a5045fec4535e189a0b25ca27dc534945bab5'；clean_pinned_bash 校验 HEAD 与 install.sh 字节均等于该固定对象",
+        "Baseline A：Bash 正式 Release v3.3.7 = 380175139a0cae4bcad6f4ce4e0bd3b9006a87fc（必须保持默认安装入口）；L0 oracle 未对齐到 v3.3.7",
+        "functional_cases.json 共 83 条纯函数契约；scope_limit 自述不覆盖 FS 快照之外的主机隔离/细粒度行为等价"
+      ],
+      "why": "L0 差分基线是旧版本 Bash，不能代表与默认入口 v3.3.7 的对等；83 条纯函数契约也不可外推为全量行为等价。",
+      "fix": "将 oracle 对齐到 v3.3.7（或显式记录 L0 冻结基线版本与理由）；在矩阵/报告中写明 L0 覆盖边界，避免把 83/83 表述为全量对等。",
+      "confidence": "medium"
+    },
+    {
+      "id": "H-06",
+      "severity": "P3",
+      "title": "入仓历史证据含 8 个悬空符号链接；evidence hygiene 不检测 dangling symlink",
+      "status": "verified",
+      "files": [
+        "tests/go-parity/parity/evidence/f01f28-20261119/F19/metadata-work/{corrupt-config,from-root,missing-config,missing-runtime,node,relay,unmarked}/usr/bin/idleleo",
+        "tests/go-parity/parity/evidence/f01f28-20261119/F25/tcp-work/symlink/etc/sysctl.d/90-idleleo-tcp.conf",
+        "tests/go-parity/parity/scripts/check_evidence_hygiene.py"
+      ],
+      "evidence": [
+        "实测 13 个符号链接中 8 个目标不存在（F19 七个、F25 一个）；ledger 的 evidence 列表未直接引用这些链接，但证据树完整性有瑕疵",
+        "check_evidence_hygiene.py 扫描文本内容与宿主路径，未对符号链接目标存在性做校验"
+      ],
+      "why": "悬空链接会误导后续证据复核；卫生门禁存在漏检类别。",
+      "fix": "清理入仓证据中的悬空链接（改为记录摘要/文本）；hygiene 增加 dangling symlink 检查并在发现时退出非 0。",
+      "confidence": "high"
+    },
+    {
+      "id": "H-07",
+      "severity": "P3",
+      "title": "run_parity.py scope_limit 文案过期：写“Only 7 pure function contracts”，实际 functional_cases 为 83 条",
+      "status": "verified",
+      "files": [
+        "tests/go-parity/parity/scripts/run_parity.py:186",
+        "tests/go-parity/parity/cases/functional_cases.json"
+      ],
+      "evidence": [
+        "functional_parity.json scope_limit='Only 7 pure function contracts; FS snapshot limited to CWD/HOME/TMPDIR; no host isolation'，而 functional_cases.json 计数=83",
+        "报告内 passed/total 与该文案不一致，容易误读 L0 覆盖规模"
+      ],
+      "why": "文案与实际用例数脱节，属可维护性/可读性问题。",
+      "fix": "将 scope_limit 改为动态计数或更新为 83，并保留 FS 快照/隔离边界说明。",
+      "confidence": "high"
+    },
+    {
+      "id": "H-08",
+      "severity": "P2",
+      "title": "audit-verify-* 六类验收工作流仅触发旧分支 audit/pre-release-20261220；当前 HEAD 不会复跑，CI 全绿绑定旧提交 4d0ec907",
+      "status": "verified",
+      "files": [
+        ".github/workflows/audit-verify-systemd.yml:7-10",
+        ".github/workflows/audit-verify-network.yml:7-10",
+        ".github/workflows/audit-verify-bbr.yml:7-10",
+        ".github/workflows/audit-verify-relay.yml:8-12",
+        ".github/workflows/audit-verify-arm64.yml:11-15",
+        ".github/workflows/audit-verify-docker.yml:7-11",
+        "docs/release/pre-release-audit/evidence/ci-audit-verify-runs.txt"
+      ],
+      "evidence": [
+        "六个工作流 on.push.branches 均固定为 audit/pre-release-20261220；当前分支 audit/final-deep-audit-20261223 与 main 50a277cbb 推送不会触发它们",
+        "ci-audit-verify-runs.txt 记录六类 run（systemd 50645574809、network 50645574799、bbr 50645574823、relay 50645574829、arm64 50645574802、docker 50645574793）全部基于同一旧提交 4d0ec907",
+        "工作流内断言本身为真实检查（容器 systemd PID1、真实拦截/封禁/解封、200 正文匹配、QEMU 整机/用户态、Docker build/entrypoint/compose），非关键词门禁"
+      ],
+      "why": "旧分支全绿不能作为最终候选的 systemd/网络/relay/arm64/docker/BBR 通过证据；候选上这些验收处于未复跑状态。",
+      "fix": "在候选分支或保护 PR 上复跑六类验收并归档新 run ID、commit SHA、artifact；将触发条件与发布门禁挂钩，禁止沿用 4d0ec907 旧记录。",
+      "confidence": "high"
+    },
+    {
+      "id": "H-09",
+      "severity": "P3",
+      "title": "关键门禁证据上传 if-no-files-found: warn，证据缺失不使 job 失败",
+      "status": "verified",
+      "files": [
+        ".github/workflows/go-parity-stage.yml",
+        ".github/workflows/go-preview-qualification.yml:124-130",
+        ".github/workflows/go-release-qualification.yml:130-136",
+        ".github/workflows/go-realroot-container.yml:32-38",
+        ".github/workflows/audit-verify-*.yml"
+      ],
+      "evidence": [
+        "多处 upload-artifact 使用 if-no-files-found: warn；证据目录为空/未生成时 job 仍可绿",
+        "诊断收集步骤 set +e 仅影响日志归档，主检查步骤本身保持 set -euo pipefail；未发现诊断步骤吞掉主步骤失败"
+      ],
+      "why": "证据缺失被降级为告警，事后复核可能拿不到该轮原始输出，弱化可追溯性。",
+      "fix": "release/preview/realroot 等门禁的证据上传改为 if-no-files-found: error；或在门禁脚本内断言关键证据文件已落盘后再退出 0。",
+      "confidence": "medium"
+    },
+    {
+      "id": "H-10",
+      "severity": "P2",
+      "title": "本地沙箱无法独立重跑 Go 全量测试、真机夹具与六类 CI；相关结论本轮未能在候选上复核（环境限制，未证实缺陷）",
+      "status": "limitation",
+      "files": [
+        "docs/release/pre-release-audit/final-deep-audit-20261222/work/H_TESTS/evidence/audit-facts.json",
+        "docs/release/pre-release-audit/final-deep-audit-20261222/work/H_TESTS/evidence/neg-results.json"
+      ],
+      "evidence": [
+        "沙箱：Go 工具链冲突（go wrapper 报 1.27.4，但 GOROOT 解析到 1.23，GOTOOLCHAIN=local 报 requires >=1.27.4；GOTOOLCHAIN=auto 离线 vendor 可构建）；xray/qrencode/docker/systemd 不可用",
+        "本轮已在本地只读/临时拷贝验证：check_go_user_messages.py rc=0；translate_go.py --check rc=0（1684 messages）；fail-closed 10 个单测全部 OK；release/preview/signed-stage/hygiene 负向注入 7 例均按设计失败；offline vendor go build ./... rc=0；internal/i18n 包测试 ok",
+        "未能在本地复核：当前 HEAD 真机 F01-F28、systemd 三发行版矩阵、双机中转、arm64 用户态/整机、Docker build/entrypoint、BBR/防火墙/fail2ban、公网 ACME DNS-01/EAB、生产签名发布通道"
+      ],
+      "why": "环境受限项不得记为通过；上述未复核项需在具备工具链/特权容器的 CI 或真机环境补做。",
+      "fix": "在受保护 CI 中补齐候选 HEAD 上的全量 go test 与真机/容器验收；本地审计不据此宣称这些项通过。",
+      "confidence": "high"
+    }
+  ],
+  "verifiedHealthy": [
+    "全部 22 个工作流未发现 continue-on-error；主检查步骤均 set -euo pipefail，失败即非 0 退出",
+    "release gate 强制 GITHUB_ACTIONS=true 且 GITHUB_SHA 与干净源码 SHA 一致；拒绝脏/随机 Bash 检出；不解析证据 JSON 即放行（check_release_gate.py:54-68, 89-94）",
+    "preview gate 运行前后复核 ledger digest 与 gate pin，防止运行中改写决策（check_preview_gate.py:247-257）；gate digest 与工作流 pin 258dd515… 当前一致",
+    "fail-closed 单测 10 例本地全绿：未签名 release 拒绝、伪造全 PASS 证据拒绝、任意二进制不能作 native L0、随机 git 检出拒绝、退役 require-release 阻断、preview 非终态 ledger 拒绝等",
+    "负向注入 7 例（ledger 转 PENDING、删夹具、伪造 PASS 证据、gate digest 不符、ledger 非终态、run.json fixture 名不符、公网 IP 泄漏）门禁均按设计失败，见 neg-results.json",
+    "28 条 ledger 证据文件全部存在且非空；F20/F25 APPROVED_SAFE_DIVERGENCE 批准元数据完整（approvedBy/approvedAt/acceptedLoss/mitigations）",
+    "F20 的 systemctl 桩仅限 Bash 基线比较侧，is-active/is-enabled 保持真实；F25 显式拒绝无 BBR 内核、符号链接与外管文件冲突，不调用 curl/wget/tcp.sh",
+    "rc-final-20261220 的 450 条 sha256 校验和在当前树复核全部 OK（证据未被篡改），但绑定旧提交 1c05b26a8，见 H-01",
+    "ledger 结构完整：28 个唯一 F01-F28，P0=20，状态分布 26 VERIFIED + 2 DIVERGENCE；无缺失/重复/空证据"
+  ]
+}

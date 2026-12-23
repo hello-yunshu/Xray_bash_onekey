@@ -1,0 +1,12 @@
+{
+  "bashRepo": "/tmp/bashpin",
+  "elapsedSeconds": 5.11,
+  "failed": 1,
+  "fixture": "F21",
+  "generatedAt": "2026-12-23T12:29:32.294860+00:00",
+  "goBin": "/tmp/gates-r4/idleleo",
+  "goBinSha256": "89cf76c0f3f8f8717318c725ebd5d4bd9ae368a98af80470b342de32a762f234",
+  "hostMachine": "aarch64",
+  "passed": 78,
+  "productCommit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc"
+}

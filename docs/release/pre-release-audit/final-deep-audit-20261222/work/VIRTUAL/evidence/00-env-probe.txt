@@ -1,0 +1,113 @@
+
+===== identity / kernel =====
+Linux vefaas-zsmiqx2l-vbdqvcthph-dclm4ao495tc3g3bd90g-sandbox 6.6.95.bck.4-rc6-amd64 #rc6 SMP Debian 6.6.95.bck.4-rc6 Thu Nov 19 15:10:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+--- /etc/os-release ---
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+user
+uid=1234(user) gid=1234(user) groups=1234(user)
+
+===== user namespace knobs =====
+unprivileged_userns_clone: (absent)
+--- /proc/self/uid_map ---
+         0          0      65536
+--- /proc/self/gid_map ---
+         0          0      65536
+
+===== namespace support: unshare -Urn =====
+unshare -Urn: OK
+
+===== namespace support: unshare -Urm =====
+unshare -Urm: OK
+
+===== capabilities =====
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+CAP_NET_ADMIN set: False
+CAP_SYS_ADMIN set: False
+
+===== loopback / firewall tools =====
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+iptables: iptables v1.8.7 (legacy)
+nft: not installed
+ebtables: ebtables 1.8.7 (nf_tables)
+
+===== cgroup =====
+cgroup.controllers
+cgroup.events
+cgroup.freeze
+cgroup.kill
+cgroup.max.depth
+cgroup.max.descendants
+cgroup.procs
+cgroup.stat
+cgroup.subtree_control
+cgroup.threads
+cgroup.type
+cpu.idle
+cpu.max
+cpu.max.burst
+cpuset.cpus
+cpuset.cpus.effective
+cpuset.cpus.partition
+cpuset.memory_migrate
+cpuset.mems
+cpuset.mems.effective
+cgroup2 on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+
+===== tool versions =====
+go: flag provided but not defined: -version
+git: git version 2.34.1
+curl: curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.20
+wget: GNU Wget 1.21.2 built on linux-gnu.
+openssl: Invalid command '--version'; type "help" for a list.
+nginx: nginx: invalid option: "-"
+qrencode: NOT FOUND
+jq: jq-1.6
+docker: NOT FOUND
+systemctl: systemd 249 (249.11-0ubuntu3.23)
+systemd-run: systemd 249 (249.11-0ubuntu3.23)
+nc: nc: invalid option -- '-'
+socat: NOT FOUND
+python3: Python 3.12.11
+sha256sum: sha256sum (GNU coreutils) 8.32
+unshare: unshare from util-linux 2.37.2
+mount: mount from util-linux 2.37.2 (libmount 2.37.2: selinux, smack, btrfs, verity, namespaces, assert, debug)
+tar: tar (GNU tar) 1.34
+gzip: gzip 1.10
+base64: base64 (GNU coreutils) 8.32
+
+===== listening ports (host) =====
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                 
+LISTEN 0      4096       127.0.0.1:10000      0.0.0.0:*    users:(("mcp_vm_server",pid=49,fd=3))  
+LISTEN 0      4096       127.0.0.1:62987      0.0.0.0:*                                           
+LISTEN 0      5          127.0.0.1:5900       0.0.0.0:*    users:(("Xvnc",pid=324,fd=9))          
+LISTEN 0      10         127.0.0.1:9222       0.0.0.0:*    users:(("chrome",pid=340,fd=77))       
+LISTEN 0      4096       127.0.0.2:443        0.0.0.0:*                                           
+LISTEN 0      4096       127.0.0.1:10080      0.0.0.0:*                                           
+LISTEN 0      2048       127.0.0.1:8091       0.0.0.0:*    users:(("python-server",pid=592,fd=13))
+LISTEN 0      511        127.0.0.1:8081       0.0.0.0:*                                           
+LISTEN 0      511        127.0.0.1:8079       0.0.0.0:*                                           
+LISTEN 0      4096       127.0.0.1:8118       0.0.0.0:*    users:(("gost",pid=317,fd=7))          
+LISTEN 0      511        127.0.0.1:18080      0.0.0.0:*                                           
+LISTEN 0      4096       127.0.0.1:18081      0.0.0.0:*    users:(("gost",pid=317,fd=3))          
+LISTEN 0      4096       127.0.0.2:80         0.0.0.0:*                                           
+LISTEN 0      511        127.0.0.1:6080       0.0.0.0:*                                           
+LISTEN 0      511            [::1]:8079          [::]:*                                           
+LISTEN 0      4096               *:8080             *:*    users:(("caddy",pid=46,fd=4))          
+LISTEN 0      4096               *:10900            *:*                                           
+LISTEN 0      4096               *:10901            *:*                                           
+LISTEN 0      5              [::1]:5900          [::]:*    users:(("Xvnc",pid=324,fd=10))         

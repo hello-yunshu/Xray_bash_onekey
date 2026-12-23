@@ -1,0 +1,12 @@
+{
+  "name": "err-unknown-flag",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "status",
+    "--bogus-flag"
+  ],
+  "exit_code": 2,
+  "mode": "pipe"
+}

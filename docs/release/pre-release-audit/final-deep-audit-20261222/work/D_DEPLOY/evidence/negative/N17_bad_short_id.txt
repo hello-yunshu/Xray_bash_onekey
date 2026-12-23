@@ -1,0 +1,8 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N17_bad_short_id xray generate --mode reality --transport raw --server-names www.example.com --target www.example.com:443 --short-id zz --out /tmp/idleleo-d-neg/N17_bad_short_id/config.json --nginx-out /tmp/idleleo-d-neg/N17_bad_short_id/nginx.conf --fragments-out /tmp/idleleo-d-neg/N17_bad_short_id/frags --json
+exit: 2
+--stdout--
+
+--stderr--
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+

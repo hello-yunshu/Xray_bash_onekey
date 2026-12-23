@@ -1,0 +1,356 @@
+{
+  "audit": {
+    "agent": "I_RELEASE",
+    "role": "发布与运维审计",
+    "repo": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey",
+    "head": "50a277cbb4a10ba5f1359d65e9439b02073cfa6a",
+    "head_short": "50a277cbb",
+    "baseline": {
+      "bash_release": "v3.3.7",
+      "bash_commit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc",
+      "go_rc1_tag": "go-v0.3.0-rc.1",
+      "go_rc1_commit": "82ecb1ac73f4cfe14785c8237a0519aaf6db6cb7",
+      "go_rc2_tag": "go-v0.3.0-rc.2",
+      "go_rc2_commit": "cf6d5b6e62cf9cc3fb3e10350a252c00fd257b35",
+      "commits_rc2_to_head": 17
+    },
+    "constraints": "未发版/未打 tag/未改远程/未改产品代码；仅只读审计与本地离线交叉编译验证。",
+    "severity_scale": ["P0", "P1", "P2", "P3"]
+  },
+  "findings": [
+    {
+      "id": "I-01",
+      "title": "publish-go-bridge.yml 的 channel 选项未限定 RC，缺少 fail-closed 的“仅预发布”守卫，可被用来创建正式 Go tag/Release",
+      "severity": "P2",
+      "status": "CONFIRMED",
+      "area": "发布链路 / 治理守卫",
+      "evidence": [
+        {
+          "file": ".github/workflows/publish-go-bridge.yml",
+          "line": "15-23",
+          "snippet": "inputs.channel: choice 选项 stable / beta / rc，default stable；description 写作“Release channel recorded in the manifest”。"
+        },
+        {
+          "file": ".github/workflows/publish-go-bridge.yml",
+          "line": "214-238",
+          "snippet": "Create the immutable Go release 步骤直接 gh release create \"go-v$VERSION\"；仅当 CHANNEL=rc 才追加 --prerelease；没有对 inputs.channel 做 == 'rc' 的前置断言。"
+        },
+        {
+          "file": "tests/go-parity/parity/scripts/check_release_gate.py",
+          "line": "1-93",
+          "snippet": "Phase 04 门禁校验特性台账/parity/必需包，未校验发布通道是否为 rc；stable/beta 不会被门禁拦下。"
+        },
+        {
+          "file": "packaging/build-go-release.sh",
+          "line": "67-75",
+          "snippet": "生成的 manifest 把 channel 硬编码为 \"go\"，workflow 输入的 channel 并不写入 manifest；因此该输入只决定 GitHub Release 的 prerelease 标记与标题，描述与实际作用不符。"
+        }
+      ],
+      "impact": "按既定裁决，Go 管理器只允许发布 RC 预发布版，严禁创建 Go 正式 tag/正式 Release。当前工作流暴露 stable/beta 选择且无守卫：维护者误选 stable 时，会创建非预发布 Release 与 go-v<version> 正式 git tag，突破“仅 RC”策略。",
+      "recommendation": "1) 发布步骤前 fail-closed 断言 inputs.channel == 'rc'，否则 exit 1；2) 从 choice 中移除 stable/beta，或在 release create 步骤硬编码 --prerelease；3) 在 check_release_gate.py 增加 RC-only 通道断言；4) 修正 channel 输入的 description，避免误以为它写入 manifest。"
+    },
+    {
+      "id": "I-02",
+      "title": "HEAD 相对已发布 rc.2 漂移 17 个提交/41 个文件；文档仍把 rc.2 描述为“待 CI 签名发布”，已发布制品不含当前 main 的修复",
+      "severity": "P2",
+      "status": "BOUNDARY",
+      "area": "发布基线一致性 / 文档",
+      "evidence": [
+        {
+          "file": "docs/release/pre-release-audit/final-deep-audit-20261222/work/I_RELEASE/evidence/env.txt",
+          "line": "1-20",
+          "snippet": "HEAD=50a277cbb；rc.2=cf6d5b6；git log go-v0.3.0-rc.2..HEAD 共 17 个提交；rc.1→rc.2→HEAD 为线性祖先关系。"
+        },
+        {
+          "file": "docs/release/pre-release-audit/18-RC2-RELEASE-EVIDENCE-20261222.md",
+          "line": "3-20",
+          "snippet": "已发布 go-v0.3.0-rc.2 为 prerelease，来源提交 cf6d5b6e62…；manifest sourceCommit=cf6d5b6e62…；9 个资产均含 recover 二进制。"
+        },
+        {
+          "file": "README.md",
+          "line": "171-183",
+          "snippet": "“当前候选为 Go 0.3.0-rc.2 预发布版”；182 行称“0.3.0-rc.2 候选已修复本轮审计缺陷，待 CI 生产签名流水线发布”，与证据（rc.2 已 prerelease 发布）措辞不一致。"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": "3-26",
+          "snippet": "顶部“Go 0.3.0-rc.2 候选修复轮”收录 G08/N02/W03、shareinfo、componentupdate 回滚、schedule failures、deploy、nginx artifact 等修复；这些提交在 rc.2 tag 之后合入 main。"
+        },
+        {
+          "file": "git diff --stat go-v0.3.0-rc.2..HEAD",
+          "line": "1",
+          "snippet": "41 files changed, 9394 insertions(+), 250 deletions(-)。"
+        }
+      ],
+      "impact": "已发布 rc.2 制品绑定 cf6d5b6；HEAD 之后合入的 Go 修复尚未进入任何已发布制品。若下一次发布复用 0.3.0-rc.2 版本号，新 manifest 的二进制摘要/提交将与既有 rc.2 Release 不一致；更新侧按版本+sha256 比对，存在重复版本与摘要冲突风险。文档当前没有明确区分“已发布 rc.2 制品”与“HEAD 未发布修复”。",
+      "recommendation": "1) 下一次发布前 bump 版本（如 0.3.0-rc.3），manifest 记录新的 sourceCommit 与各资产 sha256/size，三者一致才可发布；2) 在 README/CHANGELOG 明确“rc.2 制品绑定 cf6d5b6；HEAD 后合入修复尚未发布”；3) 发布清单核对 tag→commit→manifest→资产摘要链路一致。"
+    },
+    {
+      "id": "I-03",
+      "title": "Dockerfile 构建 Go 二进制未注入版本 ldflags，镜像内 Go 管理器回退到编译内置 0.2.0-phase04；recover 二进制未打入镜像",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "容器 / 制品打包",
+      "evidence": [
+        {
+          "file": "docker/Dockerfile",
+          "line": "6-8",
+          "snippet": "gobuild 阶段：COPY cmd/internal/vendor；RUN CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo；无 -ldflags -X cli.Version=…。"
+        },
+        {
+          "file": "docker/Dockerfile",
+          "line": "87-88",
+          "snippet": "COPY --from=gobuild /out/idleleo /opt/idleleo/bin/idleleo；未构建/复制 idleleo-recover。"
+        },
+        {
+          "file": "packaging/install.sh",
+          "line": "75-84",
+          "snippet": "Go 管理 bootstrap 安装器仅把主 idleleo 装到 /opt/idleleo/bin/idleleo 并 exec `xray install --container`；该路径暂未 staging recover 二进制。"
+        },
+        {
+          "file": "internal/cli/cli.go",
+          "line": "24-28",
+          "snippet": "var Version = \"0.2.0-phase04\"；注释说明该变量供发布资格用 -ldflags -X 覆盖，缺省值是 Phase 04 占位。"
+        }
+      ],
+      "impact": "镜像构建出的 /opt/idleleo/bin/idleleo 在版本展示/健康检查/状态上报中报告陈旧的 0.2.0-phase04，而不是当前发布线 0.3.0-rc.2；容器模式下主入口损坏时没有随镜像分发的 recover 恢复器（宿主桥接流程会暂存 recover，见 I_RELEASE 证据）。",
+      "recommendation": "1) Dockerfile 增加构建参数 ARG VERSION，并在 gobuild 阶段注入 -ldflags \"-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=$VERSION\"；2) 同阶段构建 ./cmd/idleleo-recover 并复制到 /opt/idleleo/recovery/idleleo-recover；3) 镜像验收用 `idleleo version` 断言版本字符串。"
+    },
+    {
+      "id": "I-04",
+      "title": "Dockerfile Nginx 制品下载未校验 release-manifest.json 的 Ed25519 签名，仅核对内网 tarball sha256",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "供应链 / 容器构建",
+      "evidence": [
+        {
+          "file": "docker/Dockerfile",
+          "line": "72-78",
+          "snippet": "从 release-manifest.json 取 filename/sha256，下载 tarball 后 `sha256sum -c`；未对 manifest 本身做 Ed25519 验签。"
+        },
+        {
+          "file": "internal/nginx/artifact.go",
+          "line": "250-260, 378",
+          "snippet": "宿主 Go resolver 经 VerifyManifestSignature → release.VerifyManifest fail-closed 验签；缓存路径同样验签。镜像构建路径绕过了该校验。"
+        }
+      ],
+      "impact": "若外部 Nginx Release 资产被篡改，攻击者可在替换 tarball 的同时替换 manifest 内对应 sha256；镜像构建阶段只看到“自洽”的摘要，无法识别清单被改。宿主 Go 安装路径有验签，Docker 构建路径信任强度更低。",
+      "recommendation": "镜像构建步骤在取资产前，用与 internal/nginx 等价的 preflight 校验 release-manifest.json 签名（或复用 scripts/preflight_manifest_signature.sh）；若暂不接入，在 DOCKER.md 显式标注镜像构建链对 Nginx 清单的信任假设。"
+    },
+    {
+      "id": "I-05",
+      "title": "bridge-asset 清单无独立 Ed25519 签名；install.sh 仅校验 schema/arch/URL scheme/摘要十六进制，资产摘要由同一清单自证",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "更新通道 / 信任链",
+      "evidence": [
+        {
+          "file": "packaging/bridge_asset.py",
+          "line": "92-104",
+          "snippet": "bridge-asset manifest 字段：schemaVersion/channel/version/sourceCommit/arch/url/sha256/size/recoveryUrl/recoverySha256/recoverySize；无 signature 字段。"
+        },
+        {
+          "file": "install.sh",
+          "line": "14097-14141",
+          "snippet": "bridge_install_manifest 校验 schemaVersion==1、arch 匹配、url/recoveryUrl 为 https 或 file://、sha256/recoverySha256 为 64 位小写十六进制；不验签。"
+        },
+        {
+          "file": "install.sh",
+          "line": "14276-14284",
+          "snippet": "下载后用清单内摘要做 sha256sum -c 与 ELF 魔数检查；摘要来源即被校验的同一清单。"
+        },
+        {
+          "file": "packaging/install.sh",
+          "line": "47-73",
+          "snippet": "Go bootstrap 安装器读取本地 bootstrap manifest 的 url/sha256，做 sha256 与 ELF 魔数检查；清单无签名、不校验 arch/version；仓库内无该 manifest 生成器，也不在已发布 9 个资产中（dormant 路径）。"
+        }
+      ],
+      "impact": "桥接迁移首跳的信任锚是 API raw HTTPS 来源 + 清单自证摘要；与已签名的 Go release manifest（Ed25519 fail-closed）形成两套信任强度。API 仓库/raw 来源一旦被攻破，清单可同时替换二进制与摘要，安装侧无法仅凭签名发现。",
+      "recommendation": "为 bridge-asset 清单增加 detached Ed25519 签名（复用 release 信任锚与 canonical 规范），install.sh 下载后先验签再取摘要；或在文档明确该路径的信任边界（依赖 API HTTPS 完整性与发布权限隔离）。"
+    },
+    {
+      "id": "I-06",
+      "title": "编译内置 cli.Version 回退值 0.2.0-phase04 与当前发布线 0.3.0-rc.2 不符；非 ldflags 构建会报陈旧版本",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "版本一致性",
+      "evidence": [
+        {
+          "file": "internal/cli/cli.go",
+          "line": "24-28",
+          "snippet": "var Version = \"0.2.0-phase04\"；仅靠发布构建的 -ldflags -X 覆盖。"
+        },
+        {
+          "file": "packaging/build-go-release.sh",
+          "line": "36-43",
+          "snippet": "发布构建通过 -X …cli.Version=$VERSION 注入；本地未带 ldflags 的 `go build` 会得到内置占位版本。"
+        }
+      ],
+      "impact": "任何绕过发布脚本的本地/调试构建都会上报 0.2.0-phase04，容易与真实 rc.2 制品混淆；健康检查与更新比对按版本字符串判断，陈旧占位值不利于排障与审计。",
+      "recommendation": "将内置回退改为明确的开发占位（如 0.0.0-dev）并在版本输出标注 dev；或随每个发布轮次同步更新 cli.Version 默认值，避免 phase04 残留。"
+    },
+    {
+      "id": "I-07",
+      "title": "发布工作流 F15 旧版基线固定提交 3b2a5045… 在本地克隆中对象不可用，未能核对其与 v3.3.7 基线的关系",
+      "severity": "P3",
+      "status": "UNVERIFIED",
+      "area": "发布链路 / 外部固定引用",
+      "evidence": [
+        {
+          "file": ".github/workflows/publish-go-bridge.yml",
+          "line": "50-55",
+          "snippet": "actions/checkout 固定 repository hello-yunshu/Xray_bash_onekey，ref 3b2a5045fec4535e189a0b25ca27dc534945bab5，path legacy，供 F15 以 root 身份执行 pinned Bash 基线脚本。"
+        },
+        {
+          "file": "git cat-file -t 3b2a5045fec4535e189a0b25ca27dc534945bab5",
+          "line": "1",
+          "snippet": "本地浅克隆返回 could not get object info；无法判断该提交是否为 v3.3.7(380175139) 的祖先或对应哪个 parity 基线。"
+        }
+      ],
+      "impact": "审计无法在本地确认 F15 旧版基线固定提交的身份与基线一致性；若该 pin 漂移到非预期 Bash 版本，parity 对照对象可能失真。CI 运行时从远端拉取，本地不可判。",
+      "recommendation": "发布运行者在 CI 日志/远端核对 3b2a5045… 的提交信息、shell_version 与对应基线；审计记录为待核验项。若 F15 基线应跟随 v3.3.7，将 pin 更新到 v3.3.7 提交并在门禁记录。"
+    },
+    {
+      "id": "I-08",
+      "title": "legacy acme.sh 引导下载未传 SHA256 固定值，仅 bash -n 语法检查；CHANGELOG “SHA256 固定”描述与该调用点不一致",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "外部资产 / 安装脚本",
+      "evidence": [
+        {
+          "file": "install.sh",
+          "line": "7978-7988",
+          "snippet": "download_script_file https://get.acme.sh … sh；第 4 参 expected_sha256 留空；随后 sh 安装器。"
+        },
+        {
+          "file": "install.sh",
+          "line": "1984-2016",
+          "snippet": "download_script_file 支持 expected_sha256：非空时比对 sha256，不一致即拒绝；其它下载点（4760、4773、4789、7945、13625 等）均传摘要。"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": "11-13",
+          "snippet": "“acme.sh 引导 HTTPS+SHA256 固定+bash -n+最小环境”。"
+        }
+      ],
+      "impact": "legacy 回退路径从 get.acme.sh 取脚本后仅做语法检查，未做摘要固定；与 CHANGELOG 宣称的 SHA256 固定不符。该路径仅保留一轮，影响面限于纯 Bash/legacy ACME 回退场景。",
+      "recommendation": "为 acme.sh 安装器增加 env pin（IDLELEO_ACME_INSTALLER_SHA256 之类）并在调用点传入；若不计划固定，则修正 CHANGELOG 措辞，明确 legacy 引导仅 HTTPS+语法检查。"
+    },
+    {
+      "id": "I-09",
+      "title": "桥接迁移审计日志 /var/log/idleleo/system-writes.log 与 /etc/idleleo/logs 不在 logrotate 轮转范围",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "运维 / 日志轮转",
+      "evidence": [
+        {
+          "file": "install.sh",
+          "line": "14246-14253",
+          "snippet": "宿主迁移前向 /var/log/idleleo/system-writes.log 追加审计记录（mode=host/uid/pid/argv），chmod 0600。"
+        },
+        {
+          "file": "install.sh",
+          "line": "9770-9791",
+          "snippet": "logrotate 配置仅覆盖 /var/log/xray/*.log 与 ${nginx_dir}/logs/*.log；未包含 /var/log/idleleo 或 /etc/idleleo/logs。"
+        }
+      ],
+      "impact": "迁移审计日志与产品日志缺少轮转策略；单次迁移体量有限，但长期运行/多次迁移后日志文件可能无界增长。容器 stdout 由 json-file 限制（max-size 10m x3），宿主文件路径未覆盖。",
+      "recommendation": "将 /var/log/idleleo/*.log 纳入 logrotate drop-in（weekly/rotate 3/compress/missingok/notifempty）；或在文档说明这些日志的保留策略与手工清理方式。"
+    },
+    {
+      "id": "I-10",
+      "title": "历史快照文档仍记录旧基线 v3.3.6 / 0.2.0-phase04；README 将其指向为当前验收状态，存在误读风险",
+      "severity": "P3",
+      "status": "CONFIRMED",
+      "area": "文档与产品行为一致性",
+      "evidence": [
+        {
+          "file": "docs/release/GO_RELEASE_CANDIDATE.md",
+          "line": "9-19, 41-45",
+          "snippet": "快照日期 2026-12-21；候选提交 1c05b26a8；版本字符串 0.2.0-phase04；Bash 冻结在 v3.3.6；manifest sourceCommit=1c05b26a8。"
+        },
+        {
+          "file": "docs/release/RC_ACCEPTANCE.md",
+          "line": "196-197",
+          "snippet": "“是否已发 Go 正式版：否”；“Bash 冻结在 v3.3.6 为默认渠道”。"
+        },
+        {
+          "file": "README.md",
+          "line": "184",
+          "snippet": "“验收状态与外部延期项见 docs/release/RC_ACCEPTANCE.md、docs/release/GO_RELEASE_CANDIDATE.md”，未标注二者为历史快照。"
+        },
+        {
+          "file": "docs/release/signing-handoff.md",
+          "line": "1-15",
+          "snippet": "同属 2026-12-21 快照：版本 0.2.0-phase04、Bash v3.3.6 语境；顶部注明 Go 正式版仍未发布。"
+        }
+      ],
+      "impact": "读者可能把旧快照里的 v3.3.6 / 0.2.0-phase04 当作当前发布基线；当前 HEAD 为 Bash v3.3.7、Go 0.3.0-rc.2 后修复轮。文档基线与代码基线不一致会干扰验收判断与发布决策。",
+      "recommendation": "在快照文档头部显式标注“历史基线，不代表当前发布状态”；README 验收状态链接指向最新审计目录（final-deep-audit-20261222）；保留旧快照作为证据但不作为现行说明。"
+    }
+  ],
+  "verified_controls": [
+    {
+      "id": "V-01",
+      "title": "更新通道隔离：正常安装/-u/菜单/auto_update/cron 不接触 Go 资产，唯一入口是显式 --internal-bridge-offer",
+      "evidence": [
+        "install.sh:14215-14218 守卫：bridge_manual_invocation=on、非 auto_update、非 assume-yes、标准输入 TTY",
+        "install.sh:14255 与 14312 两次 y/N 确认；14293-14311 先 audit/prepare/validate 后 activate",
+        "install.sh:14595-14600、17579-17586 仅由 --internal-bridge-offer 触发",
+        "publish-go-bridge.yml:246 rc 通道不覆盖 API 稳定桥接清单"
+      ]
+    },
+    {
+      "id": "V-02",
+      "title": "签名链 fail-closed：manifest Ed25519 签名 + preflight 对照内置信任锚；锚点与 install.sh 元数据公钥一致",
+      "evidence": [
+        "publish-go-bridge.yml:157-212 签名、缺密钥拒绝、preflight 验签",
+        "scripts/preflight_manifest_signature.sh:36-66 从 signature.go 提取公钥并验签",
+        "internal/release/signature.go:32-35 信任锚；install.sh:399-403 元数据公钥；evidence/anchor.txt 比对 MATCH",
+        "internal/componentupdate/manifest.go:76-77 与 internal/nginx/artifact.go:250-260,378 复用 release.VerifyManifest fail-closed"
+      ]
+    },
+    {
+      "id": "V-03",
+      "title": "recover 二进制纳入发布：双架构构建、入 manifest/SHA256SUMS、Go 侧校验键名与摘要、桥接 Prepare 暂存并记录摘要",
+      "evidence": [
+        "packaging/build-go-release.sh:33-54 双 arch 构建 idleleo 与 idleleo-recover 并写 SHA256SUMS/manifest",
+        "internal/release/release.go:234-239 校验 recover 资产键名与命名",
+        "internal/legacybridge/bridge.go:253-264 暂存 recover 到 opt/idleleo/recovery/idleleo-recover 并记录 RecoverySHA256",
+        "evidence/build-verify.txt 四件制品 ELF machine 正确；recover amd64/arm64 体积与已发布 rc.2 一致（6,070,432 / 5,701,792 字节）"
+      ]
+    },
+    {
+      "id": "V-04",
+      "title": "交叉编译可复现：amd64/arm64 ELF 架构正确，同源码两次构建 sha256 一致",
+      "evidence": [
+        "evidence/build-verify.txt：idleleo/recover x amd64/arm64 均为 ELF64，Machine X86-64 / AArch64",
+        "amd64 idleleo 两次构建 sha256 相同：dab930ed72605dd1a816f9c3bfb8184664a9228ab9f9e32394db05a08a05e288",
+        "本地构建版本输出：idleleo 0.3.0-rc.2（Go）"
+      ]
+    },
+    {
+      "id": "V-05",
+      "title": "外部资产固定：Rill bundle 摘要与 RILL_CANONICAL_PIN.json 一致；CI 固定 GeoData 标签与摘要；资格/预览工作流只读不发布",
+      "evidence": [
+        "evidence/external-assets.txt：bundle sha256 c1122311… 与 pin.bundleSha256 一致；canonicalCommit e848ed00…；三架构 nativeHelpers 齐全",
+        "publish-go-bridge.yml:89-94 GeoData tag 202612212203 + geoip/geosite sha256 校验",
+        "go-release-qualification.yml:19-20、go-preview-qualification.yml:14-15、go-native-artifacts.yml:12-13 均 contents: read，不打 tag/不发 Release"
+      ]
+    },
+    {
+      "id": "V-06",
+      "title": "Bash 默认入口保持 v3.3.7：install.sh shell_version=3.3.7，辅助助手版本下限 3.3.7，未被 Go 通道替换",
+      "evidence": [
+        "evidence/env.txt：shell_version=3.3.7；RILL_NATIVE_HELPER_MIN_VERSION=3.3.7；v3.3.7 tag=380175139…",
+        "publish-shell-version.yml:395-408 创建/校验 Bash Release 并断言 tag 指向候选提交"
+      ]
+    }
+  ],
+  "out_of_scope_or_unverified": [
+    "未访问远端 GitHub Release/API 仓库核对线上资产与 CDN 传播；结论基于本地源码、工作流与既有审计证据文档。",
+    "3b2a5045… legacy pin 本地对象不可用（见 I-07），其身份与基线关系待 CI/远端核对。",
+    "未在真实 systemd/容器环境启动服务；systemd unit/timer、entrypoint 行为基于静态阅读与既有 CI 证据。",
+    "N11/R11 按用户裁决维持“不做”，记为已批准 INTENTIONAL_DIFFERENCE，不在本报告重开为缺陷。"
+  ]
+}

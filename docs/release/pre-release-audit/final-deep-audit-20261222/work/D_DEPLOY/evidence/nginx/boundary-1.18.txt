@@ -1,0 +1,14 @@
+# nginx 1.18 指令边界隔离验证（stock Ubuntu nginx/1.18.0）
+
+## A: http2 on;（无 quic 行）
+nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+2026/12/23 01:46:54 [emerg] 34690#34690: unknown directive "http2" in /tmp/nginx-a/nginx.conf:8
+nginx: configuration file /tmp/nginx-a/nginx.conf test failed
+
+## B: stream 块（未加载模块）
+nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+2026/12/23 01:46:54 [emerg] 34691#34691: unknown directive "stream" in /tmp/nginx-b/nginx.conf:5
+nginx: configuration file /tmp/nginx-b/nginx.conf test failed
+
+## C: 生成 TLS 站点中的 quic listen（见 T-ws-nginx-t.txt）
+2026/12/23 01:41:41 [emerg] 30300#30300: invalid parameter "quic" in /tmp/idleleo-d-nginx-1p20r5bo/nginx.conf:10

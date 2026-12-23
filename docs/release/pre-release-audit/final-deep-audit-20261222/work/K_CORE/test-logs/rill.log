@@ -1,0 +1,18 @@
+=== RUN   TestTripleAndReleaseVersionValidation
+--- PASS: TestTripleAndReleaseVersionValidation (0.00s)
+=== RUN   TestLoadPinAndSHA256SUMS
+--- PASS: TestLoadPinAndSHA256SUMS (0.00s)
+=== RUN   TestExtractHelperVerifiesMemberAndMode
+--- PASS: TestExtractHelperVerifiesMemberAndMode (0.01s)
+=== RUN   TestSHA256AndValidateScriptFile
+--- PASS: TestSHA256AndValidateScriptFile (0.00s)
+=== RUN   TestLoadIntentParsesNativeRill110NDJSON
+--- PASS: TestLoadIntentParsesNativeRill110NDJSON (0.00s)
+=== RUN   TestChildEnvWhitelistsOnlyNeededVariables
+--- PASS: TestChildEnvWhitelistsOnlyNeededVariables (0.00s)
+=== RUN   TestPrepareAndCommitWriteNativeCompatibleIntentLedger
+--- PASS: TestPrepareAndCommitWriteNativeCompatibleIntentLedger (0.01s)
+=== RUN   TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData
+--- PASS: TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.036s

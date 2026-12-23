@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "needs-fix",
+  "planPath": "/tmp/idleleo-audit-e/work/rootA/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "/tmp/idleleo-audit-e/work/rootA/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "d4d421b79d8750cc15c8b95ee94099977bdb0f6c68c5832222fa6a70d392bbb5",
+  "candidateVersion": "0.2.0-phase04（Go）",
+  "candidatePinned": false,
+  "recoverySha256": "5c98e350a3f9da1044d1882be59c181c5e656e3feebd2a3ce429779adbb65f38",
+  "metadataPath": "/tmp/idleleo-audit-e/work/rootA/etc/idleleo/v1/metadata.json",
+  "projectCronLines": 4,
+  "retainedCronLines": [
+    "*/5 * * * * /etc/idleleo/auto_update.sh",
+    "15 3 * * * /etc/idleleo/ssl_update.sh"
+  ],
+  "customItems": 5,
+  "customAcknowledged": true,
+  "permissionFixes": 1,
+  "rillStatus": "absent",
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)"
+  ],
+  "warnings": [
+    "custom-content:5 acknowledged for manual merge",
+    "permission-fix:etc/idleleo/cert/xray.key 0644->0600 private key permissions do not match the Xray service policy",
+    "candidate-unpinned: no --candidate-manifest given; sha256 d4d421b79d8750cc15c8b95ee94099977bdb0f6c68c5832222fa6a70d392bbb5 was computed locally and is not compared with a trusted release manifest",
+    "retained 2 legacy cron line(s) for jobs without a Go executor yet (auto_update.sh, ssl_update.sh)",
+    "degraded:auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)"
+  ]
+}

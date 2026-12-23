@@ -1,0 +1,8 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N07_reality_no_sni xray generate --mode reality --transport raw --target www.example.com:443 --out /tmp/idleleo-d-neg/N07_reality_no_sni/config.json --nginx-out /tmp/idleleo-d-neg/N07_reality_no_sni/nginx.conf --fragments-out /tmp/idleleo-d-neg/N07_reality_no_sni/frags --json
+exit: 2
+--stdout--
+
+--stderr--
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+reality mode requires --server-name or --domain
+

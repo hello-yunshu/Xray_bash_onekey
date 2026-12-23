@@ -1,0 +1,8 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N06_tls_no_domain xray generate --mode tls --transport ws --out /tmp/idleleo-d-neg/N06_tls_no_domain/config.json --nginx-out /tmp/idleleo-d-neg/N06_tls_no_domain/nginx.conf --fragments-out /tmp/idleleo-d-neg/N06_tls_no_domain/frags --json
+exit: 2
+--stdout--
+
+--stderr--
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+tls mode requires --domain
+

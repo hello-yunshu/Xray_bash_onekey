@@ -1,0 +1,19 @@
+{
+  "name": "help-change-set-inbound-port",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "change",
+    "set-inbound-port",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 236,
+  "log": "pty/help-change-set-inbound-port.log"
+}

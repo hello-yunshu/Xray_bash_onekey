@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "previousState": "COMMITTED",
+  "state": "COMMITTED",
+  "actions": [],
+  "requiresManual": true,
+  "rillUnchanged": true,
+  "message": "migration is committed; no implicit reverse. Restore the legacy entry manually if that is really intended."
+}

@@ -1,0 +1,23 @@
+# H_TESTS 本地只读复核记录（2026-12-23，候选 HEAD 50a277cbb）
+
+## 环境
+- 分支：audit/final-deep-audit-20261223；HEAD：50a277cbb4a10ba5f1359d65e9439b02073cfa6a
+- Go：wrapper 报 go1.27.4；GOROOT 解析到 toolchain@v0.0.1-go1.27.4；GOTOOLCHAIN=local 时报 go.mod requires >=1.27.4（工具链目录冲突），GOTOOLCHAIN=auto + 离线 vendor 可构建
+- 缺失：xray、qrencode、docker、可用 systemd 宿主；nginx 存在但未用于真机门禁
+
+## 已本地执行（只读 / 临时拷贝，未改产品代码与既有证据）
+1. `python3 i18n/tools/check_go_user_messages.py` → rc=0
+2. `python3 i18n/tools/translate_go.py --check` → rc=0（Go catalog 1684 messages）
+3. `python3 -m unittest discover -s tests/go-parity/parity/tests -p 'test_*.py'` → Ran 10 tests, OK
+4. 负向注入 7 例（临时拷贝 /tmp/H_TESTS_neg）→ 全部按设计失败，明细见 neg-results.json
+5. `GOFLAGS=-mod=vendor GOPROXY=off GOTOOLCHAIN=auto go build ./...` → rc=0（离线 vendor 可编译）
+6. `go test -count=1 ./internal/i18n/...` → ok 0.049s
+7. rc-final-20261220/checksums.sha256 复核：450 条 OK，0 条不匹配（证据未被篡改；但绑定旧提交，见 H-01）
+
+## 未能在本地复核（环境限制，不得记为通过）
+- 当前 HEAD 真机 F01-F28 夹具、systemd 三发行版矩阵、双机中转、arm64 用户态/整机、Docker build/entrypoint/compose、BBR/防火墙/fail2ban、公网 ACME DNS-01/EAB、生产签名发布通道
+- 全量 `go test ./...`（工具链/资源受限，仅抽 i18n 包与 fail-closed 套件）
+
+## 工作树状态（与 H-02 对应）
+- 排除本轮 work 目录后，git diff HEAD 列出 10 个产品文件 + 1 个工作流文件未提交，明细见 dirty-tree-files.txt / dirty-tree-numstat.txt
+- release gate 的 clean_native_source 要求源码检出干净，脏检出会被拒绝

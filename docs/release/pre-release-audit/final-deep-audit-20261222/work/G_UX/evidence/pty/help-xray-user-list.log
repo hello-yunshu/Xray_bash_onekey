@@ -1,0 +1,3 @@
+用法：idleleo xray user list [options]
+可用参数：--help --inbound VALUE --json --path VALUE
+此帮助不会做任何更改。

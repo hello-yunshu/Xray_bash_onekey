@@ -1,0 +1,16 @@
+{
+  "name": "help-useradd-fr",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--lang",
+    "fr",
+    "xray",
+    "user",
+    "add",
+    "--help"
+  ],
+  "exit_code": 0,
+  "mode": "pipe"
+}

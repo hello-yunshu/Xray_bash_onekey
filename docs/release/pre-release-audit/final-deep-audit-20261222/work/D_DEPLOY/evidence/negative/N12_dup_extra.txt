@@ -1,0 +1,8 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N12_dup_extra xray generate --mode reality --transport ws+ws --server-names www.example.com --target www.example.com:443 --out /tmp/idleleo-d-neg/N12_dup_extra/config.json --nginx-out /tmp/idleleo-d-neg/N12_dup_extra/nginx.conf --fragments-out /tmp/idleleo-d-neg/N12_dup_extra/frags --json
+exit: 2
+--stdout--
+
+--stderr--
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+unsupported transport "ws+ws" for mode reality
+

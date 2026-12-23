@@ -1,0 +1,18 @@
+{
+  "name": "help-speedtest",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "speedtest",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 165,
+  "log": "pty/help-speedtest.log"
+}

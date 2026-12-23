@@ -1,0 +1,1 @@
+{"schemaVersion":1,"activeEngine":"xray","role":"node","tls":"None","transport":"ws","runtimeConfigPath":"etc/idleleo/conf/xray/config.json","runtimeSha256":"1a074b2207b6911ea43b2a923b1aa64c9e064b2de82d4b91a1862add3b51db61","ownedResources":["usr/local/bin/xray","etc/idleleo/conf/xray/config.json"],"updatedAt":"2026-12-20T00:00:00Z"}

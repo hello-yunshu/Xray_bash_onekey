@@ -1,0 +1,7 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N04_port_high xray generate --mode none --transport ws --port 70000 --out /tmp/idleleo-d-neg/N04_port_high/config.json --nginx-out /tmp/idleleo-d-neg/N04_port_high/nginx.conf --fragments-out /tmp/idleleo-d-neg/N04_port_high/frags --json
+exit: 2
+--stdout--
+
+--stderr--
+端口必须在 1 到 65535 之间
+

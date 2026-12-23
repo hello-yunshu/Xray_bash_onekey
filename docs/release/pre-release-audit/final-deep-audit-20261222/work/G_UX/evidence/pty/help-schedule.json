@@ -1,0 +1,18 @@
+{
+  "name": "help-schedule",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "schedule",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 148,
+  "log": "pty/help-schedule.log"
+}

@@ -1,0 +1,95 @@
+{
+  "baseline": {
+    "goStarted": [
+      "nginx",
+      "xray"
+    ],
+    "systemctlCalls": [
+      "start xray",
+      "start nginx",
+      "stop nginx",
+      "stop xray"
+    ]
+  },
+  "delivery": {
+    "dockerfileSha256": "8243de535477e5f17d20747a1b87f15586ef5564bd72c9ffa3e0e39d8b6e59b9",
+    "entrypointSha256": "b8943e5811917f3765a0ea88e473079c1d32acaa28764c939a71ac55af4eb81e",
+    "goBranchUsesSystemctl": false
+  },
+  "down": {
+    "real": {
+      "mode": "direct",
+      "root": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/container-root",
+      "schemaVersion": 1,
+      "stopped": [
+        "xray",
+        "nginx"
+      ]
+    }
+  },
+  "gates": {
+    "realRootRc": 2,
+    "unknownFlagRc": 2,
+    "unmarkedRc": 2
+  },
+  "status": {
+    "empty": {
+      "inContainer": false,
+      "mode": "direct",
+      "nginx": {
+        "alive": false,
+        "config": false,
+        "pid": 0,
+        "pidFile": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/empty-root/run/idleleo/container-nginx.pid",
+        "required": false,
+        "source": "direct"
+      },
+      "root": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/empty-root",
+      "schemaVersion": 1,
+      "warnings": [
+        "manager metadata read: open /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/empty-root/etc/idleleo/v1/metadata.json: no such file or directory",
+        "metadata unreadable: manager metadata read: open /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/empty-root/etc/idleleo/v1/metadata.json: no such file or directory"
+      ],
+      "xray": {
+        "alive": false,
+        "config": false,
+        "pid": 0,
+        "pidFile": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/empty-root/run/idleleo/container-xray.pid",
+        "required": true,
+        "source": "direct"
+      }
+    }
+  },
+  "up": {
+    "real": {
+      "dryRun": false,
+      "mode": "direct",
+      "pids": {
+        "nginx": 15016,
+        "xray": 15013
+      },
+      "root": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/container-root",
+      "schemaVersion": 1,
+      "skipped": [],
+      "started": [
+        "xray",
+        "nginx"
+      ]
+    },
+    "repeat": {
+      "dryRun": false,
+      "mode": "direct",
+      "pids": {
+        "nginx": 15016,
+        "xray": 15013
+      },
+      "root": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F24/f24-work/container-root",
+      "schemaVersion": 1,
+      "skipped": [
+        "xray",
+        "nginx"
+      ],
+      "started": []
+    }
+  }
+}

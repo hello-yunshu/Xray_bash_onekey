@@ -1,0 +1,261 @@
+PASS generate reality rc=0 and wrote config: {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "b928c471-b159-59f3-88c0-89d7704ebf16",
+   
+PASS generate reality-ws rc=0 and wrote config: {
+  "mode": "reality",
+  "transport": "ws",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "8f784b3d-fd87-5afd-b768-ae1ed0a43594",
+    
+PASS generate tls-ws rc=0 and wrote config: {
+  "mode": "tls",
+  "transport": "ws",
+  "port": 10001,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "e961e765-9c74-56e6-89fd-09618f9458ff",
+      
+PASS generate tls-grpc rc=0 and wrote config: {
+  "mode": "tls",
+  "transport": "grpc",
+  "port": 10001,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "ef70ad24-d095-5189-9020-b75abaf36b42",
+    
+PASS generate tls-xhttp rc=0 and wrote config: {
+  "mode": "tls",
+  "transport": "xhttp",
+  "port": 11000,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "7bfe7803-7de6-5b0f-bb27-257c60e4d7ad",
+   
+PASS generate none-ws rc=0 and wrote config: {
+  "mode": "none",
+  "transport": "ws",
+  "port": 8080,
+  "publicPort": 8080,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "7ed2d2d3-9b70-575a-ab24-8403825777b6",
+     
+PASS reality config mode is 0600: 0o600
+PASS reality-ws config mode is 0600: 0o600
+PASS tls-ws config mode is 0600: 0o600
+PASS tls-grpc config mode is 0600: 0o600
+PASS tls-xhttp config mode is 0600: 0o600
+PASS none-ws config mode is 0600: 0o600
+PASS reality share rc=0: {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "b928c471-b159-59f3-88c0-89d7704ebf16",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareU
+PASS reality share mode: reality
+PASS reality share transport: raw
+PASS reality share uuid matches config client
+PASS reality share email: me@hey.run
+PASS reality share flow: xtls-rprx-vision
+PASS reality share host: example.com
+PASS reality share port is the config port: 8443
+PASS reality URI scheme: vless
+PASS reality URI user is the client uuid
+PASS reality URI authority: example.com:8443
+PASS reality URI encryption=none
+PASS reality URI flow
+PASS reality URI security
+PASS reality URI sni
+PASS reality URI fp
+PASS reality URI pbk equals the generated public key: xaNSvkGJA-khPqBuSx1TiUirmwcgFqNDLfSyEKcublQ
+PASS reality URI sid equals config shortId: ['85261f5ef5b0b460']
+PASS reality URI type=raw
+PASS reality URI has no spx without metadata
+PASS reality URI has no target (Bash template does): ['encryption', 'flow', 'fp', 'pbk', 'security', 'sid', 'sni', 'type']
+PASS reality URI fragment: idleleo-reality
+PASS reality share has no warnings: []
+PASS reality Clash line: proxies:
+PASS reality Clash line: - name: "idleleo-reality"
+PASS reality Clash line: type: vless
+PASS reality Clash line: server: example.com
+PASS reality Clash line: port: 8443
+PASS reality Clash line: uuid: b928c471-b159-59f3-88c0-89d7704ebf16
+PASS reality Clash line: network: tcp
+PASS reality Clash line: udp: true
+PASS reality Clash line: tls: true
+PASS reality Clash line: servername: example.com
+PASS reality Clash line: flow: xtls-rprx-vision
+PASS reality Clash line: client-fingerprint: chrome
+PASS reality Clash line: reality-opts:
+PASS reality Clash line: public-key: xaNSvkGJA-khPqBuSx1TiUirmwcgFqNDLfSyEKcublQ
+PASS reality Clash line: short-id: 85261f5ef5b0b460
+PASS reality Clash omits spider-x without metadata
+PASS generate preview and share agree on the Reality URI
+PASS generate preview and share agree on the Reality Clash proxy
+PASS reality share never rewrites the runtime config
+PASS reality share --public-port rc=0: {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "b928c471-b159-59f3-88c0-89d7704ebf16",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": 
+PASS public port overrides the URI port: 443
+PASS public port appears in the JSON view: 443
+PASS public port overrides the Clash port
+PASS --public-port never rewrites the runtime config
+PASS reality --transport ws generated two inbounds: 2
+PASS reality-ws companion share rc=0: {
+  "mode": "none",
+  "transport": "ws",
+  "uuid": "8f784b3d-fd87-5afd-b768-ae1ed0a43594",
+  "email": "ws@hey.run",
+  "host": "example.com",
+  "port": 10001,
+  "shareUri": "vless://8f784b3d-fd87-5afd-
+PASS companion inbound renders as plain ws: none/ws
+PASS companion share uses inbound 1 port: 10001
+PASS companion URI carries inbound 1 port
+PASS companion URI security=none
+PASS companion URI type=ws
+PASS generated companion ws path is a Bash-style random hex segment: /402a7/
+PASS companion URI path from wsSettings: ['/402a7/']
+PASS companion URI host
+PASS companion URI sets sni from the caller host (Bash none-ws has none)
+PASS companion URI has no flow
+PASS companion URI has no pbk
+PASS companion URI has no sid
+PASS companion URI has no spx
+PASS companion URI fragment: idleleo-none
+PASS companion Clash network=ws
+PASS companion Clash carries the ws path
+PASS companion Clash is not tls
+PASS out-of-range inbound rc=1: 操作失败：inbound index 9 out of range
+
+PASS out-of-range inbound renders no URI
+PASS loopback security=none share is refused as ambiguous: 操作失败：inbound listens on loopback 127.0.0.1 with security=none: public security is ambiguous between an Nginx TLS front and a plain public port; pass --public-security tls|none (use the install metadat
+PASS ambiguity refusal names the problem
+PASS ambiguity refusal names the remedy
+PASS ambiguous share renders no URI
+PASS tls-ws share with --public-security tls rc=0: {
+  "mode": "tls",
+  "transport": "ws",
+  "uuid": "e961e765-9c74-56e6-89fd-09618f9458ff",
+  "email": "me@hey.run",
+  "host": "example.com",
+  "port": 443,
+  "shareUri": "vless://e961e765-9c74-56e6-89f
+PASS tls-ws view: tls/ws
+PASS tls-ws public port is 443: 443
+PASS tls-ws share warns that the proxy terminates TLS: ["public-tls-terminated-by-proxy: runtime stream security is none, --public-security tls supplied by caller"]
+PASS tls-ws URI public port 443
+PASS tls-ws URI security=tls
+PASS tls-ws URI sni
+PASS tls-ws URI type=ws
+PASS generated tls-ws path is a Bash-style random hex segment: /58a1/
+PASS tls-ws URI path
+PASS tls-ws URI host
+PASS tls-ws URI has no fp (Bash always adds fp=chrome)
+PASS tls-ws URI has no flow
+PASS tls-ws Clash line: network: ws
+PASS tls-ws Clash line: tls: true
+PASS tls-ws Clash line: servername: example.com
+PASS tls-ws Clash line: ws-opts:
+PASS tls-ws Clash line: path: /58a1/
+PASS tls-ws Clash line: Host: example.com
+PASS tls-ws Clash omits client-fingerprint (Bash always adds it)
+PASS tls-ws Clash omits skip-cert-verify (Bash always adds it)
+PASS tls-ws share never rewrites the runtime config
+PASS tls-grpc share rc=0: {
+  "mode": "tls",
+  "transport": "grpc",
+  "uuid": "ef70ad24-d095-5189-9020-b75abaf36b42",
+  "email": "me@hey.run",
+  "host": "example.com",
+  "port": 443,
+  "shareUri": "vless://ef70ad24-d095-5189-9
+PASS tls-grpc transport
+PASS tls-grpc URI type=grpc
+PASS generated gRPC serviceName is a Bash-style random hex segment: 8e5fe13e
+PASS tls-grpc URI serviceName: ['8e5fe13e']
+PASS tls-grpc URI has no path
+PASS tls-grpc URI public port 443
+PASS tls-grpc Clash line: network: grpc
+PASS tls-grpc Clash line: grpc-opts:
+PASS tls-grpc Clash line: grpc-service-name: 8e5fe13e
+PASS tls-xhttp share rc=0: {
+  "mode": "tls",
+  "transport": "xhttp",
+  "uuid": "7bfe7803-7de6-5b0f-bb27-257c60e4d7ad",
+  "email": "me@hey.run",
+  "host": "example.com",
+  "port": 443,
+  "shareUri": "vless://7bfe7803-7de6-5b0f-
+PASS tls-xhttp transport
+PASS tls-xhttp URI type=xhttp
+PASS generated xhttp path is a Bash-style random hex segment: /7635b2e
+PASS tls-xhttp URI path
+PASS tls-xhttp URI security=tls
+PASS xhttp JSON has no Clash proxy: None
+PASS xhttp share warns instead of fabricating Clash: ["public-tls-terminated-by-proxy: runtime stream security is none, --public-security tls supplied by caller", "clash-xhttp-unsupported"]
+PASS tls-xhttp text share rc=0: mode=tls transport=xhttp uuid=7bfe7803-7de6-5b0f-bb27-257c60e4d7ad email=me@hey.run host=example.com port=443
+share: vless://7bfe7803-7de6-5b0f-bb27-257c60e4d7a
+PASS xhttp text output prints the warning
+PASS xhttp text output contains no Clash proxy
+PASS xhttp text output still carries the URI
+PASS none ws without --public-security is refused: 操作失败：inbound listens on loopback 127.0.0.1 with security=none: public security is ambiguous between an Nginx TLS front and a plain public port; pass --public-security tls|none (use the install metadat
+PASS none ws refusal names the ambiguity
+PASS none-ws share with --public-security none rc=0: {
+  "mode": "none",
+  "transport": "ws",
+  "uuid": "7ed2d2d3-9b70-575a-ab24-8403825777b6",
+  "email": "me@hey.run",
+  "host": "example.com",
+  "port": 8080,
+  "shareUri": "vless://7ed2d2d3-9b70-575a-a
+PASS none-ws view: none/ws
+PASS none-ws port is the config port: 8080
+PASS none-ws share has no warnings
+PASS none-ws URI security=none
+PASS none-ws URI type=ws
+PASS none-ws Clash is plain ws
+PASS none-ws Clash has no servername
+PASS none-ws text share rc=0: mode=none transport=ws uuid=7ed2d2d3-9b70-575a-ab24-8403825777b6 email=me@hey.run host=example.com port=8080
+share: vless://7ed2d2d3-9b70-575a-ab24-8403825777b6
+PASS none-ws text header: mode=none transport=ws uuid=7ed2d2d3-9b70-575a-ab24-8403825777b6 email=me@hey.run host=example.com port=8080
+PASS none-ws text output carries the share URI
+PASS none-ws text output appends the Clash proxy
+PASS invalid --public-security rc=1: 操作失败：--public-security must be tls, none or reality (got "bogus")
+
+PASS invalid --public-security is named
+PASS S8 share without --qr stays text-only: mode=reality transport=raw uuid=b928c471-b159-59f3-88c0-89d7704ebf16 email=me@hey.run host=example.com port=8443
+share: vless://b928c471-b159-59f3-88c0-89d7704e
+PASS S8 share line carries the URI: vless://b928c471-b159-59f3-88c0-89d7704ebf16@example.com:8443?encryption=none&fl
+== F18: 146 passed, 3 failed, 1.1s ==

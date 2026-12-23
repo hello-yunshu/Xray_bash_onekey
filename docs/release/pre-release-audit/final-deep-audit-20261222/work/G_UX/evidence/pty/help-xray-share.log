@@ -1,0 +1,4 @@
+用法：idleleo xray share [options]
+可用参数：--help --host VALUE --inbound VALUE --json --path VALUE --public-port
+VALUE --public-security VALUE --qr --user VALUE --write-info
+此帮助不会做任何更改。

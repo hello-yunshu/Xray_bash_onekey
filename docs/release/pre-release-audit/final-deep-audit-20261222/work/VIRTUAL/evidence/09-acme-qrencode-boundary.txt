@@ -1,0 +1,12 @@
+## ACME CA reachability (curl -s -o /dev/null -w http=%{http_code} time=%{time_total}s)
+https://acme-staging-v02.api.letsencrypt.org/directory http=200
+https://acme-v02.api.letsencrypt.org/directory http=000
+
+## local boundary
+- 沙箱无公网可解析域名、无公网入站端口；HTTP-01 / TLS-ALPN challenge 无法在本沙箱真实求解。
+- Pebble 官方 release 无预编译 linux_amd64 二进制；vendor 树不含 lego 测试依赖；本沙箱未做源码构建。
+- 产品 ACME 走 lego v5 库内实现（internal/acme），无外部 acme.sh/certbot 调用；CLI 必须显式 --directory 才联系 CA。
+
+## qrencode
+- apt 列表为空；archive.ubuntu.com 返回 403；aliyun 镜像可下 qrencode_4.1.1-1build2_amd64.deb，但依赖 libqrencode4 未解决。
+- 产品 --qr 在缺二进制时返回受控错误（terminalQR，internal/cli/xray.go）；本沙箱未完成真实 QR 渲染。

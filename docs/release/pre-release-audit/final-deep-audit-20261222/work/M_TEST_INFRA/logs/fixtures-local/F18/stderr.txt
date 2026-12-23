@@ -1,0 +1,18 @@
+FAIL S8 share --qr exits 0: 操作失败：qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)
+
+FAIL S8 --qr prints a QR matrix
+Traceback (most recent call last):
+  File "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/tests/go-parity/parity/features/fixture_support.py", line 290, in run_fixture
+    main(fixture)
+  File "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/tests/go-parity/parity/features/F18_test.py", line 405, in main
+    direct = subprocess.run(["qrencode", "-o", "-", "-t", "utf8"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/python3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'qrencode'
+FAIL uncaught exception

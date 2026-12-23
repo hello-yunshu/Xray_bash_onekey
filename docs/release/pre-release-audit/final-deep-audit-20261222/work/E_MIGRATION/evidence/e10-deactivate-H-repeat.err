@@ -1,0 +1,2 @@
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+manager metadata is not readable: manager metadata read: open /tmp/idleleo-audit-e/work/rootH/etc/idleleo/v1/metadata.json: no such file or directory

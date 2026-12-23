@@ -1,0 +1,31 @@
+{
+  "mode": "reality",
+  "transport": "xhttp",
+  "port": 443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "b9a18e9e-1d0a-5428-8656-fe93e4a37fe9",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "b9a18e9e-1d0a-5428-8656-fe93e4a37fe9",
+  "idc": "183dbb9469202e55",
+  "spiderX": "/api/status/o6bwwmef",
+  "shortId": "c105415be2d20b01",
+  "shortIds": [
+    "c105415be2d20b01"
+  ],
+  "privateKey": "9-Eti9jMQStMhgX4vGWG2W6Sd39KXZzPgCW_ZvJwpBs",
+  "publicKey": "Pfs8aIwAxxsSR8VcL-X8t1HxINFbZTDO1DaUzV3geGY",
+  "serverName": "www.example.com",
+  "target": "www.example.com:443",
+  "shareUri": "vless://b9a18e9e-1d0a-5428-8656-fe93e4a37fe9@www.example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.com&fp=chrome&pbk=Pfs8aIwAxxsSR8VcL-X8t1HxINFbZTDO1DaUzV3geGY&sid=c105415be2d20b01&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: www.example.com\n    port: 443\n    uuid: b9a18e9e-1d0a-5428-8656-fe93e4a37fe9\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: Pfs8aIwAxxsSR8VcL-X8t1HxINFbZTDO1DaUzV3geGY\n      short-id: c105415be2d20b01\n",
+  "warnings": []
+}

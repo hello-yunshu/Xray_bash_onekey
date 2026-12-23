@@ -1,0 +1,2 @@
+== F17 go=/tmp/gate-bin/idleleo bash=/tmp/bash-oracle host=x86_64
+UNSUPPORTED_ENVIRONMENT F17 needs root inside the container to install the PATH shims

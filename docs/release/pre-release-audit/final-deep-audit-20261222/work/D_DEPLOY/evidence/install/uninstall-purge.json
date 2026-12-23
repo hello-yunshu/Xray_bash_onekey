@@ -1,0 +1,13 @@
+{
+  "removed": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/conf/xray/traffic_blocker.json",
+    "etc/idleleo/conf/nginx",
+    "var/log/xray",
+    "etc/idleleo/backup"
+  ],
+  "serviceStopped": false,
+  "serviceDisabled": false,
+  "configPreserved": false,
+  "warnings": []
+}

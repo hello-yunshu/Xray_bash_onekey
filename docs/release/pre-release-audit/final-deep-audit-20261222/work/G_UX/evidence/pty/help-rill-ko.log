@@ -1,0 +1,11 @@
+사용법: idleleo rill <명령> [옵션]
+status | verify | diagnose | timeline | auto status
+mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+auto confirm|revoke | fuse-ack
+install (--bundle 파일 [--bundle-sha256 HEX] [--helper 파일 --helper-sha256 HEX]
+[--pin 파일] | --release-version X.Y.Z [--release-base-url URL]) --yes
+uninstall [--purge] --yes
+읽기 전용 명령은 root가 필요 없습니다. 변경 작업은 root와 표시된 경우 --yes가
+필요하며, 컨테이너 루트는 --container도 필요합니다.
+install은 canonical pin 또는 변경 불가능한 release SHA256SUMS로 번들을 검증하고,
+고정된 native helper를 실행한 뒤 공식 설치기를 실행합니다.

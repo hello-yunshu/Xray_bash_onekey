@@ -1,0 +1,30 @@
+## ELF headers (release-script flags: -trimpath -buildvcs=false -ldflags -s -w -X cli.Version=0.3.0-rc.2)
+-- idleleo-linux-amd64
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+-- idleleo-linux-arm64
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           AArch64
+-- idleleo-recover-linux-amd64
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+-- idleleo-recover-linux-arm64
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           AArch64
+
+## sha256 (build/)
+dab930ed72605dd1a816f9c3bfb8184664a9228ab9f9e32394db05a08a05e288  idleleo-linux-amd64
+481baf8fa1e46afa4363ae1cf9fdabf6fb87763da173daa075ca4d6aa843ff1f  idleleo-linux-arm64
+84895795ce9f87afcabe07af9e6b02bb2cbb608d174b3e949e23221940039b36  idleleo-recover-linux-amd64
+48c4e0ff4a699e95632de47b56a920bc198604ca6e794aaeeefb43c6614ff6c0  idleleo-recover-linux-arm64
+
+## reproducibility: amd64 idleleo built twice
+dab930ed72605dd1a816f9c3bfb8184664a9228ab9f9e32394db05a08a05e288  docs/release/pre-release-audit/final-deep-audit-20261222/work/I_RELEASE/evidence/build/idleleo-linux-amd64
+dab930ed72605dd1a816f9c3bfb8184664a9228ab9f9e32394db05a08a05e288  docs/release/pre-release-audit/final-deep-audit-20261222/work/I_RELEASE/evidence/build2/idleleo-linux-amd64
+
+## version run (amd64)
+idleleo 0.3.0-rc.2（Go）

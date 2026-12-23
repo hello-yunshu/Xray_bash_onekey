@@ -1,0 +1,29 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N13_redirect_eq_port xray generate --mode none --transport ws --port 10001 --redirect-port 10001 --out /tmp/idleleo-d-neg/N13_redirect_eq_port/config.json --nginx-out /tmp/idleleo-d-neg/N13_redirect_eq_port/nginx.conf --fragments-out /tmp/idleleo-d-neg/N13_redirect_eq_port/frags --json
+exit: 0
+--stdout--
+{
+  "mode": "none",
+  "transport": "ws",
+  "port": 10001,
+  "publicPort": 10001,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e",
+  "idc": "12ae6c2db2f849f5",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e@127.0.0.1:10001?encryption=none&security=none&type=ws&path=/c82ca2d5d1e66d4/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 10001\n    uuid: 5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e\n    network: ws\n    udp: true\n    ws-opts:\n      path: /c82ca2d5d1e66d4/\n",
+  "warnings": []
+}
+
+--stderr--
+

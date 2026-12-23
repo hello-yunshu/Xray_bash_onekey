@@ -1,0 +1,20 @@
+{
+  "name": "help-xray-config-edit",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "xray",
+    "config",
+    "edit",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 796,
+  "log": "pty/help-xray-config-edit.log"
+}

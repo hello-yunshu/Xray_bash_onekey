@@ -1,0 +1,19 @@
+{
+  "name": "err-bad-lang",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--lang",
+    "xx",
+    "status"
+  ],
+  "env": {},
+  "mode": "pipe",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 2,
+  "bytes": 1013,
+  "log": "pty/err-bad-lang.log"
+}

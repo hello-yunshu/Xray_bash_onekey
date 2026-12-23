@@ -1,0 +1,176 @@
+=== status ===
+未安装：缺少管理器 metadata；只读命令不会创建文件
+[exit=3]
+
+=== show ===
+权限不足：此命令需要 root 权限
+[exit=6]
+
+=== config inspect ===
+操作失败：lstat /etc/idleleo: no such file or directory
+[exit=1]
+
+=== schedule status ===
+installed=false interval=3600s timer=not-installed releaseChannel=false
+jobs=auto-update,cert-renew,geodata-refresh,stats-collect
+degraded=auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)
+[exit=0]
+
+=== bridge status ===
+state= verdict= entry= rill=
+scheduledJobs=[]
+[exit=0]
+
+=== bridge audit ===
+verdict: blocked
+role:  tls:  transport: 
+legacy:  xray:  users: 0 runtime: 
+entry: /usr/bin/idleleo
+rill: absent installed=false mode= age=0s
+certRenewalInventory: complete=false domain= writers=0 blockers=0
+customItems: 0 permissionFixes: 0
+finding[block]: legacy-metadata-missing no install_config.json; cannot classify the installation
+[exit=0]
+
+=== rill status ===
+installed=false status=absent enabled=false mode= observationAge=0s
+[exit=0]
+
+=== stats ===
+统计查询需要 root 权限
+[exit=5]
+
+=== service status ===
+xray.service active=exit-1 enabled=exit-1
+nginx.service active=exit-1 enabled=enabled
+idleleo-schedule.timer active=exit-1 enabled=exit-1
+[exit=0]
+
+=== net firewall status ===
+state=/etc/idleleo/managed_ports.json installed=false
+ports: tcp= udp=
+[exit=0]
+
+=== tcp status ===
+supported: true
+goos: linux
+kernel: 6.6.95.bck.4-rc6-amd64
+congestion: reno bbr
+managed: path=/etc/sysctl.d/90-idleleo-tcp.conf exists=false owned=false mode=0000 sha256=
+当前： net.core.default_qdisc=fq_codel net.ipv4.tcp_congestion_control=bbr
+state: none (/var/lib/idleleo/tcp/state.json)
+[exit=0]
+
+=== fail2ban status ===
+installed=false
+hint=install fail2ban first: apt-get install -y fail2ban
+[exit=0]
+
+=== backup verify --archive /nonexistent ===
+操作失败：open /nonexistent: no such file or directory
+[exit=1]
+
+=== update status ===
+configured=false channel= manifest=
+installPath= current= sha256= appliedAt=
+[exit=0]
+
+=== ops summary ===
+未安装：缺少管理器 metadata；只读命令不会创建文件
+[exit=3]
+
+=== xray cert status ===
+cert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=
+renewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false
+[exit=0]
+
+=== xray balance list ===
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+[exit=2]
+
+=== xray guard show ===
+tls= applicable=false status=not-applicable enabled=false policy= metadataSynced=false
+warning=manager metadata is unavailable; runtime artifacts only
+[exit=0]
+
+=== xray tls ===
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+[exit=2]
+
+=== xray block status ===
+操作失败：lstat /etc/idleleo: no such file or directory
+[exit=1]
+
+=== xray logs show ===
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+[exit=2]
+
+=== metadata export --out /tmp/meta-out-audit.json ===
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+manager metadata is not readable: manager metadata not installed: lstat /etc/idleleo: no such file or directory
+[exit=3]
+
+=== container status ===
+root=/ inContainer=false mode=direct
+xray: required=true config=false pid=0 alive=false source=direct
+nginx: required=false config=false pid=0 alive=false source=direct
+warning=manager metadata not installed: lstat /etc/idleleo: no such file or directory
+warning=metadata unreadable: manager metadata not installed: lstat /etc/idleleo: no such file or directory
+[exit=0]
+
+=== speedtest --timeout 1 --samples 1 ===
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+[exit=2]
+

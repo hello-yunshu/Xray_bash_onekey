@@ -1,0 +1,6 @@
+nginx 1.26.1 (official nginx.org jammy deb, extracted, NOT installed on host):
+  source: https://nginx.org/packages/ubuntu/pool/nginx/n/nginx/nginx_1.26.1-2~jammy_amd64.deb
+  deb SHA256: f0fd1c6de955f56d3b372f0eb4dbd813214b39aa9841866ee93c06e6b2502015
+  binary SHA256: 96afb894a1f6dd175103631aa149aeaf4dd4b40ab6bdb44b507e275dfec7d8f2
+  binary: work/VIRTUAL/bin/nginx-1.26.1 (1,644,112 bytes, dynamically linked, no missing libs)
+  build: --with-http_v2_module --with-http_v3_module --with-stream (+stream_realip/ssl/preread)

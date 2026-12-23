@@ -1,0 +1,692 @@
+{
+  "total_keys": 1684,
+  "languages": [
+    "zh",
+    "en",
+    "fr",
+    "ru",
+    "ko",
+    "fa"
+  ],
+  "issues": [
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.breadcrumb",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Menu'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.certStatus.durationMinutes",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%d minutes'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.port",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Port'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.transport",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Transport'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.xray",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Xray'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.xray",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Xray'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.xray",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Xray'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.xray",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Xray'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "version",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'idleleo %s (Go)\\n'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ru",
+      "key": "version",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'idleleo %s (Go)\\n'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ko",
+      "key": "version",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'idleleo %s (Go)\\n'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fa",
+      "key": "version",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'idleleo %s (Go)\\n'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.backup.result.sha256",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'SHA-256: %s'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.backup.result.sha256",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'SHA-256: %s'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.backup.result.sha256",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'SHA-256: %s'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.port.breadcrumb",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Port'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.label.separator",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: ': '"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.label.separator",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: ': '"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.label.separator",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: ': '"
+    },
+    {
+      "severity": "P2",
+      "lang": "ru",
+      "key": "menu.label.pair",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s: %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ko",
+      "key": "menu.label.pair",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s: %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fa",
+      "key": "menu.label.pair",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s: %s'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.ia.services",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Services'"
+    },
+    {
+      "severity": "P2",
+      "lang": "en",
+      "key": "menu.network.balance.error.realityUpstream",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.network.balance.error.realityUpstream",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ru",
+      "key": "menu.network.balance.error.realityUpstream",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ko",
+      "key": "menu.network.balance.error.realityUpstream",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fa",
+      "key": "menu.network.balance.error.realityUpstream",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.users.compact.uuid",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'UUID'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.users.compact.uuid",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'UUID'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.users.compact.uuid",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'UUID'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.users.compact.uuid",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'UUID'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.users.compact.uuid",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'UUID'"
+    },
+    {
+      "severity": "P2",
+      "lang": "en",
+      "key": "cli.doctor.check.nginxMissing",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "en",
+      "key": "cli.doctor.check.nginxConfigMissing",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "en",
+      "key": "cli.doctor.check.nginxRejected",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "en",
+      "key": "cli.doctor.check.nginxAccepted",
+      "kind": "forbidden_casing",
+      "detail": "forbidden casing 'nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.doctor.area.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.doctor.area.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.doctor.area.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.doctor.area.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.doctor.area.nginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.doctor.page",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Page %d / %d'"
+    },
+    {
+      "severity": "P2",
+      "lang": "zh",
+      "key": "menu.stats.otherCounter",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s = %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.stats.otherCounter",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s = %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ru",
+      "key": "menu.stats.otherCounter",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s = %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "ko",
+      "key": "menu.stats.otherCounter",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s = %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fa",
+      "key": "menu.stats.otherCounter",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '%s = %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.stats.confirmEnable",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Enable the Xray stats API on 127.0.0.1:10085? Xray will validate the config and restart.'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.stats.confirmDisable",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Disable traffic statistics and remove api/stats/policy from the runtime config?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.stats.confirmReset",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Reset all Xray traffic counters now?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.stats.actionDone",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Traffic statistics action completed: %s'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rill.action.upgrade",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Upgrade Rill AI engine'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rill.action.failed",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Rill action failed; see details below.'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rill.action.done",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Rill action completed.'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rill.confirm.install",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Install or repair the Rill AI engine from the pinned bundle?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rill.confirm.uninstall",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Uninstall the Rill engine? The host config is frozen to observe-only first.'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.rill.mode.normal",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'normal'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rillml.unavailable",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'RillML status is unavailable (agent not installed or not responding).'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rillml.confirm.install",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Install RillML now?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rillml.confirm.upgrade",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Upgrade RillML now?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rillml.confirm.reinstall",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Reinstall RillML now?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.rillml.confirm.rollback",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Rollback RillML to the previous version now?'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.type.realitySub",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: '5 deployment schemes'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.install.type.transportSub",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx+TLS / ONLY'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.install.type.transportSub",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx+TLS / ONLY'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.install.type.transportSub",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx+TLS / ONLY'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.install.type.transportSub",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx+TLS / ONLY'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.install.type.transportSub",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Nginx+TLS / ONLY'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.install.reality.transport",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.install.reality.transport",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.install.reality.transport",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.install.reality.transport",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.install.reality.transport",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP'"
+    },
+    {
+      "severity": "P3",
+      "lang": "zh",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP + Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fr",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP + Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ru",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP + Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "ko",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP + Nginx'"
+    },
+    {
+      "severity": "P3",
+      "lang": "fa",
+      "key": "menu.install.reality.transportNginx",
+      "kind": "english_residue_invariant",
+      "detail": "preserved token/format: 'Reality + ws/gRPC/xHTTP + Nginx'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.only.warning",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'ONLY mode has no transport encryption; continue only for trusted backends.'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.listenPrompt",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Listen address (default 127.0.0.1)'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.invalidListen",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Enter a valid IP address'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.certPathPrompt",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Certificate file path'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.keyPathPrompt",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Private key file path'"
+    },
+    {
+      "severity": "P2",
+      "lang": "fr",
+      "key": "menu.install.invalidCertPath",
+      "kind": "english_residue_prose",
+      "detail": "untranslated prose: 'Enter an absolute path'"
+    }
+  ],
+  "stats": {
+    "zh": {
+      "total": 1684,
+      "missing": 0,
+      "empty": 0,
+      "residue_prose": 1,
+      "residue_invariant": 7,
+      "placeholder": 0,
+      "token_dropped": 0
+    },
+    "en": {
+      "total": 1684,
+      "missing": 0,
+      "empty": 0,
+      "residue_prose": 0,
+      "residue_invariant": 0,
+      "placeholder": 0,
+      "token_dropped": 0
+    },
+    "fr": {
+      "total": 1684,
+      "missing": 0,
+      "empty": 0,
+      "residue_prose": 25,
+      "residue_invariant": 13,
+      "placeholder": 0,
+      "token_dropped": 0
+    },
+    "ru": {
+      "total": 1684,
+      "missing": 0,
+      "empty": 0,
+      "residue_prose": 3,
+      "residue_invariant": 9,
+      "placeholder": 0,
+      "token_dropped": 0
+    },
+    "ko": {
+      "total": 1684,
+      "missing": 0,
+      "empty": 0,
+      "residue_prose": 3,
+      "residue_invariant": 9,
+      "placeholder": 0,
+      "token_dropped": 0
+    },
+    "fa": {
+      "total": 1684,
+      "missing": 0,
+      "empty": 0,
+      "residue_prose": 3,
+      "residue_invariant": 7,
+      "placeholder": 0,
+      "token_dropped": 0
+    }
+  }
+}

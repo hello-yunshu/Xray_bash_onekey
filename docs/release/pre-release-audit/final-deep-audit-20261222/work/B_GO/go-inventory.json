@@ -1,0 +1,2936 @@
+{
+  "schemaVersion": 1,
+  "agent": "B-GO",
+  "note": "Entries enumerated from Go source. CLI flag vocabulary comes from internal/cli/flags.go commandFlags; value/bool classification for multiline append() forms is approximate and the source table is authoritative.",
+  "count": 183,
+  "entries": [
+    {
+      "id": "B-001",
+      "category": "entrypoint",
+      "entry": "idleleo (primary manager CLI)",
+      "source": "cmd/idleleo/main.go:17",
+      "behavior": "Parses --root/--lang/--json/--help/--version then dispatches to cli.Run; exits with command code.",
+      "defaults": "root=/; lang=zh; json=false",
+      "status": "implemented",
+      "runtime_deps": [
+        "Go runtime"
+      ]
+    },
+    {
+      "id": "B-002",
+      "category": "entrypoint",
+      "entry": "idleleo-recover (recovery binary)",
+      "source": "cmd/idleleo-recover/main.go:2",
+      "behavior": "Installed at /opt/idleleo/recovery/idleleo-recover; converges a bridge/journal interruption; bridge.Recover.",
+      "defaults": "root=/; container=false",
+      "status": "implemented",
+      "runtime_deps": [
+        "Go runtime"
+      ]
+    },
+    {
+      "id": "B-003",
+      "category": "entrypoint",
+      "entry": "parity-adapter (L0 differential harness only)",
+      "source": "cmd/parity-adapter/main.go:1",
+      "behavior": "Exposes internal/compat pure functions to the Phase 00 harness; explicitly not a management entrypoint.",
+      "defaults": "n/a",
+      "status": "implemented",
+      "runtime_deps": [
+        "Go runtime"
+      ]
+    },
+    {
+      "id": "B-004",
+      "category": "cli-command",
+      "entry": "status",
+      "source": "internal/cli/cli.go::dispatch/status",
+      "behavior": "Whitelisted command path; dispatched via dispatch/status.",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-005",
+      "category": "cli-command",
+      "entry": "show",
+      "source": "internal/cli/cli.go::dispatch/show",
+      "behavior": "Whitelisted command path; dispatched via dispatch/show.",
+      "defaults": {
+        "flags": [
+          "path"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-006",
+      "category": "cli-command",
+      "entry": "config inspect",
+      "source": "internal/cli/cli.go::configCommand",
+      "behavior": "Whitelisted command path; dispatched via configCommand.",
+      "defaults": {
+        "flags": [
+          "path"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-007",
+      "category": "cli-command",
+      "entry": "change set-inbound-port",
+      "source": "internal/cli/cli.go::changeCommand",
+      "behavior": "Whitelisted command path; dispatched via changeCommand.",
+      "defaults": {
+        "flags": [
+          "fault",
+          "inbound",
+          "path",
+          "port",
+          "sandbox",
+          "service",
+          "validator"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-008",
+      "category": "cli-command",
+      "entry": "change recover",
+      "source": "internal/cli/cli.go::changeCommand/changeRecover",
+      "behavior": "Whitelisted command path; dispatched via changeCommand/changeRecover.",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-009",
+      "category": "cli-command",
+      "entry": "xray generate",
+      "source": "internal/cli/xray.go::xrayGenerate",
+      "behavior": "Whitelisted command path; dispatched via xrayGenerate.",
+      "defaults": {
+        "flags": [
+          "backend",
+          "cert",
+          "cert-key",
+          "domain",
+          "email",
+          "flow",
+          "fragments-out",
+          "from-config",
+          "grpc-port",
+          "listen",
+          "mode",
+          "nginx-out",
+          "out",
+          "path",
+          "port",
+          "private-key",
+          "private-key-file",
+          "public-port",
+          "redirect-port",
+          "role",
+          "server-names",
+          "service-name",
+          "short-id",
+          "target",
+          "transport",
+          "unknown-sni-policy",
+          "uuid",
+          "uuid5",
+          "ws-port",
+          "xhttp-port"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-010",
+      "category": "cli-command",
+      "entry": "xray install",
+      "source": "internal/cli/xray.go::xrayInstall",
+      "behavior": "Whitelisted command path; dispatched via xrayInstall.",
+      "defaults": {
+        "flags": [
+          "backend",
+          "binary",
+          "cert",
+          "cert-key",
+          "domain",
+          "email",
+          "flow",
+          "grpc-port",
+          "listen",
+          "listen-port",
+          "local-ip",
+          "mode",
+          "nginx-bin",
+          "path",
+          "port",
+          "private-key",
+          "private-key-file",
+          "public-port",
+          "redirect-port",
+          "role",
+          "server-names",
+          "service-name",
+          "short-id",
+          "target",
+          "transport",
+          "unknown-sni-policy",
+          "uuid",
+          "uuid5",
+          "ws-port",
+          "xhttp-port"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-011",
+      "category": "cli-command",
+      "entry": "xray uninstall",
+      "source": "internal/cli/xray.go::xrayUninstall",
+      "behavior": "Whitelisted command path; dispatched via xrayUninstall.",
+      "defaults": {
+        "flags": [
+          "container",
+          "keep-nginx-conf",
+          "purge"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-012",
+      "category": "cli-command",
+      "entry": "xray recover",
+      "source": "internal/cli/xray.go::xrayRecover",
+      "behavior": "Whitelisted command path; dispatched via xrayRecover.",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-013",
+      "category": "cli-command",
+      "entry": "xray share",
+      "source": "internal/cli/xray.go::xrayShare/collectShareInfo",
+      "behavior": "Whitelisted command path; dispatched via xrayShare/collectShareInfo.",
+      "defaults": {
+        "flags": [
+          "host",
+          "inbound",
+          "path",
+          "public-port",
+          "public-security",
+          "qr",
+          "user",
+          "write-info"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-014",
+      "category": "cli-command",
+      "entry": "xray relay",
+      "source": "internal/cli/xray.go::xrayRelay",
+      "behavior": "Whitelisted command path; dispatched via xrayRelay.",
+      "defaults": {
+        "flags": [
+          "force",
+          "listen-address",
+          "listen-port",
+          "out",
+          "target"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-015",
+      "category": "cli-command",
+      "entry": "xray user list",
+      "source": "internal/cli/xray.go::xrayUser(list)",
+      "behavior": "Whitelisted command path; dispatched via xrayUser(list).",
+      "defaults": {
+        "flags": [
+          "inbound",
+          "path"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-016",
+      "category": "cli-command",
+      "entry": "xray balance list",
+      "source": "internal/cli/balance.go::xrayBalance(list)",
+      "behavior": "Requires a mandatory positional/value flag; without it the CLI prints usage (exit 2) rather than a default view.",
+      "defaults": {
+        "flags": [
+          "upstream"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "partial",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-017",
+      "category": "cli-command",
+      "entry": "xray balance add",
+      "source": "internal/cli/balance.go::xrayBalance(add)",
+      "behavior": "Whitelisted command path; dispatched via xrayBalance(add).",
+      "defaults": {
+        "flags": [
+          "container",
+          "host",
+          "port",
+          "probe",
+          "upstream",
+          "weight"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-018",
+      "category": "cli-command",
+      "entry": "xray balance remove",
+      "source": "internal/cli/balance.go::xrayBalance(remove)",
+      "behavior": "Whitelisted command path; dispatched via xrayBalance(remove).",
+      "defaults": {
+        "flags": [
+          "container",
+          "host",
+          "port",
+          "upstream"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-019",
+      "category": "cli-command",
+      "entry": "xray tls",
+      "source": "internal/cli/nginxtls.go::xrayTLS",
+      "behavior": "Requires a mandatory positional/value flag; without it the CLI prints usage (exit 2) rather than a default view.",
+      "defaults": {
+        "flags": [
+          "container",
+          "version"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "partial",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-020",
+      "category": "cli-command",
+      "entry": "xray guard show",
+      "source": "internal/cli/guard.go::xrayGuard",
+      "behavior": "Whitelisted command path; dispatched via xrayGuard.",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-021",
+      "category": "cli-command",
+      "entry": "xray guard set",
+      "source": "internal/cli/guard.go::xrayGuard",
+      "behavior": "Whitelisted command path; dispatched via xrayGuard.",
+      "defaults": {
+        "flags": [
+          "decoy-cert",
+          "decoy-domain",
+          "decoy-ip",
+          "decoy-key",
+          "policy"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-022",
+      "category": "cli-command",
+      "entry": "xray cert clear",
+      "source": "internal/cli/cert.go::xrayCertClear",
+      "behavior": "Whitelisted command path; dispatched via xrayCertClear.",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run",
+          "expected-plan-sha256",
+          "include-plan-sha256",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-023",
+      "category": "cli-command",
+      "entry": "xray cert status",
+      "source": "internal/cli/cert.go::xrayCertStatus",
+      "behavior": "Whitelisted command path; dispatched via xrayCertStatus.",
+      "defaults": {
+        "flags": [
+          "cert",
+          "key"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-024",
+      "category": "cli-command",
+      "entry": "xray config edit",
+      "source": "internal/cli/xrayedit.go::xrayConfigEdit",
+      "behavior": "Whitelisted command path; dispatched via xrayConfigEdit.",
+      "defaults": {
+        "flags": [
+          "add-transport",
+          "listen",
+          "path",
+          "port",
+          "public-port",
+          "redirect-port",
+          "transport",
+          "ws-path",
+          "xhttp-path"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-025",
+      "category": "cli-command",
+      "entry": "xray logs show",
+      "source": "internal/cli/xraylogs.go::xrayLogs(show)",
+      "behavior": "Requires a mandatory positional/value flag; without it the CLI prints usage (exit 2) rather than a default view.",
+      "defaults": {
+        "flags": [
+          "follow",
+          "kind",
+          "lines"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "partial",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-026",
+      "category": "cli-command",
+      "entry": "xray logs clean",
+      "source": "internal/cli/xraylogs.go::xrayLogs(clean)",
+      "behavior": "Whitelisted command path; dispatched via xrayLogs(clean).",
+      "defaults": {
+        "flags": [
+          "container",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-027",
+      "category": "cli-command",
+      "entry": "xray logs rotate",
+      "source": "internal/cli/xraylogs.go::xrayLogs(rotate)",
+      "behavior": "Whitelisted command path; dispatched via xrayLogs(rotate).",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-028",
+      "category": "cli-command",
+      "entry": "xray traffic",
+      "source": "internal/cli/traffic.go::xrayTraffic",
+      "behavior": "Whitelisted command path; dispatched via xrayTraffic.",
+      "defaults": {
+        "flags": [
+          "duration",
+          "interface",
+          "port"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-029",
+      "category": "cli-command",
+      "entry": "xray nginx-files",
+      "source": "internal/cli/nginxfiles.go::xrayNginxFiles",
+      "behavior": "Whitelisted command path; dispatched via xrayNginxFiles.",
+      "defaults": {
+        "flags": [
+          "container",
+          "content",
+          "name",
+          "upstream"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-030",
+      "category": "cli-command",
+      "entry": "xray block",
+      "source": "internal/cli/xrayblock.go::xrayBlock",
+      "behavior": "Requires a mandatory positional/value flag; without it the CLI prints usage (exit 2) rather than a default view.",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run",
+          "geodata-url",
+          "kind",
+          "no-probe",
+          "no-restart",
+          "path",
+          "value",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "partial",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-031",
+      "category": "cli-command",
+      "entry": "fail2ban status",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-032",
+      "category": "cli-command",
+      "entry": "fail2ban install",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(install)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(install).",
+      "defaults": {
+        "flags": [
+          "container",
+          "no-nginx-no-host",
+          "no-nginx-tls-error"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-033",
+      "category": "cli-command",
+      "entry": "fail2ban uninstall",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(uninstall)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(uninstall).",
+      "defaults": {
+        "flags": [
+          "container",
+          "force"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-034",
+      "category": "cli-command",
+      "entry": "fail2ban banned",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(banned)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(banned).",
+      "defaults": {
+        "flags": [
+          "jail"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-035",
+      "category": "cli-command",
+      "entry": "fail2ban unban",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(unban)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(unban).",
+      "defaults": {
+        "flags": [
+          "ip",
+          "jail"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-036",
+      "category": "cli-command",
+      "entry": "fail2ban trust add",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(trust add)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(trust add).",
+      "defaults": {
+        "flags": [
+          "container",
+          "ip",
+          "jail"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-037",
+      "category": "cli-command",
+      "entry": "fail2ban trust del",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(trust del)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(trust del).",
+      "defaults": {
+        "flags": [
+          "container",
+          "ip",
+          "jail"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-038",
+      "category": "cli-command",
+      "entry": "fail2ban jail enable",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(jail enable)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(jail enable).",
+      "defaults": {
+        "flags": [
+          "container",
+          "name"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-039",
+      "category": "cli-command",
+      "entry": "fail2ban jail disable",
+      "source": "internal/cli/fail2ban.go::fail2banCommand(jail disable)",
+      "behavior": "Whitelisted command path; dispatched via fail2banCommand(jail disable).",
+      "defaults": {
+        "flags": [
+          "container",
+          "name"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-040",
+      "category": "cli-command",
+      "entry": "xray user add",
+      "source": "internal/cli/xray.go::xrayUser(add)",
+      "behavior": "Whitelisted command path; dispatched via xrayUser(add).",
+      "defaults": {
+        "flags": [
+          "api-server",
+          "email",
+          "fault",
+          "flow",
+          "inbound",
+          "level",
+          "path",
+          "sandbox",
+          "service",
+          "short-id",
+          "uuid",
+          "validator",
+          "xray"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-041",
+      "category": "cli-command",
+      "entry": "xray user remove",
+      "source": "internal/cli/xray.go::xrayUser(remove)",
+      "behavior": "Whitelisted command path; dispatched via xrayUser(remove).",
+      "defaults": {
+        "flags": [
+          "api-server",
+          "email",
+          "fault",
+          "flow",
+          "inbound",
+          "level",
+          "path",
+          "sandbox",
+          "service",
+          "short-id",
+          "uuid",
+          "validator",
+          "xray"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-042",
+      "category": "cli-command",
+      "entry": "xray api status",
+      "source": "internal/cli/xray.go::xrayAPICommand(status)",
+      "behavior": "Whitelisted command path; dispatched via xrayAPICommand(status).",
+      "defaults": {
+        "flags": [
+          "api-server",
+          "path",
+          "sandbox",
+          "xray"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-043",
+      "category": "cli-command",
+      "entry": "xray api enable",
+      "source": "internal/cli/xray.go::xrayAPICommand(enable)",
+      "behavior": "Whitelisted command path; dispatched via xrayAPICommand(enable).",
+      "defaults": {
+        "flags": [
+          "api-port",
+          "api-server",
+          "fault",
+          "path",
+          "sandbox",
+          "service",
+          "validator",
+          "xray"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-044",
+      "category": "cli-command",
+      "entry": "xray user uuid",
+      "source": "internal/cli/xray.go::xrayUser(uuid)",
+      "behavior": "Whitelisted command path; dispatched via xrayUser(uuid).",
+      "defaults": {
+        "flags": [
+          "email",
+          "fault",
+          "inbound",
+          "new-uuid",
+          "path",
+          "sandbox",
+          "service",
+          "uuid",
+          "uuid5",
+          "validator"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-045",
+      "category": "cli-command",
+      "entry": "xray cert issue",
+      "source": "internal/cli/cert.go::xrayCert(issue)",
+      "behavior": "Whitelisted command path; dispatched via xrayCert(issue).",
+      "defaults": {
+        "flags": [
+          "account-dir",
+          "account-key",
+          "ca-cert",
+          "cert-group",
+          "cert-out",
+          "challenge",
+          "directory",
+          "dns-hook",
+          "dns-nameserver",
+          "dns-polling-interval",
+          "dns-propagation-timeout",
+          "dns-provider",
+          "dns-resolver",
+          "dns-tsig-algorithm",
+          "dns-tsig-key",
+          "dns-tsig-secret",
+          "dns-zone",
+          "domain",
+          "eab-hmac",
+          "eab-kid",
+          "email",
+          "key-out",
+          "reload-command",
+          "renew-before",
+          "state",
+          "webroot"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-046",
+      "category": "cli-command",
+      "entry": "xray cert revoke",
+      "source": "internal/cli/cert.go::xrayCertRevoke",
+      "behavior": "Whitelisted command path; dispatched via xrayCertRevoke.",
+      "defaults": {
+        "flags": [
+          "account-dir",
+          "account-key",
+          "ca-cert",
+          "cert-group",
+          "cert-out",
+          "challenge",
+          "directory",
+          "dns-hook",
+          "dns-nameserver",
+          "dns-polling-interval",
+          "dns-propagation-timeout",
+          "dns-provider",
+          "dns-resolver",
+          "dns-tsig-algorithm",
+          "dns-tsig-key",
+          "dns-tsig-secret",
+          "dns-zone",
+          "domain",
+          "eab-hmac",
+          "eab-kid",
+          "email",
+          "insecure-skip-verify",
+          "key-out",
+          "production",
+          "reload-command",
+          "renew-before",
+          "state",
+          "webroot"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-047",
+      "category": "cli-command",
+      "entry": "xray cert auto-update",
+      "source": "internal/cli/cert.go::xrayCertAutoUpdate",
+      "behavior": "Whitelisted command path; dispatched via xrayCertAutoUpdate.",
+      "defaults": {
+        "flags": [
+          "cert-out",
+          "container",
+          "domain",
+          "key-out",
+          "webroot"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-048",
+      "category": "cli-command",
+      "entry": "xray cert renew",
+      "source": "internal/cli/cert.go::xrayCert(renew)",
+      "behavior": "Whitelisted command path; dispatched via xrayCert(renew).",
+      "defaults": {
+        "flags": [
+          "account-dir",
+          "account-key",
+          "ca-cert",
+          "cert-group",
+          "cert-out",
+          "challenge",
+          "directory",
+          "dns-hook",
+          "dns-nameserver",
+          "dns-polling-interval",
+          "dns-propagation-timeout",
+          "dns-provider",
+          "dns-resolver",
+          "dns-tsig-algorithm",
+          "dns-tsig-key",
+          "dns-tsig-secret",
+          "dns-zone",
+          "domain",
+          "eab-hmac",
+          "eab-kid",
+          "email",
+          "key-out",
+          "reload-command",
+          "renew-before",
+          "state",
+          "webroot"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-049",
+      "category": "cli-command",
+      "entry": "bridge audit",
+      "source": "internal/cli/bridge.go::bridgeCommand(audit)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(audit).",
+      "defaults": {
+        "flags": [
+          "summary"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-050",
+      "category": "cli-command",
+      "entry": "ops summary",
+      "source": "internal/cli/ops.go::opsCommand",
+      "behavior": "Whitelisted command path; dispatched via opsCommand.",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-051",
+      "category": "cli-command",
+      "entry": "bridge prepare",
+      "source": "internal/cli/bridge.go::bridgeCommand(prepare)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(prepare).",
+      "defaults": {
+        "flags": [
+          "acknowledge-custom",
+          "candidate",
+          "candidate-manifest",
+          "container",
+          "fault",
+          "recovery"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-052",
+      "category": "cli-command",
+      "entry": "bridge validate",
+      "source": "internal/cli/bridge.go::bridgeCommand(validate)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(validate).",
+      "defaults": {
+        "flags": [
+          "container",
+          "nginx",
+          "xray"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-053",
+      "category": "cli-command",
+      "entry": "bridge activate",
+      "source": "internal/cli/bridge.go::bridgeCommand(activate)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(activate).",
+      "defaults": {
+        "flags": [
+          "container",
+          "crontab",
+          "fault"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-054",
+      "category": "cli-command",
+      "entry": "bridge recover",
+      "source": "internal/cli/bridge.go::bridgeCommand(recover)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(recover).",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-055",
+      "category": "cli-command",
+      "entry": "bridge deactivate",
+      "source": "internal/cli/bridge.go::bridgeCommand(deactivate)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(deactivate).",
+      "defaults": {
+        "flags": [
+          "container",
+          "export"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-056",
+      "category": "cli-command",
+      "entry": "bridge status",
+      "source": "internal/cli/bridge.go::bridgeCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via bridgeCommand(status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-057",
+      "category": "cli-command",
+      "entry": "recover",
+      "source": "internal/cli/bridge.go::recoverCommand",
+      "behavior": "Whitelisted command path; dispatched via recoverCommand.",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-058",
+      "category": "cli-command",
+      "entry": "metadata import",
+      "source": "internal/cli/metadata.go::metadataCommand(import)",
+      "behavior": "Whitelisted command path; dispatched via metadataCommand(import).",
+      "defaults": {
+        "flags": [
+          "container",
+          "from"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-059",
+      "category": "cli-command",
+      "entry": "metadata export",
+      "source": "internal/cli/metadata.go::metadataCommand(export)",
+      "behavior": "Whitelisted command path; dispatched via metadataCommand(export).",
+      "defaults": {
+        "flags": [
+          "out"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-060",
+      "category": "cli-command",
+      "entry": "schedule install",
+      "source": "internal/cli/schedule.go::scheduleCommand(install)",
+      "behavior": "Whitelisted command path; dispatched via scheduleCommand(install).",
+      "defaults": {
+        "flags": [
+          "acme-directory",
+          "acme-email",
+          "alert-webhook",
+          "cert-domain",
+          "cert-key-out",
+          "cert-out",
+          "cert-webroot",
+          "geodata-url",
+          "interval"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-061",
+      "category": "cli-command",
+      "entry": "schedule install-legacy",
+      "source": "internal/cli/schedule.go::scheduleCommand(install-legacy)",
+      "behavior": "Declared in commandFlags whitelist but scheduleCommand has no matching case; always falls through to usage (exit 2). No implementation exists in non-test Go.",
+      "defaults": {
+        "flags": [
+          "acme-directory",
+          "acme-email",
+          "alert-webhook",
+          "cert-domain",
+          "cert-key-out",
+          "cert-out",
+          "cert-webroot",
+          "geodata-url",
+          "interval"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "unreachable",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-062",
+      "category": "cli-command",
+      "entry": "schedule remove",
+      "source": "internal/cli/schedule.go::scheduleCommand(remove)",
+      "behavior": "Whitelisted command path; dispatched via scheduleCommand(remove).",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-063",
+      "category": "cli-command",
+      "entry": "schedule run",
+      "source": "internal/cli/schedule.go::scheduleCommand(run)",
+      "behavior": "Whitelisted command path; dispatched via scheduleCommand(run).",
+      "defaults": {
+        "flags": [
+          "job",
+          "jobs"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-064",
+      "category": "cli-command",
+      "entry": "schedule alert",
+      "source": "internal/cli/schedule.go::scheduleCommand(alert)",
+      "behavior": "Whitelisted command path; dispatched via scheduleCommand(alert).",
+      "defaults": {
+        "flags": [
+          "detail",
+          "job"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-065",
+      "category": "cli-command",
+      "entry": "schedule status",
+      "source": "internal/cli/schedule.go::scheduleCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via scheduleCommand(status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-066",
+      "category": "cli-command",
+      "entry": "update status",
+      "source": "internal/cli/update.go::updateCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via updateCommand(status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-067",
+      "category": "cli-command",
+      "entry": "update component",
+      "source": "internal/cli/update.go::componentChannelCommand",
+      "behavior": "Whitelisted command path; dispatched via componentChannelCommand.",
+      "defaults": {
+        "flags": [
+          "component",
+          "container",
+          "manifest-url"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-068",
+      "category": "cli-command",
+      "entry": "update check",
+      "source": "internal/cli/update.go::updateCommand(check)",
+      "behavior": "Whitelisted command path; dispatched via updateCommand(check).",
+      "defaults": {
+        "flags": [
+          "manifest-url"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-069",
+      "category": "cli-command",
+      "entry": "update preflight",
+      "source": "internal/cli/componentupdate.go::updatePreflightCommand",
+      "behavior": "Whitelisted command path; dispatched via updatePreflightCommand.",
+      "defaults": {
+        "flags": [
+          "component",
+          "manifest"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-070",
+      "category": "cli-command",
+      "entry": "update configure",
+      "source": "internal/cli/update.go::updateCommand(configure)",
+      "behavior": "Whitelisted command path; dispatched via updateCommand(configure).",
+      "defaults": {
+        "flags": [
+          "container",
+          "install-path",
+          "manifest-url"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-071",
+      "category": "cli-command",
+      "entry": "update apply",
+      "source": "internal/cli/update.go::updateCommand(apply)",
+      "behavior": "Whitelisted command path; dispatched via updateCommand(apply).",
+      "defaults": {
+        "flags": [
+          "allow-major",
+          "container",
+          "manifest-url",
+          "script",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-072",
+      "category": "cli-command",
+      "entry": "stats",
+      "source": "internal/cli/stats.go::statsCommand",
+      "behavior": "Whitelisted command path; dispatched via statsCommand.",
+      "defaults": {
+        "flags": [
+          "container",
+          "interval",
+          "listen",
+          "managed-systemd",
+          "path",
+          "pattern",
+          "reset",
+          "samples",
+          "sandbox",
+          "service",
+          "timeout",
+          "validator",
+          "watch",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-073",
+      "category": "cli-command",
+      "entry": "service status",
+      "source": "internal/cli/service.go::serviceCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via serviceCommand(status).",
+      "defaults": {
+        "flags": [
+          "unit"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-074",
+      "category": "cli-command",
+      "entry": "service start",
+      "source": "internal/cli/service.go::serviceCommand(start)",
+      "behavior": "Whitelisted command path; dispatched via serviceCommand(start).",
+      "defaults": {
+        "flags": [
+          "container",
+          "unit"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-075",
+      "category": "cli-command",
+      "entry": "service stop",
+      "source": "internal/cli/service.go::serviceCommand(stop)",
+      "behavior": "Whitelisted command path; dispatched via serviceCommand(stop).",
+      "defaults": {
+        "flags": [
+          "container",
+          "unit"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-076",
+      "category": "cli-command",
+      "entry": "service restart",
+      "source": "internal/cli/service.go::serviceCommand(restart)",
+      "behavior": "Whitelisted command path; dispatched via serviceCommand(restart).",
+      "defaults": {
+        "flags": [
+          "container",
+          "unit"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-077",
+      "category": "cli-command",
+      "entry": "service reload",
+      "source": "internal/cli/service.go::serviceCommand(reload)",
+      "behavior": "Whitelisted command path; dispatched via serviceCommand(reload).",
+      "defaults": {
+        "flags": [
+          "container",
+          "unit"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-078",
+      "category": "cli-command",
+      "entry": "service logs",
+      "source": "internal/cli/service.go::serviceCommand(logs)",
+      "behavior": "Whitelisted command path; dispatched via serviceCommand(logs).",
+      "defaults": {
+        "flags": [
+          "lines",
+          "unit"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-079",
+      "category": "cli-command",
+      "entry": "update xray",
+      "source": "internal/cli/componentupdate.go::componentUpdateCommand(xray)",
+      "behavior": "Whitelisted command path; dispatched via componentUpdateCommand(xray).",
+      "defaults": {
+        "flags": [
+          "container",
+          "json",
+          "manifest",
+          "no-restart"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-080",
+      "category": "cli-command",
+      "entry": "update nginx",
+      "source": "internal/cli/componentupdate.go::componentUpdateCommand(nginx)",
+      "behavior": "Whitelisted command path; dispatched via componentUpdateCommand(nginx).",
+      "defaults": {
+        "flags": [
+          "container",
+          "json",
+          "manifest",
+          "no-restart"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-081",
+      "category": "cli-command",
+      "entry": "container status",
+      "source": "internal/cli/container.go::containerCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via containerCommand(status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-082",
+      "category": "cli-command",
+      "entry": "container up",
+      "source": "internal/cli/container.go::containerCommand(up)",
+      "behavior": "Whitelisted command path; dispatched via containerCommand(up).",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-083",
+      "category": "cli-command",
+      "entry": "container down",
+      "source": "internal/cli/container.go::containerCommand(down)",
+      "behavior": "Whitelisted command path; dispatched via containerCommand(down).",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-084",
+      "category": "cli-command",
+      "entry": "net dns",
+      "source": "internal/cli/net.go::netCommand(dns)",
+      "behavior": "Whitelisted command path; dispatched via netCommand(dns).",
+      "defaults": {
+        "flags": [
+          "domain",
+          "policy",
+          "resolver",
+          "server-ipv4",
+          "server-ipv6"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-085",
+      "category": "cli-command",
+      "entry": "net firewall status",
+      "source": "internal/cli/net.go::netCommand(firewall status)",
+      "behavior": "Whitelisted command path; dispatched via netCommand(firewall status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-086",
+      "category": "cli-command",
+      "entry": "net firewall apply",
+      "source": "internal/cli/net.go::netCommand(firewall apply)",
+      "behavior": "Whitelisted command path; dispatched via netCommand(firewall apply).",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run",
+          "family",
+          "tcp",
+          "udp"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-087",
+      "category": "cli-command",
+      "entry": "net firewall revert",
+      "source": "internal/cli/net.go::netCommand(firewall revert)",
+      "behavior": "Whitelisted command path; dispatched via netCommand(firewall revert).",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-088",
+      "category": "cli-command",
+      "entry": "tcp status",
+      "source": "internal/cli/tcp.go::tcpCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via tcpCommand(status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-089",
+      "category": "cli-command",
+      "entry": "tcp plan",
+      "source": "internal/cli/tcp.go::tcpCommand(plan)",
+      "behavior": "Whitelisted command path; dispatched via tcpCommand(plan).",
+      "defaults": {
+        "flags": [
+          "profile"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-090",
+      "category": "cli-command",
+      "entry": "tcp apply",
+      "source": "internal/cli/tcp.go::tcpCommand(apply)",
+      "behavior": "Whitelisted command path; dispatched via tcpCommand(apply).",
+      "defaults": {
+        "flags": [
+          "confirm",
+          "profile"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-091",
+      "category": "cli-command",
+      "entry": "tcp rollback",
+      "source": "internal/cli/tcp.go::tcpCommand(rollback)",
+      "behavior": "Whitelisted command path; dispatched via tcpCommand(rollback).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-092",
+      "category": "cli-command",
+      "entry": "speedtest",
+      "source": "internal/cli/speedtest.go::speedtestCommand",
+      "behavior": "Whitelisted command path; dispatched via speedtestCommand.",
+      "defaults": {
+        "flags": [
+          "bytes",
+          "samples",
+          "server",
+          "timeout"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "outbound network to speedtest endpoints"
+      ]
+    },
+    {
+      "id": "B-093",
+      "category": "cli-command",
+      "entry": "rill status",
+      "source": "internal/cli/rill.go::rillCommand(status)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(status).",
+      "defaults": {
+        "flags": [
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-094",
+      "category": "cli-command",
+      "entry": "rill verify",
+      "source": "internal/cli/rill.go::rillCommand(verify)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(verify).",
+      "defaults": {
+        "flags": [
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-095",
+      "category": "cli-command",
+      "entry": "rill diagnose",
+      "source": "internal/cli/rill.go::rillCommand(diagnose)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(diagnose).",
+      "defaults": {
+        "flags": [
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-096",
+      "category": "cli-command",
+      "entry": "rill timeline",
+      "source": "internal/cli/rill.go::rillCommand(timeline)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(timeline).",
+      "defaults": {
+        "flags": [
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-097",
+      "category": "cli-command",
+      "entry": "rill rillml",
+      "source": "internal/cli/rill.go::rillCommand(rillml)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(rillml).",
+      "defaults": {
+        "flags": [
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-098",
+      "category": "cli-command",
+      "entry": "rill fuse-ack",
+      "source": "internal/cli/rill.go::rillCommand(fuse-ack)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(fuse-ack).",
+      "defaults": {
+        "flags": [
+          "container",
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-099",
+      "category": "cli-command",
+      "entry": "rill mode",
+      "source": "internal/cli/rill.go::rillCommand(mode)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(mode).",
+      "defaults": {
+        "flags": [
+          "container",
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-100",
+      "category": "cli-command",
+      "entry": "rill route-stage",
+      "source": "internal/cli/rill.go::rillCommand(route-stage)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(route-stage).",
+      "defaults": {
+        "flags": [
+          "container",
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-101",
+      "category": "cli-command",
+      "entry": "rill auto status",
+      "source": "internal/cli/rill.go::rillCommand(auto status)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(auto status).",
+      "defaults": {
+        "flags": [],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-102",
+      "category": "cli-command",
+      "entry": "rill auto confirm",
+      "source": "internal/cli/rill.go::rillCommand(auto confirm)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(auto confirm).",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-103",
+      "category": "cli-command",
+      "entry": "rill auto revoke",
+      "source": "internal/cli/rill.go::rillCommand(auto revoke)",
+      "behavior": "Whitelisted command path; dispatched via rillCommand(auto revoke).",
+      "defaults": {
+        "flags": [
+          "container"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-104",
+      "category": "cli-command",
+      "entry": "rill install",
+      "source": "internal/cli/rill.go::rillInstall",
+      "behavior": "Whitelisted command path; dispatched via rillInstall.",
+      "defaults": {
+        "flags": [
+          "bundle",
+          "bundle-sha256",
+          "helper",
+          "helper-sha256",
+          "pin",
+          "release-base-url",
+          "release-version",
+          "sandbox"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-105",
+      "category": "cli-command",
+      "entry": "rill uninstall",
+      "source": "internal/cli/rill.go::rillUninstall",
+      "behavior": "Whitelisted command path; dispatched via rillUninstall.",
+      "defaults": {
+        "flags": [
+          "container",
+          "purge",
+          "sandbox",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill manager binary /opt/rill-xray-agent/bin/rill-xray-agent-manage"
+      ]
+    },
+    {
+      "id": "B-106",
+      "category": "cli-command",
+      "entry": "doctor",
+      "source": "internal/cli/doctor.go::doctorCommand",
+      "behavior": "Whitelisted command path; dispatched via doctorCommand.",
+      "defaults": {
+        "flags": [
+          "client-probe",
+          "deep",
+          "probe-expect",
+          "probe-url"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-107",
+      "category": "cli-command",
+      "entry": "repair",
+      "source": "internal/cli/repair.go::repairCommand",
+      "behavior": "Whitelisted command path; dispatched via repairCommand.",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run",
+          "fix-lock"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-108",
+      "category": "cli-command",
+      "entry": "backup create",
+      "source": "internal/cli/backup.go::backupCreate",
+      "behavior": "Whitelisted command path; dispatched via backupCreate.",
+      "defaults": {
+        "flags": [
+          "container",
+          "include-geodata",
+          "out"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-109",
+      "category": "cli-command",
+      "entry": "backup verify",
+      "source": "internal/cli/backup.go::backupVerify",
+      "behavior": "Whitelisted command path; dispatched via backupVerify.",
+      "defaults": {
+        "flags": [
+          "archive"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-110",
+      "category": "cli-command",
+      "entry": "backup restore",
+      "source": "internal/cli/backup.go::backupRestore",
+      "behavior": "Whitelisted command path; dispatched via backupRestore.",
+      "defaults": {
+        "flags": [
+          "archive",
+          "container",
+          "dry-run",
+          "no-pre-backup",
+          "yes"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-111",
+      "category": "cli-command",
+      "entry": "backup recover",
+      "source": "internal/cli/backup.go::backupRecover",
+      "behavior": "Whitelisted command path; dispatched via backupRecover.",
+      "defaults": {
+        "flags": [
+          "container",
+          "dry-run",
+          "json"
+        ],
+        "flagSplitApproximate": true
+      },
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-112",
+      "category": "menu-group",
+      "entry": "menu 1 — 节点与分享",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "show",
+          "xray share",
+          "config inspect",
+          "xray config edit (public-port)",
+          "xray config edit (config-edit)"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-113",
+      "category": "menu-group",
+      "entry": "menu 2 — 用户管理",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "xray user list",
+          "xray user add",
+          "xray user remove"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-114",
+      "category": "menu-group",
+      "entry": "menu 3 — 网络与安全",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "xray guard show",
+          "xray guard set",
+          "net firewall status",
+          "net firewall apply",
+          "net firewall revert",
+          "tcp status",
+          "tcp plan",
+          "tcp apply",
+          "tcp rollback",
+          "fail2ban status",
+          "fail2ban install",
+          "xray balance list",
+          "xray block status",
+          "xray block apply",
+          "xray block off",
+          "xray balance add",
+          "xray balance remove",
+          "xray config edit (relay-edit)",
+          "fail2ban uninstall"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-115",
+      "category": "menu-group",
+      "entry": "menu 4 — 证书与调度",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "xray cert status",
+          "xray cert renew",
+          "xray cert issue",
+          "schedule status",
+          "xray cert clear",
+          "schedule run --jobs cert-renew",
+          "schedule install",
+          "schedule remove"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-116",
+      "category": "menu-group",
+      "entry": "menu 5 — 运行与诊断",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "status",
+          "ops summary",
+          "doctor",
+          "stats",
+          "xray logs show",
+          "xray logs show (follow)",
+          "service status",
+          "service start",
+          "service stop",
+          "service restart",
+          "rill status",
+          "stats --watch --samples 3",
+          "speedtest",
+          "xray logs clean",
+          "service reload",
+          "service logs",
+          "xray logs rotate",
+          "xray traffic"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-117",
+      "category": "menu-group",
+      "entry": "menu 6 — 维护/更新/迁移",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "submenu 6-updates",
+          "submenu 6-components",
+          "submenu 6-backups",
+          "submenu 6-migration",
+          "xray uninstall"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-118",
+      "category": "menu-group",
+      "entry": "menu 6-updates — 更新渠道",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "update status",
+          "update check",
+          "update apply --script",
+          "update apply",
+          "schedule install --auto-update",
+          "update configure"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-119",
+      "category": "menu-group",
+      "entry": "menu 6-components — 组件与 GeoData",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "component-channel-configure",
+          "update xray",
+          "update nginx",
+          "schedule run --jobs geodata-refresh",
+          "schedule status",
+          "schedule install",
+          "schedule remove"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-120",
+      "category": "menu-group",
+      "entry": "menu 6-backups — 备份恢复",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "backup create",
+          "backup verify",
+          "backup restore",
+          "backup recover"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-121",
+      "category": "menu-group",
+      "entry": "menu 6-migration — 迁移与修复",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "migration ladder",
+          "repair --dry-run",
+          "bridge audit"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-122",
+      "category": "menu-group",
+      "entry": "menu 7 — 系统设置",
+      "source": "internal/cli/menu.go:44",
+      "behavior": "Top-level menu group; choices resolve to CLI command paths via menuActions.",
+      "defaults": {
+        "items": [
+          "language",
+          "help",
+          "version",
+          "settings-terminal",
+          "settings-cli"
+        ]
+      },
+      "status": "implemented",
+      "runtime_deps": [
+        "interactive TTY"
+      ]
+    },
+    {
+      "id": "B-123",
+      "category": "service-timer",
+      "entry": "xray.service",
+      "source": "internal/runtime/systemd_xray.go:22",
+      "behavior": "Managed Xray service; Apply restarts the fixed unit and verifies active state.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd host"
+      ]
+    },
+    {
+      "id": "B-124",
+      "category": "service-timer",
+      "entry": "nginx.service",
+      "source": "internal/container/runtime.go:126",
+      "behavior": "Managed Nginx front; status/start/stop driven via systemctl or direct-mode PID.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd or container direct mode"
+      ]
+    },
+    {
+      "id": "B-125",
+      "category": "service-timer",
+      "entry": "idleleo-schedule.service",
+      "source": "internal/schedule/schedule.go:58",
+      "behavior": "One-shot scheduler unit; ExecStart=idleleo schedule run; OnFailure=idleleo-alert.service.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "B-126",
+      "category": "service-timer",
+      "entry": "idleleo-schedule.timer",
+      "source": "internal/schedule/schedule.go:59",
+      "behavior": "Timer driving idleleo-schedule.service; OnUnitActiveSec per interval config.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "B-127",
+      "category": "service-timer",
+      "entry": "idleleo-alert.service",
+      "source": "internal/schedule/schedule.go:62",
+      "behavior": "OnFailure one-shot alert unit; writes durable alert record.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "B-128",
+      "category": "service-timer",
+      "entry": "Rill agent systemd units (5)",
+      "source": "rill_payload/systemd/",
+      "behavior": "agent.service, runtime.service, apply.path/service, auto-evaluate.path/service staged by the Rill installer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "external Rill agent"
+      ]
+    },
+    {
+      "id": "B-129",
+      "category": "service-timer",
+      "entry": "Container direct-mode processes",
+      "source": "internal/container/runtime.go:196",
+      "behavior": "No-systemd container mode: xray/nginx started directly with PID files and watchdog.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "container"
+      ]
+    },
+    {
+      "id": "B-130",
+      "category": "scheduler-job",
+      "entry": "auto-update",
+      "source": "internal/schedule/schedule.go:85",
+      "behavior": "Scheduler job from internal/schedule/schedule.go:85. Explicit degradation: legacy Xray/Nginx auto-update cron retained until a Go equivalent exists; the Go release channel is the only self-update path.",
+      "defaults": {},
+      "status": "partial",
+      "runtime_deps": [
+        "systemd timer"
+      ]
+    },
+    {
+      "id": "B-131",
+      "category": "scheduler-job",
+      "entry": "cert-renew",
+      "source": "internal/schedule/schedule.go:85",
+      "behavior": "Scheduler job from internal/schedule/schedule.go:85.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd timer"
+      ]
+    },
+    {
+      "id": "B-132",
+      "category": "scheduler-job",
+      "entry": "geodata-refresh",
+      "source": "internal/schedule/schedule.go:85",
+      "behavior": "Scheduler job from internal/schedule/schedule.go:85.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd timer"
+      ]
+    },
+    {
+      "id": "B-133",
+      "category": "scheduler-job",
+      "entry": "stats-collect",
+      "source": "internal/schedule/schedule.go:85",
+      "behavior": "Scheduler job from internal/schedule/schedule.go:85.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "systemd timer"
+      ]
+    },
+    {
+      "id": "B-134",
+      "category": "persistence",
+      "entry": "etc/idleleo/v1/metadata.json",
+      "source": "internal/store/metadata.go:25",
+      "behavior": "Manager ownership record; activeEngine/role/tls/transport/runtimeSha256/install snapshot/balanceRole/shareLinkOnly/sniGuard. Secrets rejected on load.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-135",
+      "category": "persistence",
+      "entry": "etc/idleleo/conf/install_config.json",
+      "source": "internal/legacybridge/metadata.go",
+      "behavior": "Legacy Bash install snapshot; imported/exported by metadata import/export.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-136",
+      "category": "persistence",
+      "entry": "etc/idleleo/conf/xray/config.json",
+      "source": "internal/host/paths.go:94",
+      "behavior": "Runtime Xray config; fingerprinted against metadata on status/show.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-137",
+      "category": "persistence",
+      "entry": "etc/idleleo/conf/status_config.json",
+      "source": "internal/host/paths.go:95",
+      "behavior": "Status-side config snapshot.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-138",
+      "category": "persistence",
+      "entry": "etc/idleleo/conf/nginx/relay-stream.conf",
+      "source": "internal/host/paths.go:96",
+      "behavior": "Relay Nginx stream frontend config.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-139",
+      "category": "persistence",
+      "entry": "etc/idleleo/info/xray_info.inf",
+      "source": "internal/host/paths.go:97; internal/cli/shareinfo.go:234",
+      "behavior": "Key=value human/machine info file; written by share-info persist (0600).",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-140",
+      "category": "persistence",
+      "entry": "etc/idleleo/info/xray_info_clash.yaml",
+      "source": "internal/host/paths.go:98; internal/cli/shareinfo.go:234",
+      "behavior": "Clash proxy fragment; written alongside info file (0600).",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-141",
+      "category": "persistence",
+      "entry": "etc/idleleo/v1/identity.json",
+      "source": "internal/store/identity.go:21",
+      "behavior": "Per-user Reality bindings (shortIds, spiderXPath) keyed by UUID.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-142",
+      "category": "persistence",
+      "entry": "etc/idleleo/schedule/jobs.json",
+      "source": "internal/schedule/schedule.go:46",
+      "behavior": "Scheduler definition: interval, cert domain/webroot/pair, ACME directory/email, alert webhook, geodata URL.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-143",
+      "category": "persistence",
+      "entry": "var/lib/idleleo/schedule/state.json",
+      "source": "internal/schedule/schedule.go:48",
+      "behavior": "Last result of every scheduled job.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-144",
+      "category": "persistence",
+      "entry": "var/log/idleleo/schedule/schedule.log",
+      "source": "internal/schedule/schedule.go:50",
+      "behavior": "Append-only human-readable scheduler run log.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-145",
+      "category": "persistence",
+      "entry": "var/lib/idleleo/schedule/stats.json",
+      "source": "internal/schedule/schedule.go:52",
+      "behavior": "Raw statsquery output of the last successful run.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-146",
+      "category": "persistence",
+      "entry": "etc/idleleo/alerts/*.json",
+      "source": "internal/schedule/schedule.go:64",
+      "behavior": "Durable job alerts (renewal failures etc.).",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-147",
+      "category": "persistence",
+      "entry": "etc/idleleo/alerts/components/<component>.json",
+      "source": "internal/schedule/failures.go:20",
+      "behavior": "Per-component durable auto-update failure record (version/source/manifestSha256/error/attempts/firstFailedAt/retryHint/manualRetry).",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-148",
+      "category": "persistence",
+      "entry": "etc/idleleo/share/xray/",
+      "source": "internal/host/paths.go:103",
+      "behavior": "GeoIP/GeoSite assets; XRAY_LOCATION_ASSET target.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-149",
+      "category": "persistence",
+      "entry": "etc/idleleo/cert/",
+      "source": "internal/schedule/schedule.go:56",
+      "behavior": "Managed certificate pair xray.crt/xray.key and ACME account state.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-150",
+      "category": "persistence",
+      "entry": "etc/idleleo/backup/",
+      "source": "internal/cli/backup.go:49",
+      "behavior": "Manual backup archives (tar.gz, private keys included).",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-151",
+      "category": "persistence",
+      "entry": "var/lib/idleleo/transactions/phase01.json",
+      "source": "internal/host/paths.go:117",
+      "behavior": "Bounded change transaction journal for hard-kill recovery.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-152",
+      "category": "persistence",
+      "entry": "etc/idleleo/language.conf",
+      "source": "internal/cli/language.go:17",
+      "behavior": "CLI language preference (LANG/LC_MESSAGES); zh removes the file.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-153",
+      "category": "persistence",
+      "entry": "run/lock/idleleo-update.lock",
+      "source": "internal/host/paths.go:109",
+      "behavior": "Update/change write lock; matches Bash lock name.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-154",
+      "category": "persistence",
+      "entry": "etc/rill-xray-agent/",
+      "source": "internal/rill/rill.go:25",
+      "behavior": "Rill agent home/config/state/observation; RelHome/Config/State/Observation.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-155",
+      "category": "persistence",
+      "entry": "opt/rill-xray-agent/bin/rill-xray-agent-manage",
+      "source": "internal/rill/rill.go:32",
+      "behavior": "External Rill manager binary invoked by rill subcommands.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-156",
+      "category": "install-mode",
+      "entry": "reality",
+      "source": "internal/xraycfg/xraycfg.go:27",
+      "behavior": "Reality raw public entry",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-157",
+      "category": "install-mode",
+      "entry": "reality-nginx",
+      "source": "internal/xraycfg/xraycfg.go:27",
+      "behavior": "Reality behind managed Nginx front",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-158",
+      "category": "install-mode",
+      "entry": "reality-balance",
+      "source": "internal/xraycfg/xraycfg.go:27",
+      "behavior": "Reality balance primary/secondary; primary owns Nginx stream front on 9443 backend",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-159",
+      "category": "install-mode",
+      "entry": "tls",
+      "source": "internal/xraycfg/xraycfg.go:27",
+      "behavior": "Managed Nginx TLS front",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-160",
+      "category": "install-mode",
+      "entry": "none",
+      "source": "internal/xraycfg/xraycfg.go:27",
+      "behavior": "Plain public port, no TLS",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-161",
+      "category": "install-mode",
+      "entry": "tls-direct",
+      "source": "internal/xraycfg/xraycfg.go:27",
+      "behavior": "Edit-time classification only; never written to metadata or passed to Generate",
+      "defaults": {},
+      "status": "partial",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-162",
+      "category": "transport",
+      "entry": "ws",
+      "source": "internal/xraycfg/xraycfg.go:51",
+      "behavior": "Backend/inbound transport supported by generator and share renderer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-163",
+      "category": "transport",
+      "entry": "grpc",
+      "source": "internal/xraycfg/xraycfg.go:51",
+      "behavior": "Backend/inbound transport supported by generator and share renderer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-164",
+      "category": "transport",
+      "entry": "xhttp",
+      "source": "internal/xraycfg/xraycfg.go:51",
+      "behavior": "Backend/inbound transport supported by generator and share renderer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-165",
+      "category": "transport",
+      "entry": "raw",
+      "source": "internal/xraycfg/xraycfg.go:51",
+      "behavior": "Backend/inbound transport supported by generator and share renderer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-166",
+      "category": "transport",
+      "entry": "ws+xhttp",
+      "source": "internal/xraycfg/xraycfg.go:51",
+      "behavior": "Backend/inbound transport supported by generator and share renderer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-167",
+      "category": "transport",
+      "entry": "ws+grpc+xhttp",
+      "source": "internal/xraycfg/xraycfg.go:51",
+      "behavior": "Backend/inbound transport supported by generator and share renderer.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-168",
+      "category": "balance-role",
+      "entry": "primary",
+      "source": "internal/xraycfg/xraycfg.go:41",
+      "behavior": "Reality-balance wizard profile.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-169",
+      "category": "balance-role",
+      "entry": "secondary",
+      "source": "internal/xraycfg/xraycfg.go:41",
+      "behavior": "Reality-balance wizard profile.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-170",
+      "category": "extension-component",
+      "entry": "Xray engine artifact",
+      "source": "internal/xrayartifact/artifact.go",
+      "behavior": "Downloads/verifies engine binary archive; version resolution from versions JSON; ELF/arch digest check.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-171",
+      "category": "extension-component",
+      "entry": "Managed Nginx artifact",
+      "source": "internal/nginx/artifact.go",
+      "behavior": "Release manifest + asset download, online/tested version parsing, signature verification.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-172",
+      "category": "extension-component",
+      "entry": "Fail2ban integration",
+      "source": "internal/cli/fail2ban.go",
+      "behavior": "Install/uninstall/banned/unban/trust/jail enable-disable; Go manager never runs the OS package manager.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "fail2ban-client installed on host"
+      ]
+    },
+    {
+      "id": "B-173",
+      "category": "extension-component",
+      "entry": "GeoData refresh",
+      "source": "internal/geodata/apply.go",
+      "behavior": "GeoIP/GeoSite asset download and apply.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "network"
+      ]
+    },
+    {
+      "id": "B-174",
+      "category": "extension-component",
+      "entry": "Traffic (iftop)",
+      "source": "internal/cli/traffic.go",
+      "behavior": "Live traffic view via iftop binary; reports iftop missing.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "iftop binary"
+      ]
+    },
+    {
+      "id": "B-175",
+      "category": "extension-component",
+      "entry": "Speedtest",
+      "source": "internal/cli/speedtest.go",
+      "behavior": "Pure-Go read-only network speed test; no host writes.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "outbound network"
+      ]
+    },
+    {
+      "id": "B-176",
+      "category": "extension-component",
+      "entry": "Rill agent (external component)",
+      "source": "internal/rill/rill.go; internal/cli/rill.go",
+      "behavior": "Signed bundle + pinned native helper; helper extracts, bash installer stages service files; Go orchestrates status/verify/auto/mode/route-stage/timeline/rillml/fuse-ack/diagnose/install/uninstall.",
+      "defaults": {},
+      "status": "partial",
+      "runtime_deps": [
+        "external Rill manager binary",
+        "bash"
+      ]
+    },
+    {
+      "id": "B-177",
+      "category": "extension-component",
+      "entry": "ACME client",
+      "source": "internal/acme/acme.go",
+      "behavior": "Native ACME issuance/renewal/revocation; HTTP-01 and DNS-01 (exec/rfc2136), EAB, account key/state management.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "ACME directory network"
+      ]
+    },
+    {
+      "id": "B-178",
+      "category": "extension-component",
+      "entry": "Legacy bridge (Bash<->Go)",
+      "source": "internal/legacybridge/bridge.go",
+      "behavior": "audit/prepare/validate/activate/recover/deactivate/status; metadata import/export; cron projection; deferred tasks; permission fixes.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-179",
+      "category": "cli-hidden-path",
+      "entry": "stats enable|disable|repair-listen|reset",
+      "source": "internal/cli/stats.go:30",
+      "behavior": "Hidden positional subcommands of stats; handled inside statsCommand but not listed in the commandFlags whitelist or top-level help. Reachable as positional args, but --help discovery does not enumerate them.",
+      "defaults": {
+        "flags": [
+          "watch",
+          "reset",
+          "yes",
+          "container",
+          "managed-systemd"
+        ]
+      },
+      "status": "partial",
+      "runtime_deps": []
+    },
+    {
+      "id": "B-180",
+      "category": "residual-shell-dep",
+      "entry": "Rill installer/helper scripts executed via bash",
+      "source": "internal/cli/rill.go:559,574; internal/rill/rill.go:28",
+      "behavior": "rill install runs `bash -n` then `bash <installer>` from the verified bundle; uninstall invokes the bundled rill_xray_agent_uninstall.sh. This is an external agent's shell stage, not a Go runtime fallback.",
+      "defaults": {},
+      "status": "partial",
+      "runtime_deps": [
+        "bash",
+        "verified Rill bundle"
+      ]
+    },
+    {
+      "id": "B-181",
+      "category": "residual-shell-dep",
+      "entry": "Legacy acme.sh fallback (opt-in)",
+      "source": "internal/cli/cert.go:102,432-454",
+      "behavior": "When IDLELEO_ACME_LEGACY=1 or --legacy-acme-sh is passed and domain/webroot/cert/key are all present, cert issue/renew delegates to the legacy acme.sh bootstrap script. Pure-Bash host without ELF idleleo falls back to acme.sh in install.sh.",
+      "defaults": {},
+      "status": "partial",
+      "runtime_deps": [
+        "bash",
+        "acme.sh"
+      ]
+    },
+    {
+      "id": "B-182",
+      "category": "residual-shell-dep",
+      "entry": "Docker image bundles Bash manager and shell scripts",
+      "source": "docker/Dockerfile; docker/docker-entrypoint.sh",
+      "behavior": "Image still ships install.sh and scripts/{auto_update,fail2ban_manager,file_manager,traffic_blocker,ssl_update,geo_update}.sh; entrypoint watchdog is bash and launches /etc/idleleo/install.sh in the default path. Go binary sits at /opt/idleleo/bin/idleleo alongside it.",
+      "defaults": {},
+      "status": "partial",
+      "runtime_deps": [
+        "bash",
+        "container"
+      ]
+    },
+    {
+      "id": "B-183",
+      "category": "residual-shell-dep",
+      "entry": "Bridge reads/keeps legacy crontab lines",
+      "source": "internal/legacybridge/bridge.go:667",
+      "behavior": "Migration projects existing cron lines; activate removes projected lines and retains deferred tasks. Legacy cron remains until Go schedule owns the job.",
+      "defaults": {},
+      "status": "implemented",
+      "runtime_deps": [
+        "crontab"
+      ]
+    }
+  ]
+}

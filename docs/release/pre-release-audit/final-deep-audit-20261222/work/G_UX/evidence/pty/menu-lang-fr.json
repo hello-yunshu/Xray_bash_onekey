@@ -1,0 +1,18 @@
+{
+  "name": "menu-lang-fr",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--lang",
+    "fr"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "q\n",
+  "exit_code": 0,
+  "bytes": 371,
+  "log": "pty/menu-lang-fr.log"
+}

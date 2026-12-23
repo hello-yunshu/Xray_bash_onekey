@@ -1,0 +1,12 @@
+== check_fixture_assertions.py (real fixtures F01-F28) ==
+assertion scan: 0 violation(s) in 28 fixture(s)
+rc=0
+
+== script --help ==
+help OK: run_parity.py
+help OK: run_gate_inventory.py
+help OK: check_clean_snapshot.py
+help OK: check_signed_stage.py
+help OK: check_fixture_assertions.py
+help OK: check_release_gate.py
+help OK: check_ledger_transition.py

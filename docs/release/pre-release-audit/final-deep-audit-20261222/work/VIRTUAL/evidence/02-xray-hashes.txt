@@ -1,0 +1,3 @@
+1c5640ac2686869b34620ced0677c46482279bd371fb290dc4bade4a5fec7fcd  /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/VIRTUAL/bin/xray
+0e5380f9386523be10408024796895cf020c723f5983beb16776ea6db697ed6a  /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/VIRTUAL/bin/geoip.dat
+4abb2103fb786456108124e82271ea99ca6f9dd109937f33e7181da614f295ba  /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/VIRTUAL/bin/geosite.dat

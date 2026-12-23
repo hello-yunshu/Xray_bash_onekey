@@ -1,0 +1,17 @@
+{
+  "name": "err-status-nonroot",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/",
+    "status"
+  ],
+  "env": {},
+  "mode": "pipe",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 3,
+  "bytes": 80,
+  "log": "pty/err-status-nonroot.log"
+}

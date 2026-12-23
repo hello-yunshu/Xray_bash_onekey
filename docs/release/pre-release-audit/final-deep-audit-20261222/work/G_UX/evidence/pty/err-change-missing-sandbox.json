@@ -1,0 +1,20 @@
+{
+  "name": "err-change-missing-sandbox",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "change",
+    "set-inbound-port",
+    "--port",
+    "443"
+  ],
+  "env": {},
+  "mode": "pipe",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 2,
+  "bytes": 65,
+  "log": "pty/err-change-missing-sandbox.log"
+}

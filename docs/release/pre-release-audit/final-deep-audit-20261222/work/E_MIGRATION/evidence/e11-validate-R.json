@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "state": "VALIDATED",
+  "xrayExit": 0,
+  "nginxExit": 0,
+  "nginxOutput": "fixture nginx 1.18.0",
+  "candidateExit": 0,
+  "candidateStatusExit": 0,
+  "candidateInstalled": true,
+  "candidateMatchesMetadata": false,
+  "runtimeSha256": "",
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}

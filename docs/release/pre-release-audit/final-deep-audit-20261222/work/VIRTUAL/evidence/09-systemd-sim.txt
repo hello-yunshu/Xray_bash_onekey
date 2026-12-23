@@ -1,0 +1,10 @@
+## enable --root
+Created symlink /var/tmp/veaudit/sd-root/etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+Unit /var/tmp/veaudit/sd-root/etc/systemd/system/xray.service is added as a dependency to a non-existent unit multi-user.target.
+## wants link after enable:
+/var/tmp/veaudit/sd-root/etc/systemd/system/multi-user.target.wants/xray.service
+/var/tmp/veaudit/sd-root/etc/systemd/system/xray.service
+## disable --root
+Removed /var/tmp/veaudit/sd-root/etc/systemd/system/multi-user.target.wants/xray.service.
+## wants after disable:
+/var/tmp/veaudit/sd-root/etc/systemd/system/xray.service

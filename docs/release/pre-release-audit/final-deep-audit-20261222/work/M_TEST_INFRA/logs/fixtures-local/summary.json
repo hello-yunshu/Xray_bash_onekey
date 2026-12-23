@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "label": "LOCAL-NONAUTHORITATIVE dirty-tree sandbox 2026-12-23",
+  "generatedAt": "2026-12-23T10:04:55.498349+00:00",
+  "startedAt": "2026-12-23T10:04:21.022897+00:00",
+  "baselineNote": "Published rc.2 artifacts predate later main fixes; historical snapshots record old baseline v3.3.6 / 0.2.0-phase04 and are not current acceptance evidence.",
+  "productCommit": "46e44cb4934bcd271992d560bc462214a725c35c",
+  "bashOracle": {
+    "commit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc",
+    "installShSha256": "9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22"
+  },
+  "manager": {
+    "path": "/tmp/gate-bin/idleleo",
+    "sha256": "f2e32a8376c8a898d425ee66d1d5fb7b86c18b1485f0dd22f53c973fb1637d1a",
+    "recipe": "pre-built (supplied)",
+    "provenance": {
+      "stamp": "/tmp/gate-bin/idleleo: go1.27.4\n\tpath\tgithub.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo\n\tmod\tgithub.com/hello-yunshu/Xray_bash_onekey\tv0.0.0-20261223065717-46e44cb4934b+dirty\t\n\tdep\tgithub.com/cenkalti/backoff/v5\tv5.0.3\t\n\tdep\tgithub.com/go-acme/lego/v5\tv5.6.0\t\n\tdep\tgithub.com/go-jose/go-jose/v4\tv4.1.6\t\n\tdep\tgithub.com/miekg/dns\tv1.1.73\t\n\tdep\tgolang.org/x/crypto\tv0.58.0\t\n\tdep\tgolang.org/x/net\tv0.62.0\t\n\tdep\tgolang.org/x/sys\tv0.49.0\t\n\tdep\tgolang.org/x/text\tv0.43.0\t\n\tdep\tsoftware.sslmate.com/src/go-pkcs12\tv0.7.4\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=46e44cb4934bcd271992d560bc462214a725c35c\n\tbuild\tvcs.time=2026-12-23T06:57:17Z\n\tbuild\tvcs.modified=true",
+      "commit": "46e44cb4934bcd271992d560bc462214a725c35c",
+      "modified": "true"
+    }
+  },
+  "environment": {
+    "hostname": "vefaas-zsmiqx2l-vbdqvcthph-dclpa684hqlb1cbhlrc0-sandbox",
+    "machine": "x86_64",
+    "kernel": "6.6.95.bck.4-rc6-amd64",
+    "python": "3.12.11",
+    "euid": 1234,
+    "systemd": "offline",
+    "osRelease": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"",
+    "tools": {
+      "go": {
+        "path": "/opt/go/bin/go",
+        "version": "go version go1.27.4 linux/amd64",
+        "sha256": "70961e892980d8c0ad6040000f67a9a44577ddb38c9ea48c6b9787a8d2f8f314"
+      },
+      "xray": null,
+      "nginx": {
+        "path": "/usr/sbin/nginx",
+        "version": "nginx version: nginx/1.18.0 (Ubuntu)",
+        "sha256": "84edb5d1364fb470aa1e083343cab9162ac180f2a242e604563851ff3b1e5e2c"
+      },
+      "jq": {
+        "path": "/usr/bin/jq",
+        "version": "jq-1.6",
+        "sha256": "c136249de9a848e155bb4fcbeb5297991223e365fdc3c34ff45b11479538378a"
+      },
+      "openssl": {
+        "path": "/usr/bin/openssl",
+        "version": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+        "sha256": "ca36048642c95117f5eefdf9949e6fe48d261d5916a4a23b56797bb97917f164"
+      },
+      "fail2ban-client": null,
+      "setpriv": {
+        "path": "/usr/bin/setpriv",
+        "version": "setpriv from util-linux 2.37.2",
+        "sha256": "2a729649ba26c5e5ee8d3152f54efa73b30fcea301b095524e5a4963b08ea0d5"
+      }
+    }
+  },
+  "fixtureTimeoutSeconds": 260,
+  "gateCriteria": "unmodified: check_release_gate.py runs the same fixtures; PASS requires rc=0, rc=2+UNSUPPORTED_ENVIRONMENT is BLOCKED, anything else is FAIL",
+  "results": [
+    {
+      "id": "F01",
+      "class": "B",
+      "requires": "root + systemd + xray + curl + outbound loopback network",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.18,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F01",
+      "passed": 0
+    },
+    {
+      "id": "F02",
+      "class": "B",
+      "requires": "root + jq + real xray for -test",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F02",
+      "passed": 0
+    },
+    {
+      "id": "F03",
+      "class": "B",
+      "requires": "root + jq + real xray for -test",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.14,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F03",
+      "passed": 0
+    },
+    {
+      "id": "F04",
+      "class": "B",
+      "requires": "root + jq + real xray -test + nginx -t",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.14,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F04",
+      "passed": 0
+    },
+    {
+      "id": "F05",
+      "class": "B",
+      "requires": "root + nginx with stream module",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.13,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F05",
+      "passed": 0
+    },
+    {
+      "id": "F06",
+      "class": "B",
+      "requires": "root (marked sandbox root)",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.13,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F06",
+      "passed": 0
+    },
+    {
+      "id": "F07",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 1.39,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F07",
+      "passed": 95
+    },
+    {
+      "id": "F08",
+      "class": "A",
+      "requires": "sandbox root only (stub xray records argv)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 2.14,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F08",
+      "passed": 129
+    },
+    {
+      "id": "F09",
+      "class": "A",
+      "requires": "sandbox root + nginx -t",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 0.59,
+      "timedOut": false,
+      "failureReason": "FAIL real nginx -t accepts the generated Reality install: nginx: [alert] could not open error log file: open() \"/var/log/nginx/error.log\" failed (13: Permission denied)",
+      "evidenceDir": "F09",
+      "passed": 11
+    },
+    {
+      "id": "F10",
+      "class": "A",
+      "requires": "sandbox root + nginx -t",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 1.91,
+      "timedOut": false,
+      "failureReason": "FAIL real nginx -t accepts the generated Reality install: nginx: [alert] could not open error log file: open() \"/var/log/nginx/error.log\" failed (13: Permission denied)",
+      "evidenceDir": "F10",
+      "passed": 21
+    },
+    {
+      "id": "F11",
+      "class": "B",
+      "requires": "root + systemd + journald",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F11",
+      "passed": 0
+    },
+    {
+      "id": "F12",
+      "class": "B",
+      "requires": "root + systemd helpers + openssl + in-process ACME v2 CA",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.17,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F12",
+      "passed": 0
+    },
+    {
+      "id": "F13",
+      "class": "A",
+      "requires": "sandbox root + loopback HTTP manifest",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 16.89,
+      "timedOut": false,
+      "failureReason": "FAIL seeded nginx tree passes a real nginx -t: nginx: [alert] could not open error log file: open() \"/var/log/nginx/error.log\" failed (13: Permission denied)",
+      "evidenceDir": "F13",
+      "passed": 51
+    },
+    {
+      "id": "F14",
+      "class": "B",
+      "requires": "root + systemctl + openssl + loopback release origin",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.17,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F14",
+      "passed": 0
+    },
+    {
+      "id": "F15",
+      "class": "B",
+      "requires": "root + jq + setpriv + real xray StatsService",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.16,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F15",
+      "passed": 0
+    },
+    {
+      "id": "F16",
+      "class": "B",
+      "requires": "root + setpriv + loopback GeoData origin",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.17,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F16",
+      "passed": 0
+    },
+    {
+      "id": "F17",
+      "class": "B",
+      "requires": "root + real UDP DNS + iptables shims",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: F17 needs root inside the container to install the PATH shims",
+      "evidenceDir": "F17",
+      "passed": 0
+    },
+    {
+      "id": "F18",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 1.25,
+      "timedOut": false,
+      "failureReason": "FAIL S8 share --qr exits 0: 操作失败：qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+      "evidenceDir": "F18",
+      "passed": 146
+    },
+    {
+      "id": "F19",
+      "class": "B",
+      "requires": "root (legacy roots)",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F19",
+      "passed": 0
+    },
+    {
+      "id": "F20",
+      "class": "B",
+      "requires": "root + real /etc/fail2ban + fail2ban-client",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.14,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F20",
+      "passed": 0
+    },
+    {
+      "id": "F21",
+      "class": "B",
+      "requires": "root + systemd + real xray",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F21",
+      "passed": 0
+    },
+    {
+      "id": "F22",
+      "class": "B",
+      "requires": "root + bash + jq + setpriv",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.13,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F22",
+      "passed": 0
+    },
+    {
+      "id": "F23",
+      "class": "A",
+      "requires": "sandbox root only (six .mo catalogs)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 3.81,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F23",
+      "passed": 161
+    },
+    {
+      "id": "F24",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 3.09,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F24",
+      "passed": 59
+    },
+    {
+      "id": "F25",
+      "class": "B",
+      "requires": "root + setpriv (sandboxed /proc/sys files)",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F25",
+      "passed": 0
+    },
+    {
+      "id": "F26",
+      "class": "B",
+      "requires": "root (legacy root)",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.12,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F26",
+      "passed": 0
+    },
+    {
+      "id": "F27",
+      "class": "B",
+      "requires": "root (sandbox root)",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.15,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F27",
+      "passed": 0
+    },
+    {
+      "id": "F28",
+      "class": "B",
+      "requires": "root + real xray binary",
+      "rc": 2,
+      "status": "BLOCKED",
+      "seconds": 0.13,
+      "timedOut": false,
+      "failureReason": "UNSUPPORTED_ENVIRONMENT: fixture must run as root",
+      "evidenceDir": "F28",
+      "passed": 0
+    }
+  ],
+  "stats": {
+    "PASS": 4,
+    "FAIL": 4,
+    "BLOCKED": 20
+  },
+  "releaseAuthority": "NONE — this runner produces evidence only; check_release_gate.py in protected CI remains authoritative"
+}

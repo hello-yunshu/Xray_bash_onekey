@@ -1,0 +1,5 @@
+Usage: idleleo xray share [options]
+Available flags: --help --host VALUE --inbound VALUE --json --path VALUE --public-port VALUE --public-security VALUE --qr --user VALUE --write-info
+This help makes no changes.
+
+[stderr]

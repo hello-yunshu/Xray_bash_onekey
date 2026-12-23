@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "state": "VALIDATED",
+  "xrayExit": 0,
+  "xrayOutput": "fixture xray 25.10.30",
+  "nginxExit": 0,
+  "candidateExit": 0,
+  "candidateStatusExit": 0,
+  "candidateInstalled": true,
+  "candidateMatchesMetadata": true,
+  "runtimeSha256": "a1e4dfb79775294001cfb1720511ce222bd8e39e19d36e96d5881fe34473c2a6",
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}

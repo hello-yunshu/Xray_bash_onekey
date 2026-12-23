@@ -1,0 +1,20 @@
+{
+  "name": "help-rill-ru",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--lang",
+    "ru",
+    "rill",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 927,
+  "log": "pty/help-rill-ru.log"
+}

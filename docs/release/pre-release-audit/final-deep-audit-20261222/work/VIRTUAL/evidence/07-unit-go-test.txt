@@ -1,0 +1,21 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/service	0.014s
+--- FAIL: TestEditConfigWritesCandidateAndBackup (0.00s)
+    edit_test.go:126: port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditMigratesLegacyConfigFreedomRule (0.00s)
+    edit_test.go:172: port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditClassifiesAPIFirstConfig (0.00s)
+    edit_test.go:329: an api-first config must still be editable: port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditPlanMatchesDryRunAndApply (0.00s)
+    edit_test.go:342: port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditConfigSelfCheckFailureWritesNothing (0.00s)
+    edit_test.go:431: validation failure must abort the edit, got port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditConfigRestartFailureRollsBack (0.00s)
+    edit_test.go:587: restart failure must roll back, got port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditConfigDryRunWritesNothing (0.00s)
+    edit_test.go:615: port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+--- FAIL: TestEditPortDoesNotProbeOrigin (0.00s)
+    probe_test.go:100: port 8080 is already in use on 0.0.0.0; stop the listener or choose another --port
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	27.820s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.219s
+FAIL

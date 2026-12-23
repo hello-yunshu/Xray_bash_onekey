@@ -1,0 +1,13 @@
+== rc-1c05b26a8
+idleleo-linux-amd64: OK
+idleleo-linux-arm64: OK
+idleleo-recover-linux-amd64: OK
+idleleo-recover-linux-arm64: OK
+== rc-e4067146c
+idleleo-linux-amd64: OK
+idleleo-linux-arm64: OK
+idleleo-recover-linux-amd64: OK
+idleleo-recover-linux-arm64: OK
+== signing-handoff-2f25ba3
+idleleo-linux-amd64: OK
+idleleo-linux-arm64: OK

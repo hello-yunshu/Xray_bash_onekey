@@ -1,0 +1,19 @@
+{
+  "name": "help-no-color",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--help"
+  ],
+  "env": {
+    "NO_COLOR": "1"
+  },
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 1002,
+  "log": "pty/help-no-color.log"
+}

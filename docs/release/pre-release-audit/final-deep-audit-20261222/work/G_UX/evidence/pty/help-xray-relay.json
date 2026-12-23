@@ -1,0 +1,19 @@
+{
+  "name": "help-xray-relay",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "xray",
+    "relay",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 183,
+  "log": "pty/help-xray-relay.log"
+}

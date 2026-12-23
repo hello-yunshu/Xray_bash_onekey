@@ -1,0 +1,23 @@
+FAIL real nginx -t accepts the generated Reality install: nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+nginx: the configuration file /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f
+FAIL balance add rc=0: {
+  "upstream": "",
+  "backends": null,
+  "changed": false,
+  "probed": false,
+  "warnings": null
+}
+操作失败：nginx -t rejected the configuration (exit 1): nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+nginx: the configuration file /[REDACT
+FAIL go fragment bytes
+Traceback (most recent call last):
+  File "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/tests/go-parity/parity/features/fixture_support.py", line 290, in run_fixture
+    main(fixture)
+  File "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/tests/go-parity/parity/features/F09_test.py", line 222, in main
+    f.check(stat.S_IMODE(fragment.stat().st_mode) == 0o644, "fragment mode is 0644",
+                         ^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers'
+FAIL uncaught exception

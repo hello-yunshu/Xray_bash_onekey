@@ -1,0 +1,26 @@
+{
+  "mode": "none",
+  "transport": "ws+grpc+xhttp",
+  "port": 10086,
+  "publicPort": 10086,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "58805519-2701-5c0a-87ce-fc35f38130ee",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "58805519-2701-5c0a-87ce-fc35f38130ee",
+  "idc": "c3ef80a4bcddd3aa",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://58805519-2701-5c0a-87ce-fc35f38130ee@127.0.0.1:10086?encryption=none&security=none&type=ws&path=/3ea178a8271799/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 10086\n    uuid: 58805519-2701-5c0a-87ce-fc35f38130ee\n    network: ws\n    udp: true\n    ws-opts:\n      path: /3ea178a8271799/\n",
+  "warnings": [
+    "grpc port 10000 is in use on 127.0.0.1; trying the next candidate",
+    "multi-transport: only the primary inbound share URI is emitted; use 'xray share --inbound' for the others"
+  ]
+}

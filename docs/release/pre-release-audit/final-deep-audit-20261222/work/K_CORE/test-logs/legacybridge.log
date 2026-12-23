@@ -1,0 +1,174 @@
+=== RUN   TestRestoreCronPreservesOriginalRowOrder
+--- PASS: TestRestoreCronPreservesOriginalRowOrder (0.01s)
+=== RUN   TestRestoreCronAppendsPostSnapshotThirdPartyLines
+--- PASS: TestRestoreCronAppendsPostSnapshotThirdPartyLines (0.00s)
+=== RUN   TestAuditRealityDirectConvertible
+--- PASS: TestAuditRealityDirectConvertible (0.01s)
+=== RUN   TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot
+--- PASS: TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot (0.00s)
+=== RUN   TestAuditAcceptsKeyReadableByXrayServiceGroup
+--- PASS: TestAuditAcceptsKeyReadableByXrayServiceGroup (0.00s)
+=== RUN   TestScanUnitsFindsVendorUnitInsideInstallationRoot
+--- PASS: TestScanUnitsFindsVendorUnitInsideInstallationRoot (0.00s)
+=== RUN   TestWriteSnapshotCopiesAuditedVendorUnit
+--- PASS: TestWriteSnapshotCopiesAuditedVendorUnit (0.01s)
+=== RUN   TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot
+--- PASS: TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot (0.00s)
+=== RUN   TestAuditXTLSBlocked
+--- PASS: TestAuditXTLSBlocked (0.01s)
+=== RUN   TestAuditMissingMetadataBlocked
+--- PASS: TestAuditMissingMetadataBlocked (0.00s)
+=== RUN   TestAuditCorruptMetadataBlocked
+--- PASS: TestAuditCorruptMetadataBlocked (0.00s)
+=== RUN   TestAuditPortConflictBlocked
+--- PASS: TestAuditPortConflictBlocked (0.00s)
+=== RUN   TestAuditNginxFrontedPublicPortIsNotAConflict
+--- PASS: TestAuditNginxFrontedPublicPortIsNotAConflict (0.01s)
+=== RUN   TestAuditRealityKeyMissingBlocked
+--- PASS: TestAuditRealityKeyMissingBlocked (0.00s)
+=== RUN   TestAuditAlreadyMigratedBlocked
+--- PASS: TestAuditAlreadyMigratedBlocked (0.00s)
+=== RUN   TestPrepareLeavesRuntimeEntryCronUntouched
+--- PASS: TestPrepareLeavesRuntimeEntryCronUntouched (0.95s)
+=== RUN   TestActivateSwitchesEntryAndCronOnly
+--- PASS: TestActivateSwitchesEntryAndCronOnly (0.13s)
+=== RUN   TestActivateRefusesWithoutRecoveryEntry
+--- PASS: TestActivateRefusesWithoutRecoveryEntry (0.08s)
+=== RUN   TestValidateRejectsDrift
+--- PASS: TestValidateRejectsDrift (0.06s)
+=== RUN   TestPrepareRefusesUnfinishedJournal
+--- PASS: TestPrepareRefusesUnfinishedJournal (0.01s)
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/ACTIVATING
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/ROLLBACK_REQUIRED
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/COMMITTED
+--- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence (0.06s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/ACTIVATING (0.01s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/ROLLBACK_REQUIRED (0.01s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED (0.02s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/COMMITTED (0.01s)
+=== RUN   TestRequireWriteAccessDelegatesToHostGate
+--- PASS: TestRequireWriteAccessDelegatesToHostGate (0.00s)
+=== RUN   TestActivateRefusesChangedEntry
+--- PASS: TestActivateRefusesChangedEntry (0.07s)
+=== RUN   TestRecoverPreservesThirdPartyEntry
+--- PASS: TestRecoverPreservesThirdPartyEntry (0.07s)
+=== RUN   TestRecoverPreparedDiscards
+--- PASS: TestRecoverPreparedDiscards (0.05s)
+=== RUN   TestRecoverActivatingRestoresEntryAndCron
+--- PASS: TestRecoverActivatingRestoresEntryAndCron (0.10s)
+=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff
+=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/retain_without_Go_account_handoff
+=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/remove_only_after_Go_account_handoff
+--- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff (0.00s)
+    --- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/retain_without_Go_account_handoff (0.00s)
+    --- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/remove_only_after_Go_account_handoff (0.00s)
+=== RUN   TestRollbackRemovesOnlyIdentityBoundStagedCertAccount
+--- PASS: TestRollbackRemovesOnlyIdentityBoundStagedCertAccount (0.04s)
+=== RUN   TestRecoverCommittedRefuses
+--- PASS: TestRecoverCommittedRefuses (0.11s)
+=== RUN   TestRecoverCorruptJournal
+--- PASS: TestRecoverCorruptJournal (0.00s)
+=== RUN   TestRecoverIdempotentRolledBack
+--- PASS: TestRecoverIdempotentRolledBack (0.01s)
+=== RUN   TestStatusReadsJournal
+--- PASS: TestStatusReadsJournal (0.05s)
+=== RUN   TestPrepareRejectsTextCandidateWithExecBit
+--- PASS: TestPrepareRejectsTextCandidateWithExecBit (0.00s)
+=== RUN   TestPrepareRejectsWrongArchitectureCandidate
+--- PASS: TestPrepareRejectsWrongArchitectureCandidate (0.00s)
+=== RUN   TestPrepareAcceptsTrustedManifest
+--- PASS: TestPrepareAcceptsTrustedManifest (0.05s)
+=== RUN   TestPrepareRejectsManifestDigestMismatch
+--- PASS: TestPrepareRejectsManifestDigestMismatch (0.01s)
+=== RUN   TestPrepareRejectsManifestVersionMismatch
+--- PASS: TestPrepareRejectsManifestVersionMismatch (0.01s)
+=== RUN   TestRecoverAfterMetadataCrashLeavesNoHalfMigration
+--- PASS: TestRecoverAfterMetadataCrashLeavesNoHalfMigration (0.11s)
+=== RUN   TestRecoverAfterMetadataCrashRestoresPreviousMetadata
+--- PASS: TestRecoverAfterMetadataCrashRestoresPreviousMetadata (0.05s)
+=== RUN   TestNginxMainConfPrefersInstalledBashLayout
+--- PASS: TestNginxMainConfPrefersInstalledBashLayout (0.00s)
+=== RUN   TestInspectOtherRenewalSources
+--- PASS: TestInspectOtherRenewalSources (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesAllowsSafeSystemdUnitLinks
+--- PASS: TestInspectOtherRenewalSourcesAllowsSafeSystemdUnitLinks (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesRejectsExternalSystemdUnitLink
+--- PASS: TestInspectOtherRenewalSourcesRejectsExternalSystemdUnitLink (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesAllowsUsrMergeLibAlias
+--- PASS: TestInspectOtherRenewalSourcesAllowsUsrMergeLibAlias (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesRejectsSymlinkedDirectory
+--- PASS: TestInspectOtherRenewalSourcesRejectsSymlinkedDirectory (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesRejectsNestedCronDirectory
+--- PASS: TestInspectOtherRenewalSourcesRejectsNestedCronDirectory (0.00s)
+=== RUN   TestCertPlanEnvironmentStopsAtRenewalEntry
+--- PASS: TestCertPlanEnvironmentStopsAtRenewalEntry (0.00s)
+=== RUN   TestCertPlanAccountKeyRelativeMatchesAcmeShLayout
+--- PASS: TestCertPlanAccountKeyRelativeMatchesAcmeShLayout (0.00s)
+=== RUN   TestCertPlanAcceptsACMEDirectoryQueryAndIgnoresItForKeyPath
+--- PASS: TestCertPlanAcceptsACMEDirectoryQueryAndIgnoresItForKeyPath (0.00s)
+=== RUN   TestInspectCertRenewalPlanSingleWriter
+--- PASS: TestInspectCertRenewalPlanSingleWriter (0.00s)
+=== RUN   TestInspectCertRenewalPlanFailsClosed
+=== RUN   TestInspectCertRenewalPlanFailsClosed/missing_host
+=== RUN   TestInspectCertRenewalPlanFailsClosed/multiple_cron_writers
+=== RUN   TestInspectCertRenewalPlanFailsClosed/other_renewal_source
+=== RUN   TestInspectCertRenewalPlanFailsClosed/multiple_acme_domains
+=== RUN   TestInspectCertRenewalPlanFailsClosed/dynamic_cron_environment
+=== RUN   TestInspectCertRenewalPlanFailsClosed/update_lock_bypass_environment
+=== RUN   TestInspectCertRenewalPlanFailsClosed/non_legacy_entry
+=== RUN   TestInspectCertRenewalPlanFailsClosed/missing_root_crontab_snapshot
+=== RUN   TestInspectCertRenewalPlanFailsClosed/account_key_outside_acme_home
+=== RUN   TestInspectCertRenewalPlanFailsClosed/account_key_permissions_too_broad
+=== RUN   TestInspectCertRenewalPlanFailsClosed/symlink_webroot
+=== RUN   TestInspectCertRenewalPlanFailsClosed/escaping_acme_home
+=== RUN   TestInspectCertRenewalPlanFailsClosed/unsupported_acme_config_syntax
+=== RUN   TestInspectCertRenewalPlanFailsClosed/missing_required_config_field
+--- PASS: TestInspectCertRenewalPlanFailsClosed (0.01s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/missing_host (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/multiple_cron_writers (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/other_renewal_source (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/multiple_acme_domains (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/dynamic_cron_environment (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/update_lock_bypass_environment (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/non_legacy_entry (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/missing_root_crontab_snapshot (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/account_key_outside_acme_home (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/account_key_permissions_too_broad (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/symlink_webroot (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/escaping_acme_home (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/unsupported_acme_config_syntax (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/missing_required_config_field (0.00s)
+=== RUN   TestGuardFaultInjectionAllowsOnlySandbox
+--- PASS: TestGuardFaultInjectionAllowsOnlySandbox (0.00s)
+=== RUN   TestBuildMetadataPreservesHostAndBalanceRole
+--- PASS: TestBuildMetadataPreservesHostAndBalanceRole (0.00s)
+=== RUN   TestPrepareRefusesUnfinishedPreparedTransaction
+--- PASS: TestPrepareRefusesUnfinishedPreparedTransaction (0.12s)
+=== RUN   TestRollbackCleansStagedGoArtifacts
+--- PASS: TestRollbackCleansStagedGoArtifacts (0.12s)
+=== RUN   TestDeactivateArchivesIdentitySidecar
+--- PASS: TestDeactivateArchivesIdentitySidecar (0.01s)
+=== RUN   TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource
+--- PASS: TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource (0.01s)
+=== RUN   TestExportRecordsRuntimeDigestAndRefusesManagedTarget
+--- PASS: TestExportRecordsRuntimeDigestAndRefusesManagedTarget (0.01s)
+=== RUN   TestDeactivateReleasesImportedMetadataWithoutJournal
+--- PASS: TestDeactivateReleasesImportedMetadataWithoutJournal (0.01s)
+=== RUN   TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry
+--- PASS: TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry (0.11s)
+=== RUN   TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets
+--- PASS: TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets (0.01s)
+=== RUN   TestRillStatusUsesCapturedAtEpochSeconds
+--- PASS: TestRillStatusUsesCapturedAtEpochSeconds (0.00s)
+=== RUN   TestRillStatusFreshCapturedAtWithOldMtime
+--- PASS: TestRillStatusFreshCapturedAtWithOldMtime (0.00s)
+=== RUN   TestRillStatusAbsentIsReadOnly
+--- PASS: TestRillStatusAbsentIsReadOnly (0.00s)
+=== RUN   TestRillStatusInstalledWithoutObservation
+--- PASS: TestRillStatusInstalledWithoutObservation (0.00s)
+=== RUN   TestRillStatusInvalidConfigDegrades
+--- PASS: TestRillStatusInvalidConfigDegrades (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	2.549s

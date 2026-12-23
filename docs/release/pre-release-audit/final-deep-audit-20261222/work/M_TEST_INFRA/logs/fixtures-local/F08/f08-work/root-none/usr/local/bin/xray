@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' "$*" >> '/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-none/var/xray-test.log'
+exit 0

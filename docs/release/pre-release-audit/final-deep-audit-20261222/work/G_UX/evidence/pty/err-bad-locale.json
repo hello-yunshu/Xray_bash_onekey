@@ -1,0 +1,13 @@
+{
+  "name": "err-bad-locale",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--lang",
+    "xx"
+  ],
+  "env": {},
+  "mode": "pipe",
+  "exit_code": 2
+}

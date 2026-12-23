@@ -1,0 +1,6 @@
+argv: nginx -t -c /tmp/idleleo-d-nginx-s610oj9v/nginx.conf -p /tmp/idleleo-d-nginx-s610oj9v
+exit: 1
+nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+2026/12/23 01:41:41 [emerg] 30181#30181: unknown directive "stream" in /tmp/idleleo-d-nginx-s610oj9v/nginx.conf:6
+nginx: configuration file /tmp/idleleo-d-nginx-s610oj9v/nginx.conf test failed
+

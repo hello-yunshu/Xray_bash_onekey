@@ -1,0 +1,18 @@
+{
+  "name": "err-stats-reset-no-yes",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "stats",
+    "--reset"
+  ],
+  "env": {},
+  "mode": "pipe",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 3,
+  "bytes": 128,
+  "log": "pty/err-stats-reset-no-yes.log"
+}

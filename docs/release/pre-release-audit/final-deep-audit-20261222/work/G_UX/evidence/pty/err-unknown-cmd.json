@@ -1,0 +1,17 @@
+{
+  "name": "err-unknown-cmd",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "frobnicate"
+  ],
+  "env": {},
+  "mode": "pipe",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 2,
+  "bytes": 994,
+  "log": "pty/err-unknown-cmd.log"
+}

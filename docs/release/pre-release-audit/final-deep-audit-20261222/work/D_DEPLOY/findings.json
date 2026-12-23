@@ -1,0 +1,116 @@
+{
+  "auditor": "Agent D (install/deploy/protocol audit)",
+  "auditDate": "2026-12-23",
+  "repoHead": "50a277cbb4a10ba5f1359d65e9439b02073cfa6a",
+  "binary": {
+    "path": "/tmp/idleleo-audit-d",
+    "sha256": "3cce1780c9a567ec0b246cfe1ce12a891747f55ce6a7176b7e4b5088552615d7",
+    "build": "GOFLAGS=-mod=vendor GOPROXY=off GOMAXPROCS=1 CGO_ENABLED=0 go build -trimpath -buildvcs=false"
+  },
+  "severityLegend": {"P0": "阻断/安全事故，必须修复", "P1": "核心链路错误，发布前必须修复", "P2": "兼容性或校验缺口，需评估修复", "P3": "轻微/观察项，可跟进"},
+  "summary": {
+    "combosTotal": 24,
+    "combosGenerateOk": 24,
+    "combosStructuralShareClashOk": 24,
+    "nginxRejected": 12,
+    "negativeCasesTotal": 17,
+    "negativeRejected": 13,
+    "findingsP0": 0,
+    "findingsP1": 0,
+    "findingsP2": 3,
+    "findingsP3": 4
+  },
+  "findings": [
+    {
+      "id": "D-01",
+      "severity": "P2",
+      "title": "Reality 伪装目标 host:port 的端口未做数值/范围校验，非法端口被写入运行配置",
+      "file": "internal/xraycfg/xraycfg.go:517-530",
+      "reproduce": "idleleo --root <sb> xray generate --mode reality --transport raw --server-names www.example.com --target example.com:abc --out <cfg> --json",
+      "observed": "exit 0；生成的 realitySettings.target=example.com:abc。net.SplitHostPort 仅拆分主机/端口串，不校验端口数值；后续 RelayIsValidHost 只检查主机名，端口 abc 被放行。",
+      "expected": "目标端口必须为 1-65535 的数字；非数字或越界端口应在生成阶段拒绝并给出明确错误，不把坏配置交给 xray。",
+      "suggestedFix": "在 518 行拆分后对 port 做 strconv.Atoi 与 1..65535 范围校验；非法时返回 `invalid reality target %q: port must be 1-65535`。",
+      "evidence": "evidence/negative/N14_reality_bad_target_port.txt",
+      "status": "open"
+    },
+    {
+      "id": "D-02",
+      "severity": "P2",
+      "title": "生成的 TLS 站点配置包含 stock nginx 1.18 不支持的 QUIC 监听参数与 `http2 on;` 指令",
+      "file": "internal/xraycfg/xraycfg.go:1206-1211",
+      "reproduce": "对任意 tls 组合生成 nginx.conf，在 stock Ubuntu nginx/1.18.0 上执行 nginx -t（包装见 evidence/run_matrix.py）。",
+      "observed": "`listen 443 quic reuseport;` 报 `invalid parameter \"quic\"`；隔离测试（移除 quic 行后）`http2 on;` 报 `unknown directive \"http2\"`（该指令自 nginx 1.25.1 起，1.18 仅支持 listen ... http2）。",
+      "expected": "要么按实际 nginx 版本/模块能力生成兼容指令；要么在安装阶段对真实托管 nginx 做能力校验并明确说明必须捆绑定制 nginx，避免把 1.18 存量前端测到失败。",
+      "suggestedFix": "安装时探测 nginx 版本与 HTTP/3、http2 指令支持情况；不支持 QUIC 时不写 quic 监听行；http2 指令按版本选择 `http2 on;` 或 `listen ... http2`；verifyNginx 失败信息需点出具体不兼容指令。",
+      "evidence": "evidence/nginx/T-ws-nginx-t.txt, evidence/nginx/T-grpc-nginx-t.txt, evidence/nginx/T-xhttp-nginx-t.txt, evidence/nginx/boundary-1.18.txt",
+      "status": "open; 环境仅 stock 1.18，捆绑定制 nginx 的实际能力未在本环境验证"
+    },
+    {
+      "id": "D-03",
+      "severity": "P2",
+      "title": "reality-nginx / reality-balance / relay 输出 `stream{}` 块；host stock 1.18 未加载 stream 模块，nginx -t 拒绝",
+      "file": "internal/xraycfg/xraycfg.go:1390-1459; internal/deploy/relay.go:56-66",
+      "reproduce": "对 RN-*、RB-primary、relay 组合生成配置，在 stock nginx/1.18.0 上 nginx -t。",
+      "observed": "报 `unknown directive \"stream\"`。本机 nginx -V 无 `--with-stream`/`--with-stream=dynamic`；deploy.streamModule 探测仅在 -V 含该串且 .so 存在时 load_module，当前不满足。",
+      "expected": "托管定制 nginx 必须内置/随附 stream 模块；安装校验需确认 stream .so 可加载，否则以可操作错误拒绝，而不是留下不可启动的前端。",
+      "suggestedFix": "在 nginx 制品清单中固化 stream 模块；verifyNginx 对 stream 配置先 load_module 再 -t；缺失模块时明确提示所需 nginx 构建。",
+      "evidence": "evidence/nginx/RN-raw-nginx-t.txt, evidence/nginx/RN-ws-grpc-xhttp-nginx-t.txt, evidence/nginx/RB-primary-nginx-t.txt, evidence/nginx/boundary-1.18.txt",
+      "status": "open; 捆绑定制 nginx 是否带 stream 模块未在本环境验证"
+    },
+    {
+      "id": "D-04",
+      "severity": "P3",
+      "title": "`--port 0` 被静默当作默认端口（10086），未作为非法输入拒绝",
+      "file": "internal/cli/xray.go:1220-1227; internal/xraycfg/xraycfg.go:687-690",
+      "reproduce": "idleleo --root <sb> xray generate --mode none --transport ws --port 0 --out <cfg> --json",
+      "observed": "exit 0，最终端口回退默认 10086；PortAvailable 对 port<=0 直接视为空闲。显式传 0 与缺省无法区分，笔误被掩盖。",
+      "expected": "显式端口 0 应报 `--port must be between 1 and 65535`；仅缺省时才用默认值。",
+      "suggestedFix": "specFromFlags 端口解析后校验 1..65535；把“未设置”与“显式 0”分开。",
+      "evidence": "evidence/negative/N16_port_zero.txt",
+      "status": "open"
+    },
+    {
+      "id": "D-05",
+      "severity": "P3",
+      "title": "none/xhttp 入站未提供 host 时，分享链接 host 回退为监听地址（127.0.0.1），xhttpSettings 无显式 Host",
+      "file": "internal/xraycfg/share.go:228-236",
+      "reproduce": "idleleo --root <sb> xray generate --mode none --transport xhttp --out <cfg> --json；再 xray share --path <cfg> --json",
+      "observed": "share URI host=127.0.0.1；xhttpSettings 仅含 mode/path，无 host 头。环回后端在 nginx 后通常可工作，但公开 xhttp 入口缺少可辨识 Host 时客户端行为不明确。",
+      "expected": "xhttp 公开入口应要求显式 host，或在回退环回地址时给出 warning；避免把环回地址写进对外链接。",
+      "suggestedFix": "none 模式 xhttp 且 host 为空时，输出 warning（类比 TLS 前端的 host 缺失拒绝）；元数据补齐后再渲染链接。",
+      "evidence": "evidence/negative/N15_xhttp_no_host.txt",
+      "status": "open"
+    },
+    {
+      "id": "D-06",
+      "severity": "P3",
+      "title": "none 模式下 redirect-port 与服务端口相同未做冲突检查（冲突校验仅覆盖 TLS 前端）",
+      "file": "internal/xraycfg/xraycfg.go:326",
+      "reproduce": "idleleo --root <sb> xray generate --mode none --transport ws --port 10001 --redirect-port 10001 --out <cfg> --json",
+      "observed": "exit 0；redirect-port 与入站端口重复未告警。TLS 模式在 326 行有冲突拒绝，none 模式没有对应检查。",
+      "expected": "若 none 模式使用 redirect-port，应校验其与服务端口不冲突；若该端口在 none 模式无意义，应拒绝组合或忽略并说明。",
+      "suggestedFix": "在生成校验中补充 redirect-port 与各入站端口的重复检查；明确 none 模式 redirect-port 的语义。",
+      "evidence": "evidence/negative/N13_redirect_eq_port.txt",
+      "status": "open"
+    },
+    {
+      "id": "D-07",
+      "severity": "P3",
+      "title": "纯 Reality 多传输 extras（ws/grpc/xhttp）监听 0.0.0.0 且 security=none，明文链路暴露在 Reality/TLS 前端之外（需与 Bash 核对确认是否预期伪装）",
+      "file": "internal/xraycfg/xraycfg.go:339-345",
+      "reproduce": "idleleo --root <sb> xray generate --mode reality --transport ws+grpc+xhttp --server-names www.example.com --target www.example.com:443 --out <cfg> --json",
+      "observed": "extras 入站 listen=0.0.0.0、security=none（见 matrix/R-ws-grpc-xhttp/config.json）。这些明文端口不在 Reality/TLS 终止之后；需确认与 Bash 行为一致且属于预期的额外伪装入口，否则应收紧为环回或经前端代理。",
+      "expected": "明文 extras 要么仅环回监听、由前端代理；要么在文档/告警中说明其公开暴露面。",
+      "suggestedFix": "与 Bash 配置逐项比对 extras 监听地址与 security；若 Bash 同样公开，记录为既定行为；否则改为环回后端。",
+      "evidence": "evidence/matrix/R-ws-grpc-xhttp/config.json, evidence/matrix/RN-ws-grpc-xhttp/config.json",
+      "status": "open; 待与 Bash  parity 结论核对"
+    }
+  ],
+  "unverifiedBoundaries": [
+    "本环境无真实 xray 二进制：候选配置的引擎级 schema 解析、VLESS/WS/gRPC/XHTTP/Reality/TLS 实际通信、代理转发与 UDP 行为均未验证；已做的仅为 JSON 合法性、结构字段、URI 解析与 nginx -t 静态/包装校验，未以“进程/监听存在”冒充通信成功。",
+    "ACME 真实签发：HTTP-01 webroot 质询、DNS-01 exec hook / RFC2136 TSIG 传播、EAB 注册、自动续期与清理在离线沙箱未执行；CLI 对非 root root 拒绝。validateConfig / validateEAB / newDNSProvider 已静态审查，internal/acme 包测试通过（cached）。",
+    "relay 安装依赖托管 nginx 制品（在线或 IDLELEO_NGINX_CACHE），离线沙箱未完成制品下载/安装/verify；stream 片段生成器已静态审查。",
+    "本机 nginx 为 stock 1.18.0；产品捆绑定制 nginx 的模块清单与指令兼容性未在本环境取到，D-02/D-03 的实际影响需在目标 nginx 上复核。",
+    "internal/xraycfg、internal/deploy 包的部分测试因本机端口 8080（caddy）/10080 被占用而绑定失败，属环境端口冲突，未计入产品缺陷；失败点均在 listen 绑定而非断言。"
+  ]
+}

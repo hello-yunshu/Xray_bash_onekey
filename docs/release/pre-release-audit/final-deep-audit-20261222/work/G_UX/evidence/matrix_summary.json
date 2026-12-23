@@ -1,0 +1,1458 @@
+[
+  {
+    "name": "help-40x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1019,
+    "log": "pty/help-40x24.log"
+  },
+  {
+    "name": "help-60x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 60,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1009,
+    "log": "pty/help-60x24.log"
+  },
+  {
+    "name": "help-80x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1002,
+    "log": "pty/help-80x24.log"
+  },
+  {
+    "name": "help-100x30",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 30,
+    "cols": 100,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1002,
+    "log": "pty/help-100x30.log"
+  },
+  {
+    "name": "help-120x40",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 40,
+    "cols": 120,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 998,
+    "log": "pty/help-120x40.log"
+  },
+  {
+    "name": "help-160x50",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 50,
+    "cols": 160,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 998,
+    "log": "pty/help-160x50.log"
+  },
+  {
+    "name": "help-no-color",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {
+      "NO_COLOR": "1"
+    },
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1002,
+    "log": "pty/help-no-color.log"
+  },
+  {
+    "name": "help-dumb",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {
+      "TERM": "dumb"
+    },
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1002,
+    "log": "pty/help-dumb.log"
+  },
+  {
+    "name": "help-ascii",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {
+      "IDLELEO_ASCII": "1"
+    },
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1019,
+    "log": "pty/help-ascii.log"
+  },
+  {
+    "name": "help-pipe",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 994,
+    "log": "pty/help-pipe.log"
+  },
+  {
+    "name": "help-xray-generate",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "generate",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 656,
+    "log": "pty/help-xray-generate.log"
+  },
+  {
+    "name": "help-xray-share",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "share",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 222,
+    "log": "pty/help-xray-share.log"
+  },
+  {
+    "name": "help-xray-relay",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "relay",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 183,
+    "log": "pty/help-xray-relay.log"
+  },
+  {
+    "name": "help-xray-user-list",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "list",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 137,
+    "log": "pty/help-xray-user-list.log"
+  },
+  {
+    "name": "help-xray-user-add",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "add",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 355,
+    "log": "pty/help-xray-user-add.log"
+  },
+  {
+    "name": "help-xray-user-remove",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "remove",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 358,
+    "log": "pty/help-xray-user-remove.log"
+  },
+  {
+    "name": "help-xray-user-uuid",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "uuid",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 301,
+    "log": "pty/help-xray-user-uuid.log"
+  },
+  {
+    "name": "help-xray-config-edit",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "config",
+      "edit",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 796,
+    "log": "pty/help-xray-config-edit.log"
+  },
+  {
+    "name": "help-xray-balance",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "balance",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 121,
+    "log": "pty/help-xray-balance.log"
+  },
+  {
+    "name": "help-xray-guard",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "guard",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 112,
+    "log": "pty/help-xray-guard.log"
+  },
+  {
+    "name": "help-xray-tls",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "tls",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 130,
+    "log": "pty/help-xray-tls.log"
+  },
+  {
+    "name": "help-xray-block",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "block",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 217,
+    "log": "pty/help-xray-block.log"
+  },
+  {
+    "name": "help-net",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "net",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 109,
+    "log": "pty/help-net.log"
+  },
+  {
+    "name": "help-tcp",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "tcp",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 123,
+    "log": "pty/help-tcp.log"
+  },
+  {
+    "name": "help-fail2ban",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "fail2ban",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 150,
+    "log": "pty/help-fail2ban.log"
+  },
+  {
+    "name": "help-xray-cert",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 765,
+    "log": "pty/help-xray-cert.log"
+  },
+  {
+    "name": "help-xray-cert-status",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "cert",
+      "status",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 765,
+    "log": "pty/help-xray-cert-status.log"
+  },
+  {
+    "name": "help-schedule",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "schedule",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 148,
+    "log": "pty/help-schedule.log"
+  },
+  {
+    "name": "help-status",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "status",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 100,
+    "log": "pty/help-status.log"
+  },
+  {
+    "name": "help-ops",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "ops",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 104,
+    "log": "pty/help-ops.log"
+  },
+  {
+    "name": "help-doctor",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "doctor",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 162,
+    "log": "pty/help-doctor.log"
+  },
+  {
+    "name": "help-service",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "service",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 138,
+    "log": "pty/help-service.log"
+  },
+  {
+    "name": "help-container",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "container",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 117,
+    "log": "pty/help-container.log"
+  },
+  {
+    "name": "help-stats",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "stats",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 453,
+    "log": "pty/help-stats.log"
+  },
+  {
+    "name": "help-speedtest",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "speedtest",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 165,
+    "log": "pty/help-speedtest.log"
+  },
+  {
+    "name": "help-backup",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "backup",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 129,
+    "log": "pty/help-backup.log"
+  },
+  {
+    "name": "help-update",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "update",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 470,
+    "log": "pty/help-update.log"
+  },
+  {
+    "name": "help-xray-install",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "install",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 751,
+    "log": "pty/help-xray-install.log"
+  },
+  {
+    "name": "help-xray-uninstall",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "uninstall",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 146,
+    "log": "pty/help-xray-uninstall.log"
+  },
+  {
+    "name": "help-xray-recover",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "recover",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 118,
+    "log": "pty/help-xray-recover.log"
+  },
+  {
+    "name": "help-bridge",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "bridge",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 157,
+    "log": "pty/help-bridge.log"
+  },
+  {
+    "name": "help-metadata",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "metadata",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 115,
+    "log": "pty/help-metadata.log"
+  },
+  {
+    "name": "help-repair",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "repair",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 133,
+    "log": "pty/help-repair.log"
+  },
+  {
+    "name": "help-recover",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "recover",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 113,
+    "log": "pty/help-recover.log"
+  },
+  {
+    "name": "help-language",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "language",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1002,
+    "log": "pty/help-language.log"
+  },
+  {
+    "name": "help-rill",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 659,
+    "log": "pty/help-rill.log"
+  },
+  {
+    "name": "help-change-set-inbound-port",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "change",
+      "set-inbound-port",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 236,
+    "log": "pty/help-change-set-inbound-port.log"
+  },
+  {
+    "name": "help-show",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "show",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 111,
+    "log": "pty/help-show.log"
+  },
+  {
+    "name": "help-config-inspect",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "config",
+      "inspect",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 121,
+    "log": "pty/help-config-inspect.log"
+  },
+  {
+    "name": "help-en",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1024,
+    "log": "pty/help-en.log"
+  },
+  {
+    "name": "help-rill-en",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 652,
+    "log": "pty/help-rill-en.log"
+  },
+  {
+    "name": "help-fr",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1135,
+    "log": "pty/help-fr.log"
+  },
+  {
+    "name": "help-rill-fr",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 724,
+    "log": "pty/help-rill-fr.log"
+  },
+  {
+    "name": "help-ru",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ru",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1397,
+    "log": "pty/help-ru.log"
+  },
+  {
+    "name": "help-rill-ru",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ru",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 927,
+    "log": "pty/help-rill-ru.log"
+  },
+  {
+    "name": "help-ko",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ko",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1073,
+    "log": "pty/help-ko.log"
+  },
+  {
+    "name": "help-rill-ko",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ko",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 742,
+    "log": "pty/help-rill-ko.log"
+  },
+  {
+    "name": "help-fa",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fa",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 1290,
+    "log": "pty/help-fa.log"
+  },
+  {
+    "name": "help-rill-fa",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fa",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 0,
+    "bytes": 916,
+    "log": "pty/help-rill-fa.log"
+  },
+  {
+    "name": "menu-empty-80x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 291,
+    "log": "pty/menu-empty-80x24.log"
+  },
+  {
+    "name": "menu-empty-40x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 273,
+    "log": "pty/menu-empty-40x24.log"
+  },
+  {
+    "name": "menu-empty-160x50",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 50,
+    "cols": 160,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 291,
+    "log": "pty/menu-empty-160x50.log"
+  },
+  {
+    "name": "menu-installed-80x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-installed"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 527,
+    "log": "pty/menu-installed-80x24.log"
+  },
+  {
+    "name": "menu-installed-40x24",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-installed"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 475,
+    "log": "pty/menu-installed-40x24.log"
+  },
+  {
+    "name": "menu-invalid-input",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "zzz\nq\n",
+    "exit_code": 0,
+    "bytes": 595,
+    "log": "pty/menu-invalid-input.log"
+  },
+  {
+    "name": "menu-lang-zh",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "zh"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 291,
+    "log": "pty/menu-lang-zh.log"
+  },
+  {
+    "name": "menu-lang-en",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 313,
+    "log": "pty/menu-lang-en.log"
+  },
+  {
+    "name": "menu-lang-fr",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 371,
+    "log": "pty/menu-lang-fr.log"
+  },
+  {
+    "name": "menu-lang-ru",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ru"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 562,
+    "log": "pty/menu-lang-ru.log"
+  },
+  {
+    "name": "menu-lang-ko",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ko"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 382,
+    "log": "pty/menu-lang-ko.log"
+  },
+  {
+    "name": "menu-lang-fa",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fa"
+    ],
+    "env": {},
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "exit_code": 0,
+    "bytes": 462,
+    "log": "pty/menu-lang-fa.log"
+  },
+  {
+    "name": "err-unknown-cmd",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "frobnicate"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 2,
+    "bytes": 994,
+    "log": "pty/err-unknown-cmd.log"
+  },
+  {
+    "name": "err-status-nonroot",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/",
+      "status"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 3,
+    "bytes": 80,
+    "log": "pty/err-status-nonroot.log"
+  },
+  {
+    "name": "err-show-nonroot",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/",
+      "show"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 6,
+    "bytes": 53,
+    "log": "pty/err-show-nonroot.log"
+  },
+  {
+    "name": "err-change-missing-sandbox",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "change",
+      "set-inbound-port",
+      "--port",
+      "443"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 2,
+    "bytes": 65,
+    "log": "pty/err-change-missing-sandbox.log"
+  },
+  {
+    "name": "err-change-bad-port",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "change",
+      "set-inbound-port",
+      "--sandbox",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--port",
+      "abc",
+      "--validator",
+      "xray",
+      "--service",
+      "systemd:xray"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 2,
+    "bytes": 994,
+    "log": "pty/err-change-bad-port.log"
+  },
+  {
+    "name": "err-xtls-removed",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "install",
+      "--mode",
+      "xtls-removed"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 1,
+    "bytes": 304,
+    "log": "pty/err-xtls-removed.log"
+  },
+  {
+    "name": "err-stats-reset-no-yes",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "stats",
+      "--reset"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 3,
+    "bytes": 128,
+    "log": "pty/err-stats-reset-no-yes.log"
+  },
+  {
+    "name": "err-bad-lang",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "xx",
+      "status"
+    ],
+    "env": {},
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "exit_code": 2,
+    "bytes": 1013,
+    "log": "pty/err-bad-lang.log"
+  }
+]

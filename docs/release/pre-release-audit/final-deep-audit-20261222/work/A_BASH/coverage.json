@@ -1,0 +1,3587 @@
+{
+  "audit_scope": "Bash baseline only; Go source, existing 04/05 parity matrices and existing feature inventories were NOT read.",
+  "install_sh": {
+    "path": "install.sh",
+    "lines": 17683,
+    "functions": 541,
+    "case_statements": 169,
+    "read_builtin": 108,
+    "read_optimize_helper": 73,
+    "interactive_prompts_total": 181,
+    "declare_assoc_arrays": 1,
+    "regex_basis": "case: ^\\s*case ; read: standalone built-in read; read_optimize: helper wrapper read_optimize ; func: NAME() { or function NAME {"
+  },
+  "functions": [
+    {
+      "name": "has_gettext_binary",
+      "start": 67,
+      "end": 73,
+      "lines": 7
+    },
+    {
+      "name": "has_jq_binary",
+      "start": 74,
+      "end": 77,
+      "lines": 4
+    },
+    {
+      "name": "has_msgunfmt_binary",
+      "start": 78,
+      "end": 100,
+      "lines": 23
+    },
+    {
+      "name": "_xray_i18n_source_catalog",
+      "start": 101,
+      "end": 158,
+      "lines": 58
+    },
+    {
+      "name": "_xray_i18n_setup",
+      "start": 159,
+      "end": 222,
+      "lines": 64
+    },
+    {
+      "name": "_xray_apply_ui_prefixes",
+      "start": 223,
+      "end": 231,
+      "lines": 9
+    },
+    {
+      "name": "_xray_i18n_fallback_en",
+      "start": 232,
+      "end": 247,
+      "lines": 16
+    },
+    {
+      "name": "_xray_lang_display",
+      "start": 248,
+      "end": 264,
+      "lines": 17
+    },
+    {
+      "name": "confirm_prompt",
+      "start": 265,
+      "end": 270,
+      "lines": 6
+    },
+    {
+      "name": "confirm_prompt_no",
+      "start": 271,
+      "end": 275,
+      "lines": 5
+    },
+    {
+      "name": "confirm_no_answer",
+      "start": 276,
+      "end": 347,
+      "lines": 72
+    },
+    {
+      "name": "idleleo_native_acme_available",
+      "start": 348,
+      "end": 363,
+      "lines": 16
+    },
+    {
+      "name": "acme_legacy_enabled",
+      "start": 364,
+      "end": 372,
+      "lines": 9
+    },
+    {
+      "name": "acme_legacy_fallback_note",
+      "start": 373,
+      "end": 434,
+      "lines": 62
+    },
+    {
+      "name": "shell_release_asset_url",
+      "start": 435,
+      "end": 442,
+      "lines": 8
+    },
+    {
+      "name": "shell_release_raw_url",
+      "start": 443,
+      "end": 450,
+      "lines": 8
+    },
+    {
+      "name": "set_shell_release_urls",
+      "start": 451,
+      "end": 466,
+      "lines": 16
+    },
+    {
+      "name": "release_sha_contract_required",
+      "start": 467,
+      "end": 475,
+      "lines": 9
+    },
+    {
+      "name": "version_is_numeric",
+      "start": 476,
+      "end": 483,
+      "lines": 8
+    },
+    {
+      "name": "version_compare",
+      "start": 484,
+      "end": 511,
+      "lines": 28
+    },
+    {
+      "name": "version_series_difference",
+      "start": 512,
+      "end": 532,
+      "lines": 21
+    },
+    {
+      "name": "version_gt",
+      "start": 533,
+      "end": 537,
+      "lines": 5
+    },
+    {
+      "name": "version_lt",
+      "start": 538,
+      "end": 541,
+      "lines": 4
+    },
+    {
+      "name": "verified_installer_metadata_valid",
+      "start": 542,
+      "end": 546,
+      "lines": 5
+    },
+    {
+      "name": "xray_installer_url",
+      "start": 547,
+      "end": 552,
+      "lines": 6
+    },
+    {
+      "name": "with_update_lock",
+      "start": 553,
+      "end": 580,
+      "lines": 28
+    },
+    {
+      "name": "fetch_versions_json",
+      "start": 581,
+      "end": 597,
+      "lines": 17
+    },
+    {
+      "name": "versions_metadata_pubkey",
+      "start": 598,
+      "end": 608,
+      "lines": 11
+    },
+    {
+      "name": "versions_metadata_canonical_file",
+      "start": 609,
+      "end": 615,
+      "lines": 7
+    },
+    {
+      "name": "openssl_supports_rawin",
+      "start": 616,
+      "end": 623,
+      "lines": 8
+    },
+    {
+      "name": "versions_metadata_trusted",
+      "start": 624,
+      "end": 673,
+      "lines": 50
+    },
+    {
+      "name": "load_versions",
+      "start": 674,
+      "end": 705,
+      "lines": 32
+    },
+    {
+      "name": "load_shell_release_metadata",
+      "start": 706,
+      "end": 804,
+      "lines": 99
+    },
+    {
+      "name": "_lazy_load_info_extraction",
+      "start": 805,
+      "end": 837,
+      "lines": 33
+    },
+    {
+      "name": "lazy_load_config_for_read",
+      "start": 838,
+      "end": 846,
+      "lines": 9
+    },
+    {
+      "name": "idleleo_go_metadata_present",
+      "start": 847,
+      "end": 851,
+      "lines": 5
+    },
+    {
+      "name": "idleleo_go_metadata_field",
+      "start": 852,
+      "end": 873,
+      "lines": 22
+    },
+    {
+      "name": "idleleo_go_transport_to_shell_mode",
+      "start": 874,
+      "end": 885,
+      "lines": 12
+    },
+    {
+      "name": "idleleo_go_mode_load",
+      "start": 886,
+      "end": 913,
+      "lines": 28
+    },
+    {
+      "name": "idleleo_go_show_information",
+      "start": 914,
+      "end": 947,
+      "lines": 34
+    },
+    {
+      "name": "idleleo_go_refuse_bash_mutation",
+      "start": 948,
+      "end": 960,
+      "lines": 13
+    },
+    {
+      "name": "idleleo_go_offline_mutation_policy",
+      "start": 961,
+      "end": 999,
+      "lines": 39
+    },
+    {
+      "name": "is_ws_mode",
+      "start": 1000,
+      "end": 1003,
+      "lines": 4
+    },
+    {
+      "name": "is_grpc_mode",
+      "start": 1004,
+      "end": 1007,
+      "lines": 4
+    },
+    {
+      "name": "is_xhttp_mode",
+      "start": 1008,
+      "end": 1014,
+      "lines": 7
+    },
+    {
+      "name": "is_relay_role",
+      "start": 1015,
+      "end": 1021,
+      "lines": 7
+    },
+    {
+      "name": "is_legacy_xtls_mode",
+      "start": 1022,
+      "end": 1035,
+      "lines": 14
+    },
+    {
+      "name": "_log_init",
+      "start": 1036,
+      "end": 1047,
+      "lines": 12
+    },
+    {
+      "name": "harden_runtime_secret_permissions",
+      "start": 1048,
+      "end": 1058,
+      "lines": 11
+    },
+    {
+      "name": "enable_file_logging",
+      "start": 1059,
+      "end": 1064,
+      "lines": 6
+    },
+    {
+      "name": "log",
+      "start": 1065,
+      "end": 1081,
+      "lines": 17
+    },
+    {
+      "name": "log_rotate",
+      "start": 1082,
+      "end": 1102,
+      "lines": 21
+    },
+    {
+      "name": "rotate_archives",
+      "start": 1103,
+      "end": 1112,
+      "lines": 10
+    },
+    {
+      "name": "log_echo",
+      "start": 1113,
+      "end": 1118,
+      "lines": 6
+    },
+    {
+      "name": "log_echo_secure",
+      "start": 1119,
+      "end": 1126,
+      "lines": 8
+    },
+    {
+      "name": "redact_diagnostic_text",
+      "start": 1127,
+      "end": 1148,
+      "lines": 22
+    },
+    {
+      "name": "safe_rm",
+      "start": 1149,
+      "end": 1157,
+      "lines": 9
+    },
+    {
+      "name": "sed_escape",
+      "start": 1158,
+      "end": 1165,
+      "lines": 8
+    },
+    {
+      "name": "update_json_config",
+      "start": 1166,
+      "end": 1232,
+      "lines": 67
+    },
+    {
+      "name": "rxa_legacy_candidate_guard_anchors",
+      "start": 1233,
+      "end": 1252,
+      "lines": 20
+    },
+    {
+      "name": "rxa_capability_present",
+      "start": 1253,
+      "end": 1265,
+      "lines": 13
+    },
+    {
+      "name": "rxa_candidate_guard",
+      "start": 1266,
+      "end": 1376,
+      "lines": 111
+    },
+    {
+      "name": "menu_pause",
+      "start": 1377,
+      "end": 1377,
+      "lines": 1
+    },
+    {
+      "name": "menu_submenu_begin",
+      "start": 1378,
+      "end": 1378,
+      "lines": 1
+    },
+    {
+      "name": "menu_row",
+      "start": 1379,
+      "end": 1379,
+      "lines": 1
+    },
+    {
+      "name": "menu_blank",
+      "start": 1380,
+      "end": 1380,
+      "lines": 1
+    },
+    {
+      "name": "menu_item",
+      "start": 1381,
+      "end": 1381,
+      "lines": 1
+    },
+    {
+      "name": "menu_footer",
+      "start": 1382,
+      "end": 1382,
+      "lines": 1
+    },
+    {
+      "name": "menu_read",
+      "start": 1383,
+      "end": 1433,
+      "lines": 51
+    },
+    {
+      "name": "rxa_integration_self_check",
+      "start": 1434,
+      "end": 1547,
+      "lines": 114
+    },
+    {
+      "name": "rxa_root",
+      "start": 1548,
+      "end": 1555,
+      "lines": 8
+    },
+    {
+      "name": "rxa_local_rill_kit",
+      "start": 1556,
+      "end": 1569,
+      "lines": 14
+    },
+    {
+      "name": "rxa_installed_native",
+      "start": 1570,
+      "end": 1575,
+      "lines": 6
+    },
+    {
+      "name": "rxa_install_bootstrap",
+      "start": 1576,
+      "end": 1712,
+      "lines": 137
+    },
+    {
+      "name": "rxa_agent_dir",
+      "start": 1713,
+      "end": 1713,
+      "lines": 1
+    },
+    {
+      "name": "rxa_observe_out",
+      "start": 1714,
+      "end": 1717,
+      "lines": 4
+    },
+    {
+      "name": "rxa_observer_bin",
+      "start": 1718,
+      "end": 1728,
+      "lines": 11
+    },
+    {
+      "name": "rxa_observe_refresh",
+      "start": 1729,
+      "end": 1734,
+      "lines": 6
+    },
+    {
+      "name": "rxa_reconfigure_enter",
+      "start": 1735,
+      "end": 1743,
+      "lines": 9
+    },
+    {
+      "name": "rxa_reconfigure_leave",
+      "start": 1744,
+      "end": 1765,
+      "lines": 22
+    },
+    {
+      "name": "rxa_host_healthy",
+      "start": 1766,
+      "end": 1826,
+      "lines": 61
+    },
+    {
+      "name": "rxa_host_post_verify",
+      "start": 1827,
+      "end": 1855,
+      "lines": 29
+    },
+    {
+      "name": "rxa_uninstall_prepare",
+      "start": 1856,
+      "end": 1869,
+      "lines": 14
+    },
+    {
+      "name": "rxa_uninstall_commit",
+      "start": 1870,
+      "end": 1892,
+      "lines": 23
+    },
+    {
+      "name": "rxa_write_uninstall_intent_atomic",
+      "start": 1893,
+      "end": 1937,
+      "lines": 45
+    },
+    {
+      "name": "rxa_uninstall_abort",
+      "start": 1938,
+      "end": 1948,
+      "lines": 11
+    },
+    {
+      "name": "rxa_uninstall_finish",
+      "start": 1949,
+      "end": 1961,
+      "lines": 13
+    },
+    {
+      "name": "download_file",
+      "start": 1962,
+      "end": 1983,
+      "lines": 22
+    },
+    {
+      "name": "download_script_file",
+      "start": 1984,
+      "end": 2021,
+      "lines": 38
+    },
+    {
+      "name": "release_manifest_path",
+      "start": 2022,
+      "end": 2040,
+      "lines": 19
+    },
+    {
+      "name": "helper_script_sha256",
+      "start": 2041,
+      "end": 2057,
+      "lines": 17
+    },
+    {
+      "name": "download_json_file",
+      "start": 2058,
+      "end": 2092,
+      "lines": 35
+    },
+    {
+      "name": "xray_stats_script_ensure",
+      "start": 2093,
+      "end": 2142,
+      "lines": 50
+    },
+    {
+      "name": "xray_install_release",
+      "start": 2143,
+      "end": 2172,
+      "lines": 30
+    },
+    {
+      "name": "get_public_ip",
+      "start": 2173,
+      "end": 2189,
+      "lines": 17
+    },
+    {
+      "name": "normalize_ip_literal",
+      "start": 2190,
+      "end": 2200,
+      "lines": 11
+    },
+    {
+      "name": "is_ipv6_literal",
+      "start": 2201,
+      "end": 2208,
+      "lines": 8
+    },
+    {
+      "name": "is_ipv4_literal",
+      "start": 2209,
+      "end": 2218,
+      "lines": 10
+    },
+    {
+      "name": "format_uri_authority_host",
+      "start": 2219,
+      "end": 2231,
+      "lines": 13
+    },
+    {
+      "name": "yaml_quote_scalar",
+      "start": 2232,
+      "end": 2242,
+      "lines": 11
+    },
+    {
+      "name": "detect_public_network_capabilities",
+      "start": 2243,
+      "end": 2257,
+      "lines": 15
+    },
+    {
+      "name": "classify_resolved_ips",
+      "start": 2258,
+      "end": 2272,
+      "lines": 15
+    },
+    {
+      "name": "infer_network_mode_from_config",
+      "start": 2273,
+      "end": 2282,
+      "lines": 10
+    },
+    {
+      "name": "load_network_capabilities_from_config",
+      "start": 2283,
+      "end": 2302,
+      "lines": 20
+    },
+    {
+      "name": "ensure_network_runtime_state",
+      "start": 2303,
+      "end": 2308,
+      "lines": 6
+    },
+    {
+      "name": "generate_random_port",
+      "start": 2309,
+      "end": 2336,
+      "lines": 28
+    },
+    {
+      "name": "_proc_fd_path_held",
+      "start": 2337,
+      "end": 2347,
+      "lines": 11
+    },
+    {
+      "name": "_lock_holder_labels",
+      "start": 2348,
+      "end": 2363,
+      "lines": 16
+    },
+    {
+      "name": "wait_for_apt_lock",
+      "start": 2364,
+      "end": 2414,
+      "lines": 51
+    },
+    {
+      "name": "is_rpm_family",
+      "start": 2415,
+      "end": 2424,
+      "lines": 10
+    },
+    {
+      "name": "root_crontab_path",
+      "start": 2425,
+      "end": 2437,
+      "lines": 13
+    },
+    {
+      "name": "rpm_package_manager",
+      "start": 2438,
+      "end": 2445,
+      "lines": 8
+    },
+    {
+      "name": "init_package_manager",
+      "start": 2446,
+      "end": 2460,
+      "lines": 15
+    },
+    {
+      "name": "validate_supported_system",
+      "start": 2461,
+      "end": 2491,
+      "lines": 31
+    },
+    {
+      "name": "apt_offline_mode",
+      "start": 2492,
+      "end": 2498,
+      "lines": 7
+    },
+    {
+      "name": "apt_offline_install",
+      "start": 2499,
+      "end": 2511,
+      "lines": 13
+    },
+    {
+      "name": "check_system",
+      "start": 2512,
+      "end": 2559,
+      "lines": 48
+    },
+    {
+      "name": "is_root",
+      "start": 2560,
+      "end": 2568,
+      "lines": 9
+    },
+    {
+      "name": "check_and_create_user_group",
+      "start": 2569,
+      "end": 2578,
+      "lines": 10
+    },
+    {
+      "name": "check_language_update",
+      "start": 2579,
+      "end": 2599,
+      "lines": 21
+    },
+    {
+      "name": "update_language_file",
+      "start": 2600,
+      "end": 2638,
+      "lines": 39
+    },
+    {
+      "name": "safe_source_language_conf",
+      "start": 2639,
+      "end": 2725,
+      "lines": 87
+    },
+    {
+      "name": "init_language",
+      "start": 2726,
+      "end": 2865,
+      "lines": 140
+    },
+    {
+      "name": "judge",
+      "start": 2866,
+      "end": 2892,
+      "lines": 27
+    },
+    {
+      "name": "check_version",
+      "start": 2893,
+      "end": 2910,
+      "lines": 18
+    },
+    {
+      "name": "check_version_silent",
+      "start": 2911,
+      "end": 2920,
+      "lines": 10
+    },
+    {
+      "name": "pkg_install_judge",
+      "start": 2921,
+      "end": 2933,
+      "lines": 13
+    },
+    {
+      "name": "pkg_install",
+      "start": 2934,
+      "end": 2978,
+      "lines": 45
+    },
+    {
+      "name": "dependency_install",
+      "start": 2979,
+      "end": 3014,
+      "lines": 36
+    },
+    {
+      "name": "read_optimize",
+      "start": 3015,
+      "end": 3058,
+      "lines": 44
+    },
+    {
+      "name": "basic_optimization",
+      "start": 3059,
+      "end": 3075,
+      "lines": 17
+    },
+    {
+      "name": "create_directory",
+      "start": 3076,
+      "end": 3090,
+      "lines": 15
+    },
+    {
+      "name": "is_reality_reserved_port",
+      "start": 3091,
+      "end": 3097,
+      "lines": 7
+    },
+    {
+      "name": "reality_reserved_port_conflict",
+      "start": 3098,
+      "end": 3108,
+      "lines": 11
+    },
+    {
+      "name": "validate_reality_reserved_ports",
+      "start": 3109,
+      "end": 3117,
+      "lines": 9
+    },
+    {
+      "name": "validate_port_number",
+      "start": 3118,
+      "end": 3122,
+      "lines": 5
+    },
+    {
+      "name": "validate_active_ports",
+      "start": 3123,
+      "end": 3159,
+      "lines": 37
+    },
+    {
+      "name": "port_set",
+      "start": 3160,
+      "end": 3173,
+      "lines": 14
+    },
+    {
+      "name": "reset_install_wizard_state",
+      "start": 3174,
+      "end": 3193,
+      "lines": 20
+    },
+    {
+      "name": "apply_install_profile",
+      "start": 3194,
+      "end": 3265,
+      "lines": 72
+    },
+    {
+      "name": "transport_choose",
+      "start": 3266,
+      "end": 3304,
+      "lines": 39
+    },
+    {
+      "name": "_transport_set_shell_mode",
+      "start": 3305,
+      "end": 3375,
+      "lines": 71
+    },
+    {
+      "name": "xray_reality_add_more_choose",
+      "start": 3376,
+      "end": 3448,
+      "lines": 73
+    },
+    {
+      "name": "transport_qr",
+      "start": 3449,
+      "end": 3476,
+      "lines": 28
+    },
+    {
+      "name": "ws_inbound_port_set",
+      "start": 3477,
+      "end": 3500,
+      "lines": 24
+    },
+    {
+      "name": "grpc_inbound_port_set",
+      "start": 3501,
+      "end": 3525,
+      "lines": 25
+    },
+    {
+      "name": "xhttp_inbound_port_set",
+      "start": 3526,
+      "end": 3573,
+      "lines": 48
+    },
+    {
+      "name": "command_available",
+      "start": 3574,
+      "end": 3577,
+      "lines": 4
+    },
+    {
+      "name": "managed_fw_ipv6_enabled",
+      "start": 3578,
+      "end": 3593,
+      "lines": 16
+    },
+    {
+      "name": "managed_fw_families_for_mode",
+      "start": 3594,
+      "end": 3615,
+      "lines": 22
+    },
+    {
+      "name": "managed_fw_families_from_config",
+      "start": 3616,
+      "end": 3629,
+      "lines": 14
+    },
+    {
+      "name": "firewall_persist_families",
+      "start": 3630,
+      "end": 3654,
+      "lines": 25
+    },
+    {
+      "name": "firewall_persist_rules",
+      "start": 3655,
+      "end": 3688,
+      "lines": 34
+    },
+    {
+      "name": "managed_fw_families",
+      "start": 3689,
+      "end": 3700,
+      "lines": 12
+    },
+    {
+      "name": "_managed_fw_bins",
+      "start": 3701,
+      "end": 3707,
+      "lines": 7
+    },
+    {
+      "name": "managed_fw_require_families",
+      "start": 3708,
+      "end": 3715,
+      "lines": 8
+    },
+    {
+      "name": "firewall_rule_exists",
+      "start": 3716,
+      "end": 3730,
+      "lines": 15
+    },
+    {
+      "name": "firewall_add_managed_port",
+      "start": 3731,
+      "end": 3743,
+      "lines": 13
+    },
+    {
+      "name": "firewall_remove_managed_port",
+      "start": 3744,
+      "end": 3757,
+      "lines": 14
+    },
+    {
+      "name": "firewall_add_output_port",
+      "start": 3758,
+      "end": 3771,
+      "lines": 14
+    },
+    {
+      "name": "firewall_output_rule_exists",
+      "start": 3772,
+      "end": 3784,
+      "lines": 13
+    },
+    {
+      "name": "firewall_remove_output_port",
+      "start": 3785,
+      "end": 3798,
+      "lines": 14
+    },
+    {
+      "name": "firewall_add_loopback_rules",
+      "start": 3799,
+      "end": 3809,
+      "lines": 11
+    },
+    {
+      "name": "firewall_add_udp_high_port_range",
+      "start": 3810,
+      "end": 3825,
+      "lines": 16
+    },
+    {
+      "name": "baseline_rule",
+      "start": 3826,
+      "end": 3875,
+      "lines": 50
+    },
+    {
+      "name": "baseline_owned_keys",
+      "start": 3876,
+      "end": 3884,
+      "lines": 9
+    },
+    {
+      "name": "baseline_owned_families",
+      "start": 3885,
+      "end": 3891,
+      "lines": 7
+    },
+    {
+      "name": "baseline_owned_save",
+      "start": 3892,
+      "end": 3918,
+      "lines": 27
+    },
+    {
+      "name": "baseline_owned_save_verified",
+      "start": 3919,
+      "end": 3932,
+      "lines": 14
+    },
+    {
+      "name": "baseline_pending_prune",
+      "start": 3933,
+      "end": 3964,
+      "lines": 32
+    },
+    {
+      "name": "baseline_sync",
+      "start": 3965,
+      "end": 4100,
+      "lines": 136
+    },
+    {
+      "name": "atomic_write_managed_ports",
+      "start": 4101,
+      "end": 4112,
+      "lines": 12
+    },
+    {
+      "name": "collect_new_managed_ports",
+      "start": 4113,
+      "end": 4147,
+      "lines": 35
+    },
+    {
+      "name": "reconcile_managed_firewall",
+      "start": 4148,
+      "end": 4250,
+      "lines": 103
+    },
+    {
+      "name": "apply_managed_firewall_transaction",
+      "start": 4251,
+      "end": 4280,
+      "lines": 30
+    },
+    {
+      "name": "firewall_set",
+      "start": 4281,
+      "end": 4372,
+      "lines": 92
+    },
+    {
+      "name": "ws_path_set",
+      "start": 4373,
+      "end": 4410,
+      "lines": 38
+    },
+    {
+      "name": "grpc_path_set",
+      "start": 4411,
+      "end": 4448,
+      "lines": 38
+    },
+    {
+      "name": "xhttp_path_set",
+      "start": 4449,
+      "end": 4486,
+      "lines": 38
+    },
+    {
+      "name": "email_set",
+      "start": 4487,
+      "end": 4508,
+      "lines": 22
+    },
+    {
+      "name": "UUID_set",
+      "start": 4509,
+      "end": 4537,
+      "lines": 29
+    },
+    {
+      "name": "target_set",
+      "start": 4538,
+      "end": 4618,
+      "lines": 81
+    },
+    {
+      "name": "_validate_serverNames_hostname",
+      "start": 4619,
+      "end": 4625,
+      "lines": 7
+    },
+    {
+      "name": "_validate_serverNames_fragment",
+      "start": 4626,
+      "end": 4637,
+      "lines": 12
+    },
+    {
+      "name": "_cleanup_stale_serverNames_fragments",
+      "start": 4638,
+      "end": 4651,
+      "lines": 14
+    },
+    {
+      "name": "serverNames_set",
+      "start": 4652,
+      "end": 4676,
+      "lines": 25
+    },
+    {
+      "name": "keys_set",
+      "start": 4677,
+      "end": 4708,
+      "lines": 32
+    },
+    {
+      "name": "parse_reality_public_key",
+      "start": 4709,
+      "end": 4721,
+      "lines": 13
+    },
+    {
+      "name": "shortIds_set",
+      "start": 4722,
+      "end": 4746,
+      "lines": 25
+    },
+    {
+      "name": "ensure_sub_script",
+      "start": 4747,
+      "end": 4810,
+      "lines": 64
+    },
+    {
+      "name": "nginx_upstream_server_set",
+      "start": 4811,
+      "end": 4853,
+      "lines": 43
+    },
+    {
+      "name": "nginx_servernames_server_set",
+      "start": 4854,
+      "end": 4875,
+      "lines": 22
+    },
+    {
+      "name": "UUIDv5_tranc",
+      "start": 4876,
+      "end": 4884,
+      "lines": 9
+    },
+    {
+      "name": "ws_backend_listen_default",
+      "start": 4885,
+      "end": 4888,
+      "lines": 4
+    },
+    {
+      "name": "is_valid_listen_address",
+      "start": 4889,
+      "end": 4906,
+      "lines": 18
+    },
+    {
+      "name": "resolve_ws_backend_listen_addr",
+      "start": 4907,
+      "end": 4917,
+      "lines": 11
+    },
+    {
+      "name": "modify_listen_address",
+      "start": 4918,
+      "end": 4940,
+      "lines": 23
+    },
+    {
+      "name": "modify_inbound_port",
+      "start": 4941,
+      "end": 4993,
+      "lines": 53
+    },
+    {
+      "name": "add_ws_inbound",
+      "start": 4994,
+      "end": 5019,
+      "lines": 26
+    },
+    {
+      "name": "add_grpc_inbound",
+      "start": 5020,
+      "end": 5045,
+      "lines": 26
+    },
+    {
+      "name": "add_xhttp_inbound",
+      "start": 5046,
+      "end": 5072,
+      "lines": 27
+    },
+    {
+      "name": "modify_nginx_origin_conf",
+      "start": 5073,
+      "end": 5113,
+      "lines": 41
+    },
+    {
+      "name": "get_nginx_worker_user",
+      "start": 5114,
+      "end": 5122,
+      "lines": 9
+    },
+    {
+      "name": "get_nginx_worker_group",
+      "start": 5123,
+      "end": 5130,
+      "lines": 8
+    },
+    {
+      "name": "ensure_idleleo_nginx_user",
+      "start": 5131,
+      "end": 5158,
+      "lines": 28
+    },
+    {
+      "name": "apply_nginx_layered_permissions",
+      "start": 5159,
+      "end": 5247,
+      "lines": 89
+    },
+    {
+      "name": "verify_nginx_layered_permissions",
+      "start": 5248,
+      "end": 5307,
+      "lines": 60
+    },
+    {
+      "name": "modify_nginx_port",
+      "start": 5308,
+      "end": 5332,
+      "lines": 25
+    },
+    {
+      "name": "modify_nginx_ssl_other",
+      "start": 5333,
+      "end": 5342,
+      "lines": 10
+    },
+    {
+      "name": "modify_nginx_other",
+      "start": 5343,
+      "end": 5374,
+      "lines": 32
+    },
+    {
+      "name": "nginx_servers_add",
+      "start": 5375,
+      "end": 5396,
+      "lines": 22
+    },
+    {
+      "name": "modify_path",
+      "start": 5397,
+      "end": 5415,
+      "lines": 19
+    },
+    {
+      "name": "modify_email_address",
+      "start": 5416,
+      "end": 5428,
+      "lines": 13
+    },
+    {
+      "name": "modify_UUID",
+      "start": 5429,
+      "end": 5441,
+      "lines": 13
+    },
+    {
+      "name": "modify_target_serverNames",
+      "start": 5442,
+      "end": 5448,
+      "lines": 7
+    },
+    {
+      "name": "modify_privateKey_shortIds",
+      "start": 5449,
+      "end": 5462,
+      "lines": 14
+    },
+    {
+      "name": "reality_min_client_ver_repair",
+      "start": 5463,
+      "end": 5501,
+      "lines": 39
+    },
+    {
+      "name": "generate_reality_short_id",
+      "start": 5502,
+      "end": 5510,
+      "lines": 9
+    },
+    {
+      "name": "generate_spiderx",
+      "start": 5511,
+      "end": 5523,
+      "lines": 13
+    },
+    {
+      "name": "spiderx_set",
+      "start": 5524,
+      "end": 5533,
+      "lines": 10
+    },
+    {
+      "name": "apply_sensitive_file_permissions",
+      "start": 5534,
+      "end": 5548,
+      "lines": 15
+    },
+    {
+      "name": "xray_service_user",
+      "start": 5549,
+      "end": 5565,
+      "lines": 17
+    },
+    {
+      "name": "xray_service_group",
+      "start": 5566,
+      "end": 5572,
+      "lines": 7
+    },
+    {
+      "name": "xray_config_directory_permissions",
+      "start": 5573,
+      "end": 5588,
+      "lines": 16
+    },
+    {
+      "name": "harden_config_permissions",
+      "start": 5589,
+      "end": 5627,
+      "lines": 39
+    },
+    {
+      "name": "modify_reality_listen_address",
+      "start": 5628,
+      "end": 5632,
+      "lines": 5
+    },
+    {
+      "name": "xray_privilege_escalation",
+      "start": 5633,
+      "end": 5675,
+      "lines": 43
+    },
+    {
+      "name": "set_xray_config_path",
+      "start": 5676,
+      "end": 5704,
+      "lines": 29
+    },
+    {
+      "name": "_geodata_realpath",
+      "start": 5705,
+      "end": 5712,
+      "lines": 8
+    },
+    {
+      "name": "geodata_managed_json",
+      "start": 5713,
+      "end": 5721,
+      "lines": 9
+    },
+    {
+      "name": "geodata_state",
+      "start": 5722,
+      "end": 5742,
+      "lines": 21
+    },
+    {
+      "name": "geodata_asset_root",
+      "start": 5743,
+      "end": 5754,
+      "lines": 12
+    },
+    {
+      "name": "geodata_sandbox_allows_write",
+      "start": 5755,
+      "end": 5773,
+      "lines": 19
+    },
+    {
+      "name": "geodata_files_ok",
+      "start": 5774,
+      "end": 5785,
+      "lines": 12
+    },
+    {
+      "name": "geodata_prepare_layout",
+      "start": 5786,
+      "end": 5815,
+      "lines": 30
+    },
+    {
+      "name": "geodata_apply_permissions",
+      "start": 5816,
+      "end": 5841,
+      "lines": 26
+    },
+    {
+      "name": "geodata_service_can_write",
+      "start": 5842,
+      "end": 5857,
+      "lines": 16
+    },
+    {
+      "name": "geodata_config_test",
+      "start": 5858,
+      "end": 5863,
+      "lines": 6
+    },
+    {
+      "name": "geodata_native_configured",
+      "start": 5864,
+      "end": 5868,
+      "lines": 5
+    },
+    {
+      "name": "geodata_low_memory_notice",
+      "start": 5869,
+      "end": 5878,
+      "lines": 10
+    },
+    {
+      "name": "geodata_apply_config",
+      "start": 5879,
+      "end": 5899,
+      "lines": 21
+    },
+    {
+      "name": "geodata_native_enable",
+      "start": 5900,
+      "end": 5956,
+      "lines": 57
+    },
+    {
+      "name": "geodata_legacy_cron_lines",
+      "start": 5957,
+      "end": 5965,
+      "lines": 9
+    },
+    {
+      "name": "geodata_legacy_evidence",
+      "start": 5966,
+      "end": 5976,
+      "lines": 11
+    },
+    {
+      "name": "geodata_restart_if_active",
+      "start": 5977,
+      "end": 5983,
+      "lines": 7
+    },
+    {
+      "name": "geodata_force_restart",
+      "start": 5984,
+      "end": 5992,
+      "lines": 9
+    },
+    {
+      "name": "geodata_legacy_cron_disable",
+      "start": 5993,
+      "end": 6013,
+      "lines": 21
+    },
+    {
+      "name": "geodata_migrate_asset_layout",
+      "start": 6014,
+      "end": 6109,
+      "lines": 96
+    },
+    {
+      "name": "geodata_migration_failure_path",
+      "start": 6110,
+      "end": 6115,
+      "lines": 6
+    },
+    {
+      "name": "geodata_migration_clear_failed",
+      "start": 6116,
+      "end": 6119,
+      "lines": 4
+    },
+    {
+      "name": "geodata_migration_mark_failed",
+      "start": 6120,
+      "end": 6133,
+      "lines": 14
+    },
+    {
+      "name": "geodata_migrate_legacy",
+      "start": 6134,
+      "end": 6224,
+      "lines": 91
+    },
+    {
+      "name": "xray_install",
+      "start": 6225,
+      "end": 6252,
+      "lines": 28
+    },
+    {
+      "name": "xray_install_pinned_and_check",
+      "start": 6253,
+      "end": 6262,
+      "lines": 10
+    },
+    {
+      "name": "xray_update",
+      "start": 6263,
+      "end": 6443,
+      "lines": 181
+    },
+    {
+      "name": "reality_balance_add_fq",
+      "start": 6444,
+      "end": 6478,
+      "lines": 35
+    },
+    {
+      "name": "resolve_domain_ips",
+      "start": 6479,
+      "end": 6513,
+      "lines": 35
+    },
+    {
+      "name": "ip_in_list",
+      "start": 6514,
+      "end": 6525,
+      "lines": 12
+    },
+    {
+      "name": "ip_lists_overlap",
+      "start": 6526,
+      "end": 6545,
+      "lines": 20
+    },
+    {
+      "name": "validate_domain_network_records",
+      "start": 6546,
+      "end": 6627,
+      "lines": 82
+    },
+    {
+      "name": "sni_guard_policy_choose",
+      "start": 6628,
+      "end": 6664,
+      "lines": 37
+    },
+    {
+      "name": "add_sni_guard_http_include",
+      "start": 6665,
+      "end": 6674,
+      "lines": 10
+    },
+    {
+      "name": "write_isolate_site_config",
+      "start": 6675,
+      "end": 6688,
+      "lines": 14
+    },
+    {
+      "name": "decoy_site_artifacts_ready",
+      "start": 6689,
+      "end": 6694,
+      "lines": 6
+    },
+    {
+      "name": "write_decoy_site_config",
+      "start": 6695,
+      "end": 6718,
+      "lines": 24
+    },
+    {
+      "name": "sni_guard_port_conflicts",
+      "start": 6719,
+      "end": 6728,
+      "lines": 10
+    },
+    {
+      "name": "decoy_site_setup",
+      "start": 6729,
+      "end": 6803,
+      "lines": 75
+    },
+    {
+      "name": "decoy_conf_remove",
+      "start": 6804,
+      "end": 6813,
+      "lines": 10
+    },
+    {
+      "name": "ensure_reality_sni_guard_defaults",
+      "start": 6814,
+      "end": 6844,
+      "lines": 31
+    },
+    {
+      "name": "reset_sni_guard_policy",
+      "start": 6845,
+      "end": 6865,
+      "lines": 21
+    },
+    {
+      "name": "_apply_reality_nginx_install",
+      "start": 6866,
+      "end": 6880,
+      "lines": 15
+    },
+    {
+      "name": "_skip_reality_nginx_install",
+      "start": 6881,
+      "end": 6890,
+      "lines": 10
+    },
+    {
+      "name": "reality_nginx_add_fq",
+      "start": 6891,
+      "end": 6936,
+      "lines": 46
+    },
+    {
+      "name": "nginx_exist_check",
+      "start": 6937,
+      "end": 6986,
+      "lines": 50
+    },
+    {
+      "name": "nginx_tar_safe_check",
+      "start": 6987,
+      "end": 7134,
+      "lines": 148
+    },
+    {
+      "name": "restore_nginx_preinstall_backup",
+      "start": 7135,
+      "end": 7141,
+      "lines": 7
+    },
+    {
+      "name": "nginx_download_release_asset",
+      "start": 7142,
+      "end": 7147,
+      "lines": 6
+    },
+    {
+      "name": "nginx_verify_release_sha256",
+      "start": 7148,
+      "end": 7153,
+      "lines": 6
+    },
+    {
+      "name": "nginx_validate_binary_file",
+      "start": 7154,
+      "end": 7160,
+      "lines": 7
+    },
+    {
+      "name": "nginx_run_config_test",
+      "start": 7161,
+      "end": 7164,
+      "lines": 4
+    },
+    {
+      "name": "nginx_install",
+      "start": 7165,
+      "end": 7407,
+      "lines": 243
+    },
+    {
+      "name": "nginx_diagnose",
+      "start": 7408,
+      "end": 7423,
+      "lines": 16
+    },
+    {
+      "name": "xray_diagnose",
+      "start": 7424,
+      "end": 7448,
+      "lines": 25
+    },
+    {
+      "name": "restore_nginx_backup",
+      "start": 7449,
+      "end": 7476,
+      "lines": 28
+    },
+    {
+      "name": "backup_xray_binary",
+      "start": 7477,
+      "end": 7504,
+      "lines": 28
+    },
+    {
+      "name": "restore_xray_binary_backup",
+      "start": 7505,
+      "end": 7539,
+      "lines": 35
+    },
+    {
+      "name": "fallback_xray_to_tested_version",
+      "start": 7540,
+      "end": 7569,
+      "lines": 30
+    },
+    {
+      "name": "fallback_nginx_to_tested_version",
+      "start": 7570,
+      "end": 7602,
+      "lines": 33
+    },
+    {
+      "name": "rollback_nginx_update",
+      "start": 7603,
+      "end": 7635,
+      "lines": 33
+    },
+    {
+      "name": "recover_failed_nginx_update",
+      "start": 7636,
+      "end": 7650,
+      "lines": 15
+    },
+    {
+      "name": "health_check_xray_update",
+      "start": 7651,
+      "end": 7694,
+      "lines": 44
+    },
+    {
+      "name": "health_check_nginx_update",
+      "start": 7695,
+      "end": 7721,
+      "lines": 27
+    },
+    {
+      "name": "activate_nginx_update",
+      "start": 7722,
+      "end": 7731,
+      "lines": 10
+    },
+    {
+      "name": "health_check_shell_update",
+      "start": 7732,
+      "end": 7755,
+      "lines": 24
+    },
+    {
+      "name": "nginx_update",
+      "start": 7756,
+      "end": 7928,
+      "lines": 173
+    },
+    {
+      "name": "auto_update",
+      "start": 7929,
+      "end": 7966,
+      "lines": 38
+    },
+    {
+      "name": "ssl_install",
+      "start": 7967,
+      "end": 7997,
+      "lines": 31
+    },
+    {
+      "name": "domain_check",
+      "start": 7998,
+      "end": 8198,
+      "lines": 201
+    },
+    {
+      "name": "ip_check",
+      "start": 8199,
+      "end": 8290,
+      "lines": 92
+    },
+    {
+      "name": "port_listener_info",
+      "start": 8291,
+      "end": 8301,
+      "lines": 11
+    },
+    {
+      "name": "is_project_service_pid",
+      "start": 8302,
+      "end": 8332,
+      "lines": 31
+    },
+    {
+      "name": "port_exist_check",
+      "start": 8333,
+      "end": 8387,
+      "lines": 55
+    },
+    {
+      "name": "acme",
+      "start": 8388,
+      "end": 8464,
+      "lines": 77
+    },
+    {
+      "name": "xray_conf_add",
+      "start": 8465,
+      "end": 8586,
+      "lines": 122
+    },
+    {
+      "name": "xray_reality_add_more",
+      "start": 8587,
+      "end": 8620,
+      "lines": 34
+    },
+    {
+      "name": "old_config_exist_check",
+      "start": 8621,
+      "end": 8785,
+      "lines": 165
+    },
+    {
+      "name": "old_config_input",
+      "start": 8786,
+      "end": 8886,
+      "lines": 101
+    },
+    {
+      "name": "reinstall_edit_menu",
+      "start": 8887,
+      "end": 8935,
+      "lines": 49
+    },
+    {
+      "name": "nginx_ssl_conf_add",
+      "start": 8936,
+      "end": 8961,
+      "lines": 26
+    },
+    {
+      "name": "nginx_conf_add",
+      "start": 8962,
+      "end": 9071,
+      "lines": 110
+    },
+    {
+      "name": "nginx_reality_conf_add",
+      "start": 9072,
+      "end": 9193,
+      "lines": 122
+    },
+    {
+      "name": "nginx_reality_servers_add",
+      "start": 9194,
+      "end": 9202,
+      "lines": 9
+    },
+    {
+      "name": "nginx_reality_serverNames_add",
+      "start": 9203,
+      "end": 9212,
+      "lines": 10
+    },
+    {
+      "name": "nginx_reality_serverNames_del",
+      "start": 9213,
+      "end": 9218,
+      "lines": 6
+    },
+    {
+      "name": "nginx_servers_conf_add",
+      "start": 9219,
+      "end": 9249,
+      "lines": 31
+    },
+    {
+      "name": "enable_process_systemd",
+      "start": 9250,
+      "end": 9266,
+      "lines": 17
+    },
+    {
+      "name": "disable_process_systemd",
+      "start": 9267,
+      "end": 9283,
+      "lines": 17
+    },
+    {
+      "name": "stop_service_all",
+      "start": 9284,
+      "end": 9298,
+      "lines": 15
+    },
+    {
+      "name": "acme_cron_cleanup",
+      "start": 9299,
+      "end": 9314,
+      "lines": 16
+    },
+    {
+      "name": "service_restart",
+      "start": 9315,
+      "end": 9341,
+      "lines": 27
+    },
+    {
+      "name": "service_start",
+      "start": 9342,
+      "end": 9367,
+      "lines": 26
+    },
+    {
+      "name": "service_stop",
+      "start": 9368,
+      "end": 9384,
+      "lines": 17
+    },
+    {
+      "name": "acme_cron_update",
+      "start": 9385,
+      "end": 9429,
+      "lines": 45
+    },
+    {
+      "name": "cert_renewal_scheduler_entries",
+      "start": 9430,
+      "end": 9450,
+      "lines": 21
+    },
+    {
+      "name": "cert_renewal_window_ok",
+      "start": 9451,
+      "end": 9482,
+      "lines": 32
+    },
+    {
+      "name": "assert_cert_renewal_scheduler",
+      "start": 9483,
+      "end": 9507,
+      "lines": 25
+    },
+    {
+      "name": "cert_has_manager_ownership",
+      "start": 9508,
+      "end": 9516,
+      "lines": 9
+    },
+    {
+      "name": "check_cert_status",
+      "start": 9517,
+      "end": 9576,
+      "lines": 60
+    },
+    {
+      "name": "cert_update_manuel",
+      "start": 9577,
+      "end": 9684,
+      "lines": 108
+    },
+    {
+      "name": "set_fail2ban",
+      "start": 9685,
+      "end": 9695,
+      "lines": 11
+    },
+    {
+      "name": "set_fail2ban_cli",
+      "start": 9696,
+      "end": 9703,
+      "lines": 8
+    },
+    {
+      "name": "set_traffic_blocker",
+      "start": 9704,
+      "end": 9718,
+      "lines": 15
+    },
+    {
+      "name": "set_geodata_menu",
+      "start": 9719,
+      "end": 9731,
+      "lines": 13
+    },
+    {
+      "name": "setup_auto_clean_logs",
+      "start": 9732,
+      "end": 9831,
+      "lines": 100
+    },
+    {
+      "name": "truncate_log_file_for_cleanup",
+      "start": 9832,
+      "end": 9835,
+      "lines": 4
+    },
+    {
+      "name": "clean_logs",
+      "start": 9836,
+      "end": 9861,
+      "lines": 26
+    },
+    {
+      "name": "detect_multi_user_from_xray_conf",
+      "start": 9862,
+      "end": 9876,
+      "lines": 15
+    },
+    {
+      "name": "count_reality_clients_in_xray_conf",
+      "start": 9877,
+      "end": 9887,
+      "lines": 11
+    },
+    {
+      "name": "extract_uuid_set_from_xray_conf",
+      "start": 9888,
+      "end": 9900,
+      "lines": 13
+    },
+    {
+      "name": "_install_config_merge_write",
+      "start": 9901,
+      "end": 9967,
+      "lines": 67
+    },
+    {
+      "name": "install_config_tls_ws",
+      "start": 9968,
+      "end": 10003,
+      "lines": 36
+    },
+    {
+      "name": "install_config_reality",
+      "start": 10004,
+      "end": 10058,
+      "lines": 55
+    },
+    {
+      "name": "install_config_ws_only",
+      "start": 10059,
+      "end": 10092,
+      "lines": 34
+    },
+    {
+      "name": "vless_urlquote",
+      "start": 10093,
+      "end": 10097,
+      "lines": 5
+    },
+    {
+      "name": "info_ws_path",
+      "start": 10098,
+      "end": 10106,
+      "lines": 9
+    },
+    {
+      "name": "info_grpc_serviceName",
+      "start": 10107,
+      "end": 10115,
+      "lines": 9
+    },
+    {
+      "name": "format_xhttp_path",
+      "start": 10116,
+      "end": 10120,
+      "lines": 5
+    },
+    {
+      "name": "info_xhttp_path",
+      "start": 10121,
+      "end": 10127,
+      "lines": 7
+    },
+    {
+      "name": "info_reality_public_key",
+      "start": 10128,
+      "end": 10135,
+      "lines": 8
+    },
+    {
+      "name": "ensure_reality_public_key",
+      "start": 10136,
+      "end": 10166,
+      "lines": 31
+    },
+    {
+      "name": "reality_client_meta",
+      "start": 10167,
+      "end": 10174,
+      "lines": 8
+    },
+    {
+      "name": "generate_vless_link",
+      "start": 10175,
+      "end": 10261,
+      "lines": 87
+    },
+    {
+      "name": "generate_clash_config",
+      "start": 10262,
+      "end": 10366,
+      "lines": 105
+    },
+    {
+      "name": "install_link_image",
+      "start": 10367,
+      "end": 10569,
+      "lines": 203
+    },
+    {
+      "name": "vless_link_image_choice",
+      "start": 10570,
+      "end": 10578,
+      "lines": 9
+    },
+    {
+      "name": "_info_cache_invalidate",
+      "start": 10579,
+      "end": 10586,
+      "lines": 8
+    },
+    {
+      "name": "_info_cache_load",
+      "start": 10587,
+      "end": 10599,
+      "lines": 13
+    },
+    {
+      "name": "info_extraction",
+      "start": 10600,
+      "end": 10618,
+      "lines": 19
+    },
+    {
+      "name": "install_iftop",
+      "start": 10619,
+      "end": 10633,
+      "lines": 15
+    },
+    {
+      "name": "monitor_traffic_with_iftop",
+      "start": 10634,
+      "end": 10671,
+      "lines": 38
+    },
+    {
+      "name": "basic_information",
+      "start": 10672,
+      "end": 10776,
+      "lines": 105
+    },
+    {
+      "name": "show_information",
+      "start": 10777,
+      "end": 10784,
+      "lines": 8
+    },
+    {
+      "name": "ssl_judge_and_install",
+      "start": 10785,
+      "end": 10859,
+      "lines": 75
+    },
+    {
+      "name": "nginx_systemd",
+      "start": 10860,
+      "end": 10882,
+      "lines": 23
+    },
+    {
+      "name": "tls_type",
+      "start": 10883,
+      "end": 10933,
+      "lines": 51
+    },
+    {
+      "name": "reset_install_config",
+      "start": 10934,
+      "end": 10941,
+      "lines": 8
+    },
+    {
+      "name": "reset_UUID",
+      "start": 10942,
+      "end": 10960,
+      "lines": 19
+    },
+    {
+      "name": "reset_port",
+      "start": 10961,
+      "end": 11115,
+      "lines": 155
+    },
+    {
+      "name": "_reset_port_restore",
+      "start": 11116,
+      "end": 11126,
+      "lines": 11
+    },
+    {
+      "name": "_reset_port_rollback",
+      "start": 11127,
+      "end": 11151,
+      "lines": 25
+    },
+    {
+      "name": "reset_target",
+      "start": 11152,
+      "end": 11177,
+      "lines": 26
+    },
+    {
+      "name": "show_user",
+      "start": 11178,
+      "end": 11294,
+      "lines": 117
+    },
+    {
+      "name": "add_user",
+      "start": 11295,
+      "end": 11393,
+      "lines": 99
+    },
+    {
+      "name": "remove_user",
+      "start": 11394,
+      "end": 11495,
+      "lines": 102
+    },
+    {
+      "name": "show_access_log",
+      "start": 11496,
+      "end": 11499,
+      "lines": 4
+    },
+    {
+      "name": "show_error_log",
+      "start": 11500,
+      "end": 11505,
+      "lines": 6
+    },
+    {
+      "name": "xray_stats_port_in_use",
+      "start": 11506,
+      "end": 11525,
+      "lines": 20
+    },
+    {
+      "name": "xray_stats_listen_ensure",
+      "start": 11526,
+      "end": 11586,
+      "lines": 61
+    },
+    {
+      "name": "xray_status_add",
+      "start": 11587,
+      "end": 11665,
+      "lines": 79
+    },
+    {
+      "name": "xray_stats_cleanup_legacy_config",
+      "start": 11666,
+      "end": 11670,
+      "lines": 5
+    },
+    {
+      "name": "xray_stats_cli",
+      "start": 11671,
+      "end": 11749,
+      "lines": 79
+    },
+    {
+      "name": "bbr_boost_sh",
+      "start": 11750,
+      "end": 11789,
+      "lines": 40
+    },
+    {
+      "name": "uninstall_xray",
+      "start": 11790,
+      "end": 11847,
+      "lines": 58
+    },
+    {
+      "name": "uninstall_nginx",
+      "start": 11848,
+      "end": 11880,
+      "lines": 33
+    },
+    {
+      "name": "uninstall_all",
+      "start": 11881,
+      "end": 11984,
+      "lines": 104
+    },
+    {
+      "name": "rxa_uninstall_finish_if_present",
+      "start": 11985,
+      "end": 11993,
+      "lines": 9
+    },
+    {
+      "name": "delete_tls_key_and_crt",
+      "start": 11994,
+      "end": 12006,
+      "lines": 13
+    },
+    {
+      "name": "countdown",
+      "start": 12007,
+      "end": 12054,
+      "lines": 48
+    },
+    {
+      "name": "judge_mode",
+      "start": 12055,
+      "end": 12109,
+      "lines": 55
+    },
+    {
+      "name": "_relay_state_load",
+      "start": 12110,
+      "end": 12130,
+      "lines": 21
+    },
+    {
+      "name": "relay_bootstrap_role",
+      "start": 12131,
+      "end": 12154,
+      "lines": 24
+    },
+    {
+      "name": "relay_is_valid_host",
+      "start": 12155,
+      "end": 12168,
+      "lines": 14
+    },
+    {
+      "name": "relay_validate_inputs",
+      "start": 12169,
+      "end": 12189,
+      "lines": 21
+    },
+    {
+      "name": "relay_render_stream_conf",
+      "start": 12190,
+      "end": 12222,
+      "lines": 33
+    },
+    {
+      "name": "relay_stream_conf_install",
+      "start": 12223,
+      "end": 12240,
+      "lines": 18
+    },
+    {
+      "name": "nginx_relay_main_conf_strip",
+      "start": 12241,
+      "end": 12269,
+      "lines": 29
+    },
+    {
+      "name": "nginx_relay_main_conf_prepare",
+      "start": 12270,
+      "end": 12283,
+      "lines": 14
+    },
+    {
+      "name": "nginx_relay_main_conf_remove",
+      "start": 12284,
+      "end": 12289,
+      "lines": 6
+    },
+    {
+      "name": "_relay_apply_rollback",
+      "start": 12290,
+      "end": 12318,
+      "lines": 29
+    },
+    {
+      "name": "nginx_relay_apply_config",
+      "start": 12319,
+      "end": 12358,
+      "lines": 40
+    },
+    {
+      "name": "relay_create_directory",
+      "start": 12359,
+      "end": 12367,
+      "lines": 9
+    },
+    {
+      "name": "relay_preflight",
+      "start": 12368,
+      "end": 12400,
+      "lines": 33
+    },
+    {
+      "name": "relay_wizard",
+      "start": 12401,
+      "end": 12437,
+      "lines": 37
+    },
+    {
+      "name": "relay_config_write",
+      "start": 12438,
+      "end": 12472,
+      "lines": 35
+    },
+    {
+      "name": "relay_apply_change",
+      "start": 12473,
+      "end": 12493,
+      "lines": 21
+    },
+    {
+      "name": "relay_firewall_sync",
+      "start": 12494,
+      "end": 12509,
+      "lines": 16
+    },
+    {
+      "name": "relay_modify_target",
+      "start": 12510,
+      "end": 12539,
+      "lines": 30
+    },
+    {
+      "name": "relay_modify_listen_port",
+      "start": 12540,
+      "end": 12567,
+      "lines": 28
+    },
+    {
+      "name": "relay_test_backend",
+      "start": 12568,
+      "end": 12582,
+      "lines": 15
+    },
+    {
+      "name": "relay_entry_display",
+      "start": 12583,
+      "end": 12594,
+      "lines": 12
+    },
+    {
+      "name": "relay_basic_information",
+      "start": 12595,
+      "end": 12617,
+      "lines": 23
+    },
+    {
+      "name": "relay_show_information",
+      "start": 12618,
+      "end": 12622,
+      "lines": 5
+    },
+    {
+      "name": "relay_status_refresh",
+      "start": 12623,
+      "end": 12643,
+      "lines": 21
+    },
+    {
+      "name": "show_nginx_error_log",
+      "start": 12644,
+      "end": 12653,
+      "lines": 10
+    },
+    {
+      "name": "install_nginx_relay",
+      "start": 12654,
+      "end": 12698,
+      "lines": 45
+    },
+    {
+      "name": "relay_clean_xray_residue",
+      "start": 12699,
+      "end": 12710,
+      "lines": 12
+    },
+    {
+      "name": "relay_uninstall",
+      "start": 12711,
+      "end": 12772,
+      "lines": 62
+    },
+    {
+      "name": "menu_relay_service",
+      "start": 12773,
+      "end": 12807,
+      "lines": 35
+    },
+    {
+      "name": "menu_relay_update",
+      "start": 12808,
+      "end": 12837,
+      "lines": 30
+    },
+    {
+      "name": "menu_relay_main",
+      "start": 12838,
+      "end": 12908,
+      "lines": 71
+    },
+    {
+      "name": "menu_install_relay",
+      "start": 12909,
+      "end": 12932,
+      "lines": 24
+    },
+    {
+      "name": "nginx_update_relay",
+      "start": 12933,
+      "end": 13000,
+      "lines": 68
+    },
+    {
+      "name": "relay_stream_conf_write_current",
+      "start": 13001,
+      "end": 13013,
+      "lines": 13
+    },
+    {
+      "name": "install_xray_ws_tls",
+      "start": 13014,
+      "end": 13130,
+      "lines": 117
+    },
+    {
+      "name": "install_xray_reality",
+      "start": 13131,
+      "end": 13211,
+      "lines": 81
+    },
+    {
+      "name": "install_xray_ws_only",
+      "start": 13212,
+      "end": 13285,
+      "lines": 74
+    },
+    {
+      "name": "rxa_stage_begin",
+      "start": 13286,
+      "end": 13294,
+      "lines": 9
+    },
+    {
+      "name": "rxa_stage_done",
+      "start": 13295,
+      "end": 13300,
+      "lines": 6
+    },
+    {
+      "name": "rxa_update_title",
+      "start": 13301,
+      "end": 13306,
+      "lines": 6
+    },
+    {
+      "name": "rxa_clear_screen",
+      "start": 13307,
+      "end": 13326,
+      "lines": 20
+    },
+    {
+      "name": "rxa_native_triple",
+      "start": 13327,
+      "end": 13335,
+      "lines": 9
+    },
+    {
+      "name": "rxa_native_helper_asset",
+      "start": 13336,
+      "end": 13345,
+      "lines": 10
+    },
+    {
+      "name": "rxa_version_canonical",
+      "start": 13346,
+      "end": 13355,
+      "lines": 10
+    },
+    {
+      "name": "rxa_version_lt",
+      "start": 13356,
+      "end": 13370,
+      "lines": 15
+    },
+    {
+      "name": "rxa_release_channel",
+      "start": 13371,
+      "end": 13385,
+      "lines": 15
+    },
+    {
+      "name": "rxa_release_requires_native_helper",
+      "start": 13386,
+      "end": 13393,
+      "lines": 8
+    },
+    {
+      "name": "rxa_native_helper_pin",
+      "start": 13394,
+      "end": 13404,
+      "lines": 11
+    },
+    {
+      "name": "rxa_release_checksum",
+      "start": 13405,
+      "end": 13433,
+      "lines": 29
+    },
+    {
+      "name": "rxa_download_release_asset",
+      "start": 13434,
+      "end": 13453,
+      "lines": 20
+    },
+    {
+      "name": "rxa_release_bundle_install",
+      "start": 13454,
+      "end": 13568,
+      "lines": 115
+    },
+    {
+      "name": "rxa_rill_installed",
+      "start": 13569,
+      "end": 13574,
+      "lines": 6
+    },
+    {
+      "name": "core_candidate_guard",
+      "start": 13575,
+      "end": 13587,
+      "lines": 13
+    },
+    {
+      "name": "candidate_guard",
+      "start": 13588,
+      "end": 13598,
+      "lines": 11
+    },
+    {
+      "name": "rxa_reload_manager",
+      "start": 13599,
+      "end": 13605,
+      "lines": 7
+    },
+    {
+      "name": "rxa_auto_confirmation_is_revoked",
+      "start": 13606,
+      "end": 13612,
+      "lines": 7
+    },
+    {
+      "name": "rxa_sync_release_helpers",
+      "start": 13613,
+      "end": 13644,
+      "lines": 32
+    },
+    {
+      "name": "rxa_reconcile_release",
+      "start": 13645,
+      "end": 13750,
+      "lines": 106
+    },
+    {
+      "name": "rxa_reconcile_release_if_needed",
+      "start": 13751,
+      "end": 13763,
+      "lines": 13
+    },
+    {
+      "name": "rxa_download_main_candidate",
+      "start": 13764,
+      "end": 13806,
+      "lines": 43
+    },
+    {
+      "name": "rxa_replace_main_candidate",
+      "start": 13807,
+      "end": 13851,
+      "lines": 45
+    },
+    {
+      "name": "rxa_log_candidate_failure",
+      "start": 13852,
+      "end": 13888,
+      "lines": 37
+    },
+    {
+      "name": "rxa_refresh_main_script",
+      "start": 13889,
+      "end": 13907,
+      "lines": 19
+    },
+    {
+      "name": "rxa_warn_legacy_xhttp_limit",
+      "start": 13908,
+      "end": 13916,
+      "lines": 9
+    },
+    {
+      "name": "_update_sh_impl",
+      "start": 13917,
+      "end": 14068,
+      "lines": 152
+    },
+    {
+      "name": "update_sh",
+      "start": 14069,
+      "end": 14077,
+      "lines": 9
+    },
+    {
+      "name": "bridge_asset_arch",
+      "start": 14078,
+      "end": 14087,
+      "lines": 10
+    },
+    {
+      "name": "bridge_manifest_url",
+      "start": 14088,
+      "end": 14096,
+      "lines": 9
+    },
+    {
+      "name": "bridge_install_manifest",
+      "start": 14097,
+      "end": 14145,
+      "lines": 49
+    },
+    {
+      "name": "rxa_entry_is_go_managed",
+      "start": 14146,
+      "end": 14154,
+      "lines": 9
+    },
+    {
+      "name": "rxa_set_bash_entry",
+      "start": 14155,
+      "end": 14165,
+      "lines": 11
+    },
+    {
+      "name": "rxa_keep_committed_entry",
+      "start": 14166,
+      "end": 14181,
+      "lines": 16
+    },
+    {
+      "name": "ensure_go_schedule_installed",
+      "start": 14182,
+      "end": 14210,
+      "lines": 29
+    },
+    {
+      "name": "bridge_migration_offer",
+      "start": 14211,
+      "end": 14344,
+      "lines": 134
+    },
+    {
+      "name": "sync_shell_version_config_with_actual",
+      "start": 14345,
+      "end": 14361,
+      "lines": 17
+    },
+    {
+      "name": "check_file_integrity",
+      "start": 14362,
+      "end": 14386,
+      "lines": 25
+    },
+    {
+      "name": "read_version",
+      "start": 14387,
+      "end": 14463,
+      "lines": 77
+    },
+    {
+      "name": "maintain",
+      "start": 14464,
+      "end": 14469,
+      "lines": 6
+    },
+    {
+      "name": "list",
+      "start": 14470,
+      "end": 14637,
+      "lines": 168
+    },
+    {
+      "name": "show_help",
+      "start": 14638,
+      "end": 14690,
+      "lines": 53
+    },
+    {
+      "name": "idleleo_commend",
+      "start": 14691,
+      "end": 14777,
+      "lines": 87
+    },
+    {
+      "name": "check_program",
+      "start": 14778,
+      "end": 14801,
+      "lines": 24
+    },
+    {
+      "name": "curl_local_connect",
+      "start": 14802,
+      "end": 14805,
+      "lines": 4
+    },
+    {
+      "name": "curl_local_connect_xhttp",
+      "start": 14806,
+      "end": 14819,
+      "lines": 14
+    },
+    {
+      "name": "tcp_local_connect",
+      "start": 14820,
+      "end": 14826,
+      "lines": 7
+    },
+    {
+      "name": "xray_inbound_port",
+      "start": 14827,
+      "end": 14833,
+      "lines": 7
+    },
+    {
+      "name": "xray_inbound_listen",
+      "start": 14834,
+      "end": 14841,
+      "lines": 8
+    },
+    {
+      "name": "none_mode_listen_address",
+      "start": 14842,
+      "end": 14850,
+      "lines": 9
+    },
+    {
+      "name": "check_transport_tcp_ports",
+      "start": 14851,
+      "end": 14863,
+      "lines": 13
+    },
+    {
+      "name": "check_reality_tcp_ports",
+      "start": 14864,
+      "end": 14877,
+      "lines": 14
+    },
+    {
+      "name": "check_xray_local_connect",
+      "start": 14878,
+      "end": 14912,
+      "lines": 35
+    },
+    {
+      "name": "check_online_version_connect",
+      "start": 14913,
+      "end": 14928,
+      "lines": 16
+    },
+    {
+      "name": "set_language",
+      "start": 14929,
+      "end": 15013,
+      "lines": 85
+    },
+    {
+      "name": "backup_directories",
+      "start": 15014,
+      "end": 15137,
+      "lines": 124
+    },
+    {
+      "name": "_restore_geo_pair_ok",
+      "start": 15138,
+      "end": 15157,
+      "lines": 20
+    },
+    {
+      "name": "restore_geodata_layout_selfheal",
+      "start": 15158,
+      "end": 15362,
+      "lines": 205
+    },
+    {
+      "name": "restore_directories",
+      "start": 15363,
+      "end": 15607,
+      "lines": 245
+    },
+    {
+      "name": "reinstall_rollback_on_return",
+      "start": 15608,
+      "end": 15628,
+      "lines": 21
+    },
+    {
+      "name": "acme_cron_match_pattern",
+      "start": 15629,
+      "end": 15635,
+      "lines": 7
+    },
+    {
+      "name": "reinstall_backup_create",
+      "start": 15636,
+      "end": 15799,
+      "lines": 164
+    },
+    {
+      "name": "reinstall_backup_restore",
+      "start": 15800,
+      "end": 16198,
+      "lines": 399
+    },
+    {
+      "name": "reinstall_validate_deploy",
+      "start": 16199,
+      "end": 16226,
+      "lines": 28
+    },
+    {
+      "name": "reinstall_verify_preservation",
+      "start": 16227,
+      "end": 16255,
+      "lines": 29
+    },
+    {
+      "name": "reinstall_finalize",
+      "start": 16256,
+      "end": 16290,
+      "lines": 35
+    },
+    {
+      "name": "menu_clear",
+      "start": 16291,
+      "end": 16298,
+      "lines": 8
+    },
+    {
+      "name": "menu_prepare_width",
+      "start": 16299,
+      "end": 16322,
+      "lines": 24
+    },
+    {
+      "name": "menu_ensure_width",
+      "start": 16323,
+      "end": 16326,
+      "lines": 4
+    },
+    {
+      "name": "menu_visible_width",
+      "start": 16327,
+      "end": 16340,
+      "lines": 14
+    },
+    {
+      "name": "menu_repeat",
+      "start": 16341,
+      "end": 16348,
+      "lines": 8
+    },
+    {
+      "name": "menu_char_width",
+      "start": 16349,
+      "end": 16366,
+      "lines": 18
+    },
+    {
+      "name": "menu_truncate_visible",
+      "start": 16367,
+      "end": 16400,
+      "lines": 34
+    },
+    {
+      "name": "menu_title",
+      "start": 16401,
+      "end": 16418,
+      "lines": 18
+    },
+    {
+      "name": "menu_footer",
+      "start": 16419,
+      "end": 16425,
+      "lines": 7
+    },
+    {
+      "name": "menu_divider",
+      "start": 16426,
+      "end": 16443,
+      "lines": 18
+    },
+    {
+      "name": "menu_row",
+      "start": 16444,
+      "end": 16462,
+      "lines": 19
+    },
+    {
+      "name": "menu_wrapped_row",
+      "start": 16463,
+      "end": 16485,
+      "lines": 23
+    },
+    {
+      "name": "_menu_fields_render",
+      "start": 16486,
+      "end": 16514,
+      "lines": 29
+    },
+    {
+      "name": "menu_fields",
+      "start": 16515,
+      "end": 16518,
+      "lines": 4
+    },
+    {
+      "name": "menu_spaced_fields",
+      "start": 16519,
+      "end": 16522,
+      "lines": 4
+    },
+    {
+      "name": "menu_blank",
+      "start": 16523,
+      "end": 16526,
+      "lines": 4
+    },
+    {
+      "name": "menu_item",
+      "start": 16527,
+      "end": 16532,
+      "lines": 6
+    },
+    {
+      "name": "menu_pause",
+      "start": 16533,
+      "end": 16537,
+      "lines": 5
+    },
+    {
+      "name": "menu_read",
+      "start": 16538,
+      "end": 16543,
+      "lines": 6
+    },
+    {
+      "name": "menu_submenu_begin",
+      "start": 16544,
+      "end": 16549,
+      "lines": 6
+    },
+    {
+      "name": "menu_action",
+      "start": 16550,
+      "end": 16814,
+      "lines": 265
+    },
+    {
+      "name": "menu_choose_transport",
+      "start": 16815,
+      "end": 16839,
+      "lines": 25
+    },
+    {
+      "name": "menu_install_reality",
+      "start": 16840,
+      "end": 16933,
+      "lines": 94
+    },
+    {
+      "name": "menu_install_reality_balance_role",
+      "start": 16934,
+      "end": 16985,
+      "lines": 52
+    },
+    {
+      "name": "ws_listen_address_choose",
+      "start": 16986,
+      "end": 17009,
+      "lines": 24
+    },
+    {
+      "name": "menu_install_transport",
+      "start": 17010,
+      "end": 17071,
+      "lines": 62
+    },
+    {
+      "name": "menu_install",
+      "start": 17072,
+      "end": 17096,
+      "lines": 25
+    },
+    {
+      "name": "menu_user_management",
+      "start": 17097,
+      "end": 17116,
+      "lines": 20
+    },
+    {
+      "name": "menu_connection_config",
+      "start": 17117,
+      "end": 17140,
+      "lines": 24
+    },
+    {
+      "name": "menu_nginx_config",
+      "start": 17141,
+      "end": 17158,
+      "lines": 18
+    },
+    {
+      "name": "menu_config",
+      "start": 17159,
+      "end": 17178,
+      "lines": 20
+    },
+    {
+      "name": "menu_information",
+      "start": 17179,
+      "end": 17200,
+      "lines": 22
+    },
+    {
+      "name": "menu_service_management",
+      "start": 17201,
+      "end": 17222,
+      "lines": 22
+    },
+    {
+      "name": "menu_certificate_management",
+      "start": 17223,
+      "end": 17242,
+      "lines": 20
+    },
+    {
+      "name": "menu_service_and_certificate",
+      "start": 17243,
+      "end": 17260,
+      "lines": 18
+    },
+    {
+      "name": "menu_update",
+      "start": 17261,
+      "end": 17282,
+      "lines": 22
+    },
+    {
+      "name": "menu_xray_stats",
+      "start": 17283,
+      "end": 17316,
+      "lines": 34
+    },
+    {
+      "name": "menu_tools",
+      "start": 17317,
+      "end": 17344,
+      "lines": 28
+    },
+    {
+      "name": "menu_backup_and_uninstall",
+      "start": 17345,
+      "end": 17366,
+      "lines": 22
+    },
+    {
+      "name": "menu_main_header",
+      "start": 17367,
+      "end": 17408,
+      "lines": 42
+    },
+    {
+      "name": "menu",
+      "start": 17409,
+      "end": 17453,
+      "lines": 45
+    },
+    {
+      "name": "is_pure_readonly_command",
+      "start": 17454,
+      "end": 17467,
+      "lines": 14
+    },
+    {
+      "name": "is_offline_root_mutation_command",
+      "start": 17468,
+      "end": 17484,
+      "lines": 17
+    },
+    {
+      "name": "is_offline_safe_command",
+      "start": 17485,
+      "end": 17491,
+      "lines": 7
+    },
+    {
+      "name": "dispatch_pure_readonly_command",
+      "start": 17492,
+      "end": 17513,
+      "lines": 22
+    },
+    {
+      "name": "dispatch_offline_root_mutation_command",
+      "start": 17514,
+      "end": 17542,
+      "lines": 29
+    },
+    {
+      "name": "dispatch_offline_safe_command",
+      "start": 17543,
+      "end": 17550,
+      "lines": 8
+    },
+    {
+      "name": "harden_config_permissions_if_needed",
+      "start": 17551,
+      "end": 17683,
+      "lines": 133
+    }
+  ],
+  "bash_assets": [
+    {
+      "path": "scripts/fail2ban_manager.sh",
+      "role": "runtime-ensured-script",
+      "lines": 1249
+    },
+    {
+      "path": "scripts/traffic_blocker.sh",
+      "role": "runtime-ensured-script",
+      "lines": 1393
+    },
+    {
+      "path": "scripts/file_manager.sh",
+      "role": "runtime-ensured-script",
+      "lines": 370
+    },
+    {
+      "path": "scripts/auto_update.sh",
+      "role": "runtime-ensured-script",
+      "lines": 515
+    },
+    {
+      "path": "scripts/ssl_update.sh",
+      "role": "runtime-ensured-script",
+      "lines": 313
+    },
+    {
+      "path": "scripts/geo_update.sh",
+      "role": "runtime-ensured-script",
+      "lines": 244
+    },
+    {
+      "path": "scripts/xray_stats.sh",
+      "role": "runtime-ensured-script",
+      "lines": 854
+    },
+    {
+      "path": "scripts/rill_xray_agent_manager.sh",
+      "role": "runtime-ensured-script",
+      "lines": 812
+    },
+    {
+      "path": "scripts/rill_xray_agent_install.sh",
+      "role": "runtime-ensured-script",
+      "lines": 594
+    },
+    {
+      "path": "scripts/rill_xray_agent_uninstall.sh",
+      "role": "runtime-ensured-script",
+      "lines": 244
+    },
+    {
+      "path": "scripts/rill_xray_agent_verify.sh",
+      "role": "runtime-ensured-script",
+      "lines": 58
+    },
+    {
+      "path": "scripts/rill_xray_agent_bootstrap.sh",
+      "role": "runtime-ensured-script",
+      "lines": 84
+    },
+    {
+      "path": "scripts/sign_json_ed25519.sh",
+      "role": "build-release-verify",
+      "lines": 37
+    },
+    {
+      "path": "scripts/preflight_manifest_signature.sh",
+      "role": "build-release-verify",
+      "lines": 68
+    },
+    {
+      "path": "scripts/preflight_versions_signature.sh",
+      "role": "build-release-verify",
+      "lines": 118
+    },
+    {
+      "path": "scripts/checkout_external_repo.sh",
+      "role": "build-release-verify",
+      "lines": 50
+    },
+    {
+      "path": "scripts/merge_checked_pr.sh",
+      "role": "build-release-verify",
+      "lines": 47
+    },
+    {
+      "path": "scripts/check_shell_release_intent.py",
+      "role": "build-release-verify",
+      "lines": 37
+    },
+    {
+      "path": "scripts/cleanup_workflow_runs.py",
+      "role": "build-release-verify",
+      "lines": 209
+    },
+    {
+      "path": "scripts/generate_rill_host_contract.py",
+      "role": "build-release-verify",
+      "lines": 84
+    },
+    {
+      "path": "scripts/native_payload_check.py",
+      "role": "build-release-verify",
+      "lines": 337
+    },
+    {
+      "path": "scripts/release_automation.py",
+      "role": "build-release-verify",
+      "lines": 629
+    },
+    {
+      "path": "scripts/verify_rill_host_contract.py",
+      "role": "build-release-verify",
+      "lines": 117
+    },
+    {
+      "path": "scripts/verify_p1_nginx_native.sh",
+      "role": "build-release-verify",
+      "lines": 152
+    },
+    {
+      "path": "scripts/verify_p1_virtual_env.sh",
+      "role": "build-release-verify",
+      "lines": 53
+    },
+    {
+      "path": "scripts/verify_unverified_local.sh",
+      "role": "build-release-verify",
+      "lines": 926
+    },
+    {
+      "path": "scripts/ci/arm64_user_checks.sh",
+      "role": "ci-verify",
+      "lines": 80
+    },
+    {
+      "path": "scripts/ci/arm64_vm_checks.sh",
+      "role": "ci-verify",
+      "lines": 158
+    },
+    {
+      "path": "scripts/ci/bbr_checks.sh",
+      "role": "ci-verify",
+      "lines": 111
+    },
+    {
+      "path": "scripts/ci/build_nginx_cache.sh",
+      "role": "ci-verify",
+      "lines": 63
+    },
+    {
+      "path": "scripts/ci/docker_checks.sh",
+      "role": "ci-verify",
+      "lines": 336
+    },
+    {
+      "path": "scripts/ci/fail2ban_checks.sh",
+      "role": "ci-verify",
+      "lines": 184
+    },
+    {
+      "path": "scripts/ci/firewall_checks.sh",
+      "role": "ci-verify",
+      "lines": 149
+    },
+    {
+      "path": "scripts/ci/relay_checks.sh",
+      "role": "ci-verify",
+      "lines": 220
+    },
+    {
+      "path": "scripts/ci/systemd_container_checks.sh",
+      "role": "ci-verify",
+      "lines": 135
+    },
+    {
+      "path": "config/vless_tls.json",
+      "role": "config-template",
+      "lines": 71
+    },
+    {
+      "path": "config/vless_reality.json",
+      "role": "config-template",
+      "lines": 76
+    },
+    {
+      "path": "config/status_config.json",
+      "role": "config-template",
+      "lines": 26
+    },
+    {
+      "path": "systemd/rill-xray-agent-agent.service",
+      "role": "systemd-unit",
+      "lines": 23
+    },
+    {
+      "path": "systemd/rill-xray-agent-apply.path",
+      "role": "systemd-unit",
+      "lines": 12
+    },
+    {
+      "path": "systemd/rill-xray-agent-apply.service",
+      "role": "systemd-unit",
+      "lines": 33
+    },
+    {
+      "path": "systemd/rill-xray-agent-auto-evaluate.path",
+      "role": "systemd-unit",
+      "lines": 13
+    },
+    {
+      "path": "systemd/rill-xray-agent-auto-evaluate.service",
+      "role": "systemd-unit",
+      "lines": 25
+    },
+    {
+      "path": "systemd/rill-xray-agent-runtime.service",
+      "role": "systemd-unit",
+      "lines": 23
+    },
+    {
+      "path": "systemd/rill-xray-agent-xray-observe.path",
+      "role": "systemd-unit",
+      "lines": 7
+    },
+    {
+      "path": "systemd/rill-xray-agent-xray-observe.service",
+      "role": "systemd-unit",
+      "lines": 14
+    },
+    {
+      "path": "systemd/rill-xray-agent-xray-observe.timer",
+      "role": "systemd-unit",
+      "lines": 8
+    },
+    {
+      "path": "repository_files/rill_integration/HOST_CONTRACT.json",
+      "role": "release-contract",
+      "lines": 11
+    },
+    {
+      "path": "repository_files/rill_integration/RILL_CANONICAL_PIN.json",
+      "role": "release-contract",
+      "lines": 20
+    },
+    {
+      "path": "docker/Dockerfile",
+      "role": "container",
+      "lines": 146
+    },
+    {
+      "path": "docker/docker-entrypoint.sh",
+      "role": "container",
+      "lines": 162
+    },
+    {
+      "path": "docker/fake-systemctl",
+      "role": "container",
+      "lines": 152
+    },
+    {
+      "path": "docker/DOCKER.md",
+      "role": "container",
+      "lines": 117
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "container-or-release",
+      "lines": 49
+    },
+    {
+      "path": "packaging/build-go-release.sh",
+      "role": "container-or-release",
+      "lines": 98
+    }
+  ],
+  "asset_roles_summary": {
+    "runtime-ensured-script": 12,
+    "build-release-verify": 14,
+    "ci-verify": 9,
+    "config-template": 3,
+    "systemd-unit": 9,
+    "release-contract": 2,
+    "container": 4,
+    "container-or-release": 2
+  },
+  "v337_vs_main": {
+    "install_sh_identical": true,
+    "runtime_scripts_unchanged": [
+      "scripts/fail2ban_manager.sh",
+      "scripts/traffic_blocker.sh",
+      "scripts/file_manager.sh",
+      "scripts/auto_update.sh",
+      "scripts/ssl_update.sh",
+      "scripts/geo_update.sh",
+      "scripts/xray_stats.sh",
+      "scripts/rill_xray_agent_manager.sh",
+      "scripts/rill_xray_agent_install.sh",
+      "scripts/rill_xray_agent_uninstall.sh",
+      "scripts/rill_xray_agent_verify.sh",
+      "scripts/rill_xray_agent_bootstrap.sh"
+    ],
+    "modified": [
+      "docker-compose.yml",
+      "docker/Dockerfile",
+      "packaging/build-go-release.sh"
+    ],
+    "added_main_only": [
+      "scripts/ci/arm64_user_checks.sh",
+      "scripts/ci/arm64_vm_checks.sh",
+      "scripts/ci/bbr_checks.sh",
+      "scripts/ci/build_nginx_cache.sh",
+      "scripts/ci/docker_checks.sh",
+      "scripts/ci/fail2ban_checks.sh",
+      "scripts/ci/firewall_checks.sh",
+      "scripts/ci/relay_checks.sh",
+      "scripts/ci/systemd_container_checks.sh",
+      "scripts/verify_p1_nginx_native.sh",
+      "scripts/verify_p1_virtual_env.sh",
+      "scripts/verify_unverified_local.sh"
+    ],
+    "runtime_changed": [],
+    "note": "install.sh and the 12 runtime scripts are byte-identical between v3.3.7 and main. Modified Bash-only files are docker/Dockerfile, docker-compose.yml, packaging/build-go-release.sh; added main-only files are CI/verification scripts that do not run on the host as product. Go source, docs and tests were out of scope and were not inspected."
+  }
+}

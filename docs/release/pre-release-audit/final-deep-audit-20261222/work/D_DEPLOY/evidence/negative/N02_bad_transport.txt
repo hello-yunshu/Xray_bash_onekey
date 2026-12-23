@@ -1,0 +1,8 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N02_bad_transport xray generate --mode reality --transport zzz --out /tmp/idleleo-d-neg/N02_bad_transport/config.json --nginx-out /tmp/idleleo-d-neg/N02_bad_transport/nginx.conf --fragments-out /tmp/idleleo-d-neg/N02_bad_transport/frags --json
+exit: 2
+--stdout--
+
+--stderr--
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+unsupported transport "zzz" for mode reality
+

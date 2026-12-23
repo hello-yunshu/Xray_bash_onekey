@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/idleleo-audit-e/work/rootC-backup.tar.gz",
+  "archiveSha256": "33da8ad025a69514b740718c65396bb21795946d6851898c4af9cc0e1e02ef57",
+  "bytes": 0,
+  "files": 10,
+  "createdAt": "",
+  "restored": [
+    "etc/idleleo/cert/.user-managed",
+    "etc/idleleo/cert/xray.crt",
+    "etc/idleleo/cert/xray.key",
+    "etc/idleleo/conf/install_config.json",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/v1/identity.json",
+    "etc/idleleo/v1/metadata.json",
+    "etc/systemd/system/nginx.service",
+    "etc/systemd/system/xray.service",
+    "var/spool/cron/crontabs/root"
+  ],
+  "preBackup": "/tmp/idleleo-audit-e/work/rootD/etc/idleleo/backup/pre-restore-20261222T173858Z.tar.gz",
+  "sensitive": true
+}

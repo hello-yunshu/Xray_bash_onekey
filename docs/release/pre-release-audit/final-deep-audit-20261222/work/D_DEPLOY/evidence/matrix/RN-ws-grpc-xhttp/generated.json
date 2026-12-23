@@ -1,0 +1,41 @@
+{
+  "mode": "reality-nginx",
+  "transport": "ws+grpc+xhttp",
+  "port": 9443,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "88bb3d5b-4cd4-553e-aaa0-af8cbb4993c2",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "88bb3d5b-4cd4-553e-aaa0-af8cbb4993c2",
+  "idc": "8d457e09bf399fe1",
+  "spiderX": "/docs/o0cq5lok/index.html",
+  "shortId": "e7acf7cc39ea62fe",
+  "shortIds": [
+    "e7acf7cc39ea62fe"
+  ],
+  "privateKey": "e09hRSHhWgLR3GM7FUUwG2yZEy78bAOtiqxC60kU3uQ",
+  "publicKey": "yjmlHqgpdjY3VnUoAeBxrgDd90x2IxbNS-0BLyoYEiY",
+  "serverName": "www.example.com",
+  "target": "www.example.com:443",
+  "shareUri": "vless://88bb3d5b-4cd4-553e-aaa0-af8cbb4993c2@www.example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.com&fp=chrome&pbk=yjmlHqgpdjY3VnUoAeBxrgDd90x2IxbNS-0BLyoYEiY&sid=e7acf7cc39ea62fe&type=raw#idleleo-reality-nginx",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality-nginx\"\n    type: vless\n    server: www.example.com\n    port: 443\n    uuid: 88bb3d5b-4cd4-553e-aaa0-af8cbb4993c2\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: yjmlHqgpdjY3VnUoAeBxrgDd90x2IxbNS-0BLyoYEiY\n      short-id: e7acf7cc39ea62fe\n",
+  "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
+  "nginxFragments": {
+    "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
+    "127.0.0.1.realityServers": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n",
+    "www.example.com.serverNames": "www.example.com reality;\n"
+  },
+  "warnings": [
+    "ws port 10000 is in use on 127.0.0.1; trying the next candidate",
+    "grpc port 10000 is in use on 127.0.0.1; trying the next candidate",
+    "multi-transport: only the primary inbound share URI is emitted; use 'xray share --inbound' for the others"
+  ]
+}

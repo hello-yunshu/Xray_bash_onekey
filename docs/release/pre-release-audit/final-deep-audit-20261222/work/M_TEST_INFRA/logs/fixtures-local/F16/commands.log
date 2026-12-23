@@ -1,0 +1,2 @@
+== F16 go=/tmp/gate-bin/idleleo bash=/tmp/bash-oracle host=x86_64
+UNSUPPORTED_ENVIRONMENT fixture must run as root

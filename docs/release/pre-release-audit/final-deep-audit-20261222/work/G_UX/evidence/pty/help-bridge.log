@@ -1,0 +1,3 @@
+用法：idleleo bridge <subcommand> [options]
+可用参数：activate audit deactivate prepare recover status validate
+此帮助不会做任何更改。

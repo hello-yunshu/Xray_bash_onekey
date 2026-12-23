@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "root": "/tmp/idleleo-audit-e/work/rootA2",
+  "legacyVersion": "3.3.7",
+  "xrayVersion": "25.10.30",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "nginxRequired": false,
+  "port": 443,
+  "userCount": 2,
+  "runtimePath": "/tmp/idleleo-audit-e/work/rootA2/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "a1e4dfb79775294001cfb1720511ce222bd8e39e19d36e96d5881fe34473c2a6",
+  "runtimeBytes": 1039,
+  "customDns": true,
+  "customRouting": true,
+  "customOutbounds": true,
+  "customItems": [
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"dns\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"routing\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"outbounds\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "user-managed-cert",
+      "path": "etc/idleleo/cert/.user-managed",
+      "detail": "certificate is marked user-managed (external renewal); Go keeps the marker and will not overwrite or auto-renew it"
+    },
+    {
+      "kind": "legacy-geo-dir",
+      "path": "etc/idleleo/geo",
+      "detail": "legacy Bash GeoData directory is preserved; the Go geodata refresh migrates/uses etc/idleleo/share/xray (XRAY_LOCATION_ASSET); verify GeoData files before changing routing rules"
+    }
+  ],
+  "certFiles": [
+    {
+      "path": ".user-managed",
+      "sha256": "cfe27508107e247aba9e15b9a34bc0e839f2807b46be7c03f39b0e482a95475f",
+      "mode": "-rw-r--r--"
+    },
+    {
+      "path": "xray.crt",
+      "sha256": "d95ca8f0ab158361e958197b4d59b4e794a215128515cb39cfc9308f117fbd3d",
+      "mode": "-rw-r--r--"
+    },
+    {
+      "path": "xray.key",
+      "sha256": "51fd310ffd38819572ed64acb5628a172adca20e2848812d3810fd603170988b",
+      "mode": "-rw-------"
+    }
+  ],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "/tmp/idleleo-audit-e/work/rootA2/etc/systemd/system/nginx.service",
+      "present": true,
+      "sha256": "d5061c9249481d75ef7f4180c0f86bc1362033959549680dcfde47a731f3e284",
+      "user": "root",
+      "execStart": "/usr/local/nginx/sbin/nginx"
+    },
+    "xray": {
+      "path": "/tmp/idleleo-audit-e/work/rootA2/etc/systemd/system/xray.service",
+      "present": true,
+      "sha256": "aaad66db4e908bc3f0c5ef82bbc1571f112c1665818daa40a7464815dcfba2ca",
+      "user": "root",
+      "execStart": "/usr/local/bin/xray -config /etc/idleleo/conf/xray/config.json"
+    }
+  },
+  "entry": {
+    "path": "/tmp/idleleo-audit-e/work/rootA2/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "/tmp/idleleo-audit-e/work/rootA2/opt/idleleo/bin/idleleo",
+    "sha256": "d4d421b79d8750cc15c8b95ee94099977bdb0f6c68c5832222fa6a70d392bbb5",
+    "isGoBridge": true
+  },
+  "legacyScript": {
+    "path": "/tmp/idleleo-audit-e/work/rootA2/etc/idleleo/install.sh",
+    "sha256": "eb375d84eaaf07dc272997dbdb60b2104ed5178576b12fd12bd592060488936d"
+  },
+  "geoLegacyCron": true,
+  "projectCronLines": 2,
+  "certRenewalInventory": {
+    "domain": "node.example.com",
+    "scannedDomains": 0,
+    "inventoryComplete": false,
+    "otherRenewalWriters": [
+      "etc/systemd/system/idleleo-alert.service",
+      "etc/systemd/system/idleleo-schedule.service",
+      "etc/systemd/system/idleleo-schedule.timer"
+    ],
+    "blockers": [
+      "additional certificate renewal writers are present",
+      "current entry is not the Bash-managed legacy script"
+    ]
+  },
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [],
+  "findings": [
+    {
+      "code": "already-migrated",
+      "severity": "block",
+      "message": "the entry already points at the Go manager"
+    }
+  ],
+  "verdict": "blocked"
+}

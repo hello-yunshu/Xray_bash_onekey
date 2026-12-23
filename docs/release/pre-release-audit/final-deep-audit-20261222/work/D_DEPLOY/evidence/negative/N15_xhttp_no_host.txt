@@ -1,0 +1,30 @@
+argv: /tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N15_xhttp_no_host xray generate --mode none --transport xhttp --out /tmp/idleleo-d-neg/N15_xhttp_no_host/config.json --nginx-out /tmp/idleleo-d-neg/N15_xhttp_no_host/nginx.conf --fragments-out /tmp/idleleo-d-neg/N15_xhttp_no_host/frags --json
+exit: 0
+--stdout--
+{
+  "mode": "none",
+  "transport": "xhttp",
+  "port": 10086,
+  "publicPort": 10086,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "d2cd06de-3863-5985-b64a-8f945765b3d0",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "d2cd06de-3863-5985-b64a-8f945765b3d0",
+  "idc": "e895694e2526d01a",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://d2cd06de-3863-5985-b64a-8f945765b3d0@127.0.0.1:10086?encryption=none&security=none&type=xhttp&path=/eaf0&host=127.0.0.1#idleleo-none",
+  "warnings": [
+    "clash-xhttp-unsupported"
+  ]
+}
+
+--stderr--
+

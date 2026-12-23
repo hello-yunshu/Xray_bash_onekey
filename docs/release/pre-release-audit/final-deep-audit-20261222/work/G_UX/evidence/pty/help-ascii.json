@@ -1,0 +1,19 @@
+{
+  "name": "help-ascii",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "--help"
+  ],
+  "env": {
+    "IDLELEO_ASCII": "1"
+  },
+  "mode": "pty",
+  "rows": 24,
+  "cols": 40,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 1019,
+  "log": "pty/help-ascii.log"
+}

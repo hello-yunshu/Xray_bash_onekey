@@ -1,0 +1,4 @@
+用法：idleleo doctor [options]
+可用参数：--client-probe --deep --help --json --probe-expect VALUE --probe-url
+VALUE
+此帮助不会做任何更改。

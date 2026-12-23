@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "activeEngine": "xray",
+  "provenance": "native",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "062ba229429099d85c3ee6cb968684f9532da5dc2bed21d24495a21e23a1884e",
+  "ownedResources": [
+    "xray:runtime"
+  ],
+  "updatedAt": "2026-12-23T10:04:24Z"
+}

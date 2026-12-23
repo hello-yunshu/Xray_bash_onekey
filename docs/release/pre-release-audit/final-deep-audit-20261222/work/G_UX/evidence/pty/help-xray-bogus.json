@@ -1,0 +1,13 @@
+{
+  "name": "help-xray-bogus",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "xray",
+    "bogus",
+    "--help"
+  ],
+  "exit_code": 0,
+  "mode": "pipe"
+}

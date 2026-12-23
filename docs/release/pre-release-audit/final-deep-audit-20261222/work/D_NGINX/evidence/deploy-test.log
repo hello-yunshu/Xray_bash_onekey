@@ -1,0 +1,527 @@
+=== RUN   TestBalanceRefusesRealityNginx
+--- PASS: TestBalanceRefusesRealityNginx (0.00s)
+=== RUN   TestBalanceRefusesLegacyMetadata
+--- PASS: TestBalanceRefusesLegacyMetadata (0.00s)
+=== RUN   TestBalanceRefusesSecondary
+--- PASS: TestBalanceRefusesSecondary (0.00s)
+=== RUN   TestBalanceRefusesUnmanagedFront
+--- PASS: TestBalanceRefusesUnmanagedFront (0.00s)
+=== RUN   TestBalanceAddWritesOneFilePerHost
+--- PASS: TestBalanceAddWritesOneFilePerHost (0.01s)
+=== RUN   TestBalanceAddRejectsBadInput
+--- PASS: TestBalanceAddRejectsBadInput (0.01s)
+=== RUN   TestBalanceAddRollsBackOnNginxFailure
+--- PASS: TestBalanceAddRollsBackOnNginxFailure (0.00s)
+=== RUN   TestBalanceProbeFailureWritesNothing
+--- PASS: TestBalanceProbeFailureWritesNothing (0.00s)
+=== RUN   TestBalanceRemoveRefusesLastLocalAndRestores
+--- PASS: TestBalanceRemoveRefusesLastLocalAndRestores (0.00s)
+=== RUN   TestBalanceRemoveRestoresOnNginxFailure
+--- PASS: TestBalanceRemoveRestoresOnNginxFailure (0.00s)
+=== RUN   TestBalanceListReportsBackends
+--- PASS: TestBalanceListReportsBackends (0.00s)
+=== RUN   TestBalanceTLSUpstreamGate
+--- PASS: TestBalanceTLSUpstreamGate (0.00s)
+=== RUN   TestBlockControlProbeRealityUsesLocalHostFallback
+=== RUN   TestBlockControlProbeRealityUsesLocalHostFallback/reality-direct
+=== RUN   TestBlockControlProbeRealityUsesLocalHostFallback/reality-nginx
+--- PASS: TestBlockControlProbeRealityUsesLocalHostFallback (0.00s)
+    --- PASS: TestBlockControlProbeRealityUsesLocalHostFallback/reality-direct (0.00s)
+    --- PASS: TestBlockControlProbeRealityUsesLocalHostFallback/reality-nginx (0.00s)
+=== RUN   TestCustomListMutationIsIsolated
+--- PASS: TestCustomListMutationIsIsolated (0.01s)
+=== RUN   TestBlockStateRoundTripPreservesBashState
+--- PASS: TestBlockStateRoundTripPreservesBashState (0.00s)
+=== RUN   TestSetAppliedRecordsLiveness
+--- PASS: TestSetAppliedRecordsLiveness (0.00s)
+=== RUN   TestBlockStateAbsentKeepsEditStrict
+--- PASS: TestBlockStateAbsentKeepsEditStrict (0.00s)
+=== RUN   TestClearCertificatesFailsClosedOnBraceVariablePath
+--- PASS: TestClearCertificatesFailsClosedOnBraceVariablePath (0.03s)
+=== RUN   TestClearCertificatesRequiresIdentityBoundOwnership
+--- PASS: TestClearCertificatesRequiresIdentityBoundOwnership (0.00s)
+=== RUN   TestClearCertificatesRemovesIdentityBoundUnusedPair
+--- PASS: TestClearCertificatesRemovesIdentityBoundUnusedPair (0.13s)
+=== RUN   TestClearCertificatesRejectsChangedReviewedPlanBeforeMutation
+--- PASS: TestClearCertificatesRejectsChangedReviewedPlanBeforeMutation (0.07s)
+=== RUN   TestClearCertificatesKeepsThirdPartyACMESameDomain
+--- PASS: TestClearCertificatesKeepsThirdPartyACMESameDomain (0.09s)
+=== RUN   TestClearCertificatesKeepsUnmatchedACMEState
+--- PASS: TestClearCertificatesKeepsUnmatchedACMEState (0.09s)
+=== RUN   TestClearCertificatesDirectoryMarkerIsNotBlanketOwnership
+--- PASS: TestClearCertificatesDirectoryMarkerIsNotBlanketOwnership (0.00s)
+=== RUN   TestClearCertificatesKeepsUnregisteredIdenticalCopy
+--- PASS: TestClearCertificatesKeepsUnregisteredIdenticalCopy (0.06s)
+=== RUN   TestClearCertificatesKeepsSubtreeWithNestedUserMarker
+--- PASS: TestClearCertificatesKeepsSubtreeWithNestedUserMarker (0.00s)
+=== RUN   TestClearCertificatesKeepsIdenticalACMEWithoutOwnershipRecord
+--- PASS: TestClearCertificatesKeepsIdenticalACMEWithoutOwnershipRecord (0.02s)
+=== RUN   TestClearCertificatesKeepsOwnedLookingACMEStateAndExtraFiles
+--- PASS: TestClearCertificatesKeepsOwnedLookingACMEStateAndExtraFiles (0.04s)
+=== RUN   TestClearCertificatesFailsClosedOnDeepIncludeChain
+--- PASS: TestClearCertificatesFailsClosedOnDeepIncludeChain (0.02s)
+=== RUN   TestClearCertificatesKeepsInUseCertificate
+--- PASS: TestClearCertificatesKeepsInUseCertificate (0.00s)
+=== RUN   TestClearCertificatesRemovesOnlyUnusedProjectMaterial
+--- PASS: TestClearCertificatesRemovesOnlyUnusedProjectMaterial (0.01s)
+=== RUN   TestClearCertificatesAllowsMissingOptionalNginxTreesWithoutManagedNginx
+--- PASS: TestClearCertificatesAllowsMissingOptionalNginxTreesWithoutManagedNginx (0.00s)
+=== RUN   TestClearCertificatesFailsClosedWhenManagedNginxLacksConfigTree
+--- PASS: TestClearCertificatesFailsClosedWhenManagedNginxLacksConfigTree (0.00s)
+=== RUN   TestClearCertificatesKeepsDirectoryWithUnknownOwnership
+--- PASS: TestClearCertificatesKeepsDirectoryWithUnknownOwnership (0.00s)
+=== RUN   TestClearCertificatesRemovesProjectArchiveDirectory
+--- PASS: TestClearCertificatesRemovesProjectArchiveDirectory (0.01s)
+=== RUN   TestClearCertificatesRespectsUserManagedMarker
+--- PASS: TestClearCertificatesRespectsUserManagedMarker (0.00s)
+=== RUN   TestClearCertificatesDryRunChangesNothing
+--- PASS: TestClearCertificatesDryRunChangesNothing (0.00s)
+=== RUN   TestClearCertificatesMissingDirectoryIsIdempotent
+--- PASS: TestClearCertificatesMissingDirectoryIsIdempotent (0.00s)
+=== RUN   TestClearCertificatesRollsBackPartialFailure
+--- PASS: TestClearCertificatesRollsBackPartialFailure (0.01s)
+=== RUN   TestRecoverCertClearRestoresInterruptedRun
+--- PASS: TestRecoverCertClearRestoresInterruptedRun (0.01s)
+=== RUN   TestClearCertificatesDetectsInlineDirectives
+--- PASS: TestClearCertificatesDetectsInlineDirectives (0.00s)
+=== RUN   TestClearCertificatesFollowsExternalInclude
+--- PASS: TestClearCertificatesFollowsExternalInclude (0.00s)
+=== RUN   TestClearCertificatesFollowsSymlinkAlias
+--- PASS: TestClearCertificatesFollowsSymlinkAlias (0.00s)
+=== RUN   TestClearCertificatesFailsClosedOnVariablePath
+--- PASS: TestClearCertificatesFailsClosedOnVariablePath (0.00s)
+=== RUN   TestClearCertificatesScansEveryXrayConfig
+--- PASS: TestClearCertificatesScansEveryXrayConfig (0.00s)
+=== RUN   TestReinstallRollbackRestoresFilesAndService
+--- PASS: TestReinstallRollbackRestoresFilesAndService (0.05s)
+=== RUN   TestPromoteFrontModeRestoresManagedNginx
+--- PASS: TestPromoteFrontModeRestoresManagedNginx (0.00s)
+=== RUN   TestFreshInstallRollbackRemovesNewFiles
+--- PASS: TestFreshInstallRollbackRemovesNewFiles (0.04s)
+=== RUN   TestCaptureRestorePreservesOwnershipAndMode
+--- PASS: TestCaptureRestorePreservesOwnershipAndMode (0.00s)
+=== RUN   TestRestoreRootXray0640ReadableByRuntimeUser
+    deploy_test.go:262: no xray service account in this environment
+--- SKIP: TestRestoreRootXray0640ReadableByRuntimeUser (0.00s)
+=== RUN   TestCaptureRestoreSymlink
+--- PASS: TestCaptureRestoreSymlink (0.00s)
+=== RUN   TestNginxModesInstallManagedFrontByDefault
+--- PASS: TestNginxModesInstallManagedFrontByDefault (0.09s)
+=== RUN   TestManagedNginxFailureReportsResidualInstall
+--- PASS: TestManagedNginxFailureReportsResidualInstall (0.01s)
+=== RUN   TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit
+--- PASS: TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit (0.02s)
+=== RUN   TestManagedNginxResolveFailureClaimsNothing
+--- PASS: TestManagedNginxResolveFailureClaimsNothing (0.01s)
+=== RUN   TestReinstallWithManagedNginxPresent
+--- PASS: TestReinstallWithManagedNginxPresent (0.06s)
+=== RUN   TestFinalizeFailureMentionsManagedNginx
+--- PASS: TestFinalizeFailureMentionsManagedNginx (0.02s)
+=== RUN   TestUninstallReportsIgnoredComponentRemovalFailure
+--- PASS: TestUninstallReportsIgnoredComponentRemovalFailure (0.03s)
+=== RUN   TestUninstallDirectContainerStopsContainerRuntime
+--- PASS: TestUninstallDirectContainerStopsContainerRuntime (0.02s)
+=== RUN   TestUninstallAbortsBeforeXrayWhenNginxStopFails
+--- PASS: TestUninstallAbortsBeforeXrayWhenNginxStopFails (0.03s)
+=== RUN   TestNginxModesRequireAndVerifyRealBinary
+--- PASS: TestNginxModesRequireAndVerifyRealBinary (0.06s)
+=== RUN   TestRealityBalanceSecondaryNeedsNoNginx
+--- PASS: TestRealityBalanceSecondaryNeedsNoNginx (0.03s)
+=== RUN   TestExistingConfigIsAdoptedByDefault
+--- PASS: TestExistingConfigIsAdoptedByDefault (0.04s)
+=== RUN   TestKeepConfigUpgradeAddsFreedomAllowRule
+--- PASS: TestKeepConfigUpgradeAddsFreedomAllowRule (0.87s)
+=== RUN   TestKeepConfigNoFreedomAllowRuleOptsOut
+--- PASS: TestKeepConfigNoFreedomAllowRuleOptsOut (0.43s)
+=== RUN   TestKeepConfigMigrationRollsBackOnServiceFailure
+--- PASS: TestKeepConfigMigrationRollsBackOnServiceFailure (0.05s)
+=== RUN   TestRewriteConfigIsExplicitAndReported
+--- PASS: TestRewriteConfigIsExplicitAndReported (0.03s)
+=== RUN   TestRewriteConfigReusesIdentityFromExistingRuntime
+=== RUN   TestRewriteConfigReusesIdentityFromExistingRuntime/reuses-existing
+=== RUN   TestRewriteConfigReusesIdentityFromExistingRuntime/explicit-values-win
+--- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime (0.06s)
+    --- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime/reuses-existing (0.03s)
+    --- PASS: TestRewriteConfigReusesIdentityFromExistingRuntime/explicit-values-win (0.03s)
+=== RUN   TestWriteMigrationBackupRemovesPartialDirectory
+=== RUN   TestWriteMigrationBackupRemovesPartialDirectory/config-write-fails
+=== RUN   TestWriteMigrationBackupRemovesPartialDirectory/manifest-write-fails
+--- PASS: TestWriteMigrationBackupRemovesPartialDirectory (0.00s)
+    --- PASS: TestWriteMigrationBackupRemovesPartialDirectory/config-write-fails (0.00s)
+    --- PASS: TestWriteMigrationBackupRemovesPartialDirectory/manifest-write-fails (0.00s)
+=== RUN   TestInstallMetadataSnapshot
+--- PASS: TestInstallMetadataSnapshot (0.03s)
+=== RUN   TestPublicShareHostMirrorsBashSelection
+=== RUN   TestPublicShareHostMirrorsBashSelection/reality-uses-local-ip-not-sni
+=== RUN   TestPublicShareHostMirrorsBashSelection/reality-never-uses-camouflage-host
+=== RUN   TestPublicShareHostMirrorsBashSelection/reality-nginx-uses-local-ip
+=== RUN   TestPublicShareHostMirrorsBashSelection/explicit-domain-wins
+=== RUN   TestPublicShareHostMirrorsBashSelection/none-concrete-listen-wins
+=== RUN   TestPublicShareHostMirrorsBashSelection/none-wildcard-uses-local-ip
+=== RUN   TestPublicShareHostMirrorsBashSelection/tls-falls-back-to-server-name
+--- PASS: TestPublicShareHostMirrorsBashSelection (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/reality-uses-local-ip-not-sni (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/reality-never-uses-camouflage-host (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/reality-nginx-uses-local-ip (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/explicit-domain-wins (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/none-concrete-listen-wins (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/none-wildcard-uses-local-ip (0.00s)
+    --- PASS: TestPublicShareHostMirrorsBashSelection/tls-falls-back-to-server-name (0.00s)
+=== RUN   TestInstallMetadataSnapshotUsesDetectedLocalIPForReality
+--- PASS: TestInstallMetadataSnapshotUsesDetectedLocalIPForReality (0.03s)
+=== RUN   TestRealityBalanceMetadataIsReality
+--- PASS: TestRealityBalanceMetadataIsReality (0.00s)
+=== RUN   TestRollbackFailureIsReportedNotHidden
+--- PASS: TestRollbackFailureIsReportedNotHidden (0.04s)
+=== RUN   TestWriteNginxArtifactsRemovesStaleManagedFiles
+--- PASS: TestWriteNginxArtifactsRemovesStaleManagedFiles (0.00s)
+=== RUN   TestEnsureServiceReadableDirGivesGroupTraverse
+--- PASS: TestEnsureServiceReadableDirGivesGroupTraverse (0.00s)
+=== RUN   TestAdoptRuntimeSettingsUsesPreservedInbound
+--- PASS: TestAdoptRuntimeSettingsUsesPreservedInbound (0.00s)
+=== RUN   TestAdoptFrontPorts
+--- PASS: TestAdoptFrontPorts (0.00s)
+=== RUN   TestAdoptFrontPortFallsBackToMetadata
+--- PASS: TestAdoptFrontPortFallsBackToMetadata (0.00s)
+=== RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups
+--- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.03s)
+=== RUN   TestStreamModuleProbeReadsNginxVersionFromStderr
+--- PASS: TestStreamModuleProbeReadsNginxVersionFromStderr (0.00s)
+=== RUN   TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents
+--- PASS: TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents (0.02s)
+=== RUN   TestInstallMetadataIsOwnerOnly
+--- PASS: TestInstallMetadataIsOwnerOnly (0.44s)
+=== RUN   TestEditConfigAddTransportSuccessAndRollback
+--- PASS: TestEditConfigAddTransportSuccessAndRollback (0.02s)
+=== RUN   TestEditRefusesBashManagedRoot
+--- PASS: TestEditRefusesBashManagedRoot (0.00s)
+=== RUN   TestEditRefusesImportedProvenance
+--- PASS: TestEditRefusesImportedProvenance (0.00s)
+=== RUN   TestTLSPathsReadsTheLivePair
+--- PASS: TestTLSPathsReadsTheLivePair (0.00s)
+=== RUN   TestEditConfigWritesCandidateAndBackup
+--- PASS: TestEditConfigWritesCandidateAndBackup (0.01s)
+=== RUN   TestEditMigratesLegacyConfigFreedomRule
+--- PASS: TestEditMigratesLegacyConfigFreedomRule (0.03s)
+=== RUN   TestEditNoOpReportsAbsentFreedomRule
+--- PASS: TestEditNoOpReportsAbsentFreedomRule (0.00s)
+=== RUN   TestEditClassifiesAPIFirstConfig
+--- PASS: TestEditClassifiesAPIFirstConfig (0.00s)
+=== RUN   TestEditPlanMatchesDryRunAndApply
+--- PASS: TestEditPlanMatchesDryRunAndApply (0.01s)
+=== RUN   TestEditRealityBalanceLeavesUpstreamTreeUntouched
+--- PASS: TestEditRealityBalanceLeavesUpstreamTreeUntouched (0.02s)
+=== RUN   TestEditConfigSelfCheckFailureWritesNothing
+--- PASS: TestEditConfigSelfCheckFailureWritesNothing (0.00s)
+=== RUN   TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure
+--- PASS: TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure (0.76s)
+=== RUN   TestEditConfigRefreshesInstallSnapshot
+--- PASS: TestEditConfigRefreshesInstallSnapshot (0.01s)
+=== RUN   TestUpdateMetadataAfterEditKeepsLoadableTLSLabel
+--- PASS: TestUpdateMetadataAfterEditKeepsLoadableTLSLabel (0.00s)
+=== RUN   TestEditConfigRestartFailureRollsBack
+--- PASS: TestEditConfigRestartFailureRollsBack (0.01s)
+=== RUN   TestEditConfigRestartsOnSuccess
+--- PASS: TestEditConfigRestartsOnSuccess (0.76s)
+=== RUN   TestEditConfigDryRunWritesNothing
+--- PASS: TestEditConfigDryRunWritesNothing (0.00s)
+=== RUN   TestEditConfigDirectTLSRotatesPairWithoutTouchingRouting
+--- PASS: TestEditConfigDirectTLSRotatesPairWithoutTouchingRouting (0.01s)
+=== RUN   TestEditConfigDirectTLSRefusesMismatchedPairBeforeWriting
+--- PASS: TestEditConfigDirectTLSRefusesMismatchedPairBeforeWriting (0.00s)
+=== RUN   TestEditConfigDirectTLSProbesItsOwnListener
+--- PASS: TestEditConfigDirectTLSProbesItsOwnListener (0.76s)
+=== RUN   TestEditConfigDirectTLSProbeFailureRollsBack
+--- PASS: TestEditConfigDirectTLSProbeFailureRollsBack (5.87s)
+=== RUN   TestEditConfigDirectTLSKeepsMetadataLabel
+--- PASS: TestEditConfigDirectTLSKeepsMetadataLabel (0.01s)
+=== RUN   TestParseRelayConf
+--- PASS: TestParseRelayConf (0.00s)
+=== RUN   TestUpdateMetadataAfterEditPersistsPublicPort
+--- PASS: TestUpdateMetadataAfterEditPersistsPublicPort (0.00s)
+=== RUN   TestFail2banSSHMatrix
+=== RUN   TestFail2banSSHMatrix/sshd_service_active_with_readable_journal_writes_sshd_jail
+=== RUN   TestFail2banSSHMatrix/ssh_service_active_with_readable_journal_writes_sshd_jail
+=== RUN   TestFail2banSSHMatrix/no_active_ssh_unit_skips_sshd_jail_even_if_logs_exist
+=== RUN   TestFail2banSSHMatrix/active_unit_without_readable_SSH_journal_skips_sshd_jail
+--- PASS: TestFail2banSSHMatrix (0.07s)
+    --- PASS: TestFail2banSSHMatrix/sshd_service_active_with_readable_journal_writes_sshd_jail (0.02s)
+    --- PASS: TestFail2banSSHMatrix/ssh_service_active_with_readable_journal_writes_sshd_jail (0.02s)
+    --- PASS: TestFail2banSSHMatrix/no_active_ssh_unit_skips_sshd_jail_even_if_logs_exist (0.02s)
+    --- PASS: TestFail2banSSHMatrix/active_unit_without_readable_SSH_journal_skips_sshd_jail (0.02s)
+=== RUN   TestFail2banReusesPackageSSHDJail
+--- PASS: TestFail2banReusesPackageSSHDJail (0.01s)
+=== RUN   TestFail2banSandboxRootSkipsSystemdJournal
+--- PASS: TestFail2banSandboxRootSkipsSystemdJournal (0.01s)
+=== RUN   TestFail2banNotInstalledState
+--- PASS: TestFail2banNotInstalledState (0.00s)
+=== RUN   TestFail2banInstalledButNotRunning
+--- PASS: TestFail2banInstalledButNotRunning (0.02s)
+=== RUN   TestFail2banRepeatInstallIsIdempotent
+--- PASS: TestFail2banRepeatInstallIsIdempotent (0.02s)
+=== RUN   TestFail2banForeignSSHDJailIsNotClobbered
+--- PASS: TestFail2banForeignSSHDJailIsNotClobbered (0.02s)
+=== RUN   TestFail2banUninstallPreservesOperatorConfigWithSSHD
+--- PASS: TestFail2banUninstallPreservesOperatorConfigWithSSHD (0.02s)
+=== RUN   TestAddFail2banCustomRuleRollsBackWhenManifestCommitFails
+--- PASS: TestAddFail2banCustomRuleRollsBackWhenManifestCommitFails (0.01s)
+=== RUN   TestToggleFail2banModuleValidationFailureKeepsOriginalFile
+--- PASS: TestToggleFail2banModuleValidationFailureKeepsOriginalFile (0.00s)
+=== RUN   TestFail2banModulesToggleAndCustomRule
+--- PASS: TestFail2banModulesToggleAndCustomRule (0.01s)
+=== RUN   TestFail2banInstallWritesBashJailsAndSkipsMissingLogs
+--- PASS: TestFail2banInstallWritesBashJailsAndSkipsMissingLogs (0.02s)
+=== RUN   TestFail2banInstallRespectsDisableFlags
+--- PASS: TestFail2banInstallRespectsDisableFlags (0.01s)
+=== RUN   TestFail2banInstallRequiresTheBinary
+--- PASS: TestFail2banInstallRequiresTheBinary (0.00s)
+=== RUN   TestFail2banInstallRejectsCandidateWithoutWriting
+--- PASS: TestFail2banInstallRejectsCandidateWithoutWriting (0.00s)
+=== RUN   TestFail2banInstallKeepsForeignFiles
+--- PASS: TestFail2banInstallKeepsForeignFiles (0.01s)
+=== RUN   TestFail2banInstallConflictDoesNotSuggestSSHDTrust
+--- PASS: TestFail2banInstallConflictDoesNotSuggestSSHDTrust (0.01s)
+=== RUN   TestFail2banUninstallRemovesOnlyManifestFiles
+--- PASS: TestFail2banUninstallRemovesOnlyManifestFiles (0.01s)
+=== RUN   TestFail2banUninstallWithoutManifestNeedsForce
+--- PASS: TestFail2banUninstallWithoutManifestNeedsForce (0.00s)
+=== RUN   TestFail2banBannedRejectsPartialJailFailure
+--- PASS: TestFail2banBannedRejectsPartialJailFailure (0.00s)
+=== RUN   TestFail2banBannedRejectsMissingOrDuplicateJailList
+=== RUN   TestFail2banBannedRejectsMissingOrDuplicateJailList/missing_list
+=== RUN   TestFail2banBannedRejectsMissingOrDuplicateJailList/duplicate_list
+--- PASS: TestFail2banBannedRejectsMissingOrDuplicateJailList (0.00s)
+    --- PASS: TestFail2banBannedRejectsMissingOrDuplicateJailList/missing_list (0.00s)
+    --- PASS: TestFail2banBannedRejectsMissingOrDuplicateJailList/duplicate_list (0.00s)
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/missing_current
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/missing_total
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/negative
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/not_numeric
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/numeric_suffix
+=== RUN   TestFail2banBannedRequiresBothNonNegativeCounters/extra_text
+--- PASS: TestFail2banBannedRequiresBothNonNegativeCounters (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/missing_current (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/missing_total (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/negative (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/not_numeric (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/numeric_suffix (0.00s)
+    --- PASS: TestFail2banBannedRequiresBothNonNegativeCounters/extra_text (0.00s)
+=== RUN   TestFail2banUnbanVerifiesLiveList
+--- PASS: TestFail2banUnbanVerifiesLiveList (0.00s)
+=== RUN   TestFail2banJailToggleEditsOnlyManagedFile
+--- PASS: TestFail2banJailToggleEditsOnlyManagedFile (0.02s)
+=== RUN   TestFail2banTrustPersistsAndRollsBackOnReloadFailure
+--- PASS: TestFail2banTrustPersistsAndRollsBackOnReloadFailure (0.01s)
+=== RUN   TestInstallMetadataSnapshotUsesPublicEgressIP
+--- PASS: TestInstallMetadataSnapshotUsesPublicEgressIP (0.03s)
+=== RUN   TestPublicShareHostPrefersResolvedShareHostForNoneAndReality
+=== RUN   TestPublicShareHostPrefersResolvedShareHostForNoneAndReality/reality
+=== RUN   TestPublicShareHostPrefersResolvedShareHostForNoneAndReality/reality-nginx
+=== RUN   TestPublicShareHostPrefersResolvedShareHostForNoneAndReality/none-wildcard
+--- PASS: TestPublicShareHostPrefersResolvedShareHostForNoneAndReality (0.00s)
+    --- PASS: TestPublicShareHostPrefersResolvedShareHostForNoneAndReality/reality (0.00s)
+    --- PASS: TestPublicShareHostPrefersResolvedShareHostForNoneAndReality/reality-nginx (0.00s)
+    --- PASS: TestPublicShareHostPrefersResolvedShareHostForNoneAndReality/none-wildcard (0.00s)
+=== RUN   TestInspectSNIGuardDoesNotClaimActiveWithoutReloadProof
+--- PASS: TestInspectSNIGuardDoesNotClaimActiveWithoutReloadProof (0.01s)
+=== RUN   TestInspectSNIGuardDoesNotInferLoadedContentFromStartTime
+--- PASS: TestInspectSNIGuardDoesNotInferLoadedContentFromStartTime (0.01s)
+=== RUN   TestInspectSNIGuardReportsActiveAfterVerifiedReloadRecord
+--- PASS: TestInspectSNIGuardReportsActiveAfterVerifiedReloadRecord (0.01s)
+=== RUN   TestInspectSNIGuardRejectsForeignProcess
+--- PASS: TestInspectSNIGuardRejectsForeignProcess (0.01s)
+=== RUN   TestInspectSNIGuardRejectsReloadRecordFromAnotherProcessInstance
+--- PASS: TestInspectSNIGuardRejectsReloadRecordFromAnotherProcessInstance (0.01s)
+=== RUN   TestProcessStartTimeComesFromProcStat
+--- PASS: TestProcessStartTimeComesFromProcStat (0.00s)
+=== RUN   TestNginxWorkerIdentitiesIncludeChildrenOfEveryThread
+--- PASS: TestNginxWorkerIdentitiesIncludeChildrenOfEveryThread (0.00s)
+=== RUN   TestNginxWorkerGenerationRequiresANewDirectChild
+--- PASS: TestNginxWorkerGenerationRequiresANewDirectChild (0.01s)
+=== RUN   TestInspectSNIGuardMetadataSyncedFalseOnDrift
+--- PASS: TestInspectSNIGuardMetadataSyncedFalseOnDrift (0.01s)
+=== RUN   TestSetSNIGuardRejectRemovesSites
+--- PASS: TestSetSNIGuardRejectRemovesSites (0.01s)
+=== RUN   TestSetSNIGuardIsolateRestoresFragment
+--- PASS: TestSetSNIGuardIsolateRestoresFragment (0.02s)
+=== RUN   TestSetSNIGuardDecoyGeneratesSite
+--- PASS: TestSetSNIGuardDecoyGeneratesSite (0.11s)
+=== RUN   TestSetSNIGuardRefusesDirectReality
+--- PASS: TestSetSNIGuardRefusesDirectReality (0.00s)
+=== RUN   TestSetSNIGuardRestoresOnNginxTestFailure
+--- PASS: TestSetSNIGuardRestoresOnNginxTestFailure (0.02s)
+=== RUN   TestSetSNIGuardRefusesPortConflict
+--- PASS: TestSetSNIGuardRefusesPortConflict (0.00s)
+=== RUN   TestInspectSNIGuardReportsDeployedPolicy
+--- PASS: TestInspectSNIGuardReportsDeployedPolicy (0.01s)
+=== RUN   TestInspectSNIGuardDetectsMetadataDrift
+--- PASS: TestInspectSNIGuardDetectsMetadataDrift (0.01s)
+=== RUN   TestInspectSNIGuardDetectsFragmentNotIncluded
+--- PASS: TestInspectSNIGuardDetectsFragmentNotIncluded (0.01s)
+=== RUN   TestInspectSNIGuardAcceptsGlobInclude
+--- PASS: TestInspectSNIGuardAcceptsGlobInclude (0.01s)
+=== RUN   TestInspectSNIGuardRefusesUnreadableMainConfig
+--- PASS: TestInspectSNIGuardRefusesUnreadableMainConfig (0.00s)
+=== RUN   TestInspectSNIGuardRefusesIsolatePortWithoutFragment
+--- PASS: TestInspectSNIGuardRefusesIsolatePortWithoutFragment (0.00s)
+=== RUN   TestInspectSNIGuardDoesNotInventDefault
+--- PASS: TestInspectSNIGuardDoesNotInventDefault (0.00s)
+=== RUN   TestInspectSNIGuardUnreadableFrontIsUnknownNotNotApplicable
+--- PASS: TestInspectSNIGuardUnreadableFrontIsUnknownNotNotApplicable (0.00s)
+=== RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified
+=== RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/missing_server_name
+=== RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/invalid_domain
+=== RUN   TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name
+--- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified (0.24s)
+    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/missing_server_name (0.07s)
+    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/invalid_domain (0.09s)
+    --- PASS: TestInspectSNIGuardDecoyServerNameMustBeVerified/multiple_server_name (0.08s)
+=== RUN   TestInspectSNIGuardNonDecoyHidesStaleMetadataDomain
+--- PASS: TestInspectSNIGuardNonDecoyHidesStaleMetadataDomain (0.00s)
+=== RUN   TestInspectSNIGuardDecoyRequiresMetadataDomain
+--- PASS: TestInspectSNIGuardDecoyRequiresMetadataDomain (0.05s)
+=== RUN   TestInspectSNIGuardReportsUnsyncedMetadata
+--- PASS: TestInspectSNIGuardReportsUnsyncedMetadata (0.00s)
+=== RUN   TestInstallRiskWarningsRealityNginxModeStillEmitsDialHostReminder
+--- PASS: TestInstallRiskWarningsRealityNginxModeStillEmitsDialHostReminder (0.00s)
+=== RUN   TestInstallRiskWarningsDeduplicatesRepeatedDomainAndServerNames
+--- PASS: TestInstallRiskWarningsDeduplicatesRepeatedDomainAndServerNames (0.00s)
+=== RUN   TestInstallRiskWarningsIPDomainAndRealityDial
+--- PASS: TestInstallRiskWarningsIPDomainAndRealityDial (0.00s)
+=== RUN   TestInstallRiskWarningsLocalIPNotOnHost
+--- PASS: TestInstallRiskWarningsLocalIPNotOnHost (0.00s)
+=== RUN   TestInstallRiskWarningsCleanSpec
+--- PASS: TestInstallRiskWarningsCleanSpec (0.00s)
+=== RUN   TestRecoverRollsBackDeadInstall
+--- PASS: TestRecoverRollsBackDeadInstall (0.02s)
+=== RUN   TestRecoverRemovesRolledBackMigrationBackup
+--- PASS: TestRecoverRemovesRolledBackMigrationBackup (0.02s)
+=== RUN   TestRecoverKeepsJournalWhenSnapshotIsBad
+--- PASS: TestRecoverKeepsJournalWhenSnapshotIsBad (0.01s)
+=== RUN   TestRecoverRefusesCorruptJournal
+--- PASS: TestRecoverRefusesCorruptJournal (0.00s)
+=== RUN   TestRecoverCleansCommittedJournal
+--- PASS: TestRecoverCleansCommittedJournal (0.01s)
+=== RUN   TestRecoverRefusesPathOutsideRoot
+--- PASS: TestRecoverRefusesPathOutsideRoot (0.01s)
+=== RUN   TestInstallConvergesPendingJournal
+--- PASS: TestInstallConvergesPendingJournal (0.05s)
+=== RUN   TestRecoverRequiresDeployLock
+--- PASS: TestRecoverRequiresDeployLock (0.00s)
+=== RUN   TestShowLogBoundsSnapshotAndFollowsAppends
+--- PASS: TestShowLogBoundsSnapshotAndFollowsAppends (0.20s)
+=== RUN   TestShowLogSnapshotCancellationStopsLargeRead
+--- PASS: TestShowLogSnapshotCancellationStopsLargeRead (0.00s)
+=== RUN   TestCleanLogsTruncatesOnlyRegularLogFiles
+--- PASS: TestCleanLogsTruncatesOnlyRegularLogFiles (0.00s)
+=== RUN   TestCleanLogsWithoutLogDirectoriesIsNoop
+--- PASS: TestCleanLogsWithoutLogDirectoriesIsNoop (0.00s)
+=== RUN   TestCleanLogsRefusesRealRootWithoutAck
+--- PASS: TestCleanLogsRefusesRealRootWithoutAck (0.00s)
+=== RUN   TestEnableLogRotationWritesBashBlockAndDropin
+--- PASS: TestEnableLogRotationWritesBashBlockAndDropin (0.00s)
+=== RUN   TestEnableLogRotationNeedsTheBinary
+--- PASS: TestEnableLogRotationNeedsTheBinary (0.00s)
+=== RUN   TestEnableLogRotationKeepsLiveConfigWhenCheckFails
+--- PASS: TestEnableLogRotationKeepsLiveConfigWhenCheckFails (0.00s)
+=== RUN   TestRotationTimerStateIsObservedAfterEnableAndDisable
+--- PASS: TestRotationTimerStateIsObservedAfterEnableAndDisable (0.00s)
+=== RUN   TestEnableRotationFailureKeepsObservedTimerReport
+--- PASS: TestEnableRotationFailureKeepsObservedTimerReport (0.00s)
+=== RUN   TestDisableRotationFailureKeepsRemovedFilesAndTimerState
+--- PASS: TestDisableRotationFailureKeepsRemovedFilesAndTimerState (0.00s)
+=== RUN   TestDisableLogRotationRemovesOnlyManagedFiles
+--- PASS: TestDisableLogRotationRemovesOnlyManagedFiles (0.00s)
+=== RUN   TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic
+--- PASS: TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic (0.00s)
+=== RUN   TestD02ModernTLSFrontRendersHttp2AndQuic
+--- PASS: TestD02ModernTLSFrontRendersHttp2AndQuic (0.00s)
+=== RUN   TestD02ModernWithoutHTTP3OmitsQuic
+--- PASS: TestD02ModernWithoutHTTP3OmitsQuic (0.00s)
+=== RUN   TestD03StreamFrontRefusedWithoutStreamModule
+=== RUN   TestD03StreamFrontRefusedWithoutStreamModule/reality-nginx
+=== RUN   TestD03StreamFrontRefusedWithoutStreamModule/reality-balance
+--- PASS: TestD03StreamFrontRefusedWithoutStreamModule (0.01s)
+    --- PASS: TestD03StreamFrontRefusedWithoutStreamModule/reality-nginx (0.00s)
+    --- PASS: TestD03StreamFrontRefusedWithoutStreamModule/reality-balance (0.00s)
+=== RUN   TestD03StreamFrontRendersWhenModuleAvailable
+--- PASS: TestD03StreamFrontRendersWhenModuleAvailable (0.00s)
+=== RUN   TestD03RelayInstallRefusedWithoutStreamModule
+--- PASS: TestD03RelayInstallRefusedWithoutStreamModule (0.00s)
+=== RUN   TestD02LegacySitePassesRealNginxT
+--- PASS: TestD02LegacySitePassesRealNginxT (0.01s)
+=== RUN   TestNginxFilesWriteRemoveAndRollback
+--- PASS: TestNginxFilesWriteRemoveAndRollback (0.00s)
+=== RUN   TestSetTLSProtocolsPinsTLS13
+--- PASS: TestSetTLSProtocolsPinsTLS13 (0.00s)
+=== RUN   TestSetRealityTLS12TogglesBothWays
+--- PASS: TestSetRealityTLS12TogglesBothWays (0.00s)
+=== RUN   TestSetTLSVersionRewritesAndReloads
+--- PASS: TestSetTLSVersionRewritesAndReloads (0.00s)
+=== RUN   TestSetTLSVersionRefusesTLS12OnTLSMode
+--- PASS: TestSetTLSVersionRefusesTLS12OnTLSMode (0.00s)
+=== RUN   TestSetTLSVersionRestoresOnNginxFailure
+--- PASS: TestSetTLSVersionRestoresOnNginxFailure (0.00s)
+=== RUN   TestMarkKeptCertificateCreatesUserManagedMarker
+--- PASS: TestMarkKeptCertificateCreatesUserManagedMarker (0.00s)
+=== RUN   TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding
+--- PASS: TestEditConfigUUID5UpdatesIdentitySidecarAndMovesBinding (0.77s)
+=== RUN   TestEditTargetProbesEffectiveOrigin
+--- PASS: TestEditTargetProbesEffectiveOrigin (0.01s)
+=== RUN   TestEditTargetProbeFailureWritesNothing
+--- PASS: TestEditTargetProbeFailureWritesNothing (0.00s)
+=== RUN   TestEditPortDoesNotProbeOrigin
+--- PASS: TestEditPortDoesNotProbeOrigin (0.01s)
+=== RUN   TestEditNoProbeSkipsOriginProbe
+--- PASS: TestEditNoProbeSkipsOriginProbe (0.01s)
+=== RUN   TestDefaultProbeOriginRejectsUntrustedChain
+--- PASS: TestDefaultProbeOriginRejectsUntrustedChain (0.01s)
+=== RUN   TestDefaultProbeOriginTrustedCA
+--- PASS: TestDefaultProbeOriginTrustedCA (0.00s)
+=== RUN   TestProbeTLSConfigIsOrdinaryClient
+--- PASS: TestProbeTLSConfigIsOrdinaryClient (0.00s)
+=== RUN   TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront
+=== RUN   TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/default-80
+=== RUN   TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/custom-8080
+--- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront (0.06s)
+    --- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/default-80 (0.03s)
+    --- PASS: TestInstallTLSSnapshotRedirectPortMatchesGeneratedFront/custom-8080 (0.03s)
+=== RUN   TestAdoptRedirectPortKeepsLiveFrontAndExplicitFlag
+--- PASS: TestAdoptRedirectPortKeepsLiveFrontAndExplicitFlag (0.00s)
+=== RUN   TestEditTLSTracksRedirectPortMetadataAndRollback
+--- PASS: TestEditTLSTracksRedirectPortMetadataAndRollback (0.08s)
+=== RUN   TestInstallRelayWritesConfAndInclude
+--- PASS: TestInstallRelayWritesConfAndInclude (0.02s)
+=== RUN   TestStreamModuleUsesHostRunAndDetectsDynamicBuild
+--- PASS: TestStreamModuleUsesHostRunAndDetectsDynamicBuild (0.00s)
+=== RUN   TestStreamModuleFailsWhenNginxWasBuiltWithoutStream
+--- PASS: TestStreamModuleFailsWhenNginxWasBuiltWithoutStream (0.00s)
+=== RUN   TestStreamModuleHonoursTimeout
+--- PASS: TestStreamModuleHonoursTimeout (1.20s)
+=== RUN   TestStreamModuleDoesNotUseCallerPATH
+--- PASS: TestStreamModuleDoesNotUseCallerPATH (0.00s)
+=== RUN   TestInspectTLSPairAcceptsMatchingPair
+--- PASS: TestInspectTLSPairAcceptsMatchingPair (0.00s)
+=== RUN   TestInspectTLSPairRejectsDomainMismatch
+--- PASS: TestInspectTLSPairRejectsDomainMismatch (0.00s)
+=== RUN   TestInspectTLSPairRejectsExpired
+--- PASS: TestInspectTLSPairRejectsExpired (0.00s)
+=== RUN   TestInspectTLSPairRejectsKeyMismatch
+--- PASS: TestInspectTLSPairRejectsKeyMismatch (0.00s)
+=== RUN   TestInspectTLSPairWarnsNearExpiryAndLooseKey
+--- PASS: TestInspectTLSPairWarnsNearExpiryAndLooseKey (0.00s)
+=== RUN   TestProbeLocalTLSRetriesTheReloadRace
+--- PASS: TestProbeLocalTLSRetriesTheReloadRace (0.30s)
+=== RUN   TestProbeLocalTLSCancelStopsRetrying
+--- PASS: TestProbeLocalTLSCancelStopsRetrying (0.00s)
+=== RUN   TestProbeLocalTLSRecordsVerifiedHandshake
+--- PASS: TestProbeLocalTLSRecordsVerifiedHandshake (0.00s)
+=== RUN   TestProbeLocalTLSUnreachableIsAWarningNotAPass
+--- PASS: TestProbeLocalTLSUnreachableIsAWarningNotAPass (0.00s)
+=== RUN   TestProbeLocalTLSHandshakeFailureFailsTheEdit
+--- PASS: TestProbeLocalTLSHandshakeFailureFailsTheEdit (0.00s)
+=== RUN   TestWriteEditBackupKeepsTheTLSPairAndSchedule
+--- PASS: TestWriteEditBackupKeepsTheTLSPairAndSchedule (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	15.298s

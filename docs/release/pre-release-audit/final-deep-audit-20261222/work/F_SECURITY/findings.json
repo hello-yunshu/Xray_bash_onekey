@@ -1,0 +1,133 @@
+{
+  "agent": "F",
+  "role": "可靠性与安全工程审计",
+  "audit_date": "2026-12-23",
+  "scope": "Go/shell 产品代码；离线 vendor 依赖；未修改任何产品代码",
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "P2",
+      "title": "legacybridge 迁移事务故障注入钩子未隔离到沙箱根，真实主机可被触发中途崩溃",
+      "category": "故障注入/信任边界",
+      "closure_ref": "GO-B-04（残留）",
+      "status": "new",
+      "files": [
+        "internal/legacybridge/bridge.go:209",
+        "internal/legacybridge/bridge.go:289",
+        "internal/legacybridge/bridge.go:1037",
+        "internal/legacybridge/bridge.go:1069",
+        "internal/legacybridge/bridge.go:1166",
+        "internal/legacybridge/bridge.go:1217",
+        "internal/legacybridge/bridge.go:78-83",
+        "internal/legacybridge/bridge.go:174",
+        "internal/cli/bridge.go:59",
+        "internal/cli/bridge.go:101"
+      ],
+      "trigger": "在真实根（Root == \"/\"）运行 bridge prepare 或 activate 子命令并显式传入 --fault（disk-full / crash-after-metadata / after-activating / after-entry-switch / after-cron / after-schedule）。CLI 从 rest 参数解析 --fault 透传给 legacybridge.Prepare/Activate；Prepare/Activate 仅经过 requireWriteAccess 写入门禁，没有任何 Root == \"/\" 或 RequireSandbox 对故障值的拒绝。",
+      "impact": "产品二进制在真实主机上可被故意触发迁移事务中途 ENOSPC/崩溃/在各阶段后停摆，留下 PREPARING / ACTIVATING / ROLLBACK_REQUIRED 等未决状态；与 internal/app/app.go:465 对 app.change --fault 所承诺的“failure injection stays sandbox-only”不一致。威胁模型：需要本地 root/操作员主动传参，非远程利用，但属于交付时不应保留的调试钩子面。",
+      "fix": "在 Prepare/Activate 入口（requireWriteAccess 之后）仿照 app.beginSystemChange：当 opts.Fault != \"\" && Root == \"/\" 时直接返回 UsageError；或在 legacybridge 内集中校验故障值仅在标记沙箱生效。补一条真实根拒绝故障注入的单测。",
+      "evidence": "对照 internal/app/app.go:461-469（真实根拒绝 fault）；bridge.go 内无任何 Fault 守卫（grep 仅命中 opts.Fault == 比较）；证据见 evidence/test-security-critical.txt 中 legacybridge 测试通过情况。"
+    },
+    {
+      "id": "F-02",
+      "severity": "P3",
+      "title": "部分子进程仍继承完整父进程环境变量（acme.sh 回落、acme reload、DNS 钩子）",
+      "category": "外部进程调用/环境继承",
+      "closure_ref": "SEC-03 / SEC-05 / GO-B-03（残留）",
+      "status": "residual",
+      "files": [
+        "internal/cli/cert.go:561-565",
+        "internal/acme/acme.go:1002",
+        "internal/acme/dns.go:74"
+      ],
+      "trigger": "acme.sh 回落脚本（runLegacyScript）签发/安装证书、ACME 重载命令、DNS 验证钩子执行时，对应 cmd 未设置 cmd.Env，子进程默认继承 os.Environ() 全量父环境。",
+      "impact": "父环境中的 EAB HMAC、TSIG 密钥、API token、Authorization 凭据等会被子进程继承；这些脚本/钩子可读取。bootstrap 路径（cert.go:528-536）已裁剪为最小环境，但运行路径未对齐。",
+      "fix": "为三处子进程构造最小环境：PATH=host.FixedPATH、HOME=/、LANG=C.UTF-8、LC_ALL=C.UTF-8，仅显式传入必需变量；参照 cert.go:528-536 与 internal/container/runtime.go:280-286。",
+      "evidence": "cert.go:562 cmd := exec.CommandContext(ctx, \"bash\", args...) 无 Env；acme.go:1002 cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) 无 Env；dns.go:74 cmd := exec.CommandContext(runCtx, p.program, ...) 无 Env。"
+    },
+    {
+      "id": "F-03",
+      "severity": "P3",
+      "title": "host.Run 错误输出脱敏面偏窄，非私钥形态的凭据可能进入错误/诊断日志",
+      "category": "敏感信息脱敏/日志",
+      "closure_ref": "SEC-12（残留）",
+      "status": "residual",
+      "files": [
+        "internal/host/exec.go:90-96",
+        "internal/host/exec.go:33-58"
+      ],
+      "trigger": "子进程 stdout/stderr 中出现 Authorization: Bearer <token>、api-key、Cookie、自定义 api-secret 等形态时，host.Run 仅按 PEM 私钥块与 secretLine（32+/40+ base64/hex）正则脱敏，其余凭据原样进入返回错误与诊断输出。",
+      "impact": "凭据片段可能随失败诊断、报告或日志落盘；RedactDiagnostic 已覆盖更宽字段，但 host.Run 主路径未统一走该函数。",
+      "fix": "host.Run 错误信息统一经 RedactDiagnostic 处理；补充 HTTP 头凭据（Bearer/Api-Key/Cookie）与常见 key/secret=value 正则；为带凭据形态的子进程输出补单测。",
+      "evidence": "exec.go:90-96 redact() 仅调用 redactPrivateKeyBlock 与 redactSecretLine；RedactDiagnostic 位于 exec.go:33-58。"
+    },
+    {
+      "id": "F-04",
+      "severity": "P3",
+      "title": "deploy.writeFileAtomic 临时文件固定名、无 O_EXCL、未强制 mode、无目录 fsync",
+      "category": "原子写/事务一致性",
+      "closure_ref": "SEC-13（残留）",
+      "status": "residual",
+      "files": [
+        "internal/deploy/deploy.go:1585-1617"
+      ],
+      "trigger": "writeFileAtomic 写入目标旁固定 .tmp 文件；并发写同一目标或上次崩溃残留 .tmp 时存在交错/截断面；OpenFile 未强制新文件 mode，临时文件既有模式可能被保留；重命名后未 fsync 父目录。",
+      "impact": "崩溃/并发场景下可能留下半写配置或保留过宽权限；属于可靠性加固项，当前未观察到被利用路径。",
+      "fix": "改用 os.CreateTemp 随机名 + O_EXCL；创建后 Chmod 到目标 mode；写完 Sync 文件与父目录；失败路径清理临时文件。",
+      "evidence": "deploy.go:1585-1617 实现细节见源码；对照 internal/store/identity.go:96-110（CreateTemp + Chmod 0600 + Sync）与 internal/acme/acme.go:599-625（CreateTemp + Chmod + Sync）的正确模式。"
+    },
+    {
+      "id": "F-05",
+      "severity": "P3",
+      "title": "metadata.json 以 0644 落盘（信息性：不含 UUID/私钥/shortId，建议统一权限分层）",
+      "category": "文件权限",
+      "closure_ref": "SEC-07/SEC-08（同类观察）",
+      "status": "residual",
+      "files": [
+        "internal/deploy/deploy.go:748",
+        "internal/deploy/edit.go:1165",
+        "internal/deploy/edit.go:1219",
+        "internal/store/metadata.go:13"
+      ],
+      "trigger": "install/编辑后 metadata.json 以 0644 写入。按 store/metadata.go:13 注释，Metadata 不保存 UUID、私钥或 shortId，仅保存引擎版本、公开入口端口/主机/ServerNames/IDC 等非秘密事实。",
+      "impact": "本机其他非 root 用户可读公开入口事实；与 Bash install_config.json 模型一致，不构成秘密泄露。建议与状态目录 0640 分层保持一致。",
+      "fix": "确认与 Bash 基线权限一致后，可将 metadata 调整为 0640；identity 文件保持 0600 不变。",
+      "evidence": "metadata.go:13 明确“never stores UUIDs, private keys or shortIds”；identity.go:104 为 0600。"
+    },
+    {
+      "id": "F-06",
+      "severity": "P3",
+      "title": "部分下载客户端/子进程缺重定向防护、超时或看门狗",
+      "category": "外部进程调用/下载完整性/资源释放",
+      "closure_ref": "SEC-10 / SEC-15 / SEC-16 / GO-B-09（残留）",
+      "status": "residual",
+      "files": [
+        "internal/speedtest/speedtest.go",
+        "internal/cli/xray.go:424",
+        "internal/clientprobe/clientprobe.go:137",
+        "internal/container/runtime.go:278-308",
+        "internal/deploy/reality_probe.go:410-418"
+      ],
+      "trigger": "speedtest 使用默认 http.Client（未走 host.NewDownloadClient 的 CheckRedirect 白名单）；qrencode 子进程无 ctx/超时；clientprobe 子进程无 WaitDelay；container 模式启动后仅 120ms 探活、无周期看门狗；reality_probe stop 忽略退出码且无 WaitDelay。",
+      "impact": "诊断/容器模式下存在挂起、僵尸子进程或重定向绕过面；均为非主交易路径，定级 P3。",
+      "fix": "复用 host.NewDownloadClient；子进程统一 ctx 超时 + cmd.WaitDelay；container 模式增加存活复查与退出回收；probe stop 记录非零退出码。",
+      "evidence": "runtime.go:298 固定 120ms 探测、308 后台 Wait 回收；reality_probe.go:415-417 Kill 后 Wait 忽略结果；clientprobe.go:137 CommandContext 无 WaitDelay。"
+    },
+    {
+      "id": "F-07",
+      "severity": "P3",
+      "title": "xraycfg / deploy 两包测试失败系环境预占端口所致，非产品缺陷（观察项）",
+      "category": "测试环境",
+      "closure_ref": "无",
+      "status": "observation",
+      "files": [
+        "internal/xraycfg",
+        "internal/deploy"
+      ],
+      "trigger": "沙箱环境 8080 被 caddy(pid 46) 占用、10080/10000 被环境服务监听；测试硬编码这些端口做本地绑定探测，报 “port already in use”。",
+      "impact": "在本环境无法跑通这两包的全量测试；代码本身未发现对应缺陷。建议测试绑定 127.0.0.1 临时空闲端口，避免与宿主服务冲突。",
+      "fix": "测试侧改用动态空闲端口（net.Listen 取端口后关闭再传入）；本审计结论已排除该环境因素。",
+      "evidence": "evidence/test-port-conflict.txt、evidence/env-listeners.txt（8080 caddy pid46；10080/10000 环境监听）。"
+    }
+  ]
+}

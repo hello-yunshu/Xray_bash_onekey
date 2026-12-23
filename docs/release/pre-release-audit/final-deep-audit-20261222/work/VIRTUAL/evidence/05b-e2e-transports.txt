@@ -1,0 +1,12 @@
+== [1/5] xray -test 服务端配置 ==
+grpc-srv-test-exit=0
+xhttp-srv-test-exit=0
+== [2/5] xray -test 客户端配置 ==
+grpc-cli-test-exit=0
+xhttp-cli-test-exit=0
+== [3/5] 启动两个服务端 + 目标站点 ==
+== [4/5] 启动两个客户端 ==
+== [5/5] 经 gRPC 客户端回连测试站 ==
+grpc-http=200
+== 经 XHTTP 客户端回连测试站 ==
+xhttp-http=200

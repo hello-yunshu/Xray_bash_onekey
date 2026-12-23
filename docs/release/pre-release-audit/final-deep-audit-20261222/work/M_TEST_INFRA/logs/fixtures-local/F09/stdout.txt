@@ -1,0 +1,27 @@
+PASS generate reality-balance rc=0: {
+  "mode": "reality-balance",
+  "transport": "raw",
+  "port": 9443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary"
+PASS generated loopback fragment has weight 50: server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;
+
+PASS reality balance list rc=0: 127.0.0.1	9443	50	/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f09-work/reality-root/et
+PASS reality list has exactly the loopback backend: 127.0.0.1	9443	50	/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+
+PASS reality list TSV host/port/weight: 127.0.0.1	9443	50	/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+PASS reality list TSV file: /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+PASS list json upstream: reality
+PASS list json changed/probed are false
+PASS list json has no warnings: []
+PASS list json loopback entry: [{"host": "127.0.0.1", "port": 9443, "weight": 50, "file": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"}]
+PASS list never mutates the config tree
+== F09: 11 passed, 4 failed, 0.45s ==

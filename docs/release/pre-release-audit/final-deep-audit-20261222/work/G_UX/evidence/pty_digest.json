@@ -1,0 +1,1420 @@
+{
+  "bare-pipe-non-tty": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n\n[stderr]\n未检测到 TTY：不进入交互菜单\n"
+  },
+  "err-bad-lang": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "xx",
+      "status"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n\n[stderr]\n"
+  },
+  "err-bad-locale": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "xx"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n\n[stderr]\n"
+  },
+  "err-change-bad-port": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "change",
+      "set-inbound-port",
+      "--sandbox",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--port",
+      "abc",
+      "--validator",
+      "xray",
+      "--service",
+      "systemd:xray"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n\n[stderr]\n"
+  },
+  "err-change-missing-sandbox": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "change",
+      "set-inbound-port",
+      "--port",
+      "443"
+    ],
+    "env": {},
+    "text": "\n[stderr]\n变更仅允许在带标记的一次性沙箱中执行\n"
+  },
+  "err-show-nonroot": {
+    "exit": 6,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/",
+      "show"
+    ],
+    "env": {},
+    "text": "\n[stderr]\n权限不足：此命令需要 root 权限\n"
+  },
+  "err-stats-reset-no-yes": {
+    "exit": 3,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "stats",
+      "--reset"
+    ],
+    "env": {},
+    "text": "\n[stderr]\n流量统计不可用：未找到运行配置文件 /tmp/idleleo-audit-g/root-empty/etc/idleleo/conf/xray/config.json\n"
+  },
+  "err-status-nonroot": {
+    "exit": 3,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/",
+      "status"
+    ],
+    "env": {},
+    "text": "\n[stderr]\n未安装：缺少管理器 metadata；只读命令不会创建文件\n"
+  },
+  "err-unknown-cmd": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "frobnicate"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n\n[stderr]\n"
+  },
+  "err-unknown-flag": {
+    "exit": 2,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "status",
+      "--bogus-flag"
+    ],
+    "env": null,
+    "text": "\n[stderr]\nunknown flag: --bogus-flag\n"
+  },
+  "err-xtls-removed": {
+    "exit": 1,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "install",
+      "--mode",
+      "xtls-removed"
+    ],
+    "env": {},
+    "text": "\n[stderr]\nXTLS 模式已移除，无法再安装。\n失败步骤：旧入口 -4/--install-xtls。\n原因：Xray 26.x 已不再支持 XTLS。\n影响：未做任何更改，无需回滚。\n下一步：删除旧 XTLS 配置后，使用 'idleleo xray install --mode reality' 或 '--mode tls' 重新安装。\n"
+  },
+  "help-100x30": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 30,
+    "cols": 100,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port\r\n命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray\r\nlogs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata\r\nimport|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-120x40": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 40,
+    "cols": 120,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\r\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-160x50": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 50,
+    "cols": 160,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\r\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-40x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang\r\nzh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命\r\n令说明。另可使用 help、version 和 change\r\nset-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray\r\nshare、xray relay、show\r\n用户管理：xray user\r\nlist|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray\r\nguard、xray tls、xray\r\nblock、net、tcp、fail2ban\r\n证书管理：xray cert\r\nstatus|issue|renew|clear（HTTP-01/DNS-01\r\n、EAB）、schedule\r\n运行与诊断：status、ops\r\nsummary、doctor、service、container、sta\r\nts [--reset --yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray\r\ninstall|uninstall|recover、bridge、metad\r\nata import|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|rou\r\nte-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI\r\n的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-60x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 60,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko]\r\n<命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用\r\nhelp、version 和 change set-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray\r\nblock、net、tcp、fail2ban\r\n证书管理：xray cert\r\nstatus|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops\r\nsummary、doctor、service、container、stats [--reset\r\n--yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray\r\ninstall|uninstall|recover、bridge、metadata\r\nimport|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-a\r\nck|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-80x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change\r\nset-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset\r\n--yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata\r\nimport|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-ascii": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {
+      "IDLELEO_ASCII": "1"
+    },
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang\r\nzh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命\r\n令说明。另可使用 help、version 和 change\r\nset-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray\r\nshare、xray relay、show\r\n用户管理：xray user\r\nlist|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray\r\nguard、xray tls、xray\r\nblock、net、tcp、fail2ban\r\n证书管理：xray cert\r\nstatus|issue|renew|clear（HTTP-01/DNS-01\r\n、EAB）、schedule\r\n运行与诊断：status、ops\r\nsummary、doctor、service、container、sta\r\nts [--reset --yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray\r\ninstall|uninstall|recover、bridge、metad\r\nata import|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|rou\r\nte-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI\r\n的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-backup": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "backup",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo backup <subcommand> [options]\r\n可用参数：create recover restore verify\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-bridge": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "bridge",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo bridge <subcommand> [options]\r\n可用参数：activate audit deactivate prepare recover status validate\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-change-set-inbound-port": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "change",
+      "set-inbound-port",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo change set-inbound-port [options]\r\n可用参数：--container --fault VALUE --help --inbound VALUE --json --path VALUE\r\n--port VALUE --sandbox VALUE --service VALUE --validator VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-config-inspect": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "config",
+      "inspect",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo config inspect [options]\r\n可用参数：--help --json --path VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-container": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "container",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo container <subcommand> [options]\r\n可用参数：down status up\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-doctor": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "doctor",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo doctor [options]\r\n可用参数：--client-probe --deep --help --json --probe-expect VALUE --probe-url\r\nVALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-dumb": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {
+      "TERM": "dumb"
+    },
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change\r\nset-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset\r\n--yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata\r\nimport|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-en": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray Manager 0.2.0-phase04\r\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\r\n\r\nCommands are grouped by task. See each command for its full flags and safety\r\nconditions. The help, version, and change set-inbound-port commands are also\r\navailable.\r\n\r\nNodes and sharing: xray generate, xray share, xray relay, show\r\nUsers: xray user list|add|remove|uuid, xray config edit\r\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp,\r\nfail2ban\r\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\r\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats\r\n[--reset --yes], xray logs, speedtest\r\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge,\r\nmetadata import|export, repair, recover\r\nSettings: language show|set, rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\nRisky actions keep the CLI permission, preflight, confirmation, and transaction\r\nguards.\r\n"
+  },
+  "help-fa": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fa",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · مدیر Xray 0.2.0-phase04\r\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\r\n\r\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان\r\nببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\r\n\r\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\r\nکاربران: xray user list|add|remove|uuid، xray config edit\r\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\r\nگواهی‌ها: xray cert status|issue|renew|clear (HTTP-01/DNS-01، EAB)، schedule\r\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats [--reset\r\n--yes]، xray logs، speedtest\r\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge،\r\nmetadata import|export، repair، recover\r\nتنظیمات: language show|set، rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده\r\nمی‌کنند.\r\n"
+  },
+  "help-fail2ban": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "fail2ban",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo fail2ban <subcommand> [options]\r\n可用参数：banned install jail status trust unban uninstall\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-fr": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Gestionnaire Xray 0.2.0-phase04\r\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\r\n\r\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses\r\noptions et conditions de sécurité. Les commandes help, version et change\r\nset-inbound-port sont également disponibles.\r\n\r\nNœuds et partage : xray generate, xray share, xray relay, show\r\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\r\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp,\r\nfail2ban\r\nCertificats : xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\r\nExécution et diagnostic : status, ops summary, doctor, service, container, stats\r\n[--reset --yes], xray logs, speedtest\r\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover,\r\nbridge, metadata import|export, repair, recover\r\nParamètres : language show|set, rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification,\r\nde confirmation et de transaction du CLI.\r\n"
+  },
+  "help-ko": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ko",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 관리자 0.2.0-phase04\r\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\r\n\r\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요.\r\nhelp, version, change set-inbound-port 명령도 사용할 수 있습니다.\r\n\r\n노드 및 공유: xray generate, xray share, xray relay, show\r\n사용자: xray user list|add|remove|uuid, xray config edit\r\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp,\r\nfail2ban\r\n인증서: xray cert status|issue|renew|clear(HTTP-01/DNS-01, EAB), schedule\r\n실행 및 진단: status, ops summary, doctor, service, container, stats [--reset\r\n--yes], xray logs, speedtest\r\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge,\r\nmetadata import|export, repair, recover\r\n설정: language show|set, rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\r\n"
+  },
+  "help-language-en": {
+    "exit": 0,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en",
+      "language",
+      "--help"
+    ],
+    "env": null,
+    "text": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n\n[stderr]\n"
+  },
+  "help-language": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "language",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change\r\nset-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset\r\n--yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata\r\nimport|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-metadata": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "metadata",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo metadata <subcommand> [options]\r\n可用参数：export import\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-net": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "net",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo net <subcommand> [options]\r\n可用参数：dns firewall\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-no-color": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {
+      "NO_COLOR": "1"
+    },
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\r\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\r\n\r\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change\r\nset-inbound-port 命令。\r\n\r\n节点与分享：xray generate、xray share、xray relay、show\r\n用户管理：xray user list|add|remove|uuid、xray config edit\r\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\r\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\r\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset\r\n--yes]、xray logs、speedtest\r\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata\r\nimport|export、repair、recover\r\n系统设置：language show|set、rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\r\n"
+  },
+  "help-ops": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "ops",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo ops <subcommand> [options]\r\n可用参数：summary\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-pipe": {
+    "exit": 0,
+    "mode": "pipe",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover\n系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n\n[stderr]\n"
+  },
+  "help-recover": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "recover",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo recover [options]\r\n可用参数：--container --help --json\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-repair": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "repair",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo repair [options]\r\n可用参数：--container --dry-run --fix-lock --help --json\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-rill-en": {
+    "exit": 0,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en",
+      "rill",
+      "--help"
+    ],
+    "env": null,
+    "text": "Usage: idleleo rill <command> [options]\n  status | verify | diagnose | timeline | auto status\n  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto\n  auto confirm|revoke | fuse-ack\n  install (--bundle FILE [--bundle-sha256 HEX] [--helper FILE --helper-sha256 HEX] [--pin FILE] | --release-version X.Y.Z [--release-base-url URL]) --yes\n  uninstall [--purge] --yes\nRead-only commands need no root. Mutations require root and --yes where shown; container roots also need --container.\nInstall verifies the bundle against a canonical pin or immutable release SHA256SUMS and runs the pinned native helper before the official installer.\n\n[stderr]\n"
+  },
+  "help-rill-fa": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fa",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "text": "روش استفاده: idleleo rill <فرمان> [گزینه‌ها]\r\nstatus | verify | diagnose | timeline | auto status\r\nmode observe-only|normal|safe-disabled | route-stage observe|assist|auto\r\nauto confirm|revoke | fuse-ack\r\ninstall (--bundle فایل [--bundle-sha256 HEX] [--helper فایل --helper-sha256 HEX]\r\n[--pin فایل] | --release-version X.Y.Z [--release-base-url URL]) --yes\r\nuninstall [--purge] --yes\r\nفرمان‌های فقط‌خواندنی به root نیاز ندارند. تغییرات به root و در موارد نشان‌داده‌شده\r\nبه --yes نیاز دارند؛ ریشهٔ کانتینر نیز --container می‌خواهد.\r\ninstall ابتدا بسته را با pin کانونیک یا SHA256SUMS تغییرناپذیر انتشار بررسی\r\nمی‌کند و پیش از نصب‌کنندهٔ رسمی، helper بومی پین‌شده را اجرا می‌کند.\r\n"
+  },
+  "help-rill-fr": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "text": "Usage : idleleo rill <commande> [options]\r\nstatus | verify | diagnose | timeline | auto status\r\nmode observe-only|normal|safe-disabled | route-stage observe|assist|auto\r\nauto confirm|revoke | fuse-ack\r\ninstall (--bundle FICHIER [--bundle-sha256 HEX] [--helper FICHIER\r\n--helper-sha256 HEX] [--pin FICHIER] | --release-version X.Y.Z\r\n[--release-base-url URL]) --yes\r\nuninstall [--purge] --yes\r\nLes commandes en lecture seule n’exigent pas root. Les mutations exigent root et\r\n--yes lorsque indiqué ; une racine de conteneur exige aussi --container.\r\ninstall vérifie l’archive avec un pin canonique ou les SHA256SUMS immuables\r\nd’une release, puis exécute le helper natif épinglé avant l’installateur\r\nofficiel.\r\n"
+  },
+  "help-rill-ko": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ko",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "text": "사용법: idleleo rill <명령> [옵션]\r\nstatus | verify | diagnose | timeline | auto status\r\nmode observe-only|normal|safe-disabled | route-stage observe|assist|auto\r\nauto confirm|revoke | fuse-ack\r\ninstall (--bundle 파일 [--bundle-sha256 HEX] [--helper 파일 --helper-sha256 HEX]\r\n[--pin 파일] | --release-version X.Y.Z [--release-base-url URL]) --yes\r\nuninstall [--purge] --yes\r\n읽기 전용 명령은 root가 필요 없습니다. 변경 작업은 root와 표시된 경우 --yes가\r\n필요하며, 컨테이너 루트는 --container도 필요합니다.\r\ninstall은 canonical pin 또는 변경 불가능한 release SHA256SUMS로 번들을 검증하고,\r\n고정된 native helper를 실행한 뒤 공식 설치기를 실행합니다.\r\n"
+  },
+  "help-rill-ru": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ru",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "text": "Использование: idleleo rill <команда> [параметры]\r\nstatus | verify | diagnose | timeline | auto status\r\nmode observe-only|normal|safe-disabled | route-stage observe|assist|auto\r\nauto confirm|revoke | fuse-ack\r\ninstall (--bundle ФАЙЛ [--bundle-sha256 HEX] [--helper ФАЙЛ --helper-sha256 HEX]\r\n[--pin ФАЙЛ] | --release-version X.Y.Z [--release-base-url URL]) --yes\r\nuninstall [--purge] --yes\r\nКомандам только чтения root не нужен. Изменения требуют root и --yes там, где\r\nуказано; для корня контейнера также нужен --container.\r\ninstall проверяет архив по каноническому pin или неизменяемым SHA256SUMS релиза\r\nи сначала запускает закреплённый нативный helper, затем официальный установщик.\r\n"
+  },
+  "help-rill": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "rill",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo rill <命令> [选项]\r\nstatus | verify | diagnose | timeline | auto status\r\nmode observe-only|normal|safe-disabled | route-stage observe|assist|auto\r\nauto confirm|revoke | fuse-ack\r\ninstall（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX]\r\n[--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes\r\nuninstall [--purge] --yes\r\n只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要\r\n--container。\r\ninstall 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS\r\n校验安装包，并通过已固定的 native helper 后才执行官方安装器。\r\n"
+  },
+  "help-ru": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ru",
+      "--help"
+    ],
+    "env": {},
+    "text": "Idleleo · Менеджер Xray 0.2.0-phase04\r\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\r\n\r\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности\r\nуказаны в описании каждой команды. Также доступны команды help, version и change\r\nset-inbound-port.\r\n\r\nУзлы и ссылки: xray generate, xray share, xray relay, show\r\nПользователи: xray user list|add|remove|uuid, xray config edit\r\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp,\r\nfail2ban\r\nСертификаты: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule\r\nРабота и диагностика: status, ops summary, doctor, service, container, stats\r\n[--reset --yes], xray logs, speedtest\r\nОбслуживание и обновления: backup, update, xray install|uninstall|recover,\r\nbridge, metadata import|export, repair, recover\r\nНастройки: language show|set, rill\r\nstatus|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall\r\n\r\nДля опасных операций сохраняются проверки доступа, предварительные проверки,\r\nподтверждение и транзакции CLI.\r\n"
+  },
+  "help-schedule": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "schedule",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo schedule <subcommand> [options]\r\n可用参数：alert install install-legacy remove run status\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-service": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "service",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo service <subcommand> [options]\r\n可用参数：logs reload restart start status stop\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-share-en": {
+    "exit": 0,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en",
+      "xray",
+      "share",
+      "--help"
+    ],
+    "env": null,
+    "text": "Usage: idleleo xray share [options]\nAvailable flags: --help --host VALUE --inbound VALUE --json --path VALUE --public-port VALUE --public-security VALUE --qr --user VALUE --write-info\nThis help makes no changes.\n\n[stderr]\n"
+  },
+  "help-show": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "show",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo show [options]\r\n可用参数：--help --json --path VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-speedtest": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "speedtest",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo speedtest [options]\r\n可用参数：--bytes VALUE --help --json --samples VALUE --server VALUE --timeout\r\nVALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-stats": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "stats",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]\r\nidleleo stats --watch [--interval 时长] [--samples 2..120] [--json]\r\nidleleo stats --reset --yes [--json] [--pattern 模式]\r\n默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes\r\n确认后清零匹配的计数。\r\n真实主机需要 root；--path 路径限定在 --root 下。\r\n示例：idleleo stats --watch --interval 5s --samples 3\r\n"
+  },
+  "help-status": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "status",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo status [options]\r\n可用参数：--help --json\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-tcp": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "tcp",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo tcp <subcommand> [options]\r\n可用参数：apply plan rollback status\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-update": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "update",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo update [子命令] [选项]\r\n只读操作：status、check、component status 和 preflight。configure/apply\r\n与组件替换会写入文件。\r\nconfigure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply\r\n使用 --manifest；preflight 使用 --component 和 --manifest。\r\n写入需要 root；通过容器根目录写入还需要\r\n--container。签名制品会先验证再激活，健康检查失败时会回滚。\r\n"
+  },
+  "help-useradd-fr": {
+    "exit": 0,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr",
+      "xray",
+      "user",
+      "add",
+      "--help"
+    ],
+    "env": null,
+    "text": "Utilisation : idleleo xray user add [options]\nOptions disponibles : --api-server VALUE --container --email VALUE --experimental-hot --fault VALUE --flow VALUE --help --inbound VALUE --json --level VALUE --managed-systemd --path VALUE --sandbox VALUE --service VALUE --short-id VALUE --uuid VALUE --validator VALUE --xray VALUE\nCette aide n’effectue aucune modification.\n\n[stderr]\n"
+  },
+  "help-xray-balance": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "balance",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray balance <subcommand> [options]\r\n可用参数：add list remove\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-block": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "block",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray block [options]\r\n可用参数：--container --dry-run --geodata-url VALUE --help --json --kind VALUE\r\n--no-probe --no-restart --path VALUE --value VALUE --yes\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-bogus": {
+    "exit": 0,
+    "mode": "pipe",
+    "rows": null,
+    "cols": null,
+    "feed": null,
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "bogus",
+      "--help"
+    ],
+    "env": null,
+    "text": "用法：idleleo xray <subcommand> [options]\n可用参数：api balance block cert config generate guard install logs nginx-files recover relay share tls traffic uninstall user\n此帮助不会做任何更改。\n\n[stderr]\n"
+  },
+  "help-xray-cert-status": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "cert",
+      "status",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）\r\nHTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件\r\nDNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136\r\nEAB： --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）\r\n--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或\r\n--no-staging-check，否则先做 staging 预检）。\r\nDNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用\r\n--dns-nameserver，可选 --dns-zone 以及\r\n--dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。\r\n敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run\r\n不会联系 CA。\r\n"
+  },
+  "help-xray-cert": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "cert",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）\r\nHTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件\r\nDNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136\r\nEAB： --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）\r\n--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或\r\n--no-staging-check，否则先做 staging 预检）。\r\nDNS-01 的 exec 会以 \"present|cleanup FQDN VALUE\" 调用 --dns-hook；rfc2136 使用\r\n--dns-nameserver，可选 --dns-zone 以及\r\n--dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。\r\n敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run\r\n不会联系 CA。\r\n"
+  },
+  "help-xray-config-edit": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "config",
+      "edit",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray config edit [options]\r\n可用参数：--add-transport VALUE --allow-non-loopback --cert VALUE --cert-key\r\nVALUE --confirm-reality-rotation VALUE --container --domain VALUE --dry-run --fp\r\nVALUE --grpc-port VALUE --grpc-service-name VALUE --help --host VALUE --json\r\n--listen VALUE --no-freedom-allow-rule --no-probe --no-restart --path VALUE\r\n--port VALUE --public-port VALUE --redirect-port VALUE --relay-listen-port VALUE\r\n--relay-target VALUE --rewrite-config --rotate-reality-private-key\r\n--server-names VALUE --short-id VALUE --short-id-auto --short-id-list\r\n--short-id-remove VALUE --spx VALUE --target VALUE --transport VALUE --uuid\r\nVALUE --uuid5 VALUE --ws-path VALUE --ws-port VALUE --xhttp-path VALUE\r\n--xhttp-port VALUE --yes\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-generate": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "generate",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray generate [options]\r\n可用参数：--allow-non-loopback --backend VALUE --cert VALUE --cert-key VALUE\r\n--domain VALUE --email VALUE --flow VALUE --force --fragments-out VALUE\r\n--from-config VALUE --grpc-port VALUE --help --json --listen VALUE --mode VALUE\r\n--nginx-out VALUE --out VALUE --path VALUE --port VALUE --private-key VALUE\r\n--private-key-file VALUE --public-port VALUE --redirect-port VALUE --role VALUE\r\n--server-names VALUE --service-name VALUE --short-id VALUE --target VALUE\r\n--transport VALUE --unknown-sni-policy VALUE --uuid VALUE --uuid5 VALUE\r\n--ws-port VALUE --xhttp-port VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-guard": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "guard",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray guard <subcommand> [options]\r\n可用参数：set show\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-install": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "install",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray install [options]\r\n可用参数：--allow-non-loopback --backend VALUE --binary VALUE --cert VALUE\r\n--cert-key VALUE --container --domain VALUE --email VALUE\r\n--external-nginx-managed --flow VALUE --grpc-port VALUE --help --json\r\n--keep-config --listen VALUE --listen-port VALUE --local-ip VALUE --mode VALUE\r\n--nginx-bin VALUE --no-freedom-allow-rule --no-service --path VALUE --port VALUE\r\n--private-key VALUE --private-key-file VALUE --public-port VALUE --redirect-port\r\nVALUE --rewrite-config --role VALUE --server-names VALUE --service-name VALUE\r\n--short-id VALUE --target VALUE --transport VALUE --unknown-sni-policy VALUE\r\n--uuid VALUE --uuid5 VALUE --ws-port VALUE --xhttp-port VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-recover": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "recover",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray recover [options]\r\n可用参数：--container --help --json\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-relay": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "relay",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray relay [options]\r\n可用参数：--force --help --json --listen-address VALUE --listen-port VALUE --out\r\nVALUE --target VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-share": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "share",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray share [options]\r\n可用参数：--help --host VALUE --inbound VALUE --json --path VALUE --public-port\r\nVALUE --public-security VALUE --qr --user VALUE --write-info\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-tls": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "tls",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray tls [options]\r\n可用参数：--container --help --json --version VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-uninstall": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "uninstall",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray uninstall [options]\r\n可用参数：--container --help --json --keep-nginx-conf --purge\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-user-add": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "add",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray user add [options]\r\n可用参数：--api-server VALUE --container --email VALUE --experimental-hot\r\n--fault VALUE --flow VALUE --help --inbound VALUE --json --level VALUE\r\n--managed-systemd --path VALUE --sandbox VALUE --service VALUE --short-id VALUE\r\n--uuid VALUE --validator VALUE --xray VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-user-list": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "list",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray user list [options]\r\n可用参数：--help --inbound VALUE --json --path VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-user-remove": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "remove",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray user remove [options]\r\n可用参数：--api-server VALUE --container --email VALUE --experimental-hot\r\n--fault VALUE --flow VALUE --help --inbound VALUE --json --level VALUE\r\n--managed-systemd --path VALUE --sandbox VALUE --service VALUE --short-id VALUE\r\n--uuid VALUE --validator VALUE --xray VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "help-xray-user-uuid": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "xray",
+      "user",
+      "uuid",
+      "--help"
+    ],
+    "env": {},
+    "text": "用法：idleleo xray user uuid [options]\r\n可用参数：--container --dry-run --email VALUE --fault VALUE --help --inbound\r\nVALUE --json --managed-systemd --new-uuid VALUE --path VALUE --sandbox VALUE\r\n--service VALUE --uuid VALUE --uuid5 VALUE --validator VALUE\r\n此帮助不会做任何更改。\r\n"
+  },
+  "menu-empty-160x50": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 50,
+    "cols": 160,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "text": "  Idleleo / 开始使用\r\n\r\n  ○ 尚未安装代理服务\r\n  当前环境尚无托管安装。可先检查环境。\r\n\r\n  I  安装代理节点\r\n  R  安装中转节点\r\n  M  检查旧版安装\r\n  D  环境检查\r\n\r\n  0  退出   ·   ?  帮助   ·   L  切换语言\r\n  选择操作 › q\r\n"
+  },
+  "menu-empty-40x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "text": "  Idleleo / 开始使用\r\n\r\n  ○ 尚未安装代理服务\r\n  当前环境尚无托管安装。可先检查环境。\r\n\r\n  I  安装代理节点\r\n  R  安装中转节点\r\n  M  检查旧版安装\r\n  D  环境检查\r\n\r\n  0  退出  ?  帮助  L  语言\r\n  选择操作 › q\r\n"
+  },
+  "menu-empty-80x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "text": "  Idleleo / 开始使用\r\n\r\n  ○ 尚未安装代理服务\r\n  当前环境尚无托管安装。可先检查环境。\r\n\r\n  I  安装代理节点\r\n  R  安装中转节点\r\n  M  检查旧版安装\r\n  D  环境检查\r\n\r\n  0  退出   ·   ?  帮助   ·   L  切换语言\r\n  选择操作 › q\r\n"
+  },
+  "menu-installed-40x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 40,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-installed"
+    ],
+    "env": {},
+    "text": "  Idleleo / Xray 0.2.0-phase04\r\n\r\n  Xray 未知 · Nginx 不适用\r\n  Reality + tcp\r\n  证书不适用\r\n  Rill：未安装\r\n  RillML：未安装\r\n  本地连通：未验证\r\n\r\n  未检测到服务状态。请重新检查状态或运\r\n  行诊断。\r\n  D  运行诊断\r\n\r\n  1  节点与分享\r\n  2  用户管理\r\n  3  网络与安全\r\n  4  证书管理\r\n  5  运行与诊断\r\n  6  维护与更新\r\n  7  系统设置\r\n\r\n  0  退出  ?  帮助  L  语言\r\n  选择操作 › q\r\n"
+  },
+  "menu-installed-80x24": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-installed"
+    ],
+    "env": {},
+    "text": "  Idleleo · Xray 管理器 0.2.0-phase04\r\n\r\n  Xray 未知                               Nginx 不适用\r\n  Reality + tcp\r\n  证书不适用\r\n  Rill：未安装\r\n  RillML：未安装\r\n  本地连通：未验证\r\n\r\n  未检测到服务状态。请重新检查状态或运行诊断。\r\n  D  运行诊断\r\n\r\n  1  节点与分享\r\n  2  用户管理\r\n  3  网络与安全\r\n  4  证书管理\r\n  5  运行与诊断\r\n  6  维护与更新\r\n  7  系统设置\r\n\r\n  0  退出   ·   ?  帮助   ·   L  切换语言\r\n  选择操作 › q\r\n"
+  },
+  "menu-invalid-input": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "zzz\nq\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty"
+    ],
+    "env": {},
+    "text": "  Idleleo / 开始使用\r\n\r\n  ○ 尚未安装代理服务\r\n  当前环境尚无托管安装。可先检查环境。\r\n\r\n  I  安装代理节点\r\n  R  安装中转节点\r\n  M  检查旧版安装\r\n  D  环境检查\r\n\r\n  0  退出   ·   ?  帮助   ·   L  切换语言\r\n  选择操作 › zzz\r\nq\r\n不适用\r\n  Idleleo / 开始使用\r\n\r\n  ○ 尚未安装代理服务\r\n  当前环境尚无托管安装。可先检查环境。\r\n\r\n  I  安装代理节点\r\n  R  安装中转节点\r\n  M  检查旧版安装\r\n  D  环境检查\r\n\r\n  0  退出   ·   ?  帮助   ·   L  切换语言\r\n  选择操作 › "
+  },
+  "menu-lang-en": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "en"
+    ],
+    "env": {},
+    "text": "  Idleleo / Get started\r\n\r\n  ○ No managed proxy service is installed\r\n  No managed installation yet. Check the environment first.\r\n\r\n  I  Install proxy node\r\n  R  Install relay node\r\n  M  Check previous install\r\n  D  Check system\r\n\r\n  0  Exit   ·   ?  Help   ·   L  Change language\r\n  Choose an action › q\r\n"
+  },
+  "menu-lang-fa": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fa"
+    ],
+    "env": {},
+    "text": "  Idleleo / شروع\r\n\r\n  ○ هیچ سرویس پروکسی مدیریت‌شده‌ای نصب نیست\r\n  هنوز نصب مدیریت‌شده‌ای وجود ندارد. ابتدا محیط را بررسی کنید.\r\n\r\n  I  نصب گره پروکسی\r\n  R  نصب گره رله\r\n  M  بررسی نصب قبلی\r\n  D  بررسی سیستم\r\n\r\n  خروج  0   ·   راهنما  ?   ·   تغییر زبان  L\r\n  یک گزینه انتخاب کنید › q\r\n"
+  },
+  "menu-lang-fr": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "fr"
+    ],
+    "env": {},
+    "text": "  Idleleo / Commencer\r\n\r\n  ○ Aucun service proxy géré n'est installé\r\n  Aucune installation gérée. Vérifiez d'abord l'environnement.\r\n\r\n  I  Installer un nœud proxy\r\n  R  Installer un nœud relais\r\n  M  Vérifier une installation précédente\r\n  D  Vérifier le système\r\n\r\n  0  Quitter   ·   ?  Aide   ·   L  Changer de langue\r\n  Choisissez une action › q\r\n"
+  },
+  "menu-lang-ko": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ko"
+    ],
+    "env": {},
+    "text": "  Idleleo / 시작하기\r\n\r\n  ○ 관리형 프록시 서비스가 설치되어 있지 않습니다\r\n  아직 관리형 설치가 없습니다. 먼저 환경을 점검하세요.\r\n\r\n  I  프록시 노드 설치\r\n  R  중계 노드 설치\r\n  M  기존 설치 확인\r\n  D  시스템 점검\r\n\r\n  0  종료   ·   ?  도움말   ·   L  언어 변경\r\n  작업을 선택하세요 › q\r\n"
+  },
+  "menu-lang-ru": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "ru"
+    ],
+    "env": {},
+    "text": "  Idleleo / Начало работы\r\n\r\n  ○ Управляемый прокси-сервис не установлен\r\n  Управляемой установки пока нет. Сначала проверьте окружение.\r\n\r\n  I  Установить прокси-узел\r\n  R  Установить ретранслятор\r\n  M  Проверить прежнюю установку\r\n  D  Проверить систему\r\n\r\n  0  Выход   ·   ?  Справка   ·   L  Сменить язык\r\n  Выберите действие › q\r\n"
+  },
+  "menu-lang-zh": {
+    "exit": 0,
+    "mode": "pty",
+    "rows": 24,
+    "cols": 80,
+    "feed": "q\n",
+    "argv": [
+      "/tmp/idleleo-audit-g/idleleo",
+      "--root",
+      "/tmp/idleleo-audit-g/root-empty",
+      "--lang",
+      "zh"
+    ],
+    "env": {},
+    "text": "  Idleleo / 开始使用\r\n\r\n  ○ 尚未安装代理服务\r\n  当前环境尚无托管安装。可先检查环境。\r\n\r\n  I  安装代理节点\r\n  R  安装中转节点\r\n  M  检查旧版安装\r\n  D  环境检查\r\n\r\n  0  退出   ·   ?  帮助   ·   L  切换语言\r\n  选择操作 › q\r\n"
+  }
+}

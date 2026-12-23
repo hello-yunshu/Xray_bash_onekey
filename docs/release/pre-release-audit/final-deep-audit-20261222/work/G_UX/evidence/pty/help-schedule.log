@@ -1,0 +1,3 @@
+用法：idleleo schedule <subcommand> [options]
+可用参数：alert install install-legacy remove run status
+此帮助不会做任何更改。

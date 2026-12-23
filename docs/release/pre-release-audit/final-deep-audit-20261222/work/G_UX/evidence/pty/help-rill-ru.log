@@ -1,0 +1,11 @@
+Использование: idleleo rill <команда> [параметры]
+status | verify | diagnose | timeline | auto status
+mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+auto confirm|revoke | fuse-ack
+install (--bundle ФАЙЛ [--bundle-sha256 HEX] [--helper ФАЙЛ --helper-sha256 HEX]
+[--pin ФАЙЛ] | --release-version X.Y.Z [--release-base-url URL]) --yes
+uninstall [--purge] --yes
+Командам только чтения root не нужен. Изменения требуют root и --yes там, где
+указано; для корня контейнера также нужен --container.
+install проверяет архив по каноническому pin или неизменяемым SHA256SUMS релиза
+и сначала запускает закреплённый нативный helper, затем официальный установщик.

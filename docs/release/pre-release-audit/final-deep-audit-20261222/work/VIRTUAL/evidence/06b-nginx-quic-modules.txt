@@ -1,0 +1,12 @@
+## stock 1.18 版本与编译参数
+nginx version: nginx/1.18.0 (Ubuntu)
+--with-http_v2_module
+
+## 1.26.1 版本与编译参数
+nginx version: nginx/1.26.1
+--with-http_v2_module
+--with-http_v3_module
+--with-stream
+--with-stream_realip_module
+--with-stream_ssl_module
+--with-stream_ssl_preread_module

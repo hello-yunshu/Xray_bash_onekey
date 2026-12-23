@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "previousState": "ACTIVATING",
+  "state": "ROLLED_BACK",
+  "actions": [
+    "restored 1 file mode(s)",
+    "restored entry",
+    "restored project cron lines"
+  ],
+  "requiresManual": false,
+  "rillUnchanged": true
+}

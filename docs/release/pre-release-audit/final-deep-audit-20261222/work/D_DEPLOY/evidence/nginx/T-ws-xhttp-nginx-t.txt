@@ -1,0 +1,6 @@
+argv: nginx -t -c /tmp/idleleo-d-nginx-czwliyip/nginx.conf -p /tmp/idleleo-d-nginx-czwliyip
+exit: 1
+nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (13: Permission denied)
+2026/12/23 01:41:41 [emerg] 30345#30345: invalid parameter "quic" in /tmp/idleleo-d-nginx-czwliyip/nginx.conf:10
+nginx: configuration file /tmp/idleleo-d-nginx-czwliyip/nginx.conf test failed
+

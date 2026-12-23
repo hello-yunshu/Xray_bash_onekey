@@ -1,0 +1,375 @@
+=== xray install --help ===
+用法：idleleo xray install [options]
+可用参数：--allow-non-loopback --backend VALUE --binary VALUE --cert VALUE --cert-key VALUE --container --domain VALUE --email VALUE --external-nginx-managed --flow VALUE --grpc-port VALUE --help --json --keep-config --listen VALUE --listen-port VALUE --local-ip VALUE --mode VALUE --nginx-bin VALUE --no-freedom-allow-rule --no-service --path VALUE --port VALUE --private-key VALUE --private-key-file VALUE --public-port VALUE --redirect-port VALUE --rewrite-config --role VALUE --server-names VALUE --service-name VALUE --short-id VALUE --target VALUE --transport VALUE --unknown-sni-policy VALUE --uuid VALUE --uuid5 VALUE --ws-port VALUE --xhttp-port VALUE
+此帮助不会做任何更改。
+
+=== xray generate --help ===
+用法：idleleo xray generate [options]
+可用参数：--allow-non-loopback --backend VALUE --cert VALUE --cert-key VALUE --domain VALUE --email VALUE --flow VALUE --force --fragments-out VALUE --from-config VALUE --grpc-port VALUE --help --json --listen VALUE --mode VALUE --nginx-out VALUE --out VALUE --path VALUE --port VALUE --private-key VALUE --private-key-file VALUE --public-port VALUE --redirect-port VALUE --role VALUE --server-names VALUE --service-name VALUE --short-id VALUE --target VALUE --transport VALUE --unknown-sni-policy VALUE --uuid VALUE --uuid5 VALUE --ws-port VALUE --xhttp-port VALUE
+此帮助不会做任何更改。
+
+=== xray share --help ===
+用法：idleleo xray share [options]
+可用参数：--help --host VALUE --inbound VALUE --json --path VALUE --public-port VALUE --public-security VALUE --qr --user VALUE --write-info
+此帮助不会做任何更改。
+
+=== xray relay --help ===
+用法：idleleo xray relay [options]
+可用参数：--force --help --json --listen-address VALUE --listen-port VALUE --out VALUE --target VALUE
+此帮助不会做任何更改。
+
+=== xray user list --help ===
+用法：idleleo xray user list [options]
+可用参数：--help --inbound VALUE --json --path VALUE
+此帮助不会做任何更改。
+
+=== xray user add --help ===
+用法：idleleo xray user add [options]
+可用参数：--api-server VALUE --container --email VALUE --experimental-hot --fault VALUE --flow VALUE --help --inbound VALUE --json --level VALUE --managed-systemd --path VALUE --sandbox VALUE --service VALUE --short-id VALUE --uuid VALUE --validator VALUE --xray VALUE
+此帮助不会做任何更改。
+
+=== xray user uuid --help ===
+用法：idleleo xray user uuid [options]
+可用参数：--container --dry-run --email VALUE --fault VALUE --help --inbound VALUE --json --managed-systemd --new-uuid VALUE --path VALUE --sandbox VALUE --service VALUE --uuid VALUE --uuid5 VALUE --validator VALUE
+此帮助不会做任何更改。
+
+=== xray api status --help ===
+用法：idleleo xray api status [options]
+可用参数：--api-server VALUE --help --json --path VALUE --sandbox VALUE --xray VALUE
+此帮助不会做任何更改。
+
+=== xray cert issue --help ===
+用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）
+  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件
+  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136
+  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）
+--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。
+DNS-01 的 exec 会以 "present|cleanup FQDN VALUE" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。
+敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。
+
+=== xray cert renew --help ===
+用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）
+  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件
+  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136
+  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）
+--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。
+DNS-01 的 exec 会以 "present|cleanup FQDN VALUE" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。
+敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。
+
+=== xray cert clear --help ===
+用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）
+  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件
+  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136
+  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）
+--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。
+DNS-01 的 exec 会以 "present|cleanup FQDN VALUE" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。
+敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。
+
+=== xray cert status --help ===
+用法：idleleo xray cert issue|renew [选项]（renew 可加 --dry-run）
+  HTTP-01：--domain 域名 --webroot 目录 --cert-out 文件 --key-out 文件
+  DNS-01： --domain 域名|*.域名 --challenge dns-01 --dns-provider exec|rfc2136
+  EAB：    --eab-kid KID --eab-hmac BASE64URL（或 IDLELEO_ACME_EAB_KID/HMAC）
+--production 选择 Let's Encrypt 生产目录（除非指定 --directory 或 --no-staging-check，否则先做 staging 预检）。
+DNS-01 的 exec 会以 "present|cleanup FQDN VALUE" 调用 --dns-hook；rfc2136 使用 --dns-nameserver，可选 --dns-zone 以及 --dns-tsig-key/--dns-tsig-secret/--dns-tsig-algorithm。
+敏感信息会从日志中脱敏，建议优先使用 IDLELEO_ACME_* 环境变量。renew --dry-run 不会联系 CA。
+
+=== xray config edit --help ===
+用法：idleleo xray config edit [options]
+可用参数：--add-transport VALUE --allow-non-loopback --cert VALUE --cert-key VALUE --confirm-reality-rotation VALUE --container --domain VALUE --dry-run --fp VALUE --grpc-port VALUE --grpc-service-name VALUE --help --host VALUE --json --listen VALUE --no-freedom-allow-rule --no-probe --no-restart --path VALUE --port VALUE --public-port VALUE --redirect-port VALUE --relay-listen-port VALUE --relay-target VALUE --rewrite-config --rotate-reality-private-key --server-names VALUE --short-id VALUE --short-id-auto --short-id-list --short-id-remove VALUE --spx VALUE --target VALUE --transport VALUE --uuid VALUE --uuid5 VALUE --ws-path VALUE --ws-port VALUE --xhttp-path VALUE --xhttp-port VALUE --yes
+此帮助不会做任何更改。
+
+=== xray logs show --help ===
+用法：idleleo xray logs show [options]
+可用参数：--follow --help --json --kind VALUE --lines VALUE
+此帮助不会做任何更改。
+
+=== xray balance list --help ===
+用法：idleleo xray balance list [options]
+可用参数：--help --json --upstream VALUE
+此帮助不会做任何更改。
+
+=== xray guard show --help ===
+用法：idleleo xray guard show [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== xray guard set --help ===
+用法：idleleo xray guard set [options]
+可用参数：--container --decoy-cert VALUE --decoy-domain VALUE --decoy-ip VALUE --decoy-key VALUE --dry-run --help --json --policy VALUE
+此帮助不会做任何更改。
+
+=== xray tls --help ===
+用法：idleleo xray tls [options]
+可用参数：--container --help --json --version VALUE
+此帮助不会做任何更改。
+
+=== xray block --help ===
+用法：idleleo xray block [options]
+可用参数：--container --dry-run --geodata-url VALUE --help --json --kind VALUE --no-probe --no-restart --path VALUE --value VALUE --yes
+此帮助不会做任何更改。
+
+=== xray traffic --help ===
+用法：idleleo xray traffic [options]
+可用参数：--duration VALUE --help --interface VALUE --json --port VALUE
+此帮助不会做任何更改。
+
+=== xray nginx-files --help ===
+用法：idleleo xray nginx-files [options]
+可用参数：--container --content VALUE --help --json --name VALUE --upstream VALUE
+此帮助不会做任何更改。
+
+=== fail2ban status --help ===
+用法：idleleo fail2ban status [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== fail2ban install --help ===
+用法：idleleo fail2ban install [options]
+可用参数：--container --help --json --no-nginx-no-host --no-nginx-tls-error
+此帮助不会做任何更改。
+
+=== bridge audit --help ===
+用法：idleleo bridge audit [options]
+可用参数：--help --json --summary
+此帮助不会做任何更改。
+
+=== bridge prepare --help ===
+用法：idleleo bridge prepare [options]
+可用参数：--acknowledge-custom --candidate VALUE --candidate-manifest VALUE --container --fault VALUE --help --json --recovery VALUE
+此帮助不会做任何更改。
+
+=== bridge validate --help ===
+用法：idleleo bridge validate [options]
+可用参数：--container --help --json --nginx VALUE --xray VALUE
+此帮助不会做任何更改。
+
+=== bridge activate --help ===
+用法：idleleo bridge activate [options]
+可用参数：--container --crontab VALUE --fault VALUE --help --json
+此帮助不会做任何更改。
+
+=== bridge recover --help ===
+用法：idleleo bridge recover [options]
+可用参数：--container --help --json
+此帮助不会做任何更改。
+
+=== bridge deactivate --help ===
+用法：idleleo bridge deactivate [options]
+可用参数：--container --export VALUE --help --json
+此帮助不会做任何更改。
+
+=== bridge status --help ===
+用法：idleleo bridge status [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== metadata import --help ===
+用法：idleleo metadata import [options]
+可用参数：--container --from VALUE --help --json
+此帮助不会做任何更改。
+
+=== metadata export --help ===
+用法：idleleo metadata export [options]
+可用参数：--help --json --out VALUE
+此帮助不会做任何更改。
+
+=== schedule install --help ===
+用法：idleleo schedule install [options]
+可用参数：--acme-directory VALUE --acme-email VALUE --acme-production --alert-webhook VALUE --auto-update --cert-domain VALUE --cert-key-out VALUE --cert-out VALUE --cert-webroot VALUE --container --geodata-url VALUE --help --interval VALUE --json
+此帮助不会做任何更改。
+
+=== schedule remove --help ===
+用法：idleleo schedule remove [options]
+可用参数：--container --help --json
+此帮助不会做任何更改。
+
+=== schedule run --help ===
+用法：idleleo schedule run [options]
+可用参数：--help --job VALUE --jobs VALUE --json
+此帮助不会做任何更改。
+
+=== schedule alert --help ===
+用法：idleleo schedule alert [options]
+可用参数：--detail VALUE --help --job VALUE --json
+此帮助不会做任何更改。
+
+=== schedule status --help ===
+用法：idleleo schedule status [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== update status --help ===
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+=== update component --help ===
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+=== update check --help ===
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+=== update preflight --help ===
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+=== update configure --help ===
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+=== update apply --help ===
+用法：idleleo update [子命令] [选项]
+只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
+configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
+写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。
+
+=== stats --help ===
+用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]
+       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]
+       idleleo stats --reset --yes [--json] [--pattern 模式]
+默认只读：以 reset=false 查询 Xray 统计 API。--reset 在 --yes 确认后清零匹配的计数。
+真实主机需要 root；--path 路径限定在 --root 下。
+示例：idleleo stats --watch --interval 5s --samples 3
+
+=== service status --help ===
+用法：idleleo service status [options]
+可用参数：--help --json --unit VALUE
+此帮助不会做任何更改。
+
+=== service logs --help ===
+用法：idleleo service logs [options]
+可用参数：--help --json --lines VALUE --unit VALUE
+此帮助不会做任何更改。
+
+=== container status --help ===
+用法：idleleo container status [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== net dns --help ===
+用法：idleleo net dns [options]
+可用参数：--domain VALUE --help --json --policy VALUE --resolver VALUE --server-ipv4 VALUE --server-ipv6 VALUE
+此帮助不会做任何更改。
+
+=== net firewall status --help ===
+用法：idleleo net firewall status [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== net firewall apply --help ===
+用法：idleleo net firewall apply [options]
+可用参数：--container --dry-run --family VALUE --help --json --tcp VALUE --udp VALUE
+此帮助不会做任何更改。
+
+=== tcp status --help ===
+用法：idleleo tcp status [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== tcp plan --help ===
+用法：idleleo tcp plan [options]
+可用参数：--help --json --profile VALUE
+此帮助不会做任何更改。
+
+=== tcp apply --help ===
+用法：idleleo tcp apply [options]
+可用参数：--confirm --help --json --profile VALUE
+此帮助不会做任何更改。
+
+=== tcp rollback --help ===
+用法：idleleo tcp rollback [options]
+可用参数：--help --json
+此帮助不会做任何更改。
+
+=== speedtest --help ===
+用法：idleleo speedtest [options]
+可用参数：--bytes VALUE --help --json --samples VALUE --server VALUE --timeout VALUE
+此帮助不会做任何更改。
+
+=== rill status --help ===
+用法：idleleo rill <命令> [选项]
+  status | verify | diagnose | timeline | auto status
+  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+  auto confirm|revoke | fuse-ack
+  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes
+  uninstall [--purge] --yes
+只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。
+install 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。
+
+=== rill install --help ===
+用法：idleleo rill <命令> [选项]
+  status | verify | diagnose | timeline | auto status
+  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+  auto confirm|revoke | fuse-ack
+  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes
+  uninstall [--purge] --yes
+只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。
+install 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。
+
+=== rill uninstall --help ===
+用法：idleleo rill <命令> [选项]
+  status | verify | diagnose | timeline | auto status
+  mode observe-only|normal|safe-disabled | route-stage observe|assist|auto
+  auto confirm|revoke | fuse-ack
+  install（--bundle 文件 [--bundle-sha256 HEX] [--helper 文件 --helper-sha256 HEX] [--pin 文件] | --release-version X.Y.Z [--release-base-url URL]）--yes
+  uninstall [--purge] --yes
+只读命令无需 root。写入操作需要 root，标注处需 --yes；容器根目录还需要 --container。
+install 会先用 Canonical Pin 或不可变 Release 的 SHA256SUMS 校验安装包，并通过已固定的 native helper 后才执行官方安装器。
+
+=== doctor --help ===
+用法：idleleo doctor [options]
+可用参数：--client-probe --deep --help --json --probe-expect VALUE --probe-url VALUE
+此帮助不会做任何更改。
+
+=== repair --help ===
+用法：idleleo repair [options]
+可用参数：--container --dry-run --fix-lock --help --json
+此帮助不会做任何更改。
+
+=== backup create --help ===
+用法：idleleo backup create [options]
+可用参数：--container --help --include-geodata --json --out VALUE
+此帮助不会做任何更改。
+
+=== backup verify --help ===
+用法：idleleo backup verify [options]
+可用参数：--archive VALUE --help --json
+此帮助不会做任何更改。
+
+=== backup restore --help ===
+用法：idleleo backup restore [options]
+可用参数：--archive VALUE --container --dry-run --help --json --no-pre-backup --yes
+此帮助不会做任何更改。
+
+=== backup recover --help ===
+用法：idleleo backup recover [options]
+可用参数：--container --dry-run --help --json --json
+此帮助不会做任何更改。
+
+=== config inspect --help ===
+用法：idleleo config inspect [options]
+可用参数：--help --json --path VALUE
+此帮助不会做任何更改。
+
+=== change recover --help ===
+用法：idleleo change recover [options]
+可用参数：--container --help --json
+此帮助不会做任何更改。
+
+=== change set-inbound-port --help ===
+用法：idleleo change set-inbound-port [options]
+可用参数：--container --fault VALUE --help --inbound VALUE --json --path VALUE --port VALUE --sandbox VALUE --service VALUE --validator VALUE
+此帮助不会做任何更改。
+

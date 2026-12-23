@@ -1,0 +1,23 @@
+{
+  "mode": "none",
+  "transport": "ws",
+  "port": 10086,
+  "publicPort": 10086,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "4ae98e8e-286e-5d31-a756-191c289af75e",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "4ae98e8e-286e-5d31-a756-191c289af75e",
+  "idc": "ba579a34b7513976",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://4ae98e8e-286e-5d31-a756-191c289af75e@127.0.0.1:10086?encryption=none&security=none&type=ws&path=/e241e8a1534/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 10086\n    uuid: 4ae98e8e-286e-5d31-a756-191c289af75e\n    network: ws\n    udp: true\n    ws-opts:\n      path: /e241e8a1534/\n",
+  "warnings": []
+}

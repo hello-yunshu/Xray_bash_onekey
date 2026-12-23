@@ -1,0 +1,19 @@
+{
+  "name": "help-xray-uninstall",
+  "argv": [
+    "/tmp/idleleo-audit-g/idleleo",
+    "--root",
+    "/tmp/idleleo-audit-g/root-empty",
+    "xray",
+    "uninstall",
+    "--help"
+  ],
+  "env": {},
+  "mode": "pty",
+  "rows": 24,
+  "cols": 80,
+  "feed": "",
+  "exit_code": 0,
+  "bytes": 146,
+  "log": "pty/help-xray-uninstall.log"
+}

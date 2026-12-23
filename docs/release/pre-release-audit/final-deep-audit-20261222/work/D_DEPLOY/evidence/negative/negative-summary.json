@@ -1,0 +1,121 @@
+[
+  {
+    "id": "N01_bad_mode",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N01_bad_mode xray generate --mode bogus --transport raw --out /tmp/idleleo-d-neg/N01_bad_mode/config.json --nginx-out /tmp/idleleo-d-neg/N01_bad_mode/nginx.conf --fragments-out /tmp/idleleo-d-neg/N01_bad_mode/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nunsupported mode \"bogus\""
+  },
+  {
+    "id": "N02_bad_transport",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N02_bad_transport xray generate --mode reality --transport zzz --out /tmp/idleleo-d-neg/N02_bad_transport/config.json --nginx-out /tmp/idleleo-d-neg/N02_bad_transport/nginx.conf --fragments-out /tmp/idleleo-d-neg/N02_bad_transport/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nunsupported transport \"zzz\" for mode reality"
+  },
+  {
+    "id": "N03_tls_raw",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N03_tls_raw xray generate --mode tls --transport raw --domain www.example.com --out /tmp/idleleo-d-neg/N03_tls_raw/config.json --nginx-out /tmp/idleleo-d-neg/N03_tls_raw/nginx.conf --fragments-out /tmp/idleleo-d-neg/N03_tls_raw/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nunsupported transport \"raw\" for mode tls"
+  },
+  {
+    "id": "N04_port_high",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N04_port_high xray generate --mode none --transport ws --port 70000 --out /tmp/idleleo-d-neg/N04_port_high/config.json --nginx-out /tmp/idleleo-d-neg/N04_port_high/nginx.conf --fragments-out /tmp/idleleo-d-neg/N04_port_high/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "端口必须在 1 到 65535 之间"
+  },
+  {
+    "id": "N05_port_nonnum",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N05_port_nonnum xray generate --mode none --transport ws --port abc --out /tmp/idleleo-d-neg/N05_port_nonnum/config.json --nginx-out /tmp/idleleo-d-neg/N05_port_nonnum/nginx.conf --fragments-out /tmp/idleleo-d-neg/N05_port_nonnum/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "--port 必须是整数"
+  },
+  {
+    "id": "N06_tls_no_domain",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N06_tls_no_domain xray generate --mode tls --transport ws --out /tmp/idleleo-d-neg/N06_tls_no_domain/config.json --nginx-out /tmp/idleleo-d-neg/N06_tls_no_domain/nginx.conf --fragments-out /tmp/idleleo-d-neg/N06_tls_no_domain/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\ntls mode requires --domain"
+  },
+  {
+    "id": "N07_reality_no_sni",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N07_reality_no_sni xray generate --mode reality --transport raw --target www.example.com:443 --out /tmp/idleleo-d-neg/N07_reality_no_sni/config.json --nginx-out /tmp/idleleo-d-neg/N07_reality_no_sni/nginx.conf --fragments-out /tmp/idleleo-d-neg/N07_reality_no_sni/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nreality mode requires --server-name or --domain"
+  },
+  {
+    "id": "N08_none_public_no_ack",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N08_none_public_no_ack xray generate --mode none --transport ws --listen 0.0.0.0 --out /tmp/idleleo-d-neg/N08_none_public_no_ack/config.json --nginx-out /tmp/idleleo-d-neg/N08_none_public_no_ack/nginx.conf --fragments-out /tmp/idleleo-d-neg/N08_none_public_no_ack/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nnon-loopback listen \"0.0.0.0\" requires explicit confirmation"
+  },
+  {
+    "id": "N09_reality_reserved_port",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N09_reality_reserved_port xray generate --mode reality --transport raw --server-names www.example.com --target www.example.com:443 --port 9443 --out /tmp/idleleo-d-neg/N09_reality_reserved_port/config.json --nginx-out /tmp/idleleo-d-neg/N09_reality_reserved_port/nginx.conf --fragments-out /tmp/idleleo-d-neg/N09_reality_reserved_port/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nport 9443 is reserved for Reality internals (9403, 9404, 9443, 9444)"
+  },
+  {
+    "id": "N10_bad_uuid",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N10_bad_uuid xray generate --mode none --transport ws --uuid not-a-uuid --out /tmp/idleleo-d-neg/N10_bad_uuid/config.json --nginx-out /tmp/idleleo-d-neg/N10_bad_uuid/nginx.conf --fragments-out /tmp/idleleo-d-neg/N10_bad_uuid/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nuuid is not a valid RFC4122 value"
+  },
+  {
+    "id": "N11_balance_secondary_grpc",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N11_balance_secondary_grpc xray generate --mode reality-balance --transport grpc --role secondary --server-names www.example.com --out /tmp/idleleo-d-neg/N11_balance_secondary_grpc/config.json --nginx-out /tmp/idleleo-d-neg/N11_balance_secondary_grpc/nginx.conf --fragments-out /tmp/idleleo-d-neg/N11_balance_secondary_grpc/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nreality-balance does not support transport \"grpc\""
+  },
+  {
+    "id": "N12_dup_extra",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N12_dup_extra xray generate --mode reality --transport ws+ws --server-names www.example.com --target www.example.com:443 --out /tmp/idleleo-d-neg/N12_dup_extra/config.json --nginx-out /tmp/idleleo-d-neg/N12_dup_extra/nginx.conf --fragments-out /tmp/idleleo-d-neg/N12_dup_extra/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nunsupported transport \"ws+ws\" for mode reality"
+  },
+  {
+    "id": "N13_redirect_eq_port",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N13_redirect_eq_port xray generate --mode none --transport ws --port 10001 --redirect-port 10001 --out /tmp/idleleo-d-neg/N13_redirect_eq_port/config.json --nginx-out /tmp/idleleo-d-neg/N13_redirect_eq_port/nginx.conf --fragments-out /tmp/idleleo-d-neg/N13_redirect_eq_port/frags --json",
+    "exit": 0,
+    "stdout": "\n  \"transport\": \"ws\",\n  \"port\": 10001,\n  \"publicPort\": 10001,\n  \"listen\": \"127.0.0.1\",\n  \"users\": [\n    {\n      \"index\": 0,\n      \"uuid\": \"5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e\",\n      \"email\": \"me@hey.run\",\n      \"level\": 0,\n      \"primary\": true\n    }\n  ],\n  \"uuid\": \"5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e\",\n  \"idc\": \"12ae6c2db2f849f5\",\n  \"privateKey\": \"\",\n  \"publicKey\": \"\",\n  \"shareUri\": \"vless://5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e@127.0.0.1:10001?encryption=none&security=none&type=ws&path=/c82ca2d5d1e66d4/&host=127.0.0.1#idleleo-none\",\n  \"clashYaml\": \"proxies:\\n  - name: \\\"idleleo-none\\\"\\n    type: vless\\n    server: 127.0.0.1\\n    port: 10001\\n    uuid: 5b7f96b4-e9ec-5fd8-a48b-94cc457bc16e\\n    network: ws\\n    udp: true\\n    ws-opts:\\n      path: /c82ca2d5d1e66d4/\\n\",\n  \"warnings\": []\n}",
+    "stderr": ""
+  },
+  {
+    "id": "N14_reality_bad_target_port",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N14_reality_bad_target_port xray generate --mode reality --transport raw --server-names www.example.com --target example.com:abc --out /tmp/idleleo-d-neg/N14_reality_bad_target_port/config.json --nginx-out /tmp/idleleo-d-neg/N14_reality_bad_target_port/nginx.conf --fragments-out /tmp/idleleo-d-neg/N14_reality_bad_target_port/frags --json",
+    "exit": 0,
+    "stdout": "pkHnjdTMDdcZQ4X3lkfIkFlQhg\",\n  \"serverName\": \"www.example.com\",\n  \"target\": \"example.com:abc\",\n  \"shareUri\": \"vless://cec32b27-8543-5002-920f-2583af662b48@www.example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.com&fp=chrome&pbk=4vIM1RL0Du6nvk0wtpkHnjdTMDdcZQ4X3lkfIkFlQhg&sid=129254894c4e2ee5&type=raw#idleleo-reality\",\n  \"clashYaml\": \"proxies:\\n  - name: \\\"idleleo-reality\\\"\\n    type: vless\\n    server: www.example.com\\n    port: 443\\n    uuid: cec32b27-8543-5002-920f-2583af662b48\\n    network: tcp\\n    udp: true\\n    tls: true\\n    servername: www.example.com\\n    flow: xtls-rprx-vision\\n    client-fingerprint: chrome\\n    reality-opts:\\n      public-key: 4vIM1RL0Du6nvk0wtpkHnjdTMDdcZQ4X3lkfIkFlQhg\\n      short-id: 129254894c4e2ee5\\n\",\n  \"warnings\": []\n}",
+    "stderr": ""
+  },
+  {
+    "id": "N15_xhttp_no_host",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N15_xhttp_no_host xray generate --mode none --transport xhttp --out /tmp/idleleo-d-neg/N15_xhttp_no_host/config.json --nginx-out /tmp/idleleo-d-neg/N15_xhttp_no_host/nginx.conf --fragments-out /tmp/idleleo-d-neg/N15_xhttp_no_host/frags --json",
+    "exit": 0,
+    "stdout": "{\n  \"mode\": \"none\",\n  \"transport\": \"xhttp\",\n  \"port\": 10086,\n  \"publicPort\": 10086,\n  \"listen\": \"127.0.0.1\",\n  \"users\": [\n    {\n      \"index\": 0,\n      \"uuid\": \"d2cd06de-3863-5985-b64a-8f945765b3d0\",\n      \"email\": \"me@hey.run\",\n      \"level\": 0,\n      \"primary\": true\n    }\n  ],\n  \"uuid\": \"d2cd06de-3863-5985-b64a-8f945765b3d0\",\n  \"idc\": \"e895694e2526d01a\",\n  \"privateKey\": \"\",\n  \"publicKey\": \"\",\n  \"shareUri\": \"vless://d2cd06de-3863-5985-b64a-8f945765b3d0@127.0.0.1:10086?encryption=none&security=none&type=xhttp&path=/eaf0&host=127.0.0.1#idleleo-none\",\n  \"warnings\": [\n    \"clash-xhttp-unsupported\"\n  ]\n}",
+    "stderr": ""
+  },
+  {
+    "id": "N16_port_zero",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N16_port_zero xray generate --mode none --transport ws --port 0 --out /tmp/idleleo-d-neg/N16_port_zero/config.json --nginx-out /tmp/idleleo-d-neg/N16_port_zero/nginx.conf --fragments-out /tmp/idleleo-d-neg/N16_port_zero/frags --json",
+    "exit": 0,
+    "stdout": "none\",\n  \"transport\": \"ws\",\n  \"port\": 10086,\n  \"publicPort\": 10086,\n  \"listen\": \"127.0.0.1\",\n  \"users\": [\n    {\n      \"index\": 0,\n      \"uuid\": \"1c7c970a-0d71-5288-b2f2-567f9a8bd74a\",\n      \"email\": \"me@hey.run\",\n      \"level\": 0,\n      \"primary\": true\n    }\n  ],\n  \"uuid\": \"1c7c970a-0d71-5288-b2f2-567f9a8bd74a\",\n  \"idc\": \"26c5a5ada57618dd\",\n  \"privateKey\": \"\",\n  \"publicKey\": \"\",\n  \"shareUri\": \"vless://1c7c970a-0d71-5288-b2f2-567f9a8bd74a@127.0.0.1:10086?encryption=none&security=none&type=ws&path=/323f1522fd70/&host=127.0.0.1#idleleo-none\",\n  \"clashYaml\": \"proxies:\\n  - name: \\\"idleleo-none\\\"\\n    type: vless\\n    server: 127.0.0.1\\n    port: 10086\\n    uuid: 1c7c970a-0d71-5288-b2f2-567f9a8bd74a\\n    network: ws\\n    udp: true\\n    ws-opts:\\n      path: /323f1522fd70/\\n\",\n  \"warnings\": []\n}",
+    "stderr": ""
+  },
+  {
+    "id": "N17_bad_short_id",
+    "argv": "/tmp/idleleo-audit-d --root /tmp/idleleo-d-neg/N17_bad_short_id xray generate --mode reality --transport raw --server-names www.example.com --target www.example.com:443 --short-id zz --out /tmp/idleleo-d-neg/N17_bad_short_id/config.json --nginx-out /tmp/idleleo-d-neg/N17_bad_short_id/nginx.conf --fragments-out /tmp/idleleo-d-neg/N17_bad_short_id/frags --json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nshortId must be 1-16 hex characters with even length (or empty)"
+  }
+]

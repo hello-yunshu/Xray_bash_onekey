@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "/tmp/idleleo-audit-e/work/rootH/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "c008c82f290d4f829732f1bb0c278a2c2c070de7c4ae71c313ac214c2fc3f8e1",
+  "metadataRuntimeSha256": "a1e4dfb79775294001cfb1720511ce222bd8e39e19d36e96d5881fe34473c2a6",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "a1e4dfb79775294001cfb1720511ce222bd8e39e19d36e96d5881fe34473c2a6",
+  "matchesMetadata": true,
+  "exportedAt": "2026-12-22T17:40:03Z",
+  "out": "/tmp/idleleo-audit-e/work/rootH-export.json"
+}

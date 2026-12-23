@@ -1,0 +1,44 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	1.829s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.017s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	1.091s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.192s
+--- FAIL: TestInstallRiskWarningsCleanSpecStaysEmpty (0.07s)
+    --- FAIL: TestInstallRiskWarningsCleanSpecStaysEmpty/json (0.03s)
+        p1_install_warnings_test.go:105: clean install emitted warnings: [share host: local IP detection failed; pass --local-ip or --domain to render public links: no non-loopback IPv4 address found]
+    --- FAIL: TestInstallRiskWarningsCleanSpecStaysEmpty/text (0.04s)
+        p1_install_warnings_test.go:120: clean install printed warnings: "installed: mode=none transport=ws tls=None\nconfig=/tmp/TestInstallRiskWarningsCleanSpecStaysEmptytext457656250/001/etc/idleleo/conf/xray/config.json sha256=cb586e1492efedf9b5be51f44d2e4cdd32798b7e7e31f7f2fac92d908d8c0cc1\nservice active= enabled=\nfreedom-allow-rule=added\nwarning=share host: local IP detection failed; pass --local-ip or --domain to render public links: no non-loopback IPv4 address found\n"
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	25.088s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.105s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.024s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.610s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.261s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	18.170s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.088s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.059s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.227s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.017s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.064s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	5.020s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.061s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.235s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.026s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.199s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.023s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/rill	0.047s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.519s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.373s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/service	0.027s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.256s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.059s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.033s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.033s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.108s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.019s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+FAIL
+rc=1
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.116s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.054s
+fc24d79e1b86aa47a3fa00fd44f79fbbe1f72f3cc894dd83de3924b23d5a6f36  /tmp/idleleo-final

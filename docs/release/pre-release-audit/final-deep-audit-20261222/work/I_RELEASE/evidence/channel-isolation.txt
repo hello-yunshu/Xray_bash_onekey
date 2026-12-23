@@ -1,0 +1,83 @@
+## bridge offer entry guards (install.sh)
+bridge_migration_offer() {
+    local bridge_manifest="${IDLELEO_BRIDGE_MANIFEST:-/etc/idleleo/bridge/asset.json}"
+    local go_entry="/opt/idleleo/bin/idleleo"
+    local entry_file="${idleleo_commend_file:-/usr/bin/idleleo}"
+    [[ "${bridge_manual_invocation:-off}" == "on" ]] || return 0
+    [[ "${auto_update:-}" != "YES" ]] || return 0
+    [[ "${update_assume_yes:-off}" != "YES" ]] || return 0
+    [[ -t 0 ]] || return 0
+    if [[ -x "${go_entry}" ]] && [[ "$(readlink -f "${entry_file}" 2>/dev/null)" == "${go_entry}" ]]; then
+        return 0
+    fi
+--- confirmations ---
+    echo "$(gettext "检测到可迁移的 Bash 安装。迁移只切换入口并保留原配置/证书/用户；是否继续") [y/${Red}N${Font}]? "
+    local answer=""
+    if ! read -r answer; then
+        return 0
+    fi
+    case "${answer}" in
+    [yY][eE][sS] | [yY]) ;;
+    *)
+        echo "$(gettext "已取消 Go 迁移，未下载、未改动")"
+        return 0
+        ;;
+    esac
+    echo "$(gettext "预检通过。切换后入口为 Go 管理器，旧 Bash 仅保留为恢复备份；是否切换") [y/${Red}N${Font}]? "
+    answer=""
+    if ! read -r answer; then
+        "${tmpdir}/idleleo" bridge recover --container >/dev/null 2>&1 || true
+        rm -rf "${tmpdir}"
+        return 0
+    fi
+    case "${answer}" in
+    [yY][eE][sS] | [yY]) ;;
+    *)
+        "${tmpdir}/idleleo" bridge recover --container >/dev/null 2>&1 || true
+        rm -rf "${tmpdir}"
+        echo "$(gettext "已取消切换，候选已丢弃")"
+        return 0
+        ;;
+    esac
+--- manifest validation ---
+        python3 - "${tmpdir}/asset.json" "${arch}" <<'PY' || rc=1
+import json, re, sys
+path, arch = sys.argv[1:3]
+doc = json.load(open(path))
+if doc.get("schemaVersion") != 1:
+    raise SystemExit("schemaVersion")
+if doc.get("arch") != arch:
+    raise SystemExit("arch mismatch")
+for key in ("url", "recoveryUrl"):
+    value = doc.get(key) or ""
+    if not (value.startswith("https://") or value.startswith("file://")):
+        raise SystemExit("%s scheme" % key)
+for key in ("sha256", "recoverySha256"):
+    if not re.fullmatch(r"[0-9a-f]{64}", doc.get(key) or ""):
+        raise SystemExit(key)
+PY
+--- sha256 + ELF checks ---
+    if [[ ${_rc} -eq 0 ]] && ! echo "${asset_sha}  ${tmpdir}/idleleo" | sha256sum -c - >/dev/null 2>&1; then
+        _rc=1
+    fi
+    if [[ ${_rc} -eq 0 ]] && ! echo "${rec_sha}  ${tmpdir}/idleleo-recover" | sha256sum -c - >/dev/null 2>&1; then
+        _rc=1
+    fi
+    if [[ ${_rc} -eq 0 ]] && [[ "$(head -c 4 "${tmpdir}/idleleo" 2>/dev/null | od -An -tx1 | tr -d ' \n')" != "7f454c46" ]]; then
+        _rc=1
+    fi
+--- only dispatch flags ---
+    '--internal-bridge-offer')
+        # Kept for internal dispatch compatibility; the early dispatch above is
+        # the authoritative entry (zero network before consent).
+        bridge_manual_invocation="on"
+        bridge_migration_offer
+        exit $?
+    --internal-bridge-offer)
+        # Phase 03: dispatched before init_language, integrity checks, version
+        # checks and dependency installs so the offer path makes zero network
+        # requests unless the operator explicitly consents. Credential-free.
+        bridge_manual_invocation="on"
+        bridge_migration_offer
+        exit $?
+        ;;

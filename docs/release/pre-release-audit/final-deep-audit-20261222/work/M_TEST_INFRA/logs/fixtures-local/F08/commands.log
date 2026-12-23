@@ -1,0 +1,826 @@
+== F08 go=/tmp/gate-bin/idleleo bash=/tmp/bash-oracle host=x86_64
+$ /tmp/gate-bin/idleleo xray generate --out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/reality-base.json --json --mode reality --domain example.com --port 18443 (rc=0 0.03s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 18443,
+            "publicPort": 18443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "5cc77d35-eaf7-5e16-bb00-dca319725273",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "5cc77d35-eaf7-5e16-bb00-dca319725273",
+            "idc": "d9fc57f988474624",
+            "spiderX": "/docs/eoyqwatt/index.html",
+            "shortId": "cd6bd1630b616302",
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "privateKey": "qN5gvVDBra8C8IPvAL1pbxdM5J4p2fkEvJAeyzCiA70",
+            "publicKey": "tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 18443\n    uuid: 5cc77d35-eaf7-5e16-bb00-dca319725273\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo\n      short-id: cd6bd1630b616302\n",
+            "warnings": []
+          }
+PASS generate reality base rc=0 and wrote config {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 18443,
+  "publicPort": 18443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "5cc77d35-eaf7-5e16-bb00-dca319725273",
+ 
+PASS base mode/transport reality/raw
+PASS base port 18443
+PASS base inbound port 18443
+PASS base listen 0.0.0.0
+PASS base serverNames ["example.com"]
+PASS base target example.com:443
+PASS base config mode is 0600 0o600
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --port 18443 --dry-run (rc=0 0.03s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "port"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+            "noChanges": true,
+            "noRestart": false,
+            "noProbe": true,
+            "freedomAllowRule": "absent",
+            "dryRun": true,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "tlsSystemTrusted": false,
+            "disconnect": true,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": false
+          }
+PASS identical port dry run rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-
+PASS identical port reports noChanges ["port"]
+PASS identical port has an empty diff null
+PASS no-op dry run leaves the config untouched 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --port 19443 --dry-run (rc=0 0.04s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "port"
+            ],
+            "diff": [
+              "inbounds[0].port"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+            "newSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+            "noChanges": false,
+            "noRestart": false,
+            "noProbe": true,
+            "freedomAllowRule": "added",
+            "dryRun": true,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "tlsSystemTrusted": false,
+            "disconnect": true,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": false,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+              "newSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+              "changed": [
+                "port"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "drops live client sessions until clients reconnect",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "739e978ab898e8fa"
+            }
+          }
+PASS port dry run rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/rel
+PASS port dry run is marked dryRun 
+PASS port dry run changed=[port] ["port"]
+PASS port dry run diff scope ["inbounds[0].port"]
+PASS port dry run reports a pending change 
+PASS port dry run creates no backup 
+PASS port dry run predicts a new hash 
+PASS port dry run link uses the new port 19443
+PASS port dry run leaves the config untouched 
+PASS port dry run leaves the config mode alone 0o640
+PASS port dry run never executes xray -test 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --port 19443 (rc=2 0.05s)
+  stderr: 此更改会修改 port 并断开现有连接。请使用 --yes 重新运行以确认。
+PASS port edit without --yes is refused (rc=2) rc=2
+PASS refusal names --yes 此更改会修改 port 并断开现有连接。请使用 --yes 重新运行以确认。
+PASS refused edit leaves the config untouched 
+PASS refused edit creates no backup 
+PASS refused edit never executes xray -test 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --port 19443 --yes --no-restart (rc=0 0.14s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "port"
+            ],
+            "diff": [
+              "inbounds[0].port"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+            "newSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+            "backupDir": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100423",
+            "noChanges": false,
+            "noRestart": true,
+            "noProbe": true,
+            "freedomAllowRule": "added",
+            "dryRun": false,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "tlsSystemTrusted": false,
+            "disconnect": true,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+              "existing runtime config /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100423; --no-freedom-allow-rule opts out",
+              "share-info: --host is required to render a Reality share link: reality serverNames (example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": true,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+              "newSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+              "changed": [
+                "port"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "drops live client sessions until clients reconnect",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "739e978ab898e8fa"
+            }
+          }
+PASS port edit rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e
+PASS port edit rewrites the inbound port 19443
+PASS port edit keeps the listen address 0.0.0.0
+PASS port edit preserves config mode 0640 0o640
+PASS port edit changes the config hash 79993e92c99da838
+PASS port edit updates metadata runtimeSha256 
+PASS port edit leaves exactly one backup 1
+PASS backup holds the pre-edit bytes 
+PASS backup config mode is 0600 0o600
+PASS report names the backup directory /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100423
+PASS report records --no-restart 
+PASS report hashes match the file transition 
+PASS edit report advertises the new port 19443
+PASS report keeps the pre-edit link for rollback 
+PASS committed edit executed the candidate validator 
+PASS validator was called once with -test -config ["-test -config /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-3941293732.json"]
+PASS validator ran against the candidate, not the live config -test -config /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-3941293732.json
+$ /tmp/gate-bin/idleleo xray share --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --host 198.51.100.25 --json (rc=0 0.02s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "uuid": "5cc77d35-eaf7-5e16-bb00-dca319725273",
+            "email": "me@hey.run",
+            "flow": "xtls-rprx-vision",
+            "host": "198.51.100.25",
+            "port": 19443,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@198.51.100.25:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 198.51.100.25\n    port: 19443\n    uuid: 5cc77d35-eaf7-5e16-bb00-dca319725273\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo\n      short-id: cd6bd1630b616302\n",
+            "warnings": []
+          }
+PASS share after port edit rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "5cc77d35-eaf7-5e16-bb00-dca319725273",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "198.51.100.25",
+  "port": 19443,
+  "sha
+PASS share after port edit uses the new port 19443
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-rejected xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-rejected/etc/idleleo/conf/xray/config.json --json --no-probe --port 19443 --yes --no-restart (rc=1 0.09s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "port"
+            ],
+            "diff": [
+              "inbounds[0].port"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-rejected/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+            "newSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+            "noChanges": false,
+            "noRestart": true,
+            "noProbe": true,
+            "freedomAllowRule": "added",
+            "dryRun": false,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "tlsSystemTrusted": false,
+            "disconnect": true,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": false,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-rejected/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "5977a6c45c8c0eb12458378b36bd54f852e0f0b49287c157957b25cf881d643d",
+              "newSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+              "changed": [
+                "port"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "drops live client sessions until clients reconnect",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "91dd0f51ffebf895"
+            }
+          }
+  stderr: 操作失败：xray -test rejected the candidate (exit 1): fixture: xray -test rejected the candidate; configuration was not changed
+PASS xray -test rejection fails the edit (rc=1) rc=1
+PASS rejection surfaces the validator verdict {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/
+PASS rejection states the config was not changed {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/
+PASS rejected candidate leaves the config untouched 
+PASS rejected candidate leaves metadata untouched 
+PASS rejected candidate creates no backup 
+PASS the rejecting validator was executed 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --listen 127.0.0.1 --yes --no-restart (rc=0 0.12s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "listen"
+            ],
+            "diff": [
+              "inbounds[0].listen"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+            "newSha256": "89dfe9c67274c013cf7195a319b20341d295e6641d88027bd2bc1aed3de9fcb2",
+            "backupDir": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100424",
+            "noChanges": false,
+            "noRestart": true,
+            "noProbe": true,
+            "freedomAllowRule": "present",
+            "dryRun": false,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "tlsSystemTrusted": false,
+            "disconnect": true,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+              "share-info: --host is required to render a Reality share link: reality serverNames (example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": true,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "79993e92c99da838f470c11a12587add6fe9a2558bc0a6dda97d2b4fc3343164",
+              "newSha256": "89dfe9c67274c013cf7195a319b20341d295e6641d88027bd2bc1aed3de9fcb2",
+              "changed": [
+                "listen"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "drops live client sessions until clients reconnect",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "85fdacd03a84f260"
+            }
+          }
+PASS listen edit rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "listen"
+  ],
+  "diff": [
+    "inbounds[0].listen"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-w
+PASS listen edit rewrites the address 127.0.0.1
+PASS listen edit keeps the port 19443
+PASS listen edit changed=[listen] ["listen"]
+PASS listen edit diff scope ["inbounds[0].listen"]
+PASS listen edit keeps the public endpoint example.com:19443
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --server-names a.example.com, b.example.com --no-restart (rc=0 0.11s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "server-names"
+            ],
+            "diff": [
+              "inbounds[0].streamSettings.realitySettings.serverNames"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "89dfe9c67274c013cf7195a319b20341d295e6641d88027bd2bc1aed3de9fcb2",
+            "newSha256": "8f7b7cdd05d0d9ac27135e73c6dda0b96764aec3a3df2ab7c354eb582ab98498",
+            "backupDir": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100424",
+            "noChanges": false,
+            "noRestart": true,
+            "noProbe": true,
+            "freedomAllowRule": "present",
+            "dryRun": false,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=a.example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "originProbe": "skipped: --no-probe",
+            "tlsSystemTrusted": false,
+            "disconnect": false,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+              "share-info: --host is required to render a Reality share link: reality serverNames (a.example.com,b.example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": true,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "89dfe9c67274c013cf7195a319b20341d295e6641d88027bd2bc1aed3de9fcb2",
+              "newSha256": "8f7b7cdd05d0d9ac27135e73c6dda0b96764aec3a3df2ab7c354eb582ab98498",
+              "changed": [
+                "server-names"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "none: no live session is dropped",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "dc1a873912dee7fc"
+            }
+          }
+PASS server-names edit rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "server-names"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.realitySettings.serverNames"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/
+PASS server-names accepts a comma-separated list ["a.example.com", "b.example.com"]
+PASS server-names keeps the target example.com:443
+PASS server-names changed=[server-names] ["server-names"]
+PASS server-names diff stays inside realitySettings ["inbounds[0].streamSettings.realitySettings.serverNames"]
+PASS server-names makes the first name the link SNI ['a.example.com']
+PASS --no-probe skips the origin handshake skipped: --no-probe
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --server-names bad/name --no-restart (rc=1 0.04s)
+  stderr: 操作失败：invalid server name "bad/name"
+PASS invalid server name is refused (rc=1) rc=1
+PASS invalid server name is named 操作失败：invalid server name "bad/name"
+PASS invalid server name writes nothing 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --target other.example.org --no-restart (rc=0 0.1s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "target"
+            ],
+            "diff": [
+              "inbounds[0].streamSettings.realitySettings.target"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "8f7b7cdd05d0d9ac27135e73c6dda0b96764aec3a3df2ab7c354eb582ab98498",
+            "newSha256": "e8274e73671ec6e84cd7b698fdc2fc80dff1346d6ea284dab9f5a3cd094661b5",
+            "backupDir": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100424",
+            "noChanges": false,
+            "noRestart": true,
+            "noProbe": true,
+            "freedomAllowRule": "present",
+            "dryRun": false,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@a.example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=a.example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "originProbe": "skipped: --no-probe",
+            "tlsSystemTrusted": false,
+            "disconnect": false,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+              "share-info: --host is required to render a Reality share link: reality serverNames (a.example.com,b.example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@a.example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=a.example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": true,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "8f7b7cdd05d0d9ac27135e73c6dda0b96764aec3a3df2ab7c354eb582ab98498",
+              "newSha256": "e8274e73671ec6e84cd7b698fdc2fc80dff1346d6ea284dab9f5a3cd094661b5",
+              "changed": [
+                "target"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "none: no live session is dropped",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "474bb14b0992c421"
+            }
+          }
+PASS bare target edit rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "target"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.realitySettings.target"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFR
+PASS bare target gains the default :443 other.example.org:443
+PASS target edit keeps the serverNames list ["a.example.com", "b.example.com"]
+PASS target edit keeps the link SNI on the serverName ['a.example.com']
+PASS --no-probe skips the origin handshake for --target skipped: --no-probe
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --target other.example.org:8443 --no-restart (rc=0 0.11s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "changed": [
+              "target"
+            ],
+            "diff": [
+              "inbounds[0].streamSettings.realitySettings.target"
+            ],
+            "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+            "oldSha256": "e8274e73671ec6e84cd7b698fdc2fc80dff1346d6ea284dab9f5a3cd094661b5",
+            "newSha256": "062ba229429099d85c3ee6cb968684f9532da5dc2bed21d24495a21e23a1884e",
+            "backupDir": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261223T100424",
+            "noChanges": false,
+            "noRestart": true,
+            "noProbe": true,
+            "freedomAllowRule": "present",
+            "dryRun": false,
+            "nginxUpdated": false,
+            "nginxVerified": false,
+            "shareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@a.example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=a.example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "originProbe": "skipped: --no-probe",
+            "tlsSystemTrusted": false,
+            "disconnect": false,
+            "warnings": [
+              "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+              "share-info: --host is required to render a Reality share link: reality serverNames (a.example.com,b.example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ],
+            "shortIds": [
+              "cd6bd1630b616302"
+            ],
+            "oldShareUri": "vless://5cc77d35-eaf7-5e16-bb00-dca319725273@a.example.com:19443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=a.example.com&fp=chrome&pbk=tjmFhq4ux4Eqfqb1ykhoFNOUi7j3zzG8h6CHWXXiLzo&sid=cd6bd1630b616302&type=raw#idleleo-reality",
+            "upstreamUnchanged": true,
+            "plan": {
+              "operation": "edit-runtime-config",
+              "resource": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+              "oldSha256": "e8274e73671ec6e84cd7b698fdc2fc80dff1346d6ea284dab9f5a3cd094661b5",
+              "newSha256": "062ba229429099d85c3ee6cb968684f9532da5dc2bed21d24495a21e23a1884e",
+              "changed": [
+                "target"
+              ],
+              "affectedServices": [
+                "xray"
+              ],
+              "disconnectRisk": "none: no live session is dropped",
+              "validationSteps": [
+                "xray -test"
+              ],
+              "rollbackScope": "runtime config",
+              "ownership": "idleleo-managed",
+              "fingerprint": "c311e749f7aa7c3a"
+            }
+          }
+PASS explicit target port edit rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "target"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.realitySettings.target"
+  ],
+  "configPath": "/home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFR
+PASS explicit target port is honoured other.example.org:8443
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --target bad target! --no-restart (rc=1 0.05s)
+  stderr: 操作失败：invalid reality target host "bad target!"
+PASS malformed target is refused (rc=1) rc=1
+PASS malformed target is named 操作失败：invalid reality target host "bad target!"
+PASS malformed target writes nothing 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --port 9443 --yes --no-restart (rc=1 0.05s)
+  stderr: 操作失败：port 9443 is reserved for Reality internals (9403, 9404, 9443, 9444)
+PASS reserved Reality port is refused (rc=1) rc=1
+PASS reserved port refusal is explicit 操作失败：port 9443 is reserved for Reality internals (9403, 9404, 9443, 9444)
+PASS reserved port writes nothing 
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --sni-guard isolate (rc=2 0.01s)
+  stderr: unknown flag: --sni-guard
+PASS there is no --sni-guard runtime switch (rc=2) rc=2
+PASS --sni-guard is reported as an unknown flag unknown flag: --sni-guard
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json --json --no-probe --unknown-sni-policy reject (rc=2 0.01s)
+  stderr: unknown flag: --unknown-sni-policy
+PASS config edit does not accept --unknown-sni-policy (rc=2) rc=2
+PASS unknown policy flags write nothing 
+$ /tmp/gate-bin/idleleo xray generate --out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/none-base.json --json --mode none --transport ws --port 8080 (rc=0 0.02s)
+  stdout: {
+            "mode": "none",
+            "transport": "ws",
+            "port": 8080,
+            "publicPort": 8080,
+            "listen": "127.0.0.1",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "515ef703-b99c-54fa-82ff-63e70cc6133b",
+                "email": "me@hey.run",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "515ef703-b99c-54fa-82ff-63e70cc6133b",
+            "idc": "3751e9f603ec0b6d",
+            "privateKey": "",
+            "publicKey": "",
+            "shareUri": "vless://515ef703-b99c-54fa-82ff-63e70cc6133b@127.0.0.1:8080?encryption=none&security=none&type=ws&path=/1915ed0/&host=127.0.0.1#idleleo-none",
+            "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 8080\n    uuid: 515ef703-b99c-54fa-82ff-63e70cc6133b\n    network: ws\n    udp: true\n    ws-opts:\n      path: /1915ed0/\n",
+            "warnings": []
+          }
+PASS generate none/ws base rc=0 {
+  "mode": "none",
+  "transport": "ws",
+  "port": 8080,
+  "publicPort": 8080,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "515ef703-b99c-54fa-82ff-63e70cc6133b",
+     
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-none xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-none/etc/idleleo/conf/xray/config.json --json --no-probe --target example.org --no-restart (rc=1 0.05s)
+  stderr: 操作失败：--target only applies to Reality modes
+PASS target edit on none/ws is refused (rc=1) rc=1
+PASS target refusal explains the mode restriction 操作失败：--target only applies to Reality modes
+$ /tmp/gate-bin/idleleo --root /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-none xray config edit --path /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/root-none/etc/idleleo/conf/xray/config.json --json --no-probe --server-names a.example.com --no-restart (rc=1 0.04s)
+  stderr: 操作失败：--server-names only applies to Reality modes
+PASS server-names edit on none/ws is refused (rc=1) rc=1
+PASS server-names refusal explains the mode restriction 操作失败：--server-names only applies to Reality modes
+PASS mode-restricted edits write nothing 
+$ /tmp/gate-bin/idleleo xray generate --json --mode reality-nginx --domain example.com --port 443 --out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/sni-isolate/config.json --nginx-out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/sni-isolate/00-xray.conf --fragments-out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/sni-isolate/fragments --unknown-sni-policy isolate (rc=0 0.06s)
+  stdout: {
+            "mode": "reality-nginx",
+            "transport": "raw",
+            "port": 9443,
+            "publicPort": 443,
+            "listen": "127.0.0.1",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "bf3901c7-af5c-513d-886b-389e8597c64f",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "bf3901c7-af5c-513d-886b-389e8597c64f",
+            "idc": "6ca116c38b914d94",
+            "spiderX": "/api/status/btnnt85n",
+            "shortId": "04367bb1d7afe953",
+            "shortIds": [
+              "04367bb1d7afe953"
+            ],
+            "privateKey": "ng1Xxm7dPsk9bmSjuEcu3JUrAKwP9Q6EmTB8SGdfa3A",
+            "publicKey": "QiwXSWN21-PbWKSo9hlCWJavGgTg_4CZS5tWtqrLkiM",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://bf3901c7-af5c-513d-886b-389e8597c64f@example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=QiwXSWN21-PbWKSo9hlCWJavGgTg_4CZS5tWtqrLkiM&sid=04367bb1d7afe953&type=raw#idleleo-reality-nginx",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality-nginx\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: bf3901c7-af5c-513d-886b-389e8597c64f\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: QiwXSWN21-PbWKSo9hlCWJavGgTg_4CZS5tWtqrLkiM\n      short-id: 04367bb1d7afe953\n",
+            "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
+            "nginxFragments": {
+              "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
+              "127.0.0.1.realityServers": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n",
+              "example.com.serverNames": "example.com reality;\n"
+            },
+            "warnings": []
+          }
+PASS isolate generation rc=0 and wrote config+nginx {
+  "mode": "reality-nginx",
+  "transport": "raw",
+  "port": 9443,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "bf3901c7-af5c-513d-886b-389e8597c64f",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary"
+PASS nginx stream block maps the SNI 
+PASS unknown SNI defaults to the deny upstream 
+PASS isolate deny upstream listens on 9403 
+PASS nginx listens on the operator port 
+PASS stream server enables ssl_preread 
+PASS SNI map fragment is named after the serverName ["03-isolate.conf", "127.0.0.1.realityServers", "example.com.serverNames"]
+PASS SNI map fragment routes the name to Reality 'example.com reality;\n'
+PASS isolate adds the handshake-reject site ["03-isolate.conf", "127.0.0.1.realityServers", "example.com.serverNames"]
+PASS isolate site rejects unknown handshakes 
+PASS isolate site owns 9403 
+$ /tmp/gate-bin/idleleo xray generate --json --mode reality-nginx --domain example.com --port 443 --out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/sni-reject/config.json --nginx-out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/sni-reject/00-xray.conf --fragments-out /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261222/work/M_TEST_INFRA/logs/fixtures-local/F08/f08-work/sni-reject/fragments --unknown-sni-policy reject (rc=0 0.05s)
+  stdout: {
+            "mode": "reality-nginx",
+            "transport": "raw",
+            "port": 9443,
+            "publicPort": 443,
+            "listen": "127.0.0.1",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "15bbf6e3-b2a3-52b1-840d-1643238ddfb3",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "15bbf6e3-b2a3-52b1-840d-1643238ddfb3",
+            "idc": "8af90db5e8318287",
+            "spiderX": "/api/status/62w6imk6",
+            "shortId": "76d5320f50415b1d",
+            "shortIds": [
+              "76d5320f50415b1d"
+            ],
+            "privateKey": "kduMfCHNxtCphKbNeVXCxJKUmRY1TJ3l3jjNw9_vtlY",
+            "publicKey": "TeIfTEVercrj4BNOgfKv8BDXaz78vwn_levvKUsYIAs",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://15bbf6e3-b2a3-52b1-840d-1643238ddfb3@example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=TeIfTEVercrj4BNOgfKv8BDXaz78vwn_levvKUsYIAs&sid=76d5320f50415b1d&type=raw#idleleo-reality-nginx",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality-nginx\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: 15bbf6e3-b2a3-52b1-840d-1643238ddfb3\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: TeIfTEVercrj4BNOgfKv8BDXaz78vwn_levvKUsYIAs\n      short-id: 76d5320f50415b1d\n",
+            "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9404;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
+            "nginxFragments": {
+              "127.0.0.1.realityServers": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n",
+              "example.com.serverNames": "example.com reality;\n"
+            },
+            "warnings": []
+          }
+PASS reject generation rc=0 {
+  "mode": "reality-nginx",
+  "transport": "raw",
+  "port": 9443,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "15bbf6e3-b2a3-52b1-840d-1643238ddfb
+PASS reject generation wrote its config 
+PASS reject switches the deny upstream to 9404 
+PASS reject does not also claim the isolate port 
+$ /tmp/gate-bin/idleleo xray generate --json --mode reality-nginx --domain example.com --port 443 --unknown-sni-policy decoy (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          unknown-sni-policy decoy needs pre-existing decoy cert/site artifacts and is not generated by the Go CLI
+PASS decoy generation is refused (rc=2) rc=2
+PASS decoy refusal explains the missing artifacts 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+unknown-sni-policy decoy needs pre-existing decoy cert/site artifacts and is not generated by the Go CLI
+$ /tmp/gate-bin/idleleo xray generate --json --mode reality-nginx --domain example.com --port 443 --unknown-sni-policy bogus (rc=2 0.04s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          unsupported unknown-sni-policy "bogus"
+PASS unsupported SNI policy is refused (rc=2) rc=2
+PASS Bash baseline function serverNames_set exists 
+PASS Bash baseline function modify_target_serverNames exists 
+PASS Bash baseline function nginx_reality_serverNames_add exists 
+PASS Bash baseline function sni_guard_policy_choose exists 
+PASS Bash baseline function sni_guard_port_conflicts exists 
+PASS Bash baseline function ensure_reality_sni_guard_defaults exists 
+PASS Bash baseline function reset_sni_guard_policy exists 
+PASS Bash pins the Reality target to :443 when editing serverNames 
+PASS Bash rewrites serverNames to exactly one element 
+PASS Bash serverNames_set documents a single domain 
+PASS Bash validates the serverNames hostname 
+PASS Bash offers a decoy SNI fallback at runtime 
+PASS Bash offers a direct-reject SNI fallback at runtime 
+PASS Bash checks the SNI deny port against configured ports 
+PASS Bash flags a deny port that collides with a configured port 
+PASS Bash consults the collision check before every guard port 4
+PASS Bash backfills SNI-guard defaults for upgraded installs 
+PASS Bash has a runtime SNI-guard reset entry point 

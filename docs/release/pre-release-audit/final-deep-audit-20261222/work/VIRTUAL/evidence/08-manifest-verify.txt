@@ -1,0 +1,10 @@
+== rc-1c05b26a8 ==
+   ed25519 verification FAILED
+   linux-amd64: sha256 OK (15343776 bytes)
+   linux-arm64: sha256 OK (13959328 bytes)
+== rc-e4067146c ==
+   signature prefix missing
+   linux-amd64: sha256 OK (14766240 bytes)
+   linux-arm64: sha256 OK (13435040 bytes)
+OVERALL: FAIL
+exit status 1

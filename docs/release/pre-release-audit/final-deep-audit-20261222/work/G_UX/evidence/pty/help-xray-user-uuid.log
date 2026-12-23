@@ -1,0 +1,5 @@
+用法：idleleo xray user uuid [options]
+可用参数：--container --dry-run --email VALUE --fault VALUE --help --inbound
+VALUE --json --managed-systemd --new-uuid VALUE --path VALUE --sandbox VALUE
+--service VALUE --uuid VALUE --uuid5 VALUE --validator VALUE
+此帮助不会做任何更改。

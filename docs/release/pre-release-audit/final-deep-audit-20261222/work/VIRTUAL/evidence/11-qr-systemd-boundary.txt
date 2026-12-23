@@ -1,0 +1,26 @@
+## qrencode 探测
+which qrencode: ABSENT
+vendor QR 库: 无（vendor/modules.txt 不含 go-qrcode / qrcode）
+
+## 产品 share --qr 受控错误（缺二进制）
+Operation failed: qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)
+share-qr-rc=1
+
+## 产品 share 不带 --qr（URI + clash 渲染对照）
+mode=reality transport=raw uuid=4bede5f9-7920-5160-9543-d80d11c2ad30 email=me@hey.run host=127.0.0.1 port=13458
+share: vless://4bede5f9-7920-5160-9543-d80d11c2ad30@127.0.0.1:13458?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.com&fp=chrome&pbk=0TGvzp3Mm8eyxfQIsQAu57T9oefghNg_kWriWDPVEw0&sid=5f937bda9da9649b&spx=/api/status/mktuxag8&type=raw#idleleo-reality
+share[inbound 1, transport=grpc]: vless://4bede5f9-7920-5160-9543-d80d11c2ad30@127.0.0.1:13458?encryption=none&security=none&sni=127.0.0.1&type=grpc&serviceName=951019ab2e9435e#idleleo-reality-nginx
+share-plain-rc=0
+
+## systemd / nspawn 探测
+PID1: dumb-init
+systemd-detect-virt: container-other
+systemd-nspawn: ABSENT
+systemd-container 包未安装
+systemd init binary: /usr/lib/systemd/systemd
+
+## 尝试在 unprivileged userns 内以 user-mode systemd 作为 PID1
+unshare: mount /proc failed: Operation not permitted
+userns-systemd-rc=1
+
+结论边界: 本沙箱无法获得真实 systemd PID1；仅保留上一批的离线 enable/disable --root 仿真。

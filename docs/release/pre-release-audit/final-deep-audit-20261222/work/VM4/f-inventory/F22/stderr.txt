@@ -1,0 +1,10 @@
+FAIL Bash rill status exits 0: rc=127 
+FAIL bash rill status: invalid JSON
+FAIL Bash status keeps schemaVersion 1
+FAIL Bash reports installed=true
+FAIL Bash and Go agree on the configured mode: bash=None go=normal
+FAIL Bash keeps route assist and bounded auto disabled: None None
+FAIL bash absent status: invalid JSON
+FAIL Bash status on an empty root exits 0: rc=127
+FAIL Bash status creates a default config when none exists
+FAIL Bash reports installed=true on an empty root (documented divergence): None
