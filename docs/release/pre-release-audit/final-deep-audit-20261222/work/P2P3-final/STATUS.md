@@ -22,7 +22,7 @@
 | `2a161ed4d0a8a558bcd0a4b60c8182f603c2b4ea` | 上一轮旧候选（历史记录；`VM7/` 旧证据保留但不作为本轮最终证据） |
 | `4e4057fd285b4ef9a655ea805c1cdfcc52ac64a1` | 第八轮返工起点（旧审计 HEAD） |
 | **`4be66828eced67b47cfac8ca1037d09e042b9f95`** | **本轮产品候选**：C-158/C-274/C-288 等价实现（rill verify-static、xray target-probe、net public）与测试/i18n 更新 |
-| 后续 docs-only 提交 | 本轮矩阵 10 行处置、124 锚点/120 逐行索引、01/05/06/11–14/STATUS/REVIEW/binary 更新与 VM8 证据；常规 push 审计分支（不改 main、不打 tag/Release） |
+| **`63b1137e22f779b27ee56a9df1b7d42dac453705`** | **本轮 docs-only 内容提交**：矩阵 10 行处置、124 锚点/120 逐行索引、01/05/06/11–14/STATUS/REVIEW/binary 更新与 VM8 证据；随后绑定提交更新 `docs_commit` 哈希，常规 push 审计分支（不改 main、不打 tag/Release） |
 
 ## 最终产物
 
