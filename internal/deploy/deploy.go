@@ -274,6 +274,14 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// Generate even when the runtime config is preserved: Nginx-front modes need
 	// fresh fragments for verification, and a preserved config must not block
 	// the reinstall (Bash rewrites its fragments on every run as well).
+	// D-02/D-03: probe the front Nginx build once before rendering. A probe
+	// failure leaves the all-false conservative legacy profile.
+	frontCaps := detectFrontNginx(ctx, spec.NginxBin)
+	// Refuse only when the probe positively reports the stream module missing;
+	// an inconclusive probe falls through to the post-install `nginx -t` check.
+	if needsStreamFront(spec.Mode, spec.BalanceRole) && frontCaps.Probed && !frontCaps.StreamModule {
+		return Report{}, fmt.Errorf("nginx stream module is not available on this build; %s requires the stream module", spec.Mode)
+	}
 	{
 		g, genErr := xraycfg.Generate(xraycfg.Spec{
 			Mode: spec.Mode, Transport: spec.Transport, Port: spec.Port,
@@ -289,6 +297,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			// An adopted runtime already owns its ports; probing them would
 			// report the live service as a conflict.
 			SkipPortProbe: spec.KeepConfig,
+			FrontNginx:    frontCaps,
 		})
 		if genErr != nil {
 			return Report{}, genErr

@@ -126,6 +126,12 @@ type Spec struct {
 	XHTTPPort int
 	// SkipPortProbe disables the pre-flight bind check for config adoption.
 	SkipPortProbe bool
+	// FrontNginx describes the installed front Nginx build's capabilities. A
+	// zero value (all false) is the conservative legacy profile: legacy
+	// `listen ... ssl http2;`, no standalone `http2 on;`, no QUIC listener,
+	// and no stream block. Callers detect the real build; a probe failure
+	// leaves this zero value so rendering falls back to the legacy profile.
+	FrontNginx NginxCapabilities
 	// PreservedPorts lists listener ports owned by the live config being
 	// edited. The service restart releases them before the new config starts,
 	// so the picker skips their bind probe; duplicate assignments are still
@@ -643,7 +649,10 @@ func Generate(spec Spec) (Generated, error) {
 	base := defs[0]
 	g.ShareURI = buildShareURI(spec, base.transport, shareHost, publicKey, shortID, serverName)
 	g.ClashYAML = buildClash(spec, base.transport, shareHost, publicKey, shortID, serverName, &g)
-	g.NginxConf = buildNginx(spec, defs, serverName)
+	// D-02: render the front listen lines with the detected capability profile.
+	// A zero (unprobed/failed) profile is the conservative legacy frontend.
+	cap := spec.FrontNginx
+	g.NginxConf = buildNginx(spec, cap, defs, serverName)
 	if spec.Mode == ModeTLS {
 		g.NginxFragments = buildTLSServerFragments(defs)
 		g.NginxFragments["01-xray-80.conf"] = buildTLSRedirectNginx(spec, serverName)
@@ -1148,7 +1157,7 @@ func yamlValue(v string) string {
 	return strings.TrimRight(q, "\n")
 }
 
-func buildNginx(spec Spec, defs []inboundDef, serverName string) string {
+func buildNginx(spec Spec, cap NginxCapabilities, defs []inboundDef, serverName string) string {
 	if spec.Mode != ModeTLS {
 		return ""
 	}
@@ -1208,14 +1217,27 @@ func buildNginx(spec Spec, defs []inboundDef, serverName string) string {
 `, def.path)
 		}
 	}
+	// D-02: legacy builds (stock 1.18) speak `listen ... ssl http2;` and reject
+	// the standalone `http2 on;` directive and any QUIC listener. Modern builds
+	// (>="1.25.1) split the http2 flag onto its own directive; QUIC listeners
+	// are only emitted when HTTP/3 was compiled in.
+	var listen strings.Builder
+	port := spec.PublicPort
+	if cap.HTTP2Directive {
+		listen.WriteString(fmt.Sprintf("    listen %d ssl reuseport;\n", port))
+		listen.WriteString(fmt.Sprintf("    listen [::]:%d ssl reuseport;\n", port))
+		listen.WriteString("    http2 on;\n")
+		if cap.HTTP3 {
+			listen.WriteString(fmt.Sprintf("    listen %d quic reuseport;\n", port))
+			listen.WriteString(fmt.Sprintf("    listen [::]:%d quic reuseport;\n", port))
+		}
+	} else {
+		listen.WriteString(fmt.Sprintf("    listen %d ssl http2 reuseport;\n", port))
+		listen.WriteString(fmt.Sprintf("    listen [::]:%d ssl http2 reuseport;\n", port))
+	}
 	return fmt.Sprintf(`# Managed by Xray_bash_onekey (Go). Do not edit by hand.
 server {
-    listen %[1]d ssl reuseport;
-    listen [::]:%[1]d ssl reuseport;
-    listen %[1]d quic reuseport;
-    listen [::]:%[1]d quic reuseport;
-
-    http2 on;
+%s
     set_real_ip_from      127.0.0.1;
     real_ip_header        X-Forwarded-For;
     real_ip_recursive     on;
@@ -1234,12 +1256,12 @@ server {
     ssl_prefer_server_ciphers on;
     add_header Strict-Transport-Security "max-age=31536000";
 
-%s
+%[5]s
     location / {
         return 403;
     }
 }
-`, spec.PublicPort, spec.CertFile, spec.KeyFile, serverName, sites.String())
+`, listen.String(), spec.CertFile, spec.KeyFile, serverName, sites.String())
 }
 
 // buildTLSRedirectNginx renders the Bash 01-xray-80.conf ACME + redirect site.

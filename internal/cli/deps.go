@@ -21,7 +21,9 @@ var (
 		_, err := host.ResolveBinary(name)
 		return err
 	}
-	depsDetectPackage = detectPackageManager
+	depsDetectPackage      = detectPackageManager
+	depsGeteuid            = os.Geteuid
+	depsRequireSystemWrite = host.RequireSystemWrite
 )
 
 // depsRequired mirrors the Bash dependency_install baseline: the read-only
@@ -177,11 +179,11 @@ func depsInstall(ctx context.Context, opts Options, cfg config, args []string) i
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.deps.install.sandboxRefused"))
 		return 2
 	}
-	if os.Geteuid() != 0 {
+	if depsGeteuid() != 0 {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.deps.install.rootRequired"))
 		return 6
 	}
-	if err := host.RequireSystemWrite(cfg.root, hasFlag(args, "--container")); err != nil {
+	if err := depsRequireSystemWrite(cfg.root, hasFlag(args, "--container")); err != nil {
 		fmt.Fprint(opts.Err, err.Error()+"\n")
 		return 2
 	}

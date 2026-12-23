@@ -74,6 +74,15 @@ func InstallRelay(ctx context.Context, spec RelayInstallSpec) (RelayReport, erro
 		spec.ListenAddress = "0.0.0.0"
 	}
 
+	// D-03: the relay fragment is a top-level stream{} block. A build without
+	// the stream module rejects it at nginx -t, so refuse when the probe
+	// positively reports the module missing. An inconclusive probe falls
+	// through to the post-install `nginx -t` verification.
+	frontCaps := detectFrontNginx(ctx, "")
+	if frontCaps.Probed && !frontCaps.StreamModule {
+		return rep, fmt.Errorf("nginx stream module is not available on this build; a relay requires the stream module")
+	}
+
 	configPath, err := paths.Join(configRel, false)
 	if err == nil {
 		if _, statErr := os.Lstat(configPath); statErr == nil {

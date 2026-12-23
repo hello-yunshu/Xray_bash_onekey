@@ -14,6 +14,12 @@ import (
 // supports. stock nginx 1.18 (D-02) predates the `http2 on;` directive and
 // has no QUIC/HTTP3 module; the stream module (D-03) may also be absent.
 type NginxCapabilities struct {
+	// Probed reports whether the binary answered with a recognizable version or
+	// build-flag output. When false the profile is inconclusive: rendering
+	// stays conservative, but a stream-front install is not refused solely on
+	// this unknown — the post-install `nginx -t` verification remains the
+	// backstop.
+	Probed bool
 	// HTTP2Directive is true when the build accepts the standalone `http2 on;`
 	// directive (nginx >= 1.25.1). Older builds must use `listen ... http2`.
 	HTTP2Directive bool
@@ -31,22 +37,34 @@ var nginxProbeRunner nginxProber = host.Run
 
 var nginxVersionRe = regexp.MustCompile(`nginx/([0-9]+)\.([0-9]+)`)
 
-// DetectNginxCapabilities probes `nginx -v` and `nginx -V`. A missing binary
-// leaves every capability false, which callers treat as a conservative
+// DetectNginxCapabilities probes `nginx -v` and `nginx -V` on PATH. A missing
+// binary leaves every capability false, which callers treat as a conservative
 // legacy-front profile rather than a fatal error.
 func DetectNginxCapabilities(ctx context.Context) NginxCapabilities {
+	return DetectNginxCapabilitiesAt(ctx, "")
+}
+
+// DetectNginxCapabilitiesAt probes an explicit nginx binary. An empty bin
+// falls back to the PATH lookup. The same conservative all-false profile is
+// returned when the binary cannot be executed.
+func DetectNginxCapabilitiesAt(ctx context.Context, bin string) NginxCapabilities {
 	cap := NginxCapabilities{}
-	versionOut, err := nginxProbeRunner(ctx, host.ExecSpec{Path: "nginx", Args: []string{"-v"}, Timeout: 10 * time.Second})
+	path := bin
+	if path == "" {
+		path = "nginx"
+	}
+	versionOut, err := nginxProbeRunner(ctx, host.ExecSpec{Path: path, Args: []string{"-v"}, Timeout: 10 * time.Second})
 	if err != nil {
 		return cap
 	}
 	versionText := versionOut.Stderr + versionOut.Stdout
-	flagsOut, err := nginxProbeRunner(ctx, host.ExecSpec{Path: "nginx", Args: []string{"-V"}, Timeout: 10 * time.Second})
+	flagsOut, err := nginxProbeRunner(ctx, host.ExecSpec{Path: path, Args: []string{"-V"}, Timeout: 10 * time.Second})
 	if err == nil {
 		versionText += "\n" + flagsOut.Stderr + flagsOut.Stdout
 	}
 
 	major, minor := parseNginxVersion(versionText)
+	cap.Probed = major > 0 || strings.TrimSpace(versionText) != ""
 	cap.HTTP2Directive = major > 1 || (major == 1 && minor >= 25)
 	lower := strings.ToLower(versionText)
 	cap.HTTP3 = strings.Contains(lower, "--with-http_v3_module") || strings.Contains(lower, "quic")

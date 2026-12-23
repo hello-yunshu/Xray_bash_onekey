@@ -347,7 +347,7 @@ func TestCaptureRestoreSymlink(t *testing.T) {
 func fakeNginx(t *testing.T, exit int) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "nginx")
-	body := "#!/bin/sh\nif [ \"$1\" = \"-V\" ]; then echo 'nginx version: nginx/1.24'; exit 0; fi\n"
+	body := "#!/bin/sh\nif [ \"$1\" = \"-V\" ]; then echo 'nginx version: nginx/1.25.3'; echo 'configure arguments: --with-stream=dynamic --with-http_v3_module --with-http_ssl_module'; exit 0; fi\n"
 	if exit != 0 {
 		body += "exit " + strconv.Itoa(exit) + "\n"
 	} else {
@@ -423,7 +423,10 @@ func TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit(t *testing.T) {
 	if err := os.WriteFile(failingXray, []byte("#!/bin/sh\nfor arg in \"$@\"; do\n  if [ \"$arg\" = \"-test\" ]; then\n    echo synthetic xray validation failure >&2\n    exit 1\n  fi\ndone\nexit 0\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	oldResolve, oldInstall := resolveManagedNginx, installManagedNginx
+	oldResolve, oldInstall, oldDetector := resolveManagedNginx, installManagedNginx, nginxCapDetector
+	nginxCapDetector = func(context.Context, string) xraycfg.NginxCapabilities {
+		return xraycfg.NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true}
+	}
 	resolveManagedNginx = func(context.Context, nginx.Options) (nginx.Artifact, error) {
 		return nginx.Artifact{Build: "test-build"}, nil
 	}
@@ -437,7 +440,7 @@ func TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit(t *testing.T) {
 		return nginx.InstallReport{ConfDir: filepath.Join(spec.Root, nginx.ConfDirRel), Verified: true}, nil
 	}
 	t.Cleanup(func() {
-		resolveManagedNginx, installManagedNginx = oldResolve, oldInstall
+		resolveManagedNginx, installManagedNginx, nginxCapDetector = oldResolve, oldInstall, oldDetector
 	})
 
 	_, err := Install(context.Background(), InstallSpec{
@@ -608,6 +611,13 @@ func TestUninstallAbortsBeforeXrayWhenNginxStopFails(t *testing.T) {
 func stubManagedNginx(t *testing.T, resolveErr, installErr error) {
 	t.Helper()
 	oldResolve, oldInstall, oldFinalize := resolveManagedNginx, installManagedNginx, finalizeManagedNginx
+	oldDetector := nginxCapDetector
+	// The stubbed managed front is a modern capable build; the capability
+	// detector seam is pinned so the stream-front and http2-on render paths
+	// are exercised without probing a host nginx binary.
+	nginxCapDetector = func(context.Context, string) xraycfg.NginxCapabilities {
+		return xraycfg.NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true}
+	}
 	resolveManagedNginx = func(context.Context, nginx.Options) (nginx.Artifact, error) {
 		if resolveErr != nil {
 			return nginx.Artifact{}, resolveErr
@@ -640,6 +650,7 @@ func stubManagedNginx(t *testing.T, resolveErr, installErr error) {
 	finalizeManagedNginx = func(context.Context, nginx.FinalizeSpec) error { return nil }
 	t.Cleanup(func() {
 		resolveManagedNginx, installManagedNginx, finalizeManagedNginx = oldResolve, oldInstall, oldFinalize
+		nginxCapDetector = oldDetector
 	})
 }
 

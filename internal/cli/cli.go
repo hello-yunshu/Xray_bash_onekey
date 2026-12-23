@@ -310,8 +310,11 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 			return rc
 		}
 		cfg.json = cfg.json || hasFlag(args, "--json")
-		report, err := a.Status(ctx)
+		report, err := statusForCommand(ctx, a)
 		if err != nil {
+			if cfg.json && report.MetadataUnreadable {
+				_ = writeJSON(opts, report)
+			}
 			if !cfg.json {
 				printAlerts(opts.Out, report.Alerts)
 				printAlertsUnreadable(opts.Out, report.AlertsUnreadable, report.AlertsError)
@@ -580,6 +583,8 @@ func writeJSONNoExit(w io.Writer, v any) error {
 	enc.SetIndent("", "  ")
 	return enc.Encode(v)
 }
+
+var statusForCommand = func(ctx context.Context, a *app.App) (app.StatusReport, error) { return a.Status(ctx) }
 
 func fail(opts Options, cfg config, err error) int {
 	switch {

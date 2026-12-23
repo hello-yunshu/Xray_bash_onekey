@@ -30,6 +30,8 @@ type App struct {
 type StatusReport struct {
 	SchemaVersion               int                         `json:"schemaVersion"`
 	Installed                   bool                        `json:"installed"`
+	MetadataUnreadable          bool                        `json:"metadataUnreadable,omitempty"`
+	MetadataError               string                      `json:"metadataError,omitempty"`
 	Engine                      string                      `json:"engine,omitempty"`
 	Role                        string                      `json:"role,omitempty"`
 	TLS                         string                      `json:"tls,omitempty"`
@@ -55,6 +57,9 @@ type ConfigStatus struct {
 	MatchesMetadata bool   `json:"matchesMetadata"`
 }
 
+// loadMetadataForStatus is a seam for permission/error classification tests.
+var loadMetadataForStatus = store.LoadMetadata
+
 // Status never writes and never contacts an update server.
 func (a *App) Status(ctx context.Context) (StatusReport, error) {
 	// Alerts are loaded first and attached to every return path so a failed
@@ -74,9 +79,15 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 		}
 		return r
 	}
-	meta, _, err := store.LoadMetadata(a.Paths)
+	meta, _, err := loadMetadataForStatus(a.Paths)
 	if err != nil {
-		return withAlerts(StatusReport{SchemaVersion: 1, Installed: false}), err
+		r := StatusReport{SchemaVersion: 1, Installed: false}
+		var se *store.Error
+		if errors.As(err, &se) && se.Kind == store.KindPermission {
+			r.MetadataUnreadable = true
+			r.MetadataError = se.Msg
+		}
+		return withAlerts(r), err
 	}
 	report := StatusReport{
 		SchemaVersion: 1, Installed: true, Engine: meta.ActiveEngine,

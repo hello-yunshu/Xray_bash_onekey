@@ -62,6 +62,24 @@ func TestRenderFrontListenLegacyVsModern(t *testing.T) {
 	}
 }
 
+func TestDetectNginxCapabilitiesInconclusiveProbeIsUnknown(t *testing.T) {
+	original := nginxProbeRunner
+	defer func() { nginxProbeRunner = original }()
+	// A stub that exits 0 but prints no version/flags is inconclusive rather
+	// than a confirmed legacy build.
+	nginxProbeRunner = func(context.Context, host.ExecSpec) (host.ExecResult, error) {
+		return host.ExecResult{}, nil
+	}
+
+	cap := DetectNginxCapabilities(context.Background())
+	if cap.Probed {
+		t.Error("an empty probe must stay inconclusive (Probed=false)")
+	}
+	if cap.HTTP2Directive || cap.HTTP3 || cap.StreamModule {
+		t.Errorf("inconclusive profile must not claim any capability: %+v", cap)
+	}
+}
+
 func stringsJoin(lines []string) string {
 	out := ""
 	for i, l := range lines {
