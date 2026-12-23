@@ -117,6 +117,14 @@ jobs:
               --go-cli-package ./cmd/idleleo \
               --require-package "$REQUIRED_PRODUCTION_PACKAGE"
 
+      - name: Diagnose xray service failures
+        if: failure()
+        run: |
+          set -euo pipefail
+          sudo systemctl status xray --no-pager || true
+          sudo journalctl -u xray --no-pager -n 200 || true
+          sudo ls -la /etc/idleleo /etc/idleleo/conf/xray /var/log/xray || true
+
       - name: Make release evidence readable by the artifact uploader
         if: always()
         env:

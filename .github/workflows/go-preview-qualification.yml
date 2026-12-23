@@ -71,7 +71,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends nginx libnginx-mod-stream curl jq
-          sudo systemctl start nginx
+          # Fixtures bind real Xray listeners on 443; never leave stock nginx running.
+          sudo systemctl stop nginx || true
+          sudo systemctl disable nginx || true
           arch=$(uname -m)
           case "$arch" in
             x86_64) asset=Xray-linux-64.zip ;;
