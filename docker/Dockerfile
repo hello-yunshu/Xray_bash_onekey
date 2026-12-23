@@ -3,7 +3,7 @@ FROM golang:1.27.4 AS gobuild
 # VERSION is injected into cli.Version at build time. Without it the binary
 # falls back to the development placeholder (0.2.0-phase04), so a published
 # image must never ship that string.
-ARG VERSION=0.3.0-rc.2
+ARG VERSION=0.3.0-rc.3
 
 WORKDIR /src
 COPY go.mod go.sum ./
