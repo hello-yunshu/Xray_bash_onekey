@@ -605,6 +605,7 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				parts = append(parts, component+"=unconfigured")
 				continue
 			}
+			anyConfigured = true
 			manifest, loadErr := componentupdate.LoadManifest(ctx, url)
 			if loadErr != nil {
 				parts = append(parts, component+"=failed: "+loadErr.Error())
@@ -626,7 +627,6 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				parts = append(parts, component+"=skipped (manifest is "+manifest.Component+")")
 				continue
 			}
-			anyConfigured = true
 			if rec, skip := ShouldSkipComponentFailure(root, component, manifest.Version, url, manifest.SHA256); skip {
 				parts = append(parts, fmt.Sprintf("%s=skipped: target %s already failed (attempts=%d, manual: %s; %s)",
 					component, manifest.Version, rec.Attempts, rec.ManualRetry, rec.RetryHint))
@@ -674,10 +674,10 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 		parts = append(parts, "components=failed: "+chErr.Error())
 		upgradeFailed("")
 	}
-	if !anyConfigured {
+	if !anyConfigured && result != "failed" {
 		result = "degraded"
 		parts = append(parts, "no Go or component release channel configured; automatic Go/Xray/Nginx updates are disabled (explicit product degradation)")
-	} else if result == "degraded" {
+	} else if anyConfigured && result == "degraded" {
 		result = "ok"
 	}
 	return JobResult{Job: "auto-update", Result: result, At: at, Detail: strings.Join(parts, "; ")}

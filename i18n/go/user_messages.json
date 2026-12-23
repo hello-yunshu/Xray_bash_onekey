@@ -10298,6 +10298,12 @@
       "literal": "camouflage probe handshake: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: no managed configuration installed: %v\n",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests; it is emitted before any managed configuration exists."
     }
   ],
   "dynamicKeyAllowlist": [
