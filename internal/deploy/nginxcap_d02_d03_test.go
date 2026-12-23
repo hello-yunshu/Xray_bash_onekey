@@ -22,14 +22,33 @@ import (
 // modernFront is a capable nginx profile for render-path regression tests.
 var modernFront = xraycfg.NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true}
 
-// TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic proves the conservative
-// stock 1.18 profile: no standalone `http2 on;`, no QUIC listener, and the
-// legacy `listen ... ssl http2;` form. The zero-value profile is what a failed
-// capability probe leaves in place.
+// TestD02UnprobedTLSFrontKeepsModernParityDefault proves the zero profile
+// ("no front probed") renders the Bash-parity default: split `http2 on;` and
+// QUIC listeners, which the bundled managed build accepts.
+func TestD02UnprobedTLSFrontKeepsModernParityDefault(t *testing.T) {
+	g, err := xraycfg.Generate(xraycfg.Spec{
+		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
+		Port: 10080, WSPort: 10080,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	conf := g.NginxConf
+	for _, needle := range []string{"listen 443 ssl reuseport;", "http2 on;", "listen 443 quic reuseport;"} {
+		if !strings.Contains(conf, needle) {
+			t.Errorf("unprobed site missing the parity-default %q:\n%s", needle, conf)
+		}
+	}
+}
+
+// TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic proves the probed stock 1.18
+// profile: no standalone `http2 on;`, no QUIC listener, and the legacy
+// `listen ... ssl http2;` form.
 func TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic(t *testing.T) {
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
 		Port: 10080, WSPort: 10080,
+		FrontNginx: xraycfg.NginxCapabilities{Probed: true},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -239,6 +258,7 @@ func TestD02LegacySitePassesRealNginxT(t *testing.T) {
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
 		Port: 10080, WSPort: 10080, CertFile: cert, KeyFile: key,
+		FrontNginx: xraycfg.NginxCapabilities{Probed: true},
 	})
 	if err != nil {
 		t.Fatal(err)

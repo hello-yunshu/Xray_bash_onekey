@@ -15,10 +15,12 @@ import (
 // has no QUIC/HTTP3 module; the stream module (D-03) may also be absent.
 type NginxCapabilities struct {
 	// Probed reports whether the binary answered with a recognizable version or
-	// build-flag output. When false the profile is inconclusive: rendering
-	// stays conservative, but a stream-front install is not refused solely on
-	// this unknown — the post-install `nginx -t` verification remains the
-	// backstop.
+	// build-flag output. The all-zero value means "no front was probed" and
+	// keeps the Bash-parity default profile (modern: split `http2 on;` + QUIC),
+	// which the bundled managed build accepts. A conclusive probe of an older
+	// build sets Probed and HTTP2Directive=false to select the legacy listen
+	// form; a stream-front install is not refused on an inconclusive probe —
+	// the post-install `nginx -t` verification remains the backstop.
 	Probed bool
 	// HTTP2Directive is true when the build accepts the standalone `http2 on;`
 	// directive (nginx >= 1.25.1). Older builds must use `listen ... http2`.
@@ -38,15 +40,16 @@ var nginxProbeRunner nginxProber = host.Run
 var nginxVersionRe = regexp.MustCompile(`nginx/([0-9]+)\.([0-9]+)`)
 
 // DetectNginxCapabilities probes `nginx -v` and `nginx -V` on PATH. A missing
-// binary leaves every capability false, which callers treat as a conservative
-// legacy-front profile rather than a fatal error.
+// binary leaves every capability false (the zero profile), which callers treat
+// as "nothing probed" and render with the parity-default modern profile rather
+// than a fatal error.
 func DetectNginxCapabilities(ctx context.Context) NginxCapabilities {
 	return DetectNginxCapabilitiesAt(ctx, "")
 }
 
 // DetectNginxCapabilitiesAt probes an explicit nginx binary. An empty bin
-// falls back to the PATH lookup. The same conservative all-false profile is
-// returned when the binary cannot be executed.
+// falls back to the PATH lookup. The zero (unprobed) profile is returned when
+// the binary cannot be executed.
 func DetectNginxCapabilitiesAt(ctx context.Context, bin string) NginxCapabilities {
 	cap := NginxCapabilities{}
 	path := bin
@@ -105,4 +108,73 @@ func (c NginxCapabilities) RenderFrontListen(port int, ssl bool) []string {
 		lines = append(lines, "listen "+strconv.Itoa(port)+";")
 	}
 	return lines
+}
+
+// frontListenDirectives renders the indented listen/http2 directive block for
+// the public TLS server of a capability profile. It is the single place that
+// knows both nginx directive forms: legacy builds take
+// `listen <port> ssl http2 reuseport;` with no QUIC listener; modern builds
+// (>= 1.25.1) split http2 onto its own `http2 on;` directive and get QUIC
+// listeners only when HTTP/3 was compiled in.
+func frontListenDirectives(port int, cap NginxCapabilities) string {
+	cap = cap.effectiveFront()
+	var b strings.Builder
+	p := strconv.Itoa(port)
+	if cap.HTTP2Directive {
+		b.WriteString("    listen " + p + " ssl reuseport;\n")
+		b.WriteString("    listen [::]:" + p + " ssl reuseport;\n")
+		b.WriteString("    http2 on;\n")
+		if cap.HTTP3 {
+			b.WriteString("    listen " + p + " quic reuseport;\n")
+			b.WriteString("    listen [::]:" + p + " quic reuseport;\n")
+		}
+		return b.String()
+	}
+	b.WriteString("    listen " + p + " ssl http2 reuseport;\n")
+	b.WriteString("    listen [::]:" + p + " ssl http2 reuseport;\n")
+	return b.String()
+}
+
+// effectiveFront normalizes a capability profile for rendering. The all-zero
+// value means "no front was probed": rendering then keeps the Bash-parity
+// default (modern split `http2 on;` plus QUIC listeners), which is what the
+// bundled managed Nginx accepts. A probed build reports its real flags, so an
+// older nginx (Probed=true, HTTP2Directive=false) selects the legacy form.
+func (c NginxCapabilities) effectiveFront() NginxCapabilities {
+	if !c.Probed && !c.HTTP2Directive && !c.HTTP3 && !c.StreamModule {
+		return NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true}
+	}
+	return c
+}
+
+// RetargetTLSFrontListen rewrites the listen directives of a generated TLS
+// server block to match a capability profile learned after generation (for
+// example when a managed Nginx is installed and its real binary reports a
+// different build than the pre-install probe). The rest of the site is kept
+// byte for byte and nothing is re-generated, so UUIDs and keys minted in the
+// same artifact set stay in sync.
+func RetargetTLSFrontListen(conf string, port int, cap NginxCapabilities) string {
+	if conf == "" || port < 1 || port > 65535 {
+		return conf
+	}
+	const marker = "server {\n"
+	start := strings.Index(conf, marker)
+	if start < 0 {
+		return conf
+	}
+	bodyStart := start + len(marker)
+	rest := conf[bodyStart:]
+	consumed := 0
+	for _, line := range strings.SplitAfter(rest, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "listen ") || trimmed == "http2 on;" {
+			consumed += len(line)
+			continue
+		}
+		break
+	}
+	if consumed == 0 {
+		return conf
+	}
+	return conf[:bodyStart] + frontListenDirectives(port, cap) + rest[consumed:]
 }

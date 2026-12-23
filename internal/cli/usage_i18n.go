@@ -30,12 +30,15 @@ var usageMessageKeys = map[string]string{
 	"inbound index out of range":                                                                                                      "cli.usage.inboundIndexRange",
 	"inbound is not an object":                                                                                                        "cli.usage.inboundNotObject",
 	"runtime config must be an object":                                                                                                "cli.usage.runtimeConfigObject",
+	"--fault is only permitted with a disposable sandbox --root":                                                                      "cli.usage.faultSandboxOnly",
 }
 
 // usageMessagePrefixes covers the texts that carry a value the translation must
 // keep in place rather than swallow.
 var usageMessagePrefixes = []struct{ prefix, key string }{
 	{"cannot combine --from-config with ", "cli.usage.fromConfigConflict"},
+	{"deactivate identity archive already exists; refusing to overwrite ", "cli.usage.deactivateArchiveExists"},
+	{"hand-back completed but identity sidecar could not be archived; remove it manually after verifying the entry is correct: ", "cli.usage.identityArchiveFailed"},
 }
 
 // localizedUsageMessage returns the operator-facing form of one argument

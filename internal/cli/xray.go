@@ -42,7 +42,7 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 	}
 	switch sub {
 	case "generate":
-		return xrayGenerate(opts, cfg, rest)
+		return xrayGenerate(ctx, opts, cfg, rest)
 	case "share":
 		return xrayShare(opts, cfg, rest)
 	case "relay":
@@ -80,7 +80,7 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 	}
 }
 
-func xrayGenerate(opts Options, cfg config, args []string) int {
+func xrayGenerate(ctx context.Context, opts Options, cfg config, args []string) int {
 	if from := flagValue(args, "--from-config"); from != "" {
 		return xrayAdopt(opts, cfg, args, from)
 	}
@@ -88,6 +88,14 @@ func xrayGenerate(opts Options, cfg config, args []string) int {
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 	}
+	// D-02/D-03: render the site for the front Nginx build the operator targets
+	// (--nginx-bin) or the managed binary already installed under the root. No
+	// front present keeps the conservative legacy profile.
+	caps := deploy.FrontNginxCapabilities(ctx, cfg.root, flagValue(args, "--nginx-bin"))
+	if deploy.NeedsStreamFront(spec.Mode, spec.BalanceRole) && caps.Probed && !caps.StreamModule {
+		return fail(opts, cfg, &change.UsageError{Msg: fmt.Sprintf("nginx stream module is not available on this build; %s requires the stream module", spec.Mode)})
+	}
+	spec.FrontNginx = caps
 	g, err := xraycfg.Generate(spec)
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})

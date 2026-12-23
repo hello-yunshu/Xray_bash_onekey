@@ -2,6 +2,7 @@ package xraycfg
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
@@ -89,4 +90,32 @@ func stringsJoin(lines []string) string {
 		out += l
 	}
 	return out
+}
+
+func TestRetargetTLSFrontListenSwitchesProfiles(t *testing.T) {
+	base := Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportWS, Port: 10080, WSPort: 10080, Path: "/ws", UUID: "11111111-2222-3333-4444-555555555555", Email: "audit@example.com", FrontNginx: NginxCapabilities{Probed: true}}
+	legacy, err := Generate(base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	modern := NginxCapabilities{Probed: true, HTTP2Directive: true, HTTP3: true, StreamModule: true}
+	retargeted := RetargetTLSFrontListen(legacy.NginxConf, legacy.PublicPort, modern)
+	modernSpec := base
+	modernSpec.FrontNginx = modern
+	want, err := Generate(modernSpec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if retargeted != want.NginxConf {
+		t.Fatalf("retargeted site differs from a directly rendered modern site:\n--- got ---\n%s\n--- want ---\n%s", retargeted, want.NginxConf)
+	}
+	if !strings.Contains(retargeted, "    http2 on;\n") || !strings.Contains(retargeted, "    listen 443 quic reuseport;\n") {
+		t.Fatalf("retargeted site is missing modern directives:\n%s", retargeted)
+	}
+	if back := RetargetTLSFrontListen(retargeted, legacy.PublicPort, NginxCapabilities{Probed: true}); back != legacy.NginxConf {
+		t.Fatalf("round trip back to the legacy profile differs:\n--- got ---\n%s\n--- want ---\n%s", back, legacy.NginxConf)
+	}
+	if RetargetTLSFrontListen("", legacy.PublicPort, modern) != "" {
+		t.Fatal("empty site must stay empty")
+	}
 }

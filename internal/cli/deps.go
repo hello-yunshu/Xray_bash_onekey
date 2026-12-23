@@ -244,6 +244,6 @@ func depsInstall(ctx context.Context, opts Options, cfg config, args []string) i
 			fmt.Sprintf("exit %d: %s", res.ExitCode, strings.TrimSpace(res.Stderr+res.Stdout))))
 		return 1
 	}
-	fmt.Fprintf(opts.Out, "installed via %s: %s\n", manager, strings.Join(packages, ", "))
+	fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.deps.installedVia", manager, strings.Join(packages, ", "))+"\n")
 	return 0
 }

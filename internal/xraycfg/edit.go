@@ -33,6 +33,10 @@ type EditDefaults struct {
 	// RoutingBlock is the traffic-block state loaded from traffic_blocker.json.
 	// Nil keeps the pre-C2 contract: any routing diff is refused.
 	RoutingBlock *BlockState
+	// FrontNginx is the probed capability profile of the Nginx front that will
+	// serve a re-rendered site. Zero keeps the conservative legacy profile so
+	// an unknown front never receives directives it may reject.
+	FrontNginx NginxCapabilities
 }
 
 // EditRequest carries the operator overrides for `xray config edit`. Zero
@@ -944,6 +948,7 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 		KeyFile:      base.KeyFile,
 		Path:         defaultPath,
 		ServiceName:  defaultGRPCService,
+		FrontNginx:   base.FrontNginx,
 	}
 	if base.Mode == ModeTLS {
 		// TLS keeps Xray on a pool port; the public port lives in Nginx. When

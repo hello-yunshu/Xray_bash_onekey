@@ -111,7 +111,7 @@ var commandFlags = map[string]flagSpec{
 	"change recover": specOf(nil, "container"),
 
 	"xray generate": specOf(
-		append(append([]string{}, installSpecValues...), "out", "nginx-out", "fragments-out", "from-config"),
+		append(append([]string{}, installSpecValues...), "out", "nginx-out", "fragments-out", "from-config", "nginx-bin"),
 		"force", "allow-non-loopback"),
 	"xray install": specOf(
 		append(append([]string{}, installSpecValues...), "binary", "nginx-bin", "local-ip", "listen-port"),

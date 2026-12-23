@@ -274,9 +274,12 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// Generate even when the runtime config is preserved: Nginx-front modes need
 	// fresh fragments for verification, and a preserved config must not block
 	// the reinstall (Bash rewrites its fragments on every run as well).
-	// D-02/D-03: probe the front Nginx build once before rendering. A probe
-	// failure leaves the all-false conservative legacy profile.
-	frontCaps := detectFrontNginx(ctx, spec.NginxBin)
+	// D-02/D-03: probe the front Nginx build once before rendering. An
+	// explicit --nginx-bin or an already installed managed binary is probed;
+	// a fresh managed install is probed again right after it lands, because
+	// the binary that will serve the front did not exist yet. A probe failure
+	// leaves the all-false conservative legacy profile.
+	frontCaps := FrontNginxCapabilities(ctx, paths.Root, spec.NginxBin)
 	// Refuse only when the probe positively reports the stream module missing;
 	// an inconclusive probe falls through to the post-install `nginx -t` check.
 	if needsStreamFront(spec.Mode, spec.BalanceRole) && frontCaps.Probed && !frontCaps.StreamModule {
@@ -470,6 +473,24 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		rep.NginxDir = installed.ConfDir
 		rep.NginxVerified = installed.Verified
 		rep.Warnings = append(rep.Warnings, installed.Warnings...)
+		// D-02/D-03: the pre-install probe could not see a genuinely fresh
+		// managed binary. Probe the binary that was just installed: a build
+		// without the stream module is refused before any site or runtime file
+		// is written, and a different TLS-front profile retargets only the
+		// listen directives of the site generated a moment ago.
+		probeBin := installed.BinaryPath
+		if probeBin == "" {
+			probeBin = managedNginxBinary(paths.Root)
+		}
+		if probeBin != "" {
+			installedCaps := detectFrontNginx(ctx, probeBin)
+			if installedCaps.Probed && needsStreamFront(spec.Mode, spec.BalanceRole) && !installedCaps.StreamModule {
+				return rep, fmt.Errorf("installed managed Nginx lacks the stream module required by %s; managed Nginx is installed at %s and can be removed with 'idleleo xray uninstall'", spec.Mode, rep.NginxDir)
+			}
+			if installedCaps != frontCaps && generated != nil && generated.NginxConf != "" {
+				generated.NginxConf = xraycfg.RetargetTLSFrontListen(generated.NginxConf, generated.PublicPort, installedCaps)
+			}
+		}
 	}
 
 	installedBin, err := paths.Join(binaryRel, true)
