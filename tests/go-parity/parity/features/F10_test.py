@@ -68,7 +68,7 @@ def metadata(tls, transport):
 def seed_root(root, tls, transport):
     root = Path(root)
     for sub in ("usr/local/nginx/sbin", "usr/local/nginx/conf", "usr/local/nginx/logs",
-                "etc/idleleo/v1", "etc/idleleo/conf/nginx", "etc/nginx/conf.d", "fragments"):
+                "etc/idleleo/v1", "etc/idleleo/conf/nginx", "fragments"):
         (root / sub).mkdir(parents=True, exist_ok=True)
     os.symlink("/usr/sbin/nginx", root / "usr/local/nginx/sbin/nginx")
     write_text(root / ".idleleo-phase01-sandbox", "I_ACCEPT_DISPOSABLE_SANDBOX\n")
@@ -233,8 +233,7 @@ http {{}}
     invalid = f.run([f.go, "--root", root, "xray", "tls", "--version", "9.9"])
     f.check(invalid.rc == 2, "invalid version exits 2", invalid.text[:160])
     missing = f.run([f.go, "--root", root, "xray", "tls"])
-    f.check(missing.rc == 0 and "version=" in missing.text and "mode=" in missing.text,
-            "missing --version shows the current TLS view", missing.text[:160])
+    f.check(missing.rc == 2, "missing --version exits 2", missing.text[:160])
     unknown = f.run([f.go, "--root", root, "xray", "tls", "--version", "1.3", "--bogus"])
     f.check(unknown.rc == 2, "unknown flag exits 2", unknown.text[:160])
     f.check(f.tree_digest(conf_dir) == guard_before,

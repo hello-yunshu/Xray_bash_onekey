@@ -113,3 +113,51 @@ func TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData(t *testing.T) {
 		}
 	}
 }
+
+func TestRillMLLifecycleForwardsRootedBinaryAndArguments(t *testing.T) {
+	root := t.TempDir()
+	cli := rooted(root, RelBinary)
+	if err := os.MkdirAll(filepath.Dir(cli), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cli, []byte("#!/bin/sh\nprintf '%s\\n' \"$@\"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	expected := map[string]string{
+		"status":    "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nstatus\n",
+		"install":   "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\ninstall\n--probe\nlightweight\n",
+		"upgrade":   "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nupgrade\n--probe\nlightweight\n",
+		"reinstall": "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nreinstall\n--probe\nlightweight\n",
+		"rollback":  "--json\n--rillml-root\n" + rooted(root, "var/lib/rill-xray-agent-rillml") + "\nrillml\nrollback\n",
+	}
+	for action, want := range expected {
+		out, err := RillML(t.Context(), root, action)
+		if err != nil {
+			t.Fatalf("RillML(%s): %v (%s)", action, err, out)
+		}
+		if string(out) != want {
+			t.Fatalf("RillML(%s) args:\n%s\nwant:\n%s", action, out, want)
+		}
+	}
+	if _, err := RillML(t.Context(), root, "bogus"); err == nil {
+		t.Fatal("unsupported action must fail")
+	}
+}
+
+func TestRillMLRejectsSymlinkedManagerBinary(t *testing.T) {
+	root := t.TempDir()
+	target := filepath.Join(t.TempDir(), "real-rill")
+	if err := os.WriteFile(target, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cli := rooted(root, RelBinary)
+	if err := os.MkdirAll(filepath.Dir(cli), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(target, cli); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := RillML(t.Context(), root, "status"); err == nil || !strings.Contains(err.Error(), "regular file") {
+		t.Fatalf("symlink must be rejected, err=%v", err)
+	}
+}

@@ -109,7 +109,6 @@ def main(f):
     install = write_go(
         "xray", "install", "--binary", str(xray), "--mode", "none",
         "--transport", "ws", "--path", "/f21", "--port", "443",
-        "--domain", "example.com",
         "--allow-non-loopback", "--container", "--json",
     )
     ip = f.json_of(install, "install")

@@ -12,20 +12,10 @@ import (
 func xrayTLS(ctx context.Context, opts Options, cfg config, args []string) int {
 	version := flagValue(args, "--version")
 	if version == "" {
-		// Bash -tls opens the TLS menu showing the current choice.
-		rep, err := deploy.InspectTLS(cfg.root)
-		cfg.json = cfg.json || hasFlag(args, "--json")
-		if err != nil {
-			return fail(opts, cfg, err)
-		}
-		if cfg.json {
-			return writeJSON(opts, rep)
-		}
-		fmt.Fprintf(opts.Out, "mode=%s version=%s file=%s\n", rep.Mode, rep.Version, rep.File)
-		for _, w := range rep.Warnings {
-			fmt.Fprintf(opts.Out, "warning=%s\n", w)
-		}
-		return 0
+		// Selecting a TLS version requires an explicit value; keep the
+		// documented CLI contract (usage + exit 2) for a missing option.
+		printCommandHelp(opts, cfg.lang, "xray tls", args)
+		return 2
 	}
 	if version != deploy.TLSVersion13 && version != deploy.TLSVersion12Plus {
 		// Unsupported value: print the TLS command's own usage.

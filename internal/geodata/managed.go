@@ -336,9 +336,9 @@ func Status(root, base, cron string) StatusReport {
 }
 
 // manifestMatchesAssets is true when every asset has a recorded
-// .managed-manifest.json digest that matches the current file.
+// AssetManifestRel digest that matches the current file.
 func manifestMatchesAssets(assets []AssetStatus, root string) bool {
-	raw, err := os.ReadFile(filepath.Join(root, DirRel, ".managed-manifest.json"))
+	raw, err := os.ReadFile(filepath.Join(root, AssetManifestRel))
 	if err != nil {
 		return false
 	}
@@ -378,7 +378,7 @@ func WriteAssetManifest(root, version string) error {
 	if err != nil {
 		return err
 	}
-	return writeFileAtomic(filepath.Join(dir, ".managed-manifest.json"), append(out, '\n'), 0o644)
+	return writeFileAtomic(filepath.Join(root, AssetManifestRel), append(out, '\n'), 0o644)
 }
 
 func writeFailureMarker(root, reason string) {

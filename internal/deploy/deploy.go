@@ -412,9 +412,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		localIP != "" && !nginx.IsPublicIPv4(localIP) {
 		if publicIP, pubErr := publicAddress(ctx); pubErr == nil {
 			spec.ShareHost = publicIP
-		} else {
-			rep.Warnings = append(rep.Warnings, "share host: public IP detection failed; using local address "+localIP+" (override with --domain or --local-ip): "+pubErr.Error())
 		}
+		// A failed optional probe keeps the local address, matching the
+		// Bash baseline: install still succeeds without a public-egress warning.
 	}
 	// Install the managed front before the Xray transaction. This ordering keeps
 	// the Xray runtime files untouched until Nginx is in place, but the managed

@@ -261,3 +261,22 @@ func sha256Hex(b []byte) string {
 	sum := sha256.Sum256(b)
 	return hex.EncodeToString(sum[:])
 }
+
+func TestReloadManagerInvokesSystemctlTryRestart(t *testing.T) {
+	var gotName string
+	var gotArgs []string
+	code, out := ReloadManager(func(name string, args ...string) (int, string) {
+		gotName = name
+		gotArgs = append([]string(nil), args...)
+		return 0, "reloaded"
+	})
+	if code != 0 || out != "reloaded" {
+		t.Fatalf("ReloadManager code=%d out=%q", code, out)
+	}
+	if gotName != "systemctl" || strings.Join(gotArgs, " ") != "try-restart rill-xray-agent-agent.service" {
+		t.Fatalf("unexpected reload invocation: %s %v", gotName, gotArgs)
+	}
+	if code, _ := ReloadManager(nil); code == 0 {
+		t.Fatal("nil runner must fail")
+	}
+}

@@ -323,7 +323,7 @@ func removeRillUnits(root string, rep *UninstallReport) {
 // directory and a bounded timeout (Rill boundary hardening).
 func RillML(ctx context.Context, root, action string) ([]byte, error) {
 	cli := rooted(root, RelBinary)
-	info, err := os.Stat(cli)
+	info, err := os.Lstat(cli)
 	if err != nil {
 		return nil, fmt.Errorf("Rill agent binary is not installed: %w", err)
 	}

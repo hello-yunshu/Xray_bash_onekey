@@ -135,6 +135,16 @@ func TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine(t *testing.T) {
 	if err := WriteAssetManifest(root, "v1"); err != nil {
 		t.Fatal(err)
 	}
+	entries, err := os.ReadDir(filepath.Join(root, DirRel))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != len(Assets) {
+		t.Fatalf("asset dir must not receive the manifest file: %v", entries)
+	}
+	if _, err := os.Stat(filepath.Join(root, AssetManifestRel)); err != nil {
+		t.Fatalf("asset manifest missing at %s: %v", AssetManifestRel, err)
+	}
 	rep = Status(root, "", "")
 	if rep.AssetState != StateManaged {
 		t.Fatalf("asset state = %s, want managed", rep.AssetState)

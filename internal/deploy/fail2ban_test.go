@@ -538,3 +538,63 @@ func mustManifest(t *testing.T, root string) fail2banManifest {
 	t.Helper()
 	return loadFail2banManifest(mustPaths(t, root))
 }
+
+func TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed(t *testing.T) {
+	cases := map[string]bool{
+		"203.0.113.7":         true,
+		"203.0.113.7/32":      true,
+		"10.0.0.0/8":          true,
+		"2001:db8::1":         true,
+		"2001:db8::/64":       true,
+		"999.1.1.1":           false,
+		"10.0.0.0/33":         false,
+		"2001:db8::1/129":     false,
+		"not-an-ip":           false,
+		"":                    false,
+		"192.0.2.1/255.0.0.0": false,
+	}
+	for value, want := range cases {
+		if got := validIPOrCIDR(value); got != want {
+			t.Errorf("validIPOrCIDR(%q)=%t want %t", value, got, want)
+		}
+	}
+}
+
+func TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure(t *testing.T) {
+	root := sandbox(t)
+	write := func(rel, body string) {
+		t.Helper()
+		p := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("etc/fail2ban/filter.d/nginx-no-host.conf", "[Definition]\nfailregex = ^bad$\n")
+	write("etc/fail2ban/filter.d/nginx-tls-error.conf", "[Definition]\nfailregex = ^bad$\n")
+	write("usr/local/nginx/logs/sni_error.log", "bad\n")
+	write("usr/local/nginx/logs/tls_error.log", "")
+	binDir := t.TempDir()
+	script := filepath.Join(binDir, "fail2ban-regex")
+	if err := os.WriteFile(script, []byte("#!/bin/sh\necho ok\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", binDir+":"+os.Getenv("PATH"))
+
+	checks := Fail2banRegexSelfCheck(context.Background(), root)
+	if len(checks) != 2 {
+		t.Fatalf("checks=%+v", checks)
+	}
+	if !checks[0].Tested || !checks[0].OK || checks[1].Tested || checks[1].LogPresent {
+		t.Fatalf("unexpected checks: %+v", checks)
+	}
+	if err := os.WriteFile(script, []byte("#!/bin/sh\necho regex failed\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	checks = Fail2banRegexSelfCheck(context.Background(), root)
+	if !checks[0].Tested || checks[0].OK || !strings.Contains(checks[0].Error, "regex failed") {
+		t.Fatalf("failure was not reported: %+v", checks[0])
+	}
+}

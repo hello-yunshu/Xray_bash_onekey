@@ -20,6 +20,10 @@ import (
 // VersionRel is the Bash-compatible metadata path under the managed config.
 const VersionRel = "etc/idleleo/conf/xray/geo_version.json"
 
+// AssetManifestRel is stored beside geo_version.json, outside the live
+// geodata asset directory, so the directory keeps exactly its two assets.
+const AssetManifestRel = "etc/idleleo/conf/xray/geo_assets.json"
+
 var versionTag = regexp.MustCompile(`^[A-Za-z0-9._-]{1,128}$`)
 
 // ResolveVersion pins the immutable release tag like Bash geo_update.sh. For

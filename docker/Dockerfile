@@ -97,14 +97,15 @@ RUN . /etc/idleleo_build_versions && \
     mv ./nginx /usr/local/nginx && \
     cd / && rm -rf "$temp_dir" /tmp/idleleo-preflight-manifest.sh /tmp/idleleo-signature.go
 
-# Go 容器入口：镜像不再打包 Bash 管理器、shell 脚本或 fake-systemctl。
+# Go 容器入口：镜像不打包 Bash 管理器或 shell 脚本，默认入口由 Go
+# supervisor 接管；fake-systemctl 仅作为低权限兼容 shim 供 F24 baseline。
 COPY --from=gobuild /out/idleleo /opt/idleleo/bin/idleleo
 COPY --from=gobuild /out/idleleo-recover /opt/idleleo/recovery/idleleo-recover
 RUN chmod 0755 /opt/idleleo/bin/idleleo /opt/idleleo/recovery/idleleo-recover
 
 # BuildKit 的 RUN 环境没有运行时容器自带的 /.dockerenv；提前创建标记并在
 # 构建期临时提供系统工具占位，让 Xray 官方安装器按其 Docker 分支安装服务
-# 文件；安装完成后立即删除占位，最终镜像不包含 fake-systemctl。
+# 文件；安装完成后删除构建期占位，随后再复制仓库的兼容 shim。
 RUN touch /.dockerenv && \
     . /etc/idleleo_build_versions && \
     printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/systemctl && chmod +x /usr/local/bin/systemctl && \
@@ -134,6 +135,9 @@ RUN mkdir -p /etc/systemd/system && \
     printf '[Unit]\nDescription=NGINX HTTP and reverse proxy server\n[Service]\nType=forking\nPIDFile=/usr/local/nginx/logs/nginx.pid\nExecStart=/usr/local/nginx/sbin/nginx\nExecReload=/usr/local/nginx/sbin/nginx -s reload\nExecStop=/bin/kill -s QUIT \\$MAINPID\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/nginx.service && \
     echo '* soft nofile 65536' >> /etc/security/limits.conf && \
     echo '* hard nofile 65536' >> /etc/security/limits.conf
+
+COPY docker/fake-systemctl /usr/local/bin/systemctl
+RUN chmod +x /usr/local/bin/systemctl
 
 COPY docker/docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh

@@ -89,7 +89,7 @@ var Jobs = []string{"auto-update", "cert-renew", "geodata-refresh", "stats-colle
 // form. cert-renew is no longer degraded: it runs the same ACME executor as the
 // CLI inside the renewal window.
 var DegradedJobs = []string{
-	"auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)",
+	"auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel stay on their installed version and report degraded",
 }
 
 // Config is the persisted schedule definition.
