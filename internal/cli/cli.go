@@ -135,10 +135,16 @@ func Run(ctx context.Context, args []string, opts Options) int {
 	}
 	// Subcommand help must never fall through to command execution; without
 	// this, `xray generate --help` was parsed as a generation request.
+	helpLang := cfg.lang
+	if os.Getenv("IDLELEO_ASCII") == "1" {
+		// G-03: ASCII is an explicit terminal capability fallback; keep help
+		// and prompts in English, consistent with the menu session config.
+		helpLang = "en"
+	}
 	for _, arg := range rest {
 		if arg == "--help" || arg == "-h" {
-			if !printCommandHelp(opts, cfg.lang, cmd, rest) {
-				printHelp(opts, cfg.lang)
+			if !printCommandHelp(opts, helpLang, cmd, rest) {
+				printHelp(opts, helpLang)
 			}
 			return 0
 		}
@@ -158,6 +164,12 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 		key = "cli.help.update"
 	case "rill":
 		key = "cli.help.rill"
+	case "language":
+		key = "cli.help.language"
+	case "deps":
+		key = "cli.help.deps"
+	case "uninstall":
+		key = "cli.help.uninstall"
 	case "xray":
 		if len(args) >= 2 && args[0] == "logs" && args[1] == "clean" {
 			key = "cli.help.xray.logs.clean"
@@ -168,6 +180,9 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 	}
 	if key != "" {
 		printWrappedHelp(opts, i18n.T(lang, key))
+		if children := helpChildren(cmd); len(children) > 0 {
+			printWrappedHelp(opts, i18n.T(lang, "cli.help.command", cmd+" <subcommand> [options]", strings.Join(children, " ")))
+		}
 		return true
 	}
 	path := commandHelpPath(cmd, args)
@@ -175,19 +190,7 @@ func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
 	if !ok {
 		// Container commands (xray, xray user, backup, fail2ban, ...) list their
 		// real child commands so the operator can discover the next word.
-		var children []string
-		seen := map[string]bool{}
-		prefix := path + " "
-		for candidate := range commandFlags {
-			if !strings.HasPrefix(candidate, prefix) {
-				continue
-			}
-			child := strings.SplitN(strings.TrimPrefix(candidate, prefix), " ", 2)[0]
-			if child != "" && !seen[child] {
-				seen[child] = true
-				children = append(children, child)
-			}
-		}
+		children := helpChildren(path)
 		if len(children) == 0 {
 			return false
 		}
@@ -226,6 +229,26 @@ func printWrappedHelp(opts Options, text string) {
 		}
 		writeWrapped(opts.Out, line, terminalColumns(opts))
 	}
+}
+
+// helpChildren returns the sorted direct child command names registered under
+// path, e.g. "stats" -> ["disable","enable","repair-listen","reset"].
+func helpChildren(path string) []string {
+	var children []string
+	seen := map[string]bool{}
+	prefix := path + " "
+	for candidate := range commandFlags {
+		if !strings.HasPrefix(candidate, prefix) {
+			continue
+		}
+		child := strings.SplitN(strings.TrimPrefix(candidate, prefix), " ", 2)[0]
+		if child != "" && !seen[child] {
+			seen[child] = true
+			children = append(children, child)
+		}
+	}
+	sort.Strings(children)
+	return children
 }
 
 // commandHelpPath resolves the longest known command path from the tokens
@@ -333,6 +356,11 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		return changeCommand(ctx, opts, cfg, a, args)
 	case "xray":
 		return xrayCommand(ctx, opts, cfg, a, args)
+	case "uninstall":
+		// Top-level all-in-one entry: routes to the Xray/Nginx/cert/config
+		// uninstall flow. Default keeps the Nginx site config and the
+		// preserved Xray config; --purge removes the managed state as well.
+		return xrayCommand(ctx, opts, cfg, a, append([]string{"uninstall"}, args...))
 	case "fail2ban":
 		return fail2banCommand(ctx, opts, cfg, args)
 	case "bridge":
@@ -347,6 +375,8 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		return statsCommand(ctx, opts, cfg, args)
 	case "service":
 		return serviceCommand(ctx, opts, cfg, args)
+	case "deps":
+		return depsCommand(ctx, opts, cfg, args)
 	case "container":
 		return containerCommand(ctx, opts, cfg, args)
 	case "net":

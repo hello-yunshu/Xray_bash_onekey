@@ -365,6 +365,21 @@ func Deactivate(opts DeactivateOptions) (DeactivateReport, error) {
 	}
 	report.MetadataArchive = archive
 	report.Actions = append(report.Actions, "archived manager metadata to "+archive)
+
+	// E-05: the non-metadata identity sidecar is a manager-owned record too.
+	// Leaving it behind after deactivation would leak Reality client identity
+	// state into the Bash-owned root; archive it next to the metadata instead.
+	identitySource := mustResolve(opts.Root, store.IdentityFile)
+	if _, statErr := os.Lstat(identitySource); statErr == nil {
+		identityArchive := filepath.Join(filepath.Dir(archive), "identity.deactivated.json")
+		if _, statErr := os.Lstat(identityArchive); statErr == nil {
+			return report, &Error{Code: 13, Msg: "deactivate identity archive already exists; refusing to overwrite " + identityArchive}
+		}
+		if err := os.Rename(identitySource, identityArchive); err != nil {
+			return report, &Error{Code: 13, Msg: "hand-back completed but identity sidecar could not be archived; remove it manually after verifying the entry is correct: " + identitySource, Err: err}
+		}
+		report.Actions = append(report.Actions, "archived identity sidecar to "+identityArchive)
+	}
 	if _, err := os.Lstat(mustResolve(opts.Root, installedRel)); err == nil {
 		report.Actions = append(report.Actions,
 			"kept the installed Go binary for a later re-activation")

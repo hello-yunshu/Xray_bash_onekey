@@ -23577,6 +23577,160 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "3e6e43b36f15adc8c54c928376611ce25d06c5cb3e8dacd47329a885b3525604"
+    },
+    "cli.deps.usage": {
+      "source": "usage: idleleo deps check | install [--yes] [--container]",
+      "context": "Go CLI deps command: usage line for check/install",
+      "translations": {
+        "en": "usage: idleleo deps check | install [--yes] [--container]",
+        "zh": "用法：idleleo deps check | install [--yes] [--container]",
+        "fr": "usage : idleleo deps check | install [--yes] [--container]",
+        "fa": "استفاده: idleleo deps check | install [--yes] [--container]",
+        "ru": "использование: idleleo deps check | install [--yes] [--container]",
+        "ko": "사용법: idleleo deps check | install [--yes] [--container]"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "94b6299d9d30688d45cd6de6388554506c2e2ec24ebe99f832aad25187117e16"
+    },
+    "cli.deps.allPresent": {
+      "source": "all required dependencies are present",
+      "context": "Go CLI deps command: every required binary resolves",
+      "translations": {
+        "en": "all required dependencies are present",
+        "zh": "所有必需依赖均已安装",
+        "fr": "toutes les dépendances requises sont présentes",
+        "fa": "همه وابستگی‌های مورد نیاز موجودند",
+        "ru": "все необходимые зависимости на месте",
+        "ko": "모든 필수 의존성이 설치되어 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1bd4579abeca805f9c7e060638f42c6f095e3df6c130873aa17622f81acd4325"
+    },
+    "cli.deps.missing": {
+      "source": "missing dependencies: %s",
+      "context": "Go CLI deps command: listed missing binaries",
+      "translations": {
+        "en": "missing dependencies: %s",
+        "zh": "缺少依赖：%s",
+        "fr": "dépendances manquantes : %s",
+        "fa": "وابستگی‌های ناقص: %s",
+        "ru": "отсутствующие зависимости: %s",
+        "ko": "누락된 의존성: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4bc270854479ccb638394e47ec2899ad6350603bd716c791608c6fa244728c87"
+    },
+    "cli.deps.install.sandboxRefused": {
+      "source": "deps install manages packages on the real host; it cannot run against a sandbox root",
+      "context": "Go CLI deps install: sandbox root cannot run a host package manager",
+      "translations": {
+        "en": "deps install manages packages on the real host; it cannot run against a sandbox root",
+        "zh": "deps install 在真实主机上管理软件包，不能在沙箱根目录中运行",
+        "fr": "deps install gère les paquets sur l’hôte réel ; il ne peut pas s’exécuter sur une racine de bac à sable",
+        "fa": "deps install بسته‌ها را روی میزبان واقعی مدیریت می‌کند؛ روی ریشه جعبه‌شنی اجرا نمی‌شود",
+        "ru": "deps install управляет пакетами на реальном хосте; его нельзя запускать в корне песочницы",
+        "ko": "deps install은 실제 호스트에서 패키지를 관리하며 샌드박스 루트에서는 실행할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f35dd3ae8fa2d4314d33ab887139685748d27dcfb49531915519d5b892cf7d09"
+    },
+    "cli.deps.install.rootRequired": {
+      "source": "root is required to install packages",
+      "context": "Go CLI deps install: non-root caller refused",
+      "translations": {
+        "en": "root is required to install packages",
+        "zh": "安装软件包需要 root 权限",
+        "fr": "root est requis pour installer des paquets",
+        "fa": "نصب بسته‌ها نیازمند root است",
+        "ru": "для установки пакетов нужен root",
+        "ko": "패키지 설치에는 root 권한이 필요합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b44a4c0dae96d2c0d055cd438feb7ff5d7c81a74802af11ba44411b5c4fdce64"
+    },
+    "cli.deps.install.confirm": {
+      "source": "pass --yes to acknowledge package installation",
+      "context": "Go CLI deps install: explicit acknowledgement required",
+      "translations": {
+        "en": "pass --yes to acknowledge package installation",
+        "zh": "传入 --yes 确认安装软件包",
+        "fr": "indiquez --yes pour confirmer l’installation des paquets",
+        "fa": "برای تأیید نصب بسته‌ها --yes را بدهید",
+        "ru": "передайте --yes для подтверждения установки пакетов",
+        "ko": "패키지 설치를 확인하려면 --yes를 전달하세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b085d3767f1ad9d8d36e91d304bd0c7b12bd8174816604e09ef8c421883db84b"
+    },
+    "cli.deps.install.unsupportedManager": {
+      "source": "no supported package manager was detected; install the required packages manually",
+      "context": "Go CLI deps install: no detectable package manager",
+      "translations": {
+        "en": "no supported package manager was detected; install the required packages manually",
+        "zh": "未检测到受支持的包管理器，请手动安装所需软件包",
+        "fr": "aucun gestionnaire de paquets pris en charge n’a été détecté ; installez les paquets requis manuellement",
+        "fa": "هیچ مدیر بسته پشتیبانی‌شده‌ای شناسایی نشد؛ بسته‌های مورد نیاز را دستی نصب کنید",
+        "ru": "поддерживаемый менеджер пакетов не обнаружен; установите нужные пакеты вручную",
+        "ko": "지원하는 패키지 관리자가 감지되지 않았습니다. 필요한 패키지를 수동으로 설치하세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f87ff1fb92ede9bffc38764fed7074b9f0e843d4fbdd51ec4054e68033026f90"
+    },
+    "cli.deps.install.failed": {
+      "source": "dependency installation failed: %s",
+      "context": "Go CLI deps install: package manager returned failure",
+      "translations": {
+        "en": "dependency installation failed: %s",
+        "zh": "依赖安装失败：%s",
+        "fr": "échec de l’installation des dépendances : %s",
+        "fa": "نصب وابستگی‌ها ناموفق بود: %s",
+        "ru": "сбой установки зависимостей: %s",
+        "ko": "의존성 설치 실패: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "283d2d315db9e214fd645b0f2c7baa36f29ae5dd512619fd46f9c0d37819d30f"
+    },
+    "cli.help.deps": {
+      "source": "deps check lists missing required binaries without writing. deps install installs the whitelisted packages through the detected host package manager.",
+      "context": "Go CLI deps help: what check and install do",
+      "translations": {
+        "en": "deps check lists missing required binaries without writing. deps install installs the whitelisted packages through the detected host package manager.",
+        "zh": "deps check 只读列出缺失的必需二进制程序；deps install 通过检测到的主机包管理器安装白名单软件包。",
+        "fr": "deps check liste les binaires requis manquants sans écrire. deps install installe les paquets de la liste blanche via le gestionnaire de paquets détecté.",
+        "fa": "deps check باینری‌های مورد نیاز ناقص را بدون نوشتن فهرست می‌کند. deps install بسته‌های مجاز را از طریق مدیر بسته شناسایی‌شده نصب می‌کند.",
+        "ru": "deps check перечисляет недостающие нужные бинарники без записи. deps install устанавливает пакеты из белого списка через найденный менеджер пакетов.",
+        "ko": "deps check는 누락된 필수 바이너리를 변경 없이 나열합니다. deps install은 감지된 호스트 패키지 관리자를 통해 화이트리스트 패키지를 설치합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "81e4fc46fc0a0b84a92c4b76ad1b1b04c991650d4a55673822dbeba334a9af90"
+    },
+    "cli.help.language": {
+      "source": "language show prints the active locale. language set <locale> [--container] persists zh, en, fr, fa, ru, ko.",
+      "context": "Go CLI language help: show and set subcommands",
+      "translations": {
+        "en": "language show prints the active locale. language set <locale> [--container] persists zh, en, fr, fa, ru, ko.",
+        "zh": "language show 显示当前语言；language set <locale> [--container] 持久化 zh、en、fr、fa、ru、ko。",
+        "fr": "language show affiche la locale active. language set <locale> [--container] enregistre zh, en, fr, fa, ru, ko.",
+        "fa": "language show زبان فعلی را نمایش می‌دهد. language set <locale> [--container] زبان‌های zh, en, fr, fa, ru, ko را ذخیره می‌کند.",
+        "ru": "language show выводит текущую локаль. language set <locale> [--container] сохраняет zh, en, fr, fa, ru, ko.",
+        "ko": "language show는 현재 로케일을 표시합니다. language set <locale> [--container]는 zh, en, fr, fa, ru, ko를 저장합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "392a7b2a29a2b32f049d2a3e8c05eebd86f5a8b5eb542d7ea89361c4a2493885"
+    },
+    "cli.help.uninstall": {
+      "source": "uninstall removes Xray, Nginx, certificates and managed config. The default keeps the Nginx site config and preserved Xray config; --purge removes managed state as well.",
+      "context": "Go CLI uninstall help: keep/purge strategy",
+      "translations": {
+        "en": "uninstall removes Xray, Nginx, certificates and managed config. The default keeps the Nginx site config and preserved Xray config; --purge removes managed state as well.",
+        "zh": "uninstall 移除 Xray、Nginx、证书和受管配置。默认保留 Nginx 站点配置和已保留的 Xray 配置；--purge 同时清除受管状态。",
+        "fr": "uninstall supprime Xray, Nginx, les certificats et la configuration gérée. Par défaut, la configuration de site Nginx et la configuration Xray conservée sont gardées ; --purge supprime aussi l’état géré.",
+        "fa": "uninstall، Xray، Nginx، گواهی‌نامه‌ها و پیکربندی مدیریت‌شده را حذف می‌کند. پیش‌فرض پیکربندی سایت Nginx و پیکربندی حفظ‌شده Xray را نگه می‌دارد؛ --purge وضعیت مدیریت‌شده را هم حذف می‌کند.",
+        "ru": "uninstall удаляет Xray, Nginx, сертификаты и управляемую конфигурацию. По умолчанию конфигурация сайта Nginx и сохранённая конфигурация Xray остаются; --purge дополнительно удаляет управляемое состояние.",
+        "ko": "uninstall은 Xray, Nginx, 인증서, 관리 config를 제거합니다. 기본값은 Nginx 사이트 config와 보존된 Xray config를 유지하며, --purge는 관리 상태도 제거합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "75bda24efa1a2fb21a22177a0f3859d6ed0aa528e564dfa38892ff1d566f0926"
     }
   },
   "translationAcceptance": {

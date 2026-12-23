@@ -656,3 +656,34 @@ func TestNewDNSProviderRejectsUnsafeHookPaths(t *testing.T) {
 		t.Fatalf("safe absolute hook was rejected: %v", err)
 	}
 }
+
+// TestExecDNSProviderDoesNotInheritCallerEnv pins F-02: the DNS hook receives
+// only the fixed minimal env; caller proxy/operator variables must not leak.
+func TestExecDNSProviderDoesNotInheritCallerEnv(t *testing.T) {
+	dir := t.TempDir()
+	envLog := filepath.Join(dir, "env.log")
+	hook := filepath.Join(dir, "hook.sh")
+	if err := os.WriteFile(hook, []byte("#!/bin/sh\n/usr/bin/env >> '"+envLog+"'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("IDLELEO_AUDIT_LEAK", "present")
+	t.Setenv("http_proxy", "http://127.0.0.1:9999")
+	provider := &execDNSProvider{program: hook, propagationTimeout: time.Second, pollingInterval: 100 * time.Millisecond}
+	if err := provider.Present(context.Background(), "example.test", "token", "key-auth"); err != nil {
+		t.Fatalf("present: %v", err)
+	}
+	raw, err := os.ReadFile(envLog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, leak := range []string{"IDLELEO_AUDIT_LEAK", "http_proxy"} {
+		if strings.Contains(string(raw), leak) {
+			t.Fatalf("caller env leaked into hook subprocess: %q in %q", leak, raw)
+		}
+	}
+	for _, want := range []string{"HOME=/", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LANG=C.UTF-8"} {
+		if !strings.Contains(string(raw), want) {
+			t.Fatalf("minimal env missing %q in %q", want, raw)
+		}
+	}
+}

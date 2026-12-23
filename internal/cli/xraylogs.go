@@ -25,7 +25,9 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 	case "show":
 		kind := flagValue(rest, "--kind")
 		if kind == "" {
-			return usage(opts, cfg.lang, "help")
+			// Bash opens the access log by default; an omitted --kind follows
+			// that default instead of refusing the read-only view.
+			kind = "access"
 		}
 		lines := 20
 		if raw := flagValue(rest, "--lines"); raw != "" {

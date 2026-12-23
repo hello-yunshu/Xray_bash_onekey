@@ -24,6 +24,15 @@ type Channel struct {
 	// Components optionally maps a component name to its own signed manifest
 	// URL so a single channel can drive both Xray and Nginx automation (C10).
 	Components map[string]string `json:"components,omitempty"`
+	// VersionsURL optionally points at the channel's own versions metadata
+	// JSON (the source for the layer-2 known-good tested version). When
+	// empty the manager uses the production endpoints; a custom channel that
+	// mirrors the API repo should set this so the rollback target follows the
+	// channel identity instead of the default source (B-R2).
+	VersionsURL string `json:"versionsUrl,omitempty"`
+	// ComponentsVersions optionally overrides the versions metadata source per
+	// component, mirroring Components.
+	ComponentsVersions map[string]string `json:"componentsVersions,omitempty"`
 }
 
 // ManifestURLFor returns the configured manifest URL for one component,
@@ -33,6 +42,16 @@ func (c Channel) ManifestURLFor(component string) string {
 		return u
 	}
 	return strings.TrimSpace(c.ManifestURL)
+}
+
+// VersionsURLFor returns the configured versions metadata URL for one component,
+// falling back to the shared VersionsURL. An empty result means the caller
+// should use the production default endpoints rather than guessing a mirror.
+func (c Channel) VersionsURLFor(component string) string {
+	if u := strings.TrimSpace(c.ComponentsVersions[component]); u != "" {
+		return u
+	}
+	return strings.TrimSpace(c.VersionsURL)
 }
 
 func LoadChannel(root string) (Channel, error) {
@@ -75,6 +94,19 @@ func LoadChannel(root string) (Channel, error) {
 		}
 		if err := release.ValidateManifestURL(u); err != nil {
 			return Channel{}, fmt.Errorf("component update manifest URL for %s: %w", component, err)
+		}
+	}
+	if ch.VersionsURL != "" {
+		if err := release.ValidateManifestURL(ch.VersionsURL); err != nil {
+			return Channel{}, fmt.Errorf("component update versions URL: %w", err)
+		}
+	}
+	for component, u := range ch.ComponentsVersions {
+		if component != KindXray && component != KindNginx {
+			return Channel{}, fmt.Errorf("component update channel has unknown versions component %q", component)
+		}
+		if err := release.ValidateManifestURL(u); err != nil {
+			return Channel{}, fmt.Errorf("component update versions URL for %s: %w", component, err)
 		}
 	}
 	return ch, nil

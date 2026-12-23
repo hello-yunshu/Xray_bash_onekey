@@ -763,7 +763,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
 		return fail(err)
 	}
-	if err := writeFileAtomic(metaPath, metaBytes, 0o644); err != nil {
+	if err := writeFileAtomic(metaPath, metaBytes, store.MetadataFileMode); err != nil {
 		return fail(err)
 	}
 

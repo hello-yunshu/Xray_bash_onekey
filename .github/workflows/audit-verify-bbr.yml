@@ -1,12 +1,17 @@
 name: audit-verify-bbr
-
-# Verification only for audit/pre-release-20261220. Exercises the managed BBR
-# switch, sysctl boot replay persistence and rollback on the runner kernel.
-# No release, tag or main-branch mutation is performed here.
+# Acceptance verification. Push triggers are limited to audit branches: the
+# legacy audit/pre-release-20261220 and the current audit/final-deep-audit-20261223.
+# Heavy systemd/network/relay/arm64/docker/BBR jobs do not auto-run on main;
+# workflow_dispatch covers manual runs against main or a candidate ref.
 on:
   push:
     branches:
+      # Legacy audit branch (historical evidence only) and the current audit
+      # branch. These heavy acceptance jobs do NOT auto-run on every main
+      # push; use workflow_dispatch to run them manually against main or any
+      # candidate ref. No release, tag or main-branch mutation is performed.
       - audit/pre-release-20261220
+      - audit/final-deep-audit-20261223
   workflow_dispatch:
 
 permissions:
@@ -72,4 +77,4 @@ jobs:
           path: |
             bbr.log
             bbr-diagnostics.log
-          if-no-files-found: warn
+          if-no-files-found: error

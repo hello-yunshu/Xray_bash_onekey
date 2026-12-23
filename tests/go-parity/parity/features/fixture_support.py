@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 import traceback
+from datetime import datetime, timezone
 from pathlib import Path
 
 TOTAL_BUDGET = 200  # seconds; the gate kills the fixture at 240
@@ -203,6 +204,29 @@ class Fixture:
         self.need(False, "xray binary not found; pass --xray-bin or set IDLELEO_XRAY_BIN")
         return None
 
+    def _product_commit(self):
+        """Commit the built binary came from, for evidence binding (H-03).
+
+        Precedence: explicit IDLELEO_PRODUCT_COMMIT env -> HEAD of the bash
+        baseline checkout -> HEAD of the current working directory. Falls back
+        to 'unknown' when no Git checkout can be resolved; a smoke gate may
+        refuse evidence that does not bind to the expected commit.
+        """
+        explicit = os.environ.get("IDLELEO_PRODUCT_COMMIT", "").strip()
+        if explicit:
+            return explicit
+        for repo in (self.bash_repo, Path.cwd()):
+            if repo is None:
+                continue
+            try:
+                r = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                                   capture_output=True, text=True, timeout=15)
+                if r.returncode == 0 and r.stdout.strip():
+                    return r.stdout.strip()
+            except OSError:
+                continue
+        return "unknown"
+
     # -- evidence -------------------------------------------------------------
     def tree_digest(self, root):
         root = Path(root)
@@ -230,6 +254,8 @@ class Fixture:
             "fixture": self.fid,
             "goBin": str(self.go),
             "goBinSha256": sha256(self.go) if self.go.is_file() else "",
+            "productCommit": self._product_commit(),
+            "generatedAt": datetime.now(timezone.utc).isoformat(),
             "bashRepo": str(self.bash_repo or ""),
             "hostMachine": platform.machine(),
             "passed": self.passed,

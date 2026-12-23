@@ -23,7 +23,7 @@ func TestSpecFromFlagsRejectsExplicitZeroPorts(t *testing.T) {
 }
 
 func TestManualNginxTestedVersionHonorsExplicitFlags(t *testing.T) {
-	version, source := manualNginxTestedVersion(context.Background(), []string{
+	version, source := manualNginxTestedVersion(context.Background(), "", []string{
 		"--tested-version", "2026.10.15.7679",
 		"--tested-manifest-url", "https://example.invalid/release-manifest.json",
 	})

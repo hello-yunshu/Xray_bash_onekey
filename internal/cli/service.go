@@ -39,7 +39,7 @@ func serviceCommand(ctx context.Context, opts Options, cfg config, args []string
 			fmt.Fprintf(opts.Out, "%s active=%s enabled=%s\n", u.Unit, u.Active, u.Enabled)
 		}
 		return 0
-	case "start", "stop", "restart", "reload":
+	case "start", "stop", "restart", "reload", "enable", "disable":
 		if cfg.root != "/" {
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.service.realRootOnly")+"\n")
 			return 2

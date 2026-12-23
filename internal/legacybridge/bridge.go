@@ -483,6 +483,14 @@ func writeSnapshot(root string, audit Audit) error {
 	if err := writeAtomic(filepath.Join(dir, "cron.project.lines"), []byte(strings.Join(lines, "\n")), 0o640); err != nil {
 		return err
 	}
+	// E-07: snapshot the full original crontab row order so restoreCron can
+	// put project lines back at their original positions instead of pushing
+	// every non-project line to the top.
+	if original, err := os.ReadFile(mustResolve(root, crontabRel)); err == nil {
+		if err := writeAtomic(filepath.Join(dir, "cron.original"), append(original, '\n'), 0o640); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -1729,7 +1737,8 @@ func restoreEntry(root string) error {
 }
 
 func restoreCron(root string) error {
-	removed, err := os.ReadFile(filepath.Join(mustResolve(root, snapshotRel), "cron.project.lines"))
+	snapDir := mustResolve(root, snapshotRel)
+	removed, err := os.ReadFile(filepath.Join(snapDir, "cron.project.lines"))
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil
@@ -1744,9 +1753,62 @@ func restoreCron(root string) error {
 		}
 		return err
 	}
-	kept := []string{}
+
+	projectSnapshot := strings.Split(strings.TrimRight(string(removed), "\n"), "\n")
+	currentNonProject := map[string]bool{}
 	for _, line := range strings.Split(string(current), "\n") {
 		if !isProjectCronLine(line) {
+			currentNonProject[line] = true
+		}
+	}
+
+	// E-07: when the original row order was captured, walk it so project lines
+	// return to their original positions; third-party lines that survived keep
+	// their original slots, and any lines added after the prepare snapshot are
+	// appended at the end.
+	originalBytes, err := os.ReadFile(filepath.Join(snapDir, "cron.original"))
+	if err != nil {
+		return restoreCronLegacyOrder(currentNonProject, projectSnapshot, cronPath)
+	}
+	restored := []string{}
+	projectIdx := 0
+	for _, line := range strings.Split(string(originalBytes), "\n") {
+		if isProjectCronLine(line) {
+			if projectIdx < len(projectSnapshot) {
+				restored = append(restored, projectSnapshot[projectIdx])
+			}
+			projectIdx++
+			continue
+		}
+		if line == "" {
+			continue
+		}
+		if currentNonProject[line] {
+			restored = append(restored, line)
+		}
+	}
+	// Lines added to the live crontab after the prepare snapshot have no slot
+	// in the original order; append them after the restored original rows.
+	for line := range currentNonProject {
+		if line == "" {
+			continue
+		}
+		if !lineInList(originalBytes, line) {
+			restored = append(restored, line)
+		}
+	}
+	if len(restored) == 0 {
+		return writeCrontab(cronPath, "")
+	}
+	return writeCrontab(cronPath, strings.Join(restored, "\n")+"\n")
+}
+
+// restoreCronLegacyOrder is the pre-E-07 behavior kept for snapshots that do
+// not capture cron.original: non-project lines first, project lines appended.
+func restoreCronLegacyOrder(currentNonProject map[string]bool, projectSnapshot []string, cronPath string) error {
+	kept := make([]string, 0, len(currentNonProject))
+	for line := range currentNonProject {
+		if line != "" {
 			kept = append(kept, line)
 		}
 	}
@@ -1756,7 +1818,7 @@ func restoreCron(root string) error {
 	for len(kept) > 0 && kept[len(kept)-1] == "" {
 		kept = kept[:len(kept)-1]
 	}
-	for _, line := range strings.Split(strings.TrimRight(string(removed), "\n"), "\n") {
+	for _, line := range projectSnapshot {
 		if line != "" {
 			kept = append(kept, line)
 		}
@@ -1765,6 +1827,15 @@ func restoreCron(root string) error {
 		return writeCrontab(cronPath, "")
 	}
 	return writeCrontab(cronPath, strings.Join(kept, "\n")+"\n")
+}
+
+func lineInList(content []byte, line string) bool {
+	for _, candidate := range strings.Split(string(content), "\n") {
+		if candidate == line {
+			return true
+		}
+	}
+	return false
 }
 
 // rewriteCrontab removes only project lines Go can execute, and keeps the

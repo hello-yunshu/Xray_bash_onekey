@@ -203,6 +203,14 @@ jobs:
           [[ -s "$sums" ]] || { echo "SHA256SUMS was not built" >&2; rm -f "$key"; exit 1; }
           sig_b64=$(openssl pkeyutl -sign -inkey "$key" -rawin -in "$sums" | base64 -w0)
           printf 'ed25519:%s\n' "$sig_b64" >"$RUNNER_TEMP/go-release/SHA256SUMS.sig"
+          # Per-arch bridge-asset manifests carry an independent detached
+          # Ed25519 signature (bridgeSignature), the same canonical form as the
+          # release manifest. The installer verifies this before reading any
+          # pinned digest, so a tampered manifest cannot self-attest a hash.
+          for f in "$RUNNER_TEMP"/go-release/bridge-asset-linux-*.json; do
+            bash scripts/sign_json_ed25519.sh "$f" "$key" bridgeSignature >"$f.signed"
+            mv "$f.signed" "$f"
+          done
           rm -f "$key"
           mv "$RUNNER_TEMP/manifest.signed.json" "$manifest"
           python3 - "$manifest" <<'PY'
@@ -223,6 +231,10 @@ jobs:
           # against signature.go before the release becomes immutable.
           bash scripts/preflight_manifest_signature.sh \
             "$RUNNER_TEMP/go-release/manifest.json" internal/release/signature.go
+          for f in "$RUNNER_TEMP"/go-release/bridge-asset-linux-*.json; do
+            bash scripts/preflight_manifest_signature.sh \
+              "$f" internal/release/signature.go bridgeSignature
+          done
 
       - name: Create the immutable Go release
         working-directory: current

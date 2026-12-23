@@ -421,10 +421,15 @@ func terminalQR(link, lang string) (string, error) {
 	if _, err := exec.LookPath("qrencode"); err != nil {
 		return "", errors.New("qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)")
 	}
-	cmd := exec.Command("qrencode", "-o", "-", "-t", "utf8")
+	// Bound the QR helper with a context timeout and capped buffers so a hung
+	// or noisy subprocess cannot hold the CLI open or flood diagnostic output.
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "qrencode", "-o", "-", "-t", "utf8")
 	cmd.Stdin = strings.NewReader(link)
-	var out, stderr bytes.Buffer
+	var out, stderr boundedBuffer
 	cmd.Stdout, cmd.Stderr = &out, &stderr
+	cmd.WaitDelay = time.Second
 	if err := cmd.Run(); err != nil {
 		if msg := strings.TrimSpace(stderr.String()); msg != "" {
 			return "", fmt.Errorf("qrencode failed: %v: %s", err, msg)
@@ -433,6 +438,28 @@ func terminalQR(link, lang string) (string, error) {
 	}
 	return out.String(), nil
 }
+
+// boundedBuffer caps captured subprocess output so a noisy helper cannot grow
+// an unbounded buffer inside the CLI.
+type boundedBuffer struct {
+	buf bytes.Buffer
+}
+
+const boundedBufferCap = 64 << 10
+
+func (b *boundedBuffer) Write(p []byte) (int, error) {
+	room := boundedBufferCap - b.buf.Len()
+	if room <= 0 {
+		return len(p), nil
+	}
+	if len(p) > room {
+		p = p[:room]
+	}
+	_, _ = b.buf.Write(p)
+	return len(p), nil
+}
+
+func (b *boundedBuffer) String() string { return b.buf.String() }
 
 func xrayRelay(opts Options, cfg config, args []string) int {
 	target := flagValue(args, "--target")

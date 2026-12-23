@@ -359,3 +359,39 @@ func TestCertTakeoverRunsStagingPreflight(t *testing.T) {
 		t.Fatalf("preflight=%d, want 1", preflightCalls)
 	}
 }
+
+// TestRunLegacyScriptDoesNotInheritCallerEnv pins F-02: the legacy acme.sh
+// subprocess must not receive the caller's proxy variables, BASH_ENV or other
+// operator environment; only the fixed minimal env is passed.
+func TestRunLegacyScriptDoesNotInheritCallerEnv(t *testing.T) {
+	dir := t.TempDir()
+	envLog := filepath.Join(dir, "env.log")
+	hook := filepath.Join(dir, "hook.sh")
+	if err := os.WriteFile(hook, []byte("#!/bin/sh\n/usr/bin/env >> '"+envLog+"'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("IDLELEO_AUDIT_LEAK", "present")
+	t.Setenv("http_proxy", "http://127.0.0.1:9999")
+	out, err := runLegacyScript(context.Background(), dir, []string{hook})
+	if err != nil {
+		t.Fatalf("run legacy script: %v: %s", err, out)
+	}
+	raw, err := os.ReadFile(envLog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, leak := range []string{"IDLELEO_AUDIT_LEAK", "http_proxy"} {
+		if strings.Contains(string(raw), leak) {
+			t.Fatalf("caller env leaked into subprocess: %q in %q", leak, raw)
+		}
+	}
+	for _, want := range []string{
+		"HOME=" + dir,
+		"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+		"LANG=C.UTF-8",
+	} {
+		if !strings.Contains(string(raw), want) {
+			t.Fatalf("minimal env missing %q in %q", want, raw)
+		}
+	}
+}

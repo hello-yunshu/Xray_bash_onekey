@@ -1,11 +1,21 @@
 FROM golang:1.27.4 AS gobuild
 
+# VERSION is injected into cli.Version at build time. Without it the binary
+# falls back to the development placeholder (0.2.0-phase04), so a published
+# image must never ship that string.
+ARG VERSION=0.3.0-rc.2
+
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY vendor ./vendor
 COPY cmd ./cmd
 COPY internal ./internal
-RUN CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo
+RUN CGO_ENABLED=0 go build -mod=vendor -trimpath \
+    -ldflags "-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=${VERSION}" \
+    -o /out/idleleo ./cmd/idleleo \
+ && CGO_ENABLED=0 go build -mod=vendor -trimpath \
+    -ldflags "-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=${VERSION}" \
+    -o /out/idleleo-recover ./cmd/idleleo-recover
 
 FROM debian:bookworm-20261218-slim
 
@@ -48,6 +58,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN groupadd -f nogroup && \
     id nobody >/dev/null 2>&1 || useradd -g nogroup -s /usr/sbin/nologin nobody
 
+# Ed25519 trust anchor and the fail-closed manifest verifier, reused unchanged
+# from the host release path so the Docker build cannot trust an unsigned or
+# tampered Nginx manifest. They are removed after the Nginx artifact stage.
+COPY internal/release/signature.go /tmp/idleleo-signature.go
+COPY scripts/preflight_manifest_signature.sh /tmp/idleleo-preflight-manifest.sh
+
 RUN VERSIONS_JSON=$(curl -fsSL --connect-timeout 10 --retry 2 --retry-delay 1 \
     https://cdn.jsdelivr.net/gh/hello-yunshu/Xray_bash_onekey_api@main/xray_shell_versions.json) && \
     XRAY_VERSION=${XRAY_VERSION:-$(echo "$VERSIONS_JSON" | jq -r '.xray_online_version')} && \
@@ -70,6 +86,7 @@ RUN . /etc/idleleo_build_versions && \
       *) echo "Unsupported architecture: $(dpkg --print-architecture)" && exit 1 ;; \
     esac && \
     if curl -fL -o release-manifest.json "$base_url/release-manifest.json"; then \
+      bash /tmp/idleleo-preflight-manifest.sh release-manifest.json /tmp/idleleo-signature.go && \
       manifest_filename="$(jq -r --arg arch "$nginx_arch" '.assets[]? | select(.arch == $arch) | .filename // empty' release-manifest.json | head -n 1)" && \
       manifest_sha256="$(jq -r --arg arch "$nginx_arch" '.assets[]? | select(.arch == $arch) | .sha256 // empty' release-manifest.json | head -n 1)" && \
       if [ -n "$manifest_filename" ]; then nginx_filename="$manifest_filename"; fi; \
@@ -78,14 +95,15 @@ RUN . /etc/idleleo_build_versions && \
     if [ -n "$manifest_sha256" ] && [ "$manifest_sha256" != "null" ]; then echo "$manifest_sha256  $nginx_filename" | sha256sum -c -; fi && \
     tar -xzf "$nginx_filename" && \
     mv ./nginx /usr/local/nginx && \
-    cd / && rm -rf "$temp_dir"
+    cd / && rm -rf "$temp_dir" /tmp/idleleo-preflight-manifest.sh /tmp/idleleo-signature.go
 
 COPY docker/fake-systemctl /usr/local/bin/systemctl
 RUN chmod +x /usr/local/bin/systemctl
 
 # Go 容器入口：/usr/bin/idleleo 仍是 Bash 菜单，这两个路径互不覆盖。
 COPY --from=gobuild /out/idleleo /opt/idleleo/bin/idleleo
-RUN chmod 0755 /opt/idleleo/bin/idleleo
+COPY --from=gobuild /out/idleleo-recover /opt/idleleo/recovery/idleleo-recover
+RUN chmod 0755 /opt/idleleo/bin/idleleo /opt/idleleo/recovery/idleleo-recover
 
 # BuildKit 的 RUN 环境没有运行时容器自带的 /.dockerenv；提前创建标记并提供
 # fake-systemctl，让 Xray 官方安装器按其 Docker 分支安装服务文件。

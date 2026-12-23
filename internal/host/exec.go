@@ -128,13 +128,7 @@ func Run(ctx context.Context, spec ExecSpec) (ExecResult, error) {
 
 func redact(s string) string {
 	s = privateKeyBlock.ReplaceAllString(s, "[REDACTED PRIVATE KEY BLOCK]")
-	return secretLine.ReplaceAllString(s, "$1$2=[REDACTED]")
-}
-
-// RedactDiagnostic applies the command-output secret rules plus standalone
-// UUID and share-link query masking to real-client diagnostic tails.
-func RedactDiagnostic(s string) string {
-	s = redact(s)
+	s = secretLine.ReplaceAllString(s, "$1$2=[REDACTED]")
 	s = authorizationValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = cookieHeaderValue.ReplaceAllString(s, "$1[REDACTED]")
 	s = credentialField.ReplaceAllString(s, "$1$2=[REDACTED]")
@@ -144,6 +138,12 @@ func RedactDiagnostic(s string) string {
 	s = standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
 	s = redactOpaqueCredentials(s)
 	return s
+}
+
+// RedactDiagnostic applies the command-output secret rules plus standalone
+// UUID and share-link query masking to real-client diagnostic tails.
+func RedactDiagnostic(s string) string {
+	return redact(s)
 }
 
 type limitedBuffer struct {

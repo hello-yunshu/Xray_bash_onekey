@@ -441,6 +441,7 @@ func Recover(ctx context.Context, root string, opts RecoverOptions) (RecoverRepo
 	rep.State = rec.State
 	if opts.DryRun {
 		rep.Converged = rec.State == RestoreStateCommitted || rec.State == RestoreStateRolledBack
+		warnLeftoverStages(abs, &rep)
 		return rep, nil
 	}
 	lock, err := host.AcquireUpdate(lockFileFor(abs))
@@ -453,6 +454,11 @@ func Recover(ctx context.Context, root string, opts RecoverOptions) (RecoverRepo
 		return rep, err
 	}
 	defer lock.Release()
+
+	// E-06: a hard kill leaves the restore extraction stage behind in
+	// var/tmp/restore-*. The committed/rolled-back terminal state owns that
+	// cleanup; remove any leftover stages left over from an older run.
+	cleanupLeftoverStages(abs, &rep)
 
 	switch rec.State {
 	case RestoreStateCommitted, RestoreStateRolledBack:
@@ -495,6 +501,41 @@ func Recover(ctx context.Context, root string, opts RecoverOptions) (RecoverRepo
 		rep.Converged = false
 		rep.Warnings = append(rep.Warnings, "unknown restore journal state: "+rec.State)
 		return rep, fmt.Errorf("unknown restore journal state %q", rec.State)
+	}
+}
+
+// cleanupLeftoverStages removes interrupted restore extraction stages under
+// var/tmp/restore-*. Only directories with the restore- prefix are touched.
+func cleanupLeftoverStages(root string, rep *RecoverReport) {
+	tmpDir := filepath.Join(root, "var/tmp")
+	entries, err := os.ReadDir(tmpDir)
+	if err != nil {
+		return
+	}
+	for _, e := range entries {
+		if !e.IsDir() || !strings.HasPrefix(e.Name(), "restore-") {
+			continue
+		}
+		p := filepath.Join(tmpDir, e.Name())
+		if err := os.RemoveAll(p); err != nil {
+			rep.Warnings = append(rep.Warnings, "could not remove leftover restore stage "+e.Name()+": "+err.Error())
+		}
+	}
+}
+
+// warnLeftoverStages lists interrupted restore stages without removing them
+// (dry-run mode), so the report shows what cleanup a real recover would do.
+func warnLeftoverStages(root string, rep *RecoverReport) {
+	tmpDir := filepath.Join(root, "var/tmp")
+	entries, err := os.ReadDir(tmpDir)
+	if err != nil {
+		return
+	}
+	for _, e := range entries {
+		if !e.IsDir() || !strings.HasPrefix(e.Name(), "restore-") {
+			continue
+		}
+		rep.Warnings = append(rep.Warnings, "leftover restore stage pending cleanup: "+e.Name())
 	}
 }
 

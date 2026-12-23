@@ -12,7 +12,10 @@ import (
 func xrayTLS(ctx context.Context, opts Options, cfg config, args []string) int {
 	version := flagValue(args, "--version")
 	if version != deploy.TLSVersion13 && version != deploy.TLSVersion12Plus {
-		return usage(opts, cfg.lang, "help")
+		// No omitted-default selection: print the TLS command's own usage so
+		// the accepted versions are discoverable instead of a top-level page.
+		printCommandHelp(opts, cfg.lang, "xray tls", args)
+		return 2
 	}
 	rep, err := deploy.SetTLSVersion(ctx, deploy.TLSSpec{
 		Root:                 cfg.root,

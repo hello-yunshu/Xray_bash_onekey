@@ -325,6 +325,9 @@ func Generate(spec Spec) (Generated, error) {
 	if spec.Mode == ModeTLS && spec.RedirectPort == spec.PublicPort {
 		return Generated{}, fmt.Errorf("redirect port %d conflicts with the TLS public port", spec.RedirectPort)
 	}
+	if spec.Mode == ModeNone && spec.RedirectPort != 0 && spec.RedirectPort == spec.Port {
+		return Generated{}, fmt.Errorf("redirect port %d conflicts with the none mode main port", spec.RedirectPort)
+	}
 	if spec.PublicPort < 1 || spec.PublicPort > 65535 {
 		return Generated{}, fmt.Errorf("public port must be between 1 and 65535")
 	}

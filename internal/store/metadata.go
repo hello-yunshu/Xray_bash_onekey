@@ -18,6 +18,13 @@ import (
 // ManagerSchemaVersion is the Phase 01 metadata schema.
 const ManagerSchemaVersion = 1
 
+// MetadataFileMode is the owner-only mode for manager metadata files. Metadata
+// mirrors the install snapshot, public entry host and IDC mapping: it carries no
+// private key or UUID, but it is still operator-private, so it must not be
+// world-readable. The runtime config and account key keep their own explicit
+// modes; this constant is the single source for metadata writes.
+const MetadataFileMode = 0o600
+
 var shaHex = regexp.MustCompile(`^[0-9a-f]{64}$`)
 
 // Metadata is the ownership record. It never stores UUIDs, private keys or

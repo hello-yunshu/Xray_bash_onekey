@@ -25,8 +25,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = '3b2a5045fec4535e189a0b25ca27dc534945bab5'
-INSTALL_SH_SHA256 = 'a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c'
+# L0 oracle baseline: Bash release v3.3.7 (commit 380175139a0...). The old
+# v3.3.6 pin 3b2a5045... is unavailable as a local Git object in this sandbox;
+# evidence captured against it remains historical and must be re-run on the
+# frozen final HEAD (audit item H-01).
+PIN = '380175139a0cae4bcad6f4ce4e0bd3b9006a87fc'
+# install.sh bytes pinned with v3.3.7 (sha256 of `git show 380175139a0:install.sh`).
+INSTALL_SH_SHA256 = '9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22'
 FIXTURE_TIMEOUT = 240
 EXPECTED = [f'F{i:02d}' for i in range(1, 29)]
 
@@ -258,8 +263,16 @@ def main():
         (ev / 'stdout.txt').write_text(stdout or '', encoding='utf-8')
         (ev / 'stderr.txt').write_text(stderr or '', encoding='utf-8')
         (ev / 'rc.txt').write_text(f'{rc}\n', encoding='utf-8')
-        (ev / 'run.json').write_text(json.dumps({'fixture': fid, 'rc': rc, 'seconds': seconds,
-                                                 'timedOut': timed_out}, ensure_ascii=False) + '\n', encoding='utf-8')
+        # Evidence binding: each run.json records the product commit the binary
+        # came from, the binary sha256, and a UTC timestamp, so a later smoke can
+        # detect evidence produced by an old commit/old binary instead of trusting
+        # the self-reported rc alone (audit item H-03).
+        (ev / 'run.json').write_text(json.dumps({
+            'fixture': fid, 'rc': rc, 'seconds': seconds, 'timedOut': timed_out,
+            'productCommit': source['commit'] if source else 'unknown',
+            'goBinSha256': manager['sha256'],
+            'generatedAt': datetime.now(timezone.utc).isoformat(),
+        }, ensure_ascii=False) + '\n', encoding='utf-8')
         blocked = rc == 2 and 'UNSUPPORTED_ENVIRONMENT' in ((stdout or '') + (stderr or ''))
         status = 'PASS' if rc == 0 else ('BLOCKED' if blocked else 'FAIL')
         results.append({
@@ -277,6 +290,11 @@ def main():
         'label': a.label,
         'generatedAt': datetime.now(timezone.utc).isoformat(),
         'startedAt': started.isoformat(),
+        # I-02/I-10 baseline note: published rc.2 artifacts do not include fixes
+        # merged after rc.2; older snapshot docs record the v3.3.6 Bash baseline
+        # and the 0.2.0-phase04 built-in version. Those historical records must
+        # not be read as the current acceptance status.
+        'baselineNote': 'Published rc.2 artifacts predate later main fixes; historical snapshots record old baseline v3.3.6 / 0.2.0-phase04 and are not current acceptance evidence.',
         'productCommit': source['commit'] if source else 'pre-built',
         'bashOracle': bash,
         'manager': manager,

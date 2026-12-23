@@ -1162,7 +1162,7 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	meta.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 	body, _ := json.MarshalIndent(meta, "", "  ")
 	body = append(body, '\n')
-	if err := writeFileAtomic(path, body, 0o644); err != nil {
+	if err := writeFileAtomic(path, body, store.MetadataFileMode); err != nil {
 		rep.Warnings = append(rep.Warnings, "manager metadata not updated: "+err.Error())
 	}
 }
@@ -1216,7 +1216,7 @@ func updateIdentityAfterEdit(paths host.Paths, res xraycfg.EditResult, req xrayc
 			return fmt.Errorf("identity updated but metadata mirror could not be encoded: %w", err)
 		}
 		body = append(body, '\n')
-		if err := writeFileAtomic(p, body, 0o644); err != nil {
+		if err := writeFileAtomic(p, body, store.MetadataFileMode); err != nil {
 			return fmt.Errorf("identity updated but metadata mirror write failed: %w", err)
 		}
 	}

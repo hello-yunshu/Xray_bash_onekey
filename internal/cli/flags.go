@@ -145,6 +145,14 @@ var commandFlags = map[string]flagSpec{
 	"xray nginx-files": specOf([]string{"name", "upstream", "content"}, "container"),
 	"xray block": specOf([]string{"path", "kind", "value", "geodata-url"},
 		"yes", "dry-run", "no-restart", "no-probe", "container"),
+	"xray block status":     specOf(nil),
+	"xray block apply":      specOf([]string{"path", "kind", "value", "geodata-url"}, "yes", "dry-run", "no-restart", "no-probe", "container"),
+	"xray block off":        specOf([]string{"path", "kind", "value", "geodata-url"}, "yes", "dry-run", "no-restart", "no-probe", "container"),
+	"xray block ads":        specOf([]string{"sandbox"}, "enable", "disable", "container"),
+	"xray block private-ip": specOf([]string{"sandbox"}, "enable", "disable", "container"),
+	"xray block bittorrent": specOf([]string{"sandbox"}, "enable", "disable", "container"),
+	"xray block country":    specOf([]string{"path"}, "container"),
+	"xray block custom":     specOf([]string{"kind", "value", "path"}, "container"),
 
 	"fail2ban status":       specOf(nil),
 	"fail2ban install":      specOf(nil, "container", "no-nginx-no-host", "no-nginx-tls-error"),
@@ -205,14 +213,29 @@ var commandFlags = map[string]flagSpec{
 	"update configure": specOf([]string{"manifest-url", "install-path"}, "container"),
 	"update apply":     specOf([]string{"manifest-url"}, "container", "script", "yes", "allow-major"),
 
-	"stats": specOf([]string{"path", "pattern", "timeout", "interval", "samples", "sandbox", "validator", "service", "listen"}, "watch", "reset", "yes", "container", "managed-systemd"),
+	"stats":               specOf([]string{"path", "pattern", "timeout", "interval", "samples", "sandbox", "validator", "service", "listen"}, "watch", "reset", "yes", "container", "managed-systemd"),
+	"stats enable":        specOf([]string{"sandbox", "validator", "service"}, "container", "managed-systemd"),
+	"stats disable":       specOf([]string{"sandbox", "validator", "service"}, "container", "managed-systemd"),
+	"stats repair-listen": specOf([]string{"sandbox", "validator", "service", "listen"}, "container"),
+	"stats reset":         specOf([]string{"path", "pattern", "sandbox", "validator", "service"}, "yes", "container"),
 
 	"service status":  specOf([]string{"unit"}),
 	"service start":   specOf([]string{"unit"}, "container"),
 	"service stop":    specOf([]string{"unit"}, "container"),
 	"service restart": specOf([]string{"unit"}, "container"),
 	"service reload":  specOf([]string{"unit"}, "container"),
+	"service enable":  specOf([]string{"unit"}, "container"),
+	"service disable": specOf([]string{"unit"}, "container"),
 	"service logs":    specOf([]string{"unit", "lines"}),
+
+	"deps check":   specOf(nil),
+	"deps install": specOf(nil, "yes", "container"),
+
+	"language":      specOf(nil),
+	"language show": specOf(nil),
+	"language set":  specOf([]string{"locale"}, "container"),
+
+	"uninstall": specOf(nil, "purge", "keep-nginx-conf", "container"),
 
 	"update xray":  specOf([]string{"manifest"}, "json", "container", "no-restart"),
 	"update nginx": specOf([]string{"manifest", "tested-version", "tested-manifest-url"}, "json", "container", "no-restart"),

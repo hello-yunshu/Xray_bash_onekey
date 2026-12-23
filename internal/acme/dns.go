@@ -72,6 +72,9 @@ func (p *execDNSProvider) run(ctx context.Context, action, domain, keyAuth strin
 	runCtx, cancel := context.WithTimeout(ctx, execHookTimeout)
 	defer cancel()
 	cmd := exec.CommandContext(runCtx, p.program, action, fqdn, value)
+	// Isolate the DNS hook from the caller's proxy variables, BASH_ENV, shell
+	// options and other operator environment.
+	cmd.Env = minimalSubprocessEnv()
 	// A hook that spawns a background child holding stdout/stderr must not
 	// defeat the timeout: close the pipes shortly after the hook context ends.
 	cmd.WaitDelay = time.Second

@@ -20,6 +20,7 @@ class FailClosedTests(unittest.TestCase):
   (t/'scripts').mkdir();(t/'cases').mkdir();(t/'features').mkdir()
   shutil.copy2(GATE,t/'scripts/check_release_gate.py')
   shutil.copy2(PARITY,t/'scripts/run_parity.py')
+  shutil.copy2(ROOT/'scripts/check_fixture_assertions.py',t/'scripts/check_fixture_assertions.py')
   ledger=json.loads((ROOT/'cases/feature_contracts.json').read_text())
   for f in ledger['features']:
    f['status']=status;f['evidence']=[]
@@ -48,6 +49,7 @@ class FailClosedTests(unittest.TestCase):
    (t/'scripts').mkdir();(t/'cases').mkdir();(t/'evidence').mkdir()
    shutil.copy2(GATE,t/'scripts/check_release_gate.py')
    shutil.copy2(PARITY,t/'scripts/run_parity.py')
+   shutil.copy2(ROOT/'scripts/check_fixture_assertions.py',t/'scripts/check_fixture_assertions.py')
    ledger=json.loads((ROOT/'cases/feature_contracts.json').read_text())
    for f in ledger['features']:
     f['status']='VERIFIED_GO_PARITY';f['evidence']='evidence/fake.json'

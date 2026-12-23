@@ -630,11 +630,17 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 			}
 			spec := componentupdate.Spec{Root: root, Component: component, ManifestSource: url}
 			if component == componentupdate.KindNginx {
-				// Layer-2 rollback target: API advertised known-good build. Best
-				// effort: unavailable metadata simply disables layer 2 while
-				// layer 1/3 still run.
-				if versions, verr := nginx.FetchVersions(ctx, nginx.Options{}); verr == nil {
+				// Layer-2 rollback target: the channel's advertised known-good
+				// build. The versions metadata source follows the channel identity
+				// (B-R2); an unset channel source keeps the production default
+				// endpoints. When metadata cannot be read the degradation is made
+				// explicit in the report instead of silently skipping layer 2.
+				versionsOpts := nginxVersionsOptions(ch)
+				versions, verr := fetchNginxVersions(ctx, versionsOpts)
+				if verr == nil {
 					spec.TestedVersion = versions.NginxBuildTestedVersion
+				} else {
+					parts = append(parts, "nginx-layer2=skipped: versions metadata unavailable ("+verr.Error()+")")
 				}
 			}
 			crep, applyErr := componentupdate.ApplyWithLock(ctx, spec, lock)
@@ -904,7 +910,22 @@ func saveCertState(root string, obs certObservation, at string) error {
 var (
 	renewCertificate = acme.Renew
 	reloadServices   = reloadForCert
+	// fetchNginxVersions resolves the layer-2 known-good build metadata. It is
+	// a seam so tests can prove the automatic-update path forwards the channel
+	// versions source without touching the network.
+	fetchNginxVersions = nginx.FetchVersions
 )
+
+// nginxVersionsOptions forwards the channel's versions metadata source to the
+// Nginx build resolver (B-R2). An empty channel source leaves the production
+// default endpoints in place.
+func nginxVersionsOptions(ch componentupdate.Channel) nginx.Options {
+	opts := nginx.Options{}
+	if versionsURL := ch.VersionsURLFor(componentupdate.KindNginx); versionsURL != "" {
+		opts.VersionsURLs = []string{versionsURL}
+	}
+	return opts
+}
 
 // certFailure records a durable alert and returns the failed job result. A
 // persistence failure never downgrades the result, but it is appended to the

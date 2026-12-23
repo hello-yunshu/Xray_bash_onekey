@@ -13,6 +13,8 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 const (
@@ -73,14 +75,19 @@ func Run(ctx context.Context, opts Options) (Result, error) {
 		return Result{}, err
 	}
 	endpoint := strings.TrimRight(opts.Server, "/") + fmt.Sprintf("/__down?bytes=%d", opts.Bytes)
-	client := &http.Client{Timeout: opts.Timeout}
+	// Reuse the shared download redirect policy: bounded chain, no HTTPS-to-HTTP
+	// downgrade, no redirect with embedded credentials.
+	client := host.NewDownloadClient(opts.Timeout)
 
 	result := Result{Server: opts.Server, StartedAt: time.Now().UTC(), Samples: []float64{}}
 	var failures []string
 	var total float64
 	for i := 0; i < opts.Samples; i++ {
 		sampleCtx, cancel := context.WithTimeout(ctx, opts.Timeout)
-		mbps, read, err := sample(sampleCtx, client, endpoint)
+		// Accepted payload is the requested sample plus a fixed slack margin;
+		// a misconfigured endpoint cannot stream an unbounded body into the sample.
+		maxRead := int64(opts.Bytes) + (1 << 20)
+		mbps, read, err := sample(sampleCtx, client, endpoint, maxRead)
 		cancel()
 		if err != nil {
 			failures = append(failures, err.Error())
@@ -98,7 +105,7 @@ func Run(ctx context.Context, opts Options) (Result, error) {
 	return result, nil
 }
 
-func sample(ctx context.Context, client *http.Client, endpoint string) (float64, int64, error) {
+func sample(ctx context.Context, client *http.Client, endpoint string, maxRead int64) (float64, int64, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
 	if err != nil {
 		return 0, 0, err
@@ -112,7 +119,7 @@ func sample(ctx context.Context, client *http.Client, endpoint string) (float64,
 	if resp.StatusCode != http.StatusOK {
 		return 0, 0, fmt.Errorf("unexpected status %d", resp.StatusCode)
 	}
-	read, err := io.Copy(io.Discard, resp.Body)
+	read, err := io.Copy(io.Discard, io.LimitReader(resp.Body, maxRead))
 	elapsed := time.Since(start).Seconds()
 	if err != nil {
 		return 0, read, err

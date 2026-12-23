@@ -135,8 +135,12 @@ func Probe(ctx context.Context, xrayBin string, link Link, addr, originURL, mark
 	defer cancel()
 	stderr := newBoundedLog(8 << 10)
 	cmd := exec.CommandContext(runCtx, xrayBin, "run", "-c", cfgPath)
+	cmd.Stdin = nil
 	cmd.Stdout = io.Discard
 	cmd.Stderr = stderr
+	// Close held pipes shortly after the probe context ends so a forked child
+	// cannot defeat the timeout.
+	cmd.WaitDelay = time.Second
 	if err := cmd.Start(); err != nil {
 		return Result{}, fmt.Errorf("%w: start xray client: %v", ErrNotStarted, err)
 	}

@@ -25,7 +25,9 @@ jobs:
       # The reviewed release gate digest lives in workflow configuration, not in
       # a data file, so a contract edit cannot re-pin it. Update this value only
       # together with a reviewed change to check_release_gate.py.
-      RELEASE_GATE_SHA256: 258dd5157535cf38190e6ae62f867d0a98d9d9b1995401138ddccb391b5af69e
+      # Refreshed for the reviewed H-04 gate change (weak-assertion scanner
+      # integration); recompute after any further edit to check_release_gate.py.
+      RELEASE_GATE_SHA256: 977098c2d1bdab7f70340f09bc3d300a7323994429e53c55b053590ac760710a
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -117,9 +119,25 @@ jobs:
             exit 2
           fi
           mkdir -p "$IDLELEO_PREVIEW_EVIDENCE"
+          # Evidence binding (H-03): the recorded commit and binary sha256 must
+          # match this CI build; a mismatch fails the smoke instead of trusting
+          # the historical evidence rc.
+          bin_sha="$(sha256sum "$RUNNER_TEMP/idleleo" | cut -d' ' -f1)"
           python3 tests/go-parity/parity/scripts/check_signed_stage.py \
             --go-bin "$RUNNER_TEMP/idleleo" \
+            --expected-commit "${GITHUB_SHA:-}" \
+            --expected-bin-sha256 "$bin_sha" \
             --out "$IDLELEO_PREVIEW_EVIDENCE/signed-stage.json"
+
+      - name: Require preview evidence to be present
+        env:
+          IDLELEO_PREVIEW_EVIDENCE: ${{ runner.temp }}/preview-evidence
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$IDLELEO_PREVIEW_EVIDENCE" -type f -print -quit)" ]; then
+            echo "preview qualification produced no evidence files; refusing to upload an empty artifact" >&2
+            exit 2
+          fi
 
       - name: Upload preview evidence
         if: always()
@@ -127,4 +145,4 @@ jobs:
         with:
           name: preview-evidence
           path: ${{ runner.temp }}/preview-evidence
-          if-no-files-found: warn
+          if-no-files-found: error

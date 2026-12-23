@@ -4,6 +4,11 @@
 Crucial: DOES NOT accept evidence JSON as authority. It checks the source tree,
 builds Go from clean exact checkout, executes L0, and runs real per-feature
 black-box test files in this CI job. Only protected CI can authorize publish.
+
+Baseline note (I-02/I-10): published rc.2 artifacts predate fixes merged after
+rc.2; older snapshot docs record the v3.3.6 Bash baseline and the
+0.2.0-phase04 built-in version. Those historical records are not current
+acceptance evidence and must not be read as such.
 """
 import argparse
 import json
@@ -13,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 from run_parity import clean_pinned_bash, clean_native_source, build_native
+from check_fixture_assertions import scan_path
 
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED={f'F{i:02d}' for i in range(1,29)}
@@ -49,8 +55,11 @@ def main():
     print(f"RELEASE BLOCKED: {f['id']} APPROVED_SAFE_DIVERGENCE lacks approval metadata",file=sys.stderr);return 2
  for name in sorted(EXPECTED):
   fixture=ROOT/'features'/f'{name}_test.py'
-  if 'check(True' in fixture.read_text(encoding='utf-8'):
-   print(f'RELEASE BLOCKED: {name} fixture contains unconditional check(True)',file=sys.stderr);return 2
+  violations=scan_path(fixture)
+  if violations:
+   for _fname,line,rule,msg in violations:
+    print(f'RELEASE BLOCKED: {name} weak assertion [{rule}] {msg}',file=sys.stderr)
+   return 2
  if not a.bash_repo or not a.native_go_dir or not a.require_package:
   print('RELEASE BLOCKED: full pinned Bash checkout, Go source checkout and required production package mandatory',file=sys.stderr)
   return 3

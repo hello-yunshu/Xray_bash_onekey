@@ -27,6 +27,26 @@ func TestLoadIntentParsesNativeRill110NDJSON(t *testing.T) {
 	}
 }
 
+func TestChildEnvWhitelistsOnlyNeededVariables(t *testing.T) {
+	t.Setenv("RILL_TEST_SECRET", "do-not-leak")
+	t.Setenv("PATH", "/usr/bin:/bin")
+	t.Setenv("HOME", "/root")
+	env := rillChildEnv()
+	seen := map[string]bool{}
+	for _, kv := range env {
+		k, _, _ := strings.Cut(kv, "=")
+		seen[k] = true
+	}
+	if seen["RILL_TEST_SECRET"] {
+		t.Error("child env inherited a secret variable")
+	}
+	for _, want := range []string{"PATH", "HOME"} {
+		if !seen[want] {
+			t.Errorf("child env missing %s", want)
+		}
+	}
+}
+
 func TestPrepareAndCommitWriteNativeCompatibleIntentLedger(t *testing.T) {
 	root := t.TempDir()
 	cfgPath := rooted(root, UninstallConfigRel)

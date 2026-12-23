@@ -1444,3 +1444,44 @@ func TestVerifyNginxLoadsDynamicStreamModuleBeforeEvents(t *testing.T) {
 		t.Fatalf("verifyNginx with dynamic stream module: %v", err)
 	}
 }
+
+// TestInstallMetadataIsOwnerOnly pins F-05: manager metadata is written with the
+// owner-only store.MetadataFileMode and stays readable by LoadMetadata.
+func TestInstallMetadataIsOwnerOnly(t *testing.T) {
+	root := sandbox(t)
+	_ = seedReinstall(t, root)
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(_ context.Context, args ...string) string {
+			if args[0] == "is-active" {
+				return "active"
+			}
+			return "enabled"
+		},
+	)
+	rep, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "none", KeepConfig: true,
+	})
+	if err != nil {
+		t.Fatalf("install: %v", err)
+	}
+	paths := host.Paths{Root: root}
+	metaPath, err := paths.Join(paths.ManagerMetadata(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fi, err := os.Stat(metaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fi.Mode().Perm() != store.MetadataFileMode {
+		t.Fatalf("metadata mode=%o, want %o", fi.Mode().Perm(), store.MetadataFileMode)
+	}
+	meta, _, err := store.LoadMetadata(paths)
+	if err != nil {
+		t.Fatalf("metadata unreadable after mode change: %v", err)
+	}
+	if meta.RuntimeSHA256 != rep.ConfigSHA256 {
+		t.Fatalf("metadata runtimeSha256 %s != written %s", meta.RuntimeSHA256, rep.ConfigSHA256)
+	}
+}
