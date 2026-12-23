@@ -203,7 +203,10 @@ func Up(ctx context.Context, spec Spec) (UpReport, error) {
 	}
 	meta, _, metaErr := store.LoadMetadata(paths)
 	if metaErr != nil {
-		return UpReport{}, metaErr
+		var se *store.Error
+		if !errors.As(metaErr, &se) || se.Kind != store.KindNotFound {
+			return UpReport{}, metaErr
+		}
 	}
 	list, warnings := services(paths.Root, meta, metaErr)
 	report := UpReport{
@@ -263,6 +266,7 @@ func upDirect(ctx context.Context, report UpReport, list []service) (UpReport, e
 		return report, &change.IOError{Msg: "open container log: " + err.Error()}
 	}
 	defer logFile.Close()
+	attempted := false
 	for _, svc := range list {
 		if !regular(svc.config) || !executable(svc.binary) {
 			report.Skipped = append(report.Skipped, svc.name)
@@ -275,6 +279,7 @@ func upDirect(ctx context.Context, report UpReport, list []service) (UpReport, e
 			report.Pids[svc.name] = pid
 			continue
 		}
+		attempted = true
 		cmd := exec.Command(svc.binary, svc.args()...)
 		cmd.Dir = report.Root
 		cmd.Env = append([]string{
@@ -311,7 +316,7 @@ func upDirect(ctx context.Context, report UpReport, list []service) (UpReport, e
 		// manager exits first the normal init process takes over reaping.
 		go func(c *exec.Cmd) { _ = c.Wait() }(cmd)
 	}
-	if len(report.Started) == 0 && len(report.Pids) == 0 {
+	if len(report.Started) == 0 && len(report.Pids) == 0 && attempted {
 		return report, errors.New("no managed service started")
 	}
 	return report, nil

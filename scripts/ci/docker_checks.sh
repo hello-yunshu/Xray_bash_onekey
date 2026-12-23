@@ -262,7 +262,7 @@ for i in $(seq 1 20); do
 done
 cat /tmp/audit-docker/entry-default.log
 [ "$WAITED" = "1" ]
-docker exec audit-docker-default /opt/idleleo/bin/idleleo --root / --lang en --json container status | grep -q '"container": true'
+docker exec audit-docker-default /opt/idleleo/bin/idleleo --root / --lang en --json container status | grep -q '"inContainer": true'
 docker rm -f audit-docker-default >/dev/null
 echo "PASS R02 default idleleo entrypoint runs Go supervisor on empty conf"
 
