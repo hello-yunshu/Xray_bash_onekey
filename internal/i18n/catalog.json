@@ -23787,6 +23787,118 @@
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "49e9dce775145ea2f7482f8871070d8ad5144fb2493161387f44591893498e67"
+    },
+    "cli.usage.netOverlapUsage": {
+      "source": "usage: idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+      "context": "Go CLI argument validation: net overlap was invoked without both CIDR/IP arguments.",
+      "translations": {
+        "zh": "用法：idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+        "en": "usage: idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+        "fr": "Utilisation : idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+        "fa": "کاربرد: idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+        "ru": "Использование: idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+        "ko": "사용법: idleleo net overlap --left <ip,cidr> --right <ip,cidr>"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "587df152e7dd191c1115479fedbb6405ff2607d959157fe1ca0a6c682c410924"
+    },
+    "cli.usage.netPortRange": {
+      "source": "--port must be between 1 and 65535",
+      "context": "Go CLI argument validation: the --port value is outside the TCP port range.",
+      "translations": {
+        "zh": "--port 必须在 1 到 65535 之间",
+        "en": "--port must be between 1 and 65535",
+        "fr": "--port doit être compris entre 1 et 65535",
+        "fa": "--port باید بین 1 و 65535 باشد",
+        "ru": "--port должен быть в диапазоне от 1 до 65535",
+        "ko": "--port는 1에서 65535 사이여야 합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "306c752e40edf2e15375890ce34861ffdaaa8bd99badff778da6903bb1ed1886"
+    },
+    "cli.usage.reinstallRestoreUsage": {
+      "source": "usage: idleleo xray reinstall restore --dir <backup>",
+      "context": "Go CLI argument validation: reinstall restore was invoked without --dir.",
+      "translations": {
+        "zh": "用法：idleleo xray reinstall restore --dir <backup>",
+        "en": "usage: idleleo xray reinstall restore --dir <backup>",
+        "fr": "Utilisation : idleleo xray reinstall restore --dir <backup>",
+        "fa": "کاربرد: idleleo xray reinstall restore --dir <backup>",
+        "ru": "Использование: idleleo xray reinstall restore --dir <backup>",
+        "ko": "사용법: idleleo xray reinstall restore --dir <backup>"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "49d633f4c3ee30daee9cd0800ce0e9b17cbc5242751023db55ab6b5866fd914c"
+    },
+    "cli.usage.rillCandidateGuardUsage": {
+      "source": "usage: idleleo rill candidate-guard --file <script>",
+      "context": "Go CLI argument validation: rill candidate-guard was invoked without --file.",
+      "translations": {
+        "zh": "用法：idleleo rill candidate-guard --file <script>",
+        "en": "usage: idleleo rill candidate-guard --file <script>",
+        "fr": "Utilisation : idleleo rill candidate-guard --file <script>",
+        "fa": "کاربرد: idleleo rill candidate-guard --file <script>",
+        "ru": "Использование: idleleo rill candidate-guard --file <script>",
+        "ko": "사용법: idleleo rill candidate-guard --file <script>"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7ae20dac6816404d70107b4e0eb2db910be1061afdcb27b7b8d2ee11ecba5d31"
+    },
+    "cli.usage.rillReconfigureUsage": {
+      "source": "usage: idleleo rill reconfigure enter|leave [--force]",
+      "context": "Go CLI argument validation: rill reconfigure requires enter or leave.",
+      "translations": {
+        "zh": "用法：idleleo rill reconfigure enter|leave [--force]",
+        "en": "usage: idleleo rill reconfigure enter|leave [--force]",
+        "fr": "Utilisation : idleleo rill reconfigure enter|leave [--force]",
+        "fa": "کاربرد: idleleo rill reconfigure enter|leave [--force]",
+        "ru": "Использование: idleleo rill reconfigure enter|leave [--force]",
+        "ko": "사용법: idleleo rill reconfigure enter|leave [--force]"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b1cf57e97d6aaa156b04acdc2f2927ca41dd22577a376066c4dcb534954e8266"
+    },
+    "cli.usage.rillUnitsUsage": {
+      "source": "usage: idleleo rill units [ensure] --payload <dir>",
+      "context": "Go CLI argument validation: rill units requires --payload.",
+      "translations": {
+        "zh": "用法：idleleo rill units [ensure] --payload <dir>",
+        "en": "usage: idleleo rill units [ensure] --payload <dir>",
+        "fr": "Utilisation : idleleo rill units [ensure] --payload <dir>",
+        "fa": "کاربرد: idleleo rill units [ensure] --payload <dir>",
+        "ru": "Использование: idleleo rill units [ensure] --payload <dir>",
+        "ko": "사용법: idleleo rill units [ensure] --payload <dir>"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d1407ff6662ff7f2ddd9cde38069089bfe15b1e2867c556f41a690772997f9ca"
+    },
+    "cli.usage.tcpBaseUsage": {
+      "source": "usage: idleleo tcp base status|apply",
+      "context": "Go CLI argument validation: tcp base requires status or apply.",
+      "translations": {
+        "zh": "用法：idleleo tcp base status|apply",
+        "en": "usage: idleleo tcp base status|apply",
+        "fr": "Utilisation : idleleo tcp base status|apply",
+        "fa": "کاربرد: idleleo tcp base status|apply",
+        "ru": "Использование: idleleo tcp base status|apply",
+        "ko": "사용법: idleleo tcp base status|apply"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6102690294f4ac9c6307c6349e37a885410ad4c38f4d2926f89b4055a71fe550"
+    },
+    "cli.usage.geoUsage": {
+      "source": "usage: idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+      "context": "Go CLI argument validation: xray block geo requires a known subcommand.",
+      "translations": {
+        "zh": "用法：idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+        "en": "usage: idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+        "fr": "Utilisation : idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+        "fa": "کاربرد: idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+        "ru": "Использование: idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+        "ko": "사용법: idleleo xray block geo status|manifest|heal|cleanup-cron|reset"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ae7b7cf8f1e3eac7cae8e3863e4118cd8cfcae7b5dd0d60a8366253a1d04a373"
     }
   },
   "translationAcceptance": {
