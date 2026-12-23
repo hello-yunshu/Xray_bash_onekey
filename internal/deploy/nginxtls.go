@@ -209,3 +209,44 @@ func balanceReloadWithReport(ctx context.Context, root string, reloaded *bool, w
 	*reloaded = true
 	return nil
 }
+
+// InspectTLS reports the current TLS version for the managed Nginx front or
+// Reality stream without modifying anything.
+func InspectTLS(root string) (TLSReport, error) {
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		return TLSReport{}, err
+	}
+	meta, _, err := store.LoadMetadata(paths)
+	if err != nil {
+		return TLSReport{}, err
+	}
+	mode := meta.TLS
+	rep := TLSReport{Mode: mode, Version: TLSVersion13, Warnings: []string{}}
+	dir, err := paths.Join("etc/nginx/conf.d", false)
+	if err != nil {
+		return rep, err
+	}
+	file, kind, err := findTLSConfig(dir, mode)
+	if err != nil {
+		// No managed front config (e.g. ONLY/TLS-direct): report mode only.
+		rep.Warnings = append(rep.Warnings, err.Error())
+		return rep, nil
+	}
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		return rep, err
+	}
+	rep.File = file
+	text := string(raw)
+	if kind == "reality" && tls12Active.MatchString(text) {
+		rep.Version = TLSVersion12Plus
+		return rep, nil
+	}
+	if m := tlsProtocolDirective.FindStringSubmatch(text); len(m) == 4 {
+		if strings.Contains(m[3], "TLSv1.2") && strings.Contains(m[3], "TLSv1.1") {
+			rep.Version = TLSVersion12Plus
+		}
+	}
+	return rep, nil
+}

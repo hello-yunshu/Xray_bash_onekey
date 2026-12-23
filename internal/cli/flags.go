@@ -116,6 +116,7 @@ var commandFlags = map[string]flagSpec{
 	"xray install": specOf(
 		append(append([]string{}, installSpecValues...), "binary", "nginx-bin", "local-ip", "listen-port"),
 		"keep-config", "rewrite-config", "external-nginx-managed", "no-service", "container", "allow-non-loopback", "no-freedom-allow-rule"),
+	"xray reinstall":      specOf([]string{"dir", "set", "validator", "nginx", "service"}, "yes", "edit", "container", "dry-run", "skip-validate", "json"),
 	"xray uninstall":      specOf(nil, "purge", "keep-nginx-conf", "container"),
 	"xray recover":        specOf(nil, "container"),
 	"xray share":          specOf([]string{"path", "inbound", "public-port", "host", "public-security", "user"}, "qr", "write-info"),
@@ -173,6 +174,9 @@ var commandFlags = map[string]flagSpec{
 	"xray api enable": specOf(
 		[]string{"sandbox", "path", "validator", "service", "api-port", "fault", "xray", "api-server"},
 		"container"),
+	"xray user email": specOf(
+		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-email", "path", "fault"},
+		"container", "dry-run", "managed-systemd"),
 	"xray user uuid": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-uuid", "uuid5", "path", "fault"},
 		"container", "dry-run", "managed-systemd"),

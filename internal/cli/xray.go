@@ -57,6 +57,8 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 		return xrayUninstall(ctx, opts, cfg, rest)
 	case "recover":
 		return xrayRecover(ctx, opts, cfg, rest)
+	case "reinstall":
+		return xrayReinstall(ctx, opts, cfg, rest)
 	case "cert":
 		return xrayCert(ctx, opts, cfg, rest)
 	case "config":
@@ -725,6 +727,54 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			fmt.Fprintln(opts.Out)
 			break
 		}
+		return 0
+	case "email":
+		validator := flagValue(rest, "--validator")
+		ident := flagValue(rest, "--email")
+		newEmail := flagValue(rest, "--new-email")
+		if validator == "" || ident == "" || newEmail == "" {
+			return usage(opts, cfg.lang, "help")
+		}
+		restrict := hasFlag(rest, "--inbound")
+		targetPath, pathErr := store.ResolveRuntimePath(a.Paths, flagValue(rest, "--path"))
+		if pathErr != nil {
+			return fail(opts, cfg, pathErr)
+		}
+		raw, readErr := os.ReadFile(targetPath)
+		if readErr != nil {
+			return fail(opts, cfg, readErr)
+		}
+		_, preview, err := xraycfg.SetUserEmail(raw, ident, newEmail, inbound, restrict)
+		if err != nil {
+			return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
+		}
+		if preview.NoChanges {
+			if cfg.json {
+				return writeJSON(opts, map[string]any{"change": preview, "noChanges": true})
+			}
+			fmt.Fprintf(opts.Out, "no changes for %s\n", ident)
+			return 0
+		}
+		if hasFlag(rest, "--dry-run") {
+			if cfg.json {
+				return writeJSON(opts, map[string]any{"dryRun": true, "change": preview})
+			}
+			fmt.Fprintf(opts.Out, "dry-run: %s -> %s\n", ident, newEmail)
+			return 0
+		}
+		service := flagValue(rest, "--service")
+		entry, result, err := a.ChangeUserEmail(ctx, flagValue(rest, "--path"), ident, newEmail, inbound, restrict,
+			validator, service, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+		if err != nil {
+			if cfg.json {
+				_ = writeJSONNoExit(opts.Out, entry)
+			}
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, map[string]any{"entry": entry, "change": result})
+		}
+		fmt.Fprintf(opts.Out, "state: %s (%s)\nemail: %s -> %s\n", entry.State, entry.ID, ident, newEmail)
 		return 0
 	case "add", "remove":
 		sandbox := flagValue(rest, "--sandbox")

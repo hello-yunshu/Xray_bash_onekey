@@ -54,6 +54,17 @@ func statsSetCommand(ctx context.Context, opts Options, cfg config, action strin
 	a := &app.App{Paths: paths, Lang: cfg.lang}
 	entry, changed, err := a.SetStats(ctx, flagValue(args, "--path"), action, listen, validator, service,
 		flagValue(args, "--fault"), hasFlag(args, "--container"))
+	legacyStatsRemoved := false
+	if err == nil {
+		// Bash xray_stats_cleanup_legacy_config removes the pre-Go
+		// status_config.json fragment once the native stats toggle succeeds.
+		legacy := filepath.Join(paths.Root, "etc/idleleo/conf/xray/status_config.json")
+		if info, statErr := os.Lstat(legacy); statErr == nil && info.Mode().IsRegular() {
+			if rmErr := os.Remove(legacy); rmErr == nil {
+				legacyStatsRemoved = true
+			}
+		}
+	}
 	if err != nil {
 		if cfg.json {
 			_ = writeJSONNoExit(opts.Out, entry)
@@ -63,6 +74,7 @@ func statsSetCommand(ctx context.Context, opts Options, cfg config, action strin
 	report := map[string]any{
 		"action": action, "changed": changed, "listen": listen,
 		"entry": entry, "enabled": action == "enable" || action == "repair-listen",
+		"legacyStatsConfigRemoved": legacyStatsRemoved,
 	}
 	if action == "disable" {
 		report["enabled"] = false
@@ -70,7 +82,7 @@ func statsSetCommand(ctx context.Context, opts Options, cfg config, action strin
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
-	fmt.Fprintf(opts.Out, "action=%s changed=%t listen=%s\n", action, changed, listen)
+	fmt.Fprintf(opts.Out, "action=%s changed=%t listen=%s legacyConfigRemoved=%t\n", action, changed, listen, legacyStatsRemoved)
 	return 0
 }
 

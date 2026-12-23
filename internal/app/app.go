@@ -590,3 +590,46 @@ func EnsureRootReadable() error {
 	}
 	return &store.Error{Kind: store.KindPermission, Msg: "root required"}
 }
+
+// ChangeUserEmail applies an email (remark name) rename through the same
+// transactional pipeline as user UUID changes.
+func (a *App) ChangeUserEmail(ctx context.Context, override, ident, newEmail string, onlyInbound int, restrictInbound bool, validatorPath, servicePath, fault string, containerAck bool) (change.Entry, xraycfg.UserEmailChange, error) {
+	if err := a.beginSystemChange(fault, containerAck); err != nil {
+		return change.Entry{}, xraycfg.UserEmailChange{}, err
+	}
+	if a.Paths.Root == "/" {
+		if err := a.requireManagerMetadata(); err != nil {
+			return change.Entry{}, xraycfg.UserEmailChange{}, err
+		}
+	}
+	path, err := store.ResolveRuntimePath(a.Paths, override)
+	if err != nil {
+		return change.Entry{}, xraycfg.UserEmailChange{}, err
+	}
+	if err := a.requireChangeBaseline(path); err != nil {
+		return change.Entry{}, xraycfg.UserEmailChange{}, err
+	}
+	var view xraycfg.UserEmailChange
+	req := change.Request{
+		Target: path,
+		Mutate: func(raw []byte) ([]byte, error) {
+			out, v, err := xraycfg.SetUserEmail(raw, ident, newEmail, onlyInbound, restrictInbound)
+			if err != nil {
+				return nil, err
+			}
+			view = v
+			return out, nil
+		},
+		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
+		Service:   runtime.CommandService{Path: servicePath},
+		Journal:   change.Journal{Path: a.Paths.JournalFile()},
+		LockPath:  a.Paths.LockFile(),
+		Fault:     fault,
+		Finalize:  a.refreshRuntimeSHA,
+	}
+	entry, err := change.Apply(ctx, req)
+	if err != nil {
+		return entry, xraycfg.UserEmailChange{}, err
+	}
+	return entry, view, nil
+}

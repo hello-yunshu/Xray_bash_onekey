@@ -615,3 +615,87 @@ func encode(root map[string]any) []byte {
 	}
 	return buf.Bytes()
 }
+
+// UserEmailChange describes an email (remark name) rename operation.
+type UserEmailChange struct {
+	Ident     string
+	NewEmail  string
+	NoChanges bool
+	Previous  []UserRef
+	Updated   []UserRef
+}
+
+// SetUserEmail renames the email field of clients matching ident (email or
+// UUID). Existing users keep UUID, flow and level unchanged. Renaming to an
+// email already used by another client is rejected to keep stats keys unique.
+func SetUserEmail(raw []byte, ident, newEmail string, onlyInbound int, restrictInbound bool) ([]byte, UserEmailChange, error) {
+	ident = strings.TrimSpace(ident)
+	newEmail = strings.TrimSpace(newEmail)
+	change := UserEmailChange{Ident: ident, NewEmail: newEmail}
+	if ident == "" {
+		return nil, change, fmt.Errorf("email or current uuid required")
+	}
+	if newEmail == "" {
+		return nil, change, fmt.Errorf("--new-email is required")
+	}
+	candidate, err := decode(raw)
+	if err != nil {
+		return nil, change, err
+	}
+	matches, err := matchUser(candidate, ident)
+	if err != nil {
+		return nil, change, err
+	}
+	if restrictInbound {
+		filtered := matches[:0]
+		for _, ref := range matches {
+			if ref.Inbound == onlyInbound {
+				filtered = append(filtered, ref)
+			}
+		}
+		matches = filtered
+		if len(matches) == 0 {
+			return nil, change, fmt.Errorf("user %q not found in inbound %d", ident, onlyInbound)
+		}
+	}
+	if len(matches) == 0 {
+		return nil, change, fmt.Errorf("user %q not found; available users: %s", ident, describeUsers(candidate))
+	}
+	matched := map[string]bool{}
+	for _, ref := range matches {
+		matched[fmt.Sprintf("%d:%d", ref.Inbound, ref.User.Index)] = true
+	}
+	for inbound, item := range allInboundClients(candidate) {
+		for index, client := range item {
+			if matched[fmt.Sprintf("%d:%d", inbound, index)] {
+				continue
+			}
+			if clientEmail(client) == newEmail {
+				return nil, change, fmt.Errorf("email %q is already used by inbound %d client %d", newEmail, inbound, index)
+			}
+		}
+	}
+	updated := 0
+	for _, ref := range matches {
+		clients := allInboundClients(candidate)[ref.Inbound]
+		client := clients[ref.User.Index]
+		previous := ref.User
+		change.Previous = append(change.Previous, ref)
+		if clientEmail(client) != newEmail {
+			client["email"] = newEmail
+			updated++
+		}
+		next := previous
+		next.Email = newEmail
+		change.Updated = append(change.Updated, UserRef{Inbound: ref.Inbound, User: next})
+	}
+	if updated == 0 {
+		change.NoChanges = true
+		return raw, change, nil
+	}
+	out, err := json.MarshalIndent(candidate, "", "  ")
+	if err != nil {
+		return nil, change, err
+	}
+	return append(out, '\n'), change, nil
+}

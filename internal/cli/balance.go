@@ -11,11 +11,35 @@ import (
 // xrayBalance manages the Nginx upstream backends of a managed front. It never
 // touches the Xray runtime config or the stream main config.
 func xrayBalance(ctx context.Context, opts Options, cfg config, args []string) int {
-	if len(args) == 0 {
-		return usage(opts, cfg.lang, "help")
+	defaultOverview := len(args) == 0
+	if defaultOverview {
+		// Bash -b opens the balance overview; default to listing backends.
+		args = []string{"list"}
 	}
 	action, rest := args[0], args[1:]
 	upstream := flagValue(rest, "--upstream")
+	if upstream == "" && action == "list" && defaultOverview {
+		// Default overview: list every managed upstream fragment.
+		var all []deploy.BalanceReport
+		for _, name := range []string{deploy.BalanceUpstreamReality, "ws", "grpc", "xhttp"} {
+			spec := deploy.BalanceSpec{Root: cfg.root, AllowContainerWrites: hasFlag(rest, "--container"), Upstream: name}
+			rep, err := deploy.ListBalance(spec)
+			if err != nil || len(rep.Backends) == 0 {
+				continue
+			}
+			all = append(all, rep)
+		}
+		cfg.json = cfg.json || hasFlag(rest, "--json")
+		if cfg.json {
+			return writeJSON(opts, all)
+		}
+		for _, rep := range all {
+			for _, b := range rep.Backends {
+				fmt.Fprintf(opts.Out, "%s\t%s\t%d\t%d\t%s\n", rep.Upstream, b.Host, b.Port, b.Weight, b.File)
+			}
+		}
+		return 0
+	}
 	if upstream == "" {
 		return usage(opts, cfg.lang, "help")
 	}
