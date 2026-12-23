@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"os"
 	"strconv"
 	"strings"
 
@@ -345,17 +346,35 @@ func Generate(spec Spec) (Generated, error) {
 		isRealityReservedPort(spec.PublicPort) {
 		return Generated{}, &RealityReservedPortError{Port: spec.PublicPort, Public: true}
 	}
+	envListen := false
+	var listenWarnings []string
 	if spec.Listen == "" {
 		if spec.Mode == ModeReality || spec.Mode == ModeRealityBalance {
 			spec.Listen = "0.0.0.0"
 		} else {
 			spec.Listen = "127.0.0.1"
+			// Bash resolves WS_BACKEND_LISTEN_ADDR for new unencrypted
+			// ws/gRPC/xHTTP deployments (TLS mode keeps loopback). An invalid
+			// value falls back to 127.0.0.1 with a warning.
+			if spec.Mode == ModeNone {
+				if raw := strings.TrimSpace(os.Getenv("WS_BACKEND_LISTEN_ADDR")); raw != "" {
+					if err := validateListenAddress(raw); err == nil {
+						spec.Listen = raw
+						envListen = true
+					} else {
+						listenWarnings = append(listenWarnings, "invalid WS_BACKEND_LISTEN_ADDR "+raw+", falling back to 127.0.0.1")
+					}
+				}
+			}
 		}
+	}
+	for _, w := range listenWarnings {
+		g.Warnings = append(g.Warnings, w)
 	}
 	if err := validateListenAddress(spec.Listen); err != nil {
 		return Generated{}, err
 	}
-	if spec.Mode == ModeNone && !isLoopback(spec.Listen) && !spec.AllowNonLoopback {
+	if spec.Mode == ModeNone && !isLoopback(spec.Listen) && !spec.AllowNonLoopback && !envListen {
 		return Generated{}, fmt.Errorf("non-loopback listen %q requires explicit confirmation", spec.Listen)
 	}
 	if spec.Email == "" {

@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"strings"
 
@@ -27,6 +28,40 @@ func tcpCommand(ctx context.Context, opts Options, cfg config, args []string) in
 	}
 	cfg.json = cfg.json || hasFlag(rest, "--json")
 	switch sub {
+	case "base":
+		// Baseline host limits tuning (Bash basic_optimization limits.conf).
+		action := ""
+		for _, a := range rest {
+			if !strings.HasPrefix(a, "-") {
+				action = a
+				break
+			}
+		}
+		if action == "apply" {
+			if err := host.RequireSystemWrite(cfg.root, hasFlag(rest, "--container")); err != nil {
+				return fail(opts, cfg, err)
+			}
+		} else if action != "status" && action != "" {
+			return fail(opts, cfg, &change.UsageError{Msg: "usage: idleleo tcp base status|apply"})
+		}
+		var rep tcpcfg.BaseOptimizationReport
+		var err error
+		if action == "status" {
+			rep, err = tcpcfg.InspectBasicOptimization(cfg.root)
+		} else {
+			rep, err = tcpcfg.ApplyBasicOptimization(cfg.root)
+		}
+		if err != nil {
+			return fail(opts, cfg, err)
+		}
+		if cfg.json {
+			return writeJSON(opts, rep)
+		}
+		fmt.Fprintf(opts.Out, "limits=%s changed=%t\n", rep.Path, rep.Changed)
+		for _, w := range rep.Warnings {
+			fmt.Fprintf(opts.Out, "warning=%s\n", w)
+		}
+		return 0
 	case "status":
 		status, err := m.Status()
 		if err != nil {
