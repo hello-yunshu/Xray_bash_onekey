@@ -77,6 +77,8 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 		return xrayTraffic(ctx, opts, cfg, rest)
 	case "nginx-files":
 		return xrayNginxFiles(ctx, opts, cfg, rest)
+	case "target-probe":
+		return xrayTargetProbe(ctx, opts, cfg, rest)
 	default:
 		return usage(opts, cfg.lang, "help")
 	}

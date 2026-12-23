@@ -11,6 +11,8 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg"
 )
 
+var netPublicProbe = netcfg.DetectPublicNetworkCapabilities
+
 // netCommand owns the read-only dual-stack qualification and the transactional
 // managed-firewall reconciliation.
 func netCommand(ctx context.Context, opts Options, cfg config, args []string) int {
@@ -18,6 +20,18 @@ func netCommand(ctx context.Context, opts Options, cfg config, args []string) in
 		return usage(opts, cfg.lang, "help")
 	}
 	switch args[0] {
+	case "public":
+		if rc, ok := checkFlags(opts, cfg, args[1:], "net public"); ok && rc != 0 {
+			return rc
+		}
+		cfg.json = cfg.json || hasFlag(args, "--json")
+		report := netPublicProbe(ctx)
+		if cfg.json {
+			return writeJSON(opts, report)
+		}
+		fmt.Fprintf(opts.Out, "networkMode=%s publicIPv4=%s publicIPv6=%s\n",
+			report.NetworkMode, report.IPv4Address, report.IPv6Address)
+		return 0
 	case "dns":
 		if rc, ok := checkFlags(opts, cfg, args[1:], "net dns"); ok && rc != 0 {
 			return rc

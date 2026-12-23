@@ -86,7 +86,7 @@ func rillCommand(ctx context.Context, opts Options, cfg config, args []string) i
 		return rillStatusCommand(opts, cfg, rest)
 	case "rillml":
 		return rillMLCommand(ctx, opts, cfg, rest)
-	case "verify", "diagnose", "timeline", "fuse-ack":
+	case "verify", "verify-static", "diagnose", "timeline", "fuse-ack":
 		if rc, ok := checkFlags(opts, cfg, rest, "rill "+sub); ok && rc != 0 {
 			return rc
 		}
@@ -289,6 +289,24 @@ func rillInvokeCommand(ctx context.Context, opts Options, cfg config, sub string
 	if err != nil || info.Mode().Perm()&0o111 == 0 {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.managerUnavailable", p.Manage))
 		return 6
+	}
+	if sub == "verify-static" {
+		if err := rill.StaticVerify(ctx, p.Root, rillRun, rillManagerEnv(p)); err != nil {
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.rill.commandFailed", 1, err.Error()))
+			return 8
+		}
+		if cfg.json {
+			return writeJSON(opts, map[string]any{
+				"schemaVersion": 1,
+				"ok":            true,
+				"subcommand":    "verify-static",
+				"mode":          "static",
+				"root":          p.Root,
+				"exitCode":      0,
+			})
+		}
+		fmt.Fprintf(opts.Out, "rill verify-static: mode=static root=%s status=ok\n", p.Root)
+		return 0
 	}
 	res, err := rillRun(ctx, host.ExecSpec{
 		Path:    p.Manage,
