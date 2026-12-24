@@ -1,6 +1,6 @@
 repository: Xray_bash_onekey
 product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
-generated_at: 2026-12-24T13:06:00Z
+generated_at: 2026-12-24T13:40:15Z
 platform: Linux/x86_64
 kernel: 6.6.95.bck.4-rc6-amd64
 go: /usr/local/go/bin/go (go version go1.27.4 linux/amd64)

@@ -1,7 +1,7 @@
 matrix_id: N-14
 product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T13:09:08Z
+generated_at: 2026-12-24T13:39:45Z
 result: PASS
 
 assertions:
@@ -24,9 +24,9 @@ assertions:
     "items": []
   },
   "ownedRuleCount": 0, err=
-  [PASS] xray block apply downloads GeoData and applies blocking -- rc=0 out= "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
-  "newSha256": "f4db278a8b63ec9eb1e46755734332c815dbc3401fe1ef50dd8abd3e090247e7",
-  "backupDir": "<WORK>/cases/N-14<HOME>/etc/idleleo/backup/block-20261224T130907Z",
+  [PASS] xray block apply downloads GeoData and applies blocking -- rc=0 out= "5fddcb84e6708c204b10b2bbc74638bff37d7386b8bf7bb383b838f7a59e2c73",
+  "newSha256": "e6646fa4175822407711e95f9bf7174b7bad30036d0dabbd892e922a3372916e",
+  "backupDir": "<WORK>/cases/N-14<HOME>/etc/idleleo/backup/block-20261224T133945Z",
   "assetEnv": "created etc/systemd/system/xray.service.d/50-xray-geodata.conf",
   "serviceRestarted": true,
   "controlProbe": "skipped: --no-probe"
@@ -111,9 +111,9 @@ exit_code: 0
     "missing": true
   },
   "configPath": "<WORK>/cases/N-14<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
-  "newSha256": "f4db278a8b63ec9eb1e46755734332c815dbc3401fe1ef50dd8abd3e090247e7",
-  "backupDir": "<WORK>/cases/N-14<HOME>/etc/idleleo/backup/block-20261224T130907Z",
+  "oldSha256": "5fddcb84e6708c204b10b2bbc74638bff37d7386b8bf7bb383b838f7a59e2c73",
+  "newSha256": "e6646fa4175822407711e95f9bf7174b7bad30036d0dabbd892e922a3372916e",
+  "backupDir": "<WORK>/cases/N-14<HOME>/etc/idleleo/backup/block-20261224T133945Z",
   "assetEnv": "created etc/systemd/system/xray.service.d/50-xray-geodata.conf",
   "serviceRestarted": true,
   "controlProbe": "skipped: --no-probe"

@@ -1,7 +1,7 @@
 matrix_id: N-11
 product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T13:09:07Z
+generated_at: 2026-12-24T13:39:45Z
 result: PASS
 
 assertions:

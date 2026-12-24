@@ -39,7 +39,7 @@
   - 不再存在 `DESIGN_DIFFERENCE_PENDING`。
 - **PARTIAL 0**：`N-01`、`N-03`、`N-17` 已由配置菜单内 Nginx 片段管理、引导式 upstream 与 balance/serverNames 接线关闭。
 - **UNVERIFIED 0**：原 30 项逐项在当前代码提交上执行定向回归/夹具；`C-052`、`C-281`、`C-367-A-111`、`C-367-A-127` 补做本轮有效验证。
-- **修复提交列**：`Fix Commit` 为历史实现提交或本轮 `eb23483a6`；`fixed=388` 不代表 388 个本轮修复，本轮产品修复见 `12-FIXES-AND-RETEST.md`。
+- **修复提交列**：`Fix Commit` 为历史实现提交或本轮 `eb23164f5`；`fixed=388` 不代表 388 个本轮修复，本轮产品修复见 `12-FIXES-AND-RETEST.md`。
 
 ## 3. 仍未列为产品通过的事项
 

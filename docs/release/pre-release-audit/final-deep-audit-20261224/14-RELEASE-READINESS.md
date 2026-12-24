@@ -67,7 +67,7 @@
 
 ## 6. 实测覆盖率补齐（2026-12-24，新分支）
 
-- 分支 `fix/final-deep-audit-20261224-measured-coverage`，相对 `2e3ea25b0` 新增提交 `eb23164f517fd66fce5608b12921635e68c9b76a`：修复 `xray cert status` 在托管目录存在但 `etc/idleleo/schedule/jobs.json` 缺失时的错误行为，并新增 `TestCertStatusSucceedsWhenManagedConfDirExistsButScheduleMissing`。
+- 分支 `fix/final-deep-audit-20261224-measured-coverage`，相对 `2e3ea25b0` 新增提交：产品修复 `eb23164f517fd66fce5608b12921635e68c9b76a`（修复 `xray cert status` 在托管目录存在但 `etc/idleleo/schedule/jobs.json` 缺失时的错误行为，并新增 `TestCertStatusSucceedsWhenManagedConfDirExistsButScheduleMissing`）、审计实测与文档 `1113bdb4b1e29fd10679e4513b5e67fc924aa1d8`，以及其后固化最新探针脚本、日志与门禁证据的收尾提交（本提交）。
 - 297 条原静态推断全部实测：全量探针 `python3 run_measured_probes.py` 输出 `PASS=297 FAIL=0`，日志位于 `closure-evidence/measured-coverage-20261224/<ID>.log`，`measurement-results.json` 与 `environment.txt` 同目录；每条日志 `product_commit=eb23164f517fd66fce5608b12921635e68c9b76a`。
 - 原静态行分类：EQUIVALENT 230、INTENTIONAL_DIFFERENCE 48、BETTER 14、NOT_APPLICABLE 5；未新增任何已批准差异。矩阵统计更新后 `recompute_stats.py` 输出 `MATCHES 05-FEATURE-PARITY-STATS.json`（`matrixRows=452`、`notApplicable=5`、`verifiedRows=447`、`behaviorVerifiedCoveragePct=100.0`、`pendingDecision=0`、P0–P3=0）。
 - 本分支本地门禁日志位于 `closure-evidence/measured-coverage-20261224/gates/`：`gofmt`、`go vet`、`go test ./... -count=1`、i18n 三项、证据卫生、统计重算、`git diff --check` 均通过（以实际日志为准）。

@@ -1,12 +1,12 @@
 matrix_id: N-15
 product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T13:09:08Z
+generated_at: 2026-12-24T13:39:46Z
 result: PASS
 
 assertions:
-  [PASS] blocking rules installed before off -- rc=0 out=6526d0eb436fbe7a5e1b1df3021fa02b4b394751aa5c64f4a",
-  "backupDir": "<WORK>/cases/N-15<HOME>/etc/idleleo/backup/block-20261224T130908Z",
+  [PASS] blocking rules installed before off -- rc=0 out=a261170c7278d82bceee659cce0558bba6bb20c063522a018",
+  "backupDir": "<WORK>/cases/N-15<HOME>/etc/idleleo/backup/block-20261224T133946Z",
   "assetEnv": "created etc/systemd/system/xray.service.d/50-xray-geodata.conf",
   "serviceRestarted": true,
   "controlProbe": "skipped: --no-probe"
@@ -107,9 +107,9 @@ exit_code: 0
     "missing": true
   },
   "configPath": "<WORK>/cases/N-15<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
-  "newSha256": "4d68d1a1cf8e8f46526d0eb436fbe7a5e1b1df3021fa02b4b394751aa5c64f4a",
-  "backupDir": "<WORK>/cases/N-15<HOME>/etc/idleleo/backup/block-20261224T130908Z",
+  "oldSha256": "5fddcb84e6708c204b10b2bbc74638bff37d7386b8bf7bb383b838f7a59e2c73",
+  "newSha256": "381f0d049950b1ba261170c7278d82bceee659cce0558bba6bb20c063522a018",
+  "backupDir": "<WORK>/cases/N-15<HOME>/etc/idleleo/backup/block-20261224T133946Z",
   "assetEnv": "created etc/systemd/system/xray.service.d/50-xray-geodata.conf",
   "serviceRestarted": true,
   "controlProbe": "skipped: --no-probe"
@@ -143,15 +143,15 @@ exit_code: 0
   "geosite": {
     "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-24T13:09:08Z"
+    "mtime": "2026-12-24T13:39:46Z"
   },
   "geoip": {
     "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geoip.dat",
     "missing": true
   },
   "configPath": "<WORK>/cases/N-15<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "4d68d1a1cf8e8f46526d0eb436fbe7a5e1b1df3021fa02b4b394751aa5c64f4a",
-  "newSha256": "93aa2443872c227ed7a05b1342e1297a24e7bed1b28a62618a14d00fb6f9c27c",
+  "oldSha256": "381f0d049950b1ba261170c7278d82bceee659cce0558bba6bb20c063522a018",
+  "newSha256": "55bdfce2d0c6bedfb963b95b38680411f2774fbfbe99931d1a2f7dfb44d03125",
   "serviceRestarted": false,
   "controlProbe": "skipped: --dry-run"
 }

@@ -1,7 +1,7 @@
 matrix_id: G-12
 product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T13:09:07Z
+generated_at: 2026-12-24T13:40:15Z
 result: PASS
 
 assertions:
@@ -27,6 +27,7 @@ assertions:
  err=
   [PASS] net dns separates IPv4/IPv6 and matches server families -- {"domain": "localhost", "policy": "auto", "serverIPv4": "127.0.0.1", "serverIPv6": "::1", "resolved4": ["127.0.0.1"], "resolved6": ["::1"], "mode": "dual", "hasA": true, "hasAAAA": true, "aOK": true, "aaaaOK": true, "badA": false, "badAAAA": false}
   [PASS] invalid domain rejected -- rc=1
+  [PASS] generated runtime config configures DoH upstream servers -- rc=0 servers=['https+local://dns.google/dns-query', 'https+local://cloudflare-dns.com/dns-query', 'https+local://doh.opendns.com/dns-query', '<IP>', '<IP>', '<IP>', 'localhost']
 
 === command 1
 $ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-12/root --lang en net dns --domain localhost --server-ipv4 127.0.0.1 --server-ipv6 ::1 --json
@@ -61,7 +62,7 @@ exit_code: 1
 {
   "domain": "not a domain !",
   "policy": "auto",
-  "serverIPv4": "",
+  "serverIPv4": "<IP>",
   "serverIPv6": "",
   "resolved4": [],
   "resolved6": [],
@@ -75,3 +76,39 @@ exit_code: 1
 }
 --- stderr ---
 no resolved address family matches this server
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-12/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/G-12/dns-runtime.json --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "port": 24443,
+  "publicPort": 24443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "spiderX": "/api/status/mww4f0dk",
+  "shortId": "0123456789abcdef",
+  "shortIds": [
+    "0123456789abcdef"
+  ],
+  "privateKey": "<REDACTED_KEY>",
+  "publicKey": "e2mB6VT4UXtf2VRlF5tSxqLC4HLV17HiRhK2kOqo_RA",
+  "serverName": "www.example.test",
+  "target": "www.example.test:443",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=e2mB6VT4UXtf2VRlF5tSxqLC4HLV17HiRhK2kOqo_RA&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: e2mB6VT4UXtf2VRlF5tSxqLC4HLV17HiRhK2kOqo_RA\n      short-id: 0123456789abcdef\n",
+  "warnings": []
+}
+--- stderr ---

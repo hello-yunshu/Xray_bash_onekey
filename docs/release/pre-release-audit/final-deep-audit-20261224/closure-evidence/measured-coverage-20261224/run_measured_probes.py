@@ -60,7 +60,7 @@ def find_repo() -> Path:
 
 REPO = find_repo()
 GO = "/usr/local/go/bin/go" if Path("/usr/local/go/bin/go").exists() else "go"
-COMMIT = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+COMMIT = subprocess.check_output(["git", "-C", str(REPO), "log", "-1", "--format=%H", "--", "cmd", "internal", "go.mod", "go.sum", "vendor"], text=True).strip()
 SHORT_COMMIT = COMMIT[:10]
 MATRIX_CSV = REPO / "docs/release/pre-release-audit/final-deep-audit-20261224/04-FEATURE-PARITY-MATRIX.csv"
 EVIDENCE_DIR = HERE
@@ -1837,6 +1837,12 @@ def p_net_dns(p: Probe):
     p.check("net dns separates IPv4/IPv6 and matches server families", bool(j and j.get("resolved4") == ["127.0.0.1"] and j.get("resolved6") == ["::1"] and j.get("aOK") is True and j.get("aaaaOK") is True), json.dumps(j)[:400])
     rc2, out2, err2 = p.run(["net", "dns", "--domain", "not a domain !", "--json"])
     p.check("invalid domain rejected", rc2 != 0, f"rc={rc2}")
+    gen = p.work / "dns-runtime.json"
+    rc3, out3, err3 = p.run(["xray", "generate", "--mode", "reality", "--domain", "node.example.test", "--port", "24443",
+                              "--server-names", "www.example.test", "--short-id", "0123456789abcdef",
+                              "--uuid", "11111111-1111-4111-8111-111111111111", "--out", str(gen), "--json"])
+    servers = (json.loads(gen.read_text()).get("dns", {}).get("servers", []) if gen.exists() else [])
+    p.check("generated runtime config configures DoH upstream servers", rc3 == 0 and any(str(x).startswith("https+local://") for x in servers), f"rc={rc3} servers={servers}")
 
 
 def p_net_overlap(p: Probe):

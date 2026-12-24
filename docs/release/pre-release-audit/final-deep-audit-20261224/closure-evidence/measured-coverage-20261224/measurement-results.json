@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T13:09:22Z",
+  "generated_at": "2026-12-24T13:40:15Z",
   "product_commit": "eb23164f517fd66fce5608b12921635e68c9b76a",
-  "duration_seconds": 201.7,
+  "duration_seconds": 201.9,
   "passed": 297,
   "failed": 0,
   "results": [
@@ -4878,6 +4878,11 @@
           "name": "invalid domain rejected",
           "ok": true,
           "detail": "rc=1"
+        },
+        {
+          "name": "generated runtime config configures DoH upstream servers",
+          "ok": true,
+          "detail": "rc=0 servers=['https+local://dns.google/dns-query', 'https+local://cloudflare-dns.com/dns-query', 'https+local://doh.opendns.com/dns-query', '<IP>', '<IP>', '<IP>', 'localhost']"
         }
       ],
       "commands": [
@@ -4888,6 +4893,10 @@
         {
           "cmd": "/tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-253/root --lang en net dns --domain 'not a domain !' --json",
           "rc": 1
+        },
+        {
+          "cmd": "/tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-253/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/C-253/dns-runtime.json --json",
+          "rc": 0
         }
       ],
       "log": "measured-coverage-20261224/C-253.log"
@@ -5538,6 +5547,11 @@
           "name": "invalid domain rejected",
           "ok": true,
           "detail": "rc=1"
+        },
+        {
+          "name": "generated runtime config configures DoH upstream servers",
+          "ok": true,
+          "detail": "rc=0 servers=['https+local://dns.google/dns-query', 'https+local://cloudflare-dns.com/dns-query', 'https+local://doh.opendns.com/dns-query', '<IP>', '<IP>', '<IP>', 'localhost']"
         }
       ],
       "commands": [
@@ -5548,6 +5562,10 @@
         {
           "cmd": "/tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-285/root --lang en net dns --domain 'not a domain !' --json",
           "rc": 1
+        },
+        {
+          "cmd": "/tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-285/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/C-285/dns-runtime.json --json",
+          "rc": 0
         }
       ],
       "log": "measured-coverage-20261224/C-285.log"
@@ -8507,6 +8525,11 @@
           "name": "invalid domain rejected",
           "ok": true,
           "detail": "rc=1"
+        },
+        {
+          "name": "generated runtime config configures DoH upstream servers",
+          "ok": true,
+          "detail": "rc=0 servers=['https+local://dns.google/dns-query', 'https+local://cloudflare-dns.com/dns-query', 'https+local://doh.opendns.com/dns-query', '<IP>', '<IP>', '<IP>', 'localhost']"
         }
       ],
       "commands": [
@@ -8517,6 +8540,10 @@
         {
           "cmd": "/tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-12/root --lang en net dns --domain 'not a domain !' --json",
           "rc": 1
+        },
+        {
+          "cmd": "/tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-12/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/G-12/dns-runtime.json --json",
+          "rc": 0
         }
       ],
       "log": "measured-coverage-20261224/G-12.log"
