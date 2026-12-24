@@ -1,0 +1,10 @@
+matrix_id: C-151
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+generated_at: 2026-12-24T15:41:45Z
+go: go version go1.27.4 linux/amd64
+mode: targeted Go/CLI test rerun for previously test-only matrix rows
+assertions:
+  [PASS] command: go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v
+  exit_code: 0
+  observed: === RUN   TestRefreshMainAndReplaceCandidateRollback | --- PASS: TestRefreshMainAndReplaceCandidateRollback (0.00s) | PASS
+  [PASS] targeted tests executed against product commit and matched row scope

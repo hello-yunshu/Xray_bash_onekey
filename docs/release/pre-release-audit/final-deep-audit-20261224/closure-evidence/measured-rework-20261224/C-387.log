@@ -1,0 +1,90 @@
+matrix_id: C-387
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:20Z
+result: PASS
+
+assertions:
+  [PASS] metadata import rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "state": "IMPORTED",
+  "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "fd3a926b1f3effd67efa49f9461f4c21333dd42eaa58809a6252e1f6970ecfcc",
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality" err=
+  [PASS] import derives role/tls from install_config -- {"schemaVersion": 1, "state": "IMPORTED", "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json", "metadataSha256": "fd3a926b1f3effd67efa49f9461f4c21333dd42eaa58809a6252e1f6970ecfcc", "provenance": "legacy", "role": "node", "tls": "Reality", "transport":
+  [PASS] metadata export rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "fd3a926b1f3effd67efa49f9461f4c21333dd42eaa58809a6252e1f6970ecfcc", err=
+  [PASS] second import refuses overwrite -- rc=3
+  [PASS] export into managed config dir refused -- rc=2
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-387/legacy-root --lang en metadata import --from install_config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "IMPORTED",
+  "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "fd3a926b1f3effd67efa49f9461f4c21333dd42eaa58809a6252e1f6970ecfcc",
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "sourcePath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/conf/install_config.json",
+  "sourceSha256": "1226d6729b1adc5588070ad51116b0161c6c085a8fcd03a1e831523ae2766b2d",
+  "warnings": [
+    "install_config.json 无 role 字段，按 legacy 语义视为 node"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-387/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-full/cases/C-387/export.json --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "fd3a926b1f3effd67efa49f9461f4c21333dd42eaa58809a6252e1f6970ecfcc",
+  "metadataRuntimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "matchesMetadata": true,
+  "exportedAt": "2026-12-24T15:30:20Z",
+  "out": "<WORK>/cases/C-387/export.json"
+}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-387/legacy-root --lang en metadata import --from install_config.json --container --json
+exit_code: 3
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+manager metadata already exists; import never overwrites the single source of truth
+
+=== command 4
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-387/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-full/cases/C-387/legacy-root/etc/idleleo/conf/export.json --json
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+refusing to export into managed path etc/idleleo/conf

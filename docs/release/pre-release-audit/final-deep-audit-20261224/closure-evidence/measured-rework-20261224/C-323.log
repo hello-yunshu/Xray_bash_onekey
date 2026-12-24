@@ -1,0 +1,26 @@
+matrix_id: C-323
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:29:38Z
+result: PASS
+
+assertions:
+  [PASS] host contract generator executes deterministically -- rc=0 out=wrote <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
+ err=
+  [PASS] generated contract remains tracked clean
+
+=== command 1
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && python3 scripts/generate_rill_host_contract.py
+exit_code: 0
+--- stdout ---
+wrote <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
+--- stderr ---
+
+
+=== command 2
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && git diff --quiet -- repository_files/rill_integration/HOST_CONTRACT.json
+exit_code: 0
+--- stdout ---
+
+--- stderr ---

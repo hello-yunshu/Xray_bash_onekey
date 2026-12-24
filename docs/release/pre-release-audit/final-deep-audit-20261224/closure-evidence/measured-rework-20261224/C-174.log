@@ -1,0 +1,44 @@
+matrix_id: C-174
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:28:02Z
+result: PASS
+
+assertions:
+  [PASS] manifest signature tampering rejected fail-closed -- rc=3 out={
+  "schemaVersion": 0,
+  "component": "",
+  "previousVersion": "",
+  "newVersion": "",
+  "action": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "verified": false,
+  "health": false,
+  "restarted": false,
+  "rolledBack": false
+}
+ err=The xray component operation did not complete. Details: invalid component manifest: signature verification failed: manifest signature verification failed
+  [PASS] installed binary unchanged
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-174/root --lang en update xray --manifest /tmp/xa-measured-rework-full/cases/C-174/bad-digest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-rework-full/cases/C-174/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 3
+--- stdout ---
+{
+  "schemaVersion": 0,
+  "component": "",
+  "previousVersion": "",
+  "newVersion": "",
+  "action": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "verified": false,
+  "health": false,
+  "restarted": false,
+  "rolledBack": false
+}
+--- stderr ---
+The xray component operation did not complete. Details: invalid component manifest: signature verification failed: manifest signature verification failed

@@ -1,0 +1,10 @@
+matrix_id: C-349
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+generated_at: 2026-12-24T15:44:24Z
+go: go version go1.27.4 linux/amd64
+mode: targeted Go/CLI test rerun for previously test-only matrix rows
+assertions:
+  [PASS] command: go test ./internal/schedule ./internal/cli -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestUpdateCheckSummaryFormatsCurrentAndLatestVersions|TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure|TestManualNginxTestedVersionHonorsExplicitFlags)$' -count=1 -v
+  exit_code: 0
+  observed: === RUN   TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget | --- PASS: TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget (0.02s) | === RUN   TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd | --- PASS: TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd (0.01s) | PASS | === RUN   TestManualNginxTestedVersionHonorsExplicitFlags | --- PASS: TestManualNginxTestedVersionHonorsExplicitFlags (0.00s) | === RUN   TestUpdateCheckSummaryFormatsCurrentAndLatestVersions | --- PASS: TestUpdateCheckSummaryFormatsCurrentAndLatestVersions (0.01s) | === RUN   TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure | --- PASS: TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure (0.01s) | PASS
+  [PASS] targeted tests executed against product commit and matched row scope

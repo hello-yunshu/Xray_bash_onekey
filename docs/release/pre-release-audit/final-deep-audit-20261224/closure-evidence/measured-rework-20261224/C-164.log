@@ -1,0 +1,46 @@
+matrix_id: C-164
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:27:59Z
+result: PASS
+
+assertions:
+  [PASS] schedule install rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "configPath": "<WORK>/cases/C-164<HOME>/etc/idleleo/schedule/jobs.json",
+  "servicePath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.timer",
+  "alertServicePath": "<WORK>/cases/C-164/ err=
+  [PASS] schedule timer unit installed -- [PosixPath('<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.timer'), PosixPath('<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-alert.service'), PosixPath('<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.service')]
+  [PASS] jobs include certificate renewal/geo maintenance -- {
+  "schemaVersion": 1,
+  "configPath": "<WORK>/cases/C-164<HOME>/etc/idleleo/schedule/jobs.json",
+  "servicePath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.timer",
+  "alertServicePath": "<WORK>/cases/C-164/
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-164/root --lang en schedule install --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "configPath": "<WORK>/cases/C-164<HOME>/etc/idleleo/schedule/jobs.json",
+  "servicePath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-schedule.timer",
+  "alertServicePath": "<WORK>/cases/C-164<HOME>/etc/systemd/system/idleleo-alert.service",
+  "intervalSeconds": 3600,
+  "jobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "systemd": "sandbox-not-queried"
+}
+--- stderr ---

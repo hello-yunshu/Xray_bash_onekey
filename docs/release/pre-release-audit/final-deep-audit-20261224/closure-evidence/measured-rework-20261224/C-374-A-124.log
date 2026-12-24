@@ -1,0 +1,92 @@
+matrix_id: C-374-A-124
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:18Z
+result: PASS
+
+assertions:
+  [PASS] set-inbound-port rc=0 -- rc=0 err= out={
+  "id": "1798126218048088856-54674",
+  "state": "COMMITTED",
+  "target": "<WORK>/cases/C-374-A-124<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "old
+  [PASS] runtime config inbound port updated -- {"dns": {"disableCache": false, "servers": ["https+local://dns.google/dns-query", "https+local://cloudflare-dns.com/dns-query", "https+local://doh.opendns.com/dns-query", "<IP>", "<IP>",
+  [PASS] config edit --port resets port -- rc2=0
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-374-A-124/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-full/cases/C-374-A-124/root --port 25443 --validator /bin/true --service /bin/true --container --json
+exit_code: 0
+--- stdout ---
+{
+  "id": "1798126218048088856-54674",
+  "state": "COMMITTED",
+  "target": "<WORK>/cases/C-374-A-124<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
+  "newSha256": "adc4f126c8204e3a697ed26ab15e08de15bf89949949c83a660ccd635e787092",
+  "startedAt": "2026-12-24T15:30:18Z",
+  "updatedAt": "2026-12-24T15:30:18Z"
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-374-A-124/root --lang en xray config edit --port 24443 --no-restart --no-probe --yes --container --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "<WORK>/cases/C-374-A-124<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "adc4f126c8204e3a697ed26ab15e08de15bf89949949c83a660ccd635e787092",
+  "newSha256": "235bb99aea3f8dd01647320fadb561bd5ec6b64cf30abe1f4172c8d636c82afb",
+  "backupDir": "<WORK>/cases/C-374-A-124<HOME>/etc/idleleo/backup/edit-20261224T153018",
+  "noChanges": false,
+  "noRestart": true,
+  "noProbe": true,
+  "freedomAllowRule": "added",
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=bEMZ2t1Xf-uuVCyuocjX7x99b5tCIYyCtegrpS_uRUQ&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "tlsSystemTrusted": false,
+  "disconnect": true,
+  "warnings": [
+    "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+    "existing runtime config <WORK>/cases/C-374-A-124<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-374-A-124<HOME>/etc/idleleo/backup/edit-20261224T153018; --no-freedom-allow-rule opts out",
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ],
+  "shortIds": [
+    "0123456789abcdef"
+  ],
+  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:25443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=bEMZ2t1Xf-uuVCyuocjX7x99b5tCIYyCtegrpS_uRUQ&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "<WORK>/cases/C-374-A-124<HOME>/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "adc4f126c8204e3a697ed26ab15e08de15bf89949949c83a660ccd635e787092",
+    "newSha256": "235bb99aea3f8dd01647320fadb561bd5ec6b64cf30abe1f4172c8d636c82afb",
+    "changed": [
+      "port"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "drops live client sessions until clients reconnect",
+    "validationSteps": [
+      "xray -test"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "8d81c3ea416bdb5e"
+  }
+}
+--- stderr ---

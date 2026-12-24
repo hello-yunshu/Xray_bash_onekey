@@ -1,0 +1,3 @@
+command: check_evidence_hygiene.py --mask .
+hygiene: 0 finding(s) in 8822 file(s)
+rc=0

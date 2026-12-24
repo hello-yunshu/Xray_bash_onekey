@@ -1,0 +1,144 @@
+matrix_id: C-162
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:27:59Z
+result: PASS
+
+assertions:
+  [PASS] deactivate refuses drifted runtime -- rc=6 out= err=The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+the runtime config changed since the export; export again before deactivating
+
+  [PASS] refused deactivation retains Go entry -- <WORK>/cases/C-162/legacy-root/opt/idleleo/bin/idleleo
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-162/legacy-root --lang en bridge prepare --candidate /tmp/xa-measured-rework-full/bin/idleleo-candidate --recovery /tmp/xa-measured-rework-full/bin/idleleo-recover --acknowledge-custom --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "convertible",
+  "planPath": "<WORK>/cases/C-162/legacy-root/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "<WORK>/cases/C-162/legacy-root/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2",
+  "candidateVersion": "9.9.9（Go）",
+  "candidatePinned": false,
+  "recoverySha256": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961",
+  "metadataPath": "<WORK>/cases/C-162/legacy-root/etc/idleleo/v1/metadata.json",
+  "projectCronLines": 3,
+  "retainedCronLines": [
+    "* * * * * /etc/idleleo/scripts/auto_update.sh >/dev/null 2>&1",
+    "0 4 * * * /etc/idleleo/scripts/ssl_update.sh"
+  ],
+  "customItems": 3,
+  "customAcknowledged": true,
+  "permissionFixes": 0,
+  "rillStatus": "absent",
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "warnings": [
+    "custom-content:3 acknowledged for manual merge",
+    "candidate-unpinned: no --candidate-manifest given; sha256 c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2 was computed locally and is not compared with a trusted release manifest",
+    "retained 2 legacy cron line(s) for jobs without a Go executor yet (auto_update.sh, ssl_update.sh)",
+    "degraded:auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-162/legacy-root --lang en bridge validate --xray /tmp/xa-measured-rework-full/cases/C-162/fake-xray --nginx /tmp/xa-measured-rework-full/cases/C-162/fake-xray --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "VALIDATED",
+  "xrayExit": 0,
+  "nginxExit": 0,
+  "candidateExit": 0,
+  "candidateStatusExit": 0,
+  "candidateInstalled": true,
+  "candidateMatchesMetadata": true,
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-162/legacy-root --lang en bridge activate --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "COMMITTED",
+  "entry": "<WORK>/cases/C-162/legacy-root/usr/bin/idleleo",
+  "entryLink": "<WORK>/cases/C-162/legacy-root/opt/idleleo/bin/idleleo",
+  "installedSha256": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2",
+  "removedCronLines": 1,
+  "retainedCronLines": [
+    "* * * * * /etc/idleleo/scripts/auto_update.sh >/dev/null 2>&1",
+    "0 4 * * * /etc/idleleo/scripts/ssl_update.sh"
+  ],
+  "deferredTasks": [],
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "serviceXray": "sandbox-not-queried",
+  "serviceNginx": "sandbox-not-queried",
+  "serviceEnabled": "sandbox-not-queried",
+  "timer": "sandbox-not-queried",
+  "permissionFixes": 0,
+  "certRenewalWriterHandedOff": false,
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}
+--- stderr ---
+
+
+=== command 4
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-162/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-full/cases/C-162/export.json --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "<WORK>/cases/C-162/legacy-root/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "d920052c8ad90d402703bfd8d9dcc94ddfcac22e5b392d80cc9eb58162443ae4",
+  "metadataRuntimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "matchesMetadata": true,
+  "exportedAt": "2026-12-24T15:27:59Z",
+  "out": "<WORK>/cases/C-162/export.json"
+}
+--- stderr ---
+
+
+=== command 5
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-162/legacy-root --lang en bridge deactivate --export /tmp/xa-measured-rework-full/cases/C-162/export.json --container --json
+exit_code: 6
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+the runtime config changed since the export; export again before deactivating

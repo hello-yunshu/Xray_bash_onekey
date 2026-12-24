@@ -1,0 +1,13 @@
+matrix_id: C-053
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+generated_at: 2026-12-24T15:36:59Z
+go: go version go1.27.4 linux/amd64
+mode: targeted Go/CLI test rerun for previously test-only matrix rows
+assertions:
+  [PASS] command: go test ./internal/tcpcfg -count=1 -v
+  exit_code: 0
+  observed: --- PASS: TestRollbackRefusesFileDrift (0.00s) | === RUN   TestRollbackRefusesRuntimeDrift | --- PASS: TestRollbackRefusesRuntimeDrift (0.00s) | === RUN   TestRollbackWithoutJournalIsNoop | --- PASS: TestRollbackWithoutJournalIsNoop (0.00s) | === RUN   TestApplyRefusesPendingJournal | --- PASS: TestApplyRefusesPendingJournal (0.00s) | === RUN   TestStatusCorruptJournal | --- PASS: TestStatusCorruptJournal (0.00s) | === RUN   TestApplyRefusesSymlinkedManagedFile | --- PASS: TestApplyRefusesSymlinkedManagedFile (0.00s) | PASS
+  [PASS] command: go test ./internal/cli -run 'TestMenuTCP' -count=1 -v
+  exit_code: 0
+  observed: --- PASS: TestMenuTCPpostJournalPermissionFailureUsesRecoveryState (0.00s) | === RUN   TestMenuTCPRollbackWithoutJournalIsNoopAndFailureIsNotSuccess | --- PASS: TestMenuTCPRollbackWithoutJournalIsNoopAndFailureIsNotSuccess (0.00s) | === RUN   TestMenuTCPStatusPlanActionUsesExistingPlanFlow | --- PASS: TestMenuTCPStatusPlanActionUsesExistingPlanFlow (0.00s) | === RUN   TestMenuTCPStatusSummaryLocalizedWithoutPaths | --- PASS: TestMenuTCPStatusSummaryLocalizedWithoutPaths (0.00s) | === RUN   TestMenuTCPStatusStatesAndUnknownValues | --- PASS: TestMenuTCPStatusStatesAndUnknownValues (0.00s) | === RUN   TestMenuTCPStatusNavigationAndFailure | --- PASS: TestMenuTCPStatusNavigationAndFailure (0.00s) | PASS
+  [PASS] targeted tests executed against product commit and matched row scope

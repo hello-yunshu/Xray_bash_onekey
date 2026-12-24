@@ -1,0 +1,78 @@
+matrix_id: C-086
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:27:56Z
+result: PASS
+
+assertions:
+  [PASS] fail2ban install rc=0 -- rc=0 out={
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/C-086<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      err=
+  [PASS] install writes managed jail/filter files -- ["<WORK>/cases/C-086<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local", "<WORK>/cases/C-086<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"]
+  [PASS] written fail2ban files exist under sandbox -- no files
+
+=== command 1
+$ mkdir -p <WORK>/cases/C-086<HOME>/var/log/nginx && echo '' > <WORK>/cases/C-086<HOME>/var/log/nginx/access.log
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-086/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/C-086<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/C-086<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": false,
+      "reason": "disabled by --no-nginx-no-host"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": false,
+      "reason": "disabled by --no-nginx-tls-error"
+    }
+  ],
+  "files": [
+    "<WORK>/cases/C-086<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/C-086<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ],
+  "serviceRestarted": false
+}
+--- stderr ---

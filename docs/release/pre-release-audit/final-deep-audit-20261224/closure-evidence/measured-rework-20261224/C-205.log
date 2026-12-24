@@ -1,0 +1,120 @@
+matrix_id: C-205
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:28:17Z
+result: PASS
+
+assertions:
+  [PASS] bridge audit ignores GO_ENTRY path override and keeps --root paths -- rc=0 entry={'path': '<WORK>/cases/C-205/legacy-root/usr/bin/idleleo', 'exists': True, 'isSymlink': True, 'linkTarget': '<WORK>/cases/C-205/legacy-root/etc/idleleo/install.sh', 'sha256': '5b1ae9cb23230c17e3bcd99a908f79b3e3a2e301765d7b208a2e07a06a553640', 'isGoBridge': err=
+
+notes:
+  - GO_ENTRY: Go bridge paths come from --root and fixed managed paths; env path override is not read or created. Scope: bridge audit command path.
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-205/legacy-root --lang en bridge audit --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-205/legacy-root",
+  "legacyVersion": "3.3.4",
+  "xrayVersion": "26.10.31",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "nginxRequired": false,
+  "port": 9443,
+  "userCount": 1,
+  "runtimePath": "<WORK>/cases/C-205/legacy-root/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "runtimeBytes": 1692,
+  "customDns": true,
+  "customRouting": true,
+  "customOutbounds": true,
+  "customItems": [
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"dns\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"routing\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"outbounds\" section is preserved but needs a manual merge review"
+    }
+  ],
+  "certFiles": [
+    {
+      "path": "fullchain.pem",
+      "sha256": "a3966d9e90a9c29b8850f74e765a7e82afcfc875327bf70761d6e9fdf84ba394",
+      "mode": "-rw-r--r--"
+    },
+    {
+      "path": "privkey.pem",
+      "sha256": "4a3ec3730504983f960fb2df35a1d68d640ff55d151fa3128ca0fc707f86882e",
+      "mode": "-rw-------"
+    }
+  ],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "<WORK>/cases/C-205/legacy-root/etc/systemd/system/nginx.service",
+      "present": true,
+      "sha256": "e5adc80da0909c7cafb425bf4af238a096a8954b04a693dc50bc4676de72c4b2",
+      "user": "root",
+      "execStart": "/usr/sbin/nginx -g daemon off;"
+    },
+    "xray": {
+      "path": "<WORK>/cases/C-205/legacy-root/etc/systemd/system/xray.service",
+      "present": true,
+      "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+      "user": "xray",
+      "group": "xray",
+      "execStart": "/usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json"
+    }
+  },
+  "entry": {
+    "path": "<WORK>/cases/C-205/legacy-root/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "<WORK>/cases/C-205/legacy-root/etc/idleleo/install.sh",
+    "sha256": "5b1ae9cb23230c17e3bcd99a908f79b3e3a2e301765d7b208a2e07a06a553640",
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "<WORK>/cases/C-205/legacy-root/etc/idleleo/install.sh",
+    "sha256": "5b1ae9cb23230c17e3bcd99a908f79b3e3a2e301765d7b208a2e07a06a553640"
+  },
+  "geoLegacyCron": true,
+  "projectCronLines": 3,
+  "certRenewalInventory": {
+    "domain": "203.0.113.10",
+    "scannedDomains": 0,
+    "cronSchedule": "0 4 * * *",
+    "inventoryComplete": false,
+    "otherRenewalWriters": [],
+    "blockers": [
+      "cron must provide a literal absolute HOME or IDLELEO_ACME_HOME"
+    ]
+  },
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [],
+  "findings": [],
+  "verdict": "convertible"
+}
+--- stderr ---

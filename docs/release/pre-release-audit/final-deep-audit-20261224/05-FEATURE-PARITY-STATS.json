@@ -23,11 +23,12 @@
   "P3": 122
  },
  "evidenceLevel": {
-  "实测": 452
+  "实测": 447,
+  "未验证": 5
  },
  "verifiedRows": 447,
  "verifiedPassRows": 447,
- "fixed": 388,
+ "fixed": 389,
  "pendingDecision": 0,
  "authorizedIntentional": 49,
  "p0Open": 0,

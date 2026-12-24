@@ -1,0 +1,48 @@
+matrix_id: C-219
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:28:20Z
+result: PASS
+
+assertions:
+  [PASS] update xray ignores XRAY_VERSIONS_FILE and applies signed manifest candidate -- rc=0 out={
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "def537cd9f0798314bde2edf86ff5578a3a974f5f60a4a8475f8d419a1b9b306",
+  "sizeBytes": 111,
+  "backupPath": "<WORK>/cases/C-219<HOME>/etc/idleleo/backup/xray-1.0.0-1798126100770770015",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  err=
+
+notes:
+  - XRAY_VERSIONS_FILE: Go update path takes cache/candidate/version/base from signed manifest, explicit flags and host paths; shell env override is not read. Scope: update xray command path.
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-219/root --lang en update xray --manifest /tmp/xa-measured-rework-full/cases/C-219/component-manifest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-rework-full/cases/C-219/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "XRAY_VERSIONS_FILE": "/tmp/xa-measured-rework-full/cases/C-219/env-sentinel-XRAY_VERSIONS_FILE"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "def537cd9f0798314bde2edf86ff5578a3a974f5f60a4a8475f8d419a1b9b306",
+  "sizeBytes": 111,
+  "backupPath": "<WORK>/cases/C-219<HOME>/etc/idleleo/backup/xray-1.0.0-1798126100770770015",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  "rolledBack": false,
+  "warnings": [
+    "restart disabled by --no-restart"
+  ]
+}
+--- stderr ---

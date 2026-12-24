@@ -1,0 +1,90 @@
+matrix_id: C-231
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:28:23Z
+result: PASS
+
+assertions:
+  [PASS] locale env alone does not select language (explicit --lang contract) -- rc=0
+  [PASS] explicit --lang fr switches messages -- Idleleo · Gestionnaire Xray v0.0.0-20261224143109-427025bc9de9+dirty
+Utilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>
+
+Les commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inb
+  [PASS] language set persists locale -- rc=0 out=fr
+ err=
+  [PASS] persisted language used without --lang -- Idleleo · Gestionnaire Xray v0.0.0-20261224143109-427025bc9de9+dirty
+Utilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>
+
+Les commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécur
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-231/root help
+env_overrides: {"LANG": "fr_FR.UTF-8", "LC_ALL": "fr_FR.UTF-8", "LC_MESSAGES": "fr_FR.UTF-8"}
+exit_code: 0
+--- stdout ---
+Idleleo · Xray 管理器 v0.0.0-20261224143109-427025bc9de9+dirty
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --lang en --lang fr help
+exit_code: 0
+--- stdout ---
+Idleleo · Gestionnaire Xray v0.0.0-20261224143109-427025bc9de9+dirty
+Utilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>
+
+Les commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.
+
+Nœuds et partage : xray generate, xray share, xray relay, show
+Utilisateurs : xray user list|add|remove|uuid, xray config edit
+Réseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban
+Certificats : xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule
+Exécution et diagnostic : status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest
+Maintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover
+Paramètres : language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+Les opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-231/root --lang en language set fr --container
+exit_code: 0
+--- stdout ---
+fr
+--- stderr ---
+
+
+=== command 4
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-231/root help
+exit_code: 0
+--- stdout ---
+Idleleo · Gestionnaire Xray v0.0.0-20261224143109-427025bc9de9+dirty
+Utilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>
+
+Les commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.
+
+Nœuds et partage : xray generate, xray share, xray relay, show
+Utilisateurs : xray user list|add|remove|uuid, xray config edit
+Réseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban
+Certificats : xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule
+Exécution et diagnostic : status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest
+Maintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover
+Paramètres : language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+Les opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.
+--- stderr ---

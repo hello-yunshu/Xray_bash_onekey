@@ -1,0 +1,93 @@
+matrix_id: N-05
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:21Z
+result: PASS
+
+assertions:
+  [PASS] fragment edit succeeds with new content and no temp residue -- out={
+  "file": "/etc/idleleo/conf/nginx/edit.wsServers",
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content ok='server 192.0.2.63:27778 weight=60;\n' ls='00-placeholder.realityServers\n00-placeholder.serverNames\n00-placeholder.wsServers\n00-xray.conf\nedit.wsServers\n'
+  [PASS] fragment mode remains 0644 -- 644
+
+  [PASS] real nginx -t rejects invalid fragment, returns non-zero and restores previous content -- out=    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    },
+    {
+      "name": "edit.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.63:27778 weight=60;\n"
+    }
+  ],
+  "warnings": []
+}
+BADRC=1
+RELOADRC=1
+ bad=Operation failed: nginx -t rejected the configuration (exit 1): nginx: [emerg] invalid parameter "host" in /etc/idleleo/conf/nginx/edit.wsServers:1
+nginx: configuration file /usr/local/nginx/conf/nginx.conf test failed; fragment changes were rolled back
+
+  [PASS] reload failure rolls back the edited fragment and reports non-zero -- out=    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    },
+    {
+      "name": "edit.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.63:27778 weight=60;\n"
+    }
+  ],
+  "warnings": []
+}
+BADRC=1
+RELOADRC=1
+ reload=Operation failed: reload nginx: systemctl reload nginx failed (exit 1): reload failed; fragment changes were rolled back
+ log=reload nginx
+reload nginx
+
+
+=== command 1 (managed nginx fragment edit atomic write + nginx -t reject + reload failure rollback)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/N-05/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/N-05/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/N-05/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "file": "/etc/idleleo/conf/nginx/edit.wsServers",
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    },
+    {
+      "name": "edit.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.63:27778 weight=60;\n"
+    }
+  ],
+  "warnings": []
+}
+BADRC=1
+RELOADRC=1
+--- stderr ---

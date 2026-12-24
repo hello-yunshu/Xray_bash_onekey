@@ -1,0 +1,16 @@
+matrix_id: C-246
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+generated_at: 2026-12-24T15:46:08Z
+go: go version go1.27.4 linux/amd64
+mode: targeted Go/CLI test rerun for previously test-only matrix rows
+assertions:
+  [PASS] command: go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v
+  exit_code: 0
+  observed: === RUN   TestDockerAssetsUseGoSupervisorWithCompatibilityShim | --- PASS: TestDockerAssetsUseGoSupervisorWithCompatibilityShim (0.00s) | PASS
+  [PASS] command: sh -n docker/docker-entrypoint.sh
+  exit_code: 0
+  observed:
+  [PASS] command: grep -q 'container supervise --container' docker/docker-entrypoint.sh
+  exit_code: 0
+  observed:
+  [PASS] targeted tests executed against product commit and matched row scope

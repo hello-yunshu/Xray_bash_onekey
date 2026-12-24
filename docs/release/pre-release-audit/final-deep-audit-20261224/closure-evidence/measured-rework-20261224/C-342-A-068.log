@@ -1,0 +1,414 @@
+matrix_id: C-342-A-068
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:29:56Z
+result: PASS
+
+assertions:
+  [PASS] install menu session exits 0 -- rc=0
+  [PASS] install menu shows 'Choose transport protocol' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows '1  ws' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows '2  gRPC' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows '3  xHTTP' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows '4  ws+xHTTP' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows '5  ws+gRPC+xHTTP' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+
+=== command 1 (interactive PTY session)
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-342-A-068/empty-root --lang en  # PTY input: 'I\n' | '2\n' | '1\n' | '0\n' | '0\n'
+env_overrides: {"TERM": "xterm"}
+exit_code: 0
+--- stdout ---
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 2
+  ws/gRPC/xHTTP deployment
+
+  1  Nginx + TLS (recommended)
+  2  ONLY (no Nginx, no transport encryption)
+
+  0  Cancel
+  Choose a node type › 1
+  Choose transport protocol
+
+  1  ws
+  2  gRPC
+  3  xHTTP
+  4  ws+xHTTP
+  5  ws+gRPC+xHTTP
+
+  0  Cancel
+  Transport protocol › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+--- stderr ---

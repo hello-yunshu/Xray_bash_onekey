@@ -1,0 +1,2 @@
+command: git diff --check
+rc=0

@@ -1,0 +1,20 @@
+matrix_id: N-15
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:26Z
+result: PASS
+
+assertions:
+  [PASS] block off --yes removes managed rules, restarts xray and reports applied=false -- rc=0 off={'configured': True, 'applied': False, 'drift': False, 'ads': False, 'privateIp': False, 'bittorrent': False, 'countries': None, 'customDomains': {'enabled': False, 'items': None}, 'customIps': {'enabled': False, 'items': None}, 'ownedRuleCount': 0, 'domainStrategy': 'AsIs', 'sniffingEnabled': False st={'configured': True, 'applied': False, 'drift': False, 'ads': True, 'privateIp': False, 'bittorrent': False, 'countries': [], 'customDomains': {'enabled': False, 'items': []}, 'customIps': {'enabled': False, 'items': []}, 'ownedRuleCount': 0, 'domainStrategy': 'AsIs', 'sniffingEnabled': False, 'geos err=
+  [PASS] block off restores pre-block runtime config (domainStrategy/sniffing) and removes managed rules -- len before=1708 after=1709 rules=[{'inboundTag': ['VLESS-Reality-in'], 'outboundTag': 'direct', 'type': 'field'}]
+  [PASS] off restart failure rolls back config and reports failure point -- out=OFF_FAIL_RC=1
+ j={'configured': True, 'applied': False, 'drift': False, 'ads': False, 'privateIp': False, 'bittorrent': False, 'countries': None, 'customDomains': {'enabled': False, 'items': None}, 'customIps': {'enabled': False, 'items': None}, 'ownedRuleCount': 0, 'domainStrategy': 'AsIs', 'sniffingEnabled': False err=Operation failed: systemctl restart xray failed (exit 1): restart failed; previous configuration restored
+ stfail={'configured': True, 'applied': True, 'drift': False, 'ads': True, 'privateIp': False, 'bittorrent': False, 'countries': [], 'customDomains': {'enabled': False, 'items': []}, 'customIps': {'enabled':
+
+=== command 1 (real block off, status management and restart-failure rollback)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/N-15/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/N-15/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/N-15/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+OFF_FAIL_RC=1
+--- stderr ---

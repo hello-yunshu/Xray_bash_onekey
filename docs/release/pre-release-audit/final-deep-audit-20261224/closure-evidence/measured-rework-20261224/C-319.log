@@ -1,0 +1,56 @@
+matrix_id: C-319
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:29:25Z
+result: PASS
+
+assertions:
+  [PASS] curl 200 triggers real local git clone/fetch/checkout of requested ref -- rc=0 out=external checkout repo=example/repo ref=main attempt=1/2 http=200
+checked out repo=example/repo ref=main path=<WORK>/cases/C-319/checkout-ok
+ err=
+  [PASS] origin remote is reset to unauthenticated GitHub URL
+  [PASS] GH_TOKEN is sent to curl but never echoed in output -- -s -o /dev/null -w %{http_code} -H Authorization: Bearer fixture-token-value -H Accept: application/vnd.github+json https://api.github.com/repos/example/repo/commits/main
+
+  [PASS] transient 503 retries then succeeds on attempt 2 -- rc=0 out=external checkout repo=example/repo ref=main attempt=1/2 http=503
+external checkout repo=example/repo ref=main attempt=2/2 http=200
+checked out repo=example/repo ref=main path=<WORK>/cases/C-319/checkout-retry
+ err=external ref check failed repo=example/repo ref=main http=503
+
+  [PASS] unreachable ref 404 exhausts retries and fails without checkout -- rc=1 out=external checkout repo=example/repo ref=missing-ref attempt=1/2 http=404
+external checkout repo=example/repo ref=missing-ref attempt=2/2 http=404
+ err=external ref check failed repo=example/repo ref=missing-ref http=404
+external ref check failed repo=example/repo ref=missing-ref http=404
+FAILED external checkout repo=example/repo ref=missing-ref after 2 attempts
+Diagnose: verify the repository exists, the ref is reachable, and the token can read i
+
+=== command 1 (checkout fixture ok)
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/checkout_external_repo.sh example/repo main <WORK>/cases/C-319/checkout-ok 2
+exit_code: 0
+--- stdout ---
+external checkout repo=example/repo ref=main attempt=1/2 http=200
+checked out repo=example/repo ref=main path=<WORK>/cases/C-319/checkout-ok
+--- stderr ---
+
+
+=== command 2 (checkout fixture retry)
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/checkout_external_repo.sh example/repo main <WORK>/cases/C-319/checkout-retry 2
+exit_code: 0
+--- stdout ---
+external checkout repo=example/repo ref=main attempt=1/2 http=503
+external checkout repo=example/repo ref=main attempt=2/2 http=200
+checked out repo=example/repo ref=main path=<WORK>/cases/C-319/checkout-retry
+--- stderr ---
+external ref check failed repo=example/repo ref=main http=503
+
+=== command 3 (checkout fixture reject)
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/checkout_external_repo.sh example/repo missing-ref <WORK>/cases/C-319/checkout-reject 2
+exit_code: 1
+--- stdout ---
+external checkout repo=example/repo ref=missing-ref attempt=1/2 http=404
+external checkout repo=example/repo ref=missing-ref attempt=2/2 http=404
+--- stderr ---
+external ref check failed repo=example/repo ref=missing-ref http=404
+external ref check failed repo=example/repo ref=missing-ref http=404
+FAILED external checkout repo=example/repo ref=missing-ref after 2 attempts
+Diagnose: verify the repository exists, the ref is reachable, and the token can read it.

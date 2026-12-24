@@ -1,0 +1,63 @@
+matrix_id: C-370-A-114
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:17Z
+result: PASS
+
+assertions:
+  [PASS] user add generates shortId binding -- rc=0 err=
+  [PASS] identity.json stores generated shortId -- {"schemaVersion": 1, "reality_clients": {"1bc6c6ab-7fbf-50f6-9a9d-739841b4e86c": {"shortIds": "89e5336e8eb6bae7", "spiderx_path": "/assets/lo97z1wy.css"}}}
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-370-A-114/root --lang en show --json
+exit_code: 0
+--- stdout ---
+{
+  "path": "<WORK>/cases/C-370-A-114<HOME>/etc/idleleo/conf/xray/config.json",
+  "sha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
+  "authority": "0.0.0.0",
+  "inbounds": [
+    {
+      "index": 0,
+      "tag": "VLESS-Reality-in",
+      "protocol": "vless",
+      "listen": "0.0.0.0",
+      "port": "24443",
+      "network": "raw",
+      "security": "reality"
+    }
+  ],
+  "warnings": []
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-370-A-114/root --lang en xray user add --sandbox /tmp/xa-measured-rework-full/cases/C-370-A-114/root --validator /bin/true --service /bin/true --email short@example.test --path /tmp/xa-measured-rework-full/cases/C-370-A-114/root/etc/idleleo/conf/xray/config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "entry": {
+    "id": "1798126217825113495-54554",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/C-370-A-114<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
+    "newSha256": "af8c89dfe4ab58fdf26315257d37483479f0ec250632fd0a8e1558df3c11d9e5",
+    "startedAt": "2026-12-24T15:30:17Z",
+    "updatedAt": "2026-12-24T15:30:17Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "1bc6c6ab-7fbf-50f6-9a9d-739841b4e86c",
+    "email": "short@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---

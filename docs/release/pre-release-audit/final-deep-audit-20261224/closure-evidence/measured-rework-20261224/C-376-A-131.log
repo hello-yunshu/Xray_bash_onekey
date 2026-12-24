@@ -1,0 +1,79 @@
+matrix_id: C-376-A-131
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:18Z
+result: PASS
+
+assertions:
+  [PASS] user add binds spiderX -- {"schemaVersion": 1, "reality_clients": {"83fe5b89-7bcc-5de4-814b-3be14129a9ec": {"shortIds": "4973a029c6d68b39", "spiderx_path": "/static/zv8eccbo.js"}}}
+  [PASS] config edit --spx rc=0 -- rc=0 err=
+  [PASS] shareLinkOnly spiderX persisted -- {"schemaVersion": 1, "activeEngine": "xray", "role": "node", "tls": "Reality", "transport": "raw", "runtimeConfigPath": "etc/idleleo/conf/xray/config.json", "runtimeSha256": "2c2f31033644703f7c311f5c7aba2e6cc4d8e3664d4a0519161558f6e4b38d34", "ownedResources": ["etc/idleleo/v1/metadata.json"], "updat
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-376-A-131/root --lang en xray user add --sandbox /tmp/xa-measured-rework-full/cases/C-376-A-131/root --validator /bin/true --service /bin/true --email spx@example.test --path /tmp/xa-measured-rework-full/cases/C-376-A-131/root/etc/idleleo/conf/xray/config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "entry": {
+    "id": "1798126218191943350-54763",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/C-376-A-131<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
+    "newSha256": "2c2f31033644703f7c311f5c7aba2e6cc4d8e3664d4a0519161558f6e4b38d34",
+    "startedAt": "2026-12-24T15:30:18Z",
+    "updatedAt": "2026-12-24T15:30:18Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "83fe5b89-7bcc-5de4-814b-3be14129a9ec",
+    "email": "spx@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-376-A-131/root --lang en xray config edit --spx /custom-spx --no-restart --no-probe --yes --container --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "link-spiderx"
+  ],
+  "configPath": "<WORK>/cases/C-376-A-131<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "2c2f31033644703f7c311f5c7aba2e6cc4d8e3664d4a0519161558f6e4b38d34",
+  "newSha256": "2c2f31033644703f7c311f5c7aba2e6cc4d8e3664d4a0519161558f6e4b38d34",
+  "noChanges": false,
+  "noRestart": true,
+  "noProbe": true,
+  "freedomAllowRule": "absent",
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=bEMZ2t1Xf-uuVCyuocjX7x99b5tCIYyCtegrpS_uRUQ&sid=0123456789abcdef&spx=/custom-spx&type=raw#idleleo-reality",
+  "tlsSystemTrusted": false,
+  "disconnect": false,
+  "warnings": [
+    "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ],
+  "shortIds": [
+    "0123456789abcdef",
+    "4973a029c6d68b39"
+  ],
+  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=bEMZ2t1Xf-uuVCyuocjX7x99b5tCIYyCtegrpS_uRUQ&sid=0123456789abcdef&spx=/custom-spx&type=raw#idleleo-reality",
+  "linkPrefsUpdated": true,
+  "linkSpiderX": "/custom-spx",
+  "upstreamUnchanged": false
+}
+--- stderr ---

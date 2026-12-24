@@ -1,0 +1,2 @@
+command: gofmt -l cmd internal
+rc=0

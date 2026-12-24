@@ -1,0 +1,48 @@
+matrix_id: C-184
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:28:06Z
+result: PASS
+
+assertions:
+  [PASS] install rc=0 -- rc=0 err=
+  [PASS] runtime config mode is 0600 -- 0o600
+  [PASS] identity metadata mode is 0600 -- 0o600
+  [PASS] managed config directory exists with restricted mode -- 0o755
+  [PASS] managed config path holds inbound on expected port -- 24443
+  [PASS] private key material exists in managed config/fixtures -- files=['etc/idleleo/conf/xray/config.json', 'etc/idleleo/backup/migrate-20261224T152806/config.json']
+  [PASS] all private-key-bearing files are mode 0600/0400 with no group/other/exec bits -- bad=[] files=2
+  [PASS] private-key-bearing files owned by fixture uid/gid -- bad=[] expected=1234:1234
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-184/root --lang en xray install --mode reality --binary /tmp/xa-measured-rework-full/cases/C-184/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-184<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-184<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-184<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-184<HOME>/etc/idleleo/v1/metadata.json",
+  "configSha256": "247b7370b157a41b3d5e1cddf9a0d3adc1240696788f5e7c70a038ed6e1aad49",
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "shortId": "0123456789abcdef",
+  "preservedConfig": true,
+  "freedomAllowRule": "added",
+  "backupDir": "<WORK>/cases/C-184<HOME>/etc/idleleo/backup/migrate-20261224T152806",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-184<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-184<HOME>/etc/idleleo/backup/migrate-20261224T152806; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+--- stderr ---

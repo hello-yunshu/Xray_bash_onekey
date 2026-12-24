@@ -1,0 +1,88 @@
+matrix_id: N-04
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:21Z
+result: PASS
+
+assertions:
+  [PASS] add-server-name rc=0 and writes base+upstream+; fragment -- out={
+  "file": "/etc/idleleo/conf/nginx/added.example.test.serverNames",
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServer err=Operation failed: reload nginx: systemctl reload nginx failed (exit 1): reload failed; fragment changes were rolled back
+ frag=added.example.test reality;
+
+  [PASS] fragment mode is 0644 -- 644
+
+  [PASS] real nginx -t and systemctl reload nginx executed -- reload nginx
+reload nginx
+
+  [PASS] reload failure on new fragment removes it and returns non-zero -- out=ealityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    },
+    {
+      "name": "added.example.test.serverNames",
+      "kind": ".serverNames",
+      "content": "added.example.test reality;\n"
+    }
+  ],
+  "warnings": []
+}
+RC=1
+ err=Operation failed: reload nginx: systemctl reload nginx failed (exit 1): reload failed; fragment changes were rolled back
+
+
+=== command 1 (managed nginx serverNames create + nginx -t + reload + failure rollback)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/N-04/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/N-04/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/N-04/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "file": "/etc/idleleo/conf/nginx/added.example.test.serverNames",
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    },
+    {
+      "name": "added.example.test.serverNames",
+      "kind": ".serverNames",
+      "content": "added.example.test reality;\n"
+    }
+  ],
+  "warnings": []
+}
+RC=1
+--- stderr ---
+Operation failed: reload nginx: systemctl reload nginx failed (exit 1): reload failed; fragment changes were rolled back

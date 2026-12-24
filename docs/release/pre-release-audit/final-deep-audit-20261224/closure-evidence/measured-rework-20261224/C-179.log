@@ -1,0 +1,54 @@
+matrix_id: C-179
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:28:04Z
+result: PASS
+
+assertions:
+  [PASS] logs rotate enable rc=0 -- rc=0 out={
+  "enabled": true,
+  "configPath": "<WORK>/cases/C-179<HOME>/etc/logrotate.d/xray_log_cleanup",
+  "dropinPath": "<WORK>/cases/C-179<HOME>/etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf",
+  "timerActive": false,
+  "timerStateKnown": false, err=
+  [PASS] managed logrotate config written -- <WORK>/cases/C-179<HOME>/etc/logrotate.d/xray_log_cleanup
+  [PASS] rotation config references managed xray log glob and retention -- <WORK>/cases/C-179<HOME>/var/log/xray/*.log {
+    weekly
+    rotate 3
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+<WORK>/cases/C-179<HOME>/usr/local/nginx/logs/*.log {
+    weekly
+    rotate 3
+    compress
+    missingok
+    notifempty
+    cre
+
+=== command 1
+$ mkdir -p <WORK>/cases/C-179<HOME>/etc/logrotate.d <WORK>/cases/C-179<HOME>/var/log/xray && printf 'line\n' > <WORK>/cases/C-179<HOME>/var/log/xray/access.log
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2 (logrotate enable with managed binary present)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/C-179/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/C-179/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/C-179/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "enabled": true,
+  "configPath": "<WORK>/cases/C-179<HOME>/etc/logrotate.d/xray_log_cleanup",
+  "dropinPath": "<WORK>/cases/C-179<HOME>/etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf",
+  "timerActive": false,
+  "timerStateKnown": false,
+  "warnings": [
+    "sandbox root: systemd timer not touched"
+  ]
+}
+--- stderr ---

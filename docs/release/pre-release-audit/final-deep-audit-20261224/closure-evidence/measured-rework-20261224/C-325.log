@@ -1,0 +1,72 @@
+matrix_id: C-325
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:29:38Z
+result: PASS
+
+assertions:
+  [PASS] update-api updates install.sh version, API manifest, sha/date/details -- rc=0 out=prepared version API update: 3.5.0 -> 3.6.0
+changed=true
+ err= m={'shell_online_version': '3.6.0', 'shell_release_sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'update_date': '2026-12-24 10:00', 'shell_upgrade_details': 'measured rework fixture'}
+  [PASS] same-version idempotent update-api reports changed=false and leaves manifest unchanged -- rc=0 out=version API already publishes shell 3.6.0 with matching metadata
+changed=false
+ err=
+  [PASS] invalid shell release SHA rejected with non-zero -- rc=1 err=shell release SHA-256 must be 64 lowercase hex characters
+
+  [PASS] invalid shell commit rejected with non-zero -- rc=1 err=baseline commit must be 40 lowercase hex characters
+
+  [PASS] shell version downgrade rejected -- rc=1 err=refusing shell version downgrade: 3.6.0 -> 3.4.0
+
+  [PASS] version bump with empty details rejected -- rc=1 err=release details must not be empty
+
+
+=== command 1 (release_automation update-api real files)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/release_automation.py update-api --xray <WORK>/cases/C-325/xray-fixture --api <WORK>/cases/C-325/api-fixture --date '2026-12-24 10:00' --shell-release-sha256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --shell-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --baseline-scenarios direct,shell-first --details 'measured rework fixture'
+exit_code: 0
+--- stdout ---
+prepared version API update: 3.5.0 -> 3.6.0
+changed=true
+--- stderr ---
+
+
+=== command 2 (release_automation update-api idempotent rerun)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/release_automation.py update-api --xray <WORK>/cases/C-325/xray-fixture --api <WORK>/cases/C-325/api-fixture --date '2026-12-24 10:00' --shell-release-sha256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --shell-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --baseline-scenarios direct,shell-first --details 'measured rework fixture'
+exit_code: 0
+--- stdout ---
+version API already publishes shell 3.6.0 with matching metadata
+changed=false
+--- stderr ---
+
+
+=== command 3 (release_automation rejects invalid sha)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/release_automation.py update-api --xray <WORK>/cases/C-325/xray-fixture --api <WORK>/cases/C-325/api-fixture --details x --shell-release-sha256 bad --shell-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+shell release SHA-256 must be 64 lowercase hex characters
+
+=== command 4 (release_automation rejects invalid commit)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/release_automation.py update-api --xray <WORK>/cases/C-325/xray-fixture --api <WORK>/cases/C-325/api-fixture --details x --shell-release-sha256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --shell-commit bad
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+baseline commit must be 40 lowercase hex characters
+
+=== command 5 (release_automation rejects downgrade)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/release_automation.py update-api --xray <WORK>/cases/C-325/xray-downgrade --api <WORK>/cases/C-325/api-fixture --details x --shell-release-sha256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --shell-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+refusing shell version downgrade: 3.6.0 -> 3.4.0
+
+=== command 6 (release_automation rejects empty details on bump)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/release_automation.py update-api --xray <WORK>/cases/C-325/xray-newempty --api <WORK>/cases/C-325/api-fixture --details '' --shell-release-sha256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --shell-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+release details must not be empty

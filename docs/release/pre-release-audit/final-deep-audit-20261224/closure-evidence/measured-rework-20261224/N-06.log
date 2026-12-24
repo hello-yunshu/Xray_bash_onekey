@@ -1,0 +1,69 @@
+matrix_id: N-06
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:30:21Z
+result: PASS
+
+assertions:
+  [PASS] fragment remove succeeds only after nginx -t and reload -- out={
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+       err= log=reload nginx
+reload nginx
+
+  [PASS] reload failure restores removed fragment and returns non-zero -- out=ind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    }
+  ],
+  "removed": "/etc/idleleo/conf/nginx/gone.wsServers",
+  "warnings": []
+}
+REMOVED
+FAILRC=1
+ fail=Operation failed: reload nginx: systemctl reload nginx failed (exit 1): reload failed; the removed fragment was restored
+ restored='server 192.0.2.65:28889 weight=50;\n'
+
+=== command 1 (managed nginx fragment remove + reload failure restore)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/N-06/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/N-06/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/N-06/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    }
+  ],
+  "removed": "/etc/idleleo/conf/nginx/gone.wsServers",
+  "warnings": []
+}
+REMOVED
+FAILRC=1
+--- stderr ---

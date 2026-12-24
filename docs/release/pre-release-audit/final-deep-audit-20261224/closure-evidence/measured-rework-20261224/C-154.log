@@ -1,0 +1,57 @@
+matrix_id: C-154
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T15:27:58Z
+result: PASS
+
+assertions:
+  [PASS] rill verify rc=0 -- rc=0
+  [PASS] rill diagnose rc=0 -- rc=0
+  [PASS] rill timeline rc=0 -- rc=0
+  [PASS] rill auto status rc=0 -- rc=0
+  [PASS] rill mode observe-only rc=0 -- rc=0
+  [PASS] call 'verify-live' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'runtime-forward diagnose' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'runtime-forward timeline' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'auto-status' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'apply-mode observe-only' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+
+=== command 1
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-154/root --lang en rill verify --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"verify-live"}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-154/root --lang en rill diagnose --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"runtime-forward diagnose"}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-154/root --lang en rill timeline --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"runtime-forward timeline"}
+--- stderr ---
+
+
+=== command 4
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-154/root --lang en rill auto status --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"auto-status"}
+--- stderr ---
+
+
+=== command 5
+$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-154/root --lang en rill mode observe-only --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"apply-mode observe-only"}
+--- stderr ---

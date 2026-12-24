@@ -1,0 +1,10 @@
+matrix_id: C-296
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+generated_at: 2026-12-24T15:43:21Z
+go: go version go1.27.4 linux/amd64
+mode: targeted Go/CLI test rerun for previously test-only matrix rows
+assertions:
+  [PASS] command: go test ./internal/cli -run '^(TestDepsInstallRequiresYesBeforeRunningPackageManager|TestDepsInstallInvokesWhitelistedPackageManagerWithYes|TestDepsInstallRefusesNonRoot)$' -count=1 -v
+  exit_code: 0
+  observed: === RUN   TestDepsInstallRequiresYesBeforeRunningPackageManager | --- PASS: TestDepsInstallRequiresYesBeforeRunningPackageManager (0.01s) | === RUN   TestDepsInstallInvokesWhitelistedPackageManagerWithYes | --- PASS: TestDepsInstallInvokesWhitelistedPackageManagerWithYes (0.00s) | === RUN   TestDepsInstallRefusesNonRoot | --- PASS: TestDepsInstallRefusesNonRoot (0.00s) | PASS
+  [PASS] targeted tests executed against product commit and matched row scope
