@@ -1,0 +1,29 @@
+matrix_id: C-256
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:50Z
+result: PASS
+
+assertions:
+  [PASS] update status rc=0 -- rc=0 err=
+  [PASS] unsupported script component rejected -- rc=2 out= err=Choose a supported component and provide a manifest.
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-256/root --lang en update status --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "configured": false
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-256/root --lang en update preflight --component script --manifest /tmp/xa-measured-work/cases/C-256/none.json --json
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+Choose a supported component and provide a manifest.

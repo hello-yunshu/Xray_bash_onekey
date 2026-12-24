@@ -1,0 +1,57 @@
+matrix_id: C-248
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:49Z
+result: PASS
+
+assertions:
+  [PASS] container status rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-248<HOME>",
+  "inContainer": false,
+  "mode": "direct",
+  "xray": {
+    "required": true,
+    "config": true,
+    "pidFile": "<WORK>/cases/C-248<HOME>/run/idleleo/container-xray.pid",
+    "pid": 0,
+    "alive": false,
+     err=
+  [PASS] container status includes root/mode/services -- {"schemaVersion": 1, "root": "<WORK>/cases/C-248<HOME>", "inContainer": false, "mode": "direct", "xray": {"required": true, "config": true, "pidFile": "<WORK>/cases/C-248<HOME>/run/idleleo/container-xray.pid", "pid": 0, "alive": false, "source": "direct"}, "nginx": {"required": true, "config": false, "pidFile": "<WORK>/cases/C-248<HOME>/run/idleleo/contain
+
+=== command 1
+$ mkdir -p <WORK>/cases/C-248<HOME>/var/log/xray && echo $$ > <WORK>/cases/C-248<HOME>/run/xray.pid
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-248/root --lang en container status --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-248<HOME>",
+  "inContainer": false,
+  "mode": "direct",
+  "xray": {
+    "required": true,
+    "config": true,
+    "pidFile": "<WORK>/cases/C-248<HOME>/run/idleleo/container-xray.pid",
+    "pid": 0,
+    "alive": false,
+    "source": "direct"
+  },
+  "nginx": {
+    "required": true,
+    "config": false,
+    "pidFile": "<WORK>/cases/C-248<HOME>/run/idleleo/container-nginx.pid",
+    "pid": 0,
+    "alive": false,
+    "source": "direct"
+  }
+}
+--- stderr ---
+

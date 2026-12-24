@@ -1,0 +1,26 @@
+matrix_id: C-323
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:45Z
+result: PASS
+
+assertions:
+  [PASS] host contract generator executes deterministically -- rc=0 out=wrote <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
+ err=
+  [PASS] generated contract remains tracked clean
+
+=== command 1
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && python3 scripts/generate_rill_host_contract.py
+exit_code: 0
+--- stdout ---
+wrote <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
+--- stderr ---
+
+
+=== command 2
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && git diff --quiet -- repository_files/rill_integration/HOST_CONTRACT.json
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+

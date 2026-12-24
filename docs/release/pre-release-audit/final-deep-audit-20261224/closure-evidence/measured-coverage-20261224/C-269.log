@@ -1,0 +1,37 @@
+matrix_id: C-269
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:20Z
+result: PASS
+
+assertions:
+  [PASS] ONLY listen address honored -- {"listen": "127.0.0.1", "port": 24447, "protocol": "vless", "settings": {"clients": [{"email": "me@hey.run", "id": "11111111-1111-4111-8111-111111111111", "level": 0}], "decryption": "none"}, "streamS
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-269/root --lang en xray generate --mode none --listen 127.0.0.1 --port 24447 --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/C-269/none-listen.json --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "none",
+  "transport": "ws",
+  "port": 24447,
+  "publicPort": 24447,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "privateKey": "",
+  "publicKey": "",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24447?encryption=none&security=none&type=ws&path=/e8db14056fbc/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 24447\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: ws\n    udp: true\n    ws-opts:\n      path: /e8db14056fbc/\n",
+  "warnings": []
+}
+--- stderr ---
+

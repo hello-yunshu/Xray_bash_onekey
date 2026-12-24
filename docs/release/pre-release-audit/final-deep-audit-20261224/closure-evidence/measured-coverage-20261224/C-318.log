@@ -1,0 +1,17 @@
+matrix_id: C-318
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:34Z
+result: PASS
+
+assertions:
+  [PASS] versions preflight below cutover accepted or signature checked -- rc=0 out=preflight: shell 1.0.0 is below the 9.9.9 cutover; unsigned metadata is allowed
+ err=
+
+=== command 1
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/versions.json <WORK>/cases/C-318/install.sh
+exit_code: 0
+--- stdout ---
+preflight: shell 1.0.0 is below the 9.9.9 cutover; unsigned metadata is allowed
+--- stderr ---
+

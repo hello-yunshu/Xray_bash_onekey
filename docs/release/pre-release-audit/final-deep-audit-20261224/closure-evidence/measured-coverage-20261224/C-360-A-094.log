@@ -1,0 +1,61 @@
+matrix_id: C-360-A-094
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:25Z
+result: PASS
+
+assertions:
+  [PASS] generate tls/grpc rc=0 -- rc=0 out={
+  "mode": "tls",
+  "transport": "grpc",
+  "port": 24447,
+  "publicPort": 24444,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-11 err=
+  [PASS] transport combination present in generated inbounds -- ['grpc']
+  [PASS] generated config includes inbound -- ['grpc']
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-360-A-094/root --lang en xray generate --mode tls --transport grpc --domain node.example.test --port 24444 --ws-port 24445 --grpc-port 24447 --xhttp-port 24448 --public-port 24444 --redirect-port 24446 --cert /tmp/xa-measured-work/fixture.crt --cert-key /tmp/xa-measured-work/fixture.key --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/C-360-A-094/tp-tls-grpc.json --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "tls",
+  "transport": "grpc",
+  "port": 24447,
+  "publicPort": 24444,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "privateKey": "",
+  "publicKey": "",
+  "serverName": "node.example.test",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24444?encryption=none&security=tls&sni=node.example.test&type=grpc&serviceName=609645#idleleo-tls",
+  "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: node.example.test\n    port: 24444\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: grpc\n    udp: true\n    tls: true\n    servername: node.example.test\n    grpc-opts:\n      grpc-service-name: 609645\n",
+  "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 24444 ssl reuseport;\n    listen [::]:24444 ssl reuseport;\n    http2 on;\n    listen 24444 quic reuseport;\n    listen [::]:24444 quic reuseport;\n\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       <WORK>/fixture.crt;\n    ssl_certificate_key   <WORK>/fixture.key;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           node.example.test;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /609645 {\n        grpc_connect_timeout 60s;\n        grpc_read_timeout 720m;\n        grpc_send_timeout 720m;\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        grpc_set_header X-Real-IP $remote_addr;\n        grpc_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        grpc_set_header Early-Data $ssl_early_data;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Host $http_host;\n        grpc_pass grpc://xray-grpc-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
+  "nginxFragments": {
+    "01-xray-80.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 24446;\n    listen [::]:24446;\n    server_name node.example.test;\n\n    location ^~ /.well-known/acme-challenge/ {\n        root /etc/idleleo/conf;\n        default_type \"text/plain\";\n        allow all;\n    }\n    location = /.well-known/acme-challenge/ {\n        return 404;\n    }\n\n    location / {\n        return 301 https://node.example.test:24444$request_uri;\n    }\n}\n",
+    "02-xray-server.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nupstream xray-grpc-server {\n    include /etc/idleleo/conf/nginx/*.grpcServers;\n}\n\n",
+    "127.0.0.1.grpcServers": "server 127.0.0.1:24447 weight=50 max_fails=2 fail_timeout=10;\n"
+  },
+  "warnings": []
+}
+--- stderr ---
+

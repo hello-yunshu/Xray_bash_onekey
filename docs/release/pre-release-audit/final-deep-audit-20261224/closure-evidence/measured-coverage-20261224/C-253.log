@@ -1,0 +1,77 @@
+matrix_id: C-253
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:49Z
+result: PASS
+
+assertions:
+  [PASS] net dns resolves loopback name -- rc=0 out={
+  "domain": "localhost",
+  "policy": "auto",
+  "serverIPv4": "127.0.0.1",
+  "serverIPv6": "::1",
+  "resolved4": [
+    "127.0.0.1"
+  ],
+  "resolved6": [
+    "::1"
+  ],
+  "mode": "dual",
+  "hasA": true,
+  "hasAAAA": true,
+  "aOK": true,
+  "aaaaOK": true,
+  "badA": false,
+  "badAAAA": false
+}
+ err=
+  [PASS] net dns separates IPv4/IPv6 and matches server families -- {"domain": "localhost", "policy": "auto", "serverIPv4": "127.0.0.1", "serverIPv6": "::1", "resolved4": ["127.0.0.1"], "resolved6": ["::1"], "mode": "dual", "hasA": true, "hasAAAA": true, "aOK": true, "aaaaOK": true, "badA": false, "badAAAA": false}
+  [PASS] invalid domain rejected -- rc=1
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-253/root --lang en net dns --domain localhost --server-ipv4 127.0.0.1 --server-ipv6 ::1 --json
+exit_code: 0
+--- stdout ---
+{
+  "domain": "localhost",
+  "policy": "auto",
+  "serverIPv4": "127.0.0.1",
+  "serverIPv6": "::1",
+  "resolved4": [
+    "127.0.0.1"
+  ],
+  "resolved6": [
+    "::1"
+  ],
+  "mode": "dual",
+  "hasA": true,
+  "hasAAAA": true,
+  "aOK": true,
+  "aaaaOK": true,
+  "badA": false,
+  "badAAAA": false
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-253/root --lang en net dns --domain 'not a domain !' --json
+exit_code: 1
+--- stdout ---
+{
+  "domain": "not a domain !",
+  "policy": "auto",
+  "serverIPv4": "",
+  "serverIPv6": "",
+  "resolved4": [],
+  "resolved6": [],
+  "mode": "none",
+  "hasA": false,
+  "hasAAAA": false,
+  "aOK": false,
+  "aaaaOK": false,
+  "badA": false,
+  "badAAAA": false
+}
+--- stderr ---
+no resolved address family matches this server

@@ -1,0 +1,117 @@
+matrix_id: C-201
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:44Z
+result: PASS
+
+assertions:
+  [PASS] APT_CACHE does not alter Go CLI status/help behavior -- status rc=0/0; help rc=0/0; diff=False
+  [PASS] no hidden shell environment substitution in messages -- env var surfaced
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-201/root --lang en status --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "tcp",
+  "config": {
+    "path": "<WORK>/cases/C-201<HOME>/etc/idleleo/conf/xray/config.json",
+    "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "matchesMetadata": true
+  },
+  "service": {
+    "xray": "sandbox-not-queried",
+    "nginx": "sandbox-not-queried",
+    "enabled": "sandbox-not-queried",
+    "source": "sandbox",
+    "sandbox": true
+  },
+  "drift": [],
+  "warnings": [
+    "custom-dns-present",
+    "custom-routing-present"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-201/root --lang en status --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "tcp",
+  "config": {
+    "path": "<WORK>/cases/C-201<HOME>/etc/idleleo/conf/xray/config.json",
+    "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "matchesMetadata": true
+  },
+  "service": {
+    "xray": "sandbox-not-queried",
+    "nginx": "sandbox-not-queried",
+    "enabled": "sandbox-not-queried",
+    "source": "sandbox",
+    "sandbox": true
+  },
+  "drift": [],
+  "warnings": [
+    "custom-dns-present",
+    "custom-routing-present"
+  ]
+}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-201/root --lang en help
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+Idleleo · Xray Manager v0.0.0-20261224124107-eb23164f517f+dirty
+Usage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>
+
+Commands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.
+
+Nodes and sharing: xray generate, xray share, xray relay, show
+Users: xray user list|add|remove|uuid, xray config edit
+Network and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban
+Certificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule
+Runtime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest
+Maintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover
+Settings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+Risky actions keep the CLI permission, preflight, confirmation, and transaction guards.
+--- stderr ---
+
+
+=== command 4
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-201/root --lang en help
+exit_code: 0
+--- stdout ---
+Idleleo · Xray Manager v0.0.0-20261224124107-eb23164f517f+dirty
+Usage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>
+
+Commands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.
+
+Nodes and sharing: xray generate, xray share, xray relay, show
+Users: xray user list|add|remove|uuid, xray config edit
+Network and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban
+Certificates: xray cert status|issue|renew|clear (HTTP-01/DNS-01, EAB), schedule
+Runtime and diagnostics: status, ops summary, doctor, service, container, stats [--reset --yes], xray logs, speedtest
+Maintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover
+Settings: language show|set, rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+Risky actions keep the CLI permission, preflight, confirmation, and transaction guards.
+--- stderr ---
+

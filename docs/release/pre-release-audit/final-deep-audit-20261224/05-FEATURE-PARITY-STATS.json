@@ -23,11 +23,10 @@
   "P3": 122
  },
  "evidenceLevel": {
-  "实测": 155,
-  "静态推断": 297
+  "实测": 452
  },
- "verifiedRows": 155,
- "verifiedPassRows": 155,
+ "verifiedRows": 447,
+ "verifiedPassRows": 447,
  "fixed": 388,
  "pendingDecision": 0,
  "authorizedIntentional": 49,
@@ -36,7 +35,7 @@
  "p2Open": 0,
  "p3Open": 0,
  "goImplementationCoveragePct": 100.0,
- "behaviorVerifiedCoveragePct": 34.7,
+ "behaviorVerifiedCoveragePct": 100.0,
  "bashEquivalenceOrBetterPct": 100.0,
  "unverifiedPct": 0.0
 }

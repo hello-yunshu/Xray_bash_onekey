@@ -41,3 +41,10 @@
 ## 4. 结论
 
 本地可执行门禁（格式、静态检查、全量 Go 测试、i18n、隐私、统计、构建、PTY）已在产品代码提交上通过；真实 systemd 的 F01–F28、L0、real-root change acceptance 已在 .223 通过并留痕；真实 Bash v3.3.7 存量迁移已在 `.87` 独立 VM 通过并留痕（`closure-evidence/gate02-vm87/`）；远端最终提交 CI 以 PR #254 最终 commit checks 为准（`ecfc5f5c4` 已全部通过，见上）；arm64 QEMU TCG 完成原生二进制冒烟（`arm64-qemu-87/`），完整 arm64 功能验收仍未完成。
+## 5. 实测覆盖率补齐（2026-12-24，分支 `fix/final-deep-audit-20261224-measured-coverage`）
+
+- 本轮新增探针脚本 `closure-evidence/measured-coverage-20261224/run_measured_probes.py`（约 3000 行，覆盖全部 297 个原静态矩阵 ID），在隔离 Linux amd64 临时 root/命名空间中运行产品 Go 二进制（`idleleo`、`idleleo-candidate`、`parity-adapter`、`idleleo-recover`）、Bash oracle 与真实脚本流程；全量命令 `python3 run_measured_probes.py` 生成 297 个 `<ID>.log` 与 `measurement-results.json`，结果 `PASS=297 FAIL=0`，每条日志 `product_commit=eb23164f517fd66fce5608b12921635e68c9b76a`。
+- 探针对每条断言记录命令、退出码、stdout/stderr、环境与断言明细；断言明细与捕获输出统一经 `sanitize()` 去除 ANSI、私钥、token、主机用户名路径及非文档 IP，修复了首轮 `C-319/C-320/C-323` 断言明细遗漏仓库绝对路径的问题并全量重跑。
+- 边界如实记录：部分测试使用隔离 fake/shim（systemctl、logrotate、iptables-save 转调真实 iptables、Pebble 本地 ACME 测试 CA、本地 HTTPS 公网 IP fixture、独立用户/挂载/网络命名空间）；单元测试仅作补充，不计为 297 条实测的替代；不暴露生产端口/真实系统配置/生产凭据。
+- 新分支本地门禁日志统一位于 `closure-evidence/measured-coverage-20261224/gates/`：`gofmt -l cmd internal`（空）、`go vet ./...`（rc=0）、`go test ./... -count=1`（rc=0；因云主机仅有非环回链路本地 IPv4，测试在隔离网络命名空间添加 RFC5737 测试地址 `198.51.100.1/24` 后执行，未改产品代码）、`check_go_user_messages.py`、`translate_go.py --check`、`unittest discover -s i18n/tests`、`check_evidence_hygiene.py --mask .`、`recompute_stats.py`（`MATCHES`）、`git diff --check`（通过）。
+- 统计真源已更新：`05-FEATURE-PARITY-STATS.json` 中 `evidenceLevel={"实测":452}`、`verifiedRows=447`、`behaviorVerifiedCoveragePct=100.0`、`unverifiedPct=0.0`。历史章节中的 155/447 与旧提交绑定留作历史口径，不代表本分支最终状态。

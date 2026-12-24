@@ -1,0 +1,82 @@
+matrix_id: C-209
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:45Z
+result: PASS
+
+assertions:
+  [PASS] held lock refuses mutation even with IDLELEO_UPDATE_LOCK_HELD=1 -- rc=7 out={
+  "id": "1798117605701604653-35858",
+  "state": "FAILED",
+  "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "",
+  "reason": "update lock is held by another process", err=another change transaction holds the lock
+
+  [PASS] held lock refuses a second concurrent mutation -- rc=7 out={
+  "id": "1798117605717251062-35864",
+  "state": "FAILED",
+  "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "",
+  " err=another change transaction holds the lock
+
+  [PASS] released lock allows mutation -- rc=0 out={
+  "id": "1798117605734280148-35870",
+  "state": "COMMITTED",
+  "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915 err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-work/cases/C-209/root --port 25443 --validator /bin/true --service /bin/true --container --json
+env_overrides: {"IDLELEO_UPDATE_LOCK_HELD": "1", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 7
+--- stdout ---
+{
+  "id": "1798117605701604653-35858",
+  "state": "FAILED",
+  "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "",
+  "reason": "update lock is held by another process",
+  "startedAt": "2026-12-24T13:06:45Z",
+  "updatedAt": "2026-12-24T13:06:45Z"
+}
+--- stderr ---
+another change transaction holds the lock
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-work/cases/C-209/root --port 25444 --validator /bin/true --service /bin/true --container --json
+exit_code: 7
+--- stdout ---
+{
+  "id": "1798117605717251062-35864",
+  "state": "FAILED",
+  "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "",
+  "reason": "update lock is held by another process",
+  "startedAt": "2026-12-24T13:06:45Z",
+  "updatedAt": "2026-12-24T13:06:45Z"
+}
+--- stderr ---
+another change transaction holds the lock
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-work/cases/C-209/root --port 25443 --validator /bin/true --service /bin/true --container --json
+env_overrides: {"IDLELEO_UPDATE_LOCK_HELD": "1", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "id": "1798117605734280148-35870",
+  "state": "COMMITTED",
+  "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+  "newSha256": "3635b41345a5e7f9cd6f3aaf163eefa4c00b546b49139e732de0c1f6a081e8a2",
+  "startedAt": "2026-12-24T13:06:45Z",
+  "updatedAt": "2026-12-24T13:06:45Z"
+}
+--- stderr ---
+

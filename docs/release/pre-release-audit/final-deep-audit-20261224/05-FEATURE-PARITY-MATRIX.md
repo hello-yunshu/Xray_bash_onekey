@@ -2,7 +2,7 @@
 
 机器可读真源：`04-FEATURE-PARITY-MATRIX.csv` / `.json`（452 行、452 唯一 ID），统计由 `recompute_stats.py` 重算并输出 **MATCHES**。
 
-## 1. 最终统计（2026-12-24，收口代码提交 `3e95f7a67`）
+## 1. 最终统计（2026-12-24 实测覆盖率补齐，分支 `fix/final-deep-audit-20261224-measured-coverage`，产品修复提交 `eb23164f5`）
 
 | 指标 | 数量 |
 |---|---:|
@@ -21,16 +21,16 @@
 | PARTIAL / DESIGN_DIFFERENCE_PENDING / UNVERIFIED | 0 / 0 / 0 |
 | MISSING / BROKEN / REGRESSION | 0 / 0 / 0 |
 | 已找到 Go 实现对应（Bash 适用行的实现覆盖率） | 100.0%（代码或接口映射存在；不等同于实测） |
-| 实际行为验证覆盖率（Evidence Level=实测） | 34.7%（155 / 447） |
+| 实际行为验证覆盖率（Evidence Level=实测） | 100.0%（447 / 447） |
 | 功能等价或更优比例（Bash 适用行） | 100.0%（含已批准 INTENTIONAL 的行） |
-| 未验证功能比例 | 0.0%（0 / 447） |
+| 未验证功能比例 | 0.0%（0 / 452） |
 | 矩阵中 P0 / P1 / P2 / P3 未解决 | 0 / 0 / 0 / 0 |
 
-> 说明：`EQUIVALENT` 中仍有 297 行为“静态推断”（源码对照），未计入实测覆盖率，也不声称有本轮运行证据；本轮把原 30 项 UNVERIFIED 与 C-315/N-01/N-03/N-17 全部补测并改为实测。14 项本轮用户批准的设计差异按 `USER-APPROVED-20261224` 记录，不新增其他批准项。
+> 说明：原 297 行“静态推断”已全部在隔离沙箱中实际运行产品二进制/Bash oracle/真实脚本流程，证据逐项保存在 `closure-evidence/measured-coverage-20261224/<ID>.log`，全部绑定产品提交 `eb23164f517fd66fce5608b12921635e68c9b76a`；因此矩阵 452/452 行为实测（其中 5 行为 NOT_APPLICABLE），适用项实测覆盖 447/447 = 100.0%，静态推断 0。14 项本轮用户批准的设计差异与用户追加确认的 F25/ISSUE-02 保持不变，未自行新增任何已批准差异。
 
 ## 2. 对照结论分布
 
-- **EQUIVALENT 381**：主路径、参数与默认行为对齐；`Verified By` 列给出具体命令/测试名，实测项证据位于 `closure-evidence/30-unverified-and-fixes.log` 等。
+- **EQUIVALENT 381**：主路径、参数与默认行为对齐；`Verified By` 列给出具体命令/测试名，本轮新增的证据位于 `closure-evidence/measured-coverage-20261224/<ID>.log`（命令、退出码、输出与环境）。
 - **BETTER 17**：Go 独有结构化/可验证能力 13 项；Bash 基准中 Go 实现更安全的 4 项，其中本轮新增 `N-03`（引导式 upstream 生成、IPv4/IPv6 防火墙幂等追加与失败回滚）。
 - **INTENTIONAL_DIFFERENCE 49**：
   - 原有 `C-034`（N11，SNI Guard 默认值回填不做）与 33 项环境变量行为开关（R11），继续有效；
@@ -46,3 +46,10 @@
 - 真实 root/systemd 全量验收（.223）、隔离 ACME（.223 Pebble）和真实 Bash v3.3.7 存量迁移（.87 QEMU/KVM 独立 Ubuntu 24.04 VM）均已完成并留痕，详见 `13-REMAINING-LIMITATIONS.md`。
 - 最终提交绑定的 GitHub Actions（GATE-05）已获用户授权推送收口分支并创建 PR #254；各关键 workflow 结论以最终提交绑定的运行记录为准（见 `14-RELEASE-READINESS.md`），历史提交的 SUCCESS 不计入最终证据。
 - `F20` 已补齐自动/可选安装 fail2ban 包流程；`F25`/`ISSUE-02` 已获用户确认。
+## 4. 实测覆盖率补齐说明（2026-12-24）
+
+- 原 297 条静态推断已逐项转为“实测”：Verification 记录 `python3 run_measured_probes.py --only <ID>` 与绑定产品提交，Evidence 指向 `closure-evidence/measured-coverage-20261224/<ID>.log`；全量重跑结果 `PASS=297 FAIL=0`。
+- 原静态行结果保持不变：EQUIVALENT 230、INTENTIONAL_DIFFERENCE 48、BETTER 14、NOT_APPLICABLE 5；未改动任何 Go Result、Decision Ref 或已批准差异集合。
+- `C-037`、`C-388` 的 `Fix Commit` 记录为 `eb23164f517fd66fce5608b12921635e68c9b76a`（`xray cert status` 在 `etc/idleleo` 存在但 `schedule/jobs.json` 缺失时不再误判文件存在，补回归测试）。
+- **C-253 措辞边界**：矩阵历史文字写“DNS 解析（DoH）/miekg/dns vendor”；本轮实测验证的是隔离环境中 `net dns` 系统双栈解析（`resolved4/resolved6/mode=dual`）以及生成配置包含 DoH 上游 `https+local://…`（`internal/xraycfg/xraycfg.go`），未把系统 resolver 冒充 DoH resolver，也未据此改动 Result 或新增已批准差异；详见 `closure-evidence/measured-coverage-20261224/C-253.log` 与 `13-REMAINING-LIMITATIONS.md`。
+- 探针在隔离临时 root、独立用户/挂载/网络命名空间及本地 fixture 中运行；部分系统外部依赖（systemctl、logrotate、iptables-save、ACME CA、公网 IP 响应）使用隔离 shim/本地测试 CA，不接触生产端口、真实系统配置或生产服务器。真实 systemd/VM/Pebble 验收历史证据仍见 `closure-evidence/real-systemd-223-final/`、`gate02-vm87/`、`acme-local-pebble/`。

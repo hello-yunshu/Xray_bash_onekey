@@ -1,0 +1,29 @@
+matrix_id: G-01
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:55Z
+result: PASS
+
+assertions:
+  [PASS] idleleo-recover binary executes -- rc=0 out= err=Usage of <WORK>/bin/idleleo-recover:
+  -container
+    	allow writes to the real root inside a container
+  -json
+    	print the recovery report as JSON
+  -root string
+    	bridge root (default "/")
+
+
+=== command 1 (idleleo-recover help)
+$ /tmp/xa-measured-work/bin/idleleo-recover --help
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+Usage of <WORK>/bin/idleleo-recover:
+  -container
+    	allow writes to the real root inside a container
+  -json
+    	print the recovery report as JSON
+  -root string
+    	bridge root (default "/")

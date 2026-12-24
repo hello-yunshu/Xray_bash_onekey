@@ -1,0 +1,51 @@
+matrix_id: N-05
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] fragment write rc=0 -- rc=0 err=
+  [PASS] fragment edit rc=0 -- rc2=0 
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-05/root --lang en xray nginx-files write --name edit.wsServers --content 'server 192.0.2.63:27777 weight=50;
+' --container --json
+exit_code: 0
+--- stdout ---
+{
+  "file": "<WORK>/cases/N-05<HOME>/etc/idleleo/conf/nginx/edit.wsServers",
+  "files": [
+    {
+      "name": "edit.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.63:27777 weight=50;\n"
+    }
+  ],
+  "warnings": [
+    "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-05/root --lang en xray nginx-files write --name edit.wsServers --content 'server 192.0.2.63:27778 weight=60;
+' --container --json
+exit_code: 0
+--- stdout ---
+{
+  "file": "<WORK>/cases/N-05<HOME>/etc/idleleo/conf/nginx/edit.wsServers",
+  "files": [
+    {
+      "name": "edit.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.63:27778 weight=60;\n"
+    }
+  ],
+  "warnings": [
+    "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+  ]
+}
+--- stderr ---
+

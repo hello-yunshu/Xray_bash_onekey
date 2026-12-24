@@ -1,0 +1,35 @@
+matrix_id: C-166
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:31Z
+result: PASS
+
+assertions:
+  [PASS] unmarked root refuses system write -- rc=2 out= err=The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+sandbox marker required: open <WORK>/cases/C-166<HOME>/.idleleo-phase01-sandbox:
+  [PASS] marked sandbox allows write -- rc=0 err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-166/root --lang en backup create --container --json
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+sandbox marker required: open <WORK>/cases/C-166<HOME>/.idleleo-phase01-sandbox: no such file or directory
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-166/root --lang en backup create --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-166<HOME>/etc/idleleo/backup/manual-20261224T130631Z.tar.gz",
+  "archiveSha256": "31dfc46ca9497eaa43f38de72b4c6eb86f14c6a77cd45ab22d5bda7f10e14af1",
+  "bytes": 1813,
+  "files": 3,
+  "createdAt": "2026-12-24T13:06:31Z",
+  "sensitive": true
+}
+--- stderr ---
+

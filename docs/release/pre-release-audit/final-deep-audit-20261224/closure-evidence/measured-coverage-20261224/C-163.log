@@ -1,0 +1,62 @@
+matrix_id: C-163
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:31Z
+result: PASS
+
+assertions:
+  [PASS] candidate ELF built
+  [PASS] bridge prepare rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "convertible",
+  "planPath": "<WORK>/cases/C-163/legacy-root/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "<WORK>/cases/C-163/legacy-root/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "88334cb40119116c603e07153405176b9b606b0c876d750fbd7c84ee70b0db14",
+  "candidateVersion": "9.9.9（Go）",
+  "can err=
+  [PASS] plan persisted in journal dir
+  [PASS] prepare leaves runtime entry untouched
+  [PASS] report state prepared -- {"schemaVersion": 1, "state": "PREPARED", "verdict": "convertible", "planPath": "<WORK>/cases/C-163/legacy-root/var/lib/idleleo/bridge/plan.json", "snapshotPath": "<WORK>/cases/C-163/legacy-root/var/lib/idleleo/bridge/snapshot", "candidateSha256": "88334cb40119116c603e0
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-163/legacy-root --lang en bridge prepare --candidate /tmp/xa-measured-work/bin/idleleo-candidate --acknowledge-custom --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "convertible",
+  "planPath": "<WORK>/cases/C-163/legacy-root/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "<WORK>/cases/C-163/legacy-root/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "88334cb40119116c603e07153405176b9b606b0c876d750fbd7c84ee70b0db14",
+  "candidateVersion": "9.9.9（Go）",
+  "candidatePinned": false,
+  "metadataPath": "<WORK>/cases/C-163/legacy-root/etc/idleleo/v1/metadata.json",
+  "projectCronLines": 3,
+  "retainedCronLines": [
+    "* * * * * /etc/idleleo/scripts/auto_update.sh >/dev/null 2>&1",
+    "0 4 * * * /etc/idleleo/scripts/ssl_update.sh"
+  ],
+  "customItems": 3,
+  "customAcknowledged": true,
+  "permissionFixes": 0,
+  "rillStatus": "absent",
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "warnings": [
+    "custom-content:3 acknowledged for manual merge",
+    "candidate-unpinned: no --candidate-manifest given; sha256 88334cb40119116c603e07153405176b9b606b0c876d750fbd7c84ee70b0db14 was computed locally and is not compared with a trusted release manifest",
+    "retained 2 legacy cron line(s) for jobs without a Go executor yet (auto_update.sh, ssl_update.sh)",
+    "degraded:auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ]
+}
+--- stderr ---
+

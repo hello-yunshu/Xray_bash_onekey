@@ -1,0 +1,58 @@
+matrix_id: G-04
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:56Z
+result: PASS
+
+assertions:
+  [PASS] ops summary rc=0 -- rc=0
+  [PASS] summary contains status/ports/certificate
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-04/root --lang en ops summary --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T13:08:56Z",
+  "status": {
+    "schemaVersion": 1,
+    "installed": true,
+    "engine": "xray",
+    "role": "node",
+    "tls": "Reality",
+    "transport": "tcp",
+    "config": {
+      "path": "<WORK>/cases/G-04<HOME>/etc/idleleo/conf/xray/config.json",
+      "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+      "matchesMetadata": true
+    },
+    "service": {
+      "xray": "sandbox-not-queried",
+      "nginx": "sandbox-not-queried",
+      "enabled": "sandbox-not-queried",
+      "source": "sandbox",
+      "sandbox": true
+    },
+    "drift": [],
+    "warnings": [
+      "custom-dns-present",
+      "custom-routing-present"
+    ]
+  },
+  "ports": [
+    {
+      "protocol": "vless",
+      "listen": "0.0.0.0",
+      "port": 24443,
+      "tag": "VLESS-Reality-in"
+    }
+  ],
+  "certificate": {
+    "path": "<WORK>/cases/G-04<HOME>/etc/idleleo/cert/xray.crt",
+    "present": false
+  },
+  "restartCount": -1
+}
+--- stderr ---
+

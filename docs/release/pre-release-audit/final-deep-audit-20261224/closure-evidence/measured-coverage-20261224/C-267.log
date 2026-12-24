@@ -1,0 +1,61 @@
+matrix_id: C-267
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:20Z
+result: PASS
+
+assertions:
+  [PASS] install rejects missing binary -- rc=2 out= err=The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+reality mode requires --server-name or --domain
+
+  [PASS] install verifies binary and records config digest -- {
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-267<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-267<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-267<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-267<HOME>/etc/idleleo/v1/metad
+  [PASS] installed binary exists under root and reports engine version -- <WORK>/cases/C-267<HOME>/usr/local/bin/xray
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-267/root --lang en xray install --mode reality --binary /tmp/xa-measured-work/cases/C-267/absent-xray --no-service --container --json
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+reality mode requires --server-name or --domain
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-267/root --lang en xray install --mode reality --binary /tmp/xa-measured-work/cases/C-267/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-267<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-267<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-267<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-267<HOME>/etc/idleleo/v1/metadata.json",
+  "configSha256": "513c4217e22228b11ffbf4f5563e44b144b98884f1b9badb021cf7638548b506",
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "shortId": "0123456789abcdef",
+  "preservedConfig": true,
+  "freedomAllowRule": "added",
+  "backupDir": "<WORK>/cases/C-267<HOME>/etc/idleleo/backup/migrate-20261224T130720",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-267<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-267<HOME>/etc/idleleo/backup/migrate-20261224T130720; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+--- stderr ---
+

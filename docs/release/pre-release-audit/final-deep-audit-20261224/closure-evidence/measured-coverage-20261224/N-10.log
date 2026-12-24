@@ -1,0 +1,115 @@
+matrix_id: N-10
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] fail2ban modules rc=0 -- rc=0 out=[
+  {
+    "name": "zzz-idleleo-incremental",
+    "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "enabled": false
+  }
+]
+ err=
+  [PASS] modules list has installed project module with file path -- [{"name": "zzz-idleleo-incremental", "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local", "enabled": false}]
+  [PASS] module disable rc=0 -- rc=0 out={
+  "name": "zzz-idleleo-incremental",
+  "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+  "enabled": false,
+  "serviceRestarted": false,
+  "warnings err=
+  [PASS] module disable persists in module listing -- [{"name": "zzz-idleleo-incremental", "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local", "enabled": false}]
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-10/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/N-10<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/N-10<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": false,
+      "reason": "disabled by --no-nginx-no-host"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": false,
+      "reason": "disabled by --no-nginx-tls-error"
+    }
+  ],
+  "files": [
+    "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/N-10<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ],
+  "serviceRestarted": false
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-10/root --lang en fail2ban modules --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+[
+  {
+    "name": "zzz-idleleo-incremental",
+    "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "enabled": false
+  }
+]
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-10/root --lang en fail2ban module disable --name zzz-idleleo-incremental --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "name": "zzz-idleleo-incremental",
+  "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+  "enabled": false,
+  "serviceRestarted": false,
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ]
+}
+--- stderr ---
+
+
+=== command 4
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-10/root --lang en fail2ban modules --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+[
+  {
+    "name": "zzz-idleleo-incremental",
+    "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "enabled": false
+  }
+]
+--- stderr ---
+

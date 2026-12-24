@@ -1,0 +1,63 @@
+matrix_id: C-370-A-133
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:26Z
+result: PASS
+
+assertions:
+  [PASS] user add generates shortId binding -- rc=0 err=
+  [PASS] identity.json stores generated shortId -- {"schemaVersion": 1, "reality_clients": {"e1f190d5-c4e7-5bdf-8379-134e60344293": {"shortIds": "a664a35143c4b158", "spiderx_path": "/assets/bc1wub74.css"}}}
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-370-A-133/root --lang en show --json
+exit_code: 0
+--- stdout ---
+{
+  "path": "<WORK>/cases/C-370-A-133<HOME>/etc/idleleo/conf/xray/config.json",
+  "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+  "authority": "0.0.0.0",
+  "inbounds": [
+    {
+      "index": 0,
+      "tag": "VLESS-Reality-in",
+      "protocol": "vless",
+      "listen": "0.0.0.0",
+      "port": "24443",
+      "network": "raw",
+      "security": "reality"
+    }
+  ],
+  "warnings": []
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-370-A-133/root --lang en xray user add --sandbox /tmp/xa-measured-work/cases/C-370-A-133/root --validator /bin/true --service /bin/true --email short@example.test --path /tmp/xa-measured-work/cases/C-370-A-133/root/etc/idleleo/conf/xray/config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "entry": {
+    "id": "1798117706217955763-37759",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/C-370-A-133<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "newSha256": "b3389b27125fa8dc5f2013f35596baeaf7a908c3a1b9318a1714da7cee6187c6",
+    "startedAt": "2026-12-24T13:08:26Z",
+    "updatedAt": "2026-12-24T13:08:26Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "e1f190d5-c4e7-5bdf-8379-134e60344293",
+    "email": "short@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---
+

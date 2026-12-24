@@ -1,0 +1,10 @@
+repository: Xray_bash_onekey
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+generated_at: 2026-12-24T13:06:00Z
+platform: Linux/x86_64
+kernel: 6.6.95.bck.4-rc6-amd64
+go: /usr/local/go/bin/go (go version go1.27.4 linux/amd64)
+bash: GNU bash, version 5.1.16(1)-release (x86_64-pc-linux-gnu)
+nginx: nginx version: nginx/1.18.0 (Ubuntu)
+isolation: temporary --root sandboxes; real-root ACME/TLS tests use private user+mount namespaces; firewall uses private user+net+mount namespace
+sanitization: ANSI stripped; private keys, tokens and host IPs/usernames redacted

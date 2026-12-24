@@ -26,3 +26,10 @@
 - **性能对比**：仅完成 Go `--version` 启动 20 次采样（中位 33.91 ms）与制品数据；Bash 安装器无 `--version`，未做同机端到端安装/配置生成/状态查询对照，见 `10-PERFORMANCE.md`。
 - **PTY**：6 语言 × 6 宽度 36 例 + 2 降级例 + 已安装态 24 例已覆盖；未逐组合截图 6 语言已安装态全部页面。
 - **历史审计文件**：`docs/release/pre-release-audit/01..19` 与 `final-deep-audit-20261222/` 未改动。
+
+## 5. 实测覆盖率补齐后的剩余边界（2026-12-24，分支 `fix/final-deep-audit-20261224-measured-coverage`）
+
+- **矩阵静态推断 0**：297 条原静态推断均已在隔离环境实际运行并转为实测，适用项覆盖率 447/447 = 100.0%，证据 `closure-evidence/measured-coverage-20261224/<ID>.log`（均绑定 `eb23164f5`）；未发现仍无法测得的矩阵项。此前列出的 arm64 完整运行验收、GATE-04 外部持续签名等真实环境/外部发布边界仍按原表保留，不因本轮隔离实测而宣称关闭。
+- **隔离模拟边界（如实界定）**：探针在临时 root 与私有用户/挂载/网络命名空间中运行；systemd 生命周期用隔离 fake `systemctl` / 真实 unit 文件检查，logrotate 用隔离 fake、`iptables-save` 用转调真实 `iptables -S` 的 shim、ACME 用本地 Pebble 测试 CA、公网 IP 用本地 HTTPS echo fixture、证书和 DNS 使用测试域名与测试证书。未修改宿主机真实系统配置、未占用真实生产端口、未连接生产服务器、未使用生产 CA 凭据或付费云资源。需要真实 systemd/VM/Pebble 的历史验收证据见 `real-systemd-223-final/`、`gate02-vm87/`、`acme-local-pebble/`。
+- **C-253 措辞与实现边界**：矩阵 Feature/Go Behavior 历史写“DNS 解析（DoH）/DoH 解析（miekg/dns vendor）”，本轮探针 `C-253.log` 实测证明的是系统 `net dns` 双栈解析（`resolved4/resolved6/mode=dual`）以及生成配置含 DoH 上游 `https+local://dns.google/dns-query` 等字段；未发现产品缺陷，也未因此改动 Result 或新增已批准差异。若需要把“DoH resolver 行为”作为独立差异裁决，应由用户另行确认，本轮不自行扩大批准范围。
+- **验证脚本边界**：297 条实测由主 agent 在隔离环境统一编写并执行 `run_measured_probes.py`，每条保留真实命令/退出码/输出；原任务若要求多子 agent 独立分片，其“子 agent 声明”未作为通过依据，主 agent 已独立逐条重跑复核（`PASS=297 FAIL=0`）。

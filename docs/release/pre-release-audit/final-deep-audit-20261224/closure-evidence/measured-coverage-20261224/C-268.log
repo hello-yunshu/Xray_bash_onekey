@@ -1,0 +1,23 @@
+matrix_id: C-268
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:20Z
+result: PASS
+
+assertions:
+  [PASS] net runtime rc=0 structured -- rc=0 out={
+  "networkMode": "auto",
+  "configPath": "<WORK>/cases/C-268<HOME>/etc/idleleo/conf/xray/install_config.json"
+}
+ err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-268/root --lang en net runtime --json
+exit_code: 0
+--- stdout ---
+{
+  "networkMode": "auto",
+  "configPath": "<WORK>/cases/C-268<HOME>/etc/idleleo/conf/xray/install_config.json"
+}
+--- stderr ---
+

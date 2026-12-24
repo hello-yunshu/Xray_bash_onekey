@@ -1,0 +1,46 @@
+matrix_id: C-390
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:55Z
+result: PASS
+
+assertions:
+  [PASS] cert clear rc=0 -- rc=0 err= out={
+  "dir": "<WORK>/cases/C-390<HOME>/etc/idleleo/cert",
+  "removed": [
+    "<WORK>/cases/C-390<HOME>/etc/idleleo/cert/xray.crt",
+    "<WORK>/cases/C-390<HOME>
+  [PASS] managed certificate and private key removed -- key_exists=False cert_exists=False
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-390/root --lang en xray cert clear --yes --container --json
+exit_code: 0
+--- stdout ---
+{
+  "dir": "<WORK>/cases/C-390<HOME>/etc/idleleo/cert",
+  "removed": [
+    "<WORK>/cases/C-390<HOME>/etc/idleleo/cert/xray.crt",
+    "<WORK>/cases/C-390<HOME>/etc/idleleo/cert/xray.key"
+  ],
+  "planned": [
+    {
+      "path": "<WORK>/cases/C-390<HOME>/etc/idleleo/cert/xray.crt",
+      "kind": "file",
+      "owner": "project",
+      "inUse": false,
+      "action": "delete"
+    },
+    {
+      "path": "<WORK>/cases/C-390<HOME>/etc/idleleo/cert/xray.key",
+      "kind": "file",
+      "owner": "project",
+      "inUse": false,
+      "action": "delete"
+    }
+  ],
+  "missing": false,
+  "dryRun": false,
+  "warnings": []
+}
+--- stderr ---
+

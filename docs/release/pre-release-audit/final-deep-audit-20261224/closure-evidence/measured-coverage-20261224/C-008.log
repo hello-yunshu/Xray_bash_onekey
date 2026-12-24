@@ -1,0 +1,18 @@
+matrix_id: C-008
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:00Z
+result: PASS
+
+assertions:
+  [PASS] manager command exits 0 -- rc=0 err=
+  [PASS] manager receives 'auto-status' -- calls=['auto-status']
+  [PASS] json output returned
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-008/root --lang en rill auto status --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"auto-status"}
+--- stderr ---
+
