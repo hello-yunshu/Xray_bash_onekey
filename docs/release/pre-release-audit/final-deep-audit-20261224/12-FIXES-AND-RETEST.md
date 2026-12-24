@@ -22,6 +22,9 @@
 ### `4af02b77136` — CI 暴露的 F14 downgrade 夹具修复
 - dev/snapshot 版本 `0.0.0-YYYYMMDDHHMMSS-<sha>` 在 semver 上高于 `0.0.0`，导致 production parity 的 downgrade 用例被当作升级（rc=0，期望 rc=4）；夹具改为 `0.0.0-0`，对 dev snapshot 与 `0.3.0-rc.3-closure` 均为严格更低版本。
 
+### `ecfc5f5c4` — 证据文件控制字符清理
+- Test Install 的 security-regression（ANSI 扫描）发现新增捕获证据含原始 ESC 控制字节（F23 stdout/commands、gate02 bash-before 的 `xray_info.inf`）；将其替换为可见 `<ESC>` 文本，不改产品代码。复跑 `.github/test/test_color_output.py` 101 passed / 0 failed，Test Install `51568804001` 全绿。
+
 ## 2. 最终验证摘要
 
 | 门禁 | 结果 | 日志 |
@@ -31,7 +34,7 @@
 | `go test ./... -count=1` | 全部包通过 | `closure-evidence/go-test-all.log` |
 | 定向回归（30 项/C-315/Nginx/F20/备份） | 通过 | `closure-evidence/30-unverified-and-fixes.log` |
 | i18n（用户消息/translate/Python） | 190 源；1722 消息；58 tests OK | `closure-evidence/i18n-*.log` |
-| 隐私/证据卫生 | 0 findings / 11395 files | `closure-evidence/privacy-guard.log` |
+| 隐私/证据卫生 | 0 findings / 12798 files | `closure-evidence/privacy-guard.log` |
 | F25 / F27 | 80/80；29/29 | `closure-evidence/F25.log`、`F27.log` |
 | PTY 6 语言矩阵/已安装态 | 38 + 24 例，均 0 溢出/泄漏 | `closure-evidence/pty-*.json` |
 | 统计重算 | `MATCHES` | `closure-evidence/recompute-stats.log` |
@@ -39,4 +42,4 @@
 
 ## 3. 未执行项
 
-真实 systemd VM 验收已完成（.223：F01–F28 28/28、L0 83/83、real-root acceptance 8/8，见 `closure-evidence/real-systemd-223/`）；隔离 ACME（HTTP-01/DNS-01/EAB 签发、续签与失败回滚）已在 .223 Pebble 上 51/0 通过（`closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量迁移已在 `.87` QEMU/KVM 独立 Ubuntu 24.04 VM 通过（`closure-evidence/gate02-vm87/`），发现并修复 `3e95f7a67`。最终提交绑定的远端 CI 已推送 PR #254，以最终 commit checks 为准；arm64 QEMU 运行尚未完成。详见 `13-REMAINING-LIMITATIONS.md`。
+真实 systemd VM 验收已完成（.223：F01–F28 28/28、L0 83/83、real-root acceptance 8/8，最终提交证据见 `closure-evidence/real-systemd-223-final/`）；隔离 ACME（HTTP-01/DNS-01/EAB 签发、续签与失败回滚）已在 .223 Pebble 上 51/0 通过（`closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量迁移已在 `.87` QEMU/KVM 独立 Ubuntu 24.04 VM 通过（`closure-evidence/gate02-vm87/`），发现并修复 `3e95f7a67`。远端 CI 已推送 PR #254，`ecfc5f5c4` 上关键 workflow 全部 success（最终文档提交由 PR checks 重新绑定）；arm64 在 `.87` QEMU TCG 上完成原生二进制冒烟（`closure-evidence/arm64-qemu-87/`），完整功能验收未完成。详见 `13-REMAINING-LIMITATIONS.md`。

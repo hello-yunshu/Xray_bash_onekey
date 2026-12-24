@@ -12,9 +12,9 @@
 
 | ID | 级别 | 现状 / 影响 | 已尝试证据 | 最小人工操作 |
 |---|---|---|---|---|
-| GATE-05（最终 CI） | P1 门禁 | 已获用户授权推送分支并创建 PR #254（OPEN，不合并）；关键 workflow 在最终推送提交上运行，需逐项确认 success 并绑定最终 commit | 上一提交 `1934fd0d5`：Privacy Guard、Test Install、Go CLI catalog、preview qualification、parity stage gate、real-root change acceptance 均 success；production parity 因 F14 downgrade 夹具 `0.0.0` 高于 dev snapshot `0.0.0-<timestamp>-<sha>` 失败（F14 59 passed/3 failed），已改 `0.0.0-0`（`4af02b77136`） | 等待 PR #254 最终提交的全部关键 checks 完成并保存 run id/结论；最终结论以最终回复与 PR checks 为准 |
+| GATE-05（最终 CI） | P1 门禁 | **已关闭（`ecfc5f5c4` 上全部关键 workflow success，PR #254 OPEN 未合并）**：Test Install `51568804001`、production parity `51568804005`、real-root `51568804008`、parity stage `51568803994`、preview qualification `51568803997`、Go CLI catalog（go-i18n）`51568804044`、Privacy Guard `51568804095`；`recompute_stats.py` 本地 `MATCHES`；早期 F14 downgrade 夹具已由 `4af02b771` 改为 `0.0.0-0` | PR #254 checks；`ecfc5f5c4` 证据 | 最终文档提交触发的新一轮 PR checks 仍需在结束时确认 success；不得合并 PR |
 | GATE-04（DEF-F-001） | P1 外部运维 | 线上 `v2026.12.22.7918` manifest Ed25519 验签通过且资产 SHA256 与 SHA256SUMS 一致；未来持续有效签名取决于外部仓库流水线，属于外部发布流水线职责，建议发布前门禁重跑 | `closure-evidence/sec01-live/verify.log`、`release-manifest.json`、`SHA256SUMS` | 外部发布流水线保持签名步骤；每次发布前重跑 `preflight_manifest_signature.sh` 并比对 SHA256SUMS，或增加外部监控门禁 |
-| arm64 运行验收 | 环境 | 已交叉编译 arm64 制品并在 `.87` WSL2 启动 QEMU `virt` aarch64（TCG `-cpu max`）Ubuntu 24.04 cloud image 独立 VM；受 TCG 极慢启动影响 SSH 尚未就绪，未运行 arm64 二进制验收 | `work/final-build-closure/idleleo-linux-arm64` SHA256 `0a4e05fe0360e357afac53f28918642b4caa9346343ef60aa8857c7544f98bfa`；WSL `/work/xray-gate/vms/arm64/` | 在可用 arm64 实机或已就绪 QEMU（建议 KVM/硬件加速）运行 `idleleo --version`、`--help` 与基础沙箱验收；在此之前不得宣称 arm64 运行通过 |
+| arm64 完整运行验收 | 环境（QEMU TCG 性能） | **部分完成**：`.87` WSL2 QEMU `virt` aarch64（TCG `-cpu max`，Ubuntu 24.04.5，4 vCPU/3GB）上最终制品 SHA256 一致，`idleleo --version`、`zh/en --help`、`recover -h` 通过；进一步沙箱/恢复执行在纯 TCG 下超时无响应，完整 F01–F28/安装/迁移未运行 | `closure-evidence/arm64-qemu-87/{smoke.txt,summary.md}`；arm64 制品 SHA256 `0a4e05fe…` / recover `5274d783…`（仅原生二进制冒烟，非完整功能验收） | 在 arm64 实机或 KVM/硬件加速 QEMU 完成完整 F01–F28、安装与迁移验收；在此之前生产 GO 保持 NO-GO，不得宣称完整 arm64 功能通过 |
 
 ## 3. 用户已确认事项（非阻塞）
 

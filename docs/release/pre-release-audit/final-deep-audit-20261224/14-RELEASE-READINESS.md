@@ -4,7 +4,7 @@
 - 稳定基准 A：Bash `v3.3.7` `380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`（仍为默认入口，未切换）。
 - 原审计基线：`8f51de4c4db07b43271857e3ae39bb8fe1b139db`；原审计分支 `audit/final-deep-audit-20261224` 保持 `3211c03fb` 未动。
 - **收口分支**：`fix/final-deep-audit-20261224-closure`；**最终产品代码提交**：`3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31`（备份恢复权限/daemon-reload 修复）；测试提交 `4af02b77136`（F14 downgrade 夹具）；随后为证据/文档提交。相对 `8f51de4c4` 新增提交链：`eb23483a6` → `313acefcb` → `3bcb859e9`/`00fee20b4`/`e77d9abf8`/`1934fd0d5` → `3e95f7a67` → `4af02b771` → 证据提交。
-- **GATE-05**：已获用户明确授权推送分支并创建 **PR #254**（`https://github.com/hello-yunshu/Xray_bash_onekey/pull/254`，OPEN，**未合并**）；关键 workflow 在最终提交上运行，运行记录与结论见 PR #254 checks 及最终回复。
+- **GATE-05**：已获用户明确授权推送分支并创建 **PR #254**（`https://github.com/hello-yunshu/Xray_bash_onekey/pull/254`，OPEN，**未合并**）。`ecfc5f5c4` 上全部关键 workflow 通过：Test Install `51568804001`（security-regression 101/101、release-gate pass）、production parity `51568804005`、real-root change acceptance `51568804008`、parity stage `51568803994`、preview qualification `51568803997`、Go CLI catalog（go-i18n）`51568804044`、Privacy Guard `51568804095`；`recompute_stats.py` 本地 `MATCHES`。最终文档提交由 PR #254 checks 重新绑定，最终结论以 PR checks 及最终回复为准。
 - 统计真源：`05-FEATURE-PARITY-STATS.json`，`recompute_stats.py` 输出 `MATCHES`。
 
 ## 1. 最终裁决
@@ -17,7 +17,8 @@
    - 真实 root/systemd 验收已在最终代码提交重跑（.223 Ubuntu 26.04.1，真实 systemd PID 1）：F01–F28 `28/28 PASS`、L0 `83/83 MATCH`、Go real-root change acceptance `8/8 PASS`；制品 `5022185f…`，证据 `closure-evidence/real-systemd-223-final/`。
    - 真实 Bash v3.3.7 存量迁移已关闭（.87 WSL2 内 QEMU/KVM 独立 Ubuntu 24.04.5 x86_64 VM）：备份→迁移→回滚→幂等重跑通过，并能复现修复前 restore 失败、修复后通过；证据 `closure-evidence/gate02-vm87/`。
    - 隔离 ACME（Pebble）51 PASS/0 FAIL，证据 `closure-evidence/acme-local-pebble/`。
-3. **PRODUCTION GO：NO-GO。** 原因：arm64 实机/QEMU 运行验收尚未完成（QEMU aarch64 TCG VM 已启动但未就绪）；GATE-04 未来签名依赖外部发布流水线持续执行；按政策也不允许 Go 正式 tag/Release 或替换 Bash v3.3.7 默认入口。
+   - GATE-05：PR #254 在 `ecfc5f5c4` 上全部关键 workflow success（最终文档提交由 PR checks 重新绑定）。
+3. **PRODUCTION GO：NO-GO。** 原因：arm64 仅完成 QEMU TCG 原生二进制冒烟（`--version`、`zh/en --help`、`recover -h`），完整 F01–F28/安装/迁移未在 arm64 运行（纯 TCG 进一步执行超时无响应）；GATE-04 未来签名依赖外部发布流水线持续执行；按政策也不允许 Go 正式 tag/Release 或替换 Bash v3.3.7 默认入口。
 4. **替换默认安装入口（Bash → Go）：不可以。** Bash `v3.3.7` 继续作为默认入口，未切换渠道。
 5. **本轮未执行任何发布动作**：无 tag（含预发布）、无 Release、无 PR 合并、无默认渠道切换、未连接真实生产服务器、未使用生产 CA 凭据或生产签名私钥、未使用付费云资源。PR #254 仅为用户授权的 OPEN 状态收口 PR。
 
@@ -26,8 +27,8 @@
 1. ~~真实 root/systemd 验收~~ **已完成并在最终提交重跑**（.223，`real-systemd-223-final/`）。
 2. ~~真实 Bash v3.3.7 存量迁移（GATE-02）~~ **已完成**（.87 QEMU/KVM 独立 VM，`gate02-vm87/`）。环境偏差：`.223` 根盘仅余约 773MB 无法建 VM，故 VM 建在 `.87`。
 3. ~~隔离 ACME 验收（GATE-03）~~ **已完成**（.223 本机 Docker Pebble）。
-4. **GATE-05**：等待 PR #254 最终提交的全部关键 workflow（go-i18n、privacy-guard、real-root change acceptance、production parity、preview qualification、parity stage、Test Install、recompute stats）success 并绑定最终 commit；不得合并 PR。
-5. **arm64 运行验收**：在 arm64 实机或 KVM 加速 QEMU 完成 `--version`/`--help`/基础运行验收；当前仅交叉编译制品，不能宣称运行通过。
+4. ~~GATE-05~~ **已完成并通过**：PR #254 在 `ecfc5f5c4` 上 Test Install、production parity、real-root change acceptance、parity stage、preview qualification、Go CLI catalog（go-i18n）、Privacy Guard 全部 success（`recompute_stats.py` 本地 `MATCHES`）；最终文档提交由 PR checks 重新绑定；不得合并 PR。
+5. **arm64 完整运行验收**：已在 `.87` 的 QEMU TCG aarch64 上完成原生二进制冒烟（`--version`、`zh/en --help`、`recover -h`，最终制品 SHA256 一致，`closure-evidence/arm64-qemu-87/`）；仍需在 arm64 实机或 KVM 加速环境完成完整 F01–F28/安装/迁移验收，不能宣称完整 arm64 功能通过。
 6. **GATE-04**：发布前重新拉取外部 Nginx 最新 release manifest 与 SHA256SUMS 并验证 Ed25519 签名/哈希；已确认当前线上 `v2026.12.22.7918` 验签与哈希一致（`closure-evidence/sec01-live/verify.log`），未来持续有效签名属于外部发布流水线职责，建议发布前门禁重跑或外部监控。
 7. `F25/ISSUE-02` 已由用户 2026-12-24 明确确认，不再是阻塞。
 
@@ -53,7 +54,7 @@
 
 - 目录：`work/final-build-closure/`；manifest `sourceCommit=3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31`，`version=0.3.0-rc.3-closure`，`goVersion=go1.27.4`。
 - `idleleo-linux-amd64`：16,978,080 B，SHA256 `5022185f5aef746f589f1a6e2ebf52d95b9144cf53de94b32eeded913f9199f3`
-- `idleleo-linux-arm64`：15,401,120 B，SHA256 `0a4e05fe0360e357afac53f28918642b4caa9346343ef60aa8857c7544f98bfa`（交叉编译，未实机/QEMU 运行通过）
+- `idleleo-linux-arm64`：15,401,120 B，SHA256 `0a4e05fe0360e357afac53f28918642b4caa9346343ef60aa8857c7544f98bfa`（QEMU TCG 原生二进制冒烟通过；完整功能验收未完成）
 - `idleleo-recover-linux-amd64`：6,082,720 B，SHA256 `d9820838a1b327192a6af14bd0f1bc421d58a35c10e4f5a5d0b27a19f918350e`
 - `idleleo-recover-linux-arm64`：5,767,328 B，SHA256 `5274d7837e10865ce9c7a5d8255f5511462f0a6109215dec3a38f2d53686f6ee`
 
@@ -61,5 +62,5 @@
 
 - 矩阵与统计：`04-FEATURE-PARITY-MATRIX.csv/.json`、`05-FEATURE-PARITY-STATS.json`、`recompute_stats.py`。
 - 关键日志：`closure-evidence/`（`30-unverified-and-fixes.log`、`go-test-all.log`、`go-vet.log`、`gofmt.log`、`i18n-*.log`、`privacy-guard.log`、`F25.log`、`F27.log`、`final-build.log`、`pty-matrix.json`、`pty-screens.json`、`recompute-stats.log`、`git-diff-check.log`）。
-- 外部门禁：`closure-evidence/real-systemd-223-final/`（最终提交）、`real-systemd-223/`（前序留痕）、`gate02-vm87/`、`acme-local-pebble/`、`sec01-live/`。
+- 外部门禁：`closure-evidence/real-systemd-223-final/`（最终提交）、`real-systemd-223/`（前序留痕）、`gate02-vm87/`、`arm64-qemu-87/`、`acme-local-pebble/`、`sec01-live/`。
 - 限制与人工步骤：`13-REMAINING-LIMITATIONS.md`。

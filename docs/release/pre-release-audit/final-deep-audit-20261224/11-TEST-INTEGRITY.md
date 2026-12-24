@@ -31,13 +31,13 @@
 - L0：`LIVE_PINNED_CLEAN: 83/83 MATCH; SOURCE_BUILT_NATIVE_GO_L0; release_certified=False`，从最终源码归档构建 native adapter，Bash oracle 固定 `380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`；证据 `real-systemd-223-final/l0/functional_parity.json`、`l0.log`。
 - Go real-root change acceptance：`PASS (8 passed, 0 failed)`，用最终二进制重跑真实 systemd 安装、端口变更、用户增删、`--fault` 拒绝、校验失败回滚、重启失败回滚、SIGKILL 后 `change recover`；证据 `real-systemd-223-final/realroot-result.json`（脚本日志保存在 VM `/tmp/xray-final/evstage/realroot-final.log`，因属实时 env 未全量入仓）。
 - 隔离 ACME（GATE-03）：`BIN=/work/bin/idleleo bash tests/go-parity/acme/run_pebble_local.sh <out>` 在 .223 对本机 Docker Pebble 运行，`result=PASS passed=51 failed=0`，覆盖 EAB 必需/拒绝、HTTP-01、DNS-01 wildcard、续签 skip/force、续签失败保留旧证书对；证据 `closure-evidence/acme-local-pebble/`。
-- arm64：仍无实机/QEMU 运行结果（QEMU aarch64 TCG 已启动但未就绪），当前仅交叉编译制品。
+- arm64：QEMU aarch64 TCG 原生二进制冒烟通过（`--version`、`zh/en --help`、`recover -h`，最终制品 SHA256 核对一致，证据 `closure-evidence/arm64-qemu-87/`）；完整 F01–F28/安装/迁移未在 arm64 运行，纯 TCG 下进一步沙箱执行超时无响应，不宣称完整 arm64 功能通过。
 
-## 3. 仍未完成的 CI / 环境门禁
+## 3. 最终 CI 与环境门禁状态
 
-- **最终提交绑定 CI（GATE-05）**：用户已授权推送 `fix/final-deep-audit-20261224-closure` 并创建 PR #254（OPEN，未合并）；关键 workflow（go-i18n、privacy-guard、real-root change acceptance、production parity、preview qualification、parity stage、Test Install、recompute stats）在推送提交上触发。上一提交 `1934fd0d5` 上 production parity 因 F14 downgrade 夹具版本 `0.0.0` 高于 dev snapshot `0.0.0-20261224...` 失败（59 passed/3 failed），已改为 `0.0.0-0`（`4af02b77136`）并重新推送；最终结论以 PR #254 上最终 commit 的 checks 为准。
-- **arm64**：已构建交叉编译制品并在 `.87` WSL2 内启动 QEMU `virt` aarch64（TCG `-cpu max`，Ubuntu 24.04 cloud image）独立 VM，但受 TCG 启动耗时影响 SSH 尚未就绪，尚未运行 arm64 二进制验收；不把“已启动 VM”写成通过。
+- **最终提交绑定 CI（GATE-05）**：用户已授权推送 `fix/final-deep-audit-20261224-closure` 并创建 PR #254（OPEN，未合并）。在 `ecfc5f5c4` 上关键 workflow 全部通过：Test Install `51568804001`（含 release-gate、security-regression 101/101、Install/True Fresh/Minimal Bootstrap/Stats Readout/rill-qualification）、Go production parity release qualification `51568804005`、Go real-root change acceptance `51568804008`、Go parity stage gate `51568803994`、Go preview qualification `51568803997`、Go CLI catalog（go-i18n）`51568804044`、Privacy Guard `51568804095`；`recompute_stats.py` 为本地门禁 `MATCHES`（仓库无单独远端 workflow）。最终文档提交由 PR #254 checks 重新绑定，最终结论以 PR checks 及最终回复为准。
+- **arm64**：已在 `.87` WSL2 的 QEMU `virt` aarch64（TCG `-cpu max`，Ubuntu 24.04.5 cloud image）独立 VM 上完成原生二进制冒烟（`--version`、`zh/en --help`、`recover -h`），最终制品 SHA256 一致；完整 F01–F28/安装/迁移未在 arm64 运行（纯 TCG 下进一步执行超时无响应），不把冒烟写成完整功能通过。证据 `closure-evidence/arm64-qemu-87/`。
 
 ## 4. 结论
 
-本地可执行门禁（格式、静态检查、全量 Go 测试、i18n、隐私、统计、构建、PTY）已在产品代码提交上通过；真实 systemd 的 F01–F28、L0、real-root change acceptance 已在 .223 通过并留痕；真实 Bash v3.3.7 存量迁移已在 `.87` 独立 VM 通过并留痕（`closure-evidence/gate02-vm87/`）；远端最终提交 CI 以 PR #254 最终 commit checks 为准；arm64 QEMU 运行尚待完成。
+本地可执行门禁（格式、静态检查、全量 Go 测试、i18n、隐私、统计、构建、PTY）已在产品代码提交上通过；真实 systemd 的 F01–F28、L0、real-root change acceptance 已在 .223 通过并留痕；真实 Bash v3.3.7 存量迁移已在 `.87` 独立 VM 通过并留痕（`closure-evidence/gate02-vm87/`）；远端最终提交 CI 以 PR #254 最终 commit checks 为准（`ecfc5f5c4` 已全部通过，见上）；arm64 QEMU TCG 完成原生二进制冒烟（`arm64-qemu-87/`），完整 arm64 功能验收仍未完成。
