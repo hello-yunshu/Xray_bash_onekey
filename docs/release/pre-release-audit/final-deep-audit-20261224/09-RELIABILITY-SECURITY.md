@@ -10,7 +10,7 @@
 | **N-01/N-03/N-17** Nginx 片段管理 | 已关闭：配置菜单内可列/建/改/删片段；引导式 upstream 支持 host/port/weight；菜单接入 balance/serverNames；防火墙 IPv4/IPv6 追加幂等、失败回滚片段 | `eb23483a6`；`menu_nginx_files_test.go`、`nginxupstream_test.go`、`ensure_port_test.go` |
 | **F20** Fail2ban 安装 | 已补齐不弱于 Bash：真实 root 主机默认调用 apt-get/dnf/yum/apk 安装 fail2ban，`--no-install-package` 可关闭；沙箱不调用系统包管理器 | `internal/deploy/fail2ban_package_test.go`；全量测试通过 |
 | **F25** TCP/BBR 优化 | 本地、显式 `--confirm`、事务式 sysctl/BBR，保留失败回滚；不下载执行远端 tcp.sh。80/80 夹具通过 | `closure-evidence/F25.log`；安全语义差异未新增批准，单独请用户裁决（ISSUE-02） |
-| **SEC-01** 外部 Nginx 验签 | 重新下载 `v2026.12.22.7918` 的 `release-manifest.json` 与 `SHA256SUMS`：Ed25519 验签通过；manifest 两个资产 SHA256 与 SHA256SUMS 一致 | `closure-evidence/sec01-live/verify.log`、`release-manifest.json`、`SHA256SUMS`；GitHub API `releases/latest` 返回 403（匿名限流），直接按当前线上 tag 验证 |
+| **SEC-01** 外部 Nginx 验签 | 2026-12-25 重新拉取当前最新 tag `v2026.12.22.7918` 的 `release-manifest.json`、`SHA256SUMS` 及两个架构 tar.gz：Ed25519 验签通过；下载资产与 manifest 在 `SHA256SUMS` 中全部一致（arm `710cd35e…2e2fd`、x86 `37215760…fd2c1`、manifest `881ab520…7f8a9`） | `closure-evidence/measured-rework-20261224/sec01-live/verify.log`、`release-manifest.json`、`SHA256SUMS`（绑定 `product_commit=427025bc9`；下载的 19MB 归档验后删除，可由日志 URL/哈希复现） |
 | **DEF-E-003** 备份恢复清理面 | 已修复：恢复按托管配置树裁剪归档外残留并保存回滚快照 | `313acefcb`；`TestRestorePrunesStaleManagedTreeFilesAndRollsBack` |
 | **DEF-F-003** 无 ldflags 版本回退 | 已修复：新增 `internal/buildinfo`，无注入时从构建信息解析，否则回退 `dev`；不伪装固定版本 | `internal/buildinfo/buildinfo.go`、`cli.CurrentVersion()`；F27 29/29 通过 |
 | **N02 / W03 / G08** | 代码层修复保持：Nginx 三层回滚、按组件失败记录、分享落盘告警；本轮全量回归通过 | `go test ./...`；真实 systemd 故障注入仍属外部门禁 |

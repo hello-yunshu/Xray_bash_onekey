@@ -1,21 +1,21 @@
 matrix_id: C-370-A-133
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:17Z
+generated_at: 2026-12-24T17:42:26Z
 result: PASS
 
 assertions:
   [PASS] user add generates shortId binding -- rc=0 err=
-  [PASS] identity.json stores generated shortId -- {"schemaVersion": 1, "reality_clients": {"40808f4d-b14c-5d7b-97f9-f07b780fae24": {"shortIds": "f4b2521e9b49adcc", "spiderx_path": "/docs/61g0n7mq/index.html"}}}
+  [PASS] identity.json stores generated shortId -- {"schemaVersion": 1, "reality_clients": {"8e62e72a-2496-5a91-965b-75943d4fb6d8": {"shortIds": "61c1b6fe903cb465", "spiderx_path": "/api/status/emvf5ct9"}}}
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-370-A-133/root --lang en show --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-370-A-133/root --lang en show --json
 exit_code: 0
 --- stdout ---
 {
   "path": "<WORK>/cases/C-370-A-133<HOME>/etc/idleleo/conf/xray/config.json",
-  "sha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
+  "sha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
   "authority": "0.0.0.0",
   "inbounds": [
     {
@@ -34,23 +34,23 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-370-A-133/root --lang en xray user add --sandbox /tmp/xa-measured-rework-full/cases/C-370-A-133/root --validator /bin/true --service /bin/true --email short@example.test --path /tmp/xa-measured-rework-full/cases/C-370-A-133/root/etc/idleleo/conf/xray/config.json --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-370-A-133/root --lang en xray user add --sandbox /tmp/xa-measured-rework-20837/cases/C-370-A-133/root --validator /bin/true --service /bin/true --email short@example.test --path /tmp/xa-measured-rework-20837/cases/C-370-A-133/root/etc/idleleo/conf/xray/config.json --container --json
 exit_code: 0
 --- stdout ---
 {
   "entry": {
-    "id": "1798126217850948938-54570",
+    "id": "1798134146873559786-25127",
     "state": "COMMITTED",
     "target": "<WORK>/cases/C-370-A-133<HOME>/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
-    "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
-    "newSha256": "40c703d564fc00c1595b69d84e71e133a9917379d0c084735643261ee8b90546",
-    "startedAt": "2026-12-24T15:30:17Z",
-    "updatedAt": "2026-12-24T15:30:17Z"
+    "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
+    "newSha256": "c7c083cdf1535c15407218ad2ec7f41ae53f35c68e8a947a7d423acfcd5824bb",
+    "startedAt": "2026-12-24T17:42:26Z",
+    "updatedAt": "2026-12-24T17:42:26Z"
   },
   "user": {
     "index": 1,
-    "uuid": "40808f4d-b14c-5d7b-97f9-f07b780fae24",
+    "uuid": "8e62e72a-2496-5a91-965b-75943d4fb6d8",
     "email": "short@example.test",
     "flow": "xtls-rprx-vision",
     "level": 0,

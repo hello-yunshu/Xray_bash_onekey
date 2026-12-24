@@ -1,8 +1,8 @@
 matrix_id: N-10
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:21Z
+generated_at: 2026-12-24T17:43:12Z
 result: PASS
 
 assertions:
@@ -20,11 +20,11 @@ assertions:
   "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
   "enabled": false,
   "serviceRestarted": false,
-  "w err=
+  " err=
   [PASS] module disable persists in module listing -- [{"name": "zzz-idleleo-incremental", "file": "<WORK>/cases/N-10<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local", "enabled": false}]
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-10/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-10/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
 env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 0
 --- stdout ---
@@ -69,7 +69,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-10/root --lang en fail2ban modules --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-10/root --lang en fail2ban modules --json
 env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 0
 --- stdout ---
@@ -84,7 +84,7 @@ exit_code: 0
 
 
 === command 3
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-10/root --lang en fail2ban module disable --name zzz-idleleo-incremental --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-10/root --lang en fail2ban module disable --name zzz-idleleo-incremental --container --json
 env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 0
 --- stdout ---
@@ -101,7 +101,7 @@ exit_code: 0
 
 
 === command 4
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-10/root --lang en fail2ban modules --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-10/root --lang en fail2ban modules --json
 env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 0
 --- stdout ---

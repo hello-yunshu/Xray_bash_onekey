@@ -1320,6 +1320,9 @@ def p_stats(p: Probe):
     out_txt = p.work / "stats-text.out"
     out_reset = p.work / "stats-reset.out"
     log = p.work / "xray-stats.log"
+    rc_json_f = p.work / "stats-json.rc"
+    rc_txt_f = p.work / "stats-text.rc"
+    rc_reset_f = p.work / "stats-reset.rc"
     script = textwrap.dedent(f"""        mkdir -p /etc/idleleo/conf/xray /usr/local/bin /var/log/idleleo
         printf '%s' '{cfg_json}' > /etc/idleleo/conf/xray/config.json
         cat > /usr/local/bin/xray <<'EOF'
@@ -1332,26 +1335,32 @@ esac
 exit 0
 EOF
         chmod 755 /usr/local/bin/xray
-        {BIN} --root / --lang en --json stats --pattern 'inbound>>>' > {shlex_quote(str(out_json))}
-        {BIN} --root / --lang en stats --pattern 'inbound>>>' > {shlex_quote(str(out_txt))}
-        {BIN} --root / --lang en --json stats --reset --yes --pattern 'inbound>>>' > {shlex_quote(str(out_reset))}
-        printf '{{"inbounds":[]}}' > /etc/idleleo/conf/xray/nolisten.json
         set +e
+        {BIN} --root / --lang en --json stats --pattern 'inbound>>>' > {shlex_quote(str(out_json))} 2> {shlex_quote(str(p.work / 'stats-json.err'))}
+        echo $? > {shlex_quote(str(rc_json_f))}
+        {BIN} --root / --lang en stats --pattern 'inbound>>>' > {shlex_quote(str(out_txt))} 2> {shlex_quote(str(p.work / 'stats-text.err'))}
+        echo $? > {shlex_quote(str(rc_txt_f))}
+        {BIN} --root / --lang en --json stats --reset --yes --pattern 'inbound>>>' > {shlex_quote(str(out_reset))} 2> {shlex_quote(str(p.work / 'stats-reset.err'))}
+        echo $? > {shlex_quote(str(rc_reset_f))}
+        printf '{{"inbounds":[]}}' > /etc/idleleo/conf/xray/nolisten.json
         {BIN} --root / --lang en --json stats --path etc/idleleo/conf/xray/nolisten.json
         echo "NOLISTEN_RC=$?"
         """)
     rc, out, err = run_rootns(p, script, timeout=40, label="stats against configurable Stats API listener fixture")
+    rc_json = int(rc_json_f.read_text().strip()) if rc_json_f.exists() else -1
+    rc_txt = int(rc_txt_f.read_text().strip()) if rc_txt_f.exists() else -1
+    rc_reset = int(rc_reset_f.read_text().strip()) if rc_reset_f.exists() else -1
     j = json_out(out_json.read_text()) if out_json.exists() else None
     stats = (j or {}).get("stat") or []
-    p.check("stats --json returns rc=0 and parses counters from configured listener", rc == 0 and isinstance(j, dict) and len(stats) == 2, f"rc={rc} json={str(j)[:400]} err={err[:300]}")
+    p.check("stats --json returns rc=0 and parses counters from configured listener", rc_json == 0 and isinstance(j, dict) and len(stats) == 2, f"rc_json={rc_json} json={str(j)[:400]} err={(p.work / 'stats-json.err').read_text()[:300]}")
     p.check("stats --json preserves exact uplink/downlink values", any(s.get("name", "").endswith("uplink") and str(s.get("value")) == "12345" for s in stats) and any(s.get("name", "").endswith("downlink") and str(s.get("value")) == "67890" for s in stats), json.dumps(stats)[:300])
     txt = out_txt.read_text() if out_txt.exists() else ""
-    p.check("stats text output prints name=value lines", "inbound>>>vless>>>traffic>>>uplink=12345" in txt and "inbound>>>vless>>>traffic>>>downlink=67890" in txt, txt[:300])
+    p.check("stats text output prints name=value lines", rc_txt == 0 and "inbound>>>vless>>>traffic>>>uplink=12345" in txt and "inbound>>>vless>>>traffic>>>downlink=67890" in txt, f"rc_txt={rc_txt} txt={txt[:300]}")
     rj = json_out(out_reset.read_text()) if out_reset.exists() else None
     logtxt = log.read_text() if log.exists() else ""
     lines = logtxt.strip().splitlines()
-    p.check("stats --reset --yes issues -reset=true then queries -reset=false", isinstance(rj, dict) and rj.get("reset") is True and len(lines) >= 2 and "-reset=true" in lines[-2] and "-reset=false" in lines[-1], logtxt[:400])
-    p.check("stats without stats.api.listen returns rc=3 with explicit message", "NOLISTEN_RC=3" in out and "stats" in (out + err).lower(), f"out={out[-300:]} err={err[:300]}")
+    p.check("stats --reset --yes issues -reset=true then queries -reset=false", rc_reset == 0 and isinstance(rj, dict) and rj.get("reset") is True and len(lines) >= 3 and "-reset=true" in lines[-2] and "-reset=false" in lines[-1], f"rc_reset={rc_reset} rj={rj} log={logtxt[:400]}")
+    p.check("stats without stats.api.listen returns rc=3 with explicit listener diagnostic", "NOLISTEN_RC=3" in out and "stats/api.listen is not configured" in err, f"out={out[-300:]} err={err[:300]}")
     p.note("C-311 remains NOT_APPLICABLE: Go has built-in stats; no legacy stats helper script is required or installed. Probe proves the built-in implementation against a local StatsService fixture.")
 # ---------------------------------------------------------------------------
 # Fail2ban
@@ -1826,14 +1835,46 @@ def p_journal_recovery(p: Probe):
 
 def p_transaction_phase(p: Probe):
     root = make_root(p, "reality"); p.root = root
-    # A stale transaction journal under the manager state dir is surfaced by recover.
-    root2 = root
-    (root2 / "var/lib/idleleo/transactions").mkdir(parents=True, exist_ok=True)
-    write_text(root2 / "var/lib/idleleo/transactions/tx-test.json",
-               json.dumps({"schemaVersion": 1, "state": "prepared", "action": "xray-install"}))
-    rc, out, err = p.run(["xray", "recover", "--container", "--json"])
-    p.check("xray recover handles stale transaction", rc in (0, 1), f"rc={rc} out={out[:300]} err={err[:300]}")
-    p.check("recover reports structured result or clear status", bool(out.strip()) or bool(err.strip()))
+    jdir = root / "var/lib/idleleo/bridge"
+    plan = jdir / "plan.json"
+    cand = root / "opt/idleleo/bin/idleleo.candidate"
+    write_text(plan, "{}")
+    write_text(cand, "staged-candidate-bytes")
+    # Simulate a crash after PREPARING staged manager metadata but before
+    # activation: recovery must remove only the staged metadata it recorded.
+    staged_meta = b'{"schemaVersion":1,"fixture":"staged-by-bridge"}\n'
+    meta = root / "etc/idleleo/v1/metadata.json"
+    meta.parent.mkdir(parents=True, exist_ok=True)
+    meta.write_bytes(staged_meta)
+    journal = {"schemaVersion": 1, "state": "PREPARED", "root": str(root),
+               "createdAt": "2026-12-24T00:00:00Z", "updatedAt": "2026-12-24T00:00:00Z",
+               "planSha256": "fixture-plan", "candidateSha256": "fixture-candidate",
+               "metadataStaged": True, "metadataPreexisting": False,
+               "metadataNewSha256": hashlib.sha256(staged_meta).hexdigest(), "steps": []}
+    jpath = jdir / "journal.json"
+    write_text(jpath, json.dumps(journal))
+    # Recover a PREPARED phase-01 bridge transaction through the product CLI:
+    # staged plan/candidate files must be discarded and the journal converged.
+    rc, out, err = p.run(["bridge", "recover", "--container", "--json"])
+    j = json_out(out) or {}
+    disk = json.loads(jpath.read_text()) if jpath.exists() else {}
+    p.check("bridge recover discards staged PREPARED transaction and converges journal",
+            rc == 0 and j.get("previousState") == "PREPARED" and j.get("state") == "ROLLED_BACK"
+            and j.get("requiresManual") is False
+            and any("discarded unactivated candidate" in a for a in j.get("actions", []))
+            and disk.get("state") == "ROLLED_BACK" and disk.get("lastError", "") == ""
+            and not plan.exists() and not cand.exists() and not meta.exists(),
+            f"rc={rc} report={j} disk_state={disk.get('state')} plan={plan.exists()} cand={cand.exists()} meta={meta.exists()} err={err[:200]}")
+    # A COMMITTED bridge transaction must never be silently reversed.
+    journal["state"] = "COMMITTED"
+    write_text(jpath, json.dumps(journal))
+    rc2, out2, err2 = p.run(["bridge", "recover", "--container", "--json"])
+    j2 = json_out(out2) or {}
+    disk2 = json.loads(jpath.read_text()) if jpath.exists() else {}
+    p.check("bridge recover refuses implicit reverse of COMMITTED journal",
+            rc2 == 3 and j2.get("state") == "COMMITTED" and j2.get("requiresManual") is True
+            and "no implicit reverse" in str(j2.get("message", "")) and disk2.get("state") == "COMMITTED" and not meta.exists(),
+            f"rc={rc2} report={j2} disk_state={disk2.get('state')} err={err2[:200]}")
 
 
 # ---------------------------------------------------------------------------
@@ -2140,38 +2181,113 @@ def p_net_listeners(p: Probe, *, occupied: bool):
     port, stop, srv = tcp_server(lambda c: c.recv(10))
     try:
         rc, out, err = p.run(["net", "listeners", "--port", str(port), "--json"])
-        j = json_out(out)
-        p.check("net listeners rc=0", rc == 0, f"rc={rc} out={out[:300]} err={err[:300]}")
-        text = out.lower()
+        j = json_out(out) or {}
+        ls = j.get("listeners") or []
+        p.check("net listeners returns schemaVersion=1 and requested port",
+                rc == 0 and j.get("schemaVersion") == 1 and j.get("port") == port,
+                f"rc={rc} json={json.dumps(j)[:400]} err={err[:300]}")
         if occupied:
-            p.check("occupied loopback port detected", rc == 0 and (str(port) in text or "true" in text), out[:300])
+            p.check("occupied loopback TCP listener detected with matching address/port/proto/pid",
+                    any(x.get("proto") == "tcp" and x.get("address") == "127.0.0.1"
+                        and x.get("port") == port and isinstance(x.get("pid"), int) and x.get("pid") > 0
+                        for x in ls), out[:500])
         else:
             free = free_port()
             rc2, out2, err2 = p.run(["net", "listeners", "--port", str(free), "--json"])
-            p.check("free port reported unoccupied", rc2 == 0 and ("false" in out2.lower() or "not" in out2.lower() or str(free) not in out2), out2[:300])
+            j2 = json_out(out2) or {}
+            p.check("free port reported as empty listener list",
+                    rc2 == 0 and j2.get("schemaVersion") == 1 and j2.get("port") == free
+                    and j2.get("listeners") == [], out2[:400])
     finally:
         stop.set(); srv.close()
 
 
 def p_client_probe(p: Probe, kind: str):
     p.root = make_root(p, "reality" if kind != "tls" else "tls-ws")
-    # Local TCP/HTTP listener; doctor --client-probe probes the managed port
-    # with the runtime's expected protocol and reports structured evidence.
+    # The client-probe contract is a local SOCKS listener plus an HTTP GET for
+    # the probe origin. Use a local SOCKS5 shim as the xray executable so the
+    # real doctor/clientprobe orchestration runs end to end in isolation (no
+    # external Xray binary or network dependency).
+    shim = p.root / "usr/local/bin/client-socks-shim.py"
+    write_text(shim, textwrap.dedent(r"""
+        import json, socket, sys, threading
+        cfg = json.load(open(sys.argv[1]))
+        port = int(cfg["inbounds"][0]["port"])
+        srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind(("127.0.0.1", port)); srv.listen(8)
+        def recvn(c, n):
+            b = b""
+            while len(b) < n:
+                x = c.recv(n - len(b))
+                if not x: raise EOFError
+                b += x
+            return b
+        def handle(c):
+            try:
+                v, n = recvn(c, 2); methods = recvn(c, n)
+                c.sendall(b"\x05\x00")
+                ver, cmd, rsv, atyp = recvn(c, 4)
+                if atyp == 1: host = socket.inet_ntoa(recvn(c, 4))
+                elif atyp == 3:
+                    l = recvn(c, 1)[0]; host = recvn(c, l).decode()
+                else: return
+                p = int.from_bytes(recvn(c, 2), "big")
+                up = socket.create_connection((host, p), timeout=5)
+                c.sendall(b"\x05\x00\x00\x01\x00\x00\x00\x00\x00\x00")
+                def pump(a, b):
+                    try:
+                        while True:
+                            d = a.recv(8192)
+                            if not d: break
+                            b.sendall(d)
+                    except OSError: pass
+                    finally:
+                        try: b.shutdown(socket.SHUT_WR)
+                        except OSError: pass
+                t = threading.Thread(target=pump, args=(c, up), daemon=True); t.start()
+                pump(up, c); t.join(timeout=1); up.close()
+            except Exception:
+                pass
+            finally:
+                try: c.close()
+                except Exception: pass
+        while True:
+            c, _ = srv.accept()
+            threading.Thread(target=handle, args=(c,), daemon=True).start()
+        """))
+    write_text(p.root / "usr/local/bin/xray", textwrap.dedent(f"""\
+        #!/bin/sh
+        case "$1" in
+          version|-version) echo 'Xray 25.10.1'; exit 0;;
+          run) if [ "$2" = "-test" ] || [ "$2" = "test" ]; then exit 0; fi
+               if [ "$2" = "-c" ]; then exec python3 {shlex_quote(str(shim))} "$3"; fi
+               exit 0;;
+          -test|test) exit 0;;
+          *) exit 0;;
+        esac
+        """))
+    (p.root / "usr/local/bin/xray").chmod(0o755)
+    # Local TCP/HTTP origin; doctor --client-probe must perform a real HTTP GET
+    # through the configured client and validate the returned marker.
     def handler(conn):
         try:
             data = conn.recv(2048)
             if data.startswith(b"GET "):
-                conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK")
+                conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nOK")
         except Exception:
             pass
     port, stop, srv = tcp_server(handler)
     try:
         url = f"http://127.0.0.1:{port}/"
-        rc, out, err = p.run(["doctor", "--client-probe", "--probe-url", url, "--probe-expect", "200", "--json"], timeout=20)
-        j = json_out(out)
-        p.check(f"doctor client-probe ({kind}) runs", rc in (0, 1) and isinstance(j, dict), f"rc={rc} out={out[:400]} err={err[:300]}")
-        checks = (j or {}).get("checks", [])
-        p.check("client-probe check present", any(c.get("id") in ("client-probe", "local-connect", "tcp-connect") or "probe" in c.get("id", "") for c in checks), json.dumps(checks)[-500:])
+        rc, out, err = p.run(["doctor", "--client-probe", "--probe-url", url, "--probe-expect", "OK", "--json"], timeout=25)
+        j = json_out(out) or {}
+        checks = j.get("checks", [])
+        cp = next((c for c in checks if c.get("id") == "client-probe"), {})
+        p.check(f"doctor client-probe ({kind}) performs local SOCKS HTTP GET and reports REAL_CLIENT_PASS",
+                rc == 1 and cp.get("status") == "ok" and cp.get("evidence") == "REAL_CLIENT_PASS"
+                and "a real client reached the origin through 127.0.0.1:24443" in cp.get("message", "")
+                and cp.get("detail") == "HTTP/1.1 200 OK, 2 body bytes",
+                f"rc={rc} check={json.dumps(cp)[:500]} out={out[:500]} err={err[:300]}")
     finally:
         stop.set(); srv.close()
 
@@ -2488,13 +2604,24 @@ def p_service(p: Probe, action: str):
               f"cp {shlex_quote(str(fb_exe))} /usr/local/bin/systemctl && chmod 755 /usr/local/bin/systemctl\n"
               f"{BIN} --root / --lang en " + " ".join(shlex_quote(a) for a in args) + "\n")
     rc, out, err = run_rootns(p, script, env=env, timeout=60, label=f"service {action} with isolated systemctl")
-    p.check(f"service {action} rc=0", rc == 0, f"rc={rc} out={out[:300]} err={err[:300]}")
-    p.check(f"service {action} structured or status text", out.strip().startswith("{") or "active" in out.lower(), out[:300])
+    j = json_out(out) or {}
     txt = log.read_text() if log.exists() else ""
     if action == "status":
-        p.check("systemctl status/query invoked", log.exists(), "no systemctl call")
+        units = {u.get("unit"): u for u in (j.get("units") or []) if isinstance(u, dict)}
+        xu = units.get("xray.service") or {}
+        p.check("service status returns schemaVersion=1 with xray.service active/enabled",
+                rc == 0 and j.get("schemaVersion") == 1 and xu.get("active") == "active"
+                and xu.get("enabled") == "enabled",
+                f"rc={rc} xray={json.dumps(xu)} out={out[:400]} err={err[:300]}")
+        p.check("systemctl is-active/is-enabled queried for xray.service",
+                "is-active xray.service" in txt and "is-enabled xray.service" in txt,
+                txt or "no systemctl call")
     else:
-        p.check(f"systemctl {action} invoked", action in txt, txt or "no systemctl call")
+        p.check(f"service {action} returns schemaVersion=1 action={action} unit=xray.service and exitCode=0",
+                rc == 0 and j.get("schemaVersion") == 1 and j.get("action") == action
+                and j.get("unit") == "xray.service" and j.get("exitCode") == 0,
+                f"rc={rc} out={out[:400]} err={err[:300]}")
+        p.check(f"systemctl {action} xray.service invoked", f"{action} xray.service" in txt, txt or "no systemctl call")
 
 
 def p_systemd_unit_xray(p: Probe):
@@ -2734,6 +2861,74 @@ def p_block(p: Probe, target: str):
         j = json_out(out)
         p.check("xray block status rc=0 JSON", rc == 0 and isinstance(j, dict), f"rc={rc} out={out[:300]} err={err[:300]}")
         return
+    if target == "manage":
+        rc0, out0, err0 = p.run(["xray", "block", "status", "--json"])
+        j0 = json_out(out0) or {}
+        p.check("initial block status reports unconfigured and unapplied", rc0 == 0 and j0.get("configured") is False and j0.get("applied") is False, f"rc={rc0} out={out0[:300]} err={err0[:300]}")
+        for target_name in ("ads", "private-ip", "bittorrent"):
+            rc_e, out_e, err_e = p.run(["xray", "block", target_name, "enable", "--container", "--json"])
+            je = json_out(out_e) or {}
+            p.check(f"enable {target_name} succeeds and reports configured", rc_e == 0 and je.get("configured") is True, f"rc={rc_e} out={out_e[:300]} err={err_e[:300]}")
+        rc_c, out_c, err_c = p.run(["xray", "block", "country", "add", "--value", "CN", "--container", "--json"])
+        jc = json_out(out_c) or {}
+        p.check("country add CN records country rule", rc_c == 0 and "cn" in [str(x).lower() for x in (jc.get("countries") or [])], f"rc={rc_c} out={out_c[:300]} err={err_c[:300]}")
+        rc_d, out_d, err_d = p.run(["xray", "block", "custom", "add", "--kind", "domain", "--value", "ads.example.test", "--container", "--json"])
+        jd = json_out(out_d) or {}
+        items = ((jd.get("customDomains") or {}).get("items") or [])
+        p.check("custom domain add records ads.example.test", rc_d == 0 and any(str(it).lower() == "ads.example.test" for it in items), f"rc={rc_d} out={out_d[:400]} err={err_d[:300]}")
+        rc_s, out_s, err_s = p.run(["xray", "block", "status", "--json"])
+        js = json_out(out_s) or {}
+        p.check("status reflects all enabled rules and custom entries", rc_s == 0 and js.get("configured") is True and js.get("ads") is True and js.get("privateIp") is True and js.get("bittorrent") is True and "cn" in [str(x).lower() for x in (js.get("countries") or [])] and any(str(it).lower() == "ads.example.test" for it in ((js.get("customDomains") or {}).get("items") or [])), json.dumps(js)[:500])
+        rc_l, out_l, err_l = p.run(["xray", "block", "country", "list", "--json"])
+        jl = json_out(out_l)
+        p.check("country list enumerates CN rule", rc_l == 0 and isinstance(jl, list) and "cn" in [str(x).lower() for x in jl], f"rc={rc_l} out={out_l[:300]} err={err_l[:300]}")
+        rc_a, out_a, err_a = p.run(["xray", "block", "apply", "--dry-run", "--container", "--json"])
+        ja = json_out(out_a) or {}
+        p.check("apply dry-run plans managed rules from enabled set without writing", rc_a == 0 and ja.get("applied") is False and ja.get("ownedRuleCount", 0) > 0, f"rc={rc_a} out={out_a[:400]} err={err_a[:300]}")
+        # N-13 requires the real apply/status/dry-run-off management path, not
+        # merely status or dry-run.  Run the actual apply in an isolated root
+        # namespace against local GeoData fixtures and copy the resulting
+        # config/status/off-dry-run report back for assertions.
+        srv = HttpFixture().start()
+        try:
+            url = _block_fixture_server(srv)
+            svc_log = p.work / "block-manage-svc.log"
+            body = (f"set +e\n"
+                    f"{BIN} --root / --lang en --json xray block apply --geodata-url {shlex_quote(url)} --yes --no-probe --json > {shlex_quote(str(p.work / 'manage-apply.out'))} 2> {shlex_quote(str(p.work / 'manage-apply.err'))}\n"
+                    f"echo MANAGE_APPLY_RC=$?\n"
+                    f"set -e\n"
+                    f"cp /etc/idleleo/conf/xray/config.json {shlex_quote(str(p.work / 'manage-cfg.applied'))}\n"
+                    f"cp /etc/idleleo/share/xray/geoip.dat {shlex_quote(str(p.work / 'manage-geoip.applied'))}\n"
+                    f"{BIN} --root / --lang en --json xray block status > {shlex_quote(str(p.work / 'manage-status.applied'))}\n"
+                    f"{BIN} --root / --lang en --json xray block off --dry-run --yes --json > {shlex_quote(str(p.work / 'manage-offdry.out'))} 2> {shlex_quote(str(p.work / 'manage-offdry.err'))}\n"
+                    f"echo MANAGE_OFFDRY_RC=$?\n"
+                    f"cp /etc/idleleo/conf/xray/config.json {shlex_quote(str(p.work / 'manage-cfg.afterdry'))}\n"
+                    f"{BIN} --root / --lang en --json xray block status > {shlex_quote(str(p.work / 'manage-status.afterdry'))}\n")
+            rc_rns, out_rns, err_rns = run_rootns(p, _block_rootns_script(p, root, body, svc_log), timeout=80, label="N-13 real block apply, status and off dry-run in isolated root namespace")
+            apply_j = json_out((p.work / "manage-apply.out").read_text()) if (p.work / "manage-apply.out").exists() else {}
+            apply_err = (p.work / "manage-apply.err").read_text() if (p.work / "manage-apply.err").exists() else ""
+            applied_cfg = (p.work / "manage-cfg.applied").read_bytes() if (p.work / "manage-cfg.applied").exists() else b""
+            applied_doc = json.loads(applied_cfg) if applied_cfg else {}
+            applied_rules = applied_doc.get("routing", {}).get("rules", [])
+            st_apply = json_out((p.work / "manage-status.applied").read_text()) if (p.work / "manage-status.applied").exists() else {}
+            offdry = json_out((p.work / "manage-offdry.out").read_text()) if (p.work / "manage-offdry.out").exists() else {}
+            offdry_err = (p.work / "manage-offdry.err").read_text() if (p.work / "manage-offdry.err").exists() else ""
+            afterdry = (p.work / "manage-cfg.afterdry").read_bytes() if (p.work / "manage-cfg.afterdry").exists() else b""
+            st_dry = json_out((p.work / "manage-status.afterdry").read_text()) if (p.work / "manage-status.afterdry").exists() else {}
+            apply_ok = "MANAGE_APPLY_RC=0" in out_rns
+            offdry_ok = "MANAGE_OFFDRY_RC=0" in out_rns
+            p.check("real block apply downloads/checks local GeoData and writes managed blocked routing rules", apply_ok and apply_j.get("applied") is True and apply_j.get("ownedRuleCount", 0) > 0 and any(r.get("outboundTag") == "blocked" for r in applied_rules) and (p.work / "manage-geoip.applied").read_bytes() == b"GEOIP-TEST\n" and any(r[1].endswith("/geoip.dat.sha256sum") for r in srv.requests) and any(r[1].endswith("/geosite.dat.sha256sum") for r in srv.requests), f"rc_rns={rc_rns} out={out_rns[:300]} err={err_rns[:300]} apply_err={apply_err[:300]} j={str(apply_j)[:300]} rules={str(applied_rules)[:300]} requests={srv.requests[:8]}")
+            p.check("status after real apply reports applied managed rules and configured selections", st_apply.get("applied") is True and st_apply.get("ownedRuleCount", 0) > 0 and st_apply.get("ads") is True and st_apply.get("privateIp") is True and st_apply.get("bittorrent") is True and "cn" in [str(x).lower() for x in (st_apply.get("countries") or [])] and any(str(it).lower() == "ads.example.test" for it in ((st_apply.get("customDomains") or {}).get("items") or [])), json.dumps(st_apply)[:500])
+            p.check("off dry-run on applied rules reports skipped probe, preserves config and applied status", offdry_ok and isinstance(offdry, dict) and "skipped: --dry-run" in str(offdry.get("controlProbe", "")) and afterdry == applied_cfg and st_dry.get("applied") is True and st_dry.get("ownedRuleCount", 0) > 0, f"rc_rns={rc_rns} out={out_rns[-200:]} err={offdry_err[:300]} offdry={str(offdry)[:300]} status={str(st_dry)[:300]}")
+        finally:
+            srv.stop()
+        for target_name in ("ads", "private-ip", "bittorrent"):
+            rc_x, out_x, err_x = p.run(["xray", "block", target_name, "disable", "--container", "--json"])
+            p.check(f"disable {target_name} succeeds", rc_x == 0, f"rc={rc_x} out={out_x[:300]} err={err_x[:300]}")
+        rc_f, out_f, err_f = p.run(["xray", "block", "status", "--json"])
+        jf = json_out(out_f) or {}
+        p.check("status reflects disabled ads/private-ip/bittorrent while country rule remains", rc_f == 0 and jf.get("ads") is False and jf.get("privateIp") is False and jf.get("bittorrent") is False and "cn" in [str(x).lower() for x in (jf.get("countries") or [])], json.dumps(jf)[:500])
+        return
     svc_log = p.work / "block-svc.log"
     if target in ("ads", "private-ip", "bittorrent"):
         rc, out, err = p.run(["xray", "block", target, "enable", "--container", "--json"])
@@ -2812,6 +3007,47 @@ def p_block(p: Probe, target: str):
         # Version comparison / new-version update / checksum-failure preservation
         # through the real geodata schedule job used by block/update paths.
         p_geodata_refresh(p, source=True)
+        # N-14 must also exercise the real-root restart-failure rollback branch.
+        # p_geodata_refresh leaves the previous v20261225 generation installed;
+        # publish a newer release against a fake systemctl that fails restart
+        # xray and verify the CLI reports failure and restores the old files.
+        rsrv = HttpFixture().start()
+        try:
+            nip = b"GEOIP-RESTART-FAIL\n"; nsite = b"GEOSITE-RESTART-FAIL\n"
+            rsrv.put("/vrestart/geoip.dat", nip)
+            rsrv.put("/vrestart/geoip.dat.sha256sum", f"{sha256_bytes(nip)}  geoip.dat\n")
+            rsrv.put("/vrestart/geosite.dat", nsite)
+            rsrv.put("/vrestart/geosite.dat.sha256sum", f"{sha256_bytes(nsite)}  geosite.dat\n")
+            jobs = p.root / "etc/idleleo/schedule/jobs.json"
+            jobs.parent.mkdir(parents=True, exist_ok=True)
+            write_text(jobs, json.dumps({"schemaVersion": 1, "intervalSeconds": 3600, "jobs": ["geodata-refresh"],
+                                         "geodataUrl": f"http://127.0.0.1:{rsrv.port}/vrestart"}) + "\n")
+            gdir = p.root / "etc/idleleo/share/xray"
+            old_ip = (gdir / "geoip.dat").read_bytes(); old_site = (gdir / "geosite.dat").read_bytes()
+            old_ver = (p.root / "etc/idleleo/conf/xray/geo_version.json").read_bytes()
+            slog = p.work / "geodata-rollback-systemctl.log"
+            rbody = (f"set +e\n"
+                     f"{BIN} --root / --lang en --json schedule run --jobs geodata-refresh --json > {shlex_quote(str(p.work / 'geo-rollback.out'))} 2> {shlex_quote(str(p.work / 'geo-rollback.err'))}\n"
+                     f"echo GEO_ROLLBACK_RC=$?\n"
+                     f"set -e\n"
+                     f"cp /etc/idleleo/share/xray/geoip.dat {shlex_quote(str(p.work / 'geo-rollback-ip'))}\n"
+                     f"cp /etc/idleleo/share/xray/geosite.dat {shlex_quote(str(p.work / 'geo-rollback-site'))}\n"
+                     f"cp /etc/idleleo/conf/xray/geo_version.json {shlex_quote(str(p.work / 'geo-rollback-ver'))}\n")
+            rextra = 'if [ "$1" = restart ] && [ "$2" = xray ]; then echo "simulated restart failure" >&2; exit 1; fi'
+            rc_rb, out_rb, err_rb = run_rootns(p, _block_rootns_script(p, root, rbody, slog, extra=rextra), timeout=80, label="N-14 geodata restart failure rollback in real-root namespace")
+            jrb = json_out((p.work / "geo-rollback.out").read_text()) if (p.work / "geo-rollback.out").exists() else {}
+            rr = (jrb.get("results") or [{}])[0]
+            rberr = (p.work / "geo-rollback.err").read_text() if (p.work / "geo-rollback.err").exists() else ""
+            slogtxt = slog.read_text() if slog.exists() else ""
+            p.check("geodata restart failure reports failed job and restores previous generation assets/version",
+                    rr.get("result") == "failed" and "previous GeoData generation restored" in rr.get("detail", "") and
+                    (p.work / "geo-rollback-ip").exists() and (p.work / "geo-rollback-ip").read_bytes() == old_ip and
+                    (p.work / "geo-rollback-site").exists() and (p.work / "geo-rollback-site").read_bytes() == old_site and
+                    (p.work / "geo-rollback-ver").exists() and (p.work / "geo-rollback-ver").read_bytes() == old_ver and
+                    "restart xray" in slogtxt and any(r[1].endswith("/vrestart/geosite.dat") for r in rsrv.requests),
+                    f"rc_rns={rc_rb} out={out_rb[:300]} err={err_rb[:300]} stderr={rberr[:300]} res={str(rr)[:400]} slog={slogtxt[:200]} req={rsrv.requests[:8]}")
+        finally:
+            rsrv.stop()
         return
     if target == "off":
         srv = HttpFixture().start()
@@ -2849,6 +3085,12 @@ def p_block(p: Probe, target: str):
             off_rules = off_doc.get("routing", {}).get("rules", [])
             p.check("block off restores pre-block runtime config (domainStrategy/sniffing) and removes managed rules", json.loads(afteroff) == json.loads(before_cfg) and not any(r.get("outboundTag") == "blocked" for r in off_rules), f"len before={len(before_cfg)} after={len(afteroff)} rules={off_rules[:2]}")
             p.check("off restart failure rolls back config and reports failure point", "OFF_FAIL_RC=0" not in out and failj.get("failurePoint") == "xray-restart" and "previous configuration restored" in failerr and json.loads(afterfail) == json.loads(beforefail) and stfail.get("applied") is True, f"out={out[-200:]} j={str(failj)[:300]} err={failerr[:300]} stfail={str(stfail)[:200]}")
+            p.note("command outputs redirected inside namespace (off.out): " + ((p.work / "off.out").read_text() if (p.work / "off.out").exists() else "<missing>"))
+            p.note("status.afteroff: " + ((p.work / "status.afteroff").read_text() if (p.work / "status.afteroff").exists() else "<missing>"))
+            p.note("off.fail.out: " + ((p.work / "off.fail.out").read_text() if (p.work / "off.fail.out").exists() else "<missing>"))
+            p.note("off.fail.err: " + failerr)
+            p.note("status.afterfail: " + ((p.work / "status.afterfail").read_text() if (p.work / "status.afterfail").exists() else "<missing>"))
+            p.note("restored config equals pre-off managed config: " + str(json.loads(afterfail) == json.loads(beforefail)))
         finally:
             srv.stop()
         return
@@ -2863,14 +3105,31 @@ def p_api(p: Probe, action: str):
     env = base_env(fakebin=fb, extra={"SYSTEMCTL_LOG": str(p.work / "svc.log")})
     if action == "status":
         rc, out, err = p.run(["xray", "api", "status", "--json"], env=env)
-        p.check("xray api status rc=0 JSON", rc == 0 and isinstance(json_out(out), dict), f"rc={rc} out={out[:300]} err={err[:300]}")
+        j = json_out(out) or {}
+        p.check("xray api status rc=0 JSON", rc == 0 and j.get("configured") is True
+                and j.get("inboundTag") == "VLESS-Reality-in" and j.get("server") == "127.0.0.1:25085",
+                f"rc={rc} out={out[:300]} err={err[:300]}")
     else:
         rc, out, err = p.run(["xray", "api", "enable", "--api-port", "25085", "--validator", "/bin/true", "--container", "--json"], env=env)
-        p.check("xray api enable commits or reports only reachability failure", rc in (0, 1) and isinstance(json_out(out), dict), f"rc={rc} out={out[:400]} err={err[:300]}")
+        j = json_out(out) or {}
+        p.check("xray api enable commits config and reports reachable API listener",
+                rc == 0 and j.get("changed") is True and j.get("port") == 25085
+                and j.get("server") == "127.0.0.1:25085" and j.get("reachable") is True
+                and (j.get("entry") or {}).get("state") == "COMMITTED",
+                f"rc={rc} out={out[:500]} err={err[:300]}")
         c = json.loads(cfg.read_text())
-        p.check("api inbound and api service configured in xray config", "api" in json.dumps(c).lower() and "dokodemo-door" in json.dumps(c).lower() and "25085" in json.dumps(c), json.dumps(c)[:500])
+        api = c.get("api") or {}
+        inbounds = c.get("inbounds") or []
+        api_in = [ib for ib in inbounds if ib.get("protocol") == "dokodemo-door"]
+        p.check("api inbound (dokodemo-door:25085) and api service configured in xray config",
+                api.get("tag") == "api" and "StatsService" in (api.get("services") or [])
+                and any(ib.get("port") == 25085 for ib in api_in), json.dumps(c)[:600])
         rc2, out2, err2 = p.run(["xray", "api", "status", "--json"], env=env)
-        p.check("api status detects configured inbound", rc2 == 0 and (json_out(out2) or {}).get("configured") is True, f"rc={rc2} out={out2[:300]} err={err2[:300]}")
+        j2 = json_out(out2) or {}
+        p.check("api status detects configured inbound and reachability",
+                rc2 == 0 and j2.get("configured") is True and j2.get("inboundTag") == "VLESS-Reality-in"
+                and j2.get("reachable") is True and j2.get("server") == "127.0.0.1:25085",
+                f"rc={rc2} out={out2[:400]} err={err2[:300]}")
 
 
 def p_doctor_repair(p: Probe, *, repair: bool = False):
@@ -2880,13 +3139,25 @@ def p_doctor_repair(p: Probe, *, repair: bool = False):
     p.root = root
     if repair:
         rc, out, err = p.run(["doctor", "--json"])
-        p.check("doctor detects permission issue", rc != 0 or '"ok": false' in out or '"issues"' in out, f"rc={rc} out={out[:400]} err={err[:200]}")
+        j = json_out(out) or {}
+        perm = next((c for c in j.get("checks", []) if c.get("id") == "permissions"), {})
+        p.check("doctor reports permissions check fail for mode 0644 config",
+                rc == 1 and perm.get("status") == "fail" and j.get("healthy") is False,
+                f"rc={rc} permissions={json.dumps(perm)[:300]} err={err[:200]}")
         rc2, out2, err2 = p.run(["repair", "--dry-run", "--json"])
-        p.check("repair --dry-run proposes fixes without applying", rc2 == 0 and ("mode" in out2.lower() or "fix" in out2.lower() or "action" in out2.lower()), f"rc2={rc2} out={out2[:400]} err={err2[:300]}")
+        j2 = json_out(out2) or {}
+        actions = j2.get("actions") or []
+        p.check("repair --dry-run proposes exact config mode fix without applying",
+                rc2 == 0 and j2.get("dryRun") is True
+                and "would set mode of etc/idleleo/conf/xray/config.json to 0640" in actions,
+                f"rc2={rc2} actions={actions[:20]} err={err2[:300]}")
         p.check("repair dry-run leaves config mode unchanged", (cfg.stat().st_mode & 0o777) == 0o644, oct(cfg.stat().st_mode & 0o777))
     else:
         rc, out, err = p.run(["doctor", "--json"])
-        p.check("doctor executes and emits JSON/report", isinstance(json_out(out), dict) or len(out) > 10, f"rc={rc} out={out[:400]} err={err[:300]}")
+        j = json_out(out) or {}
+        p.check("doctor executes and emits JSON report with schemaVersion=1 checks",
+                isinstance(j, dict) and j.get("schemaVersion") == 1 and bool(j.get("checks")),
+                f"rc={rc} out={out[:400]} err={err[:300]}")
 
 
 def p_permissions(p: Probe):
@@ -3505,8 +3776,45 @@ def p_no_xtls(p: Probe):
 
 def p_recover_binary(p: Probe):
     p.root = make_root(p, "reality")
-    rc, out, err = p.run_proc_abs([str(BIN_RECOVER), "--help"], label="idleleo-recover help")
-    p.check("idleleo-recover binary executes", rc in (0, 2) and ("recover" in (out + err).lower() or "usage" in (out + err).lower() or "用法" in (out + err)), f"rc={rc} out={out[:300]} err={err[:300]}")
+    jdir = p.root / "var/lib/idleleo/bridge"
+    jpath = jdir / "journal.json"
+    journal = {"schemaVersion": 1, "state": "PREPARED", "root": str(p.root),
+               "createdAt": "2026-12-24T00:00:00Z", "updatedAt": "2026-12-24T00:00:00Z", "steps": []}
+    write_text(jpath, json.dumps(journal))
+    # Exercise the standalone recovery entry on a real journal rather than
+    # only printing its flag usage. It must converge PREPARED without needing
+    # the main manager entrypoint.
+    rc, out, err = p.run_proc_abs([str(BIN_RECOVER), "--root", str(p.root), "--container", "--json"],
+                                  label="idleleo-recover real PREPARED recovery")
+    j = json_out(out) or {}
+    disk = json.loads(jpath.read_text()) if jpath.exists() else {}
+    p.check("idleleo-recover converges PREPARED journal to ROLLED_BACK",
+            rc == 0 and j.get("previousState") == "PREPARED" and j.get("state") == "ROLLED_BACK"
+            and j.get("requiresManual") is False
+            and any("discarded unactivated candidate" in a for a in j.get("actions", []))
+            and disk.get("state") == "ROLLED_BACK",
+            f"rc={rc} report={j} disk_state={disk.get('state')} out={out[:300]} err={err[:200]}")
+    rc2, out2, err2 = p.run_proc_abs([str(BIN_RECOVER), "--root", str(p.root), "--container", "--json"],
+                                     label="idleleo-recover idempotent ROLLED_BACK")
+    j2 = json_out(out2) or {}
+    p.check("idleleo-recover is idempotent on ROLLED_BACK",
+            rc2 == 0 and j2.get("previousState") == "ROLLED_BACK" and j2.get("state") == "ROLLED_BACK"
+            and j2.get("message") == "already rolled back",
+            f"rc={rc2} report={j2} err={err2[:200]}")
+    journal["state"] = "COMMITTED"
+    write_text(jpath, json.dumps(journal))
+    rc3, out3, err3 = p.run_proc_abs([str(BIN_RECOVER), "--root", str(p.root), "--container", "--json"],
+                                     label="idleleo-recover refuses COMMITTED reverse")
+    j3 = json_out(out3) or {}
+    disk3 = json.loads(jpath.read_text()) if jpath.exists() else {}
+    p.check("idleleo-recover refuses implicit reverse after COMMITTED",
+            rc3 == 3 and j3.get("state") == "COMMITTED" and j3.get("requiresManual") is True
+            and "no implicit reverse" in str(j3.get("message", "")) and disk3.get("state") == "COMMITTED",
+            f"rc={rc3} report={j3} disk_state={disk3.get('state')} err={err3[:200]}")
+    rc4, out4, err4 = p.run_proc_abs([str(BIN_RECOVER), "--help"], label="idleleo-recover help lists flags")
+    p.check("idleleo-recover help lists root/container/json flags",
+            "-root" in (out4 + err4) and "-container" in (out4 + err4) and "-json" in (out4 + err4),
+            f"rc={rc4} out={out4[:300]} err={err4[:300]}")
 
 
 def p_parity_binary(p: Probe):
@@ -3514,7 +3822,9 @@ def p_parity_binary(p: Probe):
     rc, out, err = p.run_proc_abs([str(BIN_PARITY)], label="parity-adapter no-args usage")
     p.check("parity-adapter binary prints calibration usage", rc == 4 and "usage: parity-adapter operation" in (out + err), f"rc={rc} out={out[:300]} err={err[:300]}")
     rc2, out2, err2 = p.run_proc_abs([str(BIN_PARITY), "version_compare", "1.0.0", "2.0.0"], label="parity-adapter real compat operation")
-    p.check("parity-adapter executes a real internal/compat operation", rc2 in (0, 1) and len(out2.strip()) > 0, f"rc={rc2} out={out2[:300]} err={err2[:300]}")
+    p.check("parity-adapter executes version_compare with exact result -1",
+            rc2 == 0 and out2.strip() == "-1" and err2.strip() == "",
+            f"rc={rc2} out={out2[:300]} err={err2[:300]}")
     rc3, out3, err3 = p.run_proc_abs([str(BIN_PARITY), "no-such-op"], label="parity-adapter unknown operation")
     p.check("parity-adapter rejects unknown operation", rc3 == 4 and "unknown op" in (out3 + err3), f"rc={rc3} out={out3[:200]} err={err3[:200]}")
 
@@ -3749,7 +4059,7 @@ def build_probes() -> dict[str, object]:
     put(["N-10"], p_fail2ban_modules)
     put(["N-11"], p_fail2ban_rules)
     put(["N-12"], functools.partial(p_fail2ban_service, install=True))
-    put(["N-13"], functools.partial(p_block, target="status"))
+    put(["N-13"], functools.partial(p_block, target="manage"))
     put(["N-14"], functools.partial(p_block, target="update"))
     put(["N-15"], functools.partial(p_block, target="off"))
 
@@ -3774,22 +4084,42 @@ def ensure_work() -> None:
     bindir.mkdir(parents=True, exist_ok=True)
     BIN = bindir / "idleleo"; BIN_RECOVER = bindir / "idleleo-recover"; BIN_PARITY = bindir / "parity-adapter"
     BIN_CAND = bindir / "idleleo-candidate"
-    env = base_env(extra={"PATH": "/usr/local/go/bin:" + os.environ.get("PATH", "")})
-    targets = [(BIN, ["./cmd/idleleo"]), (BIN_RECOVER, ["./cmd/idleleo-recover"]), (BIN_PARITY, ["./cmd/parity-adapter"])]
-    rc, out, err = run_proc([GO, "build", "-trimpath",
+    host_home = Path(os.environ.get("HOME", str(Path.home())))
+    go_path = Path(os.environ.get("GOPATH", str(host_home / "gopath")))
+    go_modcache = Path(os.environ.get("GOMODCACHE", str(go_path / "pkg/mod")))
+    go_cache = Path(os.environ.get("GOCACHE", "/runtime/cache/go-build" if Path("/runtime/cache/go-build").exists() else str(host_home / ".cache/go-build")))
+    # Stable toolchain/module/build caches keep the built binaries byte-for-byte
+    # reproducible across probe runs, so every evidence log can bind the same
+    # final binary SHA256 recorded in environment.txt / measurement-results.json.
+    env = base_env(extra={"PATH": "/usr/local/go/bin:" + os.environ.get("PATH", ""),
+                          "HOME": str(host_home), "GOPATH": str(go_path),
+                          "GOMODCACHE": str(go_modcache), "GOCACHE": str(go_cache)})
+    probe_version = "0.3.0-rc.3-measured-rework-20261224"
+    targets = [
+        (BIN, ["./cmd/idleleo"], f"-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version={probe_version} -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version={probe_version}"),
+        (BIN_RECOVER, ["./cmd/idleleo-recover"], f"-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version={probe_version} -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version={probe_version}"),
+        (BIN_PARITY, ["./cmd/parity-adapter"], ""),
+    ]
+    rc, out, err = run_proc([GO, "build", "-trimpath", "-buildvcs=false",
                              "-ldflags", "-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=9.9.9 -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version=9.9.9",
                              "-o", str(BIN_CAND), "./cmd/idleleo"], env=env, cwd=str(REPO), timeout=300)
     if rc != 0:
         raise SystemExit(f"candidate build failed: {out} {err}")
-    for path, pkg in targets:
-        rc, out, err = run_proc([GO, "build", "-trimpath", "-o", str(path), *pkg], env=env, cwd=str(REPO), timeout=300)
+    for path, pkg, ld in targets:
+        cmd = [GO, "build", "-trimpath", "-buildvcs=false"]
+        if ld:
+            cmd += ["-ldflags", ld]
+        cmd += ["-o", str(path), *pkg]
+        rc, out, err = run_proc(cmd, env=env, cwd=str(REPO), timeout=300)
         if rc != 0:
             raise SystemExit(f"build failed for {pkg}: {out} {err}")
-    pebble_mod = Path("/home/user/gopath/pkg/mod/github.com/letsencrypt/pebble/v2@v2.6.0")
+    pebble_mod = go_modcache / "github.com/letsencrypt/pebble/v2@v2.6.0"
     pebble_bin = bindir / "pebble"
     if pebble_mod.exists():
         rcp, outp, errp = run_proc([GO, "build", "-trimpath", "-o", str(pebble_bin), "./cmd/pebble"],
-                                   env=base_env(extra={"HOME": "/home/user", "GOPATH": "/home/user/gopath", "GOFLAGS": "-mod=mod"}),
+                                   env=base_env(extra={"HOME": str(host_home), "GOPATH": str(go_path),
+                                                       "GOMODCACHE": str(go_modcache), "GOCACHE": str(go_cache),
+                                                       "GOFLAGS": "-mod=mod"}),
                                    cwd=str(pebble_mod), timeout=300)
         if rcp != 0:
             raise SystemExit(f"pebble build failed: {outp} {errp}")

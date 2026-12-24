@@ -1,8 +1,8 @@
 matrix_id: C-368-A-112
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:17Z
+generated_at: 2026-12-24T17:42:26Z
 result: PASS
 
 assertions:
@@ -10,7 +10,7 @@ assertions:
   [PASS] serverNames include added name -- ['www.example.test', 'alt.example.test']
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-368-A-112/root --lang en xray config edit --path /tmp/xa-measured-rework-full/cases/C-368-A-112/root/etc/idleleo/conf/xray/config.json --server-names www.example.test,alt.example.test --no-restart --no-probe --yes --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-368-A-112/root --lang en xray config edit --path /tmp/xa-measured-rework-20837/cases/C-368-A-112/root/etc/idleleo/conf/xray/config.json --server-names www.example.test,alt.example.test --no-restart --no-probe --yes --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -23,9 +23,9 @@ exit_code: 0
     "inbounds[0].streamSettings.realitySettings.serverNames"
   ],
   "configPath": "<WORK>/cases/C-368-A-112<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
-  "newSha256": "8fc6ed2c15e03412422ce26451c9730e0dc2ff4a377e3c656e6ce20d4e435b06",
-  "backupDir": "<WORK>/cases/C-368-A-112<HOME>/etc/idleleo/backup/edit-20261224T153017",
+  "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
+  "newSha256": "792d71ddb468f04e611a32129415308f90f1d1287ee54e9fa9a41fbd83d96704",
+  "backupDir": "<WORK>/cases/C-368-A-112<HOME>/etc/idleleo/backup/edit-20261224T174226",
   "noChanges": false,
   "noRestart": true,
   "noProbe": true,
@@ -33,25 +33,25 @@ exit_code: 0
   "dryRun": false,
   "nginxUpdated": false,
   "nginxVerified": false,
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=bEMZ2t1Xf-uuVCyuocjX7x99b5tCIYyCtegrpS_uRUQ&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=Uexiy0s7dOMpR9H6Z9cWjRIYX3z-CAcvQXzDQzmGig8&sid=0123456789abcdef&type=raw#idleleo-reality",
   "originProbe": "skipped: --no-probe",
   "tlsSystemTrusted": false,
   "disconnect": false,
   "warnings": [
     "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
-    "existing runtime config <WORK>/cases/C-368-A-112<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-368-A-112<HOME>/etc/idleleo/backup/edit-20261224T153017; --no-freedom-allow-rule opts out",
+    "existing runtime config <WORK>/cases/C-368-A-112<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-368-A-112<HOME>/etc/idleleo/backup/edit-20261224T174226; --no-freedom-allow-rule opts out",
     "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test,alt.example.test) are the SNI/camouflage identity, not the public address clients dial"
   ],
   "shortIds": [
     "0123456789abcdef"
   ],
-  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=bEMZ2t1Xf-uuVCyuocjX7x99b5tCIYyCtegrpS_uRUQ&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=Uexiy0s7dOMpR9H6Z9cWjRIYX3z-CAcvQXzDQzmGig8&sid=0123456789abcdef&type=raw#idleleo-reality",
   "upstreamUnchanged": true,
   "plan": {
     "operation": "edit-runtime-config",
     "resource": "<WORK>/cases/C-368-A-112<HOME>/etc/idleleo/conf/xray/config.json",
-    "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
-    "newSha256": "8fc6ed2c15e03412422ce26451c9730e0dc2ff4a377e3c656e6ce20d4e435b06",
+    "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
+    "newSha256": "792d71ddb468f04e611a32129415308f90f1d1287ee54e9fa9a41fbd83d96704",
     "changed": [
       "server-names"
     ],
@@ -64,7 +64,7 @@ exit_code: 0
     ],
     "rollbackScope": "runtime config",
     "ownership": "idleleo-managed",
-    "fingerprint": "2425e9cb1a8c752c"
+    "fingerprint": "cee39f3a558a9c68"
   }
 }
 --- stderr ---

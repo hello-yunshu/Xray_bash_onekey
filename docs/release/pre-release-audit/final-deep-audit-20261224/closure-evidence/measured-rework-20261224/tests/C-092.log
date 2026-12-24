@@ -1,6 +1,6 @@
 matrix_id: C-092
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T15:38:42Z
+generated_at: 2026-12-24T17:47:58Z
 go: go version go1.27.4 linux/amd64
 mode: targeted Go/CLI test rerun for previously test-only matrix rows
 assertions:

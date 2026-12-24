@@ -1,48 +1,23 @@
 matrix_id: G-05
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:20Z
+generated_at: 2026-12-24T17:42:59Z
 result: PASS
 
 assertions:
-  [PASS] doctor detects permission issue -- rc=1 out={
-  "schemaVersion": 1,
-  "root": "<WORK>/cases/G-05<HOME>",
-  "generatedAt": "2026-12-24T15:30:20Z",
-  "checks": [
-    {
-      "id": "layout",
-      "status": "ok",
-      "message": "managed directories are present",
-      "method": "read-only inspection",
-      "evidence": "ok"
-    },
-    {
-      "id": "metadata",
-      "status": "ok",
-      "message": "manager metadata is r err=
-  [PASS] repair --dry-run proposes fixes without applying -- rc2=0 out={
-  "schemaVersion": 1,
-  "root": "<WORK>/cases/G-05<HOME>",
-  "dryRun": true,
-  "actions": [
-    "would set mode of etc/idleleo/alerts to 0750",
-    "would set mode of etc/idleleo/backup to 0700",
-    "would set mode of etc/idleleo/cert to 0750",
-    "would set mode of etc/idleleo/conf to 0750",
-    "would set mode of etc/idleleo/conf/xray to 0750",
-    "would set mode of etc err=
+  [PASS] doctor reports permissions check fail for mode 0644 config -- rc=1 permissions={"id": "permissions", "status": "fail", "message": "runtime config is world-accessible", "detail": "mode 0644", "method": "mode bits", "evidence": "fail", "suggestion": "run idleleo repair --dry-run to preview the reversible fix"} err=
+  [PASS] repair --dry-run proposes exact config mode fix without applying -- rc2=0 actions=['would set mode of etc/idleleo/alerts to 0750', 'would set mode of etc/idleleo/backup to 0700', 'would set mode of etc/idleleo/cert to 0750', 'would set mode of etc/idleleo/conf to 0750', 'would set mode of etc/idleleo/conf/xray to 0750', 'would set mode of etc/idleleo/conf/xray/config.json to 0640', 'would set mode of etc/idleleo/info to 0750', 'would set mode of etc/idleleo/v1 to 0750', 'would set mode of etc/idleleo/v1/metadata.json to 0600'] err=
   [PASS] repair dry-run leaves config mode unchanged -- 0o644
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/G-05/root --lang en doctor --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-05/root --lang en doctor --json
 exit_code: 1
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/G-05<HOME>",
-  "generatedAt": "2026-12-24T15:30:20Z",
+  "generatedAt": "2026-12-24T17:42:59Z",
   "checks": [
     {
       "id": "layout",
@@ -112,12 +87,11 @@ exit_code: 1
     },
     {
       "id": "disk",
-      "status": "warn",
-      "message": "less than 1 GiB free",
-      "detail": "665 MiB",
+      "status": "ok",
+      "message": "enough free disk space",
+      "detail": "6956 MiB",
       "method": "statfs",
-      "evidence": "warn",
-      "suggestion": "inspect the detail; this check never writes"
+      "evidence": "ok"
     },
     {
       "id": "lock",
@@ -137,8 +111,8 @@ exit_code: 1
     }
   ],
   "summary": {
-    "ok": 4,
-    "warn": 3,
+    "ok": 5,
+    "warn": 2,
     "fail": 1,
     "skip": 4,
     "unknown": 0
@@ -157,7 +131,7 @@ exit_code: 1
 
 
 === command 2
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/G-05/root --lang en repair --dry-run --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-05/root --lang en repair --dry-run --json
 exit_code: 0
 --- stdout ---
 {

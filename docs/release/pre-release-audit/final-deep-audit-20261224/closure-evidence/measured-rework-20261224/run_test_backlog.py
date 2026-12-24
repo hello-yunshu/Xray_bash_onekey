@@ -14,7 +14,7 @@ REPO = Path(__file__).resolve().parents[6]
 AUD = REPO / "docs/release/pre-release-audit/final-deep-audit-20261224"
 OUT = AUD / "closure-evidence/measured-rework-20261224/tests"
 MATRIX = AUD / "04-FEATURE-PARITY-MATRIX.csv"
-COMMIT = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+COMMIT = subprocess.check_output(["git", "log", "-1", "--format=%H", "--", "cmd", "internal", "go.mod", "go.sum", "vendor"], cwd=REPO, text=True).strip()
 GO = "/usr/local/go/bin/go"
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 
@@ -65,13 +65,17 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(open(MATRIX)))
     probe_logs = {p.stem for p in OUT.parent.glob("*.log") if p.stem not in ("full-run", "pebble-rerun")}
-    backlog = [r for r in rows if not (r["Evidence"].startswith("closure-evidence/measured-coverage-20261224/") and Path(r["Evidence"]).stem in probe_logs)]
-    # legacy rows whose old log stem is not a current probe log, plus non-log rows
-    backlog = [r for r in backlog if not r["Evidence"].startswith("closure-evidence/measured-rework-20261224/")]
     ap = argparse.ArgumentParser()
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--skip-existing", action="store_true")
+    ap.add_argument("--all", action="store_true", help="replay every matrix row whose evidence is a tests/<ID>.log row")
     args = ap.parse_args()
+    if args.all:
+        backlog = [r for r in rows if "/tests/" in r["Evidence"]]
+    else:
+        backlog = [r for r in rows if not (r["Evidence"].startswith("closure-evidence/measured-coverage-20261224/") and Path(r["Evidence"]).stem in probe_logs)]
+        # legacy rows whose old log stem is not a current probe log, plus non-log rows
+        backlog = [r for r in backlog if not r["Evidence"].startswith("closure-evidence/measured-rework-20261224/")]
     si, sn = [int(x) for x in args.shard.split("/")]
     backlog = [r for idx, r in enumerate(backlog) if idx % sn == si]
     cache = {}
@@ -83,7 +87,14 @@ def main():
         if args.skip_existing and lp.exists() and COMMIT in lp.read_text(errors="replace") and "[FAIL]" not in lp.read_text(errors="replace"):
             print(f"[{i}/{len(backlog)}] {rid} SKIP_OK", flush=True)
             continue
-        cmds = plan_for(r)
+        cmds = []
+        if args.all and lp.exists():
+            # The matrix now points at tests/<ID>.log, so replay the exact
+            # commands recorded in the existing committed log instead of
+            # trying to recover test names from the Evidence column.
+            cmds = re.findall(r"^  \[PASS\] command: (.+)$", lp.read_text(errors="replace"), re.M)
+        if not cmds:
+            cmds = plan_for(r)
         lines = [f"matrix_id: {rid}", f"product_commit: {COMMIT}", f"generated_at: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}", f"go: {gv}", "mode: targeted Go/CLI test rerun for previously test-only matrix rows", "assertions:"]
         row_failed = not cmds
         if not cmds:

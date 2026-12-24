@@ -1,8 +1,8 @@
 matrix_id: G-13
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:20Z
+generated_at: 2026-12-24T17:43:11Z
 result: PASS
 
 assertions:
@@ -11,30 +11,31 @@ assertions:
   [PASS] tampered archive rejected -- rc=1
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/G-13/root --lang en backup create --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-13/root --lang en backup create --json
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
-  "archive": "<WORK>/cases/G-13<HOME>/etc/idleleo/backup/manual-20261224T153020Z.tar.gz",
-  "archiveSha256": "9a3f94bc55c1a96419880c07e168a3dc94280b6e648838d541dbe1a182b111d6",
-  "bytes": 1814,
+  "archive": "<WORK>/cases/G-13<HOME>/etc/idleleo/backup/manual-20261224T174311Z.tar.gz",
+  "archiveSha256": "aa5aa481d112c639f6c66206e3ca0ddaa8029455400d431a037336650625df44",
+  "bytes": 1840,
   "files": 3,
-  "createdAt": "2026-12-24T15:30:20Z",
+  "createdAt": "2026-12-24T17:43:11Z",
   "sensitive": true
 }
 --- stderr ---
 
 
 === command 2
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/G-13/root --lang en backup verify --archive /tmp/xa-measured-rework-full/cases/G-13/root/etc/idleleo/backup/manual-20261224T153020Z.tar.gz --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-13/root --lang en backup verify --archive /tmp/xa-measured-rework-20837/cases/G-13/root/etc/idleleo/backup/manual-20261224T174311Z.tar.gz --json
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-24T15:30:20Z",
+  "createdAt": "2026-12-24T17:43:11Z",
   "includeGeodata": false,
   "sourceArch": "amd64",
+  "sourceVersion": "0.3.0-rc.3-measured-rework-20261224",
   "managedResources": [
     "etc/idleleo/conf",
     "etc/idleleo/cert",
@@ -71,13 +72,13 @@ exit_code: 0
       "path": "etc/idleleo/conf/xray/config.json",
       "mode": 420,
       "size": 1708,
-      "sha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c"
+      "sha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e"
     },
     {
       "path": "etc/idleleo/v1/metadata.json",
       "mode": 420,
       "size": 347,
-      "sha256": "aef19e061a8f4d39aef0c1e709946af79f12f2a6344555007e3e3c6fbb447e4d"
+      "sha256": "c04cfe15fe0f65851a537aaece7beae960729f81f2b6e2fdacd634993a4c41cf"
     },
     {
       "path": "usr/local/bin/xray",
@@ -107,7 +108,7 @@ exit_code: 0
 
 
 === command 3
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/G-13/root --lang en backup verify --archive /tmp/xa-measured-rework-full/cases/G-13/tampered.tar.gz --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-13/root --lang en backup verify --archive /tmp/xa-measured-rework-20837/cases/G-13/tampered.tar.gz --json
 exit_code: 1
 --- stdout ---
 

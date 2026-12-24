@@ -1,10 +1,10 @@
 matrix_id: C-273
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T15:42:55Z
+generated_at: 2026-12-24T17:51:24Z
 go: go version go1.27.4 linux/amd64
 mode: targeted Go/CLI test rerun for previously test-only matrix rows
 assertions:
   [PASS] command: go test ./internal/cli ./internal/release -run '^(TestUpdateCheckSummaryFormatsCurrentAndLatestVersions|TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure|TestAssetURLMustStayOnTrustedOrigin)$' -count=1 -v
   exit_code: 0
-  observed: === RUN   TestUpdateCheckSummaryFormatsCurrentAndLatestVersions | --- PASS: TestUpdateCheckSummaryFormatsCurrentAndLatestVersions (0.01s) | === RUN   TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure | --- PASS: TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure (0.01s) | PASS | === RUN   TestAssetURLMustStayOnTrustedOrigin | --- PASS: TestAssetURLMustStayOnTrustedOrigin (0.00s) | PASS
+  observed: === RUN   TestUpdateCheckSummaryFormatsCurrentAndLatestVersions | --- PASS: TestUpdateCheckSummaryFormatsCurrentAndLatestVersions (0.02s) | === RUN   TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure | --- PASS: TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure (0.04s) | PASS | === RUN   TestAssetURLMustStayOnTrustedOrigin | --- PASS: TestAssetURLMustStayOnTrustedOrigin (0.00s) | PASS
   [PASS] targeted tests executed against product commit and matched row scope

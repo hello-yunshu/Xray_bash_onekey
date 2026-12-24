@@ -30,11 +30,13 @@
 - 7 个发布/CI 脚行（C-318、C-319、C-320、C-322、C-324、C-325、C-326）删除 help-only 证据，改用真实 Ed25519 签名夹具、本地 Git/HTTP/gh mock、最小 ELF 夹具与临时 repo 执行主要逻辑并断言退出码、输出与文件变更；日志见同名 `<ID>.log`。
 - 语义不匹配行已修复/重测：C-160 构造 legacy/Go-owned/损坏/缺失 metadata 四种 bridge root；C-107 产品新增真实 root 自动安装、`--no-install-package`、沙箱/非 root 拒绝、安装失败、已有 iftop 路径与回归测试；N-04/N-05/N-06 使用真实隔离 Nginx + `nginx -t`/reload 失败回滚；N-13/N-14/N-15 覆盖规则启停/apply/status/off、GeoData 确认/版本比较/校验失败保留与重启失败回滚；C-311 用本地 StatsService 夹具验证两个计数器、文本输出、`--reset --yes` 顺序和无 listener rc=3。
 - 删除了硬编码 `True`、`"iftop" in output` 放行、仅检查 `privateKey` 文本等自证/过宽断言；`p_permissions` 改为检查实际 mode/owner/group。
-- 33 个 shell-only 环境变量行改写为 `p_env_behavior`：按变量分组走真实 bridge/rill/firewall/container/logrotate/backup/doctor/update/install 命令路径，并在每个日志 notes 中写明局部范围，不再仅比较 status/help。
-- 155 条原测试/旧日志证据在最终产品提交上全部定向重跑，逐条写入 `tests/<ID>.log`；297 条探针全量重跑，合并结果 `PASS=297 FAIL=0`（`measurement-results.json`）。每条日志记录 `product_commit=427025bc9` 与二进制 SHA256（探针日志），`environment.txt` 记录产品提交、四个构建二进制 SHA256、Go/Bash/Nginx 版本与平台。
+- 33 个 shell-only 环境变量行改写为 `p_env_behavior`：按变量分组走真实 bridge/rill/firewall/container/logrotate/backup/doctor/update/install 命令路径，日志 notes 与矩阵 Verification 均写明具体命令范围和“未声称全链路忽略”，不再仅比较 status/help。
+- 额外清理了 G-01（不再仅 `--help`，改为独立 `idleleo-recover` 真实 PREPARED→ROLLED_BACK/幂等/COMMITTED 拒绝）、G-09（真实 bridge PREPARED 暂存清理与 COMMITTED 拒绝）、G-02（`version_compare` 精确输出 `-1`）、C-264（本地 SOCKS5 shim 下 doctor 真实完成 SOCKS 握手 + HTTP GET，断言 `REAL_CLIENT_PASS`/`HTTP/1.1 200 OK, 2 body bytes`）、C-311（本地 stats listener 的独立退出码与精确诊断）、C-303（探针构建显式注入版本）等宽泛断言。
+- 155 条原测试/旧日志证据于 2026-12-25 在最终产品提交 `427025bc9` 上全部定向重放，逐条刷新写入 `tests/<ID>.log`（155/155 PASS、0 FAIL，均记录 product_commit 与时间）；297 条探针全量重跑，合并结果 `PASS=297 FAIL=0`（`measurement-results.json`）。探针日志统一绑定构建二进制 SHA256（idleleo `00c42153…`、candidate `e06dcf9d…`、recover `113efc99…`、parity-adapter `425fb15d…`），`environment.txt` 记录产品提交、二进制 SHA256、Go/Bash/Nginx 版本与平台。
 - 已批准差异范围未变：原 N11/R11、C-169、C-256、C-257、C-316–C-326、C-053（F25/ISSUE-02，Decision Ref=`USER-APPROVED-20261224`），合计 49；未自行新增任何已批准差异。
 
 ## 3. 覆盖边界
 
 - 矩阵统计口径与行为证据分别核验：447 条适用项均有绑定最终产品的独立日志；单元/定向测试只用于原先 155 条测试型行，不能替代 297 条探针行为证据。
+- SEC-01 外部 Nginx 最新 release 已完成实拉实测验签与资产哈希（`sec01-live/verify.log`）。
 - 真实 `.223` systemd、`.87` QEMU/KVM 迁移、arm64 完整验收和远端 GitHub CI 在本云主机缺少对应主机/虚拟化/凭据，未伪称通过；详见 `13-REMAINING-LIMITATIONS.md`。本轮在隔离 root/命名空间、本地 Nginx、本地 Pebble 测试 CA 与 mock 服务中完成可复现验证。

@@ -8,6 +8,6 @@
   2. `.87` QEMU/KVM 独立 Ubuntu VM：当前环境无 `qemu-system-*`、`virsh`、`docker`、`systemd-nspawn`、`podman`，无 `.87` 访问；需在具备 KVM 的 `.87` 上执行 Bash v3.3.7 安装→备份→Go 迁移→回滚→幂等重跑并绑定 `427025bc9` 二进制。
   3. arm64 完整验收：当前环境无 QEMU arm64 用户态/系统模拟器；已构建 `idleleo-linux-arm64` 与 `idleleo-recover-linux-arm64`（manifest 中 SHA256），但未运行真实 arm64 功能验收。
   4. 远端 GitHub CI：无 GitHub 推送凭据/授权，未推送分支、未创建/更新 PR、未触发 workflow；需有凭据的用户推送 `fix/final-deep-audit-20261224-measured-rework` 并查看 go-i18n/privacy/real-root/parity/Test Install/recompute 等 workflow。
-  5. SEC-01 外部 Nginx release 持续签名：本轮未拉取外部最新 release manifest（匿名网络可用，但持续签名属于外部流水线职责）；建议保留外部签名门禁并在 CI 中定时验证 Ed25519 与资产 SHA256。
+  5. SEC-01 外部 Nginx release 持续签名：本轮已在 `closure-evidence/measured-rework-20261224/sec01-live/` 重新拉取当前最新 `v2026.12.22.7918`，完成 Ed25519 验签、manifest 与两个架构资产 SHA256 全量校验；未来每次发版的持续签名/定时复核仍属于外部流水线职责，建议保留发布门禁并在 CI 中定时执行同等验证。
 - 其他未执行项：真实生产服务器连接、真实 ACME 公网签发（仅使用 Pebble 本地 CA）、生产签名私钥均禁止或不可用；已按边界保留为人工确认事项。
 - 历史章节中旧提交/旧分支数字仅作历史记录，以本文件及 `05-FEATURE-PARITY-STATS.json` 为准。

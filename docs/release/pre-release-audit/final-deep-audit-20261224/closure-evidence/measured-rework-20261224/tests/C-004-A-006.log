@@ -1,10 +1,10 @@
 matrix_id: C-004-A-006
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T15:35:03Z
+generated_at: 2026-12-24T17:44:52Z
 go: go version go1.27.4 linux/amd64
 mode: targeted Go/CLI test rerun for previously test-only matrix rows
 assertions:
   [PASS] command: go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestHelpListsEveryTopLevelCommand)$' -count=1 -v
   exit_code: 0
-  observed: === RUN   TestHelpListsEveryTopLevelCommand | --- PASS: TestHelpListsEveryTopLevelCommand (0.01s) | === RUN   TestStatsHelpEnumeratesHiddenChildren | --- PASS: TestStatsHelpEnumeratesHiddenChildren (0.00s) | PASS
+  observed: === RUN   TestHelpListsEveryTopLevelCommand | --- PASS: TestHelpListsEveryTopLevelCommand (0.02s) | === RUN   TestStatsHelpEnumeratesHiddenChildren | --- PASS: TestStatsHelpEnumeratesHiddenChildren (0.00s) | PASS
   [PASS] targeted tests executed against product commit and matched row scope

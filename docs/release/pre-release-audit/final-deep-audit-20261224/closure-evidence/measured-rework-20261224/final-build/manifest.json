@@ -1,0 +1,29 @@
+{
+  "assets": {
+    "linux-amd64": {
+      "name": "idleleo-linux-amd64",
+      "sha256": "3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80",
+      "size": 16990368
+    },
+    "linux-amd64-recover": {
+      "name": "idleleo-recover-linux-amd64",
+      "sha256": "26304d22cf947a428245222d36d6095d1f032c383296d4efa36081a68fd4bc33",
+      "size": 6082720
+    },
+    "linux-arm64": {
+      "name": "idleleo-linux-arm64",
+      "sha256": "638215313c0a86dc28bf31ea6c2c3453416dfb829d16d9ba5e7d3bfff64ca135",
+      "size": 15401120
+    },
+    "linux-arm64-recover": {
+      "name": "idleleo-recover-linux-arm64",
+      "sha256": "e3f2469f1bb101d56f7da0566556e450db60c27530277ccf2f57573e05ea7a91",
+      "size": 5767328
+    }
+  },
+  "channel": "go",
+  "goVersion": "go1.27.4",
+  "schemaVersion": 1,
+  "sourceCommit": "427025bc9de928e8dbfc4969c16a9bad9cd06367",
+  "version": "0.3.0-rc.3-measured-rework-20261224"
+}

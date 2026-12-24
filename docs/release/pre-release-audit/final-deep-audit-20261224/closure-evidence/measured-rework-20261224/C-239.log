@@ -1,12 +1,12 @@
 matrix_id: C-239
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:28:35Z
+generated_at: 2026-12-24T17:41:16Z
 result: PASS
 
 assertions:
-  [PASS] managed TLS install rc=0 in isolated root -- rc=0 out=inx main config has no error_page ... 504 anchor; local-IP 403 guard not applied",
+  [PASS] managed TLS install rc=0 in isolated root -- rc=0 out=nx main config has no error_page ... 504 anchor; local-IP 403 guard not applied",
     "nginx-syntax-verified; routing verified only by the Docker e2e harness",
     "existing certificate <WORK>/cases/C-239/tls.crt kept and marked user-managed; native renewal will not overwrite it"
   ],
@@ -34,7 +34,7 @@ WantedBy=multi-user.target
 
 
 === command 1 (managed TLS install writes nginx.service unit)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/C-239/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/C-239/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/C-239/rootns-inner.sh
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-20837/cases/C-239/rootns-wrapper.sh /tmp/xa-measured-rework-20837/cases/C-239/ns-base /bin/sh /tmp/xa-measured-rework-20837/cases/C-239/rootns-inner.sh
 exit_code: 0
 --- stdout ---
 ---UNIT---
@@ -62,9 +62,9 @@ WantedBy=multi-user.target
   "configPath": "/etc/idleleo/conf/xray/config.json",
   "unitPath": "/etc/systemd/system/xray.service",
   "metadataPath": "/etc/idleleo/v1/metadata.json",
-  "configSha256": "e2c8e2b096f63b2885cc08e0845a12de889dda705ed51a12a28ab3295cfc1da9",
-  "uuid": "c83daabb-b784-552b-b146-9d30b42825f8",
-  "idc": "b351b1419ffa8da2",
+  "configSha256": "9e110be6f2a3f1c4087840b0e4d5b8e39eb0acada1e7d35263ebd4554e9156a5",
+  "uuid": "aa9cf539-8324-5b2b-8e57-f50f6481d8c7",
+  "idc": "440e69dbf71bb487",
   "preservedConfig": false,
   "freedomAllowRule": "added",
   "validatorExit": 0,

@@ -1,32 +1,32 @@
 matrix_id: C-375-A-129
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:18Z
+generated_at: 2026-12-24T17:42:27Z
 result: PASS
 
 assertions:
   [PASS] user add rc=0 -- rc=0 err=
-  [PASS] list shows two users -- [{"index": 0, "uuid": "11111111-1111-4111-8111-111111111111", "email": "me@hey.run", "flow": "xtls-rprx-vision", "level": 0, "primary": true}, {"index": 1, "uuid": "82129cda-4130-5cb0-b242-571cb69c0023", "email": "new@example.test", "flow": "xtls-rprx-vision", "level": 0, "primary": false}]
+  [PASS] list shows two users -- [{"index": 0, "uuid": "11111111-1111-4111-8111-111111111111", "email": "me@hey.run", "flow": "xtls-rprx-vision", "level": 0, "primary": true}, {"index": 1, "uuid": "06ebf27d-d4b4-5fb4-9d78-faeaf3e5bf13", "email": "new@example.test", "flow": "xtls-rprx-vision", "level": 0, "primary": false}]
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-375-A-129/root --lang en xray user add --email new@example.test --sandbox /tmp/xa-measured-rework-full/cases/C-375-A-129/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-rework-full/cases/C-375-A-129/root/etc/idleleo/conf/xray/config.json --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-375-A-129/root --lang en xray user add --email new@example.test --sandbox /tmp/xa-measured-rework-20837/cases/C-375-A-129/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-rework-20837/cases/C-375-A-129/root/etc/idleleo/conf/xray/config.json --container --json
 exit_code: 0
 --- stdout ---
 {
   "entry": {
-    "id": "1798126218131009620-54720",
+    "id": "1798134147392685431-25275",
     "state": "COMMITTED",
     "target": "<WORK>/cases/C-375-A-129<HOME>/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
-    "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
-    "newSha256": "8e1042dce20588fd05cd8c9d4f7fe1647d77c1c784ffd169632807a30ffa54c2",
-    "startedAt": "2026-12-24T15:30:18Z",
-    "updatedAt": "2026-12-24T15:30:18Z"
+    "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
+    "newSha256": "f860efa7403b11575f91af014608f3240f1c9bd7dd4422868084ef0166ba937e",
+    "startedAt": "2026-12-24T17:42:27Z",
+    "updatedAt": "2026-12-24T17:42:27Z"
   },
   "user": {
     "index": 1,
-    "uuid": "82129cda-4130-5cb0-b242-571cb69c0023",
+    "uuid": "06ebf27d-d4b4-5fb4-9d78-faeaf3e5bf13",
     "email": "new@example.test",
     "flow": "xtls-rprx-vision",
     "level": 0,
@@ -40,7 +40,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-375-A-129/root --lang en xray user list --path /tmp/xa-measured-rework-full/cases/C-375-A-129/root/etc/idleleo/conf/xray/config.json --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-375-A-129/root --lang en xray user list --path /tmp/xa-measured-rework-20837/cases/C-375-A-129/root/etc/idleleo/conf/xray/config.json --json
 exit_code: 0
 --- stdout ---
 [
@@ -54,7 +54,7 @@ exit_code: 0
   },
   {
     "index": 1,
-    "uuid": "82129cda-4130-5cb0-b242-571cb69c0023",
+    "uuid": "06ebf27d-d4b4-5fb4-9d78-faeaf3e5bf13",
     "email": "new@example.test",
     "flow": "xtls-rprx-vision",
     "level": 0,

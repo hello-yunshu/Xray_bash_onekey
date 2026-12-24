@@ -1,15 +1,15 @@
 matrix_id: C-270
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:29:10Z
+generated_at: 2026-12-24T17:41:24Z
 result: PASS
 
 assertions:
   [PASS] TLS inbound port edit preview rc=0 -- rc=0 err=
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-270/root --lang en xray config edit --port 24443 --no-restart --no-probe --yes --container --dry-run --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-270/root --lang en xray config edit --port 24443 --no-restart --no-probe --yes --container --dry-run --json
 exit_code: 0
 --- stdout ---
 {
@@ -22,8 +22,8 @@ exit_code: 0
     "inbounds[0].port"
   ],
   "configPath": "<WORK>/cases/C-270<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "92ab8c421ad9aa64afea96ab35ba763c45ed00e1ff0152aa38c11943082b1b1d",
-  "newSha256": "9345fdaa1f2f3cb56f5392af54402b751d08f3c188fd6f8d55cba50729bab6e6",
+  "oldSha256": "8cbd0bf8fc0e1a924213d01eb689396e65229c4c6ed0bfebdbfa0574b67e5c53",
+  "newSha256": "810e0fa295e7465baef866e0e8fdf47a607387c8f088706dfc93ba77a1ae8027",
   "noChanges": false,
   "noRestart": true,
   "noProbe": true,
@@ -31,7 +31,7 @@ exit_code: 0
   "dryRun": true,
   "nginxUpdated": false,
   "nginxVerified": false,
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24443?encryption=none&security=none&type=ws&path=/3866e8cc0ee/&host=127.0.0.1#idleleo-none",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24443?encryption=none&security=none&type=ws&path=/9b9d6e2b927/&host=127.0.0.1#idleleo-none",
   "tlsSystemTrusted": false,
   "disconnect": true,
   "warnings": null,
@@ -39,8 +39,8 @@ exit_code: 0
   "plan": {
     "operation": "edit-runtime-config",
     "resource": "<WORK>/cases/C-270<HOME>/etc/idleleo/conf/xray/config.json",
-    "oldSha256": "92ab8c421ad9aa64afea96ab35ba763c45ed00e1ff0152aa38c11943082b1b1d",
-    "newSha256": "9345fdaa1f2f3cb56f5392af54402b751d08f3c188fd6f8d55cba50729bab6e6",
+    "oldSha256": "8cbd0bf8fc0e1a924213d01eb689396e65229c4c6ed0bfebdbfa0574b67e5c53",
+    "newSha256": "810e0fa295e7465baef866e0e8fdf47a607387c8f088706dfc93ba77a1ae8027",
     "changed": [
       "port"
     ],
@@ -53,7 +53,7 @@ exit_code: 0
     ],
     "rollbackScope": "runtime config",
     "ownership": "idleleo-managed",
-    "fingerprint": "7be3d11b5da73f7b"
+    "fingerprint": "a608af38fab45d15"
   }
 }
 --- stderr ---

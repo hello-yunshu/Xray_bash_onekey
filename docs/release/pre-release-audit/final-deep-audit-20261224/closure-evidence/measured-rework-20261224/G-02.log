@@ -1,20 +1,20 @@
 matrix_id: G-02
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:20Z
+generated_at: 2026-12-24T17:42:58Z
 result: PASS
 
 assertions:
   [PASS] parity-adapter binary prints calibration usage -- rc=4 out= err=usage: parity-adapter operation arg [arg]
 
-  [PASS] parity-adapter executes a real internal/compat operation -- rc=0 out=-1
+  [PASS] parity-adapter executes version_compare with exact result -1 -- rc=0 out=-1
  err=
   [PASS] parity-adapter rejects unknown operation -- rc=4 out= err=unknown op: no-such-op
 
 
 === command 1 (parity-adapter no-args usage)
-$ /tmp/xa-measured-rework-full/bin/parity-adapter
+$ /tmp/xa-measured-rework-20837/bin/parity-adapter
 exit_code: 4
 --- stdout ---
 
@@ -22,7 +22,7 @@ exit_code: 4
 usage: parity-adapter operation arg [arg]
 
 === command 2 (parity-adapter real compat operation)
-$ /tmp/xa-measured-rework-full/bin/parity-adapter version_compare 1.0.0 2.0.0
+$ /tmp/xa-measured-rework-20837/bin/parity-adapter version_compare 1.0.0 2.0.0
 exit_code: 0
 --- stdout ---
 -1
@@ -30,7 +30,7 @@ exit_code: 0
 
 
 === command 3 (parity-adapter unknown operation)
-$ /tmp/xa-measured-rework-full/bin/parity-adapter no-such-op
+$ /tmp/xa-measured-rework-20837/bin/parity-adapter no-such-op
 exit_code: 4
 --- stdout ---
 

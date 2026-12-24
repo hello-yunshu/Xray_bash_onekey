@@ -1,10 +1,10 @@
 matrix_id: C-146
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T15:40:58Z
+generated_at: 2026-12-24T17:49:43Z
 go: go version go1.27.4 linux/amd64
 mode: targeted Go/CLI test rerun for previously test-only matrix rows
 assertions:
   [PASS] command: go test ./internal/rill ./internal/cli -run '^(TestReloadManagerInvokesSystemctlTryRestart|TestRillReloadManagerCLIForwardsTryRestart|TestRillManagerSubcommandsForwardToNativeManager)$' -count=1 -v
   exit_code: 0
-  observed: === RUN   TestReloadManagerInvokesSystemctlTryRestart | --- PASS: TestReloadManagerInvokesSystemctlTryRestart (0.00s) | PASS | === RUN   TestRillReloadManagerCLIForwardsTryRestart | --- PASS: TestRillReloadManagerCLIForwardsTryRestart (0.00s) | === RUN   TestRillManagerSubcommandsForwardToNativeManager | --- PASS: TestRillManagerSubcommandsForwardToNativeManager (0.03s) | PASS
+  observed: === RUN   TestReloadManagerInvokesSystemctlTryRestart | --- PASS: TestReloadManagerInvokesSystemctlTryRestart (0.00s) | PASS | === RUN   TestRillReloadManagerCLIForwardsTryRestart | --- PASS: TestRillReloadManagerCLIForwardsTryRestart (0.00s) | === RUN   TestRillManagerSubcommandsForwardToNativeManager | --- PASS: TestRillManagerSubcommandsForwardToNativeManager (0.05s) | PASS
   [PASS] targeted tests executed against product commit and matched row scope

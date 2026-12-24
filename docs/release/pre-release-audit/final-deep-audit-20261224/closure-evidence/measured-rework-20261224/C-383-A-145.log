@@ -1,54 +1,54 @@
 matrix_id: C-383-A-145
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "cd32d8a6aae0f4e34d4e042f5b88d978d83c3c2630e367baa0265cbbfb490675", "idleleo-candidate": "3039a7450a758f8868d4c7688a722637f27268b5001a98f3ff7d2ce209d5c54e", "idleleo-recover": "a5d5a412e155ed410856a41b54ba74e0ce6902e3a50831c3ca1c2e8cb338692d", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:42:31Z
+generated_at: 2026-12-24T17:42:47Z
 result: PASS
 
 assertions:
   [PASS] ACME issue rc=0 -- rc=0 out={
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:58797/dir",
-  "accountUrl": "https://127.0.0.1:58797/my-account/7c45e49448876005",
+  "directoryUrl": "https://127.0.0.1:38989/dir",
+  "accountUrl": "https://127.0.0.1:38989/my-account/6e5f901645b482f8",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/C-383-A-145/issued/cert.pem",
   "keyFile": "<WORK>/cases/C-383-A-145/issued/key.pem",
-  "notAfter": "2031-12-24T15:42:27Z",
-  "serial": "32302bb39198d58c",
+  "notAfter": "2031-12-24T17:42:43Z",
+  "serial": "3501f851fdbdecbd",
   "issued": true,
   "skipped": false
 }
- err=time=2026-12-24T15:42:21.728Z level=INFO msg="Registering the account." email=test@example.invalid
-time=2026-12-24T15:42:21.735Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
-time=2026-12-24T15:42:21.793Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
-time=2026-12-24T15:42:21.793Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
-time=2026-12-24T15:42:28.822Z level=INFO msg="The server validated our request." domain=127.0.
+ err=time=2026-12-24T17:42:39.036Z level=INFO msg="Registering the account." email=test@example.invalid
+time=2026-12-24T17:42:39.041Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-24T17:42:39.100Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
+time=2026-12-24T17:42:39.101Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
+time=2026-12-24T17:42:44.844Z level=INFO msg="The server validated our request." domain=127.0.
   [PASS] certificate + key written
   [PASS] certificate SAN covers test domain
   [PASS] key file mode is 0600 -- 0o600
 
 === command 1 (ACME HTTP-01 issue against local Pebble)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-acme/cases/C-383-A-145/rootns-wrapper.sh /tmp/xa-measured-rework-acme/cases/C-383-A-145/ns-base /bin/sh /tmp/xa-measured-rework-acme/cases/C-383-A-145/rootns-inner.sh
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-20837/cases/C-383-A-145/rootns-wrapper.sh /tmp/xa-measured-rework-20837/cases/C-383-A-145/ns-base /bin/sh /tmp/xa-measured-rework-20837/cases/C-383-A-145/rootns-inner.sh
 exit_code: 0
 --- stdout ---
 {
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:58797/dir",
-  "accountUrl": "https://127.0.0.1:58797/my-account/7c45e49448876005",
+  "directoryUrl": "https://127.0.0.1:38989/dir",
+  "accountUrl": "https://127.0.0.1:38989/my-account/6e5f901645b482f8",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/C-383-A-145/issued/cert.pem",
   "keyFile": "<WORK>/cases/C-383-A-145/issued/key.pem",
-  "notAfter": "2031-12-24T15:42:27Z",
-  "serial": "32302bb39198d58c",
+  "notAfter": "2031-12-24T17:42:43Z",
+  "serial": "3501f851fdbdecbd",
   "issued": true,
   "skipped": false
 }
 --- stderr ---
-time=2026-12-24T15:42:21.728Z level=INFO msg="Registering the account." email=test@example.invalid
-time=2026-12-24T15:42:21.735Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
-time=2026-12-24T15:42:21.793Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
-time=2026-12-24T15:42:21.793Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
-time=2026-12-24T15:42:28.822Z level=INFO msg="The server validated our request." domain=127.0.0.1.nip.io
-time=2026-12-24T15:42:28.822Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
-time=2026-12-24T15:42:28.823Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
-time=2026-12-24T15:42:30.826Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io
+time=2026-12-24T17:42:39.036Z level=INFO msg="Registering the account." email=test@example.invalid
+time=2026-12-24T17:42:39.041Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-24T17:42:39.100Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
+time=2026-12-24T17:42:39.101Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
+time=2026-12-24T17:42:44.844Z level=INFO msg="The server validated our request." domain=127.0.0.1.nip.io
+time=2026-12-24T17:42:44.844Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
+time=2026-12-24T17:42:44.846Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
+time=2026-12-24T17:42:46.850Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io

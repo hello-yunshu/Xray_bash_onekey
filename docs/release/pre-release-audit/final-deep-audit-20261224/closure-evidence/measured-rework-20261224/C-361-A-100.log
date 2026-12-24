@@ -1,8 +1,8 @@
 matrix_id: C-361-A-100
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:17Z
+generated_at: 2026-12-24T17:42:26Z
 result: PASS
 
 assertions:
@@ -23,7 +23,7 @@ assertions:
   [PASS] generated config includes inbound -- ['raw', 'ws']
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-361-A-100/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-full/cases/C-361-A-100/tp-reality-ws.json --json --transport ws
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-361-A-100/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-20837/cases/C-361-A-100/tp-reality-ws.json --json --transport ws
 exit_code: 0
 --- stdout ---
 {
@@ -43,17 +43,17 @@ exit_code: 0
     }
   ],
   "uuid": "11111111-1111-4111-8111-111111111111",
-  "spiderX": "/assets/12zh777c.css",
+  "spiderX": "/assets/a3d6u3o4.css",
   "shortId": "0123456789abcdef",
   "shortIds": [
     "0123456789abcdef"
   ],
   "privateKey": "<REDACTED_KEY>",
-  "publicKey": "6vIBdy0Ybi3fd7Wtje2eJSAwCyBNS2iX-sG8ZUh2AXw",
+  "publicKey": "dVgXnqkdk7tDpAnYswqEFbTke8RVUph0sVXZPt2yNm4",
   "serverName": "www.example.test",
   "target": "www.example.test:443",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=6vIBdy0Ybi3fd7Wtje2eJSAwCyBNS2iX-sG8ZUh2AXw&sid=0123456789abcdef&type=raw#idleleo-reality",
-  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: 6vIBdy0Ybi3fd7Wtje2eJSAwCyBNS2iX-sG8ZUh2AXw\n      short-id: 0123456789abcdef\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=dVgXnqkdk7tDpAnYswqEFbTke8RVUph0sVXZPt2yNm4&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: dVgXnqkdk7tDpAnYswqEFbTke8RVUph0sVXZPt2yNm4\n      short-id: 0123456789abcdef\n",
   "warnings": [
     "ws port 10000 is in use on 0.0.0.0; trying the next candidate"
   ]

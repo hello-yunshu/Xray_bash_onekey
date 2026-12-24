@@ -1,15 +1,15 @@
 matrix_id: C-264
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:28:51Z
+generated_at: 2026-12-24T17:41:22Z
 result: PASS
 
 assertions:
-  [PASS] doctor client-probe (curl) runs -- rc=1 out={
+  [PASS] doctor client-probe (curl) performs local SOCKS HTTP GET and reports REAL_CLIENT_PASS -- rc=1 check={"id": "client-probe", "status": "ok", "message": "a real client reached the origin through 127.0.0.1:24443", "detail": "HTTP/1.1 200 OK, 2 body bytes", "method": "read-only inspection", "evidence": "REAL_CLIENT_PASS"} out={
   "schemaVersion": 1,
   "root": "<WORK>/cases/C-264<HOME>",
-  "generatedAt": "2026-12-24T15:28:43Z",
+  "generatedAt": "2026-12-24T17:41:22Z",
   "checks": [
     {
       "id": "layout",
@@ -21,17 +21,21 @@ assertions:
     {
       "id": "metadata",
       "status": "ok",
-      "message": "manager metadata is  err=
-  [PASS] client-probe check present --  geosite.dat]", "method": "read-only inspection", "evidence": "warn", "suggestion": "inspect the detail; this check never writes"}, {"id": "client-probe", "status": "fail", "message": "a real client could not complete the request", "detail": "xray client did not open socks: 127.0.0.1:41781 never opened", "method": "read-only inspection", "evidence": "REAL_CLIENT_PASS", "cause": "the tunnel, the credential or the origin is not usable", "suggestion": "inspect the detail; this check never writes"}]
+      "message": "manager metadata is readable",
+      "method": "read-only inspection",
+      "evidence": "ok"
+    },
+    {
+      "id":  err=
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/C-264/root --lang en doctor --client-probe --probe-url http://127.0.0.1:44787/ --probe-expect 200 --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-264/root --lang en doctor --client-probe --probe-url http://127.0.0.1:46863/ --probe-expect OK --json
 exit_code: 1
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/C-264<HOME>",
-  "generatedAt": "2026-12-24T15:28:43Z",
+  "generatedAt": "2026-12-24T17:41:22Z",
   "checks": [
     {
       "id": "layout",
@@ -101,12 +105,11 @@ exit_code: 1
     },
     {
       "id": "disk",
-      "status": "warn",
-      "message": "less than 1 GiB free",
-      "detail": "683 MiB",
+      "status": "ok",
+      "message": "enough free disk space",
+      "detail": "6975 MiB",
       "method": "statfs",
-      "evidence": "warn",
-      "suggestion": "inspect the detail; this check never writes"
+      "evidence": "ok"
     },
     {
       "id": "lock",
@@ -126,24 +129,22 @@ exit_code: 1
     },
     {
       "id": "client-probe",
-      "status": "fail",
-      "message": "a real client could not complete the request",
-      "detail": "xray client did not open socks: 127.0.0.1:41781 never opened",
+      "status": "ok",
+      "message": "a real client reached the origin through 127.0.0.1:24443",
+      "detail": "HTTP/1.1 200 OK, 2 body bytes",
       "method": "read-only inspection",
-      "evidence": "REAL_CLIENT_PASS",
-      "cause": "the tunnel, the credential or the origin is not usable",
-      "suggestion": "inspect the detail; this check never writes"
+      "evidence": "REAL_CLIENT_PASS"
     }
   ],
   "summary": {
-    "ok": 4,
-    "warn": 3,
-    "fail": 2,
+    "ok": 6,
+    "warn": 2,
+    "fail": 1,
     "skip": 4,
     "unknown": 0
   },
   "healthy": false,
-  "evidenceLevel": "FILE_AND_SERVICE",
+  "evidenceLevel": "REAL_CLIENT_PASS",
   "limitations": [
     "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
     "an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested",

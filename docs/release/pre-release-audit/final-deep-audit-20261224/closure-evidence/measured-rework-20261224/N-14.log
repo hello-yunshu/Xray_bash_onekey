@@ -1,8 +1,8 @@
 matrix_id: N-14
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "34bd1d62357e2990320cff9c45ec2bfcfadc1c5a4ff793dddde630ff94e857c4", "idleleo-candidate": "c937a9385588e68e564ed1c4d48d95eb3bf549a5ef8ddb3d8181cb9fda5aa3d2", "idleleo-recover": "2d191962f70f4e8200abd1134a2ccc08e2602c2d03218e3bb75572ad1bd59961", "parity-adapter": "6d2cfbe51c88fd4f92b4c1eaa9c92f3be6bad223aa0041efb0576040d72d7842"}
+binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T15:30:25Z
+generated_at: 2026-12-24T17:43:17Z
 result: PASS
 
 assertions:
@@ -60,13 +60,13 @@ aborted; nothing was changed
   [PASS] geodata schedule run rc=0 -- rc=0 out={
   "schemaVersion": 1,
   "root": "<WORK>/cases/N-14<HOME>",
-  "startedAt": "2026-12-24T15:30:24Z",
+  "startedAt": "2026-12-24T17:43:16Z",
   "results": [
     {
       "job": "geodata-refresh",
       "result": "ok",
       "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
-      "at": "2026-12-24T15:30:24Z"
+      "at": "2026-12-24T17:43:16Z"
     }
   ]
 }
@@ -91,9 +91,14 @@ aborted; nothing was changed
 
   [PASS] checksum mismatch fails and preserves previous assets/version -- rc=1 result=failed detail=geoip.dat: sha256 mismatch (downloaded 6e7311e1e0f669e1b4b02523ccb22ec30eafab4f7471d300ccbf400fc84f489a, release says 0000000000000000000000000000000000000000000000000000000000000000); keeping the previous file
   [PASS] configured URL served checksum and both asset paths -- [('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat'), ('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat'), ('GET', '/v20261225/geoip.dat.sha256sum'), ('GET', '/v20261225/geoip.dat')]
+  [PASS] geodata restart failure reports failed job and restores previous generation assets/version -- rc_rns=0 out=GEO_ROLLBACK_RC=1
+ err= stderr= res={'job': 'geodata-refresh', 'result': 'failed', 'detail': 'geoip.dat=19 bytes geosite.dat=21 bytes version=vrestart; staged assets accepted by xray run -test; systemctl restart xray failed (exit 1): simulated restart failure; previous GeoData generation restored', 'at': '2026-12-24T17:43:17Z'} slog=is-active xray
+restart xray
+restart xray
+ req=[('GET', '/vrestart/geoip.dat.sha256sum'), ('GET', '/vrestart/geoip.dat'), ('GET', '/vrestart/geosite.dat.sha256sum'), ('GET', '/vrestart/geosite.dat')]
 
 === command 1
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en xray block country add --value CN --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en xray block country add --value CN --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -136,7 +141,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en xray block apply --geodata-url http://127.0.0.1:57375/v20261224 --no-probe --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en xray block apply --geodata-url http://127.0.0.1:34973/v20261224 --no-probe --container --json
 exit_code: 2
 --- stdout ---
 
@@ -145,7 +150,7 @@ The operation was rejected. Review the original diagnostic below; no change is a
 applying traffic blocking rewrites routing rules and restarts xray; re-run with --yes to confirm
 
 === command 3 (block apply PTY confirmation aborted with n)
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en --json xray block apply --geodata-url http://127.0.0.1:57375/v20261224 --no-probe --container  # PTY input: 'n\n'
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en --json xray block apply --geodata-url http://127.0.0.1:34973/v20261224 --no-probe --container  # PTY input: 'n\n'
 env_overrides: {"TERM": "xterm"}
 exit_code: 1
 --- stdout ---
@@ -156,7 +161,7 @@ aborted; nothing was changed
 
 
 === command 4 (block apply with fixture geodata, confirmation --yes, idempotent re-apply)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-full/cases/N-14/rootns-wrapper.sh /tmp/xa-measured-rework-full/cases/N-14/ns-base /bin/sh /tmp/xa-measured-rework-full/cases/N-14/rootns-inner.sh
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-20837/cases/N-14/rootns-wrapper.sh /tmp/xa-measured-rework-20837/cases/N-14/ns-base /bin/sh /tmp/xa-measured-rework-20837/cases/N-14/rootns-inner.sh
 exit_code: 0
 --- stdout ---
 APPLY2RC=0
@@ -164,7 +169,7 @@ APPLY2RC=0
 
 
 === command 5
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en xray block apply --geodata-url http://127.0.0.1:42549/vbad --yes --no-probe --container --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en xray block apply --geodata-url http://127.0.0.1:42937/vbad --yes --no-probe --container --json
 exit_code: 1
 --- stdout ---
 {
@@ -197,27 +202,27 @@ exit_code: 1
     "missing": true
   },
   "configPath": "<WORK>/cases/N-14<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "ee4d988700c17d1bde80c8320b6b1fc1b25a040303c9f8848276a703091ffc7c",
-  "newSha256": "6194cd7768ba0e738c38875af2176f80e879c39a0e0551f73f7f5900a5d57bcf",
+  "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
+  "newSha256": "7c29d7a64b085d2e6803dfbfc2a84176dfa717bdeecc13ab9f898554a7b0e133",
   "serviceRestarted": false
 }
 --- stderr ---
 Operation failed: GeoData files geosite.dat, geoip.dat are missing and the download failed: geoip.dat: sha256 mismatch (downloaded [REDACTED TOKEN], release says [REDACTED TOKEN]); keeping the previous file; traffic blocking was not applied
 
 === command 6
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/N-14<HOME>",
-  "startedAt": "2026-12-24T15:30:24Z",
+  "startedAt": "2026-12-24T17:43:16Z",
   "results": [
     {
       "job": "geodata-refresh",
       "result": "ok",
       "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
-      "at": "2026-12-24T15:30:24Z"
+      "at": "2026-12-24T17:43:16Z"
     }
   ]
 }
@@ -225,19 +230,19 @@ exit_code: 0
 
 
 === command 7
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/N-14<HOME>",
-  "startedAt": "2026-12-24T15:30:24Z",
+  "startedAt": "2026-12-24T17:43:16Z",
   "results": [
     {
       "job": "geodata-refresh",
       "result": "ok",
       "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; all GeoData files are current and match release checksums",
-      "at": "2026-12-24T15:30:24Z"
+      "at": "2026-12-24T17:43:16Z"
     }
   ]
 }
@@ -245,19 +250,19 @@ exit_code: 0
 
 
 === command 8
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/N-14<HOME>",
-  "startedAt": "2026-12-24T15:30:24Z",
+  "startedAt": "2026-12-24T17:43:16Z",
   "results": [
     {
       "job": "geodata-refresh",
       "result": "ok",
       "detail": "geoip.dat=14 bytes geosite.dat=16 bytes version=v20261225; staged assets accepted by xray run -test; sandbox root, no service reload",
-      "at": "2026-12-24T15:30:24Z"
+      "at": "2026-12-24T17:43:16Z"
     }
   ]
 }
@@ -265,20 +270,28 @@ exit_code: 0
 
 
 === command 9
-$ /tmp/xa-measured-rework-full/bin/idleleo --root /tmp/xa-measured-rework-full/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
+$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/N-14/root --lang en schedule run --jobs geodata-refresh --json
 exit_code: 1
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/N-14<HOME>",
-  "startedAt": "2026-12-24T15:30:24Z",
+  "startedAt": "2026-12-24T17:43:16Z",
   "results": [
     {
       "job": "geodata-refresh",
       "result": "failed",
       "detail": "geoip.dat: sha256 mismatch (downloaded 6e7311e1e0f669e1b4b02523ccb22ec30eafab4f7471d300ccbf400fc84f489a, release says 0000000000000000000000000000000000000000000000000000000000000000); keeping the previous file",
-      "at": "2026-12-24T15:30:24Z"
+      "at": "2026-12-24T17:43:16Z"
     }
   ]
 }
+--- stderr ---
+
+
+=== command 10 (N-14 geodata restart failure rollback in real-root namespace)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-20837/cases/N-14/rootns-wrapper.sh /tmp/xa-measured-rework-20837/cases/N-14/ns-base /bin/sh /tmp/xa-measured-rework-20837/cases/N-14/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+GEO_ROLLBACK_RC=1
 --- stderr ---

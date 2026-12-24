@@ -1,10 +1,10 @@
 matrix_id: C-377-A-134
 product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T15:44:48Z
+generated_at: 2026-12-24T17:53:34Z
 go: go version go1.27.4 linux/amd64
 mode: targeted Go/CLI test rerun for previously test-only matrix rows
 assertions:
   [PASS] command: go test ./internal/cli -run '^(TestConfigEditUUID5DerivesAndValidates|TestMenuConfigEditOffersUUID5Mapping)$' -count=1 -v
   exit_code: 0
-  observed: === RUN   TestConfigEditUUID5DerivesAndValidates | --- PASS: TestConfigEditUUID5DerivesAndValidates (0.01s) | === RUN   TestMenuConfigEditOffersUUID5Mapping | --- PASS: TestMenuConfigEditOffersUUID5Mapping (0.00s) | PASS
+  observed: === RUN   TestConfigEditUUID5DerivesAndValidates | --- PASS: TestConfigEditUUID5DerivesAndValidates (0.02s) | === RUN   TestMenuConfigEditOffersUUID5Mapping | --- PASS: TestMenuConfigEditOffersUUID5Mapping (0.00s) | PASS
   [PASS] targeted tests executed against product commit and matched row scope
