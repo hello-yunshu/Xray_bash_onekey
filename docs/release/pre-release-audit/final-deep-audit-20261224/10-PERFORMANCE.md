@@ -6,13 +6,13 @@
 
 | 指标 | 实测值 | 来源 |
 |---|---:|---|
-| Go 制品（linux-amd64） | 16,990,368 B；SHA256 `3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80` | `work/final-build-rework-20261224/manifest.json` |
+| Go 制品（linux-amd64） | 16,990,368 B；SHA256 `3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80` | `closure-evidence/measured-rework-20261224/final-build/manifest.json`（构建目录 `work/final-build-rework-20261224/`） |
 | Go 制品（linux-arm64，交叉编译） | 15,401,120 B；SHA256 `638215313c0a86dc28bf31ea6c2c3453416dfb829d16d9ba5e7d3bfff64ca135` | 同上 |
 | recover（amd64 / arm64） | 6,082,720 / 5,767,328 B；SHA256 `26304d22…` / `e3f2469f…` | 同上 |
-| 构建 | Go 1.27.4，vendor 离线、CGO_ENABLED=0、双架构，`sourceCommit=427025bc9de928e8dbfc4969c16a9bad9cd06367` | `work/final-build-rework.log` |
-| Go `--version` 启动（20 次） | 中位 33.91 ms，均值 33.89 ms，范围 30.21–37.54 ms | `closure-evidence/perf-startup.log` |
-| 共享宿主回归 | `go test ./... -count=1` 全包通过；端口夹具已改为临时端口/可注入 listener | `closure-evidence/go-test-all.log` |
-| 静态门禁 | `gofmt -l cmd internal` 空；`go vet ./...` 通过 | `closure-evidence/gofmt.log`、`go-vet.log` |
+| 构建 | Go 1.27.4，vendor 离线、CGO_ENABLED=0、双架构，`sourceCommit=427025bc9de928e8dbfc4969c16a9bad9cd06367` | `closure-evidence/measured-rework-20261224/final-build/build.log` |
+| Go `--version` 启动（20 次） | 中位 29.05 ms，均值 29.19 ms，范围 27.45–34.98 ms（20 次均 rc=0） | `closure-evidence/measured-rework-20261224/perf-startup.log`（绑定最终制品 SHA256 与 product_commit） |
+| 共享宿主回归 | `go test ./... -count=1` 全包通过；端口夹具已改为临时端口/可注入 listener | `closure-evidence/measured-rework-20261224/gates/go-test-all.log` |
+| 静态门禁 | `gofmt -l cmd internal` 空；`go vet ./...` 通过 | `closure-evidence/measured-rework-20261224/gates/gofmt.log`、`go-vet.log` |
 
 ## 2. 未完成项（真实限制）
 
