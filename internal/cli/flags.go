@@ -142,7 +142,7 @@ var commandFlags = map[string]flagSpec{
 	"xray logs show":    specOf([]string{"kind", "lines"}, "follow"),
 	"xray logs clean":   specOf(nil, "yes", "container"),
 	"xray logs rotate":  specOf(nil, "container"),
-	"xray traffic":      specOf([]string{"port", "interface", "duration"}),
+	"xray traffic":      specOf([]string{"port", "interface", "duration"}, "no-install-package"),
 	"xray nginx-files":  specOf([]string{"name", "upstream", "content", "host", "port", "weight"}, "container", "firewall"),
 	"xray target-probe": specOf([]string{"host", "port"}),
 	"xray block": specOf([]string{"path", "kind", "value", "geodata-url"},
