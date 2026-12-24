@@ -1,0 +1,43 @@
+{
+ "total": 447,
+ "matrixRows": 452,
+ "notApplicable": 5,
+ "bashCovered": 434,
+ "goOnly": 13,
+ "byResult": {
+  "BETTER": 17,
+  "EQUIVALENT": 382,
+  "INTENTIONAL_DIFFERENCE": 48
+ },
+ "byResultBash": {
+  "BETTER": 4,
+  "EQUIVALENT": 382,
+  "INTENTIONAL_DIFFERENCE": 48
+ },
+ "byResultGoOnly": {
+  "BETTER": 13
+ },
+ "bySeverity": {
+  "N/A": 273,
+  "P2": 57,
+  "P3": 122
+ },
+ "evidenceLevel": {
+  "实测": 154,
+  "静态推断": 298
+ },
+ "verifiedRows": 154,
+ "verifiedPassRows": 154,
+ "fixed": 388,
+ "pendingDecision": 0,
+ "authorizedIntentional": 48,
+ "p0Open": 0,
+ "p1Open": 0,
+ "p2Open": 0,
+ "p3Open": 0,
+ "goImplementationCoveragePct": 100.0,
+ "behaviorVerifiedCoveragePct": 34.5,
+ "bashEquivalenceOrBetterPct": 100.0,
+ "unverifiedPct": 0.0
+}
+MATCHES 05-FEATURE-PARITY-STATS.json

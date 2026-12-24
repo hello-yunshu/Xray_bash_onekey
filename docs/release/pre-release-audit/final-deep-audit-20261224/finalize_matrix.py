@@ -66,7 +66,7 @@ assert len(ids) == len(set(ids)), [k for k, v in collections.Counter(ids).items(
 assert set(r["Go Result"] for r in out) <= VALID
 for r in out:
     if r["Go Result"] == "INTENTIONAL_DIFFERENCE":
-        assert r["Decision Ref"] in ("N11", "R11"), r["ID"]
+        assert r["Decision Ref"] in ("N11", "R11", "USER-APPROVED-20261224"), r["ID"]
     if r["Go Result"] == "UNVERIFIED":
         assert r["Evidence Level"] == "未验证", r["ID"]
 

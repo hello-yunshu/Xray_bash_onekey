@@ -1,0 +1,14 @@
+### host
+Linux vefaas-ujuojcg1-fvjkb8acz9-dcmb7co44i1jsfs13qq0-sandbox 6.6.95.bck.4-rc6-amd64 #rc6 SMP Debian 6.6.95.bck.4-rc6 Thu Nov 19 15:10:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+### pid1
+  PID COMMAND         COMMAND
+    1 dumb-init       /usr/local/bin/dumb-init -c -- /bin/bash -c ulimit -Sn ${BYTEFAAS_FUNC_ULIMIT:-20480} && exec runtime-agent /opt/bytefaas/run.sh
+### systemctl is-system-running
+offline
+### systemd_units
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+### uid
+uid=1234(user) gid=1234(user) groups=1234(user)
+### sudo_root
+uid=0(root) gid=0(root) groups=0(root)

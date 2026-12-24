@@ -1,0 +1,2 @@
+go --version ms median/mean/min/max 33.91 33.89 30.21 37.54
+Bash v3.3.7 installer has no --version flag (rc=1); no safe interactive baseline benchmark performed.

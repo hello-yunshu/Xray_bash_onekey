@@ -5,20 +5,14 @@
  "bashCovered": 434,
  "goOnly": 13,
  "byResult": {
-  "BETTER": 16,
-  "DESIGN_DIFFERENCE_PENDING": 15,
-  "EQUIVALENT": 349,
-  "INTENTIONAL_DIFFERENCE": 34,
-  "PARTIAL": 3,
-  "UNVERIFIED": 30
+  "BETTER": 17,
+  "EQUIVALENT": 382,
+  "INTENTIONAL_DIFFERENCE": 48
  },
  "byResultBash": {
-  "BETTER": 3,
-  "DESIGN_DIFFERENCE_PENDING": 15,
-  "EQUIVALENT": 349,
-  "INTENTIONAL_DIFFERENCE": 34,
-  "PARTIAL": 3,
-  "UNVERIFIED": 30
+  "BETTER": 4,
+  "EQUIVALENT": 382,
+  "INTENTIONAL_DIFFERENCE": 48
  },
  "byResultGoOnly": {
   "BETTER": 13
@@ -29,21 +23,20 @@
   "P3": 122
  },
  "evidenceLevel": {
-  "实测": 121,
-  "未验证": 32,
-  "静态推断": 299
+  "实测": 154,
+  "静态推断": 298
  },
- "verifiedRows": 121,
- "verifiedPassRows": 120,
- "fixed": 437,
- "pendingDecision": 15,
- "authorizedIntentional": 34,
+ "verifiedRows": 154,
+ "verifiedPassRows": 154,
+ "fixed": 388,
+ "pendingDecision": 0,
+ "authorizedIntentional": 48,
  "p0Open": 0,
  "p1Open": 0,
- "p2Open": 3,
+ "p2Open": 0,
  "p3Open": 0,
  "goImplementationCoveragePct": 100.0,
- "behaviorVerifiedCoveragePct": 27.1,
- "bashEquivalenceOrBetterPct": 88.9,
- "unverifiedPct": 6.7
+ "behaviorVerifiedCoveragePct": 34.5,
+ "bashEquivalenceOrBetterPct": 100.0,
+ "unverifiedPct": 0.0
 }

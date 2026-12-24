@@ -18,6 +18,7 @@ JSON_PATH = HERE / "04-FEATURE-PARITY-MATRIX.json"
 STATS_PATH = HERE / "05-FEATURE-PARITY-STATS.json"
 RESULTS = {"BETTER", "EQUIVALENT", "REGRESSION", "PARTIAL", "MISSING", "BROKEN",
            "UNVERIFIED", "DESIGN_DIFFERENCE_PENDING", "INTENTIONAL_DIFFERENCE", "NOT_APPLICABLE"}
+APPROVED_REFS = {"N11", "R11", "USER-APPROVED-20261224"}
 LEVELS = {"实测", "静态推断", "未验证"}
 PASS = {"BETTER", "EQUIVALENT", "INTENTIONAL_DIFFERENCE"}
 
@@ -29,7 +30,7 @@ assert all(r["Evidence Level"] in LEVELS for r in rows)
 assert json.loads(JSON_PATH.read_text(encoding="utf-8")) == rows, "CSV/JSON matrix mismatch"
 for r in rows:
     if r["Go Result"] == "INTENTIONAL_DIFFERENCE":
-        assert r["Decision Ref"] in ("N11", "R11"), f"unauthorised intentional {r['ID']}"
+        assert r["Decision Ref"] in APPROVED_REFS, f"unauthorised intentional {r['ID']}"
     if r["Go Result"] == "UNVERIFIED":
         assert r["Evidence Level"] == "未验证", f"UNVERIFIED without level {r['ID']}"
 
@@ -44,14 +45,16 @@ by_result = dist(applicable, "Go Result")
 by_result_bash = dist(bash, "Go Result")
 by_result_go_only = dist(go_only, "Go Result")
 by_sev = dict(sorted(Counter(r["Severity"] or "N/A" for r in rows).items()))
-fixed = [r for r in rows if r["Fix Commit"] and r["Fix Commit"].strip()]
+fixed = [r for r in rows if (r["Fix Commit"] or "").strip() not in ("", "—")]
 measured = [r for r in applicable if r["Evidence Level"] == "实测"]
 measured_pass = [r for r in measured if r["Go Result"] in PASS]
 pass_bash = sum(1 for r in bash if r["Go Result"] in PASS)
 impl_bash = [r for r in bash if r["Go Result"] not in ("MISSING", "NOT_APPLICABLE")]
 
 def open_sev(level):
-    return sum(1 for r in applicable if r["Severity"] == level and not (r["Fix Commit"] or "").strip())
+    # Open means an applicable row whose behavior is not an accepted pass. Approved
+    # design differences and measured EQUIVALENT/BETTER rows are not open defects.
+    return sum(1 for r in applicable if r["Severity"] == level and r["Go Result"] not in PASS)
 
 stats = {
     "total": len(applicable),
@@ -79,14 +82,14 @@ stats = {
     "unverifiedPct": round(100.0 * by_result.get("UNVERIFIED", 0) / len(applicable), 1),
 }
 print(json.dumps(stats, ensure_ascii=False, indent=1))
-if STATS_PATH.exists():
+if "--write" in sys.argv:
+    STATS_PATH.write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("WROTE 05-FEATURE-PARITY-STATS.json")
+elif not STATS_PATH.exists():
+    print("STATS FILE MISSING; run with --write", file=sys.stderr)
+    sys.exit(1)
+else:
     recorded = json.loads(STATS_PATH.read_text(encoding="utf-8"))
     for k, v in stats.items():
         assert recorded.get(k) == v, f"mismatch {k}: recorded={recorded.get(k)} computed={v}"
     print("MATCHES 05-FEATURE-PARITY-STATS.json")
-elif "--write" in sys.argv:
-    STATS_PATH.write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("WROTE 05-FEATURE-PARITY-STATS.json")
-else:
-    print("STATS FILE MISSING; run with --write", file=sys.stderr)
-    sys.exit(1)

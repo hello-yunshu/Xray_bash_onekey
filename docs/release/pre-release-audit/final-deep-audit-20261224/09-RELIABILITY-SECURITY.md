@@ -1,27 +1,28 @@
 # 09 — 可靠性与安全工程审计
 
-证据来源：`work/agents/def/report.md`、`work/agents/def/findings.json`、`work/evidence/sec01-live-verification.log`、`work/agents/def/evidence/`。
+最终代码提交：`313acefcb0185f76bd0e526ae0e6a58bfc68b266`。证据目录：`closure-evidence/`。
 
-## 1. 上轮重点遗留项收口复核
+## 1. 重点遗留项收口
 
-| 项 | 本轮证据 | 结论 |
+| 项 | 本轮结果 | 证据 / 限制 |
 |---|---|---|
-| **SEC-01** 外部 Nginx 清单 Ed25519 验签 | 源码：`nginx.FetchManifest` 与缓存读取均调用 `release.VerifyManifest`，缺签名/错格式/长度不是 64B/公钥不符/篡改全部 fail-closed；env 覆盖仅测试/break-glass。Main 实测下载外部仓库最新 `v2026.12.22.7918` 的 `release-manifest.json`（sha256 `881ab520…`），`scripts/preflight_manifest_signature.sh ... internal/release/signature.go` 输出 `manifest carries a valid ed25519 signature`、rc=0；清单 digest 与发布 `SHA256SUMS` 一致（`sec01-live-verification.log`） | 产品侧与当前线上 release 均通过；持续签名流水线属外部未知（DEF-F-001，P1 外部验证门禁） |
-| **G08** 分享/Clash 落盘 | `shareinfo.go` 原子写（temp+fsync+rename+0600）、多入站/去重/告警保留。发现 user 变更路径吞掉落盘错误，已由 `f93a185ec` 统一 `refreshShareInfo` 警告并在 `8f51de4c4` 通过 i18n；新增失败注入回归 `TestUserAddReportsShareInfoWriteFailure` | 代码缺陷已修；真实多入站主机落盘路径仍 UNVERIFIED |
-| **N02** Nginx 更新三层回滚 | `componentupdate/update.go:536-634`：layer1 本地备份恢复+健康/重启→layer2 Nginx `tested_version` 验签清单→layer3 fail-closed 停服保留诊断与备份；返回 RollbackLayer/Diagnostics | 代码层闭合；真实 systemd 重启故障注入 UNVERIFIED |
-| **W03** 按组件持久失败记录 | `schedule/failures.go` 按组件+版本+清单身份持久化、抑制、清除，status/CLI 展示；`ab4b9d7e3` 修复上层把 failed 覆盖成 degraded 的缺陷，回归测试通过 | 代码层闭合；真实定时器失败-重试链路 UNVERIFIED |
+| **C-315** Shell 版本配置同步 | 已修复为 EQUIVALENT：Go 版本变化同步已有 Bash `install_config.json.shell_version`，保留其他字段与 metadata 快照，事务失败回滚 | `eb23483a6`；`internal/store/legacyconfig_test.go`、`internal/deploy/c315_shellversion_test.go`、`internal/legacybridge/shellversion_roundtrip_test.go` |
+| **N-01/N-03/N-17** Nginx 片段管理 | 已关闭：配置菜单内可列/建/改/删片段；引导式 upstream 支持 host/port/weight；菜单接入 balance/serverNames；防火墙 IPv4/IPv6 追加幂等、失败回滚片段 | `eb23483a6`；`menu_nginx_files_test.go`、`nginxupstream_test.go`、`ensure_port_test.go` |
+| **F20** Fail2ban 安装 | 已补齐不弱于 Bash：真实 root 主机默认调用 apt-get/dnf/yum/apk 安装 fail2ban，`--no-install-package` 可关闭；沙箱不调用系统包管理器 | `internal/deploy/fail2ban_package_test.go`；全量测试通过 |
+| **F25** TCP/BBR 优化 | 本地、显式 `--confirm`、事务式 sysctl/BBR，保留失败回滚；不下载执行远端 tcp.sh。80/80 夹具通过 | `closure-evidence/F25.log`；安全语义差异未新增批准，单独请用户裁决（ISSUE-02） |
+| **SEC-01** 外部 Nginx 验签 | 重新下载 `v2026.12.22.7918` 的 `release-manifest.json` 与 `SHA256SUMS`：Ed25519 验签通过；manifest 两个资产 SHA256 与 SHA256SUMS 一致 | `closure-evidence/sec01-live/verify.log`、`release-manifest.json`、`SHA256SUMS`；GitHub API `releases/latest` 返回 403（匿名限流），直接按当前线上 tag 验证 |
+| **DEF-E-003** 备份恢复清理面 | 已修复：恢复按托管配置树裁剪归档外残留并保存回滚快照 | `313acefcb`；`TestRestorePrunesStaleManagedTreeFilesAndRollsBack` |
+| **DEF-F-003** 无 ldflags 版本回退 | 已修复：新增 `internal/buildinfo`，无注入时从构建信息解析，否则回退 `dev`；不伪装固定版本 | `internal/buildinfo/buildinfo.go`、`cli.CurrentVersion()`；F27 29/29 通过 |
+| **N02 / W03 / G08** | 代码层修复保持：Nginx 三层回滚、按组件失败记录、分享落盘告警；本轮全量回归通过 | `go test ./...`；真实 systemd 故障注入仍属外部门禁 |
 
 ## 2. 权限、敏感信息与执行边界
 
-- 运行配置、备份归档、分享文件均 0600；事务 journal/失败记录 0640；恢复强制 0600。
-- 外部命令层无 shell、固定 PATH、超时 + WaitDelay、环境清洗、输出正则脱敏（私钥/URI/token/UUID/bearer/EAB/TSIG 等）；审计轨迹仅留参数名和全 argv 指纹。
-- 备份拒绝逃逸/链接/设备；Nginx 片段写路径/名称校验、`nginx -t` 与 reload 回滚。
-- 自定义证书 fail-closed：未标记的已有证书对在非 `--takeover` 下拒绝覆盖，Renew 走同一 Issue 保护。
-- 未发现远程可利用 RCE、默认配置注入、明文密钥落盘或不可恢复写坏配置；P0=0，已复现 P1=0。
+- 运行配置、备份归档、分享文件 0600；事务 journal 0640；恢复强制 0600；外部命令固定 PATH、无 shell、超时与输出脱敏保持。
+- Nginx 片段写路径/名称校验、`nginx -t` 与 reload 失败回滚保持；新增 upstream 过程中的防火墙失败会回滚新片段。
+- ACME：隔离单测覆盖 HTTP-01/DNS-01/EAB 配置校验、DNS provider hook、RFC2136 TSIG、EAB 注册、证书替换与 reload 失败恢复（`closure-evidence/30-unverified-and-fixes.log`）；未使用生产 CA 凭据或真实生产服务器。
+- 未发现 P0/P1 产品缺陷；矩阵中 P0–P3 未解决计数均为 0。
 
-## 3. 可靠性与外部门禁
+## 3. 外部验证边界
 
-- **DEF-F-001（P1，外部）**：当前沙箱无法验证外部 Nginx 仓库未来持续产出有效签名清单；本轮已实测当前最新 release 有效，风险降为持续运维验证。真实签名的生产私钥本轮未接触。
-- **DEF-D-001（P1，外部）**：真实 root/systemd 全新安装、开机自启、真实 Xray/Nginx 进程与通信未在本沙箱执行（无 root/systemd/Docker/真实 xray）。
-- **DEF-D-002（P1，外部）**：真实公网 ACME（HTTP-01/DNS-01/EAB）未实测；本地仿真/单测只证明代码路径。
-- 其余 P2/P3：备份恢复叠加清理面有限（DEF-E-003）；测试端口不密闭（DEF-F-002）；源码回退版本 0.2.0-phase04（DEF-F-003）；无新增严重安全缺陷。
+- **DEF-F-001**：当前线上 manifest 验签与哈希链有效；未来持续签名依赖外部发布流水线，建议作为发布前门禁并在外部仓库增加监控，而非由本仓保管私钥。
+- **DEF-D-001/DEF-E-001/DEF-D-002**：真实 systemd 全量验收、真实存量迁移、公网 ACME 续签均受当前容器环境（无 systemd PID 1、无公网测试域名/CA 凭据）阻塞，见 `13-REMAINING-LIMITATIONS.md`。

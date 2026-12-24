@@ -1,36 +1,35 @@
 # 11 — 历史测试与 CI 真实性审计
 
-## 1. 核心结论
+最终代码提交：`313acefcb0185f76bd0e526ae0e6a58bfc68b266`（本地分支 `fix/final-deep-audit-20261224-closure`）。证据目录：`closure-evidence/`。
 
-**历史门禁不能直接作为最终候选通过证据。** 仓库内 VM8 证据（F01–F28 28/28、L0 83/83、P0 17/17 等）绑定提交 `4be66828eced67b47cfac8ca1037d09e042b9f95`（2026-12-23，`linux/arm64`），不是 rc.3 `71b81185`，更不是本轮修复 HEAD `8f51de4c4`；其后有 13 个提交，涉及 `container.go`、`flags.go`、`deploy.go`、`nginxcap.go` 及 F01/F21/F22/F24 夹具。该缺口定级 **P1（关键测试不可信/证据未绑定）**，必须在最终候选重跑并绑定 commit + 二进制 SHA256。
+## 1. 夹具与门禁真实性修复
 
-## 2. 本轮逐项反向复核
-
-| 项 | 复核结果 | 判定 |
+| 问题 | 处理 | 结果 |
 |---|---|---|
-| F01–F28 台账 28/28 | `feature_contracts.json` 28 条、集合一致；26 `VERIFIED_GO_PARITY`、2 `APPROVED_SAFE_DIVERGENCE`（F20/F25）。但 run.json 仅 `{rc, seconds}`，不绑定 HEAD；F20/F25 历史批准不属本轮 §0 | 台账结构通过；执行证据 **UNVERIFIED**；F20/F25 待裁决 |
-| P0 17/17、L0 83/83、双机中转 6/6 | 属历史脚本/夹具计数，本轮未在无 root/无第二节点环境重跑 | **UNVERIFIED** |
-| VM8 真实 root 证据 | 绑定旧 `4be66828`；不含本轮 3 个修复 | **UNVERIFIED（P1 门禁）** |
-| 测试夹具真实性 | F25 仍用模拟内核/sysctl；gap 扫描可能把记录缺失计 PASS；F02 有基线比较但依赖夹具 | 部分不可信，需在真实宿主复核 |
-| 测试密闭性 | `internal/xraycfg` 6 项、`internal/deploy` 13 项在共享 VM 因宿主 8080/10080 被占失败；其余 31 个 Go 包通过 | 测试设计缺陷 P2，非产品回归 |
-| i18n 门禁 | 冻结 main `container.go:108` 未分类（已 `ab4b9d7e3`）；G08 修复初版引入 3 处 `warning:`（已 `8f51de4c4`）；最终 HEAD 通过 186 源/1707 消息 | 已关闭；门禁只在 PR/手动触发，**push main 不触发** |
-| `go-i18n.yml` | verify 含 unittest/用户消息/translate/`go test ./internal/i18n ./internal/cli` | 结构真实；建议增加 push main 覆盖 |
-| privacy-guard | `check_evidence_hygiene.py --mask .` 实测 0 findings / 11269 files | 通过 |
-| `recompute_stats.py` | 新脚本重算矩阵输出 **MATCHES**，452 唯一 ID，枚举/授权校验通过 | 通过 |
-| 关键 Actions（远端页面） | #253/main `2a446f6`：real-root change acceptance、production parity、preview qualification、parity stage gate、Privacy Guard、Test Install 均 SUCCESS；Publish Go bridge assets、Sync Rill Canonical SUCCESS | 只能证明该远端提交；**不覆盖本地 `ab4b9d7e3/f93a185ec/8f51de4c4`** |
-| 本地凭据/网络 | 无 GitHub 写凭据，REST 匿名配额 0；不能推审计分支或触发新 CI | 最终候选 CI 复跑需人工/后续授权 |
+| `internal/xraycfg`、`internal/deploy` 依赖宿主 8080/10080 | xraycfg 加 `stubCanBind`；deploy 加 `editPortAvailable` seam + `tempEditPort(t)` 临时端口；nginxcap/probe 用临时端口 | `go test ./... -count=1` 全部通过，可重复 |
+| F25 模拟内核/sysctl 夹具可能缺记录仍 PASS | `fixture_support.py` 零断言时 `bad("no assertions recorded")`；F25 校验 `proc/sys` 模拟文件为普通文件且非 symlink、`baseline-absence.json` 记录完整 | `closure-evidence/F25.log`：80 passed / 0 failed |
+| gap 扫描把记录缺失计 PASS | `run_gate_inventory.py` 在 rc=0 但 `_passed_count` 缺失/<=0 时判 FAIL，并给出 missing evidence | 代码已修复；本轮未重跑完整 preview gate |
+| 无 ldflags 版本固定回退 | `internal/buildinfo` + `cli.CurrentVersion()`，测试/夹具用 `dev` | F27 用未注入版本二进制 29/29 通过（`closure-evidence/F27.log`） |
 
-## 3. 本轮实际跑过并留痕的门禁
+## 2. 本轮实际运行并留痕的门禁
 
-- `gofmt -l cmd internal`：空。
-- `go vet ./...`：rc=0。
-- `python3 i18n/tools/check_go_user_messages.py`：通过，186 个产品 Go 源。
-- `python3 -m unittest i18n.tests.test_go_public_messages_inventory`：通过。
-- `python3 i18n/tools/translate_go.py --check`：1707 messages validated。
-- `go test ./internal/cli ./internal/schedule ./internal/componentupdate -count=1`：通过（日志 `work/evidence/final-gates-8f51.log`）。
-- `go test ./internal/cli ./internal/schedule`、定向 `internal/xraycfg`/backup 等见 `work/evidence/`；`xraycfg` 全包受宿主端口占用影响，未记为产品失败。
-- 最终二进制：`work/final-build/manifest.json` 绑定 `sourceCommit=8f51de4c4db07b43271857e3ae39bb8fe1b139db`、go1.27.4、amd64/arm64 交叉编译；冒烟 `xray generate` 实测 rc=0、配置 0600。
+- `gofmt -l cmd internal`：空（`closure-evidence/gofmt.log`）。
+- `go vet ./...`：通过（`closure-evidence/go-vet.log`）。
+- `go test ./... -count=1`：全部包通过（`closure-evidence/go-test-all.log`）。
+- 定向回归（原 30 项 UNVERIFIED、C-315、Nginx 菜单/上游/防火墙、F20、备份恢复）：通过（`closure-evidence/30-unverified-and-fixes.log`）。
+- i18n：`check_go_user_messages.py` 190 源通过；`translate_go.py --check` 1722 消息通过；Python 回归 58 tests OK（`closure-evidence/i18n-*.log`）。
+- 隐私/证据卫生：`check_evidence_hygiene.py --mask .` 0 findings / 11395 files（`closure-evidence/privacy-guard.log`）。
+- 统计：`recompute_stats.py` 输出 `MATCHES`（`closure-evidence/recompute-stats.log`）。
+- PTY：6 语言 × 6 宽度 36 例 + 2 降级例 + 已安装态 24 例，均 0 溢出/0 替换符/0 泄漏 key（`closure-evidence/pty-matrix.json`、`pty-screens.json`）。
+- 制品：`work/final-build-closure/manifest.json`，`sourceCommit=313acefcb`；`SHA256SUMS` 与二进制哈希见 `05`/`10`/最终回复。
+- `git diff --check`：通过（`closure-evidence/git-diff-check.log`）。
+
+## 3. 仍未完成的 CI / 环境门禁
+
+- **真实 root/systemd**：当前容器 PID 1 非 systemd，`systemctl is-system-running` 不可用；F01–F28、P0 17/17、L0 83/83、Go real-root change acceptance 未在当前最终提交重跑。证据 `closure-evidence/real-systemd-blocker.log`。arm64 本轮仅有交叉编译制品，无实机/QEMU 运行。
+- **最终提交绑定 CI**：未推送、未创建 PR（无用户明确推送授权/无 GitHub 写凭据），故 go-i18n、privacy-guard、real-root change acceptance、production parity、preview qualification、parity stage、Test Install、recompute stats 等 workflow 未在远端绑定 `313acefcb` 运行；历史 SUCCESS 属于旧提交，不计为最终证据。
+- **历史 preview 全量重跑**：本轮只重跑 F25/F27 关键夹具和 Go 全量测试，未重跑完整 preview gate；不把旧证据冒充最终提交证据。
 
 ## 4. 结论
 
-i18n 与统计门禁已恢复绿色；但真实 root/存量迁移/公网 ACME/arm64 执行与历史 28/28 证据重绑未完成，pytest/go test 全量在共享 VM 受宿主端口影响。**最终候选尚未拥有完整、绑定 SHA 的验收证据集，这是 RC 结论必须写成“条件式”的主要 P1 原因。**
+本地可执行门禁（格式、静态检查、全量 Go 测试、i18n、隐私、统计、关键夹具、构建、PTY）已在最终代码提交上通过；真实 systemd、完整 preview 与远端 CI 仍需在有权限/有 systemd 的环境完成，属于明确外部阻塞。

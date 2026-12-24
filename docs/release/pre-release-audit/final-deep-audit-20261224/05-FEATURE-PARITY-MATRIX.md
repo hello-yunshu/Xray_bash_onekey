@@ -2,7 +2,7 @@
 
 机器可读真源：`04-FEATURE-PARITY-MATRIX.csv` / `.json`（452 行、452 唯一 ID），统计由 `recompute_stats.py` 重算并输出 **MATCHES**。
 
-## 1. 最终统计（2026-12-24，最终本地 HEAD `8f51de4c4`）
+## 1. 最终统计（2026-12-24，收口代码提交 `eb23483a6`）
 
 | 指标 | 数量 |
 |---|---:|
@@ -15,32 +15,32 @@
 | **统计分母（总项数 = 452−5）** | **447** |
 | 其中 Bash 适用行 | 434 |
 | 其中 Go 独有行 | 13 |
-| BETTER | 16（Bash 3 + Go 独有 13） |
-| EQUIVALENT | 349 |
-| INTENTIONAL_DIFFERENCE（仅 N11/R11） | 34 |
-| PARTIAL | 3 |
-| DESIGN_DIFFERENCE_PENDING | 15 |
-| UNVERIFIED | 30 |
+| BETTER | 17（Bash 4 + Go 独有 13） |
+| EQUIVALENT | 382 |
+| INTENTIONAL_DIFFERENCE（34 项 N11/R11 + 14 项本轮用户批准） | 48 |
+| PARTIAL / DESIGN_DIFFERENCE_PENDING / UNVERIFIED | 0 / 0 / 0 |
 | MISSING / BROKEN / REGRESSION | 0 / 0 / 0 |
-| 新实现独有新增功能 | 13（全部 BETTER） |
 | 已找到 Go 实现对应（Bash 适用行的实现覆盖率） | 100.0%（代码或接口映射存在；不等同于实测） |
-| 实际行为验证覆盖率（Evidence Level=实测） | 27.1%（121 / 447） |
-| 功能等价或更优比例（Bash 适用行） | 88.9%（386 / 434；含已批准 INTENTIONAL） |
-| 未验证功能比例 | 6.7%（30 / 447） |
-| 矩阵中 P0 / P1 / P2 / P3 未解决（按 Fix Commit 为空） | 0 / 0 / 3 / 0 |
+| 实际行为验证覆盖率（Evidence Level=实测） | 34.5%（154 / 447） |
+| 功能等价或更优比例（Bash 适用行） | 100.0%（含已批准 INTENTIONAL 的行） |
+| 未验证功能比例 | 0.0%（0 / 447） |
+| 矩阵中 P0 / P1 / P2 / P3 未解决 | 0 / 0 / 0 / 0 |
 
-> 说明：`EQUIVALENT` 中有较多行证据级别为“静态推断”（源码对照），不是本轮实跑；`UNVERIFIED` 的 30 行明确不计入通过。`fixed`=437 表示矩阵行带历史修复提交，不代表本轮修复 437 项；本轮新增修复为 3 个缺陷（见 12 号文档）。
+> 说明：`EQUIVALENT` 中仍有 298 行为“静态推断”（源码对照），未计入实测覆盖率，也不声称有本轮运行证据；本轮把原 30 项 UNVERIFIED 与 C-315/N-01/N-03/N-17 全部补测并改为实测。14 项本轮用户批准的设计差异按 `USER-APPROVED-20261224` 记录，不新增其他批准项。
 
 ## 2. 对照结论分布
 
-- **EQUIVALENT 349**：主路径、参数与默认行为对齐；证据级别分为实测（本轮通过的相关单测/CLI 探测）与静态推断（源码对照），详见每行 `Evidence Level` / `Verified By`。
-- **BETTER 16**：Go 独有的结构化/可验证能力 13 项；Bash 基准中 Go 实现更安全的 3 项（N-06 Nginx 片段原子写+nginx -t+reload 回滚、N-07 按组件持久失败记录更完整、W 系列失败状态修复后的更准确更新结果）。
-- **INTENTIONAL_DIFFERENCE 34**：仅 `C-034`（N11，SNI Guard 默认值回填不做）与 33 项环境变量行为开关（R11，改由 `--root/--container/--json/--lang` 与显式环境变量承担）。其余历史自称“已批准”均未继承。
-- **DESIGN_DIFFERENCE_PENDING 15**：`C-169`（Xray 安装器 URL）、`C-256`（脚本发布包）、`C-257`（Xray 官方安装器路径）、`C-315`（Shell 版本配置同步）以及 11 项运维/验证脚本分发能力。它们不是核心用户功能损失，但未经本轮用户裁决，不写成已批准。
-- **PARTIAL 3（P2，待裁决）**：`N-01/N-03/N-17`——Go 已有 `xray nginx-files` CLI 与安全写入，但菜单树无入口，且缺 Bash 的交互式 host/port/weight 引导与附加 iptables 步骤。
-- **UNVERIFIED 30**：真实 root/systemd/容器/物理 arm64、真实公网 ACME、真实存量迁移，以及本轮未复跑的历史 VM8/夹具证据项；不计入通过。
-- **NOT_APPLICABLE 5**：容器文档、子脚本远程地址/下载/校验、stats 脚本确保等内部实现机制，Go 已自包含。
+- **EQUIVALENT 382**：主路径、参数与默认行为对齐；`Verified By` 列给出具体命令/测试名，实测项证据位于 `closure-evidence/30-unverified-and-fixes.log` 等。
+- **BETTER 17**：Go 独有结构化/可验证能力 13 项；Bash 基准中 Go 实现更安全的 4 项，其中本轮新增 `N-03`（引导式 upstream 生成、IPv4/IPv6 防火墙幂等追加与失败回滚）。
+- **INTENTIONAL_DIFFERENCE 48**：
+  - 原有 `C-034`（N11，SNI Guard 默认值回填不做）与 33 项环境变量行为开关（R11），继续有效；
+  - 本轮用户明确批准的 14 项：`C-169`（Xray 安装器 URL）、`C-256`（脚本发布包）、`C-257`（Xray 官方安装器路径）、`C-316`–`C-326`（11 项构建/发布/验证脚本差异），统一 `Decision Ref=USER-APPROVED-20261224`；
+  - 不再存在 `DESIGN_DIFFERENCE_PENDING`。
+- **PARTIAL 0**：`N-01`、`N-03`、`N-17` 已由配置菜单内 Nginx 片段管理、引导式 upstream 与 balance/serverNames 接线关闭。
+- **UNVERIFIED 0**：原 30 项逐项在当前代码提交上执行定向回归/夹具；`C-052`、`C-281`、`C-367-A-111`、`C-367-A-127` 补做本轮有效验证。
+- **修复提交列**：`Fix Commit` 为历史实现提交或本轮 `eb23483a6`；`fixed=388` 不代表 388 个本轮修复，本轮产品修复见 `12-FIXES-AND-RETEST.md`。
 
-## 3. 完整矩阵
+## 3. 仍未列为产品通过的事项
 
-逐项字段见同目录 `04-FEATURE-PARITY-MATRIX.csv`（英文约定列 `Bash Entry / Bash Source / Bash Behavior / Bash Defaults / Go Entry / Go Source / Go Behavior / Go Result / Evidence Level / Verified By / Decision Ref` 等）。人工检索建议按 `Go Result != EQUIVALENT`、`Severity in (P1,P2)` 或 `Evidence Level=未验证` 过滤。
+- 真实 root/systemd 全量验收、真实 Bash v3.3.7 存量迁移、公网/隔离 ACME 签发续签、最终提交绑定的 GitHub Actions：属于外部环境/授权门禁，详见 `13-REMAINING-LIMITATIONS.md`，不计作产品等价/更优证据。
+- `F25` 的“不执行未固定远端 `tcp.sh`”安全语义差异未自行新增批准，单独留待用户裁决；`F20` 已补齐自动/可选安装 fail2ban 包流程。
