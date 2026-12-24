@@ -1,27 +1,27 @@
 
-[32m[OK][0m [42;30m Xray+Reality 安装 完成 [0m
+<ESC>[32m[OK]<ESC>[0m <ESC>[42;30m Xray+Reality 安装 完成 <ESC>[0m
 
-[33m[警告][0m [43;30m VLESS 目前分享链接规范为实验阶段, 请自行判断是否适用 [0m
+<ESC>[33m[警告]<ESC>[0m <ESC>[43;30m VLESS 目前分享链接规范为实验阶段, 请自行判断是否适用 <ESC>[0m
 
-[31m —————————————— Xray 配置信息 —————————————— [0m
-[31m 主机 (host):[0m <REDACTED-IP> 
-[31m 端口 (port):[0m 443 
-[31m UUIDv5 映射字符串:[0m d1fdf3db442
-[31m 用户id (UUID):[0m f76cd161-0732-5adc-9d85-303d38d71ddc
-[31m 加密 (encryption):[0m None 
-[31m 传输协议 (network):[0m raw 
-[31m 底层传输安全 (tls):[0m Reality 
-[31m 流控 (flow):[0m xtls-rprx-vision 
-[31m target:[0m www.cloudflare.com 
-[31m serverNames:[0m www.cloudflare.com 
-[31m privateKey:[0m 已生成并保存（不显示） 
-[31m publicKey (Password):[0m pKZ3yesVHXYabzhO8HI8wVXY5kIfY42vioxmp1RCTzU 
-[31m shortIds:[0m cb02d7009f7f35e7 
-[31m spiderX:[0m /static/ejsbbqo8.js 
+<ESC>[31m —————————————— Xray 配置信息 —————————————— <ESC>[0m
+<ESC>[31m 主机 (host):<ESC>[0m <REDACTED-IP> 
+<ESC>[31m 端口 (port):<ESC>[0m 443 
+<ESC>[31m UUIDv5 映射字符串:<ESC>[0m d1fdf3db442
+<ESC>[31m 用户id (UUID):<ESC>[0m f76cd161-0732-5adc-9d85-303d38d71ddc
+<ESC>[31m 加密 (encryption):<ESC>[0m None 
+<ESC>[31m 传输协议 (network):<ESC>[0m raw 
+<ESC>[31m 底层传输安全 (tls):<ESC>[0m Reality 
+<ESC>[31m 流控 (flow):<ESC>[0m xtls-rprx-vision 
+<ESC>[31m target:<ESC>[0m www.cloudflare.com 
+<ESC>[31m serverNames:<ESC>[0m www.cloudflare.com 
+<ESC>[31m privateKey:<ESC>[0m 已生成并保存（不显示） 
+<ESC>[31m publicKey (Password):<ESC>[0m pKZ3yesVHXYabzhO8HI8wVXY5kIfY42vioxmp1RCTzU 
+<ESC>[31m shortIds:<ESC>[0m cb02d7009f7f35e7 
+<ESC>[31m spiderX:<ESC>[0m /static/ejsbbqo8.js 
 
-[31m —————————————— Xray 链接分享 —————————————— [0m
-[31m URL 分享链接:[0m vless://f76cd161-0732-5adc-9d85-303d38d71ddc@[<REDACTED-IP>]:443?security=reality&flow=xtls-rprx-vision&fp=chrome&pbk=pKZ3yesVHXYabzhO8HI8wVXY5kIfY42vioxmp1RCTzU&sni=www.cloudflare.com&target=www.cloudflare.com&sid=cb02d7009f7f35e7&spx=/static/ejsbbqo8.js#240e%3A3a0%3A4052%3A2bde%3Ae853%3A840d%3Afaba%3Ab728+Reality%E5%8D%8F%E8%AE%AE
-[31m 二维码: [0m
+<ESC>[31m —————————————— Xray 链接分享 —————————————— <ESC>[0m
+<ESC>[31m URL 分享链接:<ESC>[0m vless://f76cd161-0732-5adc-9d85-303d38d71ddc@[<REDACTED-IP>]:443?security=reality&flow=xtls-rprx-vision&fp=chrome&pbk=pKZ3yesVHXYabzhO8HI8wVXY5kIfY42vioxmp1RCTzU&sni=www.cloudflare.com&target=www.cloudflare.com&sid=cb02d7009f7f35e7&spx=/static/ejsbbqo8.js#240e%3A3a0%3A4052%3A2bde%3Ae853%3A840d%3Afaba%3Ab728+Reality%E5%8D%8F%E8%AE%AE
+<ESC>[31m 二维码: <ESC>[0m
 █████████████████████████████████████████████████████████████████████████
 █████████████████████████████████████████████████████████████████████████
 ████ ▄▄▄▄▄ █▀▀█  ▀███▀█ ██ ▄ ▀▄█▀▀▄█ ▀▀▄ ▄█▀▄▀▄ █ ▀  ██ █▀█▄▀█ ▄▄▄▄▄ ████
@@ -60,8 +60,8 @@
 █████████████████████████████████████████████████████████████████████████
 █████████████████████████████████████████████████████████████████████████
 
-[31m —————————————— Clash 配置分享 —————————————— [0m
-[31m Clash 配置分享: [0m
+<ESC>[31m —————————————— Clash 配置分享 —————————————— <ESC>[0m
+<ESC>[31m Clash 配置分享: <ESC>[0m
 proxies:
 
   - name: VLESS-<REDACTED-IP>-tcp
@@ -80,5 +80,5 @@ proxies:
       short-id: cb02d7009f7f35e7
       spider-x: /static/ejsbbqo8.js
 
-[31m ——————————————————  END  —————————————————— [0m
+<ESC>[31m ——————————————————  END  —————————————————— <ESC>[0m
 
