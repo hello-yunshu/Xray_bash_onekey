@@ -1,1 +1,0 @@
-PASS: gofmt -l cmd internal (empty output)

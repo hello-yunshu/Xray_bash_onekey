@@ -1,0 +1,11 @@
+2026-12-24 18:21:19 [INFO] cmd=rill args=[auto status --json] rc=0
+2026-12-24 18:21:19 [INFO] cmd=rill args=[mode observe-only --json] rc=0
+2026-12-24 18:21:19 [INFO] cmd=rill args=[route-stage assist --json] rc=0
+2026-12-24 18:21:19 [INFO] cmd=rill args=[auto confirm --json] rc=0
+2026-12-24 18:21:19 [INFO] cmd=rill args=[auto revoke --json] rc=0
+2026-12-24 18:21:19 [INFO] cmd=rill args=[fuse-ack --json] rc=0
+2026-12-24 18:21:19 [INFO] cmd=rill args=[mode bogus] rc=2
+2026-12-24 18:21:19 [INFO] cmd=rill args=[install] rc=1
+2026-12-24 18:21:19 [INFO] cmd=rill args=[install --yes] rc=2
+2026-12-24 18:21:19 [INFO] cmd=rill args=[install --bundle /tmp/xray-gate/evfinal/inventory/F22/rill-work/bad-bundle.tar.gz --bundle-sha256 [REDACTED TOKEN] --yes] rc=8
+2026-12-24 18:21:19 [INFO] cmd=rill args=[uninstall] rc=1

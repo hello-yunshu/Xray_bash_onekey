@@ -1,0 +1,18 @@
+=== RUN   TestRestoreFileModeNeverWidensSensitiveFiles
+--- PASS: TestRestoreFileModeNeverWidensSensitiveFiles (0.00s)
+=== RUN   TestBackupScopeCoversHostAssetsAndRestoreHardens
+--- PASS: TestBackupScopeCoversHostAssetsAndRestoreHardens (0.03s)
+=== RUN   TestRestorePrunesStaleManagedTreeFilesAndRollsBack
+--- PASS: TestRestorePrunesStaleManagedTreeFilesAndRollsBack (0.01s)
+=== RUN   TestRestorePreservesXrayConfigGroupRead
+--- PASS: TestRestorePreservesXrayConfigGroupRead (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.075s
+=== RUN   TestBackupCreateVerifyRestoreRoundTrip
+--- PASS: TestBackupCreateVerifyRestoreRoundTrip (0.04s)
+=== RUN   TestBackupRefusesUnmarkedSandbox
+--- PASS: TestBackupRefusesUnmarkedSandbox (0.00s)
+=== RUN   TestBackupVerifyRejectsTamperedArchive
+--- PASS: TestBackupVerifyRejectsTamperedArchive (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.099s

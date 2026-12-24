@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "archive": "/etc/idleleo/backup/manual-20261224T100753Z.tar.gz",
+  "archiveSha256": "0a03febe576b04740c7f513fad77700e07e5e7ccedbb0b1285d30550af2f7145",
+  "bytes": 14248154,
+  "files": 16,
+  "createdAt": "2026-12-24T10:07:53Z",
+  "sensitive": true
+}

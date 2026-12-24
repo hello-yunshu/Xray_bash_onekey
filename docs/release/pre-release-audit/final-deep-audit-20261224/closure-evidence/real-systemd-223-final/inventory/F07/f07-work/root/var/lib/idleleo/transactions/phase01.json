@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1798107581793501585-1428360",
+    "state": "COMMITTED",
+    "target": "/tmp/xray-gate/evfinal/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "0d4879814e86897eacb8acdcff7c60ce63f117693833e03340d13feee2d392c5",
+    "newSha256": "c93cba8d1bfe8002d59c098890bca407a5105edd61fe991944986aca9a26f35c",
+    "startedAt": "2026-12-24T10:19:41Z",
+    "updatedAt": "2026-12-24T10:19:41Z"
+  },
+  {
+    "id": "1798107581834091248-1428371",
+    "state": "COMMITTED",
+    "target": "/tmp/xray-gate/evfinal/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "c93cba8d1bfe8002d59c098890bca407a5105edd61fe991944986aca9a26f35c",
+    "newSha256": "1b0f3d9a13d811e28dd53034bd1ee581b280642d7b7eea1dafd7931eae96cfcf",
+    "startedAt": "2026-12-24T10:19:41Z",
+    "updatedAt": "2026-12-24T10:19:41Z"
+  }
+]

@@ -13,14 +13,14 @@
 ## 2. 部分实现 / 待裁决（0 项产品缺口）
 
 - **PARTIAL 0**：`N-01`、`N-03`、`N-17` 已关闭——配置菜单内可列出/创建/编辑/删除 Nginx 片段；引导式 upstream 支持 host/port/weight；菜单可进入 balance 与 serverNames；防火墙 IPv4/IPv6 追加幂等，失败回滚新片段。
-- **DESIGN_DIFFERENCE_PENDING 0**：`C-315` 已改为 `EQUIVALENT`（Shell 版本配置同步）；14 项本轮用户批准差异已记 `INTENTIONAL_DIFFERENCE`（`USER-APPROVED-20261224`），未新增批准项。
+- **DESIGN_DIFFERENCE_PENDING 0**：`C-315` 已改为 `EQUIVALENT`（Shell 版本配置同步）；14 项本轮用户批准差异与用户追加确认的 `F25`/`ISSUE-02`（`C-053`）已记 `INTENTIONAL_DIFFERENCE`（`USER-APPROVED-20261224`），未自行新增其他批准项。
 - **UNVERIFIED 0**：原 30 项在当前代码提交 `eb23483a6` 上逐项实测并更新矩阵，证据集中在 `closure-evidence/30-unverified-and-fixes.log` 与各测试文件。
 
-## 3. 安全语义差异（不自行批准）
+## 3. 安全语义差异（已获用户确认）
 
-- `F25`：Go 不下载并执行未固定远端 `tcp.sh`，改为本地、显式 `--confirm`、事务式 sysctl/BBR 配置并保留失败回滚；`F25_test.py` 80/80 通过。该安全取舍与 Bash 存在语义差异，按要求不新增批准，单独列在 `13-REMAINING-LIMITATIONS.md` 请用户裁决。
+- `F25` / `ISSUE-02`：Go 不下载并执行未固定远端 `tcp.sh`，改为本地、显式 `--confirm`、事务式 sysctl/BBR 配置并保留失败回滚；`F25_test.py` 80/80 通过。用户 2026-12-24 明确确认接受该安全语义差异；矩阵 `C-053` 记 `INTENTIONAL_DIFFERENCE`（`USER-APPROVED-20261224`），为 14 项之外唯一新增的已批准差异。
 - `F20`：Fail2ban 安装已补齐：真实 root 主机默认尝试系统包管理器安装（apt-get/dnf/yum/apk），可用 `--no-install-package` 关闭；沙箱/非 root 不调用包管理器。本轮 `fail2ban_package_test.go` 与相关菜单/规则测试通过，不再弱于 Bash 正常安装能力。
 
 ## 4. 外部/环境门禁（非产品回归）
 
-真实 root/systemd 门禁已在局域网 Ubuntu 26.04.1 主机（192.168.3.223，systemd PID 1，隔离测试目录）完成：F01–F28 28/28 PASS、L0 83/83 MATCH、Go real-root change acceptance 8/8 PASS，证据见 `closure-evidence/real-systemd-223/`（当前矩阵 P0 实为 20 项，全部包含在 28/28 中；历史 P0 17/17 为旧口径）。隔离 ACME 续签/失败回滚也已在 .223 本机 Pebble 完成（51/0 PASS，见 `closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量迁移、最终提交绑定的远端 CI 仍未完成，原因与人工最小操作见 `13-REMAINING-LIMITATIONS.md`；这些不计为矩阵实测覆盖，也不伪装通过。
+真实 root/systemd 门禁已在局域网 Ubuntu 26.04.1 主机（.223，systemd PID 1，隔离测试目录）完成：F01–F28 28/28 PASS、L0 83/83 MATCH、Go real-root change acceptance 8/8 PASS，证据见 `closure-evidence/real-systemd-223/`（当前矩阵 P0 实为 20 项，全部包含在 28/28 中；历史 P0 17/17 为旧口径）。隔离 ACME 续签/失败回滚也已在 .223 本机 Pebble 完成（51/0 PASS，见 `closure-evidence/acme-local-pebble/`）。真实 Bash v3.3.7 存量迁移已在 `.87` WSL2 内 QEMU/KVM 独立 Ubuntu 24.04 VM 完成并关闭 GATE-02（`closure-evidence/gate02-vm87/`）；过程中发现并修复备份恢复 Xray 配置权限/daemon-reload 缺陷（`3e95f7a67`）。最终提交绑定的远端 CI 已获授权推送 PR #254，状态以最终 commit 的 checks 为准；arm64/QEMU 状态见 `13-REMAINING-LIMITATIONS.md`。

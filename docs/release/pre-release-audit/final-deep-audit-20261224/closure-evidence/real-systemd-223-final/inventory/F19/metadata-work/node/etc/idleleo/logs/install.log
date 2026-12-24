@@ -1,0 +1,2 @@
+2026-12-24 18:20:55 [INFO] cmd=bridge args=[deactivate] rc=2
+2026-12-24 18:20:56 [INFO] cmd=bridge args=[deactivate --export /tmp/xray-gate/evfinal/inventory/F19/metadata-work/exports/fresh.json] rc=0

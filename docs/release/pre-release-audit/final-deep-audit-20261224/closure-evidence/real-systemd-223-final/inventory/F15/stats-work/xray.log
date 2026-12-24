@@ -1,0 +1,12 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/24 18:20:21.860232 [Info] infra/conf/serial: Reading config: &{Name:/tmp/xray-gate/evfinal/inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json Format:json}
+2026/12/24 18:20:21.864861 [Warning] core: Xray 26.11.9 started
+2026/12/24 18:20:21.919036 from 127.0.0.1:56796 accepted http://127.0.0.1:33197/payload [http-in >> direct]
+2026/12/24 18:20:23.114733 from 127.0.0.1:50554 accepted tcp:127.0.0.1:40533 [api-in >> direct]
+2026/12/24 18:20:23.224437 from 127.0.0.1:50580 accepted tcp:127.0.0.1:40533 [api-in >> direct]
+2026/12/24 18:20:23.224744 from 127.0.0.1:50590 accepted tcp:127.0.0.1:40533 [api-in >> direct]
+2026/12/24 18:20:23.225582 from 127.0.0.1:50604 accepted tcp:127.0.0.1:40533 [api-in >> direct]
+2026/12/24 18:20:24.673803 from 127.0.0.1:43280 accepted tcp:127.0.0.1:40533 [api-in >> direct]
+2026/12/24 18:20:24.727220 from 127.0.0.1:43302 accepted tcp:127.0.0.1:40533 [api-in >> direct]
+2026/12/24 18:20:24.994850 from 127.0.0.1:43336 accepted tcp:127.0.0.1:40533 [api-in >> direct]

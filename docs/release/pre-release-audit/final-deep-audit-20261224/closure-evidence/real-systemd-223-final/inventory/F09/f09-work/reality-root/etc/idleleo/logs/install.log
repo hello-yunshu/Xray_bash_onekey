@@ -1,0 +1,28 @@
+2026-12-24 18:19:44 [INFO] cmd=xray args=[balance list --upstream reality] rc=0
+2026-12-24 18:19:44 [INFO] cmd=xray args=[balance list --upstream reality --json] rc=0
+2026-12-24 18:19:44 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.2 --port 8443 --weight 60 --json] rc=0
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host 192.168.3.223 --port 40795 --probe --json] rc=0
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance remove --upstream reality --host 192.168.3.223] rc=0
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.2 --port 8443 --weight 60] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance remove --upstream reality --host 10.0.0.2 --port 8443 --json] rc=0
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance remove --upstream reality --host 10.0.0.2 --port 8443] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance remove --upstream reality --host 127.0.0.1] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.3 --port 443] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host bad host --port 8443] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.3 --port 0] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.3 --port 65536] rc=1
+2026-12-24 18:19:45 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.3 --port 8443 --weight 101] rc=1
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.3 --port 8443 --weight -1] rc=1
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance list --upstream nope] rc=1
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.3 --port abc] rc=2
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance add --host 10.0.0.9 --port 8443] rc=2
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance list --upstream reality --bogus] rc=2
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.9 --port 8443] rc=0
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance remove --upstream reality --host 10.0.0.9 --port 9999] rc=1
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance remove --upstream reality --host 10.0.0.8 --port 8443] rc=1
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance remove --upstream reality --host 10.0.0.9] rc=0
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.7 --port 8443] rc=1
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.7 --port 8443] rc=0
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance remove --upstream reality --host 10.0.0.7] rc=0
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance list --upstream reality] rc=0
+2026-12-24 18:19:46 [INFO] cmd=xray args=[balance list --upstream reality --json] rc=0

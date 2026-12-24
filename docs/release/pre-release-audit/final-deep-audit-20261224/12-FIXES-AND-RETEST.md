@@ -1,6 +1,6 @@
 # 12 — 修复记录与回归证据
 
-最终分支：`fix/final-deep-audit-20261224-closure`；最终代码提交：`313acefcb0185f76bd0e526ae0e6a58bfc68b266`。相对审计基线 `8f51de4c4` 新增 2 个提交（`eb23483a6`、`313acefcb`）；原始分支 `audit/final-deep-audit-20261224` 保持不动。未推送、未创建 PR、未打 tag/Release、未切默认渠道。
+最终分支：`fix/final-deep-audit-20261224-closure`；最终代码提交：`3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31`，测试提交 `4af02b77136`。相对审计基线 `8f51de4c4` 新增提交包括 `eb23483a6`、`313acefcb`、`3bcb859e9`、`00fee20b4`、`e77d9abf8`、`1934fd0d5`、`3e95f7a67`、`4af02b771` 及证据提交；原始分支 `audit/final-deep-audit-20261224` 保持不动。已按用户授权推送分支并创建 PR #254（OPEN，未合并）；未打 tag/Release、未切默认渠道。
 
 ## 1. 本轮代码修复
 
@@ -15,6 +15,13 @@
 ### `313acefcb0185f76bd0e526ae0e6a58bfc68b266` — 备份恢复清理面收口
 - **DEF-E-003**：恢复时对托管配置树（`etc/idleleo/{conf,v1,schedule,scripts,alerts,acme}`、`usr/local/nginx/conf`、systemd drop-in）裁剪归档外残留，并保存回滚快照；新增 `TestRestorePrunesStaleManagedTreeFilesAndRollsBack`。
 
+### `3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31` — 真实存量迁移发现的备份恢复缺陷修复
+- **Xray 配置权限**：真实 Bash v3.3.7 → Go 迁移后在 `.87` QEMU VM 执行 `backup restore`，恢复 `/etc/idleleo/conf/xray/config.json` 被强制成 `0600 root:xray`，`User=xray` 的 `xray.service` 启动报 permission denied（exit 23）。修复：`restoreFileMode` 对该文件保留归档 group-read 位（最高 0640，仍拒绝 group/world write 与 world read），其他敏感文件维持 0600；`permissionFloor` 单独 cap 到 0640；回归 `TestRestoreFileModeNeverWidensSensitiveFiles`、`TestRestorePreservesXrayConfigGroupRead`。
+- **daemon-reload**：恢复替换 unit 后先执行 `systemctl daemon-reload`（非零退出即失败），再 restart xray/nginx；真实 VM 复测 `backup restore` RC=0、xray active。
+
+### `4af02b77136` — CI 暴露的 F14 downgrade 夹具修复
+- dev/snapshot 版本 `0.0.0-YYYYMMDDHHMMSS-<sha>` 在 semver 上高于 `0.0.0`，导致 production parity 的 downgrade 用例被当作升级（rc=0，期望 rc=4）；夹具改为 `0.0.0-0`，对 dev snapshot 与 `0.3.0-rc.3-closure` 均为严格更低版本。
+
 ## 2. 最终验证摘要
 
 | 门禁 | 结果 | 日志 |
@@ -28,8 +35,8 @@
 | F25 / F27 | 80/80；29/29 | `closure-evidence/F25.log`、`F27.log` |
 | PTY 6 语言矩阵/已安装态 | 38 + 24 例，均 0 溢出/泄漏 | `closure-evidence/pty-*.json` |
 | 统计重算 | `MATCHES` | `closure-evidence/recompute-stats.log` |
-| 构建 | Go 1.27.4 双架构成功，`sourceCommit=313acefcb` | `closure-evidence/final-build.log` |
+| 构建 | Go 1.27.4 双架构成功，`sourceCommit=3e95f7a67` | `closure-evidence/final-build.log` |
 
 ## 3. 未执行项
 
-真实 systemd VM 验收已完成（.223：F01–F28 28/28、L0 83/83、real-root acceptance 8/8，见 `closure-evidence/real-systemd-223/`）；隔离 ACME（HTTP-01/DNS-01/EAB 签发、续签与失败回滚）已在 .223 Pebble 上 51/0 通过（`closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量主机迁移、最终提交绑定的远端 CI 仍未执行；详见 `13-REMAINING-LIMITATIONS.md`，不写成通过。
+真实 systemd VM 验收已完成（.223：F01–F28 28/28、L0 83/83、real-root acceptance 8/8，见 `closure-evidence/real-systemd-223/`）；隔离 ACME（HTTP-01/DNS-01/EAB 签发、续签与失败回滚）已在 .223 Pebble 上 51/0 通过（`closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量迁移已在 `.87` QEMU/KVM 独立 Ubuntu 24.04 VM 通过（`closure-evidence/gate02-vm87/`），发现并修复 `3e95f7a67`。最终提交绑定的远端 CI 已推送 PR #254，以最终 commit checks 为准；arm64 QEMU 运行尚未完成。详见 `13-REMAINING-LIMITATIONS.md`。

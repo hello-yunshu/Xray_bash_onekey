@@ -1,0 +1,5 @@
+-test -config /tmp/xray-gate/evfinal/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-2050654663.json
+-test -config /tmp/xray-gate/evfinal/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-2647639281.json
+-test -config /tmp/xray-gate/evfinal/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-1056078802.json
+-test -config /tmp/xray-gate/evfinal/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-1280671029.json
+-test -config /tmp/xray-gate/evfinal/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-2765022711.json
