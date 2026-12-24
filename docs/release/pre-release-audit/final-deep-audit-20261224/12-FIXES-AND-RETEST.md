@@ -34,7 +34,7 @@
 | `go test ./... -count=1` | 全部包通过 | `closure-evidence/go-test-all.log` |
 | 定向回归（30 项/C-315/Nginx/F20/备份） | 通过 | `closure-evidence/30-unverified-and-fixes.log` |
 | i18n（用户消息/translate/Python） | 190 源；1722 消息；58 tests OK | `closure-evidence/i18n-*.log` |
-| 隐私/证据卫生 | 0 findings / 12798 files | `closure-evidence/privacy-guard.log` |
+| 隐私/证据卫生 | 0 findings / 12797 files | `closure-evidence/privacy-guard.log` |
 | F25 / F27 | 80/80；29/29 | `closure-evidence/F25.log`、`F27.log` |
 | PTY 6 语言矩阵/已安装态 | 38 + 24 例，均 0 溢出/泄漏 | `closure-evidence/pty-*.json` |
 | 统计重算 | `MATCHES` | `closure-evidence/recompute-stats.log` |
