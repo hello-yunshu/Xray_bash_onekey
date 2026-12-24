@@ -576,6 +576,10 @@ func permissionFloor(rel string, mode os.FileMode) os.FileMode {
 	switch {
 	case strings.HasPrefix(clean, "etc/idleleo/cert/"):
 		capTo(0o640)
+	case clean == "etc/idleleo/conf/xray/config.json":
+		// The Xray service runs as xray and requires group read; deployment
+		// writes root:xray 0640. Never widen beyond that ceiling.
+		capTo(0o640)
 	case strings.HasPrefix(clean, "etc/idleleo/conf/"),
 		strings.HasPrefix(clean, "etc/idleleo/v1/"),
 		strings.HasPrefix(clean, "etc/idleleo/info/"),

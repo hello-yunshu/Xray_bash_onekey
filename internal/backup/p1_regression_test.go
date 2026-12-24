@@ -201,3 +201,29 @@ func TestRestorePrunesStaleManagedTreeFilesAndRollsBack(t *testing.T) {
 		}
 	}
 }
+
+// A live Go install writes /etc/idleleo/conf/xray/config.json as 0640
+// root:xray because the unprivileged xray service must read it. Restoring a
+// backup that carries that mode must not clamp it back to 0600 (which makes
+// systemd restart fail with permission denied), while still refusing group or
+// world write and world read.
+func TestRestorePreservesXrayConfigGroupRead(t *testing.T) {
+	src := t.TempDir()
+	writeFixture(t, src, "etc/idleleo/conf/xray/config.json", `{"inbounds":[]}`, 0o640)
+	writeFixture(t, src, "etc/systemd/system/xray.service", "[Unit]\n", 0o644)
+	archive := filepath.Join(t.TempDir(), "backup.tar.gz")
+	if _, err := Create(context.Background(), src, archive, CreateOptions{Now: time.Unix(1700000000, 0).UTC()}); err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	dst := t.TempDir()
+	if _, err := Restore(context.Background(), dst, archive, RestoreOptions{NoPreBackup: true}); err != nil {
+		t.Fatalf("restore: %v", err)
+	}
+	st, err := os.Stat(filepath.Join(dst, "etc/idleleo/conf/xray/config.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := st.Mode().Perm(); got != 0o640 {
+		t.Fatalf("restored xray config mode=%04o, want 0640", got)
+	}
+}

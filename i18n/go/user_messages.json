@@ -44,6 +44,12 @@
   ],
   "rawOutputAllowlist": [
     {
+      "path": "internal/cli/backup.go",
+      "literal": "systemctl daemon-reload exited %d: %s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
       "path": "internal/acme/acme.go",
       "literal": "ACME state target %s is not a regular file; refusing to migrate",
       "kind": "internal-error",
