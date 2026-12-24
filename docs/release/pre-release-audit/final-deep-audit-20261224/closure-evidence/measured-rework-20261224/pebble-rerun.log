@@ -10,5 +10,5 @@
     PASS (4/4)
 [6/6] N-16
     PASS (6/6)
-PASS=6 FAIL=0 -> /home/user/Doubao/chats/38461846619399682/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/measurement-results.json
+PASS=6 FAIL=0 -> <REPO>/docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/measurement-results.json
 DONE_RC=0

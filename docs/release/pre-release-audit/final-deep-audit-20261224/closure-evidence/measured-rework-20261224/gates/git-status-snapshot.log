@@ -1,0 +1,19 @@
+commit: 88c8441c2fad4ee42bedd57045c2b45918057ce0
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+started_at_utc: 2026-12-24T18:06:55Z
+command: bash -lc git status --short
+ M docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/evidence-hygiene.log
+ M docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/git-diff-check.log
+ M docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/go-test-all.log
+ M docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/go-vet.log
+ M docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/gofmt.log
+ M docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/recompute-stats.log
+?? docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/git-status-snapshot.log
+?? docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/i18n-check-messages.log
+?? docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/i18n-translate-check.log
+?? docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/i18n-unittest.log
+?? docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/recompute-write.log
+?? docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/gates/targeted-regressions.log
+?? work/
+exit_code: 0
+finished_at_utc: 2026-12-24T18:07:27Z

@@ -592,5 +592,5 @@
     PASS (3/3)
 [297/297] N-16
     FAIL (0/1)
-PASS=291 FAIL=6 -> /home/user/Doubao/chats/38461846619399682/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/measurement-results.json
+PASS=291 FAIL=6 -> <REPO>/docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/measurement-results.json
 DONE_RC=1

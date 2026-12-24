@@ -1,4 +1,7 @@
-command: recompute_stats.py
+commit: 88c8441c2fad4ee42bedd57045c2b45918057ce0
+product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+started_at_utc: 2026-12-24T18:06:54Z
+command: python3 docs/release/pre-release-audit/final-deep-audit-20261224/recompute_stats.py
 {
  "total": 447,
  "matrixRows": 452,
@@ -42,4 +45,5 @@ command: recompute_stats.py
  "unverifiedPct": 0.0
 }
 MATCHES 05-FEATURE-PARITY-STATS.json
-rc=0
+exit_code: 0
+finished_at_utc: 2026-12-24T18:06:54Z
