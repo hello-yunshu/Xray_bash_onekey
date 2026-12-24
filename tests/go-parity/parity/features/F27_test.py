@@ -13,6 +13,7 @@ Every sandbox is rebuilt from scratch, so the fixture is repeatable and the
 second uninstall is also exercised for idempotency.
 """
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixture_support import run_fixture  # noqa: E402
 
-VERSION = "dev"
+VERSION = os.environ.get("IDLELEO_EXPECT_VERSION", "dev")
 MARKER = ".idleleo-phase01-sandbox"
 MARKER_VALUE = "I_ACCEPT_DISPOSABLE_SANDBOX"
 
