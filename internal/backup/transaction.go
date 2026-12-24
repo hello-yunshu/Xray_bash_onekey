@@ -212,10 +212,30 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 	}
 	// Cross-mode cleanup: remove script-owned files absent from the archive,
 	// recording snapshots so a failed restore can roll them back.
-	for _, rel := range pruneCandidates {
-		if backed[rel] {
+	pruneList := append([]string{}, pruneCandidates...)
+	for _, tree := range pruneTrees {
+		dir := filepath.Join(root, filepath.FromSlash(tree))
+		_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, walkErr error) error {
+			if walkErr != nil || d.IsDir() || !d.Type().IsRegular() {
+				return nil
+			}
+			rel, err := filepath.Rel(root, path)
+			if err != nil {
+				return nil
+			}
+			rel = filepath.ToSlash(rel)
+			if rel != "" && !backed[rel] {
+				pruneList = append(pruneList, rel)
+			}
+			return nil
+		})
+	}
+	seenPrune := map[string]bool{}
+	for _, rel := range pruneList {
+		if backed[rel] || seenPrune[rel] {
 			continue
 		}
+		seenPrune[rel] = true
 		dst, err := securePath(root, rel, true)
 		if err != nil {
 			_ = os.RemoveAll(snapDir)

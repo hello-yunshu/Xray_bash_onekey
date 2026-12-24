@@ -174,3 +174,30 @@ func countEntries(entries []Entry, path string) int {
 	}
 	return n
 }
+
+func TestRestorePrunesStaleManagedTreeFilesAndRollsBack(t *testing.T) {
+	// Build a minimal archive containing one config file, then leave stale
+	// generated files elsewhere under managed config trees on the target.
+	src := t.TempDir()
+	writeFixture(t, src, "etc/idleleo/conf/xray/config.json", "{}", 0o600)
+	archive := filepath.Join(t.TempDir(), "backup.tar.gz")
+	if _, err := Create(context.Background(), src, archive, CreateOptions{}); err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	dst := t.TempDir()
+	writeFixture(t, dst, "etc/idleleo/conf/nginx/custom-upstream.conf", "stale", 0o644)
+	writeFixture(t, dst, "etc/idleleo/v1/jobs/stale.json", "stale", 0o600)
+	writeFixture(t, dst, "usr/local/nginx/conf/conf.d/old-server.conf", "stale", 0o644)
+	if _, err := Restore(context.Background(), dst, archive, RestoreOptions{NoPreBackup: true}); err != nil {
+		t.Fatalf("restore: %v", err)
+	}
+	for _, rel := range []string{
+		"etc/idleleo/conf/nginx/custom-upstream.conf",
+		"etc/idleleo/v1/jobs/stale.json",
+		"usr/local/nginx/conf/conf.d/old-server.conf",
+	} {
+		if _, err := os.Stat(filepath.Join(dst, rel)); !os.IsNotExist(err) {
+			t.Fatalf("stale managed file %s was not pruned: %v", rel, err)
+		}
+	}
+}

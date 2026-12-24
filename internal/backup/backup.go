@@ -93,6 +93,22 @@ var pruneCandidates = []string{
 	"etc/idleleo/conf/xray/status_config.json",
 }
 
+// pruneTrees are script-owned configuration trees restored as an exact
+// snapshot: files present on the live host but absent from the archive are
+// stale generated config and are pruned (with rollback snapshots).
+var pruneTrees = []string{
+	"etc/idleleo/conf",
+	"etc/idleleo/v1",
+	"etc/idleleo/schedule",
+	"etc/idleleo/scripts",
+	"etc/idleleo/alerts",
+	"etc/idleleo/acme",
+	"usr/local/nginx/conf",
+	"etc/systemd/system/xray.service.d",
+	"etc/systemd/system/fail2ban.service.d",
+	"etc/systemd/system/logrotate.service.d",
+}
+
 const geodataDir = "etc/idleleo/share/xray"
 
 // Entry is one archived file or managed symlink.
