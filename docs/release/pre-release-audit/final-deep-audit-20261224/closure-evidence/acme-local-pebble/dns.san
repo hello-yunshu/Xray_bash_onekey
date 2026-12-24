@@ -1,0 +1,2 @@
+X509v3 Subject Alternative Name: critical
+    DNS:*.acme.local

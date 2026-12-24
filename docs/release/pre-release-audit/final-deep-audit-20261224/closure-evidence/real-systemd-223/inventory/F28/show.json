@@ -1,0 +1,24 @@
+{
+  "authority": "127.0.0.1",
+  "inbounds": [
+    {
+      "index": 0,
+      "listen": "127.0.0.1",
+      "network": "tcp",
+      "port": "8443",
+      "protocol": "vless",
+      "security": "reality",
+      "tag": "vless-in"
+    }
+  ],
+  "info": {
+    "domain": "www.example.com",
+    "network": "tcp",
+    "port": "8443",
+    "tls": "Reality",
+    "uuid": "11111111-2222-4333-8444-555555555555"
+  },
+  "path": "/tmp/f28-readonly-root-x2xlufx1/etc/idleleo/conf/xray/config.json",
+  "sha256": "2bac9607ab836bce8c6a3b086fdecc459f7650227ab20db4d2500a138fd129b3",
+  "warnings": []
+}

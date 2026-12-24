@@ -16,7 +16,7 @@
 - `internal/legacybridge` 单测覆盖损坏 metadata、端口冲突、Reality key 缺失、重复迁移、未完成 journal、激活后漂移、第三方 crontab 保留。
 - **C-315 已修复**：Go 安装/升级/编辑版本变化时同步已存在的 Bash `etc/idleleo/conf/install_config.json` 的 `shell_version`，保留其余字段与权限；`metadata.Install` 的 EngineVersion/Port/Target 快照保留；写入失败纳入事务回滚；Bash→Go→Bash 往返字段保留。
   - 回归：`TestSyncLegacyShellVersion`、`TestInstallSyncsLegacyShellVersion`、`TestInstallRollsBackWhenLegacyShellSyncFails`、`TestShellVersionBashGoBashRoundTrip`，日志 `closure-evidence/30-unverified-and-fixes.log`。
-- **DEF-E-001（P1，外部环境门禁）**：当前容器无 systemd PID 1，未在真实 Bash v3.3.7 存量主机完成“备份→迁移→回滚→幂等重跑”全链路；已做隔离根/单测与字段往返，但不等同真实主机。阻塞证据见 `closure-evidence/real-systemd-blocker.log`，最小人工操作见 `13-REMAINING-LIMITATIONS.md`。
+- **DEF-E-001（P1，外部环境门禁）**：已在真实 systemd Ubuntu 26.04.1 主机（.223）完成 Go 侧真实 root/安装/变更验收，但尚未在安装 Bash v3.3.7 的真实存量主机完成“备份→迁移→回滚→幂等重跑”全链路；已有隔离根/单测与字段往返，但不等同真实存量迁移。最小人工操作见 `13-REMAINING-LIMITATIONS.md`。
 
 ## 3. 结论
 

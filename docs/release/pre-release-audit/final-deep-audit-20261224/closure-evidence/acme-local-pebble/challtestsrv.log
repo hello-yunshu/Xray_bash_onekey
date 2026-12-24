@@ -1,0 +1,10 @@
+pebble-challtestsrv - 2026/12/24 08:44:01 Creating TCP and UDP DNS server on 127.0.0.1:8053
+pebble-challtestsrv - 2026/12/24 08:44:01 Answering A queries with 127.0.0.1 by default
+pebble-challtestsrv - 2026/12/24 08:44:01 Answering AAAA queries with ::1 by default
+pebble-challtestsrv - 2026/12/24 08:44:01 Starting challenge servers
+pebble-challtestsrv - 2026/12/24 08:44:01 Starting management server on 127.0.0.1:8055
+pebble-challtestsrv - 2026/12/24 08:44:01 Added response for DNS A queries to "acme.local." : 127.0.0.1
+pebble-challtestsrv - 2026/12/24 08:44:14 Added TXT response for Host "_acme-challenge.acme.local." - Value "Qwr6kSu8uQCLKAiITvT6IfC-aztXVpDKvdyQxEw4nWo"
+pebble-challtestsrv - 2026/12/24 08:44:21 Removed TXT response for Host "_acme-challenge.acme.local."
+pebble-challtestsrv - 2026/12/24 08:44:21 Added TXT response for Host "_acme-challenge.acme.local." - Value "1n5iiGIfH7rM8fTmFmNIW3jX6u7D9GHgc0VZSZ8GbxQ"
+pebble-challtestsrv - 2026/12/24 08:44:30 Removed TXT response for Host "_acme-challenge.acme.local."

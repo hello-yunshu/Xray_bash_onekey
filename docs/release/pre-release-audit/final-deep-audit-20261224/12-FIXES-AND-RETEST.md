@@ -32,4 +32,4 @@
 
 ## 3. 未执行项
 
-真实 systemd VM 验收、真实 Bash v3.3.7 存量主机迁移、公网 ACME、最终提交绑定的远端 CI、完整 preview gate 重跑未执行；详见 `13-REMAINING-LIMITATIONS.md`，不写成通过。
+真实 systemd VM 验收已完成（.223：F01–F28 28/28、L0 83/83、real-root acceptance 8/8，见 `closure-evidence/real-systemd-223/`）；隔离 ACME（HTTP-01/DNS-01/EAB 签发、续签与失败回滚）已在 .223 Pebble 上 51/0 通过（`closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量主机迁移、最终提交绑定的远端 CI 仍未执行；详见 `13-REMAINING-LIMITATIONS.md`，不写成通过。

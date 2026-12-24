@@ -1,0 +1,10 @@
+{
+  "caFingerprint": "90efc27d3f7fd90a14c0055dbe4f178753e558d150cbbda64b095d84f66e4e48",
+  "domain": "example.com",
+  "originHits": 1,
+  "originLog": "/tmp/xray-gate/out-final/F01/origin-http.log",
+  "probePath": "/f01-probe-3443ee1a",
+  "publicInternetUsed": false,
+  "targetLog": "/tmp/xray-gate/out-final/F01/target-tls.log",
+  "tlsTargetListening": true
+}

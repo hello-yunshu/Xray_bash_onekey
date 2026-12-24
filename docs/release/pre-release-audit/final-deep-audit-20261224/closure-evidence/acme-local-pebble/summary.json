@@ -1,0 +1,99 @@
+{
+  "ca": "Pebble container + pebble.minica.pem self-signed root (not a public CA)",
+  "checks": {
+    "failed": 0,
+    "passed": 51
+  },
+  "dns": {
+    "issue": {
+      "accountUrl": "https://127.0.0.1:14000/my-account/5cdb09042e96b410",
+      "certificateFile": "/tmp/idleleo-pebble.G7iDPj/dns.crt",
+      "directoryUrl": "https://127.0.0.1:14000/dir",
+      "domain": "*.acme.local",
+      "issued": true,
+      "keyFile": "/tmp/idleleo-pebble.G7iDPj/dns.key",
+      "notAfter": "2027-03-24T08:44:20Z",
+      "orderUrl": "",
+      "reloaded": true,
+      "serial": "2b1871f98c27562e",
+      "skipped": false
+    },
+    "renew_force": {
+      "accountUrl": "https://127.0.0.1:14000/my-account/5cdb09042e96b410",
+      "certificateFile": "/tmp/idleleo-pebble.G7iDPj/dns.crt",
+      "directoryUrl": "https://127.0.0.1:14000/dir",
+      "domain": "*.acme.local",
+      "issued": true,
+      "keyFile": "/tmp/idleleo-pebble.G7iDPj/dns.key",
+      "notAfter": "2027-03-24T08:44:29Z",
+      "orderUrl": "",
+      "serial": "262a86a1e4f77033",
+      "skipped": false
+    },
+    "renew_skip": {
+      "accountUrl": "",
+      "certificateFile": "/tmp/idleleo-pebble.G7iDPj/dns.crt",
+      "directoryUrl": "https://127.0.0.1:14000/dir",
+      "domain": "*.acme.local",
+      "issued": false,
+      "keyFile": "/tmp/idleleo-pebble.G7iDPj/dns.key",
+      "notAfter": "2027-03-24T08:44:20Z",
+      "orderUrl": "",
+      "reason": "certificate valid until 2027-03-24T08:44:20Z; renew window 24h0m0s not reached",
+      "skipped": true
+    }
+  },
+  "eab": {
+    "missing_rejected": true,
+    "wrong_hmac_rejected": true
+  },
+  "http": {
+    "issue": {
+      "accountUrl": "https://127.0.0.1:14000/my-account/98a6bc30a44d50e",
+      "certificateFile": "/tmp/idleleo-pebble.G7iDPj/http.crt",
+      "directoryUrl": "https://127.0.0.1:14000/dir",
+      "domain": "acme.local",
+      "issued": true,
+      "keyFile": "/tmp/idleleo-pebble.G7iDPj/http.key",
+      "notAfter": "2027-03-24T08:44:06Z",
+      "orderUrl": "",
+      "reloaded": true,
+      "serial": "152c596dc57949e0",
+      "skipped": false
+    },
+    "renew_force": {
+      "accountUrl": "https://127.0.0.1:14000/my-account/98a6bc30a44d50e",
+      "certificateFile": "/tmp/idleleo-pebble.G7iDPj/http.crt",
+      "directoryUrl": "https://127.0.0.1:14000/dir",
+      "domain": "acme.local",
+      "issued": true,
+      "keyFile": "/tmp/idleleo-pebble.G7iDPj/http.key",
+      "notAfter": "2027-03-24T08:44:13Z",
+      "orderUrl": "",
+      "serial": "5bc7c46c390b661a",
+      "skipped": false
+    },
+    "renew_skip": {
+      "accountUrl": "",
+      "certificateFile": "/tmp/idleleo-pebble.G7iDPj/http.crt",
+      "directoryUrl": "https://127.0.0.1:14000/dir",
+      "domain": "acme.local",
+      "issued": false,
+      "keyFile": "/tmp/idleleo-pebble.G7iDPj/http.key",
+      "notAfter": "2027-03-24T08:44:06Z",
+      "orderUrl": "",
+      "reason": "certificate valid until 2027-03-24T08:44:06Z; renew window 24h0m0s not reached",
+      "skipped": true
+    }
+  },
+  "label": "ACME_LOCAL_PEBBLE",
+  "protocol": "ACME v2 (RFC 8555), Pebble local test CA, EAB required",
+  "result": "PASS",
+  "scope": [
+    "EAB required/reject",
+    "HTTP-01",
+    "DNS-01 wildcard via exec hook",
+    "renew skip/force",
+    "failure keeps old pair"
+  ]
+}

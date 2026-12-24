@@ -1,0 +1,14 @@
+{
+  "certificateFile": "/tmp/xray-gate/out-final/F12/acme-work/standalone/xray.crt",
+  "domain": "example.com",
+  "due": true,
+  "elapsedDays": 0,
+  "expired": false,
+  "keyFile": "/tmp/xray-gate/out-final/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-24T08:38:14Z",
+  "notBefore": "2026-12-24T08:38:14Z",
+  "reason": "renew window reached (expires in 2160h0m0s)",
+  "remainingDays": 89,
+  "renewAt": "2026-12-24T07:38:14Z",
+  "renewBefore": "2161h0m0s"
+}

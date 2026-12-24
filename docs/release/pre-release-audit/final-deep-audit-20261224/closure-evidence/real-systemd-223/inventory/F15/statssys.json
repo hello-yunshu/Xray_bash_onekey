@@ -1,0 +1,13 @@
+{
+    "Alloc": 2178104,
+    "Frees": 5181,
+    "LiveObjects": 9692,
+    "Mallocs": 14873,
+    "NumGC": 4,
+    "NumGoroutine": 28,
+    "PauseTotalNs": 1108884,
+    "Sys": 14539016,
+    "TotalAlloc": 2708064,
+    "Uptime": 1
+}
+

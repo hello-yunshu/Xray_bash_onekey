@@ -23,4 +23,4 @@
 
 ## 4. 外部/环境门禁（非产品回归）
 
-真实 root/systemd F01–F28/P0/L0、真实 Bash v3.3.7 存量迁移、公网 ACME 签发续签、最终提交绑定的远端 CI 均未在当前容器完成，原因与人工最小操作见 `13-REMAINING-LIMITATIONS.md`；这些不计为矩阵实测覆盖，也不伪装通过。
+真实 root/systemd 门禁已在局域网 Ubuntu 26.04.1 主机（192.168.3.223，systemd PID 1，隔离测试目录）完成：F01–F28 28/28 PASS、L0 83/83 MATCH、Go real-root change acceptance 8/8 PASS，证据见 `closure-evidence/real-systemd-223/`（当前矩阵 P0 实为 20 项，全部包含在 28/28 中；历史 P0 17/17 为旧口径）。隔离 ACME 续签/失败回滚也已在 .223 本机 Pebble 完成（51/0 PASS，见 `closure-evidence/acme-local-pebble/`）；真实 Bash v3.3.7 存量迁移、最终提交绑定的远端 CI 仍未完成，原因与人工最小操作见 `13-REMAINING-LIMITATIONS.md`；这些不计为矩阵实测覆盖，也不伪装通过。
