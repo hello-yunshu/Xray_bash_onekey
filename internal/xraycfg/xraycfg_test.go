@@ -182,6 +182,7 @@ func TestGenerateNoneMultiTransportHonoursListen(t *testing.T) {
 }
 
 func TestGenerateMultiTransportTLSRoutesEachInbound(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
 	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportMulti, Port: 10080, WSPort: 10080, Path: "/ray/"})
 	if err != nil {
 		t.Fatal(err)
@@ -205,6 +206,7 @@ func TestGenerateMultiTransportTLSRoutesEachInbound(t *testing.T) {
 }
 
 func TestGenerateTLSMatchesBashFront(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
 	g, err := Generate(Spec{
 		Mode: ModeTLS, Domain: "example.com", Transport: TransportWS, Port: 10080, WSPort: 10080,
 		FrontNginx: NginxCapabilities{HTTP2Directive: true, HTTP3: true, StreamModule: true},
@@ -273,6 +275,7 @@ func TestGenerateTLSHonoursPublicPort(t *testing.T) {
 // no fixed inbound port before the picker runs, and reporting zero made
 // `xray generate` print `port=0` for a fully configured backend.
 func TestGenerateTLSReportsBackendPort(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
 	g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com"})
 	if err != nil {
 		t.Fatal(err)

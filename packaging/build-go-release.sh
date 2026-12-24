@@ -35,11 +35,11 @@ for arch in amd64 arm64; do
     rec="idleleo-recover-linux-$arch"
     (cd "$ROOT" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" "$GO" build \
         "${MOD_FLAG[@]+"${MOD_FLAG[@]}"}" -trimpath -buildvcs=false \
-        -ldflags "-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=$VERSION" \
+        -ldflags "-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=$VERSION -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version=$VERSION" \
         -o "$OUT/$name" ./cmd/idleleo)
     (cd "$ROOT" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" "$GO" build \
         "${MOD_FLAG[@]+"${MOD_FLAG[@]}"}" -trimpath -buildvcs=false \
-        -ldflags "-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=$VERSION" \
+        -ldflags "-s -w -X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version=$VERSION -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version=$VERSION" \
         -o "$OUT/$rec" ./cmd/idleleo-recover)
     chmod 0755 "$OUT/$name" "$OUT/$rec"
     # Per-arch checksum on stdout so a release log alone proves both

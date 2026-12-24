@@ -95,7 +95,7 @@ func TestEditPortDoesNotProbeOrigin(t *testing.T) {
 		return errors.New("must not be called")
 	})
 	if _, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080}, NoRestart: true,
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)}, NoRestart: true,
 	}); err != nil {
 		t.Fatal(err)
 	}

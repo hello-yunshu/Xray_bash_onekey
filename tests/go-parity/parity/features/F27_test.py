@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixture_support import run_fixture  # noqa: E402
 
-VERSION = "0.2.0-phase04"
+VERSION = "dev"
 MARKER = ".idleleo-phase01-sandbox"
 MARKER_VALUE = "I_ACCEPT_DISPOSABLE_SANDBOX"
 

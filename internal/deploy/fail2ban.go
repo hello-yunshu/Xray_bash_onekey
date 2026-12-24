@@ -37,13 +37,14 @@ const (
 	fail2banManifestVersion  = 1
 )
 
-// Fail2banInstallHint is printed whenever fail2ban-client is missing. The Go
-// manager never runs the distro package manager (see behavior-diff G13).
+// Fail2banInstallHint is printed when fail2ban-client is still missing after an
+// allowed package install attempt (sandbox root, --no-install-package, or an
+// unsupported package manager).
 const Fail2banInstallHint = "fail2ban is not installed; install it first, then re-run:\n" +
 	"  Debian/Ubuntu: apt-get update && apt-get install -y fail2ban\n" +
 	"  RHEL/Fedora:   dnf install -y fail2ban\n" +
 	"  Alpine:        apk add fail2ban\n" +
-	"the Go manager never runs the OS package manager (Bash installs it automatically), so nothing was written"
+	"nothing was written to the target root"
 
 // Seams: unit tests run without fail2ban and without an init system.
 var (
@@ -52,6 +53,42 @@ var (
 		return host.Run(ctx, host.ExecSpec{Path: bin, Args: args, Timeout: 30 * time.Second})
 	}
 	sshClientIP = defaultSSHClientIP
+	// Package installation is restricted to the real root unless a test injects
+	// a sandbox allowance; distro package managers must never target a sandbox.
+	fail2banPackageAllowed = func(root string) bool { return root == "/" }
+	installFail2banPackage = func(ctx context.Context) error {
+		type pkgCmd struct {
+			bin  string
+			args []string
+			env  []string
+		}
+		var plans [][]pkgCmd
+		if _, err := host.ResolveBinary("apt-get"); err == nil {
+			plans = append(plans, []pkgCmd{
+				{bin: "apt-get", args: []string{"update"}},
+				{bin: "apt-get", args: []string{"install", "-y", "fail2ban"}, env: []string{"DEBIAN_FRONTEND=noninteractive"}},
+			})
+		} else if _, err := host.ResolveBinary("dnf"); err == nil {
+			plans = append(plans, []pkgCmd{{bin: "dnf", args: []string{"install", "-y", "fail2ban"}}})
+		} else if _, err := host.ResolveBinary("yum"); err == nil {
+			plans = append(plans, []pkgCmd{{bin: "yum", args: []string{"install", "-y", "fail2ban"}}})
+		} else if _, err := host.ResolveBinary("apk"); err == nil {
+			plans = append(plans, []pkgCmd{{bin: "apk", args: []string{"add", "--no-cache", "fail2ban"}}})
+		}
+		if len(plans) == 0 {
+			return errors.New("no supported package manager (apt-get/dnf/yum/apk) found")
+		}
+		for _, step := range plans[0] {
+			res, err := host.Run(ctx, host.ExecSpec{Path: step.bin, Args: step.args, Env: step.env, Timeout: 180 * time.Second})
+			if err != nil {
+				return err
+			}
+			if res.ExitCode != 0 {
+				return fmt.Errorf("%s %s failed (exit %d): %s", step.bin, strings.Join(step.args, " "), res.ExitCode, strings.TrimSpace(res.Stderr))
+			}
+		}
+		return nil
+	}
 	// sshJournalReadable mirrors Bash's systemd SSH log probe: the active SSH
 	// unit is not enough, journald must also be readable. It is a seam so unit
 	// tests can cover both branches without an init system or a real journal.
@@ -72,6 +109,10 @@ type Fail2banSpec struct {
 	AllowContainerWrites bool
 	DisableNoHost        bool
 	DisableTLSError      bool
+	// InstallPackage permits the distro package manager to install fail2ban when
+	// the client is missing on a real-root host. CLI defaults this to true,
+	// matching Bash; --no-install-package makes it opt-out.
+	InstallPackage bool
 }
 
 // JailState is one jail as the installer left it.
@@ -88,6 +129,7 @@ type Fail2banReport struct {
 	Files            []string    `json:"files"`
 	Warnings         []string    `json:"warnings"`
 	ServiceRestarted bool        `json:"serviceRestarted"`
+	PackageInstalled bool        `json:"packageInstalled,omitempty"`
 	SSHClientIP      string      `json:"sshClientIP,omitempty"`
 	TrustHint        string      `json:"trustHint,omitempty"`
 }
@@ -125,6 +167,27 @@ type jailSpec struct {
 	body     string
 }
 
+// ensureFail2banClient resolves fail2ban-client, optionally installing the
+// distro package on a real-root host. A sandbox root never invokes a system
+// package manager.
+func ensureFail2banClient(ctx context.Context, root string, allowInstall bool) (string, bool, error) {
+	bin, err := lookPathFail2ban()
+	if err == nil {
+		return bin, false, nil
+	}
+	if !allowInstall || !fail2banPackageAllowed(root) {
+		return "", false, errors.New(Fail2banInstallHint)
+	}
+	if err := installFail2banPackage(ctx); err != nil {
+		return "", false, fmt.Errorf("install fail2ban package: %w; %s", err, Fail2banInstallHint)
+	}
+	bin, err = lookPathFail2ban()
+	if err != nil {
+		return "", true, errors.New(Fail2banInstallHint)
+	}
+	return bin, true, nil
+}
+
 // InstallFail2ban writes the same five jails as Bash, skips any jail whose log
 // file does not exist, validates the candidate tree with `-t`, then starts the
 // service. It never installs the package.
@@ -136,11 +199,11 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 	if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
 		return Fail2banReport{}, err
 	}
-	bin, err := lookPathFail2ban()
+	bin, packageInstalled, err := ensureFail2banClient(ctx, spec.Root, spec.InstallPackage)
 	if err != nil {
-		return Fail2banReport{}, errors.New(Fail2banInstallHint)
+		return Fail2banReport{}, err
 	}
-	rep := Fail2banReport{Jails: []JailState{}, Files: []string{}, Warnings: []string{}}
+	rep := Fail2banReport{Jails: []JailState{}, Files: []string{}, Warnings: []string{}, PackageInstalled: packageInstalled}
 	files := map[string]string{}
 	manifest := loadFail2banManifest(paths)
 
