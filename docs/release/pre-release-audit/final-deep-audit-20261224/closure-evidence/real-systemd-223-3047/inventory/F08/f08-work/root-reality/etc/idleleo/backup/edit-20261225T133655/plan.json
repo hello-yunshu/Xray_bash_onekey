@@ -1,0 +1,19 @@
+{
+  "operation": "edit-runtime-config",
+  "resource": "/tmp/evidence-final-223-3047/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "63f6a473f1758ef98d873369160f59eb1e3c6f03717e28aad7c74572ece94269",
+  "newSha256": "8488b287920516c38a64ef85965cc76ebfe89df0c0003f081eebdf20c58a45e4",
+  "changed": [
+    "port"
+  ],
+  "affectedServices": [
+    "xray"
+  ],
+  "disconnectRisk": "drops live client sessions until clients reconnect",
+  "validationSteps": [
+    "xray -test"
+  ],
+  "rollbackScope": "runtime config",
+  "ownership": "idleleo-managed",
+  "fingerprint": "43b43855aed477b0"
+}

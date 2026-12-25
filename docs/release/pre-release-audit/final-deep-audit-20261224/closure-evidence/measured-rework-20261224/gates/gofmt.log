@@ -1,7 +1,6 @@
-commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-started_at_utc: 2026-12-25T07:47:14Z
-command: out=$(gofmt -l cmd internal); printf '%s\n' "$out"; test -z "$out"
-
+commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+started_at_utc: 2026-12-25T13:27:24Z
+command: out=$($GO fmt -l cmd internal 2>/dev/null || true); gofmt -l cmd internal; test -z "$(gofmt -l cmd internal)"
 exit_code: 0
-finished_at_utc: 2026-12-25T07:47:14Z
+finished_at_utc: 2026-12-25T13:27:26Z

@@ -1,11 +1,11 @@
 matrix_id: N-13
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:40:34Z
+generated_at: 2026-12-25T13:28:32Z
 result: PASS
 
 assertions:
@@ -126,7 +126,7 @@ assertions:
   "sniffingEnabled": false,
   "geosite": {
   err=
-  [PASS] status reflects all enabled rules and custom entries -- {"configured": true, "applied": false, "drift": false, "ads": true, "privateIp": true, "bittorrent": true, "countries": ["cn"], "customDomains": {"enabled": false, "items": ["ads.example.test"]}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 0, "domainStrategy": "AsIs", "sniffingEnabled": false, "geosite": {"path": "<WORK>/cases/N-13<HOME>/etc/idleleo/share/xray/geosite.dat", "missing": true}, "geoip": {"path": "<WORK>/cases/N-13/roo
+  [PASS] status reflects all enabled rules and custom entries -- {"configured": true, "applied": false, "drift": false, "ads": true, "privateIp": true, "bittorrent": true, "countries": ["cn"], "customDomains": {"enabled": false, "items": ["ads.example.test"]}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 0, "domainStrategy": "AsIs", "sniffingEnabled": false, "geosite": {"path": "<WORK>/cases/N-13<HOME>/etc/idleleo/share/xray/geosite.dat", "missing": true}, "geoip": {"path": "<WORK>/cases/N-13<HOME>/
   [PASS] country list enumerates CN rule -- rc=0 out=[
   "cn"
 ]
@@ -158,7 +158,7 @@ assertions:
   [PASS] real block apply downloads/checks local GeoData and writes managed blocked routing rules -- rc_rns=0 out=MANAGE_APPLY_RC=0
 MANAGE_OFFDRY_RC=0
  err= apply_err= j={'configured': True, 'applied': True, 'drift': False, 'ads': True, 'privateIp': True, 'bittorrent': True, 'countries': ['cn'], 'customDomains': {'enabled': False, 'items': ['ads.example.test']}, 'customIps': {'enabled': False, 'items': []}, 'ownedRuleCount': 5, 'domainStrategy': 'IPIfNonMatch', 'sni rules=[{'domain': ['geosite:cn'], 'outboundTag': 'blocked', 'type': 'field'}, {'ip': ['geoip:cn'], 'outboundTag': 'blocked', 'type': 'field'}, {'outboundTag': 'blocked', 'protocol': ['bittorrent'], 'type': 'field'}, {'domain': ['geosite:category-ads-all'], 'outboundTag': 'blocked', 'type': 'field'}, {'ip' requests=[('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat')]
-  [PASS] status after real apply reports applied managed rules and configured selections -- {"configured": true, "applied": true, "drift": false, "ads": true, "privateIp": true, "bittorrent": true, "countries": ["cn"], "customDomains": {"enabled": false, "items": ["ads.example.test"]}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 5, "domainStrategy": "IPIfNonMatch", "sniffingEnabled": true, "geosite": {"path": "/etc/idleleo/share/xray/geosite.dat", "size": 13, "mtime": "2026-12-25T07:40:33Z"}, "geoip": {"path": "/etc/idleleo/share/xray/geoip.dat", "size": 11, "mtime"
+  [PASS] status after real apply reports applied managed rules and configured selections -- {"configured": true, "applied": true, "drift": false, "ads": true, "privateIp": true, "bittorrent": true, "countries": ["cn"], "customDomains": {"enabled": false, "items": ["ads.example.test"]}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 5, "domainStrategy": "IPIfNonMatch", "sniffingEnabled": true, "geosite": {"path": "/etc/idleleo/share/xray/geosite.dat", "size": 13, "mtime": "2026-12-25T13:28:30Z"}, "geoip": {"path": "/etc/idleleo/share/xray/geoip.dat", "size": 11, "mtime"
   [PASS] off dry-run on applied rules reports skipped probe, preserves config and applied status -- rc_rns=0 out=MANAGE_APPLY_RC=0
 MANAGE_OFFDRY_RC=0
  err= offdry={'configured': True, 'applied': False, 'drift': False, 'ads': False, 'privateIp': False, 'bittorrent': False, 'countries': None, 'customDomains': {'enabled': False, 'items': None}, 'customIps': {'enabled': False, 'items': None}, 'ownedRuleCount': 0, 'domainStrategy': 'AsIs', 'sniffingEnabled': False status={'configured': True, 'applied': True, 'drift': False, 'ads': True, 'privateIp': True, 'bittorrent': True, 'countries': ['cn'], 'customDomains': {'enabled': False, 'items': ['ads.example.test']}, 'customIps': {'enabled': False, 'items': []}, 'ownedRuleCount': 5, 'domainStrategy': 'IPIfNonMatch', 'sni
@@ -219,10 +219,10 @@ MANAGE_OFFDRY_RC=0
   "customIps": {
     "enabled": false,
     "items":  err=
-  [PASS] status reflects disabled ads/private-ip/bittorrent while country rule remains -- {"configured": true, "applied": false, "drift": false, "ads": false, "privateIp": false, "bittorrent": false, "countries": ["cn"], "customDomains": {"enabled": false, "items": ["ads.example.test"]}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 0, "domainStrategy": "AsIs", "sniffingEnabled": false, "geosite": {"path": "<WORK>/cases/N-13<HOME>/etc/idleleo/share/xray/geosite.dat", "missing": true}, "geoip": {"path": "<WORK>/cases/N-13/
+  [PASS] status reflects disabled ads/private-ip/bittorrent while country rule remains -- {"configured": true, "applied": false, "drift": false, "ads": false, "privateIp": false, "bittorrent": false, "countries": ["cn"], "customDomains": {"enabled": false, "items": ["ads.example.test"]}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 0, "domainStrategy": "AsIs", "sniffingEnabled": false, "geosite": {"path": "<WORK>/cases/N-13<HOME>/etc/idleleo/share/xray/geosite.dat", "missing": true}, "geoip": {"path": "<WORK>/cases/N-13/ro
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block status --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block status --json
 exit_code: 0
 --- stdout ---
 {
@@ -263,7 +263,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block ads enable --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block ads enable --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -304,7 +304,7 @@ exit_code: 0
 
 
 === command 3
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block private-ip enable --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block private-ip enable --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -345,7 +345,7 @@ exit_code: 0
 
 
 === command 4
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block bittorrent enable --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block bittorrent enable --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -386,7 +386,7 @@ exit_code: 0
 
 
 === command 5
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block country add --value CN --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block country add --value CN --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -429,7 +429,7 @@ exit_code: 0
 
 
 === command 6
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block custom add --kind domain --value ads.example.test --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block custom add --kind domain --value ads.example.test --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -474,7 +474,7 @@ exit_code: 0
 
 
 === command 7
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block status --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block status --json
 exit_code: 0
 --- stdout ---
 {
@@ -519,7 +519,7 @@ exit_code: 0
 
 
 === command 8
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block country list --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block country list --json
 exit_code: 0
 --- stdout ---
 [
@@ -529,7 +529,7 @@ exit_code: 0
 
 
 === command 9
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block apply --dry-run --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block apply --dry-run --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -564,8 +564,8 @@ exit_code: 0
     "missing": true
   },
   "configPath": "<WORK>/cases/N-13<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "870264d35c95bcf31bccea55414baa2759a1694409431a39805fef3afd3fc200",
-  "newSha256": "12e9a197c75280fda3c44946955535d911b52dd1d811c60170dd47d02fd59d1f",
+  "oldSha256": "1c748cb4284b3c35d54e0249573fff9b1ed4ade6e54a229411f882072df6b882",
+  "newSha256": "3ef3324aa9ea5389ef056207828e155e0c69475f425eba823e7cf5a3a4f299fd",
   "serviceRestarted": false,
   "controlProbe": "skipped: --dry-run"
 }
@@ -573,7 +573,7 @@ exit_code: 0
 
 
 === command 10 (N-13 real block apply, status and off dry-run in isolated root namespace)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-36996/cases/N-13/rootns-wrapper.sh /tmp/xa-measured-rework-36996/cases/N-13/ns-base /bin/sh /tmp/xa-measured-rework-36996/cases/N-13/rootns-inner.sh
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-3642/cases/N-13/rootns-wrapper.sh /tmp/xa-measured-rework-3642/cases/N-13/ns-base /bin/sh /tmp/xa-measured-rework-3642/cases/N-13/rootns-inner.sh
 exit_code: 0
 --- stdout ---
 MANAGE_APPLY_RC=0
@@ -582,7 +582,7 @@ MANAGE_OFFDRY_RC=0
 
 
 === command 11
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block ads disable --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block ads disable --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -627,7 +627,7 @@ exit_code: 0
 
 
 === command 12
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block private-ip disable --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block private-ip disable --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -672,7 +672,7 @@ exit_code: 0
 
 
 === command 13
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block bittorrent disable --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block bittorrent disable --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -717,7 +717,7 @@ exit_code: 0
 
 
 === command 14
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/N-13/root --lang en xray block status --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/N-13/root --lang en xray block status --json
 exit_code: 0
 --- stdout ---
 {
@@ -759,3 +759,4 @@ exit_code: 0
   ]
 }
 --- stderr ---
+

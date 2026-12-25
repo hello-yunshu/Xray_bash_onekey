@@ -1,11 +1,11 @@
 matrix_id: C-361-A-098
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:39:51Z
+generated_at: 2026-12-25T13:27:41Z
 result: PASS
 
 assertions:
@@ -26,7 +26,7 @@ assertions:
   [PASS] generated config includes inbound -- ['raw']
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-361-A-098/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-36996/cases/C-361-A-098/tp-reality-plain.json --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-361-A-098/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-3642/cases/C-361-A-098/tp-reality-plain.json --json
 exit_code: 0
 --- stdout ---
 {
@@ -46,17 +46,18 @@ exit_code: 0
     }
   ],
   "uuid": "11111111-1111-4111-8111-111111111111",
-  "spiderX": "/api/status/1kcax3v6",
+  "spiderX": "/api/status/5ntoi7yy",
   "shortId": "0123456789abcdef",
   "shortIds": [
     "0123456789abcdef"
   ],
   "privateKey": "<REDACTED_KEY>",
-  "publicKey": "QbSdEDC3bKD_g3A1JOlfiEzXMqp4qLJLjhsbSM0KRHA",
+  "publicKey": "j3KN_3qQhy2F2y74kgWSCufKcDtHA6QT7kc94Arwg24",
   "serverName": "www.example.test",
   "target": "www.example.test:443",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=QbSdEDC3bKD_g3A1JOlfiEzXMqp4qLJLjhsbSM0KRHA&sid=0123456789abcdef&type=raw#idleleo-reality",
-  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: QbSdEDC3bKD_g3A1JOlfiEzXMqp4qLJLjhsbSM0KRHA\n      short-id: 0123456789abcdef\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=j3KN_3qQhy2F2y74kgWSCufKcDtHA6QT7kc94Arwg24&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: j3KN_3qQhy2F2y74kgWSCufKcDtHA6QT7kc94Arwg24\n      short-id: 0123456789abcdef\n",
   "warnings": []
 }
 --- stderr ---
+

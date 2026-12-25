@@ -1,11 +1,11 @@
 matrix_id: N-15
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:40:40Z
+generated_at: 2026-12-25T13:28:38Z
 result: PASS
 
 assertions:
@@ -13,7 +13,7 @@ assertions:
   [PASS] block off restores pre-block runtime config (domainStrategy/sniffing) and removes managed rules -- len before=1708 after=1709 rules=[{'inboundTag': ['VLESS-Reality-in'], 'outboundTag': 'direct', 'type': 'field'}]
   [PASS] off restart failure rolls back config and reports failure point -- out=OFF_FAIL_RC=1
  j={'configured': True, 'applied': False, 'drift': False, 'ads': False, 'privateIp': False, 'bittorrent': False, 'countries': None, 'customDomains': {'enabled': False, 'items': None}, 'customIps': {'enabled': False, 'items': None}, 'ownedRuleCount': 0, 'domainStrategy': 'AsIs', 'sniffingEnabled': False err=Operation failed: systemctl restart xray failed (exit 1): restart failed; previous configuration restored
- stfail={'configured': True, 'applied': True, 'drift': False, 'ads': True, 'privateIp': False, 'bittorrent': False, 'countries': [], 'customDomains': {'enabled': False, 'items': []}, 'customIps': {'enabled':
+ stfail={'configured': True, 'applied': True, 'drift': False, 'ads': True, 'privateIp': False, 'bittorrent': False, 'countries': [], 'customDomains': {'enabled': False, 'items': []}, 'customIps': {'enabled': 
 
 notes:
   - command outputs redirected inside namespace (off.out): {
@@ -38,16 +38,16 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-25T07:40:38Z"
+    "mtime": "2026-12-25T13:28:37Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
     "missing": true
   },
   "configPath": "/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "9b56543f1b8f3289c3b1f585795eda4907f6569efbb3427032dffa173ffbe976",
-  "newSha256": "b656c8ed82d0c0023ee37763364daa5e9bb1aa5c14da9985438637338bcecc93",
-  "backupDir": "/etc/idleleo/backup/block-20261225T074039Z",
+  "oldSha256": "fd7f38c5920d9f12227500d3fcd8ce48c3b0023d478c2f8d9c1eda74bc8792d7",
+  "newSha256": "72b8a8c3d61bed8660af04f35b1f664b7bca0dd4b278fd490c499fc8d6171c7c",
+  "backupDir": "/etc/idleleo/backup/block-20261225T132837Z",
   "serviceRestarted": true,
   "controlProbe": "not probed: block off only removes rules"
 }
@@ -74,7 +74,7 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-25T07:40:38Z"
+    "mtime": "2026-12-25T13:28:37Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
@@ -109,16 +109,16 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-25T07:40:38Z"
+    "mtime": "2026-12-25T13:28:37Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
     "missing": true
   },
   "configPath": "/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "9b56543f1b8f3289c3b1f585795eda4907f6569efbb3427032dffa173ffbe976",
-  "newSha256": "b656c8ed82d0c0023ee37763364daa5e9bb1aa5c14da9985438637338bcecc93",
-  "backupDir": "/etc/idleleo/backup/block-20261225T074039Z",
+  "oldSha256": "fd7f38c5920d9f12227500d3fcd8ce48c3b0023d478c2f8d9c1eda74bc8792d7",
+  "newSha256": "72b8a8c3d61bed8660af04f35b1f664b7bca0dd4b278fd490c499fc8d6171c7c",
+  "backupDir": "/etc/idleleo/backup/block-20261225T132838Z",
   "serviceRestarted": false,
   "failurePoint": "xray-restart"
 }
@@ -147,7 +147,7 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-25T07:40:38Z"
+    "mtime": "2026-12-25T13:28:37Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
@@ -163,8 +163,9 @@ notes:
   - restored config equals pre-off managed config: True
 
 === command 1 (real block off, status management and restart-failure rollback)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-36996/cases/N-15/rootns-wrapper.sh /tmp/xa-measured-rework-36996/cases/N-15/ns-base /bin/sh /tmp/xa-measured-rework-36996/cases/N-15/rootns-inner.sh
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-3642/cases/N-15/rootns-wrapper.sh /tmp/xa-measured-rework-3642/cases/N-15/ns-base /bin/sh /tmp/xa-measured-rework-3642/cases/N-15/rootns-inner.sh
 exit_code: 0
 --- stdout ---
 OFF_FAIL_RC=1
 --- stderr ---
+

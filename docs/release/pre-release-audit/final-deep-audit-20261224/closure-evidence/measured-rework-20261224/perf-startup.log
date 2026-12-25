@@ -1,11 +1,12 @@
 command: 20x work/final-build-rework-20261225/idleleo-linux-amd64 --version
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: de536d3934304a6a1870e3e18668738fdb6836b6379594fc2b51bd30ccc5dffa
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: 2bfb6ad8cce4c6861a1acab2e49b03fc9388d9948cd420fa1429940c5b3aaef0
+generated_at: 2026-12-25T14:17:19Z
 environment: linux/x86_64, shared cloud host
-median_ms: 14.25
-mean_ms: 14.37
-min_ms: 13.87
-max_ms: 15.56
+median_ms: 46.85
+mean_ms: 46.75
+min_ms: 41.11
+max_ms: 51.37
 all_rc_zero: True
 output_example: idleleo 0.3.0-rc.3-measured-rework-20261225（Go）

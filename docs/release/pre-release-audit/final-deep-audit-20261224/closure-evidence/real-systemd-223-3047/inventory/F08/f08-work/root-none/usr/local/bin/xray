@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' "$*" >> '/tmp/evidence-final-223-3047/inventory/F08/f08-work/root-none/var/xray-test.log'
+exit 0

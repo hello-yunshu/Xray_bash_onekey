@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "lastRun": "2026-12-25T13:37:38Z",
+  "runs": 2,
+  "jobs": {
+    "stats-collect": {
+      "lastRun": "2026-12-25T13:37:28Z",
+      "result": "failed",
+      "detail": "statsquery exit 1: failed to dial 127.0.0.1:58099"
+    }
+  }
+}

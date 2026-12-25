@@ -1,0 +1,38 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "address": "127.0.0.1",
+        "port": 8443,
+        "id": "e8eff6e9-8ac6-5511-bfe2-ae124ab9dffa",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+      },
+      "streamSettings": {
+        "network": "raw",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "example.com",
+          "fingerprint": "chrome",
+          "publicKey": "Q5ojbmwLHEey4nv6YnF71KtGe1Dh7_UebvwKFGeLDX4",
+          "shortId": "9da4269852902956",
+          "spiderX": "/docs/lys4besh/index.html"
+        }
+      }
+    }
+  ]
+}

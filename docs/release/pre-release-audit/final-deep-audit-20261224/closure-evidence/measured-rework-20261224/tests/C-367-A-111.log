@@ -1,9 +1,9 @@
 matrix_id: C-367-A-111
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-generated_at: 2026-12-25T07:46:20Z
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+generated_at: 2026-12-25T14:11:38Z
 go: go version go1.27.4 linux/amd64
-source_sha256: 0a575f340cbb2113ed43a91ea0f764b01a14853a000b4bf06de5bcfbdac3de99
+source_sha256: 7aa032371a4536498f30898c1480ec4a6b72c497b3958d9def1b1637b3cfddc2
 mode: targeted Go/CLI tests with fully anchored -run filter; SKIP or missing PASS fails the row
 assertions:
   [PASS] command: go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v
@@ -11,11 +11,11 @@ assertions:
   observed_pass: TestEditConfigResetsRealityTargetAndRejectsInvalidPorts
   skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestEditConfigResetsRealityTargetAndRejectsInvalidPorts | --- PASS: TestEditConfigResetsRealityTargetAndRejectsInvalidPorts (0.02s) | PASS | ok   github.com/hello-yunshu/Xray_bash_onekey/internal/deploy        0.028s
+  observed: === RUN   TestEditConfigResetsRealityTargetAndRejectsInvalidPorts | --- PASS: TestEditConfigResetsRealityTargetAndRejectsInvalidPorts (0.03s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.052s
   [PASS] command: go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v
   expected_tests: TestEditTargetAndServerNames
   observed_pass: TestEditTargetAndServerNames
   skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestEditTargetAndServerNames | --- PASS: TestEditTargetAndServerNames (0.00s) | PASS | ok         github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg       0.009s
+  observed: === RUN   TestEditTargetAndServerNames | --- PASS: TestEditTargetAndServerNames (0.00s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.027s
   [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP

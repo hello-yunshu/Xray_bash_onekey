@@ -1,11 +1,11 @@
 matrix_id: C-371-A-116
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:39:52Z
+generated_at: 2026-12-25T13:27:42Z
 result: PASS
 
 assertions:
@@ -28,7 +28,7 @@ assertions:
       "https+local://doh.opendns.com/dns-query"
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-371-A-116/root --lang en xray config edit --path /tmp/xa-measured-rework-36996/cases/C-371-A-116/root/etc/idleleo/conf/xray/config.json --grpc-service-name edit-grpc --no-restart --no-probe --yes --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-371-A-116/root --lang en xray config edit --path /tmp/xa-measured-rework-3642/cases/C-371-A-116/root/etc/idleleo/conf/xray/config.json --grpc-service-name edit-grpc --no-restart --no-probe --yes --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -41,9 +41,9 @@ exit_code: 0
     "inbounds[0].streamSettings.grpcSettings.serviceName"
   ],
   "configPath": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "85c4e694b9bbd04248effbc6964fd7407459cfa7a4bc77a535d456ed4829d5ea",
+  "oldSha256": "65f390d8f91bdf98a6fdab640dcac832e9ddc94c4a294beaeb5c268926ae5c13",
   "newSha256": "de8913ab8a5bcf132f40973e82aaaca1a640c3f200a238941ddfbc517852af74",
-  "backupDir": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/backup/edit-20261225T073952",
+  "backupDir": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/backup/edit-20261225T132742",
   "noChanges": false,
   "noRestart": true,
   "noProbe": true,
@@ -55,13 +55,13 @@ exit_code: 0
   "tlsSystemTrusted": false,
   "disconnect": false,
   "warnings": [
-    "existing runtime config <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/backup/edit-20261225T073952; --no-freedom-allow-rule opts out"
+    "existing runtime config <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/backup/edit-20261225T132742; --no-freedom-allow-rule opts out"
   ],
   "upstreamUnchanged": true,
   "plan": {
     "operation": "edit-runtime-config",
     "resource": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json",
-    "oldSha256": "85c4e694b9bbd04248effbc6964fd7407459cfa7a4bc77a535d456ed4829d5ea",
+    "oldSha256": "65f390d8f91bdf98a6fdab640dcac832e9ddc94c4a294beaeb5c268926ae5c13",
     "newSha256": "de8913ab8a5bcf132f40973e82aaaca1a640c3f200a238941ddfbc517852af74",
     "changed": [
       "grpc-service-name"
@@ -75,7 +75,8 @@ exit_code: 0
     ],
     "rollbackScope": "runtime config",
     "ownership": "idleleo-managed",
-    "fingerprint": "b8c216d4c22f2661"
+    "fingerprint": "c865a5caf111b0cd"
   }
 }
 --- stderr ---
+

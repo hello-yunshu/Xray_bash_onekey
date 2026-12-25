@@ -1,11 +1,11 @@
 matrix_id: C-074
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:38:14Z
+generated_at: 2026-12-25T13:25:16Z
 result: PASS
 
 assertions:
@@ -79,7 +79,7 @@ APPLY_RC=0
 -A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
 -A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
  err=
-  [PASS] iptables contains managed rules in same netns --
+  [PASS] iptables contains managed rules in same netns -- 
 -P INPUT ACCEPT
 -P FORWARD ACCEPT
 -P OUTPUT ACCEPT
@@ -119,7 +119,7 @@ APPLY_RC=0
    err=
 
 === command 1 (firewall status before)
-$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-074/root --lang en net firewall status --json'
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-074/root --lang en net firewall status --json'
 exit_code: 0
 --- stdout ---
 {
@@ -136,7 +136,7 @@ exit_code: 0
 
 
 === command 2 (firewall apply dry-run)
-$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-074/root --lang en net firewall apply --tcp 24443 --dry-run --container --json'
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-074/root --lang en net firewall apply --tcp 24443 --dry-run --container --json'
 exit_code: 0
 --- stdout ---
 {
@@ -269,7 +269,7 @@ exit_code: 0
 
 
 === command 3 (firewall apply and inspect same netns)
-$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /bin/sh -c '"'"'/tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-074/root --lang en net firewall apply --tcp 24443 --container --json; echo APPLY_RC=$?; echo '"'"'"'"'"'"'"'"'---IPTABLES---'"'"'"'"'"'"'"'"'; iptables -S; echo '"'"'"'"'"'"'"'"'---IP6TABLES---'"'"'"'"'"'"'"'"'; ip6tables -S'"'"''
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /bin/sh -c '"'"'/tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-074/root --lang en net firewall apply --tcp 24443 --container --json; echo APPLY_RC=$?; echo '"'"'"'"'"'"'"'"'---IPTABLES---'"'"'"'"'"'"'"'"'; iptables -S; echo '"'"'"'"'"'"'"'"'---IP6TABLES---'"'"'"'"'"'"'"'"'; ip6tables -S'"'"''
 exit_code: 0
 --- stdout ---
 {
@@ -415,7 +415,7 @@ APPLY_RC=0
 
 
 === command 4 (firewall revert)
-$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-074/root --lang en net firewall revert --container --json'
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-074/root --lang en net firewall revert --container --json'
 exit_code: 0
 --- stdout ---
 {
@@ -496,3 +496,4 @@ exit_code: 0
   "dryRun": false
 }
 --- stderr ---
+

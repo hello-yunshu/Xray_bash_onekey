@@ -1,8 +1,0 @@
-commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-started_at_utc: 2026-12-25T07:48:14Z
-command: go test ./internal/cli ./internal/schedule -count=1
-ok      github.com/hello-yunshu/Xray_bash_onekey/internal/cli   10.516s
-ok      github.com/hello-yunshu/Xray_bash_onekey/internal/schedule      0.243s
-exit_code: 0
-finished_at_utc: 2026-12-25T07:48:27Z

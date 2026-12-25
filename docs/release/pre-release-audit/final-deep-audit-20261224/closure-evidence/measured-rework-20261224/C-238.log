@@ -1,11 +1,11 @@
 matrix_id: C-238
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:38:56Z
+generated_at: 2026-12-25T13:26:15Z
 result: PASS
 
 assertions:
@@ -24,7 +24,7 @@ ExecStart=<WORK>/cases/C-238<HOME>/usr/local/bin/xray run -config <WORK>/cases/C
 Restart=on-failure
 RestartPreventExitStatus=23
 LimitNPROC=10000
-LimitNOFILE=10000
+LimitNOFILE=1000000
   [PASS] unit has hardening/isolation fields -- [Unit]
 Description=Xray Service
 After=network-online.target nss-lookup.target
@@ -38,10 +38,10 @@ ExecStart=<WORK>/cases/C-238<HOME>/usr/local/bin/xray run -config <WORK>/cases/C
 Restart=on-failure
 RestartPreventExitStatus=23
 LimitNPROC=10000
-LimitNOFILE=10000
+LimitNOFILE=1000000
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-238/root --lang en xray install --mode reality --binary /tmp/xa-measured-rework-36996/cases/C-238/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-238/root --lang en xray install --mode reality --binary /tmp/xa-measured-rework-3642/cases/C-238/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
 exit_code: 0
 --- stdout ---
 {
@@ -52,12 +52,12 @@ exit_code: 0
   "configPath": "<WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json",
   "unitPath": "<WORK>/cases/C-238<HOME>/etc/systemd/system/xray.service",
   "metadataPath": "<WORK>/cases/C-238<HOME>/etc/idleleo/v1/metadata.json",
-  "configSha256": "f3807cdecb6df804e336b1031458ed82bc46f83c98dc7be3444e8fb7f9e51738",
+  "configSha256": "ca0ccde9ad6522b97dddf78ed574d3a154cc40ff467ad5fba34ecf72e70fcbcd",
   "uuid": "11111111-1111-4111-8111-111111111111",
   "shortId": "0123456789abcdef",
   "preservedConfig": true,
   "freedomAllowRule": "added",
-  "backupDir": "<WORK>/cases/C-238<HOME>/etc/idleleo/backup/migrate-20261225T073856",
+  "backupDir": "<WORK>/cases/C-238<HOME>/etc/idleleo/backup/migrate-20261225T132615",
   "validatorExit": 0,
   "ownedResources": [
     "usr/local/bin/xray",
@@ -65,9 +65,10 @@ exit_code: 0
     "etc/systemd/system/xray.service"
   ],
   "warnings": [
-    "existing runtime config <WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-238<HOME>/etc/idleleo/backup/migrate-20261225T073856; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+    "existing runtime config <WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-238<HOME>/etc/idleleo/backup/migrate-20261225T132615; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
   ],
   "nginxManaged": false,
   "nginxVerified": false
 }
 --- stderr ---
+

@@ -1,18 +1,18 @@
 matrix_id: C-266
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:39:02Z
+generated_at: 2026-12-25T13:26:28Z
 result: PASS
 
 assertions:
   [PASS] doctor client-probe (curl) performs local SOCKS HTTP GET and reports REAL_CLIENT_PASS -- rc=1 check={"id": "client-probe", "status": "ok", "message": "a real client reached the origin through 127.0.0.1:24443", "detail": "HTTP/1.1 200 OK, 2 body bytes", "method": "read-only inspection", "evidence": "REAL_CLIENT_PASS"} out={
   "schemaVersion": 1,
   "root": "<WORK>/cases/C-266<HOME>",
-  "generatedAt": "2026-12-25T07:39:02Z",
+  "generatedAt": "2026-12-25T13:26:28Z",
   "checks": [
     {
       "id": "layout",
@@ -29,16 +29,16 @@ assertions:
       "evidence": "ok"
     },
     {
-      "id":  err=
+      "id": " err=
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-266/root --lang en doctor --client-probe --probe-url http://127.0.0.1:35559/ --probe-expect OK --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-266/root --lang en doctor --client-probe --probe-url http://127.0.0.1:46343/ --probe-expect OK --json
 exit_code: 1
 --- stdout ---
 {
   "schemaVersion": 1,
   "root": "<WORK>/cases/C-266<HOME>",
-  "generatedAt": "2026-12-25T07:39:02Z",
+  "generatedAt": "2026-12-25T13:26:28Z",
   "checks": [
     {
       "id": "layout",
@@ -110,7 +110,7 @@ exit_code: 1
       "id": "disk",
       "status": "ok",
       "message": "enough free disk space",
-      "detail": "6766 MiB",
+      "detail": "7521 MiB",
       "method": "statfs",
       "evidence": "ok"
     },
@@ -157,3 +157,4 @@ exit_code: 1
   ]
 }
 --- stderr ---
+

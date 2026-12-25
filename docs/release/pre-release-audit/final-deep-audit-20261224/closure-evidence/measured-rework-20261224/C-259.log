@@ -1,11 +1,11 @@
 matrix_id: C-259
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:39:00Z
+generated_at: 2026-12-25T13:26:25Z
 result: PASS
 
 assertions:
@@ -15,19 +15,19 @@ assertions:
   "verdict": "convertible",
   "planPath": "<WORK>/cases/C-259/legacy-root/var/lib/idleleo/bridge/plan.json",
   "snapshotPath": "<WORK>/cases/C-259/legacy-root/var/lib/idleleo/bridge/snapshot",
-  "candidateSha256": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca",
-  "candidateVersion": "9. err=
-  [PASS] report and plan record pinned candidate identity -- report=e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca plan={
+  "candidateSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "candidateVersion": "9.9. err=
+  [PASS] report and plan record pinned candidate identity -- report=a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f plan={
   "schemaVersion": 1,
   "root": "<WORK>/cases/C-259/legacy-root",
   "legacyVersion": "3.3.4",
   "xrayVersion": "26.10.31",
   "role": "node",
   "tls": "Reality",
-  "transport":
+  "transport": 
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-259/legacy-root --lang en bridge prepare --candidate /tmp/xa-measured-rework-36996/bin/idleleo-candidate --candidate-manifest /tmp/xa-measured-rework-36996/cases/C-259/candidate-manifest.json --acknowledge-custom --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-259/legacy-root --lang en bridge prepare --candidate /tmp/xa-measured-rework-3642/bin/idleleo-candidate --candidate-manifest /tmp/xa-measured-rework-3642/cases/C-259/candidate-manifest.json --acknowledge-custom --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -36,7 +36,7 @@ exit_code: 0
   "verdict": "convertible",
   "planPath": "<WORK>/cases/C-259/legacy-root/var/lib/idleleo/bridge/plan.json",
   "snapshotPath": "<WORK>/cases/C-259/legacy-root/var/lib/idleleo/bridge/snapshot",
-  "candidateSha256": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca",
+  "candidateSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
   "candidateVersion": "9.9.9（Go）",
   "candidatePinned": true,
   "metadataPath": "<WORK>/cases/C-259/legacy-root/etc/idleleo/v1/metadata.json",
@@ -65,3 +65,4 @@ exit_code: 0
   ]
 }
 --- stderr ---
+

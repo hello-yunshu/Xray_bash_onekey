@@ -1,84 +1,85 @@
 matrix_id: C-209
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:38:45Z
+generated_at: 2026-12-25T13:25:56Z
 result: PASS
 
 assertions:
   [PASS] held lock refuses mutation even with IDLELEO_UPDATE_LOCK_HELD=1 -- rc=7 out={
-  "id": "1798184325099092531-39661",
+  "id": "1798205156861999468-9572",
   "state": "FAILED",
   "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
   "oldSha256": "",
-  "reason": "update lock is held by another p err=another change transaction holds the lock
+  "reason": "update lock is held by another pro err=another change transaction holds the lock
 
   [PASS] held lock refuses a second concurrent mutation -- rc=7 out={
-  "id": "1798184325117496137-39668",
+  "id": "1798205156910548364-9578",
   "state": "FAILED",
   "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": err=another change transaction holds the lock
+  "oldSha256": " err=another change transaction holds the lock
 
   [PASS] released lock allows mutation -- rc=0 out={
-  "id": "1798184325135787697-39674",
+  "id": "1798205156957267371-9584",
   "state": "COMMITTED",
   "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": "870264d35c95bcf31bccea55414baa2759a1694409431 err=
+  "oldSha256": "1c748cb4284b3c35d54e0249573fff9b1ed4ade6e54a229 err=
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-36996/cases/C-209/root --port 25443 --validator /bin/true --service /bin/true --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-3642/cases/C-209/root --port 25443 --validator /bin/true --service /bin/true --container --json
 env_overrides: {"IDLELEO_UPDATE_LOCK_HELD": "1", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 7
 --- stdout ---
 {
-  "id": "1798184325099092531-39661",
+  "id": "1798205156861999468-9572",
   "state": "FAILED",
   "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
   "oldSha256": "",
   "reason": "update lock is held by another process",
-  "startedAt": "2026-12-25T07:38:45Z",
-  "updatedAt": "2026-12-25T07:38:45Z"
+  "startedAt": "2026-12-25T13:25:56Z",
+  "updatedAt": "2026-12-25T13:25:56Z"
 }
 --- stderr ---
 another change transaction holds the lock
 
 === command 2
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-36996/cases/C-209/root --port 25444 --validator /bin/true --service /bin/true --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-3642/cases/C-209/root --port 25444 --validator /bin/true --service /bin/true --container --json
 exit_code: 7
 --- stdout ---
 {
-  "id": "1798184325117496137-39668",
+  "id": "1798205156910548364-9578",
   "state": "FAILED",
   "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
   "oldSha256": "",
   "reason": "update lock is held by another process",
-  "startedAt": "2026-12-25T07:38:45Z",
-  "updatedAt": "2026-12-25T07:38:45Z"
+  "startedAt": "2026-12-25T13:25:56Z",
+  "updatedAt": "2026-12-25T13:25:56Z"
 }
 --- stderr ---
 another change transaction holds the lock
 
 === command 3
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-36996/cases/C-209/root --port 25443 --validator /bin/true --service /bin/true --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-209/root --lang en change set-inbound-port --sandbox /tmp/xa-measured-rework-3642/cases/C-209/root --port 25443 --validator /bin/true --service /bin/true --container --json
 env_overrides: {"IDLELEO_UPDATE_LOCK_HELD": "1", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 0
 --- stdout ---
 {
-  "id": "1798184325135787697-39674",
+  "id": "1798205156957267371-9584",
   "state": "COMMITTED",
   "target": "<WORK>/cases/C-209<HOME>/etc/idleleo/conf/xray/config.json",
   "servicePath": "/bin/true",
-  "oldSha256": "870264d35c95bcf31bccea55414baa2759a1694409431a39805fef3afd3fc200",
-  "newSha256": "0d30234a2ce1628ac5d2c3c1d38b939f5bab7976cd1ba0061ddb746fa4b5f8d1",
-  "startedAt": "2026-12-25T07:38:45Z",
-  "updatedAt": "2026-12-25T07:38:45Z"
+  "oldSha256": "1c748cb4284b3c35d54e0249573fff9b1ed4ade6e54a229411f882072df6b882",
+  "newSha256": "a0f9a571580711a70555b6936f60fff25d41dc4420b478e0c8a553b446b71d2e",
+  "startedAt": "2026-12-25T13:25:56Z",
+  "updatedAt": "2026-12-25T13:25:56Z"
 }
 --- stderr ---
+

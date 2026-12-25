@@ -1,11 +1,11 @@
 matrix_id: C-387
-release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
-binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
 probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T07:40:13Z
+generated_at: 2026-12-25T13:28:00Z
 result: PASS
 
 assertions:
@@ -13,11 +13,11 @@ assertions:
   "schemaVersion": 1,
   "state": "IMPORTED",
   "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
-  "metadataSha256": "8550200919046f81cbd6a6bd6d3652331654427a9a20c2fec4c1ea2ba9f06d14",
+  "metadataSha256": "ffc66f5cb3699c38ae8851fd2d2dc8e69ccf13302e7f327c5c6bb7a6584be78f",
   "provenance": "legacy",
   "role": "node",
-  "tls": "Reality err=
-  [PASS] import derives role/tls from install_config -- {"schemaVersion": 1, "state": "IMPORTED", "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json", "metadataSha256": "8550200919046f81cbd6a6bd6d3652331654427a9a20c2fec4c1ea2ba9f06d14", "provenance": "legacy", "role": "node", "tls": "Reality", "transport":
+  "tls": "Reality" err=
+  [PASS] import derives role/tls from install_config -- {"schemaVersion": 1, "state": "IMPORTED", "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json", "metadataSha256": "ffc66f5cb3699c38ae8851fd2d2dc8e69ccf13302e7f327c5c6bb7a6584be78f", "provenance": "legacy", "role": "node", "tls": "Reality", "transport": 
   [PASS] metadata export rc=0 -- rc=0 out={
   "schemaVersion": 1,
   "provenance": "legacy",
@@ -25,19 +25,19 @@ assertions:
   "tls": "Reality",
   "transport": "raw",
   "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
-  "metadataSha256": "8550200919046f81cbd6a6bd6d3652331654427a9a20c2fec4c1ea2ba9f06d14" err=
+  "metadataSha256": "ffc66f5cb3699c38ae8851fd2d2dc8e69ccf13302e7f327c5c6bb7a6584be78f", err=
   [PASS] second import refuses overwrite -- rc=3
   [PASS] export into managed config dir refused -- rc=2
 
 === command 1
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-387/legacy-root --lang en metadata import --from install_config.json --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-387/legacy-root --lang en metadata import --from install_config.json --container --json
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
   "state": "IMPORTED",
   "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
-  "metadataSha256": "8550200919046f81cbd6a6bd6d3652331654427a9a20c2fec4c1ea2ba9f06d14",
+  "metadataSha256": "ffc66f5cb3699c38ae8851fd2d2dc8e69ccf13302e7f327c5c6bb7a6584be78f",
   "provenance": "legacy",
   "role": "node",
   "tls": "Reality",
@@ -53,7 +53,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-387/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-36996/cases/C-387/export.json --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-387/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-3642/cases/C-387/export.json --json
 exit_code: 0
 --- stdout ---
 {
@@ -63,19 +63,19 @@ exit_code: 0
   "tls": "Reality",
   "transport": "raw",
   "metadataPath": "<WORK>/cases/C-387/legacy-root/etc/idleleo/v1/metadata.json",
-  "metadataSha256": "8550200919046f81cbd6a6bd6d3652331654427a9a20c2fec4c1ea2ba9f06d14",
+  "metadataSha256": "ffc66f5cb3699c38ae8851fd2d2dc8e69ccf13302e7f327c5c6bb7a6584be78f",
   "metadataRuntimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
   "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
   "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
   "matchesMetadata": true,
-  "exportedAt": "2026-12-25T07:40:13Z",
+  "exportedAt": "2026-12-25T13:28:00Z",
   "out": "<WORK>/cases/C-387/export.json"
 }
 --- stderr ---
 
 
 === command 3
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-387/legacy-root --lang en metadata import --from install_config.json --container --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-387/legacy-root --lang en metadata import --from install_config.json --container --json
 exit_code: 3
 --- stdout ---
 
@@ -84,7 +84,7 @@ The operation was rejected. Review the original diagnostic below; no change is a
 manager metadata already exists; import never overwrites the single source of truth
 
 === command 4
-$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-387/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-36996/cases/C-387/legacy-root/etc/idleleo/conf/export.json --json
+$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-387/legacy-root --lang en metadata export --out /tmp/xa-measured-rework-3642/cases/C-387/legacy-root/etc/idleleo/conf/export.json --json
 exit_code: 2
 --- stdout ---
 

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "reality_clients": {
+    "6013e048-9275-572c-b855-ebe607e6ee97": {
+      "shortIds": "aa7a0f87b8274773",
+      "spiderx_path": "/docs/70tz0v6q/index.html"
+    },
+    "bb32d979-424d-5386-8e03-7b03974988dc": {
+      "shortIds": "2222222222222222",
+      "spiderx_path": "/static/2hmioxoo.js"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "bashRepo": "/tmp/bash-v337",
+  "elapsedSeconds": 1.08,
+  "failed": 0,
+  "fixture": "F06",
+  "generatedAt": "2026-12-25T13:36:54.901860+00:00",
+  "goBin": "/home/ubuntu/xray-final/idleleo-linux-amd64",
+  "goBinSha256": "2bfb6ad8cce4c6861a1acab2e49b03fc9388d9948cd420fa1429940c5b3aaef0",
+  "hostMachine": "x86_64",
+  "passed": 135,
+  "productCommit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc"
+}
