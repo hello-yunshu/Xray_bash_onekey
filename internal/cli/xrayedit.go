@@ -29,10 +29,28 @@ func editFail(opts Options, cfg config, err error) int {
 // xrayConfig owns `xray config ...`. Editing is a patch, not a rewrite: the
 // generator keeps every value the operator did not name.
 func xrayConfig(ctx context.Context, opts Options, cfg config, args []string) int {
-	if len(args) == 0 || args[0] != "edit" {
+	if len(args) == 0 {
 		return usage(opts, cfg.lang, "help")
 	}
-	return xrayConfigEdit(ctx, opts, cfg, args[1:])
+	switch args[0] {
+	case "edit":
+		return xrayConfigEdit(ctx, opts, cfg, args[1:])
+	case "validate":
+		return xrayConfigValidate(ctx, opts, cfg, args[1:])
+	case "diff":
+		return xrayConfigDiff(ctx, opts, cfg, args[1:])
+	case "apply":
+		return xrayConfigApply(ctx, opts, cfg, args[1:])
+	case "rebaseline":
+		return xrayConfigRebaseline(ctx, opts, cfg, args[1:])
+	case "overlay":
+		if len(args) < 2 || args[1] != "show" {
+			return usage(opts, cfg.lang, "help")
+		}
+		return xrayConfigOverlayShow(opts, cfg, args[2:])
+	default:
+		return usage(opts, cfg.lang, "help")
+	}
 }
 
 func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string) int {

@@ -37,6 +37,9 @@ type EditDefaults struct {
 	// serve a re-rendered site. Zero keeps the conservative legacy profile so
 	// an unknown front never receives directives it may reject.
 	FrontNginx NginxCapabilities
+	// Overlay is the user-owned overlay compiled on top of the regenerated
+	// core. Nil keeps the pre-overlay byte-for-byte behaviour of every edit.
+	Overlay *Overlay
 }
 
 // EditRequest carries the operator overrides for `xray config edit`. Zero
@@ -267,16 +270,28 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 	} else {
 		g.Config = merged
 	}
+	if cleaned, cleanErr := stripOverlayContributions(g.Config, base.Overlay); cleanErr != nil {
+		return Generated{}, EditResult{}, cleanErr
+	} else {
+		g.Config = cleaned
+	}
 	// Regeneration starts from a bare generator config. Re-apply the traffic
 	// block and hand it the live non-owned rules so an edit never silently
 	// drops blocking or the operator's hand-written routing.
 	var blockApplied BlockState
 	if base.RoutingBlock != nil {
-		liveRules, rulesErr := RoutingRulesFromConfig(raw)
-		if rulesErr != nil {
-			return Generated{}, EditResult{}, rulesErr
+		var userRules []any
+		if overlayRules := overlayRoutingRules(base.Overlay); len(overlayRules) > 0 {
+			// The overlay is the source of truth for operator rules once it
+			// exists; the live copy is only a stale compile of it.
+			userRules = cloneJSON(overlayRules).([]any)
+		} else {
+			liveRules, rulesErr := RoutingRulesFromConfig(raw)
+			if rulesErr != nil {
+				return Generated{}, EditResult{}, rulesErr
+			}
+			userRules = NonOwnedRules(liveRules, base.RoutingBlock.OwnedRules)
 		}
-		userRules := NonOwnedRules(liveRules, base.RoutingBlock.OwnedRules)
 		merged, applied, applyErr := ApplyRoutingBlockWithRules(g.Config, *base.RoutingBlock, userRules)
 		if applyErr != nil {
 			return Generated{}, EditResult{}, applyErr
@@ -298,6 +313,15 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		return Generated{}, EditResult{}, mergeErr
 	} else {
 		g.Config = merged
+	}
+	// The overlay compiles after the live client list is preserved so extra
+	// user inbounds keep the exact clients the operator wrote in the overlay.
+	if base.Overlay != nil {
+		compiled, _, compileErr := CompileOverlay(g.Config, base.Overlay, CompileOptions{BlockApplied: base.RoutingBlock != nil})
+		if compileErr != nil {
+			return Generated{}, EditResult{}, compileErr
+		}
+		g.Config = compiled
 	}
 	diffs, err := diffRuntime(raw, g.Config)
 	if err != nil {
@@ -969,8 +993,21 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 	var uuid, email, flow, wsPath, xhttpPath string
 	sharedUUID := true
 	proxySeen := false
+	overlayTags := map[string]bool{}
+	if base.Overlay != nil {
+		for _, item := range asSlice(base.Overlay.Doc["inbounds"]) {
+			if tag := asString(asMap(item)["tag"]); tag != "" {
+				overlayTags[tag] = true
+			}
+		}
+	}
 	for _, item := range inbounds {
 		inbound := asMap(item)
+		if overlayTags[asString(inbound["tag"])] {
+			// Overlay inbounds are appended by CompileOverlay; regenerating
+			// the core must not mistake them for managed transports.
+			continue
+		}
 		if !isVLESSInbound(inbound) {
 			// API/stats inbounds are not proxy transports; counting them would
 			// also misread their port as the primary ws/gRPC port.

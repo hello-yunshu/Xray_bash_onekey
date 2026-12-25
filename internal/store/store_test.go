@@ -87,6 +87,17 @@ func TestLoadMetadataErrors(t *testing.T) {
 func TestLoadConfigPreservesCustomSections(t *testing.T) {
 	tmp := t.TempDir()
 	p := write(t, tmp, "etc/idleleo/conf/xray/config.json", sampleConfig)
+	// Without an overlay the generator's own dns/routing/outbounds sections are
+	// not operator-owned dimensions and must not be reported as custom.
+	plain, err := LoadConfig(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plain.Custom.DNS || plain.Custom.Routing || plain.Custom.Outbounds {
+		t.Fatalf("no-overlay custom flags: %+v", plain.Custom)
+	}
+	// The overlay defines the custom dimensions.
+	write(t, tmp, "etc/idleleo/conf/xray/overlay.json", `{"dns":{"servers":["1.1.1.1"]},"routing":{"rules":[]},"outbounds":[],"customTop":{}}`)
 	view, err := LoadConfig(p)
 	if err != nil {
 		t.Fatal(err)

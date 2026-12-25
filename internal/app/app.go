@@ -48,6 +48,20 @@ type StatusReport struct {
 	// a script can tell "nothing wrong" apart from "the alert store is broken".
 	AlertsUnreadable bool   `json:"alertsUnreadable,omitempty"`
 	AlertsError      string `json:"alertsError,omitempty"`
+	// Overlay describes the user overlay and whether it is compiled into config.json.
+	Overlay OverlayStatus `json:"overlay"`
+	// Ownership is "managed" (default) or "manual".
+	Ownership string `json:"ownership,omitempty"`
+}
+
+// OverlayStatus is the read-only overlay projection of `status`.
+type OverlayStatus struct {
+	Path          string `json:"path"`
+	Present       bool   `json:"present"`
+	SHA256        string `json:"sha256,omitempty"`
+	AppliedSHA256 string `json:"appliedSha256,omitempty"`
+	Pending       bool   `json:"pending"`
+	Error         string `json:"error,omitempty"`
 }
 
 // ConfigStatus is the runtime config fingerprint comparison.
@@ -122,10 +136,28 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err
 	}
 	report.Config.SHA256 = view.SHA256
+	ownership := meta.ConfigOwnership
+	if ownership == "" {
+		ownership = "managed"
+	}
+	report.Ownership = ownership
 	if meta.RuntimeSHA256 != view.SHA256 {
-		report.Drift = append(report.Drift, "runtime-config-sha-mismatch")
+		// A manual owner edits config.json directly; a fingerprint mismatch is
+		// the expected state and must not block every command with drift.
+		if ownership != "manual" {
+			report.Drift = append(report.Drift, "runtime-config-sha-mismatch")
+		}
 	} else {
 		report.Config.MatchesMetadata = true
+	}
+	overlay := a.overlayStatus(meta)
+	report.Overlay = overlay
+	if overlay.Present {
+		if overlay.Error != "" {
+			report.Warnings = append(report.Warnings, "overlay-invalid")
+		} else if overlay.Pending {
+			report.Warnings = append(report.Warnings, "overlay-pending-compile")
+		}
 	}
 	if view.Custom.DNS {
 		report.Warnings = append(report.Warnings, "custom-dns-present")
@@ -134,6 +166,36 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 		report.Warnings = append(report.Warnings, "custom-routing-present")
 	}
 	return report, nil
+}
+
+// overlayStatus reads overlay.json read-only and compares its digest with the
+// fingerprint recorded at the last successful compile.
+func (a *App) overlayStatus(meta store.Metadata) OverlayStatus {
+	path, err := a.Paths.Join(a.Paths.RuntimeOverlay(), false)
+	status := OverlayStatus{Path: a.Paths.RuntimeOverlay(), AppliedSHA256: meta.OverlaySHA256}
+	if err != nil {
+		status.Error = err.Error()
+		return status
+	}
+	status.Path = path
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return status
+		}
+		status.Error = err.Error()
+		return status
+	}
+	status.Present = true
+	ov, parseErr := xraycfg.ParseOverlay(raw)
+	if parseErr != nil {
+		status.Error = parseErr.Error()
+		status.Pending = true
+		return status
+	}
+	status.SHA256 = ov.SHA256
+	status.Pending = meta.OverlaySHA256 == "" || meta.OverlaySHA256 != ov.SHA256
+	return status
 }
 
 // ShowReport is the JSON contract for `show`.
@@ -520,6 +582,11 @@ func (a *App) requireChangeBaseline(path string) error {
 		}
 		return nil
 	}
+	// ownership=manual means the operator owns config.json: the fingerprint is
+	// deliberately not tracked, so drift never blocks a manual-owner command.
+	if meta.ConfigOwnership == "manual" {
+		return nil
+	}
 	snap, err := store.ReadRuntimeSnapshot(path)
 	if err != nil {
 		return err
@@ -552,10 +619,19 @@ func (a *App) refreshRuntimeSHA(sha string) error {
 	if err != nil {
 		return err
 	}
-	if meta.RuntimeSHA256 == sha {
+	overlaySHA := ""
+	if p, joinErr := a.Paths.Join(a.Paths.RuntimeOverlay(), false); joinErr == nil {
+		if raw, readErr := os.ReadFile(p); readErr == nil {
+			if ov, parseErr := xraycfg.ParseOverlay(raw); parseErr == nil {
+				overlaySHA = ov.SHA256
+			}
+		}
+	}
+	if meta.RuntimeSHA256 == sha && meta.OverlaySHA256 == overlaySHA {
 		return nil
 	}
 	meta.RuntimeSHA256 = sha
+	meta.OverlaySHA256 = overlaySHA
 	meta.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 	b, err := json.MarshalIndent(meta, "", "  ")
 	if err != nil {

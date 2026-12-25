@@ -535,6 +535,9 @@ func ApplyBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 	if err := requireNativeInstall(paths); err != nil {
 		return BlockReport{}, err
 	}
+	if err := requireManagedOwnership(paths); err != nil {
+		return BlockReport{}, err
+	}
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
 	if err != nil {
 		return BlockReport{}, err
@@ -627,16 +630,28 @@ func ApplyBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 			return rep, err
 		}
 	}
+	metaState, err := captureBlockMetadata(paths)
+	if err != nil {
+		_ = configState.restore()
+		_ = restoreBlockDoc(paths, stateBefore)
+		return rep, err
+	}
+	if err := refreshBlockMetadata(paths, out); err != nil {
+		_ = configState.restore()
+		_ = restoreBlockDoc(paths, stateBefore)
+		_ = metaState.restore()
+		return rep, err
+	}
 	rep.Applied = true
 	if spec.NoRestart {
 		rep.ControlProbe = "skipped: --no-restart"
 		return rep, nil
 	}
 	if err := service(ctx, "restart", "xray"); err != nil {
-		return failBlockApply(ctx, spec, rep, configState, paths, stateBefore, "xray-restart", err)
+		return failBlockApply(ctx, spec, rep, configState, metaState, paths, stateBefore, "xray-restart", err)
 	}
 	if state := waitActive(ctx); state != "active" {
-		return failBlockApply(ctx, spec, rep, configState, paths, stateBefore, "xray-active",
+		return failBlockApply(ctx, spec, rep, configState, metaState, paths, stateBefore, "xray-active",
 			fmt.Errorf("xray did not become active after applying blocking (state %s)", state))
 	}
 	rep.ServiceRestart = true
@@ -646,7 +661,7 @@ func ApplyBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 	}
 	probe, err := blockControlProbe(ctx, paths, out)
 	if err != nil {
-		return failBlockApply(ctx, spec, rep, configState, paths, stateBefore, "control-probe", err)
+		return failBlockApply(ctx, spec, rep, configState, metaState, paths, stateBefore, "control-probe", err)
 	}
 	rep.ControlProbe = probe
 	return rep, nil
@@ -728,15 +743,27 @@ func OffBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 			return rep, err
 		}
 	}
+	metaState, err := captureBlockMetadata(paths)
+	if err != nil {
+		_ = configState.restore()
+		_ = restoreBlockDoc(paths, stateBefore)
+		return rep, err
+	}
+	if err := refreshBlockMetadata(paths, out); err != nil {
+		_ = configState.restore()
+		_ = restoreBlockDoc(paths, stateBefore)
+		_ = metaState.restore()
+		return rep, err
+	}
 	if spec.NoRestart {
 		rep.ControlProbe = "skipped: --no-restart"
 		return rep, nil
 	}
 	if err := service(ctx, "restart", "xray"); err != nil {
-		return failBlockApply(ctx, spec, rep, configState, paths, stateBefore, "xray-restart", err)
+		return failBlockApply(ctx, spec, rep, configState, metaState, paths, stateBefore, "xray-restart", err)
 	}
 	if state := waitActive(ctx); state != "active" {
-		return failBlockApply(ctx, spec, rep, configState, paths, stateBefore, "xray-active",
+		return failBlockApply(ctx, spec, rep, configState, metaState, paths, stateBefore, "xray-active",
 			fmt.Errorf("xray did not become active after removing blocking (state %s)", state))
 	}
 	rep.ServiceRestart = true
@@ -746,10 +773,13 @@ func OffBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 
 // failBlockApply rolls the config and the state file back and brings the old
 // config back into service, so a failed probe never leaves blocking half on.
-func failBlockApply(ctx context.Context, spec BlockApplySpec, rep BlockReport, configState fileState,
+func failBlockApply(ctx context.Context, spec BlockApplySpec, rep BlockReport, configState, metaState fileState,
 	paths host.Paths, stateBefore []byte, point string, cause error) (BlockReport, error) {
 	rep.FailurePoint = point
 	restoreErr := configState.restore()
+	if err := metaState.restore(); err != nil {
+		restoreErr = joinRollbackErr(restoreErr, "manager metadata restore", err)
+	}
 	if err := restoreBlockDoc(paths, stateBefore); err != nil {
 		restoreErr = joinRollbackErr(restoreErr, "traffic_blocker.json restore", err)
 	}

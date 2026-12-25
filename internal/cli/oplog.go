@@ -27,18 +27,37 @@ var mutatingSubcommands = map[string]map[string]bool{
 	"fail2ban":  {"install": true, "uninstall": true},
 	"update":    {"apply": true, "install": true},
 	"uninstall": {"run": true},
+	// Two-level families: `xray config edit|apply|rebaseline` mutate state and
+	// must be logged even though `xray config validate|diff|overlay show` are
+	// read-only and stay silent.
+	"xray config": {"edit": true, "apply": true, "rebaseline": true},
 }
 
 func isMutatingInvocation(cmd string, args []string) bool {
-	subs := mutatingSubcommands[cmd]
-	if subs == nil {
-		return false
-	}
+	// Collect the leading subcommand words (stopping at the first flag) so a
+	// two-level family such as `xray config apply` resolves through its full
+	// path, then fall back to the single-level table.
+	words := []string{cmd}
 	for _, arg := range args {
 		if strings.HasPrefix(arg, "-") {
 			continue
 		}
-		return subs[arg]
+		words = append(words, arg)
+	}
+	readOnly := map[string]bool{"validate": true, "diff": true, "show": true, "capabilities": true}
+	for i := len(words); i >= 1; i-- {
+		parent := strings.Join(words[:i-1], " ")
+		subs := mutatingSubcommands[parent]
+		if subs == nil {
+			continue
+		}
+		leaf := words[i-1]
+		if readOnly[leaf] {
+			continue
+		}
+		if subs[leaf] {
+			return true
+		}
 	}
 	return false
 }

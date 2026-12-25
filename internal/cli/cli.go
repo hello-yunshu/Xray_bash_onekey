@@ -322,6 +322,11 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 	case "version":
 		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "version"), CurrentVersion())
 		return 0
+	case "capabilities":
+		if rc, ok := checkFlags(opts, cfg, args, "capabilities"); ok && rc != 0 {
+			return rc
+		}
+		return capabilitiesCommand(opts, cfg)
 	case "doctor":
 		return doctorCommand(ctx, opts, cfg, paths, args)
 	case "repair":

@@ -10402,6 +10402,132 @@
       "literal": "install_config.json is not a JSON object",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--file <overlay.json|-> is required",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "read overlay from stdin: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "overlay file does not exist: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "overlay file is not a regular file: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "overlay file exceeds the 4 MiB limit",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--file and --from-overlay are mutually exclusive",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "xray config apply needs --file <overlay.json|-> or --from-overlay",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "overlay file %s does not exist",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray did not become active after rollback (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray did not become active after applying the overlay (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray exited after applying the overlay (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "--accept is required to rebaseline: it explicitly accepts the current config.json fingerprint",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "journal: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "a pending transaction journal must be recovered before rebaselining",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/edit.go",
+      "literal": "overlay.json is not valid JSON; fix it or apply a new overlay with 'idleleo xray config apply --file' before editing",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "direct TLS configs are not overlay-compilable",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay is empty",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay is not valid JSON: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay must be a JSON object",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay has trailing data after the JSON object",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept to return to managed ownership",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     }
   ],
   "dynamicKeyAllowlist": [

@@ -130,8 +130,15 @@ var commandFlags = map[string]flagSpec{
 	"xray guard set": specOf(
 		[]string{"policy", "decoy-domain", "decoy-cert", "decoy-key", "decoy-ip"},
 		"dry-run", "container"),
-	"xray cert clear":  specOf([]string{"expected-plan-sha256"}, "include-plan-sha256", "yes", "dry-run", "container"),
-	"xray cert status": specOf([]string{"cert", "key"}),
+	"xray cert clear":      specOf([]string{"expected-plan-sha256"}, "include-plan-sha256", "yes", "dry-run", "container"),
+	"xray cert status":     specOf([]string{"cert", "key"}),
+	"capabilities":         specOf(nil),
+	"xray config validate": specOf([]string{"path", "file"}, "allow-non-loopback"),
+	"xray config diff":     specOf([]string{"path", "file"}, "allow-non-loopback"),
+	"xray config apply": specOf([]string{"path", "file"},
+		"from-overlay", "dry-run", "no-restart", "no-probe", "allow-non-loopback", "container"),
+	"xray config rebaseline":   specOf([]string{"path", "reason"}, "accept", "no-check", "container"),
+	"xray config overlay show": specOf([]string{"path"}),
 	"xray config edit": specOf(
 		[]string{"path", "listen", "port", "public-port", "redirect-port", "transport", "add-transport", "ws-path", "xhttp-path",
 			"grpc-service-name", "target", "server-names", "uuid", "uuid5", "ws-port", "grpc-port", "xhttp-port",

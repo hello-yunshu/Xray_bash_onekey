@@ -198,6 +198,9 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if err := requireNativeInstall(paths); err != nil {
 		return EditReport{}, err
 	}
+	if err := requireManagedOwnership(paths); err != nil {
+		return EditReport{}, err
+	}
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
 	if err != nil {
 		return EditReport{}, err
@@ -223,6 +226,16 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		return EditReport{}, blockErr
 	} else if ok {
 		base.RoutingBlock = &blockState
+	}
+	// The user overlay is the source of truth for operator-owned sections. A
+	// config carrying one is recompiled from the overlay on every edit so the
+	// edit scope only ever sees the requested patch.
+	if ov, hadInvalid, ovErr := readExistingOverlay(paths); ovErr != nil {
+		return EditReport{}, ovErr
+	} else if hadInvalid {
+		return EditReport{}, fmt.Errorf("overlay.json is not valid JSON; fix it or apply a new overlay with 'idleleo xray config apply --file' before editing")
+	} else {
+		base.Overlay = ov
 	}
 	g, res, err := xraycfg.EditRuntime(raw, base, spec.Request)
 	if err != nil {
@@ -1051,6 +1064,20 @@ func writeEditBackup(paths host.Paths, configPath string, raw []byte, nginxDir s
 		}
 		return true, nil
 	}
+	// The overlay and manifest are part of the compiled pair; a manual rollback
+	// needs them next to the previous config.json.
+	for _, item := range []struct{ rel, name string }{
+		{paths.RuntimeOverlay(), "overlay.json"},
+		{paths.RuntimeManifest(), "manifest.json"},
+	} {
+		p, joinErr := paths.Join(item.rel, false)
+		if joinErr != nil {
+			continue
+		}
+		if _, backfillErr := backfill(p, item.name); backfillErr != nil {
+			return "", backfillErr
+		}
+	}
 	certSaved, err := backfill(extras.CertFile, "tls-cert.pem")
 	if err != nil {
 		return "", err
@@ -1149,6 +1176,15 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	}
 	meta.Transport = res.Transport
 	meta.RuntimeSHA256 = store.HashBytes(config)
+	// Keep the overlay fingerprint in step with the bytes on disk.
+	meta.OverlaySHA256 = ""
+	if p, joinErr := paths.Join(paths.RuntimeOverlay(), false); joinErr == nil {
+		if rawOverlay, readErr := os.ReadFile(p); readErr == nil {
+			if ov, parseErr := xraycfg.ParseOverlay(rawOverlay); parseErr == nil {
+				meta.OverlaySHA256 = ov.SHA256
+			}
+		}
+	}
 	if meta.Install != nil {
 		meta.Install.ShellVersion = buildinfo.Current()
 	}

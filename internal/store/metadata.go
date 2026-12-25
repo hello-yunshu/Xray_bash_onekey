@@ -53,6 +53,23 @@ type Metadata struct {
 	// SNIGuard records the online unknown-SNI policy. It is omitted on installs
 	// that never changed it, so older metadata stays readable.
 	SNIGuard *SNIGuardState `json:"sniGuard,omitempty"`
+	// OverlaySHA256 is the digest of overlay.json at the last successful
+	// compile. Empty when the install has no overlay.
+	OverlaySHA256 string `json:"overlaySha256,omitempty"`
+	// ConfigOwnership is ""/"managed" (default) or "manual" (the operator owns
+	// config.json directly; managed edits refuse and drift does not block).
+	ConfigOwnership string `json:"configOwnership,omitempty"`
+	// LastRebaseline records the most recent `xray config rebaseline --accept`.
+	LastRebaseline *RebaselineRecord `json:"lastRebaseline,omitempty"`
+}
+
+// RebaselineRecord is the non-secret audit trail of an accepted drift.
+type RebaselineRecord struct {
+	At          string   `json:"at"`
+	OldSHA256   string   `json:"oldSha256"`
+	NewSHA256   string   `json:"newSha256"`
+	Reason      string   `json:"reason,omitempty"`
+	ManagedDiff []string `json:"managedDiff"`
 }
 
 // SNIGuardState is the non-secret description of the Reality+Nginx guard.
@@ -135,6 +152,22 @@ func LoadMetadata(paths host.Paths) (Metadata, string, error) {
 	}
 	if m.RuntimeSHA256 != "" && !shaHex.MatchString(m.RuntimeSHA256) {
 		return m, digest(b), New(KindCorrupt, "runtimeSha256 must be 64 lowercase hex characters", nil)
+	}
+	if m.OverlaySHA256 != "" && !shaHex.MatchString(m.OverlaySHA256) {
+		return m, digest(b), New(KindCorrupt, "overlaySha256 must be 64 lowercase hex characters", nil)
+	}
+	switch m.ConfigOwnership {
+	case "", "managed", "manual":
+	default:
+		return m, digest(b), New(KindUnsupported, "configOwnership must be managed or manual", nil)
+	}
+	if m.LastRebaseline != nil {
+		if m.LastRebaseline.OldSHA256 != "" && !shaHex.MatchString(m.LastRebaseline.OldSHA256) {
+			return m, digest(b), New(KindCorrupt, "lastRebaseline.oldSha256 must be 64 lowercase hex characters", nil)
+		}
+		if m.LastRebaseline.NewSHA256 != "" && !shaHex.MatchString(m.LastRebaseline.NewSHA256) {
+			return m, digest(b), New(KindCorrupt, "lastRebaseline.newSha256 must be 64 lowercase hex characters", nil)
+		}
 	}
 	if m.Install != nil && (m.Install.Port < 1 || m.Install.Port > 65535) {
 		return m, digest(b), New(KindCorrupt, "install.port must be between 1 and 65535", nil)

@@ -108,6 +108,22 @@ bash <(curl -fsSL https://github.com/hello-yunshu/Xray_bash_onekey/releases/late
 | 重置流量统计 | `idleleo --stats-reset`（确认后执行，`--yes` 跳过确认） |
 | 实时监控流量统计 | `idleleo --stats-watch` [秒] |
 
+## Xray 配置 Overlay（Go 管理器）
+
+Go 管理器支持用单独的 `overlay.json` 表达用户自有的 `dns`、`routing`、`outbounds`、`inbounds` 以及 `log`/`policy`/`metrics` 等顶层配置，由管理器与生成的核心配置确定性编译，并在每次 `xray config edit`、流量阻断与升级后自动保留：
+
+| 操作 | 命令 |
+|---|---|
+| 查看二进制能力（命令、保留名、路径） | `idleleo capabilities --json` |
+| 校验 overlay（只读，含真实 `xray -test`） | `idleleo xray config validate --file overlay.json` |
+| 预览差异（只读） | `idleleo xray config diff --file overlay.json` |
+| 应用 overlay（事务 + 备份 + 回滚） | `idleleo xray config apply --file overlay.json` |
+| 重新编译现有 overlay | `idleleo xray config apply --from-overlay` |
+| 查看当前 overlay 与 manifest | `idleleo xray config overlay show --json` |
+| 接受手工编辑后的配置为基线 | `idleleo xray config rebaseline --accept --reason "..."` |
+
+完整契约（允许/禁止键、保留 tag 与端口、退出码、`ownership=manual`）见 [docs/xray-config-overlay.md](docs/xray-config-overlay.md)。
+
 ## Xray 流量统计
 
 统计开启后，统计 API 默认只监听 `127.0.0.1:10085`。读取工作由独立脚本 `/etc/idleleo/scripts/xray_stats.sh` 完成，权限为 `0600 root:root`；主脚本只负责入口、下载、SHA256 校验和委托，不复制查询逻辑。
