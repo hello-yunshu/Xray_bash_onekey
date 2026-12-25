@@ -1,6 +1,7 @@
-commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-started_at_utc: 2026-12-25T13:35:38Z
+candidate_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+product_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+source_tree_hash: bfcddbd5f4f870a9ed7966aacc3f3cd4c5cafc22
+started_at_utc: 2026-12-25T19:27:26Z
 command: python3 -m unittest discover -s i18n/tests
 ................................Go catalog generated: 2 messages
 Go catalog generated: 2 messages
@@ -9,8 +10,8 @@ Go catalog generated: 2 messages
 ............Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
 .
 ----------------------------------------------------------------------
-Ran 58 tests in 70.011s
+Ran 58 tests in 45.564s
 
 OK
 exit_code: 0
-finished_at_utc: 2026-12-25T13:36:48Z
+finished_at_utc: 2026-12-25T19:28:12Z

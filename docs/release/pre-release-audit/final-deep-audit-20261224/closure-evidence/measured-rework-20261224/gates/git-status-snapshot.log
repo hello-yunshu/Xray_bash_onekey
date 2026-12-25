@@ -1,7 +1,9 @@
-commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-started_at_utc: 2026-12-25T13:38:41Z
-command: git status --short
-?? work/
+candidate_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+product_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+source_tree_hash: bfcddbd5f4f870a9ed7966aacc3f3cd4c5cafc22
+started_at_utc: 2026-12-25T19:23:04Z
+command: git status --short --branch
+note: captured on the final commit before any gate log was written; working tree clean (no tracked modifications, no untracked files)
+## fix/final-deep-audit-20261224-measured-rework
 exit_code: 0
-finished_at_utc: 2026-12-25T13:39:13Z
+finished_at_utc: 2026-12-25T19:23:04Z

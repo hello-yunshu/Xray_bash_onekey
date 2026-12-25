@@ -1,7 +1,8 @@
-commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-started_at_utc: 2026-12-25T13:35:34Z
+candidate_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+product_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+source_tree_hash: bfcddbd5f4f870a9ed7966aacc3f3cd4c5cafc22
+started_at_utc: 2026-12-25T19:27:23Z
 command: python3 i18n/tools/translate_go.py --check
 Go catalog validated: 1722 messages
 exit_code: 0
-finished_at_utc: 2026-12-25T13:35:38Z
+finished_at_utc: 2026-12-25T19:27:26Z

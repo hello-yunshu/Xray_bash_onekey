@@ -1,7 +1,8 @@
 matrix_id: C-010
-release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-generated_at: 2026-12-25T13:57:34Z
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+generated_at: 2026-12-25T18:43:59Z
 go: go version go1.27.4 linux/amd64
 source_sha256: 7aa032371a4536498f30898c1480ec4a6b72c497b3958d9def1b1637b3cfddc2
 mode: targeted Go/CLI tests with fully anchored -run filter; SKIP or missing PASS fails the row
@@ -11,11 +12,11 @@ assertions:
   observed_pass: TestPurgeRemovesTrafficBlockerStateAndBlockBackups, TestUninstallDirectContainerStopsContainerRuntime
   skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestUninstallDirectContainerStopsContainerRuntime | --- PASS: TestUninstallDirectContainerStopsContainerRuntime (0.08s) | === RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups | --- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.05s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.159s
+  observed: === RUN   TestUninstallDirectContainerStopsContainerRuntime | --- PASS: TestUninstallDirectContainerStopsContainerRuntime (0.01s) | === RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups | --- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.01s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.031s
   [PASS] command: go test ./internal/cli -run '^TestUninstallDispatchesToManagedUninstallFlow$' -count=1 -v
   expected_tests: TestUninstallDispatchesToManagedUninstallFlow
   observed_pass: TestUninstallDispatchesToManagedUninstallFlow
   skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestUninstallDispatchesToManagedUninstallFlow | --- PASS: TestUninstallDispatchesToManagedUninstallFlow (0.03s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.069s
+  observed: === RUN   TestUninstallDispatchesToManagedUninstallFlow | --- PASS: TestUninstallDispatchesToManagedUninstallFlow (0.01s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.021s
   [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP

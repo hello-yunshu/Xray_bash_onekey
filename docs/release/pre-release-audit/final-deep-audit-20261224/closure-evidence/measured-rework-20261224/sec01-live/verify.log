@@ -1,6 +1,7 @@
-verified_at_utc: 2026-12-25T14:19:45Z
-release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
+verified_at_utc: 2026-12-25T18:43:45Z
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
 tag: v2026.12.22.7918
 source: https://github.com/hello-yunshu/Xray_bash_onekey_Nginx/releases/tag/v2026.12.22.7918
 signature_command: bash scripts/preflight_manifest_signature.sh release-manifest.json internal/release/signature.go
@@ -15,8 +16,9 @@ manifest_sha256_matches_sha256sums: 881ab5202b50213ff7a92585e0256389a1384c41d934
 downloaded_assets_sha256arm: 710cd35ed93e0868f8dacdab4998b38ddd2a04153b05aa66e8885da52cb2e2fd
 downloaded_assets_sha256x86: 372157603b4c752ddfe9a42fe6e2618e197542602ab9d168740cfefa417fd2c1
 downloaded_bytes: arm=9751026 x86=9400577
-download_method: direct GitHub release asset URL via curl (HTTP 200); 19MB tarballs deleted after verification
+download_method: direct GitHub release asset URL via urllib (HTTP 200); 19MB tarballs deleted after verification
 manifest_tags_and_assets:
 v2026.12.22.7918
 xray-nginx-custom-arm.tar.gz 9751026 710cd35ed93e0868f8dacdab4998b38ddd2a04153b05aa66e8885da52cb2e2fd
 xray-nginx-custom-x86.tar.gz 9400577 372157603b4c752ddfe9a42fe6e2618e197542602ab9d168740cfefa417fd2c1
+result: PASS

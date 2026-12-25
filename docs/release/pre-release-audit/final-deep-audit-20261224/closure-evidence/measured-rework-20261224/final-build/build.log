@@ -1,38 +1,46 @@
-dual-arch sha256 linux-amd64=2bfb6ad8cce4c6861a1acab2e49b03fc9388d9948cd420fa1429940c5b3aaef0 recover=d7203f5b3b4170a5a4fc8f647aa762e805cd411ff7bb9280798c0a221046d2ac
-dual-arch sha256 linux-arm64=6934cdac4f3e3075197fdee2deec950b2648743a3a973f25aaaec42e9588bf37 recover=9ca337379228c63e0b7afec300324c3dfabc8a4d354a3eb3fc1efa62d7a3cb61
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+started_at_utc: 2026-12-25T18:38:23Z
+finished_at_utc: 2026-12-25T18:38:45Z
+command: VERSION=0.3.0-rc.3-measured-rework-20261226 packaging/build-go-release.sh /home/user/Doubao/chats/38461846619399682/final-build-c1f76783f
+binary_sha256: {"linux-amd64": {"name": "idleleo-linux-amd64", "sha256": "0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c", "size": 16990368}, "linux-amd64-recover": {"name": "idleleo-recover-linux-amd64", "sha256": "f9e74c2b1f3f6e2295feb2aa94f9929f51974fd86837446180db46d785e77d90", "size": 6082720}, "linux-arm64": {"name": "idleleo-linux-arm64", "sha256": "7773450f238bfe832f94307b92cae35224e715e3b3508e9f3b0b833fce5ed60c", "size": 15401120}, "linux-arm64-recover": {"name": "idleleo-recover-linux-arm64", "sha256": "7bceb93fee538553c601941878ef9ccc8999c219bd40c70f3631f381f980fd9b", "size": 5767328}}
+--- build output ---
+dual-arch sha256 linux-amd64=0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c recover=f9e74c2b1f3f6e2295feb2aa94f9929f51974fd86837446180db46d785e77d90
+dual-arch sha256 linux-arm64=7773450f238bfe832f94307b92cae35224e715e3b3508e9f3b0b833fce5ed60c recover=7bceb93fee538553c601941878ef9ccc8999c219bd40c70f3631f381f980fd9b
 bridge-manifests: SKIPPED (set BRIDGE_BASE_URL to the immutable release asset origin)
-release-dir=/tmp/final-build-3047
-version=0.3.0-rc.3-measured-rework-20261225 commit=3047db05d73320edc38f1852d74ed1f41563ead3 go=go1.27.4
-2bfb6ad8cce4c6861a1acab2e49b03fc9388d9948cd420fa1429940c5b3aaef0  idleleo-linux-amd64
-6934cdac4f3e3075197fdee2deec950b2648743a3a973f25aaaec42e9588bf37  idleleo-linux-arm64
-d7203f5b3b4170a5a4fc8f647aa762e805cd411ff7bb9280798c0a221046d2ac  idleleo-recover-linux-amd64
-9ca337379228c63e0b7afec300324c3dfabc8a4d354a3eb3fc1efa62d7a3cb61  idleleo-recover-linux-arm64
+release-dir=/home/user/Doubao/chats/38461846619399682/final-build-c1f76783f
+version=0.3.0-rc.3-measured-rework-20261226 commit=c1f76783f817581d439bc4c2b35e58788dcba9c2 go=go1.27.4
+0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c  idleleo-linux-amd64
+7773450f238bfe832f94307b92cae35224e715e3b3508e9f3b0b833fce5ed60c  idleleo-linux-arm64
+f9e74c2b1f3f6e2295feb2aa94f9929f51974fd86837446180db46d785e77d90  idleleo-recover-linux-amd64
+7bceb93fee538553c601941878ef9ccc8999c219bd40c70f3631f381f980fd9b  idleleo-recover-linux-arm64
 {
   "assets": {
     "linux-amd64": {
       "name": "idleleo-linux-amd64",
-      "sha256": "2bfb6ad8cce4c6861a1acab2e49b03fc9388d9948cd420fa1429940c5b3aaef0",
+      "sha256": "0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c",
       "size": 16990368
     },
     "linux-amd64-recover": {
       "name": "idleleo-recover-linux-amd64",
-      "sha256": "d7203f5b3b4170a5a4fc8f647aa762e805cd411ff7bb9280798c0a221046d2ac",
+      "sha256": "f9e74c2b1f3f6e2295feb2aa94f9929f51974fd86837446180db46d785e77d90",
       "size": 6082720
     },
     "linux-arm64": {
       "name": "idleleo-linux-arm64",
-      "sha256": "6934cdac4f3e3075197fdee2deec950b2648743a3a973f25aaaec42e9588bf37",
+      "sha256": "7773450f238bfe832f94307b92cae35224e715e3b3508e9f3b0b833fce5ed60c",
       "size": 15401120
     },
     "linux-arm64-recover": {
       "name": "idleleo-recover-linux-arm64",
-      "sha256": "9ca337379228c63e0b7afec300324c3dfabc8a4d354a3eb3fc1efa62d7a3cb61",
+      "sha256": "7bceb93fee538553c601941878ef9ccc8999c219bd40c70f3631f381f980fd9b",
       "size": 5767328
     }
   },
   "channel": "go",
   "goVersion": "go1.27.4",
   "schemaVersion": 1,
-  "sourceCommit": "3047db05d73320edc38f1852d74ed1f41563ead3",
-  "version": "0.3.0-rc.3-measured-rework-20261225"
+  "sourceCommit": "c1f76783f817581d439bc4c2b35e58788dcba9c2",
+  "version": "0.3.0-rc.3-measured-rework-20261226"
 }
+exit_code: 0

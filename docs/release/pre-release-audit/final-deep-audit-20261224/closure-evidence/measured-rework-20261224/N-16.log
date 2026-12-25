@@ -1,104 +1,105 @@
 matrix_id: N-16
-release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
-probe_script_version: measured-rework-20261225
+probe_script_version: measured-rework-20261226
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T13:28:47Z
+generated_at: 2026-12-25T18:43:08Z
 result: PASS
 
 assertions:
   [PASS] ACME issue rc=0 -- rc=0 out={
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:41457/dir",
-  "accountUrl": "https://127.0.0.1:41457/my-account/19d99d9f5f74b706",
+  "directoryUrl": "https://127.0.0.1:41427/dir",
+  "accountUrl": "https://127.0.0.1:41427/my-account/7df6bb5b9b02e7fd",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/N-16/issued/cert.pem",
   "keyFile": "<WORK>/cases/N-16/issued/key.pem",
-  "notAfter": "2031-12-25T13:28:45Z",
-  "serial": "7c10b8bb19e4ab73",
+  "notAfter": "2031-12-25T18:43:04Z",
+  "serial": "27fae6137441f357",
   "issued": true,
   "skipped": false
 }
- err=time=2026-12-25T13:28:40.673Z level=INFO msg="Registering the account." email=test@example.invalid
-time=2026-12-25T13:28:40.682Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:40.970Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
-time=2026-12-25T13:28:40.970Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
-time=2026-12-25T13:28:46.916Z level=INFO msg="The server validated our request." domain=127.0.
+ err=time=2026-12-25T18:43:01.707Z level=INFO msg="Registering the account." email=test@example.invalid
+time=2026-12-25T18:43:01.709Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:01.767Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
+time=2026-12-25T18:43:01.767Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
+time=2026-12-25T18:43:05.551Z level=INFO msg="The server validated our request." domain=127.0.
   [PASS] certificate + key written
   [PASS] certificate SAN covers test domain
   [PASS] key file mode is 0600 -- 0o600
   [PASS] ACME renew rc=0 -- rc=0 out={
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:41457/dir",
-  "accountUrl": "https://127.0.0.1:41457/my-account/19d99d9f5f74b706",
+  "directoryUrl": "https://127.0.0.1:41427/dir",
+  "accountUrl": "https://127.0.0.1:41427/my-account/7df6bb5b9b02e7fd",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/N-16/issued/cert.pem",
   "keyFile": "<WORK>/cases/N-16/issued/key.pem",
-  "notAfter": "2031-12-25T13:28:46Z",
-  "serial": "65562b9b25ce549f",
+  "notAfter": "2031-12-25T18:43:06Z",
+  "serial": "63b72d9ac4fe48e2",
   "issued": true,
   "skipped": false
 }
- err=time=2026-12-25T13:28:47.423Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.484Z level=INFO msg="Authorization is already valid; skipping the challenge." domain=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.484Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.486Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:4
+ err=time=2026-12-25T18:43:07.617Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.777Z level=INFO msg="Authorization is already valid; skipping the challenge." domain=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.777Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.778Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:0
   [PASS] renew reports issued/renewed or not-due -- {
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:41457/dir",
-  "accountUrl": "https://127.0.0.1:41457/my-account/19d99d9f5f74b706",
+  "directoryUrl": "https://127.0.0.1:41427/dir",
+  "accountUrl": "https://127.0.0.1:41427/my-account/7df6bb5b9b02e7fd",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/N-16/issued/cert.pem",
-  "keyFile": "<WORK>/cases
+  "keyFile": "<WORK>/cas
 
 === command 1 (ACME HTTP-01 issue against local Pebble)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-3642/cases/N-16/rootns-wrapper.sh /tmp/xa-measured-rework-3642/cases/N-16/ns-base /bin/sh /tmp/xa-measured-rework-3642/cases/N-16/rootns-inner.sh
+$ unshare -Ur -m /bin/sh <WORK>/cases/N-16<HOME>ns-wrapper.sh <WORK>/cases/N-16/ns-base /bin/sh <WORK>/cases/N-16<HOME>ns-inner.sh
 exit_code: 0
 --- stdout ---
 {
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:41457/dir",
-  "accountUrl": "https://127.0.0.1:41457/my-account/19d99d9f5f74b706",
+  "directoryUrl": "https://127.0.0.1:41427/dir",
+  "accountUrl": "https://127.0.0.1:41427/my-account/7df6bb5b9b02e7fd",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/N-16/issued/cert.pem",
   "keyFile": "<WORK>/cases/N-16/issued/key.pem",
-  "notAfter": "2031-12-25T13:28:45Z",
-  "serial": "7c10b8bb19e4ab73",
+  "notAfter": "2031-12-25T18:43:04Z",
+  "serial": "27fae6137441f357",
   "issued": true,
   "skipped": false
 }
 --- stderr ---
-time=2026-12-25T13:28:40.673Z level=INFO msg="Registering the account." email=test@example.invalid
-time=2026-12-25T13:28:40.682Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:40.970Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
-time=2026-12-25T13:28:40.970Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
-time=2026-12-25T13:28:46.916Z level=INFO msg="The server validated our request." domain=127.0.0.1.nip.io
-time=2026-12-25T13:28:46.916Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:46.921Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.217Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:01.707Z level=INFO msg="Registering the account." email=test@example.invalid
+time=2026-12-25T18:43:01.709Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:01.767Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
+time=2026-12-25T18:43:01.767Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
+time=2026-12-25T18:43:05.551Z level=INFO msg="The server validated our request." domain=127.0.0.1.nip.io
+time=2026-12-25T18:43:05.551Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:05.552Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.554Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io
 
 === command 2 (ACME renew against local Pebble)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-3642/cases/N-16/rootns-wrapper.sh /tmp/xa-measured-rework-3642/cases/N-16/ns-base /bin/sh /tmp/xa-measured-rework-3642/cases/N-16/rootns-inner.sh
+$ unshare -Ur -m /bin/sh <WORK>/cases/N-16<HOME>ns-wrapper.sh <WORK>/cases/N-16/ns-base /bin/sh <WORK>/cases/N-16<HOME>ns-inner.sh
 exit_code: 0
 --- stdout ---
 {
   "domain": "127.0.0.1.nip.io",
-  "directoryUrl": "https://127.0.0.1:41457/dir",
-  "accountUrl": "https://127.0.0.1:41457/my-account/19d99d9f5f74b706",
+  "directoryUrl": "https://127.0.0.1:41427/dir",
+  "accountUrl": "https://127.0.0.1:41427/my-account/7df6bb5b9b02e7fd",
   "orderUrl": "",
   "certificateFile": "<WORK>/cases/N-16/issued/cert.pem",
   "keyFile": "<WORK>/cases/N-16/issued/key.pem",
-  "notAfter": "2031-12-25T13:28:46Z",
-  "serial": "65562b9b25ce549f",
+  "notAfter": "2031-12-25T18:43:06Z",
+  "serial": "63b72d9ac4fe48e2",
   "issued": true,
   "skipped": false
 }
 --- stderr ---
-time=2026-12-25T13:28:47.423Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.484Z level=INFO msg="Authorization is already valid; skipping the challenge." domain=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.484Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.486Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
-time=2026-12-25T13:28:47.489Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.617Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.777Z level=INFO msg="Authorization is already valid; skipping the challenge." domain=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.777Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.778Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
+time=2026-12-25T18:43:07.947Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io

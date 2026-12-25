@@ -1,1 +1,2 @@
-/tmp/evidence-final-223-3047/inventory/F19/metadata-work/missing-runtime/etc/idleleo/install.sh
+#!/usr/bin/env bash
+# legacy fixture marker

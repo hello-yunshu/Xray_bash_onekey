@@ -1,11 +1,12 @@
 matrix_id: C-342-A-067
-release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-binary_sha256: {"idleleo": "261f378dc82a4eb40a57ce5d31a7f0da3cb68ee332f5ac2c16292e4f76841167", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
 go_version: go version go1.27.4 linux/amd64
-probe_script_version: measured-rework-20261225
+probe_script_version: measured-rework-20261226
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-25T13:27:11Z
+generated_at: 2026-12-25T18:41:54Z
 result: PASS
 
 assertions:
@@ -354,7 +355,7 @@ assertions:
 
 
 === command 1 (interactive PTY session)
-$ /tmp/xa-measured-rework-3642/bin/idleleo --root /tmp/xa-measured-rework-3642/cases/C-342-A-067/empty-root --lang en  # PTY input: 'I\n' | '2\n' | '1\n' | '0\n' | '0\n'
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-342-A-067/empty-root --lang en  # PTY input: 'I\n' | '2\n' | '1\n' | '0\n' | '0\n'
 env_overrides: {"TERM": "xterm"}
 exit_code: 0
 --- stdout ---

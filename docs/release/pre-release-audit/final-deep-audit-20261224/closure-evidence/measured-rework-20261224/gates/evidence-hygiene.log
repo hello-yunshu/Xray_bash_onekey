@@ -1,8 +1,9 @@
-commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-started_at_utc: 2026-12-25T16:19:19Z
+candidate_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+product_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+source_tree_hash: bfcddbd5f4f870a9ed7966aacc3f3cd4c5cafc22
+started_at_utc: 2026-12-25T19:29:18Z
 command: python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
-note: scan covers final evidence working tree pending audit commit; product code unchanged at 3047db05d73320edc38f1852d74ed1f41563ead3; allowlist adds generic /home/ubuntu, /root/arm64 and /root/arm64-acceptance.log evidence paths
-hygiene: 0 finding(s) in 9925 file(s)
+note: scan covers the complete final evidence tree at candidate commit; allowlist values are documented inline in tests/go-parity/parity/scripts/evidence_hygiene_allowlist.txt
+hygiene: 0 finding(s) in 9936 file(s)
 exit_code: 0
-finished_at_utc: 2026-12-25T16:21:21Z
+finished_at_utc: 2026-12-25T19:31:54Z

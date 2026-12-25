@@ -1,6 +1,7 @@
-commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-started_at_utc: 2026-12-25T13:27:26Z
-command: $GO vet ./...
+candidate_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+product_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
+source_tree_hash: bfcddbd5f4f870a9ed7966aacc3f3cd4c5cafc22
+started_at_utc: 2026-12-25T19:23:05Z
+command: /home/user/gopath/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go vet ./...
 exit_code: 0
-finished_at_utc: 2026-12-25T13:30:31Z
+finished_at_utc: 2026-12-25T19:24:40Z

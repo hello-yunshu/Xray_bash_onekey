@@ -1,7 +1,8 @@
 matrix_id: C-123
-release_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-product_commit: 3047db05d73320edc38f1852d74ed1f41563ead3
-generated_at: 2026-12-25T14:02:11Z
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+generated_at: 2026-12-25T18:48:38Z
 go: go version go1.27.4 linux/amd64
 source_sha256: 7aa032371a4536498f30898c1480ec4a6b72c497b3958d9def1b1637b3cfddc2
 mode: targeted Go/CLI tests with fully anchored -run filter; SKIP or missing PASS fails the row
@@ -11,11 +12,11 @@ assertions:
   observed_pass: TestUninstallRemovesManagedLayout
   skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestUninstallRemovesManagedLayout | --- PASS: TestUninstallRemovesManagedLayout (0.04s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	0.074s
+  observed: === RUN   TestUninstallRemovesManagedLayout | --- PASS: TestUninstallRemovesManagedLayout (0.01s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	0.019s
   [PASS] command: go test ./internal/deploy -run '^TestUninstallDirectContainerStopsContainerRuntime$' -count=1 -v
   expected_tests: TestUninstallDirectContainerStopsContainerRuntime
   observed_pass: TestUninstallDirectContainerStopsContainerRuntime
   skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestUninstallDirectContainerStopsContainerRuntime | --- PASS: TestUninstallDirectContainerStopsContainerRuntime (0.07s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.102s
+  observed: === RUN   TestUninstallDirectContainerStopsContainerRuntime | --- PASS: TestUninstallDirectContainerStopsContainerRuntime (0.02s) | PASS | ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.023s
   [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP
