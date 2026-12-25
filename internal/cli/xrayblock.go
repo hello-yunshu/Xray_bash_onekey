@@ -225,7 +225,7 @@ func blockApply(ctx context.Context, opts Options, cfg config, args []string) in
 			return rc
 		}
 	}
-	rep, err := deploy.ApplyBlock(ctx, spec)
+	rep, err := applyBlockFn(ctx, spec)
 	if cfg.json {
 		_ = writeJSON(opts, rep)
 	}
@@ -248,7 +248,7 @@ func blockOff(ctx context.Context, opts Options, cfg config, args []string) int 
 			return rc
 		}
 	}
-	rep, err := deploy.OffBlock(ctx, spec)
+	rep, err := offBlockFn(ctx, spec)
 	if cfg.json {
 		_ = writeJSON(opts, rep)
 	}
@@ -260,6 +260,13 @@ func blockOff(ctx context.Context, opts Options, cfg config, args []string) int 
 	}
 	return 0
 }
+
+// applyBlockFn/offBlockFn let CLI tests exercise the real change path without a
+// systemd unit (they force NoRestart only inside tests; operators never can).
+var (
+	applyBlockFn = deploy.ApplyBlock
+	offBlockFn   = deploy.OffBlock
+)
 
 func blockSpecFromFlags(opts Options, cfg config, args []string) (deploy.BlockApplySpec, int, bool) {
 	spec := deploy.BlockApplySpec{

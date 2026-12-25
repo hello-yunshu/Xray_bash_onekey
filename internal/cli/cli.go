@@ -15,6 +15,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
@@ -616,7 +617,18 @@ func writeJSONNoExit(w io.Writer, v any) error {
 
 var statusForCommand = func(ctx context.Context, a *app.App) (app.StatusReport, error) { return a.Status(ctx) }
 
+// editRollbackStatus is a test seam for the CLI mapping of a failed rollback.
+var editRollbackStatus = deploy.EditRollbackStatus
+
 func fail(opts Options, cfg config, err error) int {
+	// A config edit/apply whose rollback also failed is the one case that must
+	// not fall through to the cause's exit code: the disk and service state are
+	// uncertain, so return 10 and tell the operator to restore from backupDir
+	// manually. When restoration succeeded, the original cause maps as usual.
+	if attempted, restored := editRollbackStatus(err); attempted && !restored {
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "recovery", host.StripTerminalEscapes(host.RedactDiagnostic(err.Error()))))
+		return 10
+	}
 	switch {
 	case errors.As(err, new(*store.Error)):
 		var se *store.Error

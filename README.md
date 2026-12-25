@@ -117,12 +117,12 @@ Go 管理器支持用单独的 `overlay.json` 表达用户自有的 `dns`、`rou
 | 查看二进制能力（命令、保留名、路径） | `idleleo capabilities --json` |
 | 校验 overlay（只读，含真实 `xray -test`） | `idleleo xray config validate --file overlay.json` |
 | 预览差异（只读） | `idleleo xray config diff --file overlay.json` |
-| 应用 overlay（事务 + 备份 + 回滚） | `idleleo xray config apply --file overlay.json` |
-| 重新编译现有 overlay | `idleleo xray config apply --from-overlay` |
+| 应用 overlay（事务 + 备份 + 回滚，必须 `--yes`） | `idleleo xray config apply --file overlay.json --yes` |
+| 重新编译现有 overlay（必须 `--yes`） | `idleleo xray config apply --from-overlay --yes` |
 | 查看当前 overlay 与 manifest | `idleleo xray config overlay show --json` |
-| 接受手工编辑后的配置为基线 | `idleleo xray config rebaseline --accept --reason "..."` |
+| 接受手工编辑后的配置为基线（必须 `--accept --yes`） | `idleleo xray config rebaseline --accept --yes --reason "..."` |
 
-完整契约（允许/禁止键、保留 tag 与端口、退出码、`ownership=manual`）见 [docs/xray-config-overlay.md](docs/xray-config-overlay.md)。
+完整契约（`capabilities --json` 字段、允许/禁止键、保留 tag 与端口、退出码、`ownership=manual` 拒绝所有写配置命令、relay/tls-direct 返回 12、回滚失败返回 10）见 [docs/xray-config-overlay.md](docs/xray-config-overlay.md)。
 
 ## Xray 流量统计
 

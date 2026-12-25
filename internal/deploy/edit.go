@@ -198,9 +198,6 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if err := requireNativeInstall(paths); err != nil {
 		return EditReport{}, err
 	}
-	if err := requireManagedOwnership(paths); err != nil {
-		return EditReport{}, err
-	}
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
 	if err != nil {
 		return EditReport{}, err
@@ -353,6 +350,9 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 			report.TLSProbe = "skipped: dry-run"
 		}
 		return report, nil
+	}
+	if err := requireManagedOwnership(paths); err != nil {
+		return report, err
 	}
 
 	// Self-check the candidate before touching anything on disk.

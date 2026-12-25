@@ -317,7 +317,14 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 	// The overlay compiles after the live client list is preserved so extra
 	// user inbounds keep the exact clients the operator wrote in the overlay.
 	if base.Overlay != nil {
-		compiled, _, compileErr := CompileOverlay(g.Config, base.Overlay, CompileOptions{BlockApplied: base.RoutingBlock != nil})
+		// The operator's overlay was already validated at apply time (and
+		// apply --allow-non-loopback approved its listeners), so a managed
+		// edit must recompile it with the same allowance instead of failing on
+		// an unchanged non-loopback overlay inbound.
+		compiled, _, compileErr := CompileOverlay(g.Config, base.Overlay, CompileOptions{
+			BlockApplied:     base.RoutingBlock != nil,
+			AllowNonLoopback: true,
+		})
 		if compileErr != nil {
 			return Generated{}, EditResult{}, compileErr
 		}

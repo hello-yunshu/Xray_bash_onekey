@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -9,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
@@ -45,21 +47,245 @@ func readJSONFile(t *testing.T, path string) map[string]any {
 	return doc
 }
 
-func TestCapabilitiesListsOverlayCommandsAndReservedNames(t *testing.T) {
+func TestCapabilitiesContractShape(t *testing.T) {
 	root, _ := installedSandbox(t)
-	code, out, errOut := run(t, "--root", root, "--json", "capabilities")
+	code, out, errOut := run(t, "--root", root, "--lang", "en", "--json", "capabilities")
 	if code != 0 {
 		t.Fatalf("capabilities rc=%d stderr=%s", code, errOut)
 	}
 	var report struct {
 		SchemaVersion int `json:"schemaVersion"`
-		Commands      []struct {
-			Path           string   `json:"path"`
-			Flags          []string `json:"flags"`
-			Mutating       bool     `json:"mutating"`
-			SupportsJSON   bool     `json:"supportsJson"`
-			SupportsDryRun bool     `json:"supportsDryRun"`
+		Binary        struct {
+			Name    string `json:"name"`
+			Version string `json:"version"`
+		} `json:"binary"`
+		Commands []struct {
+			Path  string `json:"path"`
+			Flags []struct {
+				Name string `json:"name"`
+				Type string `json:"type"`
+			} `json:"flags"`
+			Mutating       bool `json:"mutating"`
+			SupportsJSON   bool `json:"supportsJson"`
+			SupportsDryRun bool `json:"supportsDryRun"`
 		} `json:"commands"`
+		GlobalFlags []struct {
+			Name string `json:"name"`
+			Type string `json:"type"`
+		} `json:"globalFlags"`
+		ExitCodes map[string]string `json:"exitCodes"`
+		Config    struct {
+			ConfigPath           string            `json:"configPath"`
+			OverlayPath          string            `json:"overlayPath"`
+			ManifestPath         string            `json:"manifestPath"`
+			MetadataPath         string            `json:"metadataPath"`
+			Ownership            string            `json:"ownership"`
+			AllowedKeys          []string          `json:"allowedKeys"`
+			ForbiddenKeys        []string          `json:"forbiddenKeys"`
+			ReservedInboundTags  []string          `json:"reservedInboundTags"`
+			ReservedOutboundTags []string          `json:"reservedOutboundTags"`
+			ReservedPorts        []int             `json:"reservedPorts"`
+			MergeRules           map[string]string `json:"mergeRules"`
+			OverlaySchemaVersion int               `json:"overlaySchemaVersion"`
+		} `json:"config"`
+	}
+	if err := json.Unmarshal([]byte(out), &report); err != nil {
+		t.Fatalf("capabilities output is not JSON: %v\n%s", err, out)
+	}
+	if report.SchemaVersion != 1 || report.Binary.Name != "idleleo" || report.Binary.Version == "" {
+		t.Fatalf("capabilities header = %+v / %+v", report.SchemaVersion, report.Binary)
+	}
+	if len(report.Commands) != 160 {
+		t.Fatalf("command count = %d, want 160 (152 existing + 6 overlay + help/version)", len(report.Commands))
+	}
+	byPath := map[string]int{}
+	for i, c := range report.Commands {
+		byPath[c.Path] = i
+		seen := map[string]bool{}
+		for j, f := range c.Flags {
+			if f.Name == "" || (f.Type != "bool" && f.Type != "value") {
+				t.Fatalf("%s flag[%d] malformed: %+v", c.Path, j, f)
+			}
+			if seen[f.Name] {
+				t.Fatalf("%s lists --%s twice", c.Path, f.Name)
+			}
+			seen[f.Name] = true
+			if j > 0 && c.Flags[j-1].Name > f.Name {
+				t.Fatalf("%s flags not sorted near %q", c.Path, f.Name)
+			}
+		}
+	}
+	flagType := func(path, name string) string {
+		i, ok := byPath[path]
+		if !ok {
+			t.Fatalf("command %q missing", path)
+		}
+		for _, f := range report.Commands[i].Flags {
+			if f.Name == name {
+				return f.Type
+			}
+		}
+		return ""
+	}
+	if got := flagType("xray config apply", "yes"); got != "bool" {
+		t.Fatalf("xray config apply --yes type = %q, want bool", got)
+	}
+	if got := flagType("xray config apply", "file"); got != "value" {
+		t.Fatalf("xray config apply --file type = %q, want value", got)
+	}
+	if got := flagType("xray config rebaseline", "yes"); got != "bool" {
+		t.Fatalf("xray config rebaseline --yes type = %q, want bool", got)
+	}
+	if got := flagType("xray config rebaseline", "accept"); got != "bool" {
+		t.Fatalf("xray config rebaseline --accept type = %q, want bool", got)
+	}
+	for _, path := range []string{"help", "version"} {
+		i, ok := byPath[path]
+		if !ok {
+			t.Fatalf("command %q missing", path)
+		}
+		c := report.Commands[i]
+		if len(c.Flags) != 0 || c.SupportsJSON || c.Mutating || c.SupportsDryRun {
+			t.Fatalf("%s entry = %+v", path, c)
+		}
+	}
+	wantMutating := map[string]bool{
+		"xray config apply": true, "xray config rebaseline": true, "xray config edit": true,
+		"xray config validate": false, "xray config diff": false, "xray config overlay show": false,
+		"capabilities": false, "status": false,
+	}
+	for path, want := range wantMutating {
+		i, ok := byPath[path]
+		if !ok {
+			t.Fatalf("command %q missing", path)
+		}
+		if report.Commands[i].Mutating != want {
+			t.Fatalf("%s mutating = %t, want %t", path, report.Commands[i].Mutating, want)
+		}
+	}
+	if !report.Commands[byPath["xray config apply"]].SupportsDryRun || report.Commands[byPath["xray config validate"]].SupportsDryRun {
+		t.Fatal("supportsDryRun does not match the command contract")
+	}
+	if len(report.GlobalFlags) != 3 || report.GlobalFlags[0].Name != "root" || report.GlobalFlags[1].Name != "lang" || report.GlobalFlags[2].Name != "json" {
+		t.Fatalf("globalFlags = %+v", report.GlobalFlags)
+	}
+	for name, data := range map[string]string{
+		"root": "value", "lang": "value", "json": "bool",
+	} {
+		found := false
+		for _, f := range report.GlobalFlags {
+			if f.Name == name && f.Type == data {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("globalFlags missing %s:%s: %+v", name, data, report.GlobalFlags)
+		}
+	}
+	wantExit := map[string]string{
+		"0": "ok", "1": "error", "2": "usage-or-unconfirmed", "3": "not-found", "4": "corrupt",
+		"5": "schema-too-new", "6": "permission", "7": "conflict-drift-or-managed-violation",
+		"8": "validation-failed", "9": "service-failed", "10": "recovery-failed",
+		"12": "unsupported", "13": "io-error",
+	}
+	if len(report.ExitCodes) != len(wantExit) {
+		t.Fatalf("exitCodes = %v", report.ExitCodes)
+	}
+	for k, v := range wantExit {
+		if report.ExitCodes[k] != v {
+			t.Fatalf("exitCodes[%s] = %q, want %q", k, report.ExitCodes[k], v)
+		}
+	}
+	cfg := report.Config
+	resolvedRoot, _ := filepath.EvalSymlinks(root)
+	for label, want := range map[string]string{
+		"configPath":   filepath.Join(resolvedRoot, "etc/idleleo/conf/xray/config.json"),
+		"overlayPath":  filepath.Join(resolvedRoot, "etc/idleleo/conf/xray/overlay.json"),
+		"manifestPath": filepath.Join(resolvedRoot, "etc/idleleo/conf/xray/manifest.json"),
+		"metadataPath": filepath.Join(resolvedRoot, "etc/idleleo/v1/metadata.json"),
+	} {
+		var got string
+		switch label {
+		case "configPath":
+			got = cfg.ConfigPath
+		case "overlayPath":
+			got = cfg.OverlayPath
+		case "manifestPath":
+			got = cfg.ManifestPath
+		case "metadataPath":
+			got = cfg.MetadataPath
+		}
+		if got != want {
+			t.Fatalf("%s = %q, want %q", label, got, want)
+		}
+	}
+	if cfg.Ownership != "managed" || cfg.OverlaySchemaVersion != 1 {
+		t.Fatalf("ownership/schema = %q/%d", cfg.Ownership, cfg.OverlaySchemaVersion)
+	}
+	if strings.Join(cfg.AllowedKeys, ",") != "dns,routing,outbounds,inbounds,log,policy,observatory,burstObservatory,fakedns,reverse,metrics,browserForwarder" {
+		t.Fatalf("allowedKeys = %v", cfg.AllowedKeys)
+	}
+	if strings.Join(cfg.ForbiddenKeys, ",") != "api,stats,transport" {
+		t.Fatalf("forbiddenKeys = %v", cfg.ForbiddenKeys)
+	}
+	if strings.Join(cfg.ReservedOutboundTags, ",") != "direct,blocked" {
+		t.Fatalf("reservedOutboundTags = %v", cfg.ReservedOutboundTags)
+	}
+	// The installed sandbox is mode=none/ws: its managed tag plus api are
+	// reserved, and the managed listener port plus the reserved ports are
+	// reported. No user overlay exists yet.
+	for _, tag := range []string{"VLESS-ws-in", "api"} {
+		if !containsString2(cfg.ReservedInboundTags, tag) {
+			t.Fatalf("reservedInboundTags missing %q: %v", tag, cfg.ReservedInboundTags)
+		}
+	}
+	for _, port := range []int{18080, 9403, 9404, 9443, 9444} {
+		found := false
+		for _, p := range cfg.ReservedPorts {
+			if p == port {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("reservedPorts missing %d: %v", port, cfg.ReservedPorts)
+		}
+	}
+	wantMerge := map[string]string{
+		"routing.rules": "append-before-fallback", "outbounds": "append",
+		"inbounds": "append", "dns": "shallow-merge",
+	}
+	for k, v := range wantMerge {
+		if cfg.MergeRules[k] != v {
+			t.Fatalf("mergeRules[%s] = %q, want %q (all=%v)", k, cfg.MergeRules[k], v, cfg.MergeRules)
+		}
+	}
+}
+
+func containsString2(list []string, want string) bool {
+	for _, v := range list {
+		if v == want {
+			return true
+		}
+	}
+	return false
+}
+
+func containsInt(list []int, want int) bool {
+	for _, v := range list {
+		if v == want {
+			return true
+		}
+	}
+	return false
+}
+
+func TestCapabilitiesWithoutInstallFallsBackToCanonicalReservedNames(t *testing.T) {
+	root := t.TempDir()
+	code, out, errOut := run(t, "--root", root, "--lang", "en", "--json", "capabilities")
+	if code != 0 {
+		t.Fatalf("capabilities on a fresh root rc=%d stderr=%s", code, errOut)
+	}
+	var report struct {
 		Config struct {
 			Ownership            string   `json:"ownership"`
 			ReservedInboundTags  []string `json:"reservedInboundTags"`
@@ -68,45 +294,59 @@ func TestCapabilitiesListsOverlayCommandsAndReservedNames(t *testing.T) {
 		} `json:"config"`
 	}
 	if err := json.Unmarshal([]byte(out), &report); err != nil {
-		t.Fatalf("capabilities output is not JSON: %v\n%s", err, out)
-	}
-	byPath := map[string]bool{}
-	for _, c := range report.Commands {
-		byPath[c.Path] = c.Mutating
-	}
-	if mutating, ok := byPath["xray config apply"]; !ok || !mutating {
-		t.Fatalf("xray config apply must be listed as mutating: %v", byPath["xray config apply"])
-	}
-	if mutating, ok := byPath["xray config validate"]; !ok || mutating {
-		t.Fatalf("xray config validate must be listed as read-only: %v", byPath["xray config validate"])
-	}
-	if mutating, ok := byPath["xray config diff"]; !ok || mutating {
-		t.Fatal("xray config diff must be listed as read-only")
-	}
-	if mutating, ok := byPath["xray config overlay show"]; !ok || mutating {
-		t.Fatal("xray config overlay show must be listed as read-only")
-	}
-	if mutating, ok := byPath["capabilities"]; !ok || mutating {
-		t.Fatal("capabilities must list itself as read-only")
-	}
-	if len(report.Commands) < 158 {
-		t.Fatalf("command count = %d, want at least 152 existing + 6 overlay commands", len(report.Commands))
+		t.Fatalf("capabilities output: %v\n%s", err, out)
 	}
 	if report.Config.Ownership != "managed" {
-		t.Fatalf("ownership = %q", report.Config.Ownership)
+		t.Fatalf("ownership on fresh root = %q", report.Config.Ownership)
 	}
-	if len(report.Config.ReservedInboundTags) == 0 || !strings.HasPrefix(report.Config.ReservedInboundTags[0], "VLESS-") && report.Config.ReservedInboundTags[0] != "api" {
-		t.Fatalf("reserved inbound tags = %v", report.Config.ReservedInboundTags)
-	}
-	for _, want := range []string{"api", "direct", "blocked"} {
-		found := false
-		for _, tag := range append(report.Config.ReservedInboundTags, report.Config.ReservedOutboundTags...) {
-			if tag == want {
-				found = true
-			}
+	for _, tag := range []string{"VLESS-Reality-in", "VLESS-ws-in", "VLESS-gRPC-in", "VLESS-xhttp-in", "api"} {
+		if !containsString2(report.Config.ReservedInboundTags, tag) {
+			t.Fatalf("canonical reservedInboundTags missing %q: %v", tag, report.Config.ReservedInboundTags)
 		}
-		if !found {
-			t.Fatalf("reserved names missing %q: %+v / %+v", want, report.Config.ReservedInboundTags, report.Config.ReservedOutboundTags)
+	}
+	for _, port := range []int{9403, 9404, 9443, 9444} {
+		if !containsInt(report.Config.ReservedPorts, port) {
+			t.Fatalf("canonical reservedPorts missing %d: %v", port, report.Config.ReservedPorts)
+		}
+	}
+}
+
+func TestCapabilitiesExcludesAppliedOverlayUserInbound(t *testing.T) {
+	root, _ := installedSandbox(t)
+	overlayFile := filepath.Join(t.TempDir(), "overlay.json")
+	if err := os.WriteFile(overlayFile, []byte(testOverlayDoc), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "apply",
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe"); code != 0 {
+		t.Fatalf("apply rc=%d out=%s err=%s", code, out, errOut)
+	}
+	code, out, errOut := run(t, "--root", root, "--lang", "en", "--json", "capabilities")
+	if code != 0 {
+		t.Fatalf("capabilities rc=%d stderr=%s", code, errOut)
+	}
+	var report struct {
+		Config struct {
+			ReservedInboundTags  []string `json:"reservedInboundTags"`
+			ReservedOutboundTags []string `json:"reservedOutboundTags"`
+			ReservedPorts        []int    `json:"reservedPorts"`
+		} `json:"config"`
+	}
+	if err := json.Unmarshal([]byte(out), &report); err != nil {
+		t.Fatalf("capabilities output: %v\n%s", err, out)
+	}
+	if containsString2(report.Config.ReservedInboundTags, "user-socks-in") {
+		t.Fatalf("applied overlay inbound tag leaked into reservedInboundTags: %v", report.Config.ReservedInboundTags)
+	}
+	if !containsString2(report.Config.ReservedInboundTags, "VLESS-ws-in") || !containsString2(report.Config.ReservedInboundTags, "api") {
+		t.Fatalf("managed tags missing after filtering: %v", report.Config.ReservedInboundTags)
+	}
+	if containsInt(report.Config.ReservedPorts, 1080) {
+		t.Fatalf("applied overlay inbound port leaked into reservedPorts: %v", report.Config.ReservedPorts)
+	}
+	for _, port := range []int{18080, 9403, 9404, 9443, 9444} {
+		if !containsInt(report.Config.ReservedPorts, port) {
+			t.Fatalf("reservedPorts missing %d: %v", port, report.Config.ReservedPorts)
 		}
 	}
 }
@@ -176,7 +416,7 @@ func TestConfigApplyCommitsOverlayManifestAndMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "apply",
-		"--file", overlayFile, "--no-restart", "--no-probe")
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe")
 	if code != 0 {
 		t.Fatalf("apply rc=%d stderr=%s out=%s", code, errOut, out)
 	}
@@ -248,7 +488,7 @@ func TestConfigApplyCommitsOverlayManifestAndMetadata(t *testing.T) {
 	}
 	// Applying the same overlay again is a no-op.
 	code, out, _ = run(t, "--root", root, "--json", "xray", "config", "apply",
-		"--file", overlayFile, "--no-restart", "--no-probe")
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe")
 	if code != 0 {
 		t.Fatalf("second apply rc=%d out=%s", code, out)
 	}
@@ -268,7 +508,7 @@ func TestConfigApplyRollsBackWhenValidatorRejects(t *testing.T) {
 		t.Fatal(err)
 	}
 	if code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "apply",
-		"--file", overlayFile, "--no-restart", "--no-probe"); code != 0 {
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe"); code != 0 {
 		t.Fatalf("setup apply rc=%d out=%s err=%s", code, out, errOut)
 	}
 	installedBin := filepath.Join(root, "usr/local/bin/xray")
@@ -282,7 +522,7 @@ func TestConfigApplyRollsBackWhenValidatorRejects(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, _ := run(t, "--root", root, "--json", "xray", "config", "apply",
-		"--file", bad, "--no-restart", "--no-probe")
+		"--file", bad, "--yes", "--no-restart", "--no-probe")
 	if code != 8 {
 		t.Fatalf("validator rejection exit = %d, want 8 (out=%s)", code, out)
 	}
@@ -314,12 +554,16 @@ func TestConfigRebaselineAndManualOwnership(t *testing.T) {
 	if code != 0 || !strings.Contains(statusOut, "runtime-config-sha-mismatch") {
 		t.Fatalf("drift status rc=%d out=%s", code, statusOut)
 	}
-	code, _, _ = run(t, "--root", root, "--json", "xray", "config", "rebaseline", "--no-check")
+	code, _, _ = run(t, "--root", root, "--json", "xray", "config", "rebaseline", "--accept", "--no-check")
+	if code != 2 {
+		t.Fatalf("rebaseline without --yes exit = %d, want 2", code)
+	}
+	code, _, _ = run(t, "--root", root, "--json", "xray", "config", "rebaseline", "--yes", "--no-check")
 	if code != 2 {
 		t.Fatalf("rebaseline without --accept exit = %d, want 2", code)
 	}
 	code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "rebaseline",
-		"--accept", "--no-check", "--reason", "hand tuned dns")
+		"--accept", "--yes", "--no-check", "--reason", "hand tuned dns")
 	if code != 0 {
 		t.Fatalf("rebaseline rc=%d stderr=%s out=%s", code, errOut, out)
 	}
@@ -373,7 +617,7 @@ func TestConfigRebaselineAndManualOwnership(t *testing.T) {
 		t.Fatal(err)
 	}
 	if code, out, _ := run(t, "--root", root, "--json", "xray", "config", "apply",
-		"--file", overlayFile, "--no-restart", "--no-probe"); code != 2 {
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe"); code != 2 {
 		t.Fatalf("apply under manual ownership exit = %d, want 2 (out=%s)", code, out)
 	}
 	if code, _, _ := run(t, "--root", root, "--json", "xray", "config", "edit", "--port", "18082", "--yes", "--no-restart", "--no-probe"); code != 2 {
@@ -383,10 +627,26 @@ func TestConfigRebaselineAndManualOwnership(t *testing.T) {
 
 func TestBlockApplyRefreshesRuntimeFingerprint(t *testing.T) {
 	root, _ := installedSandbox(t)
+	// Operators cannot combine --no-restart with a real block apply; this seam
+	// only removes the systemd dependency so the real change path still runs.
+	oldApply := applyBlockFn
+	applyBlockFn = func(ctx context.Context, spec deploy.BlockApplySpec) (deploy.BlockReport, error) {
+		spec.NoRestart = true
+		return oldApply(ctx, spec)
+	}
+	t.Cleanup(func() { applyBlockFn = oldApply })
+	for _, args := range [][]string{
+		{"--root", root, "--json", "xray", "block", "custom", "add", "--kind", "domain", "--value", "blocked.example"},
+		{"--root", root, "--json", "xray", "block", "custom", "enable", "--kind", "domain"},
+	} {
+		if code, out, errOut := run(t, args...); code != 0 {
+			t.Fatalf("block setup %v rc=%d err=%s out=%s", args, code, errOut, out)
+		}
+	}
 	code, out, errOut := run(t, "--root", root, "--json", "xray", "block", "apply",
-		"--kind", "domain", "--value", "blocked.example", "--yes", "--no-restart", "--no-probe")
+		"--yes", "--no-probe")
 	if code != 0 {
-		t.Skipf("block apply is not exercisable in this sandbox (rc=%d err=%s out=%s)", code, errOut, out)
+		t.Fatalf("block apply rc=%d err=%s out=%s", code, errOut, out)
 	}
 	cfgPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
 	raw, err := os.ReadFile(cfgPath)

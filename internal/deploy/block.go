@@ -519,6 +519,9 @@ func ApplyBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 		return BlockReport{}, err
 	}
 	if !spec.DryRun {
+		if err := requireManagedOwnership(paths); err != nil {
+			return BlockReport{}, err
+		}
 		if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
 			return BlockReport{}, err
 		}
@@ -533,9 +536,6 @@ func ApplyBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 		return BlockReport{}, err
 	}
 	if err := requireNativeInstall(paths); err != nil {
-		return BlockReport{}, err
-	}
-	if err := requireManagedOwnership(paths); err != nil {
 		return BlockReport{}, err
 	}
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
@@ -675,6 +675,9 @@ func OffBlock(ctx context.Context, spec BlockApplySpec) (BlockReport, error) {
 		return BlockReport{}, err
 	}
 	if !spec.DryRun {
+		if err := requireManagedOwnership(paths); err != nil {
+			return BlockReport{}, err
+		}
 		if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
 			return BlockReport{}, err
 		}

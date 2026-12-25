@@ -10525,9 +10525,45 @@
     },
     {
       "path": "internal/deploy/configapply.go",
-      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept to return to managed ownership",
+      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--yes is required to apply an overlay: show the diff to the user, get explicit confirmation, then re-run with --yes (or add --dry-run to preview)",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--yes is required to rebaseline: confirm with the user that the current config.json becomes the new baseline, then re-run with --accept --yes",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray binary is missing or not a regular file; install the Xray core before validating",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/app/app.go",
+      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "transaction journal is corrupt or unreadable",
+      "kind": "internal-error",
+      "reason": "Internal config-apply diagnostic wrapped into change.RecoveryError; the CLI prints the localized recovery prefix plus this cause through the standard error boundary. Exit code 10 and config non-mutation are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "pending journal cannot be inspected: ",
+      "kind": "raw-diagnostic",
+      "reason": "Prefix of change.RecoveryError shown after the localized recovery message; preserves the underlying OS error verbatim for diagnosis."
     }
   ],
   "dynamicKeyAllowlist": [

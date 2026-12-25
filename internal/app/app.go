@@ -582,10 +582,11 @@ func (a *App) requireChangeBaseline(path string) error {
 		}
 		return nil
 	}
-	// ownership=manual means the operator owns config.json: the fingerprint is
-	// deliberately not tracked, so drift never blocks a manual-owner command.
+	// ownership=manual means the operator owns config.json directly: every
+	// manager command that would rewrite config.json is refused with exit 2.
+	// The only way back is the explicit `xray config rebaseline --accept --yes`.
 	if meta.ConfigOwnership == "manual" {
-		return nil
+		return &change.UsageError{Msg: "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership"}
 	}
 	snap, err := store.ReadRuntimeSnapshot(path)
 	if err != nil {

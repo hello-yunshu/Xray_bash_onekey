@@ -118,6 +118,12 @@ func xrayConfigDiff(ctx context.Context, opts Options, cfg config, args []string
 }
 
 func xrayConfigApply(ctx context.Context, opts Options, cfg config, args []string) int {
+	dryRun := hasFlag(args, "--dry-run")
+	// The --yes gate runs before any file is read or written and regardless of
+	// TTY; --dry-run stays a read-only preview. Rebaseline enforces the same gate.
+	if !dryRun && !hasFlag(args, "--yes") {
+		return fail(opts, cfg, &change.UsageError{Msg: "--yes is required to apply an overlay: show the diff to the user, get explicit confirmation, then re-run with --yes (or add --dry-run to preview)"})
+	}
 	file := strings.TrimSpace(flagValue(args, "--file"))
 	fromOverlay := hasFlag(args, "--from-overlay")
 	if file != "" && fromOverlay {
@@ -166,6 +172,9 @@ func xrayConfigApply(ctx context.Context, opts Options, cfg config, args []strin
 }
 
 func xrayConfigRebaseline(ctx context.Context, opts Options, cfg config, args []string) int {
+	if !hasFlag(args, "--yes") {
+		return fail(opts, cfg, &change.UsageError{Msg: "--yes is required to rebaseline: confirm with the user that the current config.json becomes the new baseline, then re-run with --accept --yes"})
+	}
 	report, err := deploy.Rebaseline(ctx, deploy.RebaselineSpec{
 		Root:                 cfg.root,
 		ConfigPath:           flagValue(args, "--path"),
@@ -211,19 +220,47 @@ func xrayConfigOverlayShow(opts Options, cfg config, args []string) int {
 }
 
 // capabilitiesCommand prints the machine-readable description of this binary:
-// every command path, its flags, whether it mutates state, the global flags,
-// the exit codes and the paths/reserved names of the overlay contract.
+// every command path, its flags with types, whether it mutates state, the global
+// flags, the exit codes and the paths/reserved names of the overlay contract.
 func capabilitiesCommand(opts Options, cfg config) int {
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		return fail(opts, cfg, err)
 	}
+	type capabilityFlag struct {
+		Name string `json:"name"`
+		Type string `json:"type"`
+	}
 	type command struct {
-		Path           string   `json:"path"`
-		Flags          []string `json:"flags"`
-		Mutating       bool     `json:"mutating"`
-		SupportsJSON   bool     `json:"supportsJson"`
-		SupportsDryRun bool     `json:"supportsDryRun"`
+		Path           string           `json:"path"`
+		Flags          []capabilityFlag `json:"flags"`
+		Mutating       bool             `json:"mutating"`
+		SupportsJSON   bool             `json:"supportsJson"`
+		SupportsDryRun bool             `json:"supportsDryRun"`
+	}
+	type binaryInfo struct {
+		Name    string `json:"name"`
+		Version string `json:"version"`
+	}
+	type mergeRules struct {
+		RoutingRules string `json:"routing.rules"`
+		Outbounds    string `json:"outbounds"`
+		Inbounds     string `json:"inbounds"`
+		DNS          string `json:"dns"`
+	}
+	type configInfo struct {
+		ConfigPath           string     `json:"configPath"`
+		OverlayPath          string     `json:"overlayPath"`
+		ManifestPath         string     `json:"manifestPath"`
+		MetadataPath         string     `json:"metadataPath"`
+		Ownership            string     `json:"ownership"`
+		AllowedKeys          []string   `json:"allowedKeys"`
+		ForbiddenKeys        []string   `json:"forbiddenKeys"`
+		ReservedInboundTags  []string   `json:"reservedInboundTags"`
+		ReservedOutboundTags []string   `json:"reservedOutboundTags"`
+		ReservedPorts        []int      `json:"reservedPorts"`
+		MergeRules           mergeRules `json:"mergeRules"`
+		OverlaySchemaVersion int        `json:"overlaySchemaVersion"`
 	}
 	commands := make([]command, 0, len(commandFlags)+2)
 	names := make([]string, 0, len(commandFlags))
@@ -233,14 +270,29 @@ func capabilitiesCommand(opts Options, cfg config) int {
 	sort.Strings(names)
 	for _, path := range names {
 		spec := commandFlags[path]
-		flags := make([]string, 0, len(spec.values)+len(spec.bools))
+		// commandFlags is a whitelist, so a spec may repeat a shared flag
+		// (backup recover and a few update/reinstall paths list --json twice).
+		// The contract reports each flag once, typed and sorted by name.
+		seen := map[string]string{}
 		for _, v := range spec.values {
-			flags = append(flags, "--"+v+" VALUE")
+			if _, ok := seen[v]; !ok {
+				seen[v] = "value"
+			}
 		}
 		for _, b := range spec.bools {
-			flags = append(flags, "--"+b)
+			if _, ok := seen[b]; !ok {
+				seen[b] = "bool"
+			}
 		}
-		sort.Strings(flags)
+		flagNames := make([]string, 0, len(seen))
+		for name := range seen {
+			flagNames = append(flagNames, name)
+		}
+		sort.Strings(flagNames)
+		flags := make([]capabilityFlag, 0, len(flagNames))
+		for _, name := range flagNames {
+			flags = append(flags, capabilityFlag{Name: name, Type: seen[name]})
+		}
 		words := strings.Fields(path)
 		mutating := false
 		if len(words) > 0 {
@@ -255,23 +307,10 @@ func capabilitiesCommand(opts Options, cfg config) int {
 		})
 	}
 	for _, meta := range []string{"help", "version"} {
-		commands = append(commands, command{Path: meta, Flags: []string{}, Mutating: false, SupportsJSON: true})
+		commands = append(commands, command{Path: meta, Flags: []capabilityFlag{}, Mutating: false, SupportsJSON: false})
 	}
 	sort.SliceStable(commands, func(i, j int) bool { return commands[i].Path < commands[j].Path })
 
-	type configInfo struct {
-		RuntimeConfig        string   `json:"runtimeConfig"`
-		OverlayFile          string   `json:"overlayFile"`
-		ManifestFile         string   `json:"manifestFile"`
-		MetadataFile         string   `json:"metadataFile"`
-		Ownership            string   `json:"ownership"`
-		ReservedInboundTags  []string `json:"reservedInboundTags"`
-		ReservedOutboundTags []string `json:"reservedOutboundTags"`
-		ReservedPorts        []int    `json:"reservedPorts"`
-		AllowedKeys          []string `json:"allowedKeys"`
-		ForbiddenKeys        []string `json:"forbiddenKeys"`
-		OverlaySchemaVersion int      `json:"overlaySchemaVersion"`
-	}
 	// Logical absolute paths: capabilities is read-only introspection and must
 	// answer even before the install directories exist.
 	cfgPath := filepath.Join(paths.Root, paths.RuntimeConfig())
@@ -282,54 +321,119 @@ func capabilitiesCommand(opts Options, cfg config) int {
 	if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.ConfigOwnership == "manual" {
 		ownership = "manual"
 	}
-	reserved := xraycfg.CanonicalReservedInboundTags()
-	if raw, readErr := os.ReadFile(cfgPath); readErr == nil {
-		if live := xraycfg.LiveReservedInboundTags(raw); len(live) > 0 {
-			reserved = live
-			// The stats API inbound is reserved even when stats is currently off.
-			reserved = append(reserved, "api")
-			sort.Strings(reserved)
-			reserved = dedupeStrings(reserved)
-		}
-	}
-	ports := append([]int{}, xraycfg.ReservedInboundPorts...)
+
+	// Reserved names come from the managed core only. User inbounds declared in
+	// overlay.json are subtracted from the live config, so an applied overlay's
+	// tag/port never turns into a reserved name that would block a later edit.
+	var liveTags []string
+	var livePorts []int
+	hasLive := false
 	if raw, readErr := os.ReadFile(cfgPath); readErr == nil {
 		var doc struct {
 			Inbounds []struct {
-				Port int `json:"port"`
+				Tag  string `json:"tag"`
+				Port int    `json:"port"`
 			} `json:"inbounds"`
 		}
 		if json.Unmarshal(raw, &doc) == nil {
+			hasLive = true
 			for _, in := range doc.Inbounds {
-				if in.Port > 0 {
-					ports = append(ports, in.Port)
+				if in.Tag != "" {
+					liveTags = append(liveTags, in.Tag)
 				}
+				if in.Port > 0 {
+					livePorts = append(livePorts, in.Port)
+				}
+			}
+		}
+	}
+	overlayTags := map[string]bool{}
+	overlayPorts := map[int]bool{}
+	if raw, readErr := os.ReadFile(overlayPath); readErr == nil {
+		if ov, parseErr := xraycfg.ParseOverlay(raw); parseErr == nil {
+			if items, ok := ov.Doc["inbounds"].([]any); ok {
+				for _, item := range items {
+					entry, ok := item.(map[string]any)
+					if !ok {
+						continue
+					}
+					if tag, ok := entry["tag"].(string); ok && tag != "" {
+						overlayTags[tag] = true
+					}
+					switch port := entry["port"].(type) {
+					case json.Number:
+						if n, err := port.Int64(); err == nil && n > 0 {
+							overlayPorts[int(n)] = true
+						}
+					case float64:
+						if port > 0 {
+							overlayPorts[int(port)] = true
+						}
+					}
+				}
+			}
+		}
+	}
+	reserved := xraycfg.CanonicalReservedInboundTags()
+	if hasLive {
+		tags := make([]string, 0, len(liveTags)+1)
+		for _, tag := range liveTags {
+			if overlayTags[tag] || containsString(tags, tag) {
+				continue
+			}
+			tags = append(tags, tag)
+		}
+		// The stats API inbound is reserved even when stats is currently off.
+		if !containsString(tags, "api") {
+			tags = append(tags, "api")
+		}
+		sort.Strings(tags)
+		reserved = tags
+	}
+	ports := append([]int{}, xraycfg.ReservedInboundPorts...)
+	if hasLive {
+		for _, port := range livePorts {
+			if port > 0 && !overlayPorts[port] {
+				ports = append(ports, port)
 			}
 		}
 	}
 	sort.Ints(ports)
 	ports = uniqueInts(ports)
+
 	report := map[string]any{
 		"schemaVersion": 1,
-		"binary":        "idleleo",
-		"version":       CurrentVersion(),
+		"binary":        binaryInfo{Name: "idleleo", Version: CurrentVersion()},
 		"commands":      commands,
-		"globalFlags":   []string{"--root VALUE", "--lang VALUE", "--json", "--help", "--version"},
-		"exitCodes": map[string]int{
-			"ok": 0, "usage": 2, "notFound": 3, "corrupt": 4, "permission": 6,
-			"locked": 7, "conflict": 7, "validation": 8, "service": 9, "rollback": 10,
+		"globalFlags": []capabilityFlag{
+			{Name: "root", Type: "value"},
+			{Name: "lang", Type: "value"},
+			{Name: "json", Type: "bool"},
+		},
+		"exitCodes": map[string]string{
+			"0": "ok", "1": "error", "2": "usage-or-unconfirmed", "3": "not-found",
+			"4": "corrupt", "5": "schema-too-new", "6": "permission",
+			"7": "conflict-drift-or-managed-violation", "8": "validation-failed",
+			"9": "service-failed", "10": "recovery-failed", "12": "unsupported",
+			"13": "io-error",
 		},
 		"config": configInfo{
-			RuntimeConfig:        cfgPath,
-			OverlayFile:          overlayPath,
-			ManifestFile:         manifestPath,
-			MetadataFile:         metaPath,
+			ConfigPath:           cfgPath,
+			OverlayPath:          overlayPath,
+			ManifestPath:         manifestPath,
+			MetadataPath:         metaPath,
 			Ownership:            ownership,
+			AllowedKeys:          append([]string{}, xraycfg.OverlayAllowedKeys...),
+			ForbiddenKeys:        append([]string{}, xraycfg.OverlayForbiddenKeys...),
 			ReservedInboundTags:  reserved,
 			ReservedOutboundTags: append([]string{}, xraycfg.ReservedOutboundTags...),
 			ReservedPorts:        ports,
-			AllowedKeys:          append([]string{}, xraycfg.OverlayAllowedKeys...),
-			ForbiddenKeys:        append([]string{}, xraycfg.OverlayForbiddenKeys...),
+			MergeRules: mergeRules{
+				RoutingRules: "append-before-fallback",
+				Outbounds:    "append",
+				Inbounds:     "append",
+				DNS:          "shallow-merge",
+			},
 			OverlaySchemaVersion: xraycfg.OverlaySchemaVersion,
 		},
 	}

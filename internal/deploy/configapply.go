@@ -165,6 +165,46 @@ func readExistingOverlay(paths host.Paths) (*xraycfg.Overlay, bool, error) {
 	return ov, false, nil
 }
 
+// overlayModeError rejects install shapes the overlay contract does not cover:
+// relay installs (no Xray runtime config, only relay-stream.conf) and
+// tls-direct installs (TLS listener without a managed Nginx front). Both are a
+// deterministic exit 12 rather than a generic failure or a silent no-op.
+func overlayModeError(paths host.Paths, raw []byte) error {
+	dir, dirErr := joinDir(paths, nginxDirRel)
+	if dirErr == nil {
+		if _, statErr := os.Stat(filepath.Join(dir, "relay-stream.conf")); statErr == nil {
+			return store.New(store.KindUnsupported, "overlay is not supported for relay installations (relay-stream.conf); use the relay edit flags instead", nil)
+		}
+	}
+	if len(raw) == 0 || dirErr != nil {
+		return nil
+	}
+	if _, statErr := os.Stat(filepath.Join(dir, "00-xray.conf")); statErr == nil {
+		return nil // a managed Nginx front: reality-nginx / tls / balance modes
+	}
+	var probe struct {
+		Inbounds []struct {
+			Protocol       string `json:"protocol"`
+			StreamSettings struct {
+				Security string `json:"security"`
+			} `json:"streamSettings"`
+		} `json:"inbounds"`
+	}
+	if json.Unmarshal(raw, &probe) != nil {
+		return nil
+	}
+	for _, in := range probe.Inbounds {
+		if !strings.EqualFold(in.Protocol, "vless") {
+			continue
+		}
+		if strings.EqualFold(in.StreamSettings.Security, "tls") {
+			return store.New(store.KindUnsupported, "overlay is not supported for tls-direct installations (TLS listener without a managed Nginx front)", nil)
+		}
+		break
+	}
+	return nil
+}
+
 // compileForOverlay rebuilds the managed core and compiles candidate on top.
 func compileForOverlay(raw []byte, base xraycfg.EditDefaults, candidate *xraycfg.Overlay, allowNonLoopback bool) ([]byte, string, xraycfg.MergeReport, error) {
 	core, shareURI, err := xraycfg.BuildCore(raw, base)
@@ -207,6 +247,9 @@ func ValidateOverlayFile(ctx context.Context, root, configOverride string, overl
 	if err != nil {
 		return report, &OverlayCheckError{Code: 2, Kind: "invalid", Msg: err.Error()}
 	}
+	if modeErr := overlayModeError(paths, nil); modeErr != nil {
+		return report, modeErr
+	}
 	configPath, err := store.ResolveRuntimePath(paths, configOverride)
 	if err != nil {
 		if ce, ok := overlayCheckExit(err); ok {
@@ -221,6 +264,9 @@ func ValidateOverlayFile(ctx context.Context, root, configOverride string, overl
 			return report, &OverlayCheckError{Code: 6, Kind: "permission", Msg: se.Msg}
 		}
 		return report, err
+	}
+	if modeErr := overlayModeError(paths, raw); modeErr != nil {
+		return report, modeErr
 	}
 	base, _, _, _, err := overlayContext(ctx, paths, raw)
 	if err != nil {
@@ -247,8 +293,15 @@ func ValidateOverlayFile(ctx context.Context, root, configOverride string, overl
 		return report, err
 	}
 	if fi, statErr := os.Stat(bin); statErr != nil || !fi.Mode().IsRegular() {
-		report.Valid = true
-		return report, nil
+		// Fail closed: without the real Xray binary `xray -test` cannot run, so a
+		// structural pass must never be reported as a valid candidate.
+		report.Valid = false
+		report.CheckedWith = "unavailable"
+		report.Errors = append(report.Errors, xraycfg.OverlayIssue{
+			Path: "", Code: "xray-binary-missing",
+			Message: "xray binary is missing or not a regular file; cannot run xray -test",
+		})
+		return report, &OverlayCheckError{Code: 8, Kind: "validation", Msg: "xray binary is missing or not a regular file; install the Xray core before validating"}
 	}
 	tmp, err := os.CreateTemp(filepath.Dir(configPath), ".overlay-validate-*.json")
 	if err != nil {
@@ -294,6 +347,9 @@ func DiffOverlayFile(ctx context.Context, root, configOverride string, overlayRa
 	if err != nil {
 		return report, &OverlayCheckError{Code: 2, Kind: "invalid", Msg: err.Error()}
 	}
+	if modeErr := overlayModeError(paths, nil); modeErr != nil {
+		return report, modeErr
+	}
 	configPath, err := store.ResolveRuntimePath(paths, configOverride)
 	if err != nil {
 		return report, err
@@ -301,6 +357,9 @@ func DiffOverlayFile(ctx context.Context, root, configOverride string, overlayRa
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
 	if err != nil {
 		return report, err
+	}
+	if modeErr := overlayModeError(paths, raw); modeErr != nil {
+		return report, modeErr
 	}
 	base, _, _, _, err := overlayContext(ctx, paths, raw)
 	if err != nil {
@@ -351,7 +410,14 @@ func writeOverlayBackup(paths host.Paths, configPath string, configRaw []byte, o
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, "edit-"+time.Now().UTC().Format("20060102T150405"))
+	stamp := "edit-" + time.Now().UTC().Format("20060102T150405")
+	dir := filepath.Join(base, stamp)
+	for i := 2; ; i++ {
+		if _, statErr := os.Stat(dir); os.IsNotExist(statErr) {
+			break
+		}
+		dir = filepath.Join(base, fmt.Sprintf("%s-%d", stamp, i))
+	}
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return "", err
 	}
@@ -373,16 +439,21 @@ func writeOverlayBackup(paths host.Paths, configPath string, configRaw []byte, o
 			return "", err
 		}
 	}
-	manifest, _ := json.MarshalIndent(map[string]any{
+	// The descriptive record lives in apply.json so the four live files stay
+	// byte-for-byte as they were (manifest.json is the previous compile
+	// manifest, never a generated summary).
+	info, _ := json.MarshalIndent(map[string]any{
 		"configPath":  configPath,
 		"changed":     rep.Changed,
 		"createdAt":   time.Now().UTC().Format(time.RFC3339),
 		"overlaySha":  rep.OverlaySHA256,
+		"oldSha256":   rep.OldSHA256,
+		"newSha256":   rep.NewSHA256,
 		"operation":   "config-apply",
-		"rollbackTip": "restore config.json, overlay.json, manifest.json and metadata.json from this directory, then restart xray",
+		"rollbackTip": "restore config.json, overlay.json, manifest.json and metadata.json from this directory to recover manually, then restart xray; do not run backup recover for a failed config edit/apply",
 	}, "", "  ")
-	manifest = append(manifest, '\n')
-	if err := writeFileAtomic(filepath.Join(dir, "manifest.json"), manifest, 0o600); err != nil {
+	info = append(info, '\n')
+	if err := writeFileAtomic(filepath.Join(dir, "apply.json"), info, 0o600); err != nil {
 		return "", err
 	}
 	return dir, nil
@@ -435,15 +506,10 @@ func ApplyOverlay(ctx context.Context, spec ConfigApplySpec) (ConfigApplyReport,
 	if err != nil {
 		return ConfigApplyReport{}, err
 	}
-	if !spec.DryRun {
-		if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
-			return ConfigApplyReport{}, err
-		}
-		lock, err := host.AcquireUpdate(paths.LockFile())
-		if err != nil {
-			return ConfigApplyReport{}, err
-		}
-		defer lock.Release()
+	// Mode rejection and ownership are preflight checks: they must fail before
+	// the update lock file or any backup/journal is touched.
+	if modeErr := overlayModeError(paths, nil); modeErr != nil {
+		return ConfigApplyReport{}, modeErr
 	}
 	configPath, err := store.ResolveRuntimePath(paths, spec.ConfigPath)
 	if err != nil {
@@ -452,12 +518,46 @@ func ApplyOverlay(ctx context.Context, spec ConfigApplySpec) (ConfigApplyReport,
 	if err := requireNativeInstall(paths); err != nil {
 		return ConfigApplyReport{}, err
 	}
-	if err := requireManagedOwnership(paths); err != nil {
+	preRaw, _, err := store.ReadRegular(configPath, "runtime config")
+	if err != nil {
 		return ConfigApplyReport{}, err
+	}
+	if modeErr := overlayModeError(paths, preRaw); modeErr != nil {
+		return ConfigApplyReport{}, modeErr
+	}
+	recoveredPending := false
+	if !spec.DryRun {
+		if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
+			return ConfigApplyReport{}, err
+		}
+		if err := requireManagedOwnership(paths); err != nil {
+			return ConfigApplyReport{}, err
+		}
+		lock, err := host.AcquireUpdate(paths.LockFile())
+		if err != nil {
+			return ConfigApplyReport{}, err
+		}
+		defer lock.Release()
+		// A hard kill can leave a PREPARED change journal behind. Converge it
+		// while holding the same lock (never via change.Recover, which would
+		// re-acquire it in this process) before reading the config baseline.
+		pending, pendErr := pendingJournal(paths)
+		if pendErr != nil {
+			return ConfigApplyReport{}, &change.RecoveryError{Msg: "pending journal cannot be inspected: " + pendErr.Error()}
+		}
+		if pending {
+			if _, recErr := change.RecoverLocked(ctx, change.Journal{Path: paths.JournalFile()}); recErr != nil {
+				return ConfigApplyReport{}, recErr
+			}
+			recoveredPending = true
+		}
 	}
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
 	if err != nil {
 		return ConfigApplyReport{}, err
+	}
+	if modeErr := overlayModeError(paths, raw); modeErr != nil {
+		return ConfigApplyReport{}, modeErr
 	}
 	base, _, _, hadInvalidOverlay, err := overlayContext(ctx, paths, raw)
 	if err != nil {
@@ -502,6 +602,9 @@ func ApplyOverlay(ctx context.Context, spec ConfigApplySpec) (ConfigApplyReport,
 		SchemaVersion: 1, OldSHA256: store.HashBytes(raw), NewSHA256: store.HashBytes(compiled),
 		OverlaySHA256: candidate.SHA256, Changed: changed, Warnings: append([]string{}, merge.Warnings...),
 		OverlayPath: overlayPath, ManifestPath: manifestPath, Probe: "skipped",
+	}
+	if recoveredPending {
+		rep.Warnings = append(rep.Warnings, "recovered pending journal")
 	}
 	if hadInvalidOverlay && !spec.FromOverlay {
 		rep.Warnings = append(rep.Warnings, "existing overlay.json is invalid and was replaced")
@@ -679,15 +782,26 @@ func updateOverlayMetadata(paths host.Paths, compiled []byte, overlaySHA string)
 }
 
 func pendingJournal(paths host.Paths) (bool, error) {
-	entries, err := change.Journal{Path: paths.JournalFile()}.Read()
-	if err != nil {
-		if os.IsNotExist(err) {
+	journalPath := paths.JournalFile()
+	raw, readErr := os.ReadFile(journalPath)
+	if readErr != nil {
+		if os.IsNotExist(readErr) {
 			return false, nil
 		}
+		return false, readErr
+	}
+	if len(bytes.TrimSpace(raw)) == 0 {
+		return false, nil
+	}
+	entries, err := change.Journal{Path: journalPath}.Read()
+	if err != nil {
 		return false, err
 	}
 	if len(entries) == 0 {
-		return false, nil
+		// The file is non-empty but neither a JSON array nor line-delimited
+		// entries: Apply must refuse to stack a transaction on top of a journal
+		// it cannot reason about.
+		return false, fmt.Errorf("transaction journal is corrupt or unreadable")
 	}
 	return entries[len(entries)-1].State == change.StatePrepared, nil
 }
@@ -703,6 +817,23 @@ func Rebaseline(ctx context.Context, spec RebaselineSpec) (RebaselineReport, err
 	if err != nil {
 		return rep, err
 	}
+	if modeErr := overlayModeError(paths, nil); modeErr != nil {
+		return rep, modeErr
+	}
+	configPath, err := store.ResolveRuntimePath(paths, spec.ConfigPath)
+	if err != nil {
+		return rep, err
+	}
+	if err := requireNativeInstall(paths); err != nil {
+		return rep, err
+	}
+	preRaw, _, err := store.ReadRegular(configPath, "runtime config")
+	if err != nil {
+		return rep, err
+	}
+	if modeErr := overlayModeError(paths, preRaw); modeErr != nil {
+		return rep, modeErr
+	}
 	if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
 		return rep, err
 	}
@@ -715,13 +846,6 @@ func Rebaseline(ctx context.Context, spec RebaselineSpec) (RebaselineReport, err
 		return rep, &change.IOError{Msg: "journal: " + err.Error()}
 	} else if pending {
 		return rep, &change.ConflictError{Msg: "a pending transaction journal must be recovered before rebaselining"}
-	}
-	configPath, err := store.ResolveRuntimePath(paths, spec.ConfigPath)
-	if err != nil {
-		return rep, err
-	}
-	if err := requireNativeInstall(paths); err != nil {
-		return rep, err
 	}
 	raw, _, err := store.ReadRegular(configPath, "runtime config")
 	if err != nil {
@@ -814,11 +938,15 @@ func OverlayShow(root, configOverride string) (OverlayShowReport, error) {
 		rep.Present = true
 		ov, parseErr := xraycfg.ParseOverlay(raw)
 		if parseErr != nil {
+			// Never embed unparsable bytes: the report itself must stay valid
+			// JSON for every caller. Pending=true means "present but not safely
+			// compiled"; fix or replace the file, then apply it.
+			rep.Pending = true
 			rep.Warnings = append(rep.Warnings, "overlay-invalid: "+parseErr.Error())
 		} else {
 			rep.SHA256 = ov.SHA256
+			rep.Overlay = json.RawMessage(raw)
 		}
-		rep.Overlay = json.RawMessage(raw)
 	} else if !os.IsNotExist(err) {
 		return rep, store.ClassifyOS("overlay read", err)
 	}
@@ -891,7 +1019,7 @@ func requireManagedOwnership(paths host.Paths) error {
 		return nil
 	}
 	if meta.ConfigOwnership == "manual" {
-		return &change.UsageError{Msg: "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept to return to managed ownership"}
+		return &change.UsageError{Msg: "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership"}
 	}
 	return nil
 }
