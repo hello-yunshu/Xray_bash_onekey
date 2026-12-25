@@ -146,7 +146,13 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 	snapshotIndex := 0
 	for _, e := range manifest.Entries {
 		backed[e.Path] = true
-		dst, err := securePath(root, e.Path, true)
+		var dst string
+		var err error
+		if e.Type == "symlink" {
+			dst, err = securePathAllowLeafSymlink(root, e.Path)
+		} else {
+			dst, err = securePath(root, e.Path, true)
+		}
 		if err != nil {
 			_ = os.RemoveAll(snapDir)
 			return rep, err
@@ -329,7 +335,13 @@ func applyRestoreFile(root, stage string, f *restoreFile) error {
 	if _, err := secureMkdirAll(root, filepath.Dir(f.Path), 0o750); err != nil {
 		return err
 	}
-	dst, err := securePath(root, f.Path, true)
+	var dst string
+	var err error
+	if f.Type == "symlink" {
+		dst, err = securePathAllowLeafSymlink(root, f.Path)
+	} else {
+		dst, err = securePath(root, f.Path, true)
+	}
 	if err != nil {
 		return err
 	}
@@ -395,7 +407,7 @@ func rollbackRestore(root string, rec *restoreRecord) error {
 			if _, err := secureMkdirAll(root, filepath.Dir(f.Path), 0o750); err != nil {
 				return err
 			}
-			dst, err := securePath(root, f.Path, true)
+			dst, err := securePathAllowLeafSymlink(root, f.Path)
 			if err != nil {
 				return err
 			}
