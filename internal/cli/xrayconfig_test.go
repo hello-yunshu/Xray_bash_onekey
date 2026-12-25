@@ -629,12 +629,16 @@ func TestBlockApplyRefreshesRuntimeFingerprint(t *testing.T) {
 	root, _ := installedSandbox(t)
 	// Operators cannot combine --no-restart with a real block apply; this seam
 	// only removes the systemd dependency so the real change path still runs.
-	oldApply := applyBlockFn
+	oldApply, oldOff := applyBlockFn, offBlockFn
 	applyBlockFn = func(ctx context.Context, spec deploy.BlockApplySpec) (deploy.BlockReport, error) {
 		spec.NoRestart = true
 		return oldApply(ctx, spec)
 	}
-	t.Cleanup(func() { applyBlockFn = oldApply })
+	offBlockFn = func(ctx context.Context, spec deploy.BlockApplySpec) (deploy.BlockReport, error) {
+		spec.NoRestart = true
+		return oldOff(ctx, spec)
+	}
+	t.Cleanup(func() { applyBlockFn, offBlockFn = oldApply, oldOff })
 	for _, args := range [][]string{
 		{"--root", root, "--json", "xray", "block", "custom", "add", "--kind", "domain", "--value", "blocked.example"},
 		{"--root", root, "--json", "xray", "block", "custom", "enable", "--kind", "domain"},
@@ -663,6 +667,26 @@ func TestBlockApplyRefreshesRuntimeFingerprint(t *testing.T) {
 	code, statusOut, _ := run(t, "--root", root, "--json", "status")
 	if code != 0 || strings.Contains(statusOut, "runtime-config-sha-mismatch") {
 		t.Fatalf("status after block apply rc=%d out=%s", code, statusOut)
+	}
+	// Taking the block rules off must refresh the fingerprint again and stay drift-free.
+	if code, out, errOut := run(t, "--root", root, "--json", "xray", "block", "off",
+		"--yes", "--no-probe"); code != 0 {
+		t.Fatalf("block off rc=%d err=%s out=%s", code, errOut, out)
+	}
+	raw, err = os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	meta, _, err = store.LoadMetadata(pathsFor(t, root))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if meta.RuntimeSHA256 != store.HashBytes(raw) {
+		t.Fatalf("block off left metadata runtimeSha256 stale: metadata=%s config=%s", meta.RuntimeSHA256, store.HashBytes(raw))
+	}
+	code, statusOut, _ = run(t, "--root", root, "--json", "status")
+	if code != 0 || strings.Contains(statusOut, "runtime-config-sha-mismatch") {
+		t.Fatalf("status after block off rc=%d out=%s", code, statusOut)
 	}
 }
 

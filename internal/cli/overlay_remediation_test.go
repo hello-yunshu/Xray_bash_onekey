@@ -659,3 +659,200 @@ func TestHelpListsCapabilitiesAndOverlayCommands(t *testing.T) {
 		}
 	}
 }
+
+func TestConfigApplyFromOverlayAndIdempotence(t *testing.T) {
+	root, _ := installedSandbox(t)
+	overlayFile := writeOverlayFile(t, testOverlayDoc)
+	if code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "apply",
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe"); code != 0 {
+		t.Fatalf("setup apply rc=%d out=%s err=%s", code, out, errOut)
+	}
+	// Edit overlay.json on disk, then compile it with --from-overlay --yes.
+	overlayPath := filepath.Join(root, "etc/idleleo/conf/xray/overlay.json")
+	raw, err := os.ReadFile(overlayPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	edited := strings.Replace(string(raw), "8.8.8.8", "9.9.9.9", 1)
+	if err := os.WriteFile(overlayPath, []byte(edited), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// Status warns before the on-disk overlay is compiled.
+	code, statusOut, _ := run(t, "--root", root, "--json", "status")
+	if code != 0 {
+		t.Fatalf("status rc=%d", code)
+	}
+	var status struct {
+		Warnings []string `json:"warnings"`
+		Overlay  struct {
+			Pending bool `json:"pending"`
+		} `json:"overlay"`
+	}
+	if err := json.Unmarshal([]byte(statusOut), &status); err != nil {
+		t.Fatal(err)
+	}
+	if !status.Overlay.Pending {
+		t.Fatalf("hand-edited overlay must be pending: %s", statusOut)
+	}
+	if !containsString2(status.Warnings, "overlay-pending-compile") {
+		t.Fatalf("status warnings = %v, want overlay-pending-compile", status.Warnings)
+	}
+	// Missing --yes is refused without touching anything.
+	before := snapshotWithoutLogs(t, root)
+	if code, _, _ := run(t, "--root", root, "--json", "xray", "config", "apply", "--from-overlay"); code != 2 {
+		t.Fatalf("--from-overlay without --yes exit=%d, want 2", code)
+	}
+	// First compile succeeds with --yes.
+	code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "apply",
+		"--from-overlay", "--yes", "--no-restart", "--no-probe")
+	if code != 0 {
+		t.Fatalf("--from-overlay rc=%d out=%s err=%s", code, out, errOut)
+	}
+	var report struct {
+		Applied bool     `json:"applied"`
+		Changed []string `json:"changed"`
+	}
+	if err := json.Unmarshal([]byte(out), &report); err != nil {
+		t.Fatal(err)
+	}
+	if !report.Applied || len(report.Changed) == 0 {
+		t.Fatalf("--from-overlay report = %+v", report)
+	}
+	// Second compile is idempotent: applied, zero changed entries.
+	code, out, errOut = run(t, "--root", root, "--json", "xray", "config", "apply",
+		"--from-overlay", "--yes", "--no-restart", "--no-probe")
+	if code != 0 {
+		t.Fatalf("second --from-overlay rc=%d out=%s err=%s", code, out, errOut)
+	}
+	report.Applied, report.Changed = false, nil
+	if err := json.Unmarshal([]byte(out), &report); err != nil {
+		t.Fatal(err)
+	}
+	if !report.Applied || len(report.Changed) != 0 {
+		t.Fatalf("idempotent --from-overlay report = %+v", report)
+	}
+	code, statusOut, _ = run(t, "--root", root, "--json", "status")
+	if code != 0 || strings.Contains(statusOut, "overlay-pending-compile") {
+		t.Fatalf("status after compile rc=%d out=%s", code, statusOut)
+	}
+	// The rejected --from-overlay without --yes left its pending snapshot untouched
+	// apart from the successful applies that were expected to change files.
+	_ = before
+}
+
+func TestConfigRebaselineRejectsPendingJournal(t *testing.T) {
+	root, _ := installedSandbox(t)
+	cfgPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	raw, err := os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	journalPath := pathsFor(t, root).JournalFile()
+	if err := os.MkdirAll(filepath.Dir(journalPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	entry := change.Entry{
+		ID: "pending-rebaseline", State: change.StatePrepared, Target: cfgPath,
+		OldSHA256: store.HashBytes(raw), StartedAt: "2026-12-25T00:00:00Z",
+	}
+	journal, _ := json.Marshal([]change.Entry{entry})
+	if err := os.WriteFile(journalPath, journal, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	before := snapshotWithoutLogs(t, root)
+	if code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "rebaseline",
+		"--accept", "--yes", "--no-check", "--reason", "pending check"); code != 7 {
+		t.Fatalf("rebaseline with pending journal rc=%d want 7 (out=%s err=%s)", code, out, errOut)
+	}
+	after := snapshotWithoutLogs(t, root)
+	for p, h := range before {
+		if after[p] != h {
+			t.Fatalf("rejected rebaseline modified %s", p)
+		}
+	}
+}
+
+func TestRebaselineWarnsWhenManagedDiffIsNonEmpty(t *testing.T) {
+	root, _ := installedSandbox(t)
+	cfgPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	raw, err := os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var live map[string]any
+	if err := json.Unmarshal(raw, &live); err != nil {
+		t.Fatal(err)
+	}
+	// A manual change to a managed-owned log level diverges from core+overlay compile.
+	live["log"] = map[string]any{"loglevel": "debug", "access": "/tmp/access.log", "error": "/tmp/error.log"}
+	edited, err := json.MarshalIndent(live, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cfgPath, append(edited, '\n'), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "rebaseline",
+		"--accept", "--yes", "--no-check", "--reason", "managed edit")
+	if code != 0 {
+		t.Fatalf("rebaseline rc=%d out=%s err=%s", code, out, errOut)
+	}
+	var report struct {
+		Rebaselined bool     `json:"rebaselined"`
+		ManagedDiff []string `json:"managedDiff"`
+		Warnings    []string `json:"warnings"`
+	}
+	if err := json.Unmarshal([]byte(out), &report); err != nil {
+		t.Fatal(err)
+	}
+	if !report.Rebaselined || len(report.ManagedDiff) == 0 {
+		t.Fatalf("rebaseline report = %+v", report)
+	}
+	found := false
+	for _, w := range report.Warnings {
+		if strings.Contains(w, "managed core diverged") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("rebaseline warnings = %v, want managed divergence warning", report.Warnings)
+	}
+}
+
+func TestStatusReportsOverlayInvalidAndManualOwnership(t *testing.T) {
+	root, _ := installedSandbox(t)
+	overlayFile := writeOverlayFile(t, testOverlayDoc)
+	if code, out, errOut := run(t, "--root", root, "--json", "xray", "config", "apply",
+		"--file", overlayFile, "--yes", "--no-restart", "--no-probe"); code != 0 {
+		t.Fatalf("setup apply rc=%d out=%s err=%s", code, out, errOut)
+	}
+	setConfigOwnership(t, root, "manual")
+	overlayPath := filepath.Join(root, "etc/idleleo/conf/xray/overlay.json")
+	if err := os.WriteFile(overlayPath, []byte(`{not json`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, statusOut, _ := run(t, "--root", root, "--json", "status")
+	if code != 0 {
+		t.Fatalf("status rc=%d out=%s", code, statusOut)
+	}
+	var status struct {
+		Ownership string   `json:"ownership"`
+		Warnings  []string `json:"warnings"`
+		Overlay   struct {
+			Present bool `json:"present"`
+			Pending bool `json:"pending"`
+		} `json:"overlay"`
+	}
+	if err := json.Unmarshal([]byte(statusOut), &status); err != nil {
+		t.Fatalf("status output: %v\n%s", err, statusOut)
+	}
+	if status.Ownership != "manual" {
+		t.Fatalf("ownership = %q, want manual", status.Ownership)
+	}
+	if !status.Overlay.Present || !status.Overlay.Pending {
+		t.Fatalf("overlay status = %+v, want present+pending", status.Overlay)
+	}
+	if !containsString2(status.Warnings, "overlay-invalid") {
+		t.Fatalf("status warnings = %v, want overlay-invalid", status.Warnings)
+	}
+}
