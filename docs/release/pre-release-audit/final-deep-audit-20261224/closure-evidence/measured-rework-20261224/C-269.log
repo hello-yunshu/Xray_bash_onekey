@@ -1,15 +1,18 @@
 matrix_id: C-269
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:41:24Z
+generated_at: 2026-12-25T07:39:04Z
 result: PASS
 
 assertions:
   [PASS] ONLY listen address honored -- {"listen": "127.0.0.1", "port": 24447, "protocol": "vless", "settings": {"clients": [{"email": "me@hey.run", "id": "11111111-1111-4111-8111-111111111111", "level": 0}], "decryption": "none"}, "streamS
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-269/root --lang en xray generate --mode none --listen 127.0.0.1 --port 24447 --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-20837/cases/C-269/none-listen.json --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-269/root --lang en xray generate --mode none --listen 127.0.0.1 --port 24447 --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-36996/cases/C-269/none-listen.json --json
 exit_code: 0
 --- stdout ---
 {
@@ -30,8 +33,8 @@ exit_code: 0
   "uuid": "11111111-1111-4111-8111-111111111111",
   "privateKey": "",
   "publicKey": "",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24447?encryption=none&security=none&type=ws&path=/660c96e30fb4/&host=127.0.0.1#idleleo-none",
-  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 24447\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: ws\n    udp: true\n    ws-opts:\n      path: /660c96e30fb4/\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24447?encryption=none&security=none&type=ws&path=/09dcc177cb938/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 24447\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: ws\n    udp: true\n    ws-opts:\n      path: /09dcc177cb938/\n",
   "warnings": []
 }
 --- stderr ---

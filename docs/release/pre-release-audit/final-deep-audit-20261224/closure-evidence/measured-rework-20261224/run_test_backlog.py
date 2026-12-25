@@ -228,7 +228,7 @@ def main() -> int:
             else:
                 observed_tail = [l for l in out.splitlines()
                                  if l.startswith(("--- PASS", "=== RUN", "PASS", "ok\t", "ok  "))]
-                lines.append("  observed: " + " | ".join(observed_tail[-16:])[:1600])
+                lines.append(("  observed: " + " | ".join(observed_tail[-16:])[:1600]).rstrip())
 
         if row_ok:
             lines.append("  [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP")

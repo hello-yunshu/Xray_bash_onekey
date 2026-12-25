@@ -1,7 +1,7 @@
-commit: 88c8441c2fad4ee42bedd57045c2b45918057ce0
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-started_at_utc: 2026-12-24T18:05:18Z
+commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+started_at_utc: 2026-12-25T07:53:48Z
 command: python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
-hygiene: 0 finding(s) in 8833 file(s)
+hygiene: 0 finding(s) in 8842 file(s)
 exit_code: 0
-finished_at_utc: 2026-12-24T18:06:54Z
+finished_at_utc: 2026-12-25T07:55:27Z

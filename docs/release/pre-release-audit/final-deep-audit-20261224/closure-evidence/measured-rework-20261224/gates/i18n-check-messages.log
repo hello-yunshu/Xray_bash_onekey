@@ -1,7 +1,7 @@
-commit: 88c8441c2fad4ee42bedd57045c2b45918057ce0
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-started_at_utc: 2026-12-24T18:04:09Z
+commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+started_at_utc: 2026-12-25T07:48:27Z
 command: python3 i18n/tools/check_go_user_messages.py
 Go user-message source scan passed (190 product Go sources)
 exit_code: 0
-finished_at_utc: 2026-12-24T18:04:42Z
+finished_at_utc: 2026-12-25T07:48:27Z

@@ -1,8 +1,11 @@
 matrix_id: C-106
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:40:41Z
+generated_at: 2026-12-25T07:38:17Z
 result: PASS
 
 assertions:
@@ -11,7 +14,7 @@ assertions:
   [PASS] show summary rc=0
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-106/root --lang en xray share --path /tmp/xa-measured-rework-20837/cases/C-106/root/etc/idleleo/conf/xray/config.json --host 192.0.2.55 --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-106/root --lang en xray share --path /tmp/xa-measured-rework-36996/cases/C-106/root/etc/idleleo/conf/xray/config.json --host 192.0.2.55 --json
 exit_code: 0
 --- stdout ---
 {
@@ -22,20 +25,20 @@ exit_code: 0
   "flow": "xtls-rprx-vision",
   "host": "192.0.2.55",
   "port": 24443,
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@192.0.2.55:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=Uexiy0s7dOMpR9H6Z9cWjRIYX3z-CAcvQXzDQzmGig8&sid=0123456789abcdef&type=raw#idleleo-reality",
-  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 192.0.2.55\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: Uexiy0s7dOMpR9H6Z9cWjRIYX3z-CAcvQXzDQzmGig8\n      short-id: 0123456789abcdef\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@192.0.2.55:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=rZLUz-yM863pOQsaHY-GXnD-nuOpnlc_4IQWCYQNBWU&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 192.0.2.55\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: rZLUz-yM863pOQsaHY-GXnD-nuOpnlc_4IQWCYQNBWU\n      short-id: 0123456789abcdef\n",
   "warnings": []
 }
 --- stderr ---
 
 
 === command 2
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-106/root --lang en show --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-106/root --lang en show --json
 exit_code: 0
 --- stdout ---
 {
   "path": "<WORK>/cases/C-106<HOME>/etc/idleleo/conf/xray/config.json",
-  "sha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
+  "sha256": "870264d35c95bcf31bccea55414baa2759a1694409431a39805fef3afd3fc200",
   "authority": "0.0.0.0",
   "inbounds": [
     {

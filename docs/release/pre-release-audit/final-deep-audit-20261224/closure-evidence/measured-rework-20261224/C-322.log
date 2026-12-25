@@ -1,23 +1,26 @@
 matrix_id: C-322
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:41:33Z
+generated_at: 2026-12-25T07:39:11Z
 result: PASS
 
 assertions:
   [PASS] old unprotected runs 103/104 are candidate deletes while protected 101/102/105/106 are kept -- rc=1 deletes=['/repos/example/repo/actions/runs/103', '/repos/example/repo/actions/runs/104'] stdout=repo=example/repo runs=6 releases=1
 protected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)
 candidates: 2
-DELETE 103 ci 2026-11-14T17:41:31Z sha=head103 success
-DELETE 104 ci 2026-11-14T17:41:31Z sha=head104 success
+DELETE 103 ci 2026-11-15T07:39:10Z sha=head103 success
+DELETE 104 ci 2026-11-15T07:39:10Z sha=head104 success
 PROTECT 101 ['release-workflow']
 PROTECT 102 ['re
   [PASS] aggregate DELETE reports one success, one HTTP 500 failure and rc=1 -- s=6 releases=1
 protected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)
 candidates: 2
-DELETE 103 ci 2026-11-14T17:41:31Z sha=head103 success
-DELETE 104 ci 2026-11-14T17:41:31Z sha=head104 success
+DELETE 103 ci 2026-11-15T07:39:10Z sha=head103 success
+DELETE 104 ci 2026-11-15T07:39:10Z sha=head104 success
 PROTECT 101 ['release-workflow']
 PROTECT 102 ['release-tag-sha']
 PROTECT 105 ['manifest-qualification-run']
@@ -28,8 +31,8 @@ FAIL delete 104: HTTP 500 boom
   [PASS] protection reasons include release workflow/tag SHA/manifest/retention -- repo=example/repo runs=6 releases=1
 protected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)
 candidates: 2
-DELETE 103 ci 2026-11-14T17:41:31Z sha=head103 success
-DELETE 104 ci 2026-11-14T17:41:31Z sha=head104 success
+DELETE 103 ci 2026-11-15T07:39:10Z sha=head103 success
+DELETE 104 ci 2026-11-15T07:39:10Z sha=head104 success
 PROTECT 101 ['release-workflow']
 PROTECT 102 ['release-tag-sha']
 PROTECT 105 ['manifest-qualification-run']
@@ -37,7 +40,7 @@ DELETED 103
 deleted=1 failed=1
 
   [PASS] --dry-run lists candidates but sends no DELETE and exits 0 -- rc=0 reqs=[['GET', '/repos/example/repo/git/ref/tags/v1'], ['GET', '/assets/manifest.json'], ['GET', '/repos/example/repo/actions/runs?per_page=100&page=1']] out=103 success
-DELETE 104 ci 2026-11-14T17:41:32Z sha=head104 success
+DELETE 104 ci 2026-11-15T07:39:11Z sha=head104 success
 PROTECT 101 ['release-workflow']
 PROTECT 102 ['release-tag-sha']
 PROTECT 105 ['manifest-qualification-run']
@@ -50,7 +53,7 @@ dry-run: no runs deleted
 $ python3 <WORK>/cases/C-322/cleanup_fixture.py
 exit_code: 0
 --- stdout ---
-{"rc": 1, "stdout": "repo=example/repo runs=6 releases=1\nprotected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)\ncandidates: 2\nDELETE 103 ci 2026-11-14T17:41:31Z sha=head103 success\nDELETE 104 ci 2026-11-14T17:41:31Z sha=head104 success\nPROTECT 101 ['release-workflow']\nPROTECT 102 ['release-tag-sha']\nPROTECT 105 ['manifest-qualification-run']\nDELETED 103\ndeleted=1 failed=1\n", "requests": [["GET", "/repos/example/repo/releases?per_page=100&page=1"], ["GET", "/repos/example/repo/git/ref/tags/v1"], ["GET", "/assets/manifest.json"], ["GET", "/repos/example/repo/actions/runs?per_page=100&page=1"], ["DELETE", "/repos/example/repo/actions/runs/103"], ["DELETE", "/repos/example/repo/actions/runs/104"]]}
+{"rc": 1, "stdout": "repo=example/repo runs=6 releases=1\nprotected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)\ncandidates: 2\nDELETE 103 ci 2026-11-15T07:39:10Z sha=head103 success\nDELETE 104 ci 2026-11-15T07:39:10Z sha=head104 success\nPROTECT 101 ['release-workflow']\nPROTECT 102 ['release-tag-sha']\nPROTECT 105 ['manifest-qualification-run']\nDELETED 103\ndeleted=1 failed=1\n", "requests": [["GET", "/repos/example/repo/releases?per_page=100&page=1"], ["GET", "/repos/example/repo/git/ref/tags/v1"], ["GET", "/assets/manifest.json"], ["GET", "/repos/example/repo/actions/runs?per_page=100&page=1"], ["DELETE", "/repos/example/repo/actions/runs/103"], ["DELETE", "/repos/example/repo/actions/runs/104"]]}
 --- stderr ---
 FAIL delete 104: HTTP 500 boom
 
@@ -58,7 +61,7 @@ FAIL delete 104: HTTP 500 boom
 $ python3 <WORK>/cases/C-322/cleanup_dry.py
 exit_code: 0
 --- stdout ---
-{"rc": 0, "stdout": "repo=example/repo runs=6 releases=1\nprotected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)\ncandidates: 2\nDELETE 103 ci 2026-11-14T17:41:32Z sha=head103 success\nDELETE 104 ci 2026-11-14T17:41:32Z sha=head104 success\nPROTECT 101 ['release-workflow']\nPROTECT 102 ['release-tag-sha']\nPROTECT 105 ['manifest-qualification-run']\ndry-run: no runs deleted\n", "requests": [["GET", "/repos/example/repo/releases?per_page=100&page=1"], ["GET", "/repos/example/repo/git/ref/tags/v1"], ["GET", "/assets/manifest.json"], ["GET", "/repos/example/repo/actions/runs?per_page=100&page=1"]]}
+{"rc": 0, "stdout": "repo=example/repo runs=6 releases=1\nprotected: 4 (release-workflow/release-tag-sha/manifest/keep-minimum/.../within-retention)\ncandidates: 2\nDELETE 103 ci 2026-11-15T07:39:11Z sha=head103 success\nDELETE 104 ci 2026-11-15T07:39:11Z sha=head104 success\nPROTECT 101 ['release-workflow']\nPROTECT 102 ['release-tag-sha']\nPROTECT 105 ['manifest-qualification-run']\ndry-run: no runs deleted\n", "requests": [["GET", "/repos/example/repo/releases?per_page=100&page=1"], ["GET", "/repos/example/repo/git/ref/tags/v1"], ["GET", "/assets/manifest.json"], ["GET", "/repos/example/repo/actions/runs?per_page=100&page=1"]]}
 --- stderr ---
 
 

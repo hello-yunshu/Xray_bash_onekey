@@ -1,33 +1,36 @@
 matrix_id: C-376-A-131
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:42:27Z
+generated_at: 2026-12-25T07:39:52Z
 result: PASS
 
 assertions:
-  [PASS] user add binds spiderX -- {"schemaVersion": 1, "reality_clients": {"d12cc43e-e9c6-5e05-950a-5599a4de3db2": {"shortIds": "be8497d6db883ab4", "spiderx_path": "/docs/3glacahb/index.html"}}}
+  [PASS] user add binds spiderX -- {"schemaVersion": 1, "reality_clients": {"59126758-6b80-5ae2-aa3b-ec94b1261f1f": {"shortIds": "5ae36ce54db704c0", "spiderx_path": "/docs/pdvstkrx/index.html"}}}
   [PASS] config edit --spx rc=0 -- rc=0 err=
-  [PASS] shareLinkOnly spiderX persisted -- {"schemaVersion": 1, "activeEngine": "xray", "role": "node", "tls": "Reality", "transport": "raw", "runtimeConfigPath": "etc/idleleo/conf/xray/config.json", "runtimeSha256": "163a6e35ee1e7c05b933c11b81b595a07879ba58e45c6162db1d0c8a503f1202", "ownedResources": ["etc/idleleo/v1/metadata.json"], "updat
+  [PASS] shareLinkOnly spiderX persisted -- {"schemaVersion": 1, "activeEngine": "xray", "role": "node", "tls": "Reality", "transport": "raw", "runtimeConfigPath": "etc/idleleo/conf/xray/config.json", "runtimeSha256": "ac2d7b5de0cd6927391e0d17532ee793766ce7f8032f70f8f76ddc1e2c20b626", "ownedResources": ["etc/idleleo/v1/metadata.json"], "updat
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-376-A-131/root --lang en xray user add --sandbox /tmp/xa-measured-rework-20837/cases/C-376-A-131/root --validator /bin/true --service /bin/true --email spx@example.test --path /tmp/xa-measured-rework-20837/cases/C-376-A-131/root/etc/idleleo/conf/xray/config.json --container --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-376-A-131/root --lang en xray user add --sandbox /tmp/xa-measured-rework-36996/cases/C-376-A-131/root --validator /bin/true --service /bin/true --email spx@example.test --path /tmp/xa-measured-rework-36996/cases/C-376-A-131/root/etc/idleleo/conf/xray/config.json --container --json
 exit_code: 0
 --- stdout ---
 {
   "entry": {
-    "id": "1798134147515205685-25317",
+    "id": "1798184392313683458-41814",
     "state": "COMMITTED",
     "target": "<WORK>/cases/C-376-A-131<HOME>/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
-    "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
-    "newSha256": "163a6e35ee1e7c05b933c11b81b595a07879ba58e45c6162db1d0c8a503f1202",
-    "startedAt": "2026-12-24T17:42:27Z",
-    "updatedAt": "2026-12-24T17:42:27Z"
+    "oldSha256": "870264d35c95bcf31bccea55414baa2759a1694409431a39805fef3afd3fc200",
+    "newSha256": "ac2d7b5de0cd6927391e0d17532ee793766ce7f8032f70f8f76ddc1e2c20b626",
+    "startedAt": "2026-12-25T07:39:52Z",
+    "updatedAt": "2026-12-25T07:39:52Z"
   },
   "user": {
     "index": 1,
-    "uuid": "d12cc43e-e9c6-5e05-950a-5599a4de3db2",
+    "uuid": "59126758-6b80-5ae2-aa3b-ec94b1261f1f",
     "email": "spx@example.test",
     "flow": "xtls-rprx-vision",
     "level": 0,
@@ -41,7 +44,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-376-A-131/root --lang en xray config edit --spx /custom-spx --no-restart --no-probe --yes --container --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-376-A-131/root --lang en xray config edit --spx /custom-spx --no-restart --no-probe --yes --container --json
 exit_code: 0
 --- stdout ---
 {
@@ -51,8 +54,8 @@ exit_code: 0
     "link-spiderx"
   ],
   "configPath": "<WORK>/cases/C-376-A-131<HOME>/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "163a6e35ee1e7c05b933c11b81b595a07879ba58e45c6162db1d0c8a503f1202",
-  "newSha256": "163a6e35ee1e7c05b933c11b81b595a07879ba58e45c6162db1d0c8a503f1202",
+  "oldSha256": "ac2d7b5de0cd6927391e0d17532ee793766ce7f8032f70f8f76ddc1e2c20b626",
+  "newSha256": "ac2d7b5de0cd6927391e0d17532ee793766ce7f8032f70f8f76ddc1e2c20b626",
   "noChanges": false,
   "noRestart": true,
   "noProbe": true,
@@ -60,7 +63,7 @@ exit_code: 0
   "dryRun": false,
   "nginxUpdated": false,
   "nginxVerified": false,
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=Uexiy0s7dOMpR9H6Z9cWjRIYX3z-CAcvQXzDQzmGig8&sid=0123456789abcdef&spx=/custom-spx&type=raw#idleleo-reality",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=rZLUz-yM863pOQsaHY-GXnD-nuOpnlc_4IQWCYQNBWU&sid=0123456789abcdef&spx=/custom-spx&type=raw#idleleo-reality",
   "tlsSystemTrusted": false,
   "disconnect": false,
   "warnings": [
@@ -69,9 +72,9 @@ exit_code: 0
   ],
   "shortIds": [
     "0123456789abcdef",
-    "be8497d6db883ab4"
+    "5ae36ce54db704c0"
   ],
-  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=Uexiy0s7dOMpR9H6Z9cWjRIYX3z-CAcvQXzDQzmGig8&sid=0123456789abcdef&spx=/custom-spx&type=raw#idleleo-reality",
+  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=rZLUz-yM863pOQsaHY-GXnD-nuOpnlc_4IQWCYQNBWU&sid=0123456789abcdef&spx=/custom-spx&type=raw#idleleo-reality",
   "linkPrefsUpdated": true,
   "linkSpiderX": "/custom-spx",
   "upstreamUnchanged": false

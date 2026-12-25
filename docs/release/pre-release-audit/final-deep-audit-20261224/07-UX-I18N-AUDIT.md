@@ -1,6 +1,6 @@
 # 07 — 终端体验与国际化审计
 
-被测：最终产品代码提交 `427025bc9de928e8dbfc4969c16a9bad9cd06367`（`0.3.0-rc.3-measured-rework-20261224`）；Bash 基准 v3.3.7。证据统一以 `closure-evidence/measured-rework-20261224/` 下最终提交日志为准；下列 PTY 屏幕矩阵为原收口基线的采样记录，最终提交的菜单/交互与 i18n 由 `tests/` 定向回归及 `gates/` 门禁复核。
+被测：唯一最终候选提交（RELEASE_COMMIT）`bd2338c3991da9352d66ae2fb541aaecfac71c34`（`0.3.0-rc.3-measured-rework-20261225`；产品行为修复提交 `427025bc9de928e8dbfc4969c16a9bad9cd06367`）；Bash 基准 v3.3.7。证据统一以 `closure-evidence/measured-rework-20261224/` 下最终提交日志为准；下列 PTY 屏幕矩阵为原收口基线的采样记录，最终提交的菜单/交互与 i18n 由 `tests/` 定向回归及 `gates/` 门禁复核。
 
 ## 1. 菜单/入口与 PTY 实测
 
@@ -20,9 +20,10 @@
 |---|---|---|
 | 用户消息扫描 | 190 个产品 Go 源通过，rc=0 | `closure-evidence/measured-rework-20261224/gates/i18n-check-messages.log` |
 | `translate_go.py --check` | 1722 messages validated，rc=0 | `closure-evidence/measured-rework-20261224/gates/i18n-translate-check.log` |
+| 独立 `git archive` 导出目录 i18n 扫描 | 190 product Go sources 通过，rc=0（导出不含 `.git`，仅新建本地仓库用于 tracked 文件枚举） | `closure-evidence/measured-rework-20261224/gates/i18n-archive-standalone.log` |
 | i18n Python 回归 | 58 tests OK | `closure-evidence/measured-rework-20261224/gates/i18n-unittest.log` |
 | catalog 语言 | 6 语言（zh/en/fr/fa/ru/ko），新增 Nginx 菜单 key 已进入六语言 catalog（unreviewed 标记） | `internal/i18n/catalog.json`、`i18n/go/catalog_keys.json` |
-| 隐私/证据卫生 | `check_evidence_hygiene.py --mask .`：0 findings / 8833 files | `closure-evidence/measured-rework-20261224/gates/evidence-hygiene.log` |
+| 隐私/证据卫生 | `check_evidence_hygiene.py --mask .`：0 findings / 8842 files | `closure-evidence/measured-rework-20261224/gates/evidence-hygiene.log` |
 
 ## 3. 结论
 

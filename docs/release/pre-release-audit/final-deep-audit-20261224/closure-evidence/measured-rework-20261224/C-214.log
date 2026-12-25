@@ -1,25 +1,28 @@
 matrix_id: C-214
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:41:05Z
+generated_at: 2026-12-25T07:38:45Z
 result: PASS
 
 assertions:
   [PASS] backup create ignores RESTORE_ROOT and writes under --root -- rc=0 out={
   "schemaVersion": 1,
-  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261224T174105Z.tar.gz",
-  "archiveSha256": "061eebe9a62b2cc319842b6393ab196a6ebd40f5f20a6c00a4b25a008ba40641",
-  "bytes": 1839,
+  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261225T073845Z.tar.gz",
+  "archiveSha256": "e0b9ea24bb57ffa23d854e2759827b47907bb11b8c82e8c279ddd0617078f73a",
+  "bytes": 1842,
   "files": 3,
-  "createdAt": "2026-12-24T17:41:05Z",
+  "createdAt": "2026-12-25T07:38:45Z",
   "sensitive": true
 }
  err=
   [PASS] backup restore ignores RESTORE_ROOT and restores into --root -- rc2=0 out={
   "schemaVersion": 1,
-  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261224T174105Z.tar.gz",
-  "archiveSha256": "061eebe9a62b2cc319842b6393ab196a6ebd40f5f20a6c00a4b25a008ba40641",
+  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261225T073845Z.tar.gz",
+  "archiveSha256": "e0b9ea24bb57ffa23d854e2759827b47907bb11b8c82e8c279ddd0617078f73a",
   "bytes": 0,
   "files": 3,
   "createdAt": "",
@@ -30,31 +33,31 @@ notes:
   - RESTORE_ROOT: Go backup/restore root is --root; env path override is not read. Scope: backup create+restore command path.
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-214/root --lang en backup create --json
-env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "RESTORE_ROOT": "/tmp/xa-measured-rework-20837/cases/C-214/env-sentinel-RESTORE_ROOT"}
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-214/root --lang en backup create --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "RESTORE_ROOT": "/tmp/xa-measured-rework-36996/cases/C-214/env-sentinel-RESTORE_ROOT"}
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
-  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261224T174105Z.tar.gz",
-  "archiveSha256": "061eebe9a62b2cc319842b6393ab196a6ebd40f5f20a6c00a4b25a008ba40641",
-  "bytes": 1839,
+  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261225T073845Z.tar.gz",
+  "archiveSha256": "e0b9ea24bb57ffa23d854e2759827b47907bb11b8c82e8c279ddd0617078f73a",
+  "bytes": 1842,
   "files": 3,
-  "createdAt": "2026-12-24T17:41:05Z",
+  "createdAt": "2026-12-25T07:38:45Z",
   "sensitive": true
 }
 --- stderr ---
 
 
 === command 2
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-214/root --lang en backup restore --archive /tmp/xa-measured-rework-20837/cases/C-214/root/etc/idleleo/backup/manual-20261224T174105Z.tar.gz --yes --no-pre-backup --json
-env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "RESTORE_ROOT": "/tmp/xa-measured-rework-20837/cases/C-214/env-sentinel-RESTORE_ROOT"}
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-214/root --lang en backup restore --archive /tmp/xa-measured-rework-36996/cases/C-214/root/etc/idleleo/backup/manual-20261225T073845Z.tar.gz --yes --no-pre-backup --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "RESTORE_ROOT": "/tmp/xa-measured-rework-36996/cases/C-214/env-sentinel-RESTORE_ROOT"}
 exit_code: 0
 --- stdout ---
 {
   "schemaVersion": 1,
-  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261224T174105Z.tar.gz",
-  "archiveSha256": "061eebe9a62b2cc319842b6393ab196a6ebd40f5f20a6c00a4b25a008ba40641",
+  "archive": "<WORK>/cases/C-214<HOME>/etc/idleleo/backup/manual-20261225T073845Z.tar.gz",
+  "archiveSha256": "e0b9ea24bb57ffa23d854e2759827b47907bb11b8c82e8c279ddd0617078f73a",
   "bytes": 0,
   "files": 3,
   "createdAt": "",

@@ -1,8 +1,11 @@
 matrix_id: C-066
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:40:35Z
+generated_at: 2026-12-25T07:38:12Z
 result: PASS
 
 assertions:
@@ -12,9 +15,9 @@ assertions:
   "previousVersion": "1.0.0",
   "newVersion": "2.0.0",
   "action": "update",
-  "sha256": "f46d89e05d7bb2eb8359d11ed5952c027e5503560623d67e75a67b20e9cb195d",
+  "sha256": "8c5072250c4facb00fc0554a7cc2ebf3961419c8d52e416920bbf089be8d65fc",
   "sizeBytes": 230,
-  "backupPath": "<WORK>/cases/C-066<HOME>/etc/idleleo/backup/nginx-1.0.0-1798134035656638542",
+  "backupPath": "<WORK>/cases/C-066<HOME>/etc/idleleo/backup/nginx-1.0.0-1798184292701233829",
   "verified": true,
   "health": false,
   "restarted": fals err=The nginx component operation did not complete. Details: new component failed its health check: nginx health check failed:  (layer 1 restored 1.0.0)
@@ -23,8 +26,8 @@ case "$1" in -v) echo 'nginx version: nginx/1.0.0' >&2; exit 0;; *) exit 0;; esa
 
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-066/root --lang en update nginx --manifest /tmp/xa-measured-rework-20837/cases/C-066/component-manifest.json --container --no-restart --json
-env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-rework-20837/cases/C-066/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-066/root --lang en update nginx --manifest /tmp/xa-measured-rework-36996/cases/C-066/component-manifest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-rework-36996/cases/C-066/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
 exit_code: 6
 --- stdout ---
 {
@@ -33,9 +36,9 @@ exit_code: 6
   "previousVersion": "1.0.0",
   "newVersion": "2.0.0",
   "action": "update",
-  "sha256": "f46d89e05d7bb2eb8359d11ed5952c027e5503560623d67e75a67b20e9cb195d",
+  "sha256": "8c5072250c4facb00fc0554a7cc2ebf3961419c8d52e416920bbf089be8d65fc",
   "sizeBytes": 230,
-  "backupPath": "<WORK>/cases/C-066<HOME>/etc/idleleo/backup/nginx-1.0.0-1798134035656638542",
+  "backupPath": "<WORK>/cases/C-066<HOME>/etc/idleleo/backup/nginx-1.0.0-1798184292701233829",
   "verified": true,
   "health": false,
   "restarted": false,

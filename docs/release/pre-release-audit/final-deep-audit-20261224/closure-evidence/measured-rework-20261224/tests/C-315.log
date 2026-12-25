@@ -1,10 +1,27 @@
 matrix_id: C-315
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T17:52:44Z
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+generated_at: 2026-12-25T07:45:48Z
 go: go version go1.27.4 linux/amd64
-mode: targeted Go/CLI test rerun for previously test-only matrix rows
+source_sha256: 0a575f340cbb2113ed43a91ea0f764b01a14853a000b4bf06de5bcfbdac3de99
+mode: targeted Go/CLI tests with fully anchored -run filter; SKIP or missing PASS fails the row
 assertions:
-  [PASS] command: go test ./internal/store ./internal/deploy ./internal/legacybridge -count=1 -v
+  [PASS] command: go test ./internal/store -run '^(TestSyncLegacyShellVersionPreservesFieldsAndMode|TestSyncLegacyShellVersionAbsentAndSymlink)$' -count=1 -v
+  expected_tests: TestSyncLegacyShellVersionPreservesFieldsAndMode, TestSyncLegacyShellVersionAbsentAndSymlink
+  observed_pass: TestSyncLegacyShellVersionAbsentAndSymlink, TestSyncLegacyShellVersionPreservesFieldsAndMode
+  skipped_tests: (none)
   exit_code: 0
-  observed: --- PASS: TestRillStatusUsesCapturedAtEpochSeconds (0.00s) | === RUN   TestRillStatusFreshCapturedAtWithOldMtime | --- PASS: TestRillStatusFreshCapturedAtWithOldMtime (0.00s) | === RUN   TestRillStatusAbsentIsReadOnly | --- PASS: TestRillStatusAbsentIsReadOnly (0.00s) | === RUN   TestRillStatusInstalledWithoutObservation | --- PASS: TestRillStatusInstalledWithoutObservation (0.00s) | === RUN   TestRillStatusInvalidConfigDegrades | --- PASS: TestRillStatusInvalidConfigDegrades (0.00s) | === RUN   TestShellVersionBashGoBashRoundTrip | --- PASS: TestShellVersionBashGoBashRoundTrip (0.01s) | PASS
-  [PASS] targeted tests executed against product commit and matched row scope
+  observed: === RUN   TestSyncLegacyShellVersionPreservesFieldsAndMode | --- PASS: TestSyncLegacyShellVersionPreservesFieldsAndMode (0.01s) | === RUN   TestSyncLegacyShellVersionAbsentAndSymlink | --- PASS: TestSyncLegacyShellVersionAbsentAndSymlink (0.00s) | PASS | ok   github.com/hello-yunshu/Xray_bash_onekey/internal/store 0.014s
+  [PASS] command: go test ./internal/deploy -run '^(TestInstallSyncsLegacyShellVersionWithoutDroppingFields|TestInstallRollsBackWhenLegacyShellSyncFails|TestInstallMetadataSnapshot)$' -count=1 -v
+  expected_tests: TestInstallSyncsLegacyShellVersionWithoutDroppingFields, TestInstallRollsBackWhenLegacyShellSyncFails, TestInstallMetadataSnapshot
+  observed_pass: TestInstallMetadataSnapshot, TestInstallRollsBackWhenLegacyShellSyncFails, TestInstallSyncsLegacyShellVersionWithoutDroppingFields
+  skipped_tests: (none)
+  exit_code: 0
+  observed: === RUN   TestInstallSyncsLegacyShellVersionWithoutDroppingFields | --- PASS: TestInstallSyncsLegacyShellVersionWithoutDroppingFields (0.02s) | === RUN   TestInstallRollsBackWhenLegacyShellSyncFails | --- PASS: TestInstallRollsBackWhenLegacyShellSyncFails (0.01s) | === RUN   TestInstallMetadataSnapshot | --- PASS: TestInstallMetadataSnapshot (0.01s) | PASS | ok         github.com/hello-yunshu/Xray_bash_onekey/internal/deploy        0.046s
+  [PASS] command: go test ./internal/legacybridge -run '^TestShellVersionBashGoBashRoundTrip$' -count=1 -v
+  expected_tests: TestShellVersionBashGoBashRoundTrip
+  observed_pass: TestShellVersionBashGoBashRoundTrip
+  skipped_tests: (none)
+  exit_code: 0
+  observed: === RUN   TestShellVersionBashGoBashRoundTrip | --- PASS: TestShellVersionBashGoBashRoundTrip (0.01s) | PASS | ok   github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge  0.023s
+  [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP

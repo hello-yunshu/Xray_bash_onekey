@@ -1,10 +1,15 @@
 matrix_id: C-380-A-138
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T17:53:44Z
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+generated_at: 2026-12-25T07:46:27Z
 go: go version go1.27.4 linux/amd64
-mode: targeted Go/CLI test rerun for previously test-only matrix rows
+source_sha256: 0a575f340cbb2113ed43a91ea0f764b01a14853a000b4bf06de5bcfbdac3de99
+mode: targeted Go/CLI tests with fully anchored -run filter; SKIP or missing PASS fails the row
 assertions:
-  [PASS] command: go test ./internal/service ./internal/cli -run '^(TestApplyAcceptsEnableDisable|TestApplyRejectsSandboxRootAndUnsupportedAction)$' -count=1 -v
+  [PASS] command: go test ./internal/service -run '^(TestApplyAcceptsEnableDisable|TestApplyRejectsSandboxRootAndUnsupportedAction)$' -count=1 -v
+  expected_tests: TestApplyAcceptsEnableDisable, TestApplyRejectsSandboxRootAndUnsupportedAction
+  observed_pass: TestApplyAcceptsEnableDisable, TestApplyRejectsSandboxRootAndUnsupportedAction
+  skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestApplyAcceptsEnableDisable | --- PASS: TestApplyAcceptsEnableDisable (0.00s) | === RUN   TestApplyRejectsSandboxRootAndUnsupportedAction | --- PASS: TestApplyRejectsSandboxRootAndUnsupportedAction (0.00s) | PASS | testing: warning: no tests to run | PASS
-  [PASS] targeted tests executed against product commit and matched row scope
+  observed: === RUN   TestApplyAcceptsEnableDisable | --- PASS: TestApplyAcceptsEnableDisable (0.00s) | === RUN   TestApplyRejectsSandboxRootAndUnsupportedAction | --- PASS: TestApplyRejectsSandboxRootAndUnsupportedAction (0.00s) | PASS | ok       github.com/hello-yunshu/Xray_bash_onekey/internal/service       0.007s
+  [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP

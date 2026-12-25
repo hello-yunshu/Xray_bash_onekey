@@ -1,8 +1,11 @@
 matrix_id: G-12
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:43:11Z
+generated_at: 2026-12-25T07:40:33Z
 result: PASS
 
 assertions:
@@ -31,7 +34,7 @@ assertions:
   [PASS] generated runtime config configures DoH upstream servers -- rc=0 servers=['https+local://dns.google/dns-query', 'https+local://cloudflare-dns.com/dns-query', 'https+local://doh.opendns.com/dns-query', '<IP>', '<IP>', '<IP>', 'localhost']
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-12/root --lang en net dns --domain localhost --server-ipv4 127.0.0.1 --server-ipv6 ::1 --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/G-12/root --lang en net dns --domain localhost --server-ipv4 127.0.0.1 --server-ipv6 ::1 --json
 exit_code: 0
 --- stdout ---
 {
@@ -57,7 +60,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-12/root --lang en net dns --domain 'not a domain !' --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/G-12/root --lang en net dns --domain 'not a domain !' --json
 exit_code: 1
 --- stdout ---
 {
@@ -79,7 +82,7 @@ exit_code: 1
 no resolved address family matches this server
 
 === command 3
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/G-12/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-20837/cases/G-12/dns-runtime.json --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/G-12/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-36996/cases/G-12/dns-runtime.json --json
 exit_code: 0
 --- stdout ---
 {
@@ -99,17 +102,17 @@ exit_code: 0
     }
   ],
   "uuid": "11111111-1111-4111-8111-111111111111",
-  "spiderX": "/docs/7fn4dxd8/index.html",
+  "spiderX": "/static/ft9t84oz.js",
   "shortId": "0123456789abcdef",
   "shortIds": [
     "0123456789abcdef"
   ],
   "privateKey": "<REDACTED_KEY>",
-  "publicKey": "MQSsgUXTl-A0697l0oOdBAp6bNBSaqCyXRwtTK55AF0",
+  "publicKey": "DncXeZD43EuAxVC-GgFgUp4bJ_l-uTwZJew4AiRzUgc",
   "serverName": "www.example.test",
   "target": "www.example.test:443",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=MQSsgUXTl-A0697l0oOdBAp6bNBSaqCyXRwtTK55AF0&sid=0123456789abcdef&type=raw#idleleo-reality",
-  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: MQSsgUXTl-A0697l0oOdBAp6bNBSaqCyXRwtTK55AF0\n      short-id: 0123456789abcdef\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=DncXeZD43EuAxVC-GgFgUp4bJ_l-uTwZJew4AiRzUgc&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: DncXeZD43EuAxVC-GgFgUp4bJ_l-uTwZJew4AiRzUgc\n      short-id: 0123456789abcdef\n",
   "warnings": []
 }
 --- stderr ---

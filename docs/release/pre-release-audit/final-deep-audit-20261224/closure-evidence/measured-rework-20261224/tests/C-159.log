@@ -1,10 +1,15 @@
 matrix_id: C-159
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-generated_at: 2026-12-24T17:50:20Z
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+generated_at: 2026-12-25T07:44:11Z
 go: go version go1.27.4 linux/amd64
-mode: targeted Go/CLI test rerun for previously test-only matrix rows
+source_sha256: 0a575f340cbb2113ed43a91ea0f764b01a14853a000b4bf06de5bcfbdac3de99
+mode: targeted Go/CLI tests with fully anchored -run filter; SKIP or missing PASS fails the row
 assertions:
   [PASS] command: go test ./internal/cli -run '^(TestRillMutationRequiresSandboxMarkerAndManagerPresence|TestRillInstallWithPinExtractsAndInstallsThenUpgrades)$' -count=1 -v
+  expected_tests: TestRillMutationRequiresSandboxMarkerAndManagerPresence, TestRillInstallWithPinExtractsAndInstallsThenUpgrades
+  observed_pass: TestRillInstallWithPinExtractsAndInstallsThenUpgrades, TestRillMutationRequiresSandboxMarkerAndManagerPresence
+  skipped_tests: (none)
   exit_code: 0
-  observed: === RUN   TestRillMutationRequiresSandboxMarkerAndManagerPresence | --- PASS: TestRillMutationRequiresSandboxMarkerAndManagerPresence (0.02s) | === RUN   TestRillInstallWithPinExtractsAndInstallsThenUpgrades | --- PASS: TestRillInstallWithPinExtractsAndInstallsThenUpgrades (0.09s) | PASS
-  [PASS] targeted tests executed against product commit and matched row scope
+  observed: === RUN   TestRillMutationRequiresSandboxMarkerAndManagerPresence | --- PASS: TestRillMutationRequiresSandboxMarkerAndManagerPresence (0.01s) | === RUN   TestRillInstallWithPinExtractsAndInstallsThenUpgrades | --- PASS: TestRillInstallWithPinExtractsAndInstallsThenUpgrades (0.04s) | PASS | ok       github.com/hello-yunshu/Xray_bash_onekey/internal/cli   0.060s
+  [PASS] every planned command exited 0 with all expected --- PASS lines and zero --- SKIP

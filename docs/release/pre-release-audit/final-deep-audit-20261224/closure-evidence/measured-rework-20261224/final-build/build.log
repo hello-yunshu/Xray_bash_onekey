@@ -1,39 +1,38 @@
-dual-arch sha256 linux-amd64=3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80 recover=26304d22cf947a428245222d36d6095d1f032c383296d4efa36081a68fd4bc33
-dual-arch sha256 linux-arm64=638215313c0a86dc28bf31ea6c2c3453416dfb829d16d9ba5e7d3bfff64ca135 recover=e3f2469f1bb101d56f7da0566556e450db60c27530277ccf2f57573e05ea7a91
+dual-arch sha256 linux-amd64=de536d3934304a6a1870e3e18668738fdb6836b6379594fc2b51bd30ccc5dffa recover=d7203f5b3b4170a5a4fc8f647aa762e805cd411ff7bb9280798c0a221046d2ac
+dual-arch sha256 linux-arm64=453b1fc8f515013680077432525fa79b1298dab5ef8f111fc423509d7b478224 recover=9ca337379228c63e0b7afec300324c3dfabc8a4d354a3eb3fc1efa62d7a3cb61
 bridge-manifests: SKIPPED (set BRIDGE_BASE_URL to the immutable release asset origin)
-release-dir=work/final-build-rework-20261224
-version=0.3.0-rc.3-measured-rework-20261224 commit=427025bc9de928e8dbfc4969c16a9bad9cd06367 go=go1.27.4
-3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80  idleleo-linux-amd64
-638215313c0a86dc28bf31ea6c2c3453416dfb829d16d9ba5e7d3bfff64ca135  idleleo-linux-arm64
-26304d22cf947a428245222d36d6095d1f032c383296d4efa36081a68fd4bc33  idleleo-recover-linux-amd64
-e3f2469f1bb101d56f7da0566556e450db60c27530277ccf2f57573e05ea7a91  idleleo-recover-linux-arm64
+release-dir=/home/user/Doubao/chats/38461846619399682/Xray_bash_onekey/work/final-build-rework-20261225
+version=0.3.0-rc.3-measured-rework-20261225 commit=bd2338c3991da9352d66ae2fb541aaecfac71c34 go=go1.27.4
+de536d3934304a6a1870e3e18668738fdb6836b6379594fc2b51bd30ccc5dffa  idleleo-linux-amd64
+453b1fc8f515013680077432525fa79b1298dab5ef8f111fc423509d7b478224  idleleo-linux-arm64
+d7203f5b3b4170a5a4fc8f647aa762e805cd411ff7bb9280798c0a221046d2ac  idleleo-recover-linux-amd64
+9ca337379228c63e0b7afec300324c3dfabc8a4d354a3eb3fc1efa62d7a3cb61  idleleo-recover-linux-arm64
 {
   "assets": {
     "linux-amd64": {
       "name": "idleleo-linux-amd64",
-      "sha256": "3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80",
+      "sha256": "de536d3934304a6a1870e3e18668738fdb6836b6379594fc2b51bd30ccc5dffa",
       "size": 16990368
     },
     "linux-amd64-recover": {
       "name": "idleleo-recover-linux-amd64",
-      "sha256": "26304d22cf947a428245222d36d6095d1f032c383296d4efa36081a68fd4bc33",
+      "sha256": "d7203f5b3b4170a5a4fc8f647aa762e805cd411ff7bb9280798c0a221046d2ac",
       "size": 6082720
     },
     "linux-arm64": {
       "name": "idleleo-linux-arm64",
-      "sha256": "638215313c0a86dc28bf31ea6c2c3453416dfb829d16d9ba5e7d3bfff64ca135",
+      "sha256": "453b1fc8f515013680077432525fa79b1298dab5ef8f111fc423509d7b478224",
       "size": 15401120
     },
     "linux-arm64-recover": {
       "name": "idleleo-recover-linux-arm64",
-      "sha256": "e3f2469f1bb101d56f7da0566556e450db60c27530277ccf2f57573e05ea7a91",
+      "sha256": "9ca337379228c63e0b7afec300324c3dfabc8a4d354a3eb3fc1efa62d7a3cb61",
       "size": 5767328
     }
   },
   "channel": "go",
   "goVersion": "go1.27.4",
   "schemaVersion": 1,
-  "sourceCommit": "427025bc9de928e8dbfc4969c16a9bad9cd06367",
-  "version": "0.3.0-rc.3-measured-rework-20261224"
+  "sourceCommit": "bd2338c3991da9352d66ae2fb541aaecfac71c34",
+  "version": "0.3.0-rc.3-measured-rework-20261225"
 }
-BUILD_RC=0

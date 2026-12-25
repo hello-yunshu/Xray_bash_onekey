@@ -1,8 +1,11 @@
 matrix_id: C-353
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:42:19Z
+generated_at: 2026-12-25T07:39:45Z
 result: PASS
 
 assertions:
@@ -41,7 +44,7 @@ assertions:
   [PASS] TLS profile generated -- rc=0 err=
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-353/root --lang en xray install --mode reality --binary /tmp/xa-measured-rework-20837/cases/C-353/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-353/root --lang en xray install --mode reality --binary /tmp/xa-measured-rework-36996/cases/C-353/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
 exit_code: 0
 --- stdout ---
 {
@@ -52,12 +55,12 @@ exit_code: 0
   "configPath": "<WORK>/cases/C-353<HOME>/etc/idleleo/conf/xray/config.json",
   "unitPath": "<WORK>/cases/C-353<HOME>/etc/systemd/system/xray.service",
   "metadataPath": "<WORK>/cases/C-353<HOME>/etc/idleleo/v1/metadata.json",
-  "configSha256": "15cc1d72b46c2fee19d63feca61d4ec2c360f9d537b3eacf26ef0dc19b1ebdf8",
+  "configSha256": "f3807cdecb6df804e336b1031458ed82bc46f83c98dc7be3444e8fb7f9e51738",
   "uuid": "11111111-1111-4111-8111-111111111111",
   "shortId": "0123456789abcdef",
   "preservedConfig": true,
   "freedomAllowRule": "added",
-  "backupDir": "<WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261224T174217",
+  "backupDir": "<WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261225T073943",
   "validatorExit": 0,
   "ownedResources": [
     "usr/local/bin/xray",
@@ -65,7 +68,7 @@ exit_code: 0
     "etc/systemd/system/xray.service"
   ],
   "warnings": [
-    "existing runtime config <WORK>/cases/C-353<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261224T174217; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+    "existing runtime config <WORK>/cases/C-353<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261225T073943; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
   ],
   "nginxManaged": false,
   "nginxVerified": false
@@ -74,7 +77,7 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-353/root --lang en xray generate --mode reality-nginx --domain www.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-20837/cases/C-353/reality-nginx.json --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-353/root --lang en xray generate --mode reality-nginx --domain www.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-36996/cases/C-353/reality-nginx.json --json
 exit_code: 0
 --- stdout ---
 {
@@ -94,17 +97,17 @@ exit_code: 0
     }
   ],
   "uuid": "11111111-1111-4111-8111-111111111111",
-  "spiderX": "/assets/ij8t7bhn.css",
+  "spiderX": "/api/status/lkt4hf2u",
   "shortId": "0123456789abcdef",
   "shortIds": [
     "0123456789abcdef"
   ],
   "privateKey": "<REDACTED_KEY>",
-  "publicKey": "SdgVdEjyvCWNhZP7YckNJ5OD-NE1g2gQ2ufHBrUEcQc",
+  "publicKey": "9Iq3XZtt5eDDqokQecyHkNIhZk7bf9M-eEIk5quKUGA",
   "serverName": "www.example.test",
   "target": "www.example.test:443",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=SdgVdEjyvCWNhZP7YckNJ5OD-NE1g2gQ2ufHBrUEcQc&sid=0123456789abcdef&type=raw#idleleo-reality-nginx",
-  "clashYaml": "proxies:\n  - name: \"idleleo-reality-nginx\"\n    type: vless\n    server: www.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: SdgVdEjyvCWNhZP7YckNJ5OD-NE1g2gQ2ufHBrUEcQc\n      short-id: 0123456789abcdef\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=9Iq3XZtt5eDDqokQecyHkNIhZk7bf9M-eEIk5quKUGA&sid=0123456789abcdef&type=raw#idleleo-reality-nginx",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality-nginx\"\n    type: vless\n    server: www.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: 9Iq3XZtt5eDDqokQecyHkNIhZk7bf9M-eEIk5quKUGA\n      short-id: 0123456789abcdef\n",
   "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 24443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
   "nginxFragments": {
     "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
@@ -117,7 +120,7 @@ exit_code: 0
 
 
 === command 3
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-353/root --lang en xray generate --mode reality-balance --domain www.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-20837/cases/C-353/reality-balance.json --role primary --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-353/root --lang en xray generate --mode reality-balance --domain www.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-36996/cases/C-353/reality-balance.json --role primary --json
 exit_code: 0
 --- stdout ---
 {
@@ -137,17 +140,17 @@ exit_code: 0
     }
   ],
   "uuid": "11111111-1111-4111-8111-111111111111",
-  "spiderX": "/docs/7bcssmpp/index.html",
+  "spiderX": "/docs/nleiuhdp/index.html",
   "shortId": "0123456789abcdef",
   "shortIds": [
     "0123456789abcdef"
   ],
   "privateKey": "<REDACTED_KEY>",
-  "publicKey": "E-Js06ck8Vvcp6QiKViYS-W55MLEw0DOr9tpNsBbGyg",
+  "publicKey": "o1mCgw1_65kAME1WcSOJd9Lp01w7MlviWqWeA6pjHAM",
   "serverName": "www.example.test",
   "target": "www.example.test:443",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=E-Js06ck8Vvcp6QiKViYS-W55MLEw0DOr9tpNsBbGyg&sid=0123456789abcdef&type=raw#idleleo-reality-balance",
-  "clashYaml": "proxies:\n  - name: \"idleleo-reality-balance\"\n    type: vless\n    server: www.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: E-Js06ck8Vvcp6QiKViYS-W55MLEw0DOr9tpNsBbGyg\n      short-id: 0123456789abcdef\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=o1mCgw1_65kAME1WcSOJd9Lp01w7MlviWqWeA6pjHAM&sid=0123456789abcdef&type=raw#idleleo-reality-balance",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality-balance\"\n    type: vless\n    server: www.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: o1mCgw1_65kAME1WcSOJd9Lp01w7MlviWqWeA6pjHAM\n      short-id: 0123456789abcdef\n",
   "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 24443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
   "nginxFragments": {
     "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
@@ -161,7 +164,7 @@ exit_code: 0
 
 
 === command 4
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-353/root --lang en xray install --mode none --binary /tmp/xa-measured-rework-20837/cases/C-353/root/usr/local/bin/xray --no-service --container --json --port 24447 --uuid 11111111-1111-4111-8111-111111111111
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-353/root --lang en xray install --mode none --binary /tmp/xa-measured-rework-36996/cases/C-353/root/usr/local/bin/xray --no-service --container --json --port 24447 --uuid 11111111-1111-4111-8111-111111111111
 exit_code: 0
 --- stdout ---
 {
@@ -172,11 +175,11 @@ exit_code: 0
   "configPath": "<WORK>/cases/C-353<HOME>/etc/idleleo/conf/xray/config.json",
   "unitPath": "<WORK>/cases/C-353<HOME>/etc/systemd/system/xray.service",
   "metadataPath": "<WORK>/cases/C-353<HOME>/etc/idleleo/v1/metadata.json",
-  "configSha256": "0bb21c23937164d33adb9d0cd0108729fdf0bbe9f0d266acaa08a77b69b42026",
+  "configSha256": "85dad0021ff3044795963eaff9203bd4a132f71bdf6de07e9db6edaeada4cf0d",
   "uuid": "11111111-1111-4111-8111-111111111111",
   "preservedConfig": true,
   "freedomAllowRule": "added",
-  "backupDir": "<WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261224T174219",
+  "backupDir": "<WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261225T073945",
   "validatorExit": 0,
   "ownedResources": [
     "usr/local/bin/xray",
@@ -184,7 +187,7 @@ exit_code: 0
     "etc/systemd/system/xray.service"
   ],
   "warnings": [
-    "existing runtime config <WORK>/cases/C-353<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261224T174219; --no-freedom-allow-rule opts out"
+    "existing runtime config <WORK>/cases/C-353<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-353<HOME>/etc/idleleo/backup/migrate-20261225T073945; --no-freedom-allow-rule opts out"
   ],
   "nginxManaged": false,
   "nginxVerified": false
@@ -193,7 +196,7 @@ exit_code: 0
 
 
 === command 5
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-353/root --lang en xray generate --mode tls --transport ws --domain node.example.test --port 24444 --ws-port 24445 --public-port 24444 --redirect-port 24446 --cert /tmp/xa-measured-rework-20837/fixture.crt --cert-key /tmp/xa-measured-rework-20837/fixture.key --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-20837/cases/C-353/tls.json --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-353/root --lang en xray generate --mode tls --transport ws --domain node.example.test --port 24444 --ws-port 24445 --public-port 24444 --redirect-port 24446 --cert /tmp/xa-measured-rework-36996/fixture.crt --cert-key /tmp/xa-measured-rework-36996/fixture.key --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-rework-36996/cases/C-353/tls.json --json
 exit_code: 0
 --- stdout ---
 {
@@ -215,9 +218,9 @@ exit_code: 0
   "privateKey": "",
   "publicKey": "",
   "serverName": "node.example.test",
-  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24444?encryption=none&security=tls&sni=node.example.test&type=ws&path=/4f9200ad/&host=node.example.test#idleleo-tls",
-  "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: node.example.test\n    port: 24444\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: ws\n    udp: true\n    tls: true\n    servername: node.example.test\n    ws-opts:\n      path: /4f9200ad/\n      headers:\n        Host: node.example.test\n",
-  "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 24444 ssl reuseport;\n    listen [::]:24444 ssl reuseport;\n    http2 on;\n    listen 24444 quic reuseport;\n    listen [::]:24444 quic reuseport;\n\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       <WORK>/fixture.crt;\n    ssl_certificate_key   <WORK>/fixture.key;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           node.example.test;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /4f9200ad/ {\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $http_host;\n        proxy_pass http://xray-ws-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24444?encryption=none&security=tls&sni=node.example.test&type=ws&path=/0c05/&host=node.example.test#idleleo-tls",
+  "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: node.example.test\n    port: 24444\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: ws\n    udp: true\n    tls: true\n    servername: node.example.test\n    ws-opts:\n      path: /0c05/\n      headers:\n        Host: node.example.test\n",
+  "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 24444 ssl reuseport;\n    listen [::]:24444 ssl reuseport;\n    http2 on;\n    listen 24444 quic reuseport;\n    listen [::]:24444 quic reuseport;\n\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       <WORK>/fixture.crt;\n    ssl_certificate_key   <WORK>/fixture.key;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           node.example.test;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /0c05/ {\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $http_host;\n        proxy_pass http://xray-ws-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
   "nginxFragments": {
     "01-xray-80.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 24446;\n    listen [::]:24446;\n    server_name node.example.test;\n\n    location ^~ /.well-known/acme-challenge/ {\n        root /etc/idleleo/conf;\n        default_type \"text/plain\";\n        allow all;\n    }\n    location = /.well-known/acme-challenge/ {\n        return 404;\n    }\n\n    location / {\n        return 301 https://node.example.test:24444$request_uri;\n    }\n}\n",
     "02-xray-server.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nupstream xray-ws-server {\n    include /etc/idleleo/conf/nginx/*.wsServers;\n}\n\n",

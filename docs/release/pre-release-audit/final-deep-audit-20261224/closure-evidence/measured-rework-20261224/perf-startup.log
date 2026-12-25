@@ -1,10 +1,11 @@
-command: 20x work/final-build-rework-20261224/idleleo-linux-amd64 --version
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: 3b621490a28331f6cfb1c265584be050f657f9f53e3e06b77b7214397796be80
-environment: linux/amd64, shared cloud host
-median_ms: 29.05
-mean_ms: 29.19
-min_ms: 27.45
-max_ms: 34.98
+command: 20x work/final-build-rework-20261225/idleleo-linux-amd64 --version
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: de536d3934304a6a1870e3e18668738fdb6836b6379594fc2b51bd30ccc5dffa
+environment: linux/x86_64, shared cloud host
+median_ms: 14.25
+mean_ms: 14.37
+min_ms: 13.87
+max_ms: 15.56
 all_rc_zero: True
-output_example: idleleo 0.3.0-rc.3-measured-rework-20261224（Go）
+output_example: idleleo 0.3.0-rc.3-measured-rework-20261225（Go）

@@ -1,8 +1,11 @@
 matrix_id: C-375-A-130
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:42:27Z
+generated_at: 2026-12-25T07:39:52Z
 result: PASS
 
 assertions:
@@ -11,23 +14,23 @@ assertions:
   [PASS] removed user absent while primary remains -- [{"index": 0, "uuid": "11111111-1111-4111-8111-111111111111", "email": "me@hey.run", "flow": "xtls-rprx-vision", "level": 0, "primary": true}]
 
 === command 1
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-375-A-130/root --lang en xray user add --email rm@example.test --sandbox /tmp/xa-measured-rework-20837/cases/C-375-A-130/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-rework-20837/cases/C-375-A-130/root/etc/idleleo/conf/xray/config.json --container --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-375-A-130/root --lang en xray user add --email rm@example.test --sandbox /tmp/xa-measured-rework-36996/cases/C-375-A-130/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-rework-36996/cases/C-375-A-130/root/etc/idleleo/conf/xray/config.json --container --json
 exit_code: 0
 --- stdout ---
 {
   "entry": {
-    "id": "1798134147441980005-25291",
+    "id": "1798184392284127147-41787",
     "state": "COMMITTED",
     "target": "<WORK>/cases/C-375-A-130<HOME>/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
-    "oldSha256": "273bf4192027e81dfcfa1a78e44107c889a3310da111a9e5f8fbfb9db183b93e",
-    "newSha256": "27e8ae2a003238d6b04d3dfd0d87aafaafa95a12c28fc52be20e6c742db5f153",
-    "startedAt": "2026-12-24T17:42:27Z",
-    "updatedAt": "2026-12-24T17:42:27Z"
+    "oldSha256": "870264d35c95bcf31bccea55414baa2759a1694409431a39805fef3afd3fc200",
+    "newSha256": "be5ad68aee3a6b73d34073dca8a9abe8a394bee7be08f571148b1e232a54b7a3",
+    "startedAt": "2026-12-25T07:39:52Z",
+    "updatedAt": "2026-12-25T07:39:52Z"
   },
   "user": {
     "index": 1,
-    "uuid": "79db95a4-1014-548d-a88a-1bcd343a6e9b",
+    "uuid": "80e56d67-90c2-5fab-b423-5dd953b2ec26",
     "email": "rm@example.test",
     "flow": "xtls-rprx-vision",
     "level": 0,
@@ -41,23 +44,23 @@ exit_code: 0
 
 
 === command 2
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-375-A-130/root --lang en xray user remove --email rm@example.test --sandbox /tmp/xa-measured-rework-20837/cases/C-375-A-130/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-rework-20837/cases/C-375-A-130/root/etc/idleleo/conf/xray/config.json --container --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-375-A-130/root --lang en xray user remove --email rm@example.test --sandbox /tmp/xa-measured-rework-36996/cases/C-375-A-130/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-rework-36996/cases/C-375-A-130/root/etc/idleleo/conf/xray/config.json --container --json
 exit_code: 0
 --- stdout ---
 {
   "entry": {
-    "id": "1798134147469031375-25301",
+    "id": "1798184392295620187-41797",
     "state": "COMMITTED",
     "target": "<WORK>/cases/C-375-A-130<HOME>/etc/idleleo/conf/xray/config.json",
     "servicePath": "/bin/true",
-    "oldSha256": "27e8ae2a003238d6b04d3dfd0d87aafaafa95a12c28fc52be20e6c742db5f153",
-    "newSha256": "d21ff2052ac87b9232de126d616b4f6ea42f1ae7e4096487bae069bbc73336f9",
-    "startedAt": "2026-12-24T17:42:27Z",
-    "updatedAt": "2026-12-24T17:42:27Z"
+    "oldSha256": "be5ad68aee3a6b73d34073dca8a9abe8a394bee7be08f571148b1e232a54b7a3",
+    "newSha256": "b656c8ed82d0c0023ee37763364daa5e9bb1aa5c14da9985438637338bcecc93",
+    "startedAt": "2026-12-25T07:39:52Z",
+    "updatedAt": "2026-12-25T07:39:52Z"
   },
   "user": {
     "index": 1,
-    "uuid": "79db95a4-1014-548d-a88a-1bcd343a6e9b",
+    "uuid": "80e56d67-90c2-5fab-b423-5dd953b2ec26",
     "email": "rm@example.test",
     "flow": "xtls-rprx-vision",
     "level": 0,
@@ -71,7 +74,7 @@ exit_code: 0
 
 
 === command 3
-$ /tmp/xa-measured-rework-20837/bin/idleleo --root /tmp/xa-measured-rework-20837/cases/C-375-A-130/root --lang en xray user list --path /tmp/xa-measured-rework-20837/cases/C-375-A-130/root/etc/idleleo/conf/xray/config.json --json
+$ /tmp/xa-measured-rework-36996/bin/idleleo --root /tmp/xa-measured-rework-36996/cases/C-375-A-130/root --lang en xray user list --path /tmp/xa-measured-rework-36996/cases/C-375-A-130/root/etc/idleleo/conf/xray/config.json --json
 exit_code: 0
 --- stdout ---
 [

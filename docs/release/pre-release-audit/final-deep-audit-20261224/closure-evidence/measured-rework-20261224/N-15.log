@@ -1,8 +1,11 @@
 matrix_id: N-15
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:43:19Z
+generated_at: 2026-12-25T07:40:40Z
 result: PASS
 
 assertions:
@@ -35,16 +38,16 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-24T17:43:17Z"
+    "mtime": "2026-12-25T07:40:38Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
     "missing": true
   },
   "configPath": "/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "0feae8080420ee1f19c16fa644d62744dd43e713b2ccb15931a835c0eec0bdb8",
-  "newSha256": "d21ff2052ac87b9232de126d616b4f6ea42f1ae7e4096487bae069bbc73336f9",
-  "backupDir": "/etc/idleleo/backup/block-20261224T174318Z",
+  "oldSha256": "9b56543f1b8f3289c3b1f585795eda4907f6569efbb3427032dffa173ffbe976",
+  "newSha256": "b656c8ed82d0c0023ee37763364daa5e9bb1aa5c14da9985438637338bcecc93",
+  "backupDir": "/etc/idleleo/backup/block-20261225T074039Z",
   "serviceRestarted": true,
   "controlProbe": "not probed: block off only removes rules"
 }
@@ -71,7 +74,7 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-24T17:43:17Z"
+    "mtime": "2026-12-25T07:40:38Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
@@ -106,16 +109,16 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-24T17:43:17Z"
+    "mtime": "2026-12-25T07:40:38Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
     "missing": true
   },
   "configPath": "/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "0feae8080420ee1f19c16fa644d62744dd43e713b2ccb15931a835c0eec0bdb8",
-  "newSha256": "d21ff2052ac87b9232de126d616b4f6ea42f1ae7e4096487bae069bbc73336f9",
-  "backupDir": "/etc/idleleo/backup/block-20261224T174318Z",
+  "oldSha256": "9b56543f1b8f3289c3b1f585795eda4907f6569efbb3427032dffa173ffbe976",
+  "newSha256": "b656c8ed82d0c0023ee37763364daa5e9bb1aa5c14da9985438637338bcecc93",
+  "backupDir": "/etc/idleleo/backup/block-20261225T074039Z",
   "serviceRestarted": false,
   "failurePoint": "xray-restart"
 }
@@ -144,7 +147,7 @@ notes:
   "geosite": {
     "path": "/etc/idleleo/share/xray/geosite.dat",
     "size": 13,
-    "mtime": "2026-12-24T17:43:17Z"
+    "mtime": "2026-12-25T07:40:38Z"
   },
   "geoip": {
     "path": "/etc/idleleo/share/xray/geoip.dat",
@@ -160,7 +163,7 @@ notes:
   - restored config equals pre-off managed config: True
 
 === command 1 (real block off, status management and restart-failure rollback)
-$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-20837/cases/N-15/rootns-wrapper.sh /tmp/xa-measured-rework-20837/cases/N-15/ns-base /bin/sh /tmp/xa-measured-rework-20837/cases/N-15/rootns-inner.sh
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-rework-36996/cases/N-15/rootns-wrapper.sh /tmp/xa-measured-rework-36996/cases/N-15/ns-base /bin/sh /tmp/xa-measured-rework-36996/cases/N-15/rootns-inner.sh
 exit_code: 0
 --- stdout ---
 OFF_FAIL_RC=1

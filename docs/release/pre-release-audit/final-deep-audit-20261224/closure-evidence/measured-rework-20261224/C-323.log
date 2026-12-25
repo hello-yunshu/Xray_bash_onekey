@@ -1,25 +1,28 @@
 matrix_id: C-323
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:41:44Z
+generated_at: 2026-12-25T07:39:11Z
 result: PASS
 
 assertions:
-  [PASS] host contract generator executes deterministically -- rc=0 out=wrote <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
+  [PASS] host contract generator executes deterministically -- rc=0 out=wrote /tmp/xa-release-bd23/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
  err=
   [PASS] generated contract remains tracked clean
 
 === command 1
-$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && python3 scripts/generate_rill_host_contract.py
+$ cd /tmp/xa-release-bd23 && python3 scripts/generate_rill_host_contract.py
 exit_code: 0
 --- stdout ---
-wrote <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
+wrote /tmp/xa-release-bd23/repository_files/rill_integration/HOST_CONTRACT.json (01fa937cb435)
 --- stderr ---
 
 
 === command 2
-$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && git diff --quiet -- repository_files/rill_integration/HOST_CONTRACT.json
+$ cd /tmp/xa-release-bd23 && git diff --quiet -- repository_files/rill_integration/HOST_CONTRACT.json
 exit_code: 0
 --- stdout ---
 

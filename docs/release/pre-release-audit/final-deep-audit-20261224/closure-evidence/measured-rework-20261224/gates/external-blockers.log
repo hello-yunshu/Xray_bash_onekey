@@ -1,0 +1,29 @@
+commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+generated_at_utc: 2026-12-25T07:38:36Z
+== remote
+origin  /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey (fetch)
+origin  /home/user/Doubao/chats/38461603898436866/Xray_bash_onekey (push)
+== ssh dir
+ls: cannot access '/home/user/.ssh': No such file or directory
+rc=2
+== tools
+qemu-system-x86_64: not found
+qemu-system-aarch64: not found
+qemu-aarch64-static: not found
+virsh: not found
+docker: not found
+podman: not found
+systemd-nspawn: not found
+gh: /usr/bin/gh
+== gh auth
+You are not logged into any GitHub hosts. Run gh auth login to authenticate.
+rc=1
+== .223 ssh probe
+Connection timed out during banner exchange
+Connection to 192.168.1.223 port 22 timed out
+rc=255
+== .87 ssh probe
+Connection timed out during banner exchange
+Connection to 192.168.1.87 port 22 timed out
+rc=255

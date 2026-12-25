@@ -1,8 +1,11 @@
 matrix_id: C-318
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
-binary_sha256: {"idleleo": "00c421539a44fcf6cc41554d4777276882d4a06f3a9d9a579177b665f2735a05", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "113efc99f995e88a177c513ae91c2e224d537e4cc8d587b66edcfa8ed2ee22ca", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+binary_sha256: {"idleleo": "f447a3018fe81182b4c5b742ed3204e0edebe4b0acc7c4056973b0b4d8b3a90f", "idleleo-candidate": "e06dcf9dca8c4064727f61c87181ba8952a555e7d7dee06e22560381d5d468ca", "idleleo-recover": "db700ad82ba906330c457f383b101d5edaefbb1bfa86622cd0ee9bfa2abccd03", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261225
 environment: linux/amd64, isolated temp root / private user+mount namespace where noted
-generated_at: 2026-12-24T17:41:31Z
+generated_at: 2026-12-25T07:39:10Z
 result: PASS
 
 assertions:
@@ -20,7 +23,7 @@ assertions:
 
 
 === command 1 (preflight versions below.json)
-$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/below.json <WORK>/cases/C-318/install.sh
+$ bash /tmp/xa-release-bd23/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/below.json <WORK>/cases/C-318/install.sh
 exit_code: 0
 --- stdout ---
 preflight: shell 1.1.9 is below the 1.2.0 cutover; unsigned metadata is allowed
@@ -28,7 +31,7 @@ preflight: shell 1.1.9 is below the 1.2.0 cutover; unsigned metadata is allowed
 
 
 === command 2 (preflight versions missing.json)
-$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/missing.json <WORK>/cases/C-318/install.sh
+$ bash /tmp/xa-release-bd23/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/missing.json <WORK>/cases/C-318/install.sh
 exit_code: 1
 --- stdout ---
 
@@ -36,7 +39,7 @@ exit_code: 1
 preflight: shell 1.2.0 >= 1.2.0 but metadata_signature is missing
 
 === command 3 (preflight versions valid.json)
-$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/valid.json <WORK>/cases/C-318/install.sh
+$ bash /tmp/xa-release-bd23/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/valid.json <WORK>/cases/C-318/install.sh
 exit_code: 0
 --- stdout ---
 preflight: shell 1.3.0 carries a valid ed25519 metadata_signature
@@ -44,7 +47,7 @@ preflight: shell 1.3.0 carries a valid ed25519 metadata_signature
 
 
 === command 4 (preflight versions invalid.json)
-$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/invalid.json <WORK>/cases/C-318/install.sh
+$ bash /tmp/xa-release-bd23/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/invalid.json <WORK>/cases/C-318/install.sh
 exit_code: 1
 --- stdout ---
 
@@ -52,7 +55,7 @@ exit_code: 1
 preflight: metadata_signature does not verify against the install.sh trust anchor
 
 === command 5 (preflight versions badprefix.json)
-$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/badprefix.json <WORK>/cases/C-318/install.sh
+$ bash /tmp/xa-release-bd23/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/badprefix.json <WORK>/cases/C-318/install.sh
 exit_code: 1
 --- stdout ---
 
@@ -60,7 +63,7 @@ exit_code: 1
 preflight: metadata_signature must start with ed25519:
 
 === command 6 (preflight versions badver.json)
-$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/badver.json <WORK>/cases/C-318/install.sh
+$ bash /tmp/xa-release-bd23/scripts/preflight_versions_signature.sh <WORK>/cases/C-318/badver.json <WORK>/cases/C-318/install.sh
 exit_code: 1
 --- stdout ---
 

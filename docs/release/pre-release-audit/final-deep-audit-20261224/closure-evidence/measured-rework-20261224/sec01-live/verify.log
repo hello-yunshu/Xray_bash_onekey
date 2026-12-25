@@ -1,5 +1,6 @@
-verified_at_utc: 2026-12-24T17:36:07Z
-product_commit: 427025bc9de928e8dbfc4969c16a9bad9cd06367
+verified_at_utc: 2026-12-25T07:38:31Z
+release_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
+product_commit: bd2338c3991da9352d66ae2fb541aaecfac71c34
 tag: v2026.12.22.7918
 source: https://github.com/hello-yunshu/Xray_bash_onekey_Nginx/releases/tag/v2026.12.22.7918
 signature_command: bash scripts/preflight_manifest_signature.sh release-manifest.json internal/release/signature.go
