@@ -71,7 +71,7 @@ BIN_RECOVER: Path
 BIN_PARITY: Path
 STARTED_AT = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
-ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)")
+ANSI_RE = re.compile(r"\u001b\[[0-9;?]*[ -/]*[@-~]|\u001b\][^\x07]*(?:\x07|\u001b\\)")
 PRIVATE_KEY_RES = [
     re.compile(r'("(?:privateKey|private_key|key)"\s*:\s*")([^"]+)(")', re.I),
     re.compile(r'("privateKey"\s*:\s*")([^"]+)(")'),

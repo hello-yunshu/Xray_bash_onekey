@@ -1,4 +1,4 @@
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Ubuntu" from HD(15,GPT,E77B90AB-D8CA-4532-AE99-3606E44A5A9B,0x800,0x31801)/\EFI\ubuntu\shimaa64.efi
+BdsDxe: loading Boot0008 "Ubuntu" from HD(15,GPT,E77B90AB-D8CA-4532-AE99-3606E44A5A9B,0x800,0x31801)/\EFI\ubuntu\shimaa64.efi
 BdsDxe: starting Boot0008 "Ubuntu" from HD(15,GPT,E77B90AB-D8CA-4532-AE99-3606E44A5A9B,0x800,0x31801)/\EFI\ubuntu\shimaa64.efi
 EFI stub: Booting Linux Kernel...
 EFI stub: EFI_RNG_PROTOCOL unavailable
@@ -405,202 +405,202 @@ Begin: Running /scripts/init-bottom ... done.
 [  141.329719] systemd[1]: Detected virtualization qemu.
 [  141.332505] systemd[1]: Detected architecture arm64.
 
-Welcome to [1mUbuntu 24.04.5 LTS[0m!
+Welcome to Ubuntu 24.04.5 LTS!
 
 [  141.411773] systemd[1]: Hostname set to <arm64gate>.
 [  170.919689] systemd[1]: Queued start job for default target graphical.target.
 [  171.787302] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
-[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[  OK  ] Created slice system-modprobe.slice - Slice /system/modprobe.
 [  171.902288] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
-[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[  OK  ] Created slice system-serial\x2dget…slice - Slice /system/serial-getty.
 [  172.001521] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
-[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dfs…slice[0m - Slice /system/systemd-fsck.
+[  OK  ] Created slice system-systemd\x2dfs…slice - Slice /system/systemd-fsck.
 [  172.064650] systemd[1]: Created slice user.slice - User and Session Slice.
-[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[  OK  ] Created slice user.slice - User and Session Slice.
 [  172.089596] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
-[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[  OK  ] Started systemd-ask-password-wall.…d Requests to Wall Directory Watch.
 [  172.115469] systemd[1]: Expecting device dev-disk-by\x2dlabel-BOOT.device - /dev/disk/by-label/BOOT...
-         Expecting device [0;1;39mdev-disk-by\x2dla…device[0m - /dev/disk/by-label/BOOT...
+         Expecting device dev-disk-by\x2dla…device - /dev/disk/by-label/BOOT...
 [  172.126588] systemd[1]: Expecting device dev-disk-by\x2dlabel-UEFI.device - /dev/disk/by-label/UEFI...
-         Expecting device [0;1;39mdev-disk-by\x2dla…device[0m - /dev/disk/by-label/UEFI...
+         Expecting device dev-disk-by\x2dla…device - /dev/disk/by-label/UEFI...
 [  172.138896] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
-         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+         Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
 [  172.153567] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
-[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[  OK  ] Reached target integritysetup.targ… Local Integrity Protected Volumes.
 [  172.175559] systemd[1]: Reached target slices.target - Slice Units.
-[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[  OK  ] Reached target slices.target - Slice Units.
 [  172.187541] systemd[1]: Reached target swap.target - Swaps.
-[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[  OK  ] Reached target swap.target - Swaps.
 [  172.202579] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
-[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[  OK  ] Reached target veritysetup.target - Local Verity Protected Volumes.
 [  172.229323] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
-[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[  OK  ] Listening on dm-event.socket - Device-mapper event daemon FIFOs.
 [  172.267547] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
-[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[  OK  ] Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
 [  172.301600] systemd[1]: Listening on multipathd.socket - multipathd control socket.
-[[0;32m  OK  [0m] Listening on [0;1;39mmultipathd.socket[0m - multipathd control socket.
+[  OK  ] Listening on multipathd.socket - multipathd control socket.
 [  172.328438] systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-fsckd.socket[0m …fsck to fsckd communication Socket.
+[  OK  ] Listening on systemd-fsckd.socket …fsck to fsckd communication Socket.
 [  172.349550] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[  OK  ] Listening on systemd-initctl.socke…- initctl Compatibility Named Pipe.
 [  172.387514] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[  OK  ] Listening on systemd-journald-dev-…socket - Journal Socket (/dev/log).
 [  172.418789] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[  OK  ] Listening on systemd-journald.socket - Journal Socket.
 [  172.465638] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-networkd.socket[0m - Network Service Netlink Socket.
+[  OK  ] Listening on systemd-networkd.socket - Network Service Netlink Socket.
 [  172.486483] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
 [  172.530852] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[  OK  ] Listening on systemd-udevd-control.socket - udev Control Socket.
 [  172.558916] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[  OK  ] Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
 [  172.776799] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
-         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting dev-hugepages.mount - Huge Pages File System...
 [  173.049640] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
-         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting dev-mqueue.mount - POSIX Message Queue File System...
 [  173.378816] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
-         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting sys-kernel-debug.mount - Kernel Debug File System...
 [  173.806537] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
-         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting sys-kernel-tracing.mount - Kernel Trace File System...
 [  176.479731] systemd[1]: Starting systemd-journald.service - Journal Service...
-         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting systemd-journald.service - Journal Service...
 [  177.386847] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
-         Starting [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout...
+         Starting keyboard-setup.service - Set the console keyboard layout...
 [  178.365722] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
-         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting kmod-static-nodes.service…eate List of Static Device Nodes...
 [  178.865529] systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
-         Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Starting lvm2-monitor.service - Mo…ing dmeventd or progress polling...
 [  179.728705] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
-         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting modprobe@configfs.service - Load Kernel Module configfs...
 [  180.939486] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
-         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
+         Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
 [  182.331634] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
-         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting modprobe@drm.service - Load Kernel Module drm...
 [  184.493693] systemd-journald[307]: Collecting audit messages is disabled.
 [  184.896685] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
-         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
 [  190.448736] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
-         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting modprobe@fuse.service - Load Kernel Module fuse...
 [  194.273673] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
-         Starting [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop...
+         Starting modprobe@loop.service - Load Kernel Module loop...
 [  194.533849] systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup was skipped because of an unmet condition check (ConditionFileIsExecutable=/usr/bin/ovs-vsctl).
 [  196.397800] systemd[1]: Starting systemd-fsck-root.service - File System Check on Root Device...
-         Starting [0;1;39msystemd-fsck-root.service[0m…File System Check on Root Device...
+         Starting systemd-fsck-root.service…File System Check on Root Device...
 [  198.487803] pstore: Using crash dump compression: deflate
 [  198.607590] pstore: Registered efi_pstore as persistent store backend
 [  198.884728] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
-         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting systemd-modules-load.service - Load Kernel Modules...
 [  198.969824] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
 [  199.188561] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
 [  200.038660] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
-         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+         Starting systemd-udev-trigger.service - Coldplug All udev Devices...
 [  201.612636] systemd[1]: Started systemd-journald.service - Journal Service.
-[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
-[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
-[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
-[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
-[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
-[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
-[[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
-[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
-[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod.
-[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
-[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
-[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
-[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-fsck-root.service[0m - File System Check on Root Device.
-[[0m[0;31m*     [0m] (1 of 5) Job dev-disk-by\x2dlabel-U…ice/start running (37s / 1min 31s)
-M[K         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
-[K         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
-[[0;32m  OK  [0m] Started [0;1;39msystemd-fsckd.service[0m - Fi…stem Check Daemon to report status.
-         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
-         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
-         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
-[[0;32m  OK  [0m] Finished [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout.
-[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
-[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[  OK  ] Started systemd-journald.service - Journal Service.
+[  OK  ] Mounted dev-hugepages.mount - Huge Pages File System.
+[  OK  ] Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[  OK  ] Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[  OK  ] Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[  OK  ] Finished kmod-static-nodes.service…Create List of Static Device Nodes.
+[  OK  ] Finished lvm2-monitor.service - Mo…using dmeventd or progress polling.
+[  OK  ] Finished modprobe@configfs.service - Load Kernel Module configfs.
+[  OK  ] Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[  OK  ] Finished modprobe@drm.service - Load Kernel Module drm.
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[  OK  ] Finished modprobe@fuse.service - Load Kernel Module fuse.
+[  OK  ] Finished modprobe@loop.service - Load Kernel Module loop.
+[  OK  ] Finished systemd-modules-load.service - Load Kernel Modules.
+[  OK  ] Finished systemd-fsck-root.service - File System Check on Root Device.
+[*     ] (1 of 5) Job dev-disk-by\x2dlabel-U…ice/start running (37s / 1min 31s)
+         Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+         Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[  OK  ] Started systemd-fsckd.service - Fi…stem Check Daemon to report status.
+         Starting systemd-remount-fs.servic…unt Root and Kernel File Systems...
+         Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting systemd-tmpfiles-setup-de… Device Nodes in /dev gracefully...
+[  OK  ] Finished keyboard-setup.service - Set the console keyboard layout.
+[  OK  ] Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[  OK  ] Mounted sys-kernel-config.mount - Kernel Configuration File System.
 [  221.068299] EXT4-fs (vda1): re-mounted 60322c3c-151a-47ca-8f89-0d7ebf943c55 r/w.
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
-         Starting [0;1;39mmultipathd.service[0m - Devi…pper Multipath Device Controller...
-         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
-         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
-         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
-         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
-[[0;32m  OK  [0m] Started [0;1;39mmultipathd.service[0m - Devic…Mapper Multipath Device Controller.
-[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
-[    [0;31m*[0;1;31m*[0m] (2 of 5) Job systemd-udevd.service/start running (1min 15s / 2min 34s)
-M[K[     [0;31m*[0m] (3 of 5) Job dev-ttyAMA0.device/start running (1min 15s / 1min 31s)
-M[K[    [0;31m*[0;1;31m*[0m] (3 of 5) Job dev-ttyAMA0.device/start running (1min 16s / 1min 31s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (3 of 5) Job dev-ttyAMA0.device/start running (1min 16s / 1min 31s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 17s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 17s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 18s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 18s / 1min 31s)
-M[K[[0m[0;31m*     [0m] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 19s / 1min 31s)
-M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
-[K         Starting [0;1;39msystemd-networkd.service[0m - Network Configuration...
-[[0;1;31m*[0m[0;31m*    [0m] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 21s / 1min 31s)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 5) Job systemd-networkd.servi…tart running (1min 22s / 2min 49s)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (1 of 5) Job systemd-networkd.servi…tart running (1min 22s / 2min 49s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 5) Job systemd-networkd.servi…tart running (1min 23s / 2min 49s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 5) Job dev-disk-by\x2dlabel-U…tart running (1min 23s / 1min 31s)
-M[K[    [0;31m*[0;1;31m*[0m] (2 of 5) Job dev-disk-by\x2dlabel-U…tart running (1min 24s / 1min 31s)
-M[K[     [0;31m*[0m] (2 of 5) Job dev-disk-by\x2dlabel-U…tart running (1min 24s / 1min 31s)
-M[K[    [0;31m*[0;1;31m*[0m] (3 of 5) Job dev-ttyAMA0.device/start running (1min 25s / 1min 31s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (3 of 5) Job dev-ttyAMA0.device/start running (1min 25s / 1min 31s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (3 of 5) Job dev-ttyAMA0.device/start running (1min 26s / 1min 31s)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 26s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 27s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 27s / no limit)
-M[K[[0m[0;31m*     [0m] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 28s / 1min 31s)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 28s / 1min 31s)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 29s / 1min 31s)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (1 of 5) Job systemd-networkd.servi…tart running (1min 29s / 2min 49s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 5) Job systemd-networkd.servi…tart running (1min 30s / 2min 49s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 5) Job systemd-networkd.servi…tart running (1min 30s / 2min 49s)
-M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-networkd.service[0m - Network Configuration.
-[K[[0;1;31m TIME [0m] Timed out waiting for device [0;1;39mdev-d…T.device[0m - /dev/disk/by-label/BOOT.
-[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39mboot.mount[0m - /boot.
-[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39munattended-u…ice[0m - Unattended Upgrades Shutdown.
-[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39mlocal-fs.target[0m - Local File Systems.
-[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39mboot-efi.mount[0m - /boot/efi.
-[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39msystemd-fsck…[0mm Check on /dev/disk/by-label/BOOT.
-[[0;1;31m TIME [0m] Timed out waiting for device [0;1;39mdev-d…I.device[0m - /dev/disk/by-label/UEFI.
-[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39msystemd-fsck…[0mm Check on /dev/disk/by-label/UEFI.
-[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
-[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m…tension Image Management (Varlink).
-         Starting [0;1;39mconsole-setup.service[0m - Set console font and keymap...
-         Starting [0;1;39mfinalrd.service[0m - Create …time dir for shutdown pivot root...
-[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
-[[0;32m  OK  [0m] Reached target [0;1;39mgetty-pre.target[0m - Preparation for Logins.
-         Starting [0;1;39msetvtrgb.service[0m - Set console scheme...
-[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
-[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-online.target[0m - Network is Online.
-[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
-[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
-[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
-[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
-         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
-[[0;32m  OK  [0m] Started [0;1;39memergency.service[0m - Emergency Shell.
-[[0;32m  OK  [0m] Reached target [0;1;39memergency.target[0m - Emergency Mode.
-[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
-[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
-[[0;32m  OK  [0m] Finished [0;1;39mblk-availability.service[0m - Availability of block devices.
-         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
-         Starting [0;1;39msystemd-tmpfiles-setup.se…[0me Volatile Files and Directories...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
-[[0;32m  OK  [0m] Finished [0;1;39mconsole-setup.service[0m - Set console font and keymap.
-[[0;32m  OK  [0m] Finished [0;1;39mfinalrd.service[0m - Create …untime dir for shutdown pivot root.
-[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
-[[0;32m  OK  [0m] Finished [0;1;39msetvtrgb.service[0m - Set console scheme.
-[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[  OK  ] Finished systemd-remount-fs.servic…mount Root and Kernel File Systems.
+[  OK  ] Finished systemd-sysctl.service - Apply Kernel Variables.
+         Starting multipathd.service - Devi…pper Multipath Device Controller...
+         Starting systemd-journal-flush.ser…sh Journal to Persistent Storage...
+         Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[  OK  ] Finished systemd-tmpfiles-setup-de…ic Device Nodes in /dev gracefully.
+         Starting systemd-tmpfiles-setup-de…eate Static Device Nodes in /dev...
+[  OK  ] Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[  OK  ] Finished systemd-tmpfiles-setup-de…Create Static Device Nodes in /dev.
+         Starting systemd-udevd.service - R…ager for Device Events and Files...
+[  OK  ] Finished systemd-journal-flush.ser…lush Journal to Persistent Storage.
+[  OK  ] Started multipathd.service - Devic…Mapper Multipath Device Controller.
+[  OK  ] Reached target local-fs-pre.target…Preparation for Local File Systems.
+[    **] (2 of 5) Job systemd-udevd.service/start running (1min 15s / 2min 34s)
+[     *] (3 of 5) Job dev-ttyAMA0.device/start running (1min 15s / 1min 31s)
+[    **] (3 of 5) Job dev-ttyAMA0.device/start running (1min 16s / 1min 31s)
+[   ***] (3 of 5) Job dev-ttyAMA0.device/start running (1min 16s / 1min 31s)
+[  *** ] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 17s / no limit)
+[ ***  ] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 17s / no limit)
+[***   ] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 18s / no limit)
+[**    ] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 18s / 1min 31s)
+[*     ] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 19s / 1min 31s)
+[  OK  ] Started systemd-udevd.service - Ru…anager for Device Events and Files.
+         Starting systemd-networkd.service - Network Configuration...
+[**    ] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 21s / 1min 31s)
+[***   ] (1 of 5) Job systemd-networkd.servi…tart running (1min 22s / 2min 49s)
+[ ***  ] (1 of 5) Job systemd-networkd.servi…tart running (1min 22s / 2min 49s)
+[  *** ] (1 of 5) Job systemd-networkd.servi…tart running (1min 23s / 2min 49s)
+[   ***] (2 of 5) Job dev-disk-by\x2dlabel-U…tart running (1min 23s / 1min 31s)
+[    **] (2 of 5) Job dev-disk-by\x2dlabel-U…tart running (1min 24s / 1min 31s)
+[     *] (2 of 5) Job dev-disk-by\x2dlabel-U…tart running (1min 24s / 1min 31s)
+[    **] (3 of 5) Job dev-ttyAMA0.device/start running (1min 25s / 1min 31s)
+[   ***] (3 of 5) Job dev-ttyAMA0.device/start running (1min 25s / 1min 31s)
+[  *** ] (3 of 5) Job dev-ttyAMA0.device/start running (1min 26s / 1min 31s)
+[ ***  ] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 26s / no limit)
+[***   ] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 27s / no limit)
+[**    ] (4 of 5) Job systemd-udev-trigger.s…tart running (1min 27s / no limit)
+[*     ] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 28s / 1min 31s)
+[**    ] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 28s / 1min 31s)
+[***   ] (5 of 5) Job dev-disk-by\x2dlabel-B…tart running (1min 29s / 1min 31s)
+[ ***  ] (1 of 5) Job systemd-networkd.servi…tart running (1min 29s / 2min 49s)
+[  *** ] (1 of 5) Job systemd-networkd.servi…tart running (1min 30s / 2min 49s)
+[   ***] (1 of 5) Job systemd-networkd.servi…tart running (1min 30s / 2min 49s)
+[  OK  ] Started systemd-networkd.service - Network Configuration.
+[ TIME ] Timed out waiting for device dev-d…T.device - /dev/disk/by-label/BOOT.
+[DEPEND] Dependency failed for boot.mount - /boot.
+[DEPEND] Dependency failed for unattended-u…ice - Unattended Upgrades Shutdown.
+[DEPEND] Dependency failed for local-fs.target - Local File Systems.
+[DEPEND] Dependency failed for boot-efi.mount - /boot/efi.
+[DEPEND] Dependency failed for systemd-fsck…m Check on /dev/disk/by-label/BOOT.
+[ TIME ] Timed out waiting for device dev-d…I.device - /dev/disk/by-label/UEFI.
+[DEPEND] Dependency failed for systemd-fsck…m Check on /dev/disk/by-label/UEFI.
+[  OK  ] Stopped systemd-ask-password-wall.…d Requests to Wall Directory Watch.
+[  OK  ] Reached target timers.target - Timer Units.
+[  OK  ] Listening on systemd-sysext.socket…tension Image Management (Varlink).
+         Starting console-setup.service - Set console font and keymap...
+         Starting finalrd.service - Create …time dir for shutdown pivot root...
+[  OK  ] Reached target getty.target - Login Prompts.
+[  OK  ] Reached target getty-pre.target - Preparation for Logins.
+         Starting setvtrgb.service - Set console scheme...
+[  OK  ] Reached target network.target - Network.
+[  OK  ] Reached target network-online.target - Network is Online.
+[  OK  ] Reached target paths.target - Path Units.
+[  OK  ] Reached target sockets.target - Socket Units.
+[  OK  ] Reached target cryptsetup.target - Local Encrypted Volumes.
+[  OK  ] Listening on dbus.socket - D-Bus System Message Bus Socket.
+         Starting dbus.service - D-Bus System Message Bus...
+[  OK  ] Started emergency.service - Emergency Shell.
+[  OK  ] Reached target emergency.target - Emergency Mode.
+[  OK  ] Reached target remote-fs-pre.targe…reparation for Remote File Systems.
+[  OK  ] Reached target remote-fs.target - Remote File Systems.
+[  OK  ] Finished blk-availability.service - Availability of block devices.
+         Starting plymouth-read-write.servi…ymouth To Write Out Runtime Data...
+         Starting systemd-tmpfiles-setup.se…e Volatile Files and Directories...
+[  OK  ] Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[  OK  ] Finished console-setup.service - Set console font and keymap.
+[  OK  ] Finished finalrd.service - Create …untime dir for shutdown pivot root.
+[  OK  ] Started dbus.service - D-Bus System Message Bus.
+[  OK  ] Finished setvtrgb.service - Set console scheme.
+[  OK  ] Finished plymouth-read-write.servi…Plymouth To Write Out Runtime Data.
 You are in emergency mode. After logging in, type "journalctl -xb" to view
 system logs, "systemctl reboot" to reboot, or "exit"
 to continue bootup.
