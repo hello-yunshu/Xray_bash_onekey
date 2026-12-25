@@ -95,16 +95,19 @@ func TestCapabilitiesContractShape(t *testing.T) {
 	if report.SchemaVersion != 1 || report.Binary.Name != "idleleo" || report.Binary.Version == "" {
 		t.Fatalf("capabilities header = %+v / %+v", report.SchemaVersion, report.Binary)
 	}
-	if len(report.Commands) != 160 {
-		t.Fatalf("command count = %d, want 160 (152 existing + 6 overlay + help/version)", len(report.Commands))
+	if len(report.Commands) != len(commandFlags)+2 || len(report.Commands) != 160 {
+		t.Fatalf("command count = %d, want len(commandFlags)+2 = %d (160)", len(report.Commands), len(commandFlags)+2)
 	}
 	byPath := map[string]int{}
 	for i, c := range report.Commands {
+		if _, dup := byPath[c.Path]; dup {
+			t.Fatalf("command %q listed twice", c.Path)
+		}
 		byPath[c.Path] = i
 		seen := map[string]bool{}
 		for j, f := range c.Flags {
-			if f.Name == "" || (f.Type != "bool" && f.Type != "value") {
-				t.Fatalf("%s flag[%d] malformed: %+v", c.Path, j, f)
+			if f.Name == "" || strings.HasPrefix(f.Name, "-") || (f.Type != "bool" && f.Type != "value") {
+				t.Fatalf("%s flag[%d] malformed (must be bare name + bool|value): %+v", c.Path, j, f)
 			}
 			if seen[f.Name] {
 				t.Fatalf("%s lists --%s twice", c.Path, f.Name)
@@ -113,6 +116,52 @@ func TestCapabilitiesContractShape(t *testing.T) {
 			if j > 0 && c.Flags[j-1].Name > f.Name {
 				t.Fatalf("%s flags not sorted near %q", c.Path, f.Name)
 			}
+		}
+	}
+	// Full correspondence with commandFlags: every registered command appears
+	// with the exact name->type set (bool/value), no missing, extra or duplicate
+	// flags; entries outside commandFlags may only be help/version.
+	for path, spec := range commandFlags {
+		i, ok := byPath[path]
+		if !ok {
+			t.Fatalf("commandFlags path %q missing from capabilities", path)
+		}
+		want := map[string]string{}
+		for _, name := range spec.bools {
+			want[name] = "bool"
+		}
+		for _, name := range spec.values {
+			if typ, dup := want[name]; dup && typ != "value" {
+				t.Fatalf("commandFlags[%q] lists --%s as both bool and value", path, name)
+			}
+			want[name] = "value"
+		}
+		got := map[string]string{}
+		for _, f := range report.Commands[i].Flags {
+			got[f.Name] = f.Type
+		}
+		if len(got) != len(report.Commands[i].Flags) {
+			t.Fatalf("capabilities %q has duplicate flags: %+v", path, report.Commands[i].Flags)
+		}
+		if len(got) != len(want) {
+			t.Fatalf("capabilities %q flag count = %d, commandFlags = %d (got=%v want=%v)", path, len(got), len(want), got, want)
+		}
+		for name, typ := range want {
+			if got[name] != typ {
+				t.Fatalf("capabilities %q flag --%s type = %q, commandFlags wants %q (got=%v want=%v)", path, name, got[name], typ, got, want)
+			}
+		}
+	}
+	for path, i := range byPath {
+		if _, registered := commandFlags[path]; registered {
+			continue
+		}
+		if path != "help" && path != "version" {
+			t.Fatalf("capabilities lists unregistered command %q (only help/version may be outside commandFlags)", path)
+		}
+		c := report.Commands[i]
+		if len(c.Flags) != 0 || c.SupportsJSON {
+			t.Fatalf("%s entry = %+v, want empty flags and supportsJson=false", path, c)
 		}
 	}
 	flagType := func(path, name string) string {

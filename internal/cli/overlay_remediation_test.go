@@ -350,6 +350,15 @@ func TestManualOwnershipRejectsConfigWritersAndAllowsReadOnly(t *testing.T) {
 		{"--root", root, "--json", "xray", "user", "add", "--sandbox", root, "--inbound", "0",
 			"--uuid", "33333333-3333-4333-8333-333333333333", "--email", "carol@example.com", "--validator", bin},
 		{"--root", root, "--json", "stats", "enable", "--sandbox", root, "--validator", bin},
+		{"--root", root, "--json", "change", "set-inbound-port", "--sandbox", root, "--inbound", "0",
+			"--port", "18443", "--validator", bin},
+		{"--root", root, "--json", "xray", "api", "enable", "--sandbox", root, "--validator", bin,
+			"--api-port", "10086"},
+		{"--root", root, "--json", "stats", "disable", "--sandbox", root, "--validator", bin},
+		{"--root", root, "--json", "stats", "repair-listen", "--sandbox", root, "--validator", bin,
+			"--listen", "127.0.0.1:10085"},
+		{"--root", root, "--json", "xray", "user", "remove", "--sandbox", root, "--email", "alice@example.com",
+			"--validator", bin},
 	}
 	for _, args := range writers {
 		code, out, errOut := run(t, args...)

@@ -12,7 +12,7 @@
 | `etc/idleleo/v1/metadata.json` | 管理器元数据；新增 `overlaySha256`、`configOwnership`、`lastRebaseline` | 管理器 |
 
 - 受管（默认 `ownership=managed`）：`config.json` 由生成器 + overlay 编译得到；任何 `xray config edit`、`xray block apply/off` 和 `xray config apply` 都会先重建核心再编译 overlay，绝不静默丢失 overlay 内容。编辑重编译时沿用操作者已批准的 overlay，不因 overlay 里已有的非回环 `listen` 再次拒绝（批准动作仍是 apply 时的 `--allow-non-loopback`）。
-- `ownership=manual`：操作者直接拥有 `config.json`。`status` 不再因指纹不一致报漂移，但**所有会改写 `config.json` 的管理器命令**（`xray config apply`、`xray config edit`、`xray block apply/off`、`xray user add/remove/email/uuid`、`stats enable/disable/repair-listen`、`xray guard`、`xray tls` 等经 app 变更事务的命令）一律以退出码 `2` 拒绝，`config.json`/metadata 字节不变。仍允许：所有只读命令（`status`、`capabilities`、`validate`、`diff`、`overlay show`）与所有 `--dry-run` 预览。回到 managed 的唯一入口是 `xray config rebaseline --accept --yes`。
+- `ownership=manual`：操作者直接拥有 `config.json`。`status` 不再因指纹不一致报漂移，但**所有会改写 `config.json` 的管理器命令**（`xray config apply`、`xray config edit`、`xray block apply/off`、`change set-inbound-port`、`xray api enable`、`xray user add/remove/email/uuid`、`stats enable/disable/repair-listen` 等经 app 变更事务的命令）一律以退出码 `2` 拒绝，`config.json`/metadata 字节不变。仍允许：所有只读命令（`status`、`capabilities`、`validate`、`diff`、`overlay show`）与所有 `--dry-run` 预览。回到 managed 的唯一入口是 `xray config rebaseline --accept --yes`。
 
 ## Overlay 语法
 
@@ -28,9 +28,9 @@
 2. `routing`：overlay 的 `rules` 插入到核心兜底 `direct` 规则（带 `inboundTag` 的 direct 规则）之前，位于流量阻断规则之后；`domainStrategy` 仅在未启用流量阻断时生效；其它 `routing` 键透传。
 3. `outbounds`：追加到核心 outbounds 之后。
 4. `inbounds`：追加到核心 inbounds 之后。每条必须：`tag` 非空且不冲突（不得使用受管核心 tag —— 当前安装实际生成的 `VLESS-Reality-in`/`VLESS-ws-in`/`VLESS-gRPC-in`/`VLESS-xhttp-in` 与 `api` —— 或核心已有 tag）、`protocol` 非空、`port` 为 1–65535 且不与核心端口及保留端口 9403/9404/9443/9444 冲突、`listen` 显式声明且默认只允许回环地址（非回环需显式 `--allow-non-loopback`）。
-6. 模式边界：本 overlay 契约只覆盖管理型 Xray 配置。`relay`（存在 `etc/idleleo/conf/nginx/relay-stream.conf`）与 `tls-direct`（无 `00-xray.conf` 前置代理的 TLS 直连入站）不适用，`validate`/`diff`/`apply`/`rebaseline` 先于读取/加锁返回退出码 `12`，错误信息写明该模式不支持 overlay，且零写盘。
 5. 其它允许键（`log`、`policy`、`observatory`、`burstObservatory`、`fakedns`、`reverse`、`metrics`、`browserForwarder`）：对象浅合并，否则整体替换。
-6. 约束：`outbounds[].tag` 必填且唯一，不得为 `direct`/`blocked` 或核心已有；`routing.rules` 每条必须指定 `outboundTag` 或 `balancerTag`；最后一条 overlay 规则不得是无条件 `blackhole`。
+6. 模式边界：本 overlay 契约只覆盖管理型 Xray 配置。`relay`（存在 `etc/idleleo/conf/nginx/relay-stream.conf`）与 `tls-direct`（无 `00-xray.conf` 前置代理的 TLS 直连入站）不适用，`validate`/`diff`/`apply`/`rebaseline` 先于读取/加锁返回退出码 `12`，错误信息写明该模式不支持 overlay，且零写盘。
+7. 约束：`outbounds[].tag` 必填且唯一，不得为 `direct`/`blocked` 或核心已有；`routing.rules` 每条必须指定 `outboundTag` 或 `balancerTag`；最后一条 overlay 规则不得是无条件 `blackhole`。
 
 编译是确定性的：同一核心与同一 overlay 永远得到逐字节相同的 `config.json` 与 `compiledSha256`。
 
@@ -45,7 +45,7 @@
 - `commands[]`：`path`、`flags[]`（`{"name":"<flag 名，不含 -- 前缀>","type":"bool|value"}`，按 name 排序且去重）、`mutating`、`supportsJson`、`supportsDryRun`。`help`/`version` 保留在列表中，`flags` 为空且 `supportsJson=false`。
 - `globalFlags[]`：`root`(value)、`lang`(value)、`json`(bool)。
 - `exitCodes`：`map[string]string`，13 项：`0 ok`、`1 error`、`2 usage-or-unconfirmed`、`3 not-found`、`4 corrupt`、`5 schema-too-new`、`6 permission`、`7 conflict-drift-or-managed-violation`、`8 validation-failed`、`9 service-failed`、`10 recovery-failed`、`12 unsupported`、`13 io-error`。
-- `config`：`configPath`、`overlayPath`、`manifestPath`、`metadataPath`（逻辑绝对路径，形如 `/etc/idleleo/...`，不随 `--root` 变）、`ownership`（`managed|manual`）、`allowedKeys`、`forbiddenKeys`、`reservedInboundTags`、`reservedOutboundTags`、`reservedPorts`、`mergeRules`（`routing.rules=append-before-fallback`、`outbounds=append`、`inbounds=append`、`dns=shallow-merge`）、`overlaySchemaVersion`。
+- `config`：`configPath`、`overlayPath`、`manifestPath`、`metadataPath`（按当前 `--root`（默认 `/`）解析后的实际绝对路径；默认 root 下为 `/etc/idleleo/...`，传 `--root /tmp/x` 时随该 root 解析）、`ownership`（`managed|manual`）、`allowedKeys`、`forbiddenKeys`、`reservedInboundTags`、`reservedOutboundTags`、`reservedPorts`、`mergeRules`（`routing.rules=append-before-fallback`、`outbounds=append`、`inbounds=append`、`dns=shallow-merge`）、`overlaySchemaVersion`。
 - `reservedInboundTags`/`reservedPorts` 只来自受管核心：读取当前 `config.json` 的 inbounds 后减去 `overlay.json` 中声明的用户 inbound tag/端口，并始终含 `api`；无配置时回退规范列表（`VLESS-Reality-in`、`VLESS-ws-in`、`VLESS-gRPC-in`、`VLESS-xhttp-in`、`api`）与保留端口 `9403/9404/9443/9444`。已应用的 overlay 用户项不会变成保留名。
 
 ### `idleleo xray config validate --file <overlay.json|-> [--allow-non-loopback]`
