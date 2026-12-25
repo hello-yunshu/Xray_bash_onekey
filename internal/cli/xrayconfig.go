@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -267,11 +268,16 @@ func capabilitiesCommand(opts Options, cfg config) int {
 		ReservedInboundTags  []string `json:"reservedInboundTags"`
 		ReservedOutboundTags []string `json:"reservedOutboundTags"`
 		ReservedPorts        []int    `json:"reservedPorts"`
+		AllowedKeys          []string `json:"allowedKeys"`
+		ForbiddenKeys        []string `json:"forbiddenKeys"`
+		OverlaySchemaVersion int      `json:"overlaySchemaVersion"`
 	}
-	cfgPath, _ := paths.Join(paths.RuntimeConfig(), false)
-	overlayPath, _ := paths.Join(paths.RuntimeOverlay(), false)
-	manifestPath, _ := paths.Join(paths.RuntimeManifest(), false)
-	metaPath, _ := paths.Join(paths.ManagerMetadata(), false)
+	// Logical absolute paths: capabilities is read-only introspection and must
+	// answer even before the install directories exist.
+	cfgPath := filepath.Join(paths.Root, paths.RuntimeConfig())
+	overlayPath := filepath.Join(paths.Root, paths.RuntimeOverlay())
+	manifestPath := filepath.Join(paths.Root, paths.RuntimeManifest())
+	metaPath := filepath.Join(paths.Root, paths.ManagerMetadata())
 	ownership := "managed"
 	if meta, _, metaErr := store.LoadMetadata(paths); metaErr == nil && meta.ConfigOwnership == "manual" {
 		ownership = "manual"
@@ -322,6 +328,9 @@ func capabilitiesCommand(opts Options, cfg config) int {
 			ReservedInboundTags:  reserved,
 			ReservedOutboundTags: append([]string{}, xraycfg.ReservedOutboundTags...),
 			ReservedPorts:        ports,
+			AllowedKeys:          append([]string{}, xraycfg.OverlayAllowedKeys...),
+			ForbiddenKeys:        append([]string{}, xraycfg.OverlayForbiddenKeys...),
+			OverlaySchemaVersion: xraycfg.OverlaySchemaVersion,
 		},
 	}
 	return writeJSON(opts, report)
