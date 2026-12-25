@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind every matrix row to the measured-rework-20261224 evidence and RELEASE_COMMIT."""
+"""Bind every matrix row to the measured-rework-20261224 evidence and CANDIDATE_COMMIT (F)."""
 import csv, json, re, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[6]
@@ -9,8 +9,12 @@ CSV = AUD / "04-FEATURE-PARITY-MATRIX.csv"
 JSONP = AUD / "04-FEATURE-PARITY-MATRIX.json"
 ENV = EVID / "environment.txt"
 env_text = ENV.read_text(encoding="utf-8")
-m = re.search(r"^release_commit:\s*([0-9a-f]{40})\s*$", env_text, re.M)
-assert m, "release_commit missing from environment.txt"
+m = re.search(r"^candidate_commit:\s*([0-9a-f]{40})\s*$", env_text, re.M)
+assert m, "candidate_commit missing from environment.txt"
+TREE = "?"
+mt = re.search(r"^source_tree_hash:\s*([0-9a-f]{40})\s*$", env_text, re.M)
+assert mt, "source_tree_hash missing from environment.txt"
+TREE = mt.group(1)
 COMMIT = m.group(1)
 plan = json.loads((EVID / "tests_plan.json").read_text(encoding="utf-8"))
 probe_logs = {p.stem for p in EVID.glob("*.log") if p.stem not in ("full-run", "pebble-rerun")}
@@ -28,16 +32,16 @@ for r in rows:
     if probe_stem in probe_logs:
         rel = f"closure-evidence/measured-rework-20261224/{probe_stem}.log"
         log_text = (EVID / f"{probe_stem}.log").read_text(errors="replace")
-        if f"release_commit: {COMMIT}" not in log_text:
+        if f"candidate_commit: {COMMIT}" not in log_text or f"source_tree_hash: {TREE}" not in log_text:
             errors.append(f"{rid}: probe log not bound to release commit")
-        r["Verification"] = f"实测：python3 run_measured_probes.py --only {probe_stem}（release_commit={COMMIT}，binary SHA256 见 environment.txt；隔离环境真实运行；详细命令、退出码与输出见日志）"
+        r["Verification"] = f"实测：python3 run_measured_probes.py --only {probe_stem}（candidate_commit={COMMIT}，source_tree_hash={TREE}，binary SHA256 见 environment.txt；隔离环境真实运行；详细命令、退出码与输出见日志）"
         r["Evidence Level"] = "实测"
         r["Retest"] = f"通过（最终产品提交 {COMMIT} 上重新运行探针 PASS）"
         probe_rows += 1
     elif testlog.exists():
         rel = f"closure-evidence/measured-rework-20261224/tests/{rid}.log"
         log_text = testlog.read_text(errors="replace")
-        if f"release_commit: {COMMIT}" not in log_text:
+        if f"candidate_commit: {COMMIT}" not in log_text or f"source_tree_hash: {TREE}" not in log_text:
             errors.append(f"{rid}: test log not bound to release commit")
         if "exit_code: 0" not in log_text or "[PASS]" not in log_text or "[FAIL]" in log_text:
             errors.append(f"{rid}: test log not passing")
@@ -46,19 +50,19 @@ for r in rows:
             errors.append(f"{rid}: missing tests_plan entry")
             cmds = []
         cmd_text = "；".join(f"`{c}`" for c in cmds)
-        r["Verification"] = f"实测：定向 Go/CLI 回归（release_commit={COMMIT}；全锚定 -run 精确过滤，无 SKIP、无 no tests to run；命令 {cmd_text}；日志见 tests/{rid}.log）"
+        r["Verification"] = f"实测：定向 Go/CLI 回归（candidate_commit={COMMIT}，source_tree_hash={TREE}；全锚定 -run 精确过滤，无 SKIP、无 no tests to run；命令 {cmd_text}；日志见 tests/{rid}.log）"
         r["Evidence Level"] = "实测"
         r["Retest"] = f"通过（最终产品提交 {COMMIT} 上定向测试 PASS）"
         test_rows += 1
     else:
         errors.append(f"{rid}: no probe log or test log")
         rel = ev
-        r["Verification"] = f"实测：证据缺漏，需返工（release_commit={COMMIT}）"
+        r["Verification"] = f"实测：证据缺漏，需返工（candidate_commit={COMMIT}）"
     r["Evidence"] = rel
     r["Verified By"] = "measured-rework-20261224"
     if rid in NA:
         r["Evidence Level"] = "未验证"
-        r["Verification"] = f"NOT_APPLICABLE（不计入 447 适用项与覆盖率分母）：{r['Difference'].rstrip('。')}；本条不适用说明与对照日志见 {rel}（release_commit={COMMIT}）"
+        r["Verification"] = f"NOT_APPLICABLE（不计入 447 适用项与覆盖率分母）：{r['Difference'].rstrip('。')}；本条不适用说明与对照日志见 {rel}（candidate_commit={COMMIT}，source_tree_hash={TREE}）"
         r["Retest"] = "不适用（NOT_APPLICABLE，不计入实测覆盖率）"
     if rid in ("C-107", "N-14"):
         r["Fix Commit"] = COMMIT
@@ -91,4 +95,4 @@ with open(CSV, "w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
     w.writeheader(); w.writerows(rows)
 JSONP.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"updated {len(rows)} rows (probes={probe_rows}, tests={test_rows}, release_commit={COMMIT})")
+print(f"updated {len(rows)} rows (probes={probe_rows}, tests={test_rows}, candidate_commit={COMMIT}, source_tree_hash={TREE})")

@@ -61,9 +61,10 @@ def find_repo() -> Path:
 REPO = find_repo()
 GO = "/usr/local/go/bin/go" if Path("/usr/local/go/bin/go").exists() else "go"
 COMMIT = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+TREE = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD^{tree}"], text=True).strip()
 SHORT_COMMIT = COMMIT[:10]
 GO_VERSION = subprocess.check_output([GO, "version"], text=True).strip()
-SCRIPT_VERSION = "measured-rework-20261225"
+SCRIPT_VERSION = "measured-rework-20261226"
 MATRIX_CSV = REPO / "docs/release/pre-release-audit/final-deep-audit-20261224/04-FEATURE-PARITY-MATRIX.csv"
 EVIDENCE_DIR = HERE
 TEMPLATES: dict[str, object] = {}
@@ -75,7 +76,8 @@ BIN_CAND: Path
 BINARY_SHA: dict[str, str] = {}
 STARTED_AT = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
-ANSI_RE = re.compile(r"\u001b\[[0-9;?]*[ -/]*[@-~]|\u001b\][^\x07]*(?:\x07|\u001b\\)")
+ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)|\x1b[()#][0-9A-Za-z]|\x1b[@-Z\\-_]")
+CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 PRIVATE_KEY_RES = [
     re.compile(r'("(?:privateKey|private_key|key)"\s*:\s*")([^"]+)(")', re.I),
     re.compile(r'("privateKey"\s*:\s*")([^"]+)(")'),
@@ -91,7 +93,9 @@ def now() -> str:
 def sanitize(text: str) -> str:
     if text is None:
         return ""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = ANSI_RE.sub("", text)
+    text = CTRL_RE.sub("", text)
     # Redact ephemeral private keys created for sandbox fixtures.
     for secret in SECRET_VALUES:
         if secret and len(secret) >= 16:
@@ -454,8 +458,9 @@ class Probe:
         passed = bool(self.checks) and all(ok for _, ok, _ in self.checks)
         lines = [
             f"matrix_id: {self.id}",
-            f"release_commit: {COMMIT}",
+            f"candidate_commit: {COMMIT}",
             f"product_commit: {COMMIT}",
+            f"source_tree_hash: {TREE}",
             "binary_sha256: " + json.dumps(BINARY_SHA, sort_keys=True),
             f"go_version: {GO_VERSION}",
             f"probe_script_version: {SCRIPT_VERSION}",
@@ -486,7 +491,7 @@ class Probe:
             lines.append("--- stderr ---")
             lines.append(rec.get("stderr", "").rstrip("\n"))
         log_path = EVIDENCE_DIR / f"{self.id}.log"
-        write_text(log_path, "\n".join(lines) + "\n")
+        write_text(log_path, sanitize("\n".join(lines)) + "\n")
         return {
             "id": self.id, "result": "PASS" if passed else "FAIL",
             "checks": [{"name": n, "ok": ok, "detail": sanitize(d)} for n, ok, d in self.checks],
@@ -4099,7 +4104,7 @@ def ensure_work() -> None:
     env = base_env(extra={"PATH": "/usr/local/go/bin:" + os.environ.get("PATH", ""),
                           "HOME": str(host_home), "GOPATH": str(go_path),
                           "GOMODCACHE": str(go_modcache), "GOCACHE": str(go_cache)})
-    probe_version = "0.3.0-rc.3-measured-rework-20261225"
+    probe_version = "0.3.0-rc.3-measured-rework-20261226"
     targets = [
         (BIN, ["./cmd/idleleo"], f"-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version={probe_version} -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version={probe_version}"),
         (BIN_RECOVER, ["./cmd/idleleo-recover"], f"-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version={probe_version} -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version={probe_version}"),
@@ -4157,19 +4162,20 @@ def main() -> int:
     WORK.mkdir(parents=True, exist_ok=True)
     envtext = "\n".join([
         f"repository: {REPO.name}",
-        f"release_commit: {COMMIT}",
+        f"candidate_commit: {COMMIT}",
         f"product_commit: {COMMIT}",
+        f"source_tree_hash: {TREE}",
         f"generated_at: {now()}",
         f"platform: {os.uname().sysname}/{os.uname().machine}",
         f"kernel: {os.uname().release}",
         f"binary_sha256: {json.dumps(BINARY_SHA, sort_keys=True)}",
-        f"binary_build: idleleo/candidate/recover built from release commit with injected version 0.3.0-rc.3-measured-rework-20261225; parity-adapter built from same commit",
+        f"binary_build: idleleo/candidate/recover built from candidate commit with injected version 0.3.0-rc.3-measured-rework-20261226; parity-adapter built from same commit",
         f"go: {GO} ({GO_VERSION})",
         f"probe_script_version: {SCRIPT_VERSION}",
         f"bash: {subprocess.check_output(['bash', '--version'], text=True).splitlines()[0]}",
         f"nginx: {subprocess.check_output(['/usr/sbin/nginx', '-v'], stderr=subprocess.STDOUT, text=True).strip() if Path('/usr/sbin/nginx').exists() else 'unavailable'}",
         "isolation: temporary --root sandboxes; real-root ACME/TLS tests use private user+mount namespaces; firewall uses private user+net+mount namespace",
-        "sanitization: ANSI stripped; private keys, tokens and host IPs/usernames redacted",
+        "sanitization: ANSI/escape and C0 control characters stripped at collection time; private keys, tokens and host IPs/usernames redacted",
     ]) + "\n"
     write_text(EVIDENCE_DIR / "environment.txt", envtext)
     results = []
@@ -4184,7 +4190,7 @@ def main() -> int:
         res = p.write()
         results.append(res)
         print(f"    {res['result']} ({sum(1 for c in res['checks'] if c['ok'])}/{len(res['checks'])})", flush=True)
-    summary = {"generated_at": now(), "release_commit": COMMIT, "product_commit": COMMIT,
+    summary = {"generated_at": now(), "candidate_commit": COMMIT, "product_commit": COMMIT, "source_tree_hash": TREE,
                "go_version": GO_VERSION, "probe_script_version": SCRIPT_VERSION, "binary_sha256": BINARY_SHA, "duration_seconds": round(time.time() - t0, 1),
                "passed": sum(1 for r in results if r["result"] == "PASS"),
                "failed": sum(1 for r in results if r["result"] == "FAIL"), "results": results}

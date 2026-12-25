@@ -9,7 +9,7 @@ one to appear as a top-level ``--- PASS: <name>`` line.  Missing tests, any
 all fail the row.  Package-wide Go runs are only allowed through the explicit
 ``PACKAGE_WIDE_ALLOWLIST`` below (currently empty; no row uses one).
 
-Each row log records the full release commit, a SHA-256 digest over all
+Each row log records the full candidate commit and its source tree hash, a SHA-256 digest over all
 tracked Go/i18n sources, the exact command, exit code, expected tests and the
 observed PASS lines.  A machine-readable ``tests_summary.json`` records every
 row result and the targeted-filter coverage ratio.
@@ -35,7 +35,8 @@ EVIDENCE = OUT.parent
 PLAN = EVIDENCE / "tests_plan.json"
 MATRIX = AUD / "04-FEATURE-PARITY-MATRIX.csv"
 GO = "/usr/local/go/bin/go" if Path("/usr/local/go/bin/go").exists() else "go"
-ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]")
+CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 RESULT_RE = re.compile(r"^--- (PASS|SKIP): (Test[A-Za-z0-9_]+)\b", re.M)
 ANCHORED_MULTI = re.compile(r"^\^\((Test[A-Za-z0-9_]+(?:\|Test[A-Za-z0-9_]+)*)\)\$$")
 ANCHORED_SINGLE = re.compile(r"^\^(Test[A-Za-z0-9_]+)\$$")
@@ -48,6 +49,7 @@ PACKAGE_WIDE_ALLOWLIST: dict[str, str] = {}
 
 def clean(text: str) -> str:
     text = ANSI.sub("", text).replace("\r", "")
+    text = CTRL.sub("", text)
     text = text.replace(str(REPO), "<REPO>")
     for home in {str(Path.home()), "/home/user", "/root"}:
         text = text.replace(home, "<HOME>")
@@ -131,6 +133,7 @@ def main() -> int:
     args = parser.parse_args()
 
     release_commit = git("rev-parse", "HEAD")
+    source_tree_hash = git("rev-parse", "HEAD^{tree}")
     dirty = git("status", "--porcelain", "--untracked-files=no")
     allow_dirty = os.environ.get("ALLOW_DIRTY_TESTS") == "1"
     if dirty and not allow_dirty:
@@ -161,8 +164,9 @@ def main() -> int:
         cmds = plan[rid]
         lines = [
             f"matrix_id: {rid}",
-            f"release_commit: {release_commit}",
+            f"candidate_commit: {release_commit}",
             f"product_commit: {release_commit}",
+            f"source_tree_hash: {source_tree_hash}",
             f"generated_at: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}",
             f"go: {gv}",
             f"source_sha256: {digest}",
@@ -252,8 +256,9 @@ def main() -> int:
     filtered_count = sum(1 for r in results if r["targeted_filter"])
     summary = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "release_commit": release_commit,
+        "candidate_commit": release_commit,
         "product_commit": release_commit,
+        "source_tree_hash": source_tree_hash,
         "go": gv,
         "source_sha256": digest,
         "total_rows": len(results),
