@@ -60,8 +60,10 @@ def find_repo() -> Path:
 
 REPO = find_repo()
 GO = "/usr/local/go/bin/go" if Path("/usr/local/go/bin/go").exists() else "go"
-COMMIT = subprocess.check_output(["git", "-C", str(REPO), "log", "-1", "--format=%H", "--", "cmd", "internal", "go.mod", "go.sum", "vendor"], text=True).strip()
+COMMIT = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
 SHORT_COMMIT = COMMIT[:10]
+GO_VERSION = subprocess.check_output([GO, "version"], text=True).strip()
+SCRIPT_VERSION = "measured-rework-20261225"
 MATRIX_CSV = REPO / "docs/release/pre-release-audit/final-deep-audit-20261224/04-FEATURE-PARITY-MATRIX.csv"
 EVIDENCE_DIR = HERE
 TEMPLATES: dict[str, object] = {}
@@ -452,8 +454,11 @@ class Probe:
         passed = bool(self.checks) and all(ok for _, ok, _ in self.checks)
         lines = [
             f"matrix_id: {self.id}",
+            f"release_commit: {COMMIT}",
             f"product_commit: {COMMIT}",
             "binary_sha256: " + json.dumps(BINARY_SHA, sort_keys=True),
+            f"go_version: {GO_VERSION}",
+            f"probe_script_version: {SCRIPT_VERSION}",
             f"environment: linux/amd64, isolated temp root / private user+mount namespace where noted",
             f"generated_at: {now()}",
             f"result: {'PASS' if passed else 'FAIL'}",
@@ -4094,7 +4099,7 @@ def ensure_work() -> None:
     env = base_env(extra={"PATH": "/usr/local/go/bin:" + os.environ.get("PATH", ""),
                           "HOME": str(host_home), "GOPATH": str(go_path),
                           "GOMODCACHE": str(go_modcache), "GOCACHE": str(go_cache)})
-    probe_version = "0.3.0-rc.3-measured-rework-20261224"
+    probe_version = "0.3.0-rc.3-measured-rework-20261225"
     targets = [
         (BIN, ["./cmd/idleleo"], f"-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version={probe_version} -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version={probe_version}"),
         (BIN_RECOVER, ["./cmd/idleleo-recover"], f"-X github.com/hello-yunshu/Xray_bash_onekey/internal/cli.Version={probe_version} -X github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo.Version={probe_version}"),
@@ -4129,12 +4134,17 @@ def ensure_work() -> None:
 
 
 def main() -> int:
-    ensure_work()
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default="", help="comma-separated matrix IDs")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--keep-work", action="store_true")
     args = parser.parse_args()
+    dirty = subprocess.check_output(["git", "-C", str(REPO), "status", "--porcelain", "--untracked-files=no"], text=True).strip()
+    if dirty and os.environ.get("ALLOW_DIRTY_PROBES") != "1":
+        print("error: tracked working tree is dirty; refuse to bind probe evidence to HEAD", file=sys.stderr)
+        print(dirty, file=sys.stderr)
+        return 2
+    ensure_work()
     probes = build_probes()
     if args.list:
         for mid in sorted(probes):
@@ -4147,12 +4157,15 @@ def main() -> int:
     WORK.mkdir(parents=True, exist_ok=True)
     envtext = "\n".join([
         f"repository: {REPO.name}",
+        f"release_commit: {COMMIT}",
         f"product_commit: {COMMIT}",
         f"generated_at: {now()}",
         f"platform: {os.uname().sysname}/{os.uname().machine}",
         f"kernel: {os.uname().release}",
         f"binary_sha256: {json.dumps(BINARY_SHA, sort_keys=True)}",
-        f"go: {GO} ({subprocess.check_output([GO, 'version'], text=True).strip()})",
+        f"binary_build: idleleo/candidate/recover built from release commit with injected version 0.3.0-rc.3-measured-rework-20261225; parity-adapter built from same commit",
+        f"go: {GO} ({GO_VERSION})",
+        f"probe_script_version: {SCRIPT_VERSION}",
         f"bash: {subprocess.check_output(['bash', '--version'], text=True).splitlines()[0]}",
         f"nginx: {subprocess.check_output(['/usr/sbin/nginx', '-v'], stderr=subprocess.STDOUT, text=True).strip() if Path('/usr/sbin/nginx').exists() else 'unavailable'}",
         "isolation: temporary --root sandboxes; real-root ACME/TLS tests use private user+mount namespaces; firewall uses private user+net+mount namespace",
@@ -4171,7 +4184,8 @@ def main() -> int:
         res = p.write()
         results.append(res)
         print(f"    {res['result']} ({sum(1 for c in res['checks'] if c['ok'])}/{len(res['checks'])})", flush=True)
-    summary = {"generated_at": now(), "product_commit": COMMIT, "binary_sha256": BINARY_SHA, "duration_seconds": round(time.time() - t0, 1),
+    summary = {"generated_at": now(), "release_commit": COMMIT, "product_commit": COMMIT,
+               "go_version": GO_VERSION, "probe_script_version": SCRIPT_VERSION, "binary_sha256": BINARY_SHA, "duration_seconds": round(time.time() - t0, 1),
                "passed": sum(1 for r in results if r["result"] == "PASS"),
                "failed": sum(1 for r in results if r["result"] == "FAIL"), "results": results}
     write_text(EVIDENCE_DIR / "measurement-results.json", json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
