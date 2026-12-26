@@ -307,6 +307,9 @@ ffce519b0bc217f8f2fe070d2b18be06937d63f942446bb307f48c91b326d7d8  ./final-build/
 62f4fe69bba3956145996a6076742f8eb4d31e53df17e8a656f8bdc0ed25a8cc  ./final-build/manifest.json
 c22b3857514beb65c7d4da64e6c69d4a1f69eb278f638cfbeac8993d646906bb  ./full-run.log
 d09c6c582f272a083f2d2c10abd0e35fbc8d4e6ef59f927934acf521739cbab4  ./gates/ansi-scan.log
+d06835560e6d8e5e64de3e2e9d247c09da5bdef4760f4d2a5280b47f690ee858  ./gates/ci/README.md
+a2137ee22e4390d14db739d4f5ccd596c6c6c6418eb72b8d1847932d71636cf2  ./gates/ci/pr-254-a42fedf.json
+6b012ef54aa6567bd981ac641503369a6b6d2fb2531224896a48000ad3890fdf  ./gates/ci/runs-a42fedf.json
 ddd9bb20190be7a2685d2baaa2f9fe21e6eb7bce27687b1c7c5da36e397a7cef  ./gates/evidence-hygiene.log
 9d7ab26b03b7c454e89afdc19c754b643dbd754da5eb45fe78d0df441024df15  ./gates/git-diff-check.log
 900fa343afaf0879749e18dc090c0d5e58cf7f1762f674f6ce0729ae9afcf9e5  ./gates/git-status-snapshot.log
@@ -318,7 +321,7 @@ dfb6efd5744d2fd4c4a7bc654fc902c14a5545449c7a8ffe8eff6ce7690bc7fc  ./gates/i18n-c
 ff843c97d263390cdbd0de42ccfd24fa02cff6f255f66b050e449176ff2755d8  ./gates/i18n-translate-check.log
 022d95505ba9f6ee01efa53b047f274386d071260d34e876db8795f7196cd425  ./gates/i18n-unittest.log
 642642a54de52418cd38918477fe67f45a2509eab4d583339c2e63ccede23607  ./gates/recompute-stats.log
-9bc8da980b8d66cf531f057f092f28ad33fed5dc2f6ed5fa560956fb2647da41  ./gates/sha256sum-check.log
+cdad2439458729923b5a70faf784ef776f5b8e11910c76216d995c84878132f4  ./gates/sha256sum-check.log
 e5eb638ebb5c27b81cf36cc5cd39f9c0a5712c71c6ed9f9fe89744dbe958e18a  ./measurement-results.json
 96bb224c5b9b1fde3234aa79a3e070b7864f12ea47f4c1726b006e2980481cb3  ./perf-startup.log
 9e95b93b8ea0dfb08ae746cc32827b29b2000c2ba73066c7dd93adb27d095186  ./regenerate_evidence_checksums.py

@@ -14,6 +14,6 @@
 
 ## 其他限制
 
-- GitHub 推送 / GATE-05 CI：F 与 E（含本文档、全部新证据、脚本修复与清单）已推送到 `fix/final-deep-audit-20261224-measured-rework` 与 fast-forward 的 `fix/final-deep-audit-20261224-closure`，PR #254 保持 OPEN；最终 head 的 CI 结果与 run URL 归档见 `closure-evidence/measured-rework-20261224/gates/ci/` 与最终交付报告（`Test Install` 的 True Fresh Mode 曾在旧 E 上遇 GitHub GeoData 下载 503 外部瞬时失败，最终 head 需全绿）。CI 在最终 head 的结果以 `gates/ci/` 归档与最终报告为准。
+- GitHub 推送 / GATE-05 CI：F 与 E（含本文档、全部新证据、脚本修复与清单）已推送到 `fix/final-deep-audit-20261224-measured-rework` 与 fast-forward 的 `fix/final-deep-audit-20261224-closure`，PR #254 保持 OPEN；最终产品/证据提交 `a42fedf8ef525f90053279bad9e6a501243d29e4` 的 8 个 GitHub Actions run 已全部 `success`，run URL、编号、提交 SHA、抓取时间与 Test Install 重试记录归档在 `closure-evidence/measured-rework-20261224/gates/ci/`（`README.md`、`runs-a42fedf.json`、`pr-254-a42fedf.json`）；提交该归档目录的 docs-only 后续提交会触发新的最终 head CI，其结果在最终交付报告列出（`Test Install` 的 True Fresh Mode 曾在旧 E 与 `a42fedf` 前两次尝试遇外部 raw 下载 503，第 3 次尝试全绿）。
 - 未连接真实生产服务器、未使用真实 ACME 公网 CA 凭据或生产签名私钥；公网 ACME 续签由本地 Pebble 测试 CA 覆盖协议与回滚路径。性能仅完成 F 的 Go `--version` 启动基线（20 次中位 19.68 ms、均值 20.50 ms、范围 17.45–27.43 ms，共享宿主负载），Bash v3.3.7 无 `--version` 且不能在不对宿主产生副作用的前提下安全跑同口径基准，Bash/Go 端到端安装/配置/状态/内存对照未执行（见 `10-PERFORMANCE.md`）。
 - 历史章节中旧提交/旧分支数字仅作历史记录，以本文件及 `05-FEATURE-PARITY-STATS.json` 为准。

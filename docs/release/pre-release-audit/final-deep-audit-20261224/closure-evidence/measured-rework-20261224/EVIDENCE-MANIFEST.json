@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-26T09:40:02Z",
+ "generated_at": "2026-12-26T10:59:40Z",
  "root": "measured-rework-20261224",
  "checksum_file": "SHA256SUMS",
- "file_count": 491,
- "total_bytes": 2259786,
+ "file_count": 494,
+ "total_bytes": 2274084,
  "excluded": [],
  "files": [
   {
@@ -1552,6 +1552,21 @@
    "size": 4724
   },
   {
+   "path": "gates/ci/README.md",
+   "sha256": "d06835560e6d8e5e64de3e2e9d247c09da5bdef4760f4d2a5280b47f690ee858",
+   "size": 3403
+  },
+  {
+   "path": "gates/ci/pr-254-a42fedf.json",
+   "sha256": "a2137ee22e4390d14db739d4f5ccd596c6c6c6418eb72b8d1847932d71636cf2",
+   "size": 7362
+  },
+  {
+   "path": "gates/ci/runs-a42fedf.json",
+   "sha256": "6b012ef54aa6567bd981ac641503369a6b6d2fb2531224896a48000ad3890fdf",
+   "size": 3533
+  },
+  {
    "path": "gates/evidence-hygiene.log",
    "sha256": "ddd9bb20190be7a2685d2baaa2f9fe21e6eb7bce27687b1c7c5da36e397a7cef",
    "size": 676
@@ -1608,7 +1623,7 @@
   },
   {
    "path": "gates/sha256sum-check.log",
-   "sha256": "9bc8da980b8d66cf531f057f092f28ad33fed5dc2f6ed5fa560956fb2647da41",
+   "sha256": "cdad2439458729923b5a70faf784ef776f5b8e11910c76216d995c84878132f4",
    "size": 950
   },
   {
