@@ -5,7 +5,7 @@
 ## 1. 已实测数据（最终制品 CANDIDATE_COMMIT `c1f76783f817581d439bc4c2b35e58788dcba9c2`）
 
 > 证据提交（EVIDENCE_COMMIT，E）：包含本文档与全部最终证据的提交（分支 `fix/final-deep-audit-20261224-measured-rework` 的 HEAD，`git rev-parse HEAD`；E 只改文档与证据）。
-> 下表 final-build / perf / tests 数据均在 F 上重跑；真实环境（`.223`/`.87`/arm64）行仍为历史候选 3047 的运行、未在 F 上重跑。
+> 下表 final-build / perf / tests 数据均在 F 上重跑；真实环境（`.223`/`.87`/arm64）已改用 F 上的新证据（`-c1f7678`，arm64 PARTIAL），旧 `-3047` 仅作历史基线。
 
 | 指标 | 实测值 | 来源 |
 |---|---:|---|
@@ -16,7 +16,7 @@
 | Go `--version` 启动（20 次） | 中位 19.68 ms，均值 20.50 ms，范围 17.45–27.43 ms（20 次均 rc=0，共享宿主负载下） | `closure-evidence/measured-rework-20261224/perf-startup.log`（绑定最终制品 SHA256 `0e6b3755f6d3db155…` 与 candidate_commit `c1f76783f817581d439bc4c2b35e58788dcba9c2`，生成于 2026-12-25T18:43:45Z） |
 | 共享宿主回归 | `go test ./... -count=1` 全包通过（`unshare -Urn` 私有网络命名空间内注入非 loopback IPv4，验证 `netcfg`）；155/155 定向测试通过 | `closure-evidence/measured-rework-20261224/gates/go-test-all.log`、`tests_summary.json` |
 | 静态门禁 | `gofmt -l cmd internal` 空；`go vet ./...` 通过 | `closure-evidence/measured-rework-20261224/gates/gofmt.log`、`go-vet.log` |
-| 真实环境耗时/资源 | **历史候选 3047 的运行，未在 F 上重跑**：`.223` 真实 systemd 主机完成 F01–F28/L0/real-root；`.87` KVM VM 完成 GATE-02 全链路；arm64 QEMU 部分验收（纯 TCG，真实 root restore 超时 → PARTIAL） | `closure-evidence/real-systemd-223-3047/`、`gate02-vm87-3047/`、`arm64-qemu-87-3047/` |
+| 真实环境耗时/资源 | **F 上重跑**：`.223` F01–F28/L0/real-root 全通过；`.87` GATE-02 六步全 rc=0；arm64 QEMU PARTIAL（纯 TCG，`systemctl daemon-reload` 52.7–79.8s，真实 root restore 30s service apply 超时） | `closure-evidence/real-systemd-223-c1f7678/`、`gate02-vm87-c1f7678/`、`arm64-qemu-87-c1f7678/` |
 
 ## 2. 未完成项（真实限制）
 

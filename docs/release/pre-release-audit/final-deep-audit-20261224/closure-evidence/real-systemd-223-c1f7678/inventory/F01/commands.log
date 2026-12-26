@@ -1,0 +1,318 @@
+== F01 go=/tmp/f-build-223/idleleo-linux-amd64 bash=/tmp/bash-v337 host=x86_64
+$ systemctl is-system-running (rc=0 0.01s)
+  stdout: running
+PASS systemd is usable running after 0.0s
+$ /opt/xray/xray version (rc=0 0.05s)
+  stdout: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          A unified platform for anti-censorship.
+$ systemctl stop xray (rc=0 0.01s)
+$ systemctl disable xray (rc=0 0.69s)
+  stderr: Removed '/etc/systemd/system/multi-user.target.wants/xray.service'.
+$ systemctl daemon-reload (rc=0 0.62s)
+$ systemctl reset-failed xray (rc=1 0.02s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.
+$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout /tmp/f01-pki-afw2nr9m/ca.key -out /tmp/f01-pki-afw2nr9m/ca.crt -days 2 -subj /CN=f01-local-ca (rc=0 0.01s)
+  stderr: -----
+$ openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout /tmp/f01-pki-afw2nr9m/server.key -out /tmp/f01-pki-afw2nr9m/server.csr -subj /CN=example.com (rc=0 0.01s)
+  stderr: -----
+$ openssl x509 -req -in /tmp/f01-pki-afw2nr9m/server.csr -CA /tmp/f01-pki-afw2nr9m/ca.crt -CAkey /tmp/f01-pki-afw2nr9m/ca.key -CAcreateserial -out /tmp/f01-pki-afw2nr9m/server.crt -days 2 -extfile /tmp/f01-pki-afw2nr9m/server.ext (rc=0 0.02s)
+  stderr: Certificate request self-signature ok
+          subject=CN=example.com
+PASS local CA and TLS certificate created /tmp/f01-pki-afw2nr9m/server.crt
+$ update-ca-certificates (rc=0 1.68s)
+  stdout: Updating certificates in /etc/ssl/certs...
+          0 added, 0 removed; done.
+          Running hooks in /etc/ca-certificates/update.d...
+          Processing triggers for ca-certificates-java (20260311ubuntu0.26.04.2) ...
+          done.
+          done.
+PASS local HTTP origin is listening 127.0.0.1:18080
+PASS local TLS 1.3 target is listening 127.0.0.1:18443
+$ /tmp/f-build-223/idleleo-linux-amd64 xray install --binary /opt/xray/xray --mode reality --server-names bad name! --port 8443 --container --json (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          invalid server name "bad name!"
+PASS invalid serverName refused with exit 2 rc=2
+PASS invalid request wrote nothing config=False unit=False bin=False
+$ /tmp/f-build-223/idleleo-linux-amd64 xray install --binary /opt/xray/xray --mode reality --domain example.com --target 127.0.0.1:18443 --port 8443 --container --json (rc=0 1.81s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "tls": "Reality",
+            "binaryPath": "/usr/local/bin/xray",
+            "configPath": "/etc/idleleo/conf/xray/config.json",
+            "unitPath": "/etc/systemd/system/xray.service",
+            "metadataPath": "/etc/idleleo/v1/metadata.json",
+            "configSha256": "22c8479c89a75d78b253f6d77d415aee252aa19d7ef5a5e2e811b4827dccb1aa",
+            "uuid": "1a66fd7e-1e6c-5e64-bd09-4ea782d7913f",
+            "idc": "45d93eb3fe4faf05",
+            "shortId": "1809674b3a16f77e",
+            "spiderX": "/static/4kyu0xj7.js",
+            "serviceActive": "active",
+            "serviceEnabled": "enabled",
+            "preservedConfig": false,
+            "freedomAllowRule": "added",
+            "validatorExit": 0,
+            "ownedResources": [
+              "usr/local/bin/xray",
+              "etc/idleleo/conf/xray/config.json",
+              "etc/systemd/system/xray.service"
+            ],
+            "warnings": [
+              "share links require --host <address clients dial>; Reality serverNames/Domain is the SNI/camouflage identity, not necessarily the address clients connect to"
+            ],
+            "nginxManaged": false,
+            "nginxVerified": false
+          }
+PASS reality install exit 0 rc=0 
+PASS report mode=reality reality
+PASS report tls=Reality Reality
+PASS report validatorExit=0 0
+PASS report serviceActive=active active
+PASS report serviceEnabled=enabled enabled
+PASS runtime config exists /etc/idleleo/conf/xray/config.json
+PASS report configSha256 matches file 22c8479c89a75d78b253f6d77d415aee252aa19d7ef5a5e2e811b4827dccb1aa vs 22c8479c89a75d78b253f6d77d415aee252aa19d7ef5a5e2e811b4827dccb1aa
+$ systemctl is-active xray (rc=0 0.01s)
+  stdout: active
+PASS systemctl is-active active active
+$ systemctl is-enabled xray (rc=0 0.01s)
+  stdout: enabled
+PASS systemctl is-enabled enabled enabled
+PASS unit runs as User=xray 
+$ ps -eo user=,comm= (rc=0 0.02s)
+  stdout: root     systemd
+          root     kthreadd
+          root     pool_workqueue_release
+          root     kworker/R-rcu_gp
+          root     kworker/R-sync_wq
+          root     kworker/R-kvfree_rcu_reclaim
+          root     kworker/R-slub_flushwq
+          root     kworker/R-netns
+          root     kworker/0:0H-kblockd
+          root     kworker/R-mm_percpu_wq
+          root     ksoftirqd/0
+          root     rcu_preempt
+          root     rcu_exp_par_gp_kthread_worker/0
+          root     rcu_exp_gp_kthread_worker
+          root     migration/0
+          root     kprobe-optimizer
+          root     idle_inject/0
+          root     cpuhp/0
+          root     cpuhp/2
+          root     idle_inject/2
+          root     migration/2
+          root     ksoftirqd/2
+          root     kworker/2:0H-kblockd
+          root     cpuhp/4
+          root     idle_inject/4
+          root     migration/4
+          root     ksoftirqd/4
+          root     kworker/4:0H-kblockd
+          root     cpuhp/1
+          root     idle_inject/1
+          root     migration/1
+          root     ksoftirqd/1
+          root     kworker/1:0H-kblockd
+          root     cpuhp/3
+          root     idle_inject/3
+          root     migration/3
+          root     ksoftirqd/3
+          root     kworker/3:0H-kblockd
+          root     cpuhp/5
+          root     idle_inject/5
+          root     migration/5
+          root     ksoftirqd/5
+          root     kworker/5:0H-kblockd
+          root     kdevtmpfs
+          root     kworker/R-inet_frag_wq
+          root     rcu_tasks_kthread
+          root     rcu_tasks_rude_kthread
+          root     kauditd
+          root     pr/ttyS0
+          root     khungtaskd
+          root     oom_reaper
+          root     kworker/R-writeback
+          root     kcompactd0
+          root     ksmd
+          root     khugepaged
+          root     kworker/R-kblockd
+          root     kworker/R-blkcg_punt_bio
+          root     kworker/R-kintegrityd
+          root     irq/9-acpi
+          root     kworker/R-tpm_dev_wq
+          root     kworker/R-ata_sff
+          root     kworker/R-md_bitmap
+          root     kworker/R-md_llbitmap_io
+          root     kworker/R-md_llbitmap_unplug
+          root     kworker/R-edac-poller
+          root     kworker/R-devfreq_wq
+          root     watchdogd
+          root     kworker/R-quota_events_unbound
+          root     kswapd0
+          root     ecryptfs-kthread
+          root     kworker/R-kthrotld
+          root     kworker/R-acpi_thermal_pm
+          root     sugov:0
+          root     sugov:1
+          root     sugov:2
+          root     sugov:3
+          root     sugov:4
+          root     sugov:5
+          root     kworker/R-mld
+          root     kworker/R-ipv6_addrconf
+          root     kworker/R-kstrp
+          root     kworker/u25:0
+          root     kworker/R-charger_manager
+          root     kworker/R-hv_vmbus_con
+          root     kworker/R-hv_vmbus_rescind
+          root     kworker/R-hv_pri_chan
+          root     kworker/R-hv_sub_chan
+          root     scsi_eh_0
+          root     kworker/R-scsi_tmf_0
+          root     kworker/1:1H-kblockd
+          root     jbd2/sda1-8
+          root     kworker/R-ext4-rsv-conversion
+          root     kworker/5:1H-kblockd
+          root     kworker/0:1H-kblockd
+          root     kworker/R-kmpathd
+          root     kworker/R-kmpath_handlerd
+          root     kworker/2:1H-kblockd
+          root     kworker/3:1H-kblockd
+          root     kworker/4:1H-kblockd
+          root     hv_balloon
+          root     card1-crtc0
+          root     jbd2/sda13-8
+          root     kworker/R-ext4-rsv-conversion
+          root     jbd2/sdc1-8
+          root     kworker/R-ext4-rsv-conversion
+          root     kworker/R-cfg80211
+          message+ dbus-daemon
+          root     networkd-dispat
+          root     systemd-logind
+          root     agetty
+          root     unattended-upgr
+          root     dockerd
+          root     containerd-shim
+          root     containerd-shim
+          root     procd
+          ubuntu   node-MainThread
+          root     docker-proxy
+          root     docker-proxy
+          81       ubusd
+          root     urngd
+          514      logd
+          root     rpcd
+          root     dropbear
+          root     ucode
+          root     uhttpd
+          root     chronyd-starter
+          root     cron
+          root     containerd
+          root     hv_kvp_daemon
+          root     hv_vss_daemon
+          _chrony  chronyd
+          _chrony  chronyd
+          root     multipathd
+          root     fwupd
+          root     systemd-journal
+          root     sshd
+          systemd+ systemd-resolve
+          root     udisksd
+          root     systemd-udevd
+          syslog   rsyslogd
+          root     psimon
+          systemd+ systemd-network
+          polkitd  polkitd
+          root     ModemManager
+          root     fail2ban-server
+          root     kworker/5:0-cgroup_bpf_destroy
+          root     kworker/u24:2-events_unbound
+          root     kworker/3:1-events
+          root     kworker/0:2-events
+          root     kworker/3:3-cgroup_free
+          root     kworker/5:1-events
+          root     kworker/1:0-cgroup_free
+          root     kworker/4:1-cgroup_free
+          root     kworker/0:0-cgroup_free
+          root     kworker/u24:0-flush-8:0
+          root     kworker/2:3-cgroup_free
+          root     kworker/4:0-cgroup_release
+          root     kworker/1:2-cgroup_release
+          root     kworker/0:1-cgroup_free
+          root     kworker/2:1-cgroup_release
+          root     kworker/u24:1-events_unbound
+          root     kworker/4:2-events
+          root     kworker/5:2-cgroup_free
+          root     kworker/2:0-events
+          root     kworker/3:0-cgroup_free
+          root     kworker/1:1-events
+          root     kworker/u24:3-events_unbound
+          ubuntu   systemd
+          root     kworker/5:3
+          root     kworker/5:4-mm_percpu_wq
+          ubuntu   (sd-pam)
+          root     sshd-session
+          ubuntu   sshd-session
+          ubuntu   bash
+          root     sudo
+          root     python3
+          root     python3
+          root     agetty
+          root     psimon
+          xray     xray
+          root     ps
+PASS xray process is owned by user xray {"xray": 1}
+$ /usr/local/bin/xray -test -config /etc/idleleo/conf/xray/config.json (rc=0 0.03s)
+  stdout: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          A unified platform for anti-censorship.
+          2026/12/26 14:45:12.359354 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          2026/12/26 14:45:12.360928 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Configuration OK.
+PASS installed xray -test accepts the config rc=0 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray share --path /etc/idleleo/conf/xray/config.json --host 127.0.0.1 --public-port 8443 --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "uuid": "1a66fd7e-1e6c-5e64-bd09-4ea782d7913f",
+            "email": "me@hey.run",
+            "flow": "xtls-rprx-vision",
+            "host": "127.0.0.1",
+            "port": 8443,
+            "shareUri": "vless://1a66fd7e-1e6c-5e64-bd09-4ea782d7913f@127.0.0.1:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=zDrJxtX00Yoi70d_0oPp7hgq86DgZMOYLrYxRl-ITVs&sid=1809674b3a16f77e&spx=/static/4kyu0xj7.js&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: 127.0.0.1\n    port: 8443\n    uuid: 1a66fd7e-1e6c-5e64-bd09-4ea782d7913f\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: zDrJxtX00Yoi70d_0oPp7hgq86DgZMOYLrYxRl-ITVs\n      short-id: 1809674b3a16f77e\n      spider-x: /static/4kyu0xj7.js\n",
+            "warnings": []
+          }
+PASS share exit 0 rc=0
+PASS shareUri is a vless URI vless://1a66fd7e-1e6c-5e64-bd09-4ea782d7913f@127.0.0.1:8443?encryption=none&flow
+PASS client SOCKS listener ready 127.0.0.1:10808
+$ curl -sS --max-time 15 --socks5-hostname 127.0.0.1:10808 -o /tmp/evidence-final-223-c1f7678/inventory/F01/origin-body.txt -w %{http_code} http://127.0.0.1:18080/f01-probe-cc4b24c0 (rc=0 5.02s)
+  stdout: 200
+PASS real handshake fetched HTTP bytes attempt=1 status=200 bytes=13
+PASS Reality data path works end to end http://127.0.0.1:18080/
+PASS origin saw exactly one tunnelled request hits=1 path=/f01-probe-cc4b24c0
+PASS xray access log records the proxied destination 2026/12/26 14:45:17.595281 from 127.0.0.1:36120 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: me@hey.run
+
+PASS Reality server completed a TLS 1.3 handshake with the local target er=127.0.0.1: [SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)
+tls handshake error peer=127.0.0.1: [SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)
+tls handshake error peer=127.0.0.1: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+
+$ curl -sS --max-time 8 --socks5-hostname 127.0.0.1:10809 -o /tmp/evidence-final-223-c1f7678/inventory/F01/origin-body-wrong-public-key.txt -w %{http_code} http://127.0.0.1:18080/f01-negative-wrong-public-key-cc4b24c0 (rc=56 2.05s)
+  stdout: 000
+  stderr: curl: (56) Recv failure: Connection reset by peer
+PASS negative wrong-public-key is rejected rc=56 status=000 bytes=0
+PASS negative wrong-public-key never reaches the origin hits=0
+$ curl -sS --max-time 8 --socks5-hostname 127.0.0.1:10810 -o /tmp/evidence-final-223-c1f7678/inventory/F01/origin-body-wrong-short-id.txt -w %{http_code} http://127.0.0.1:18080/f01-negative-wrong-short-id-cc4b24c0 (rc=56 2.04s)
+  stdout: 000
+  stderr: curl: (56) Recv failure: Connection reset by peer
+PASS negative wrong-short-id is rejected rc=56 status=000 bytes=0
+PASS negative wrong-short-id never reaches the origin hits=0
+$ curl -sS --max-time 8 --socks5-hostname 127.0.0.1:10811 -o /tmp/evidence-final-223-c1f7678/inventory/F01/origin-body-wrong-server-name.txt -w %{http_code} http://127.0.0.1:18080/f01-negative-wrong-server-name-cc4b24c0 (rc=56 2.04s)
+  stdout: 000
+  stderr: curl: (56) Recv failure: Connection reset by peer
+PASS negative wrong-server-name is rejected rc=56 status=000 bytes=0
+PASS negative wrong-server-name never reaches the origin hits=0
+$ systemctl stop xray (rc=0 0.01s)
+$ systemctl disable xray (rc=0 0.67s)
+  stderr: Removed '/etc/systemd/system/multi-user.target.wants/xray.service'.
+$ systemctl daemon-reload (rc=0 0.55s)
+$ systemctl reset-failed xray (rc=1 0.01s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.

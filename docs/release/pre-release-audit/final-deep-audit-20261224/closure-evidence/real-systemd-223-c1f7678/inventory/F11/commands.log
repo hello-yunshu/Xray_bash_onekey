@@ -1,0 +1,229 @@
+== F11 go=/tmp/f-build-223/idleleo-linux-amd64 bash=/tmp/bash-v337 host=x86_64
+$ systemctl is-system-running (rc=0 0.01s)
+  stdout: running
+PASS systemd is usable running after 0.0s
+$ systemctl stop xray (rc=5 0.01s)
+  stderr: Failed to stop xray.service: Unit xray.service not loaded.
+$ systemctl disable xray (rc=1 0.02s)
+  stderr: Failed to disable unit: Unit xray.service does not exist
+$ systemctl daemon-reload (rc=0 0.53s)
+$ systemctl reset-failed xray (rc=1 0.01s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.
+$ systemctl daemon-reload (rc=0 0.54s)
+$ systemctl enable --now xray (rc=0 0.58s)
+  stderr: Created symlink '/etc/systemd/system/multi-user.target.wants/xray.service' → '/etc/systemd/system/xray.service'.
+PASS probe unit enabled and started rc=0
+$ /tmp/f-build-223/idleleo-linux-amd64 service status --json (rc=0 0.07s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "active",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS service status exit 0 rc=0
+PASS status reports xray active active
+PASS status reports xray enabled enabled
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.01s)
+  stdout: Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Consumed 2.095s CPU time over 17h 5min 56.112s wall clock time, 37.8M memory peak.
+          Dec 26 14:45:11 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: A unified platform for anti-censorship.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.887090 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.888791 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800739]: idleleo-f11-start 1798267539179974339
+PASS journal contains the probe start marker count=1
+$ /tmp/f-build-223/idleleo-linux-amd64 service restart --container --json (rc=0 0.03s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "restart",
+            "unit": "xray.service",
+            "systemctl": "systemctl restart xray.service",
+            "exitCode": 0
+          }
+PASS service restart exit 0 rc=0 
+PASS restart report action restart
+PASS restart targets xray.service xray.service
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.01s)
+  stdout: Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Consumed 2.095s CPU time over 17h 5min 56.112s wall clock time, 37.8M memory peak.
+          Dec 26 14:45:11 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: A unified platform for anti-censorship.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.887090 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.888791 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800739]: idleleo-f11-start 1798267539179974339
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.01s)
+  stdout: Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Consumed 2.095s CPU time over 17h 5min 56.112s wall clock time, 37.8M memory peak.
+          Dec 26 14:45:11 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: A unified platform for anti-censorship.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.887090 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.888791 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800739]: idleleo-f11-start 1798267539179974339
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800769]: idleleo-f11-start 1798267539278661965
+PASS restart added exactly one start 1 -> 2
+$ /tmp/f-build-223/idleleo-linux-amd64 service stop --container --json (rc=0 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "stop",
+            "unit": "xray.service",
+            "systemctl": "systemctl stop xray.service",
+            "exitCode": 0
+          }
+PASS service stop exit 0 rc=0
+$ /tmp/f-build-223/idleleo-linux-amd64 service status --json (rc=0 0.06s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "inactive",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS status reports xray inactive inactive
+$ /tmp/f-build-223/idleleo-linux-amd64 service start --container --json (rc=0 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "start",
+            "unit": "xray.service",
+            "systemctl": "systemctl start xray.service",
+            "exitCode": 0
+          }
+PASS service start exit 0 rc=0
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.01s)
+  stdout: Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Consumed 2.095s CPU time over 17h 5min 56.112s wall clock time, 37.8M memory peak.
+          Dec 26 14:45:11 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: A unified platform for anti-censorship.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.887090 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.888791 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800739]: idleleo-f11-start 1798267539179974339
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800769]: idleleo-f11-start 1798267539278661965
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.01s)
+  stdout: Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Consumed 2.095s CPU time over 17h 5min 56.112s wall clock time, 37.8M memory peak.
+          Dec 26 14:45:11 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: A unified platform for anti-censorship.
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.887090 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.888791 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800739]: idleleo-f11-start 1798267539179974339
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800769]: idleleo-f11-start 1798267539278661965
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800811]: idleleo-f11-start 1798267539906984854
+PASS start added exactly one start 2 -> 3
+$ /tmp/f-build-223/idleleo-linux-amd64 service logs --lines 100 --json (rc=0 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "unit": "xray.service",
+            "lines": 100,
+            "journalctl": "journalctl -u xray.service -n 100 --no-pager",
+            "output": "Dec 26 14:45:07 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 26 14:45:07 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 26 14:45:07 ubuntu-lts systemd[1]: xray.service: Consumed 2.095s CPU time over 17h 5min 56.112s wall clock time, 37.8M memory peak.\nDec 26 14:45:11 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 26 14:45:11 ubuntu-lts xray[2796553]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)\nDec 26 14:45:11 ubuntu-lts xray[2796553]: A unified platform for anti-censorship.\nDec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.887090 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 26 14:45:11 ubuntu-lts xray[2796553]: 2026/12/26 14:45:11.888791 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 26 14:45:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 26 14:45:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 26 14:45:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800739]: idleleo-f11-start 1798267539179974339\nDec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800769]: idleleo-f11-start 1798267539278661965\nDec 26 14:45:39 ubuntu-lts systemd[1]: Stopping xray.service - idleleo preview F11 probe...\nDec 26 14:45:39 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 26 14:45:39 ubuntu-lts systemd[1]: Stopped xray.service - idleleo preview F11 probe.\nDec 26 14:45:39 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.\nDec 26 14:45:39 ubuntu-lts idleleo-f11-probe[2800811]: idleleo-f11-start 1798267539906984854"
+          }
+PASS service logs exit 0 rc=0
+PASS logs target xray.service xray.service
+PASS logs include the probe marker 
+$ /tmp/f-build-223/idleleo-linux-amd64 service restart --unit sshd --container --json (rc=2 0.01s)
+  stderr: unit "sshd" is not managed by idleleo
+PASS unmanaged unit refused with exit 2 rc=2
+PASS unmanaged unit error is explicit unit "sshd" is not managed by idleleo
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F11/sandbox-root service status --json (rc=2 0.01s)
+  stderr: service commands operate on the real system only (--root must be /)
+PASS sandbox root refused with exit 2 rc=2
+PASS sandbox refusal is explicit service commands operate on the real system only (--root must be /)
+$ systemctl stop xray (rc=0 0.02s)
+$ systemctl disable xray (rc=0 0.58s)
+  stderr: Removed '/etc/systemd/system/multi-user.target.wants/xray.service'.
+$ systemctl daemon-reload (rc=0 0.53s)
+$ systemctl reset-failed xray (rc=1 0.01s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.

@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25T19:33:45Z",
+ "generated_at": "2026-12-26T08:31:53Z",
  "root": "measured-rework-20261224",
  "checksum_file": "SHA256SUMS",
  "file_count": 491,
- "total_bytes": 2255333,
+ "total_bytes": 2256775,
  "excluded": [],
  "files": [
   {
@@ -1608,8 +1608,8 @@
   },
   {
    "path": "gates/sha256sum-check.log",
-   "sha256": "e3caba5a8d7a22725323eb92ba41900253edb3a4f5f03074f4864a4980152c8f",
-   "size": 683
+   "sha256": "10f1117c5b5594dfd9fc276fa991899623032c85af609f14607f5ec9fbdf7a5d",
+   "size": 950
   },
   {
    "path": "measurement-results.json",
@@ -1623,8 +1623,8 @@
   },
   {
    "path": "regenerate_evidence_checksums.py",
-   "sha256": "51fbd098c3f22498e686a67c95fc54eae52baa835d05e30778e8b5bd76aa2f04",
-   "size": 8233
+   "sha256": "9e95b93b8ea0dfb08ae746cc32827b29b2000c2ba73066c7dd93adb27d095186",
+   "size": 8593
   },
   {
    "path": "regenerate_full_run.py",
@@ -1633,23 +1633,23 @@
   },
   {
    "path": "run_local_gates.py",
-   "sha256": "ce66074225c48f7753e6558565bfd17d2464757d7a870b5520163ad84aa44b86",
-   "size": 7180
+   "sha256": "28f99647686cbad1ded1180766e15a5743a60a983831f923602d2c21c5b44f29",
+   "size": 7761
   },
   {
    "path": "run_measured_probes.py",
-   "sha256": "8cbab5ea7c78eeb790846c76383113faa23e76a29fd90aa898538919a404304d",
-   "size": 271438
+   "sha256": "657879406af52a3d5f5f6a87681032061a2c1aff1977be0c121af977ea3ef935",
+   "size": 271515
   },
   {
    "path": "run_test_backlog.py",
-   "sha256": "b77c2fa546ec7241fee7fa030bb877b649caced834916aa444a08b260ce22399",
-   "size": 12429
+   "sha256": "8971c180a27001939c5c02791b34f24635bb9dd8e6a44336a07979592306608b",
+   "size": 12498
   },
   {
    "path": "scan_evidence_ansi.py",
-   "sha256": "9a47a1bd13145247d1888cbd26cb403c8d0908d80c05f9d7511cf3c688a9f00d",
-   "size": 3102
+   "sha256": "5512ea071edddbc338275a8623920f6572bcbbf3577613473b32f0fd07d67e61",
+   "size": 3190
   },
   {
    "path": "sec01-live/SHA256SUMS",

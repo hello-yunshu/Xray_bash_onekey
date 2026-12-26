@@ -76,7 +76,9 @@ BIN_CAND: Path
 BINARY_SHA: dict[str, str] = {}
 STARTED_AT = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
-ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)|\x1b[()#][0-9A-Za-z]|\x1b[@-Z\\-_]")
+ESC = chr(27)
+BEL = chr(7)
+ANSI_RE = re.compile(ESC + r"\[[0-9;?]*[ -/]*[@-~]|" + ESC + r"\][^" + BEL + r"]*(?:" + BEL + r"|" + ESC + r"\\)|" + ESC + r"[()#][0-9A-Za-z]|" + ESC + r"[@-Z\\-_]")
 CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 PRIVATE_KEY_RES = [
     re.compile(r'("(?:privateKey|private_key|key)"\s*:\s*")([^"]+)(")', re.I),

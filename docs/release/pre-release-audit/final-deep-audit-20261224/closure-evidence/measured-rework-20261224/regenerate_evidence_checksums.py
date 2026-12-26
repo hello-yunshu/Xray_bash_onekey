@@ -7,6 +7,10 @@ Targets (all relative to ``closure-evidence/``):
   gate02-vm87-3047/SHA256SUMS
   real-systemd-223-3047/SHA256SUMS
   real-systemd-223-3047/inventory/checksums.sha256
+  arm64-qemu-87-c1f7678/SHA256SUMS
+  gate02-vm87-c1f7678/SHA256SUMS
+  real-systemd-223-c1f7678/SHA256SUMS
+  real-systemd-223-c1f7678/inventory/checksums.sha256
   measured-rework-20261224/SHA256SUMS
 
 For each target directory the script writes
@@ -48,6 +52,10 @@ TARGETS = [
     ("gate02-vm87-3047", "SHA256SUMS"),
     ("real-systemd-223-3047/inventory", "checksums.sha256"),
     ("real-systemd-223-3047", "SHA256SUMS"),
+    ("arm64-qemu-87-c1f7678", "SHA256SUMS"),
+    ("gate02-vm87-c1f7678", "SHA256SUMS"),
+    ("real-systemd-223-c1f7678/inventory", "checksums.sha256"),
+    ("real-systemd-223-c1f7678", "SHA256SUMS"),
     ("measured-rework-20261224", "SHA256SUMS"),
 ]
 # Nested manifests are archived data (hashed by the parent manifest).  They are

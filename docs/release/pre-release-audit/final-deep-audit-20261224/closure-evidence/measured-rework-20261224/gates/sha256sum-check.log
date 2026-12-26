@@ -6,7 +6,11 @@ arm64-qemu-87-3047/SHA256SUMS: rc=0 failed=0 listed=9 ok
 gate02-vm87-3047/SHA256SUMS: rc=0 failed=0 listed=31 ok
 real-systemd-223-3047/inventory/checksums.sha256: rc=0 failed=0 listed=1056 ok
 real-systemd-223-3047/SHA256SUMS: rc=0 failed=0 listed=1066 ok
-measured-rework-20261224/SHA256SUMS: rc=0 failed=0 listed=490 ok
+arm64-qemu-87-c1f7678/SHA256SUMS: rc=0 failed=0 listed=6 ok
+gate02-vm87-c1f7678/SHA256SUMS: rc=0 failed=0 listed=33 ok
+real-systemd-223-c1f7678/inventory/checksums.sha256: rc=0 failed=0 listed=1061 ok
+real-systemd-223-c1f7678/SHA256SUMS: rc=0 failed=0 listed=1071 ok
+measured-rework-20261224/SHA256SUMS: rc=0 failed=0 listed=491 ok
 
 result: ALL PASS (0 FAILED)
-generated_at_utc: 2026-12-25T19:33:44Z
+generated_at_utc: 2026-12-26T08:31:52Z

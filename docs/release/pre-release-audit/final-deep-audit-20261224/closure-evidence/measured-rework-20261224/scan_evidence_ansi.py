@@ -27,6 +27,9 @@ DEFAULT_ROOTS = [
     "real-systemd-223-3047",
     "gate02-vm87-3047",
     "arm64-qemu-87-3047",
+    "real-systemd-223-c1f7678",
+    "gate02-vm87-c1f7678",
+    "arm64-qemu-87-c1f7678",
 ]
 BINARY_SUFFIXES = {
     ".gz", ".tgz", ".tar", ".zip", ".xz", ".zst", ".bin", ".pyc", ".png", ".jpg",

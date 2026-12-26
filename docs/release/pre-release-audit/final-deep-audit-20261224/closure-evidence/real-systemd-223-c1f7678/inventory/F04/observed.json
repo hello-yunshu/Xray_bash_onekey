@@ -1,0 +1,186 @@
+{
+  "bash": {
+    "goPrimarySha256": "33f65762f47313155aa21045414c7c6c69ec293dfd2fcbb6f2561922a68b3ceb",
+    "goRejectSha256": "26d9a2d48f22ec9b70210c171a1c8abdeea103663328309b45f7988f12862e2d",
+    "isolateSha256": "e8776907851f3fa1674a0a9f1f097003e0b59ae4ba2e31d658692cd8d1064b34",
+    "markers": {
+      "conf-isolate": "0",
+      "conf-reject": "0",
+      "names": "0",
+      "names-reject": "0",
+      "names-stale": "0",
+      "port-primary": "0",
+      "port-secondary": "0",
+      "profile-primary": "0",
+      "profile-secondary": "0",
+      "servers": "0",
+      "servers-reject": "0"
+    },
+    "primaryPort": 9443,
+    "profiles": {
+      "primary": [
+        "Reality",
+        "on",
+        "on",
+        "off",
+        "None",
+        "primary",
+        "Nginx+Reality+Balance"
+      ],
+      "secondary": [
+        "Reality",
+        "off",
+        "on",
+        "off",
+        "None",
+        "secondary",
+        "Reality+Balance"
+      ]
+    },
+    "rejectSha256": "5f6a443777cd22125d068e021dae0b4c7b12b97ada8b4c0c819db5feadd0b3ef",
+    "secondaryPort": 8443
+  },
+  "environment": {
+    "nginx": "nginx version: nginx/1.28.3 (Ubuntu)",
+    "xray": "Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)"
+  },
+  "generated": {
+    "backends": {
+      "fragments": [
+        "03-isolate.conf",
+        "10.0.0.2.realityServers",
+        "10.0.0.3.realityServers",
+        "127.0.0.1.realityServers",
+        "example.com.serverNames"
+      ]
+    },
+    "primary": {
+      "fragments": [
+        "03-isolate.conf",
+        "127.0.0.1.realityServers",
+        "example.com.serverNames"
+      ],
+      "listen": "0.0.0.0",
+      "nginxSha256": "33f65762f47313155aa21045414c7c6c69ec293dfd2fcbb6f2561922a68b3ceb",
+      "ports": [
+        9443,
+        8443
+      ],
+      "share": "vless://eeeeeeee-4444-4444-8444-444444444444@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=nzg1XztFnibGnp_U4krkSio_ktKG6rSUe9ZqL1ad7Gc&sid=abcd1234&type=raw#idleleo-reality-balance"
+    },
+    "reject": {
+      "fragments": [
+        "127.0.0.1.realityServers",
+        "example.com.serverNames"
+      ],
+      "nginxSha256": "26d9a2d48f22ec9b70210c171a1c8abdeea103663328309b45f7988f12862e2d"
+    },
+    "secondary": {
+      "listen": "0.0.0.0",
+      "nginx": false,
+      "port": 8443,
+      "share": "vless://eeeeeeee-4444-4444-8444-444444444444@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=HrRIIlRNn0uxrY8mLFsoDznV4Xrur4SD-phYVdqeIGY&sid=abcd1234&type=raw#idleleo-reality-balance"
+    }
+  },
+  "nginxTest": {
+    "S1 primary": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S1-primary/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S1-primary/main.conf test is successful\n"
+    },
+    "S3 reject": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S3-reject/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S3-reject/main.conf test is successful\n"
+    },
+    "S4 backends": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S4-backends/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S4-backends/main.conf test is successful\n"
+    },
+    "S4 ipv6": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S4-ipv6/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S4-ipv6/main.conf test is successful\n"
+    },
+    "S5 public port": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S5-public-port/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S5-public-port/main.conf test is successful\n"
+    },
+    "S6 bash isolate": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S6-bash-isolate/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S6-bash-isolate/main.conf test is successful\n"
+    },
+    "S6 bash reject": {
+      "adaptation": "load_module /usr/lib/nginx/modules/ngx_stream_module.so",
+      "rc": 0,
+      "rewrites": [
+        "/etc/idleleo/conf/nginx",
+        "/usr/local/nginx/logs"
+      ],
+      "tail": "nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S6-bash-reject/main.conf syntax is ok\nnginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F04/f04-work/nginx-runs/S6-bash-reject/main.conf test is successful\n"
+    }
+  },
+  "rejections": {
+    "decoy": "\u64cd\u4f5c\u88ab\u62d2\u7edd\u3002\u8bf7\u67e5\u770b\u4e0b\u65b9\u539f\u59cb\u8bca\u65ad\uff1b\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u53d8\u66f4\u5df2\u5b8c\u6210\u3002\nunknown-sni-policy decoy needs pre-existing decoy cert/site artifacts and is not generated by the Go CLI\n",
+    "secondary-backend": "\u64cd\u4f5c\u88ab\u62d2\u7edd\u3002\u8bf7\u67e5\u770b\u4e0b\u65b9\u539f\u59cb\u8bca\u65ad\uff1b\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u53d8\u66f4\u5df2\u5b8c\u6210\u3002\nreality-balance secondary has no Nginx front; --backend is primary only\n"
+  },
+  "xrayTest": {
+    "S1 primary config": {
+      "config": "/tmp/f04-work-a3bahs4w/primary-default/config.json",
+      "rc": 0,
+      "tail": "nfig.json Format:json}\n2026/12/26 14:45:31.345539 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nConfiguration OK.\n"
+    },
+    "S2 secondary config": {
+      "config": "/tmp/f04-work-a3bahs4w/secondary-default/config.json",
+      "rc": 0,
+      "tail": "nfig.json Format:json}\n2026/12/26 14:45:31.407773 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nConfiguration OK.\n"
+    },
+    "S3 reject config": {
+      "config": "/tmp/f04-work-a3bahs4w/primary-reject/config.json",
+      "rc": 0,
+      "tail": "nfig.json Format:json}\n2026/12/26 14:45:31.475455 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nConfiguration OK.\n"
+    },
+    "S4 backends config": {
+      "config": "/tmp/f04-work-a3bahs4w/primary-backends/config.json",
+      "rc": 0,
+      "tail": "nfig.json Format:json}\n2026/12/26 14:45:31.599303 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nConfiguration OK.\n"
+    },
+    "S6 bash primary template": {
+      "config": "/tmp/f04-work-a3bahs4w/bash/xray-primary.json",
+      "rc": 0,
+      "tail": "mary.json Format:json}\n2026/12/26 14:45:32.855576 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nConfiguration OK.\n"
+    },
+    "S6 bash secondary template": {
+      "config": "/tmp/f04-work-a3bahs4w/bash/xray-secondary.json",
+      "rc": 0,
+      "tail": "dary.json Format:json}\n2026/12/26 14:45:32.883103 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nConfiguration OK.\n"
+    }
+  }
+}

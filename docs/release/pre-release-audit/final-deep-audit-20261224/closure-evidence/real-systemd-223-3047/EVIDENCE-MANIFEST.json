@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:33:37Z",
+ "generated_at": "2026-12-26T08:31:06Z",
  "root": "real-systemd-223-3047",
  "checksum_file": "SHA256SUMS",
  "file_count": 1066,
@@ -18,7 +18,7 @@
   },
   {
    "path": "inventory/EVIDENCE-MANIFEST.json",
-   "sha256": "fb99ad9004abf6b9381e6c202e2e255adda2386c28c90850e9cbf130fb38d9eb",
+   "sha256": "e6606333685de87df34e44f34d4181b00915e6033b88803eff22e6e739f9cdfa",
    "size": 170248
   },
   {

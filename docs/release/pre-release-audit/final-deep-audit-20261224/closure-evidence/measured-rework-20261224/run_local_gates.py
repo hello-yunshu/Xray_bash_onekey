@@ -50,7 +50,9 @@ def _pick_go() -> str:
 
 GO = _pick_go()
 GOTOOL = str(Path(GO).with_name("gofmt")) if Path(GO).with_name("gofmt").exists() else "gofmt"
-ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]")
+ESC = chr(27)
+BEL = chr(7)
+ANSI_RE = re.compile(ESC + r"\[[0-9;?]*[ -/]*[@-~]|" + ESC + r"\][^" + BEL + r"]*(?:" + BEL + r"|" + ESC + r"\\)|" + ESC + r"[@-Z\\-_]")
 CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 
@@ -62,8 +64,10 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", "-C", str(REPO), *args], text=True).strip()
 
 
-COMMIT = git("rev-parse", "HEAD")
-TREE = git("rev-parse", "HEAD^{tree}")
+CANDIDATE_COMMIT = "c1f76783f817581d439bc4c2b35e58788dcba9c2"
+WORKTREE_HEAD = git("rev-parse", "HEAD")
+COMMIT = CANDIDATE_COMMIT
+TREE = git("rev-parse", f"{CANDIDATE_COMMIT}^{{tree}}")
 
 
 def clean(text: str) -> str:
@@ -80,6 +84,7 @@ def write_gate(name: str, command: str, body: str, rc: int, started: str, note: 
         f"candidate_commit: {COMMIT}",
         f"product_commit: {COMMIT}",
         f"source_tree_hash: {TREE}",
+        f"gate_worktree_head: {WORKTREE_HEAD}",
         f"started_at_utc: {started}",
         f"command: {command}",
     ]
@@ -111,13 +116,18 @@ def main() -> int:
         print("error: working tree is not clean; refusing to capture gate logs", file=sys.stderr)
         print(dirty, file=sys.stderr)
         return 2
+    product_diff = git("diff", CANDIDATE_COMMIT, WORKTREE_HEAD, "--", ".", ":(exclude)docs")
+    if product_diff:
+        print("error: product/test source differs from frozen candidate F", file=sys.stderr)
+        print(product_diff, file=sys.stderr)
+        return 2
     todo = [x.strip() for x in args.only.split(",") if x.strip()]
     failures: list[str] = []
 
     # The status snapshot must come from a clean tree, so capture it first.
     status_text = git("status", "--short", "--branch")
     write_gate("git-status-snapshot", "git status --short --branch", status_text, 0, now(),
-               note="captured on the final commit before any gate log was written; working tree clean (no tracked modifications, no untracked files)")
+               note="captured on the clean worktree before any gate log was written; working tree clean (no tracked modifications, no untracked files); product/test source equals frozen candidate F")
 
     def want(name: str) -> bool:
         return not todo or name in todo
@@ -139,15 +149,15 @@ def main() -> int:
         ("i18n-translate-check", "python3 i18n/tools/translate_go.py --check", None, 600),
         ("i18n-unittest", "python3 -m unittest discover -s i18n/tests", None, 1800),
         ("i18n-archive-standalone", i18n_archive,
-         f"git archive {COMMIT} export has no .git; a fresh local git repo was initialized solely to provide the tracked-file enumeration required by check_go_user_messages.py; no source repository metadata is reused",
+         f"git archive {COMMIT} export of frozen candidate F has no .git; a fresh local git repo was initialized solely to provide the tracked-file enumeration required by check_go_user_messages.py; no source repository metadata is reused",
          1800),
         ("recompute-stats", "python3 docs/release/pre-release-audit/final-deep-audit-20261224/recompute_stats.py", None, 600),
         ("git-diff-check", "git diff --check", None, 300),
         ("ansi-scan", f"python3 {HERE / 'scan_evidence_ansi.py'}",
-         "scans the four closure evidence trees (measured-rework-20261224, real-systemd-223-3047, gate02-vm87-3047, arm64-qemu-87-3047) for ESC/C0 control bytes in text files and for symlinks; binary archives/certificates are listed as skipped",
+         "scans measured-rework-20261224, both old -3047 trees and the F-rerun -c1f7678 trees for ESC/C0 control bytes in text files and for symlinks; binary archives/certificates are listed as skipped",
          1800),
         ("evidence-hygiene", "python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .",
-         "scan covers the complete final evidence tree at candidate commit; allowlist values are documented inline in tests/go-parity/parity/scripts/evidence_hygiene_allowlist.txt",
+         "scan covers the complete final evidence tree on the clean worktree whose product/test source equals frozen candidate F; allowlist values are documented inline in tests/go-parity/parity/scripts/evidence_hygiene_allowlist.txt",
          3600),
     ]
     for name, cmd, note, timeout in steps:

@@ -1,0 +1,9 @@
+{
+  "action": "up-to-date",
+  "installPath": "/tmp/evidence-final-223-c1f7678/inventory/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:55537/manifest.json",
+  "newVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "platform": "linux-amd64",
+  "previousVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "schemaVersion": 1
+}

@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-26T06:46:07Z",
+      "detail": "statsquery exit 1: failed to dial 127.0.0.1:42867",
+      "job": "stats-collect",
+      "result": "failed"
+    }
+  ],
+  "root": "/tmp/evidence-final-223-c1f7678/inventory/F15/stats-work/schedule-root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-26T06:46:07Z"
+}

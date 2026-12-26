@@ -1,0 +1,11 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+PASS install writes real metadata and a running unit: {'configSha256': '545d8844e257916a1e2e1b363d753821a35a8419b680e6816551ca902484f0c5', 'pid': 2812613}
+PASS port change commits, refreshes metadata and restarts the service: {'port': 18444, 'sha': 'd26b3893da0cfafae556e9c3bde55b2c74644d50f624079c2357854e5fcea7fe', 'pid': 2812715}
+PASS user add commits, updates metadata and restarts the service: {'email': 'realroot@example.com', 'uuid': 'a8da2583-292e-5757-a712-a14813ca73ac'}
+PASS user remove commits, updates metadata and restarts the service: {'email': 'realroot@example.com'}
+PASS --fault is refused on the real root without any write: rc=2, sandbox-only, no writes, recover converged
+PASS xray -test failure leaves the old config and converges: {'journal': 'REJECTED', 'recover': 'none'}
+PASS service restart failure rolls back and converges: {'journal': 'ROLLED_BACK', 'recover': 'none'}
+PASS SIGKILL mid-transaction rolls back through change recover: {'killedPid': 2812909, 'recover': 'rolled-back'}
+REALROOT RESULT: PASS (8 passed, 0 failed) evidence=/work/evidence/realroot-result.json
+RC=0

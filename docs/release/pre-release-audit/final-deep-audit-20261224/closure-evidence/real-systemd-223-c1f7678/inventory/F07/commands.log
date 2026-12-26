@@ -1,0 +1,486 @@
+== F07 go=/tmp/f-build-223/idleleo-linux-amd64 bash=/tmp/bash-v337 host=x86_64
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/gen1.json --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 8443,
+            "publicPort": 8443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+            "idc": "c6c0d148bc15bf26",
+            "spiderX": "/api/status/s3tozzo8",
+            "shortId": "01f00c117abd480c",
+            "shortIds": [
+              "01f00c117abd480c"
+            ],
+            "privateKey": "mCbyQZH1rCwHXhZB6souJ1chA0ZDWN1jtXUZ9rruMxs",
+            "publicKey": "uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=01f00c117abd480c&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: e5bc11d6-8358-5e25-ac0d-1d8020655e62\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE\n      short-id: 01f00c117abd480c\n",
+            "warnings": []
+          }
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/gen2.json --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 8443,
+            "publicPort": 8443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "ae89e4cd-c8b3-5acb-8505-ddc61e7374d3",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "ae89e4cd-c8b3-5acb-8505-ddc61e7374d3",
+            "idc": "7a72ca8c54deeeb9",
+            "spiderX": "/api/status/5kixgcqb",
+            "shortId": "b2b721f7dbedd237",
+            "shortIds": [
+              "b2b721f7dbedd237"
+            ],
+            "privateKey": "7lBpuf3sIMNHLQjMUCtYg61Qlx7MqOm-Hekodpdsc_k",
+            "publicKey": "TfErDVPtiOHIOmPeeI2A7Xl7QGPnziisfiR0hVtffA4",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://ae89e4cd-c8b3-5acb-8505-ddc61e7374d3@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=TfErDVPtiOHIOmPeeI2A7Xl7QGPnziisfiR0hVtffA4&sid=b2b721f7dbedd237&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: ae89e4cd-c8b3-5acb-8505-ddc61e7374d3\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: TfErDVPtiOHIOmPeeI2A7Xl7QGPnziisfiR0hVtffA4\n      short-id: b2b721f7dbedd237\n",
+            "warnings": []
+          }
+PASS generate#1 rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+   
+PASS generate#1 wrote config /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/gen1.json
+PASS generate#2 wrote config /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/gen2.json
+PASS auto shortId is 16 lowercase hex (Bash parity) 01f00c117abd480c
+PASS two runs generate different shortId 01f00c117abd480c != b2b721f7dbedd237
+PASS runtime config shortIds equals generated value ["01f00c117abd480c"]
+PASS JSON shortIds mirrors config 
+PASS share URI scheme is vless vless
+PASS share URI carries the client UUID 
+PASS share URI host/port example.com:8443
+PASS share URI sid equals generated shortId ['01f00c117abd480c']
+PASS share URI security=reality 
+PASS share URI flow 
+PASS share URI default fingerprint is chrome 
+PASS share URI type=raw 
+PASS share URI has no target (Bash template does) dict_keys(['encryption', 'flow', 'security', 'sni', 'fp', 'pbk', 'sid', 'type'])
+PASS auto generate does not invent spiderX 
+PASS share URI public key is 43-char base64url 
+PASS generated config mode is 0600 0o600
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/sid16.json --short-id 1111111111111111 --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 8443,
+            "publicPort": 8443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "9e010039-d32c-5a40-8561-3e1562cbbfba",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "9e010039-d32c-5a40-8561-3e1562cbbfba",
+            "idc": "24b4f96d09bdcb4a",
+            "spiderX": "/assets/kahp2trr.css",
+            "shortId": "1111111111111111",
+            "shortIds": [
+              "1111111111111111"
+            ],
+            "privateKey": "xpGmKH2zBPkjFrpGfN3xYmIEDS0TtJJc_ieoCQBOuXs",
+            "publicKey": "nVX3cUb3dlvCdr-kfAKbCSW8RMHu4BSOYxDexF1_Lmg",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://9e010039-d32c-5a40-8561-3e1562cbbfba@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=nVX3cUb3dlvCdr-kfAKbCSW8RMHu4BSOYxDexF1_Lmg&sid=1111111111111111&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: 9e010039-d32c-5a40-8561-3e1562cbbfba\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: nVX3cUb3dlvCdr-kfAKbCSW8RMHu4BSOYxDexF1_Lmg\n      short-id: 1111111111111111\n",
+            "warnings": []
+          }
+PASS explicit 16-hex shortId accepted {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+ 
+PASS explicit shortId echoed 1111111111111111
+PASS explicit shortId written to config 
+PASS explicit shortId in share URI 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/sid4.json --short-id abcd --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 8443,
+            "publicPort": 8443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "5b40fed0-5825-5c7c-8e52-939014d61fcc",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "5b40fed0-5825-5c7c-8e52-939014d61fcc",
+            "idc": "fda84c394b57ad4f",
+            "spiderX": "/static/nwz5lf30.js",
+            "shortId": "abcd",
+            "shortIds": [
+              "abcd"
+            ],
+            "privateKey": "bIiu4edY3Pf5Q0qeh6cX2yG2QSoZJyG9svQJFi6DZfE",
+            "publicKey": "XPPTnultGqbFRlMlb5Kpsb9z4nGJaVO6itr9bZJHDyE",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://5b40fed0-5825-5c7c-8e52-939014d61fcc@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=XPPTnultGqbFRlMlb5Kpsb9z4nGJaVO6itr9bZJHDyE&sid=abcd&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: 5b40fed0-5825-5c7c-8e52-939014d61fcc\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: XPPTnultGqbFRlMlb5Kpsb9z4nGJaVO6itr9bZJHDyE\n      short-id: abcd\n",
+            "warnings": []
+          }
+PASS 4-hex shortId accepted (Bash requires 16) {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+ 
+PASS 4-hex shortId persisted 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/bad-odd.json --short-id abc (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId must be 1-16 hex characters with even length (or empty)
+PASS invalid shortId (odd) rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (odd) writes no file 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/bad-too_long.json --short-id 0123456789abcdef0 (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId must be 1-16 hex characters with even length (or empty)
+PASS invalid shortId (too_long) rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (too_long) writes no file 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/bad-not_hex.json --short-id zzzz (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId must be 1-16 hex characters with even length (or empty)
+PASS invalid shortId (not_hex) rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (not_hex) writes no file 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/bad-space.json --short-id ab cd (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId must be 1-16 hex characters with even length (or empty)
+PASS invalid shortId (space) rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length (or empty)
+
+PASS invalid shortId (space) writes no file 
+$ /tmp/f-build-223/idleleo-linux-amd64 xray generate --mode reality --domain example.com --port 8443 --out /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/sid-empty.json --short-id  --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "port": 8443,
+            "publicPort": 8443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "1a003fab-ce74-5ea3-bc5c-861dddc6bfa3",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "1a003fab-ce74-5ea3-bc5c-861dddc6bfa3",
+            "idc": "55edf080d9291b7c",
+            "spiderX": "/assets/cae4ucea.css",
+            "shortId": "004b4fc007d182d4",
+            "shortIds": [
+              "004b4fc007d182d4"
+            ],
+            "privateKey": "dsX155pTDrOEuB4VUgEVURyshW6xKT0sb-ZmkFglbKo",
+            "publicKey": "QggtCXGintiqBC4SUsTgz5apRlXBSVYJpZk7Y5VQJD8",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://1a003fab-ce74-5ea3-bc5c-861dddc6bfa3@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=QggtCXGintiqBC4SUsTgz5apRlXBSVYJpZk7Y5VQJD8&sid=004b4fc007d182d4&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: 1a003fab-ce74-5ea3-bc5c-861dddc6bfa3\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: QggtCXGintiqBC4SUsTgz5apRlXBSVYJpZk7Y5VQJD8\n      short-id: 004b4fc007d182d4\n",
+            "warnings": []
+          }
+PASS empty shortId falls back to auto generation {
+  "mode": "reality",
+  "transport": "raw",
+  "port": 8443,
+  "publicPort": 8443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "1a
+PASS empty shortId produced 16-hex value 004b4fc007d182d4
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray user add --sandbox /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root --validator /bin/true --service /bin/true --email sid@example.invalid --json --short-id 2222222222222222 (rc=0 0.02s)
+  stdout: {
+            "entry": {
+              "id": "1798267534482020088-2799644",
+              "state": "COMMITTED",
+              "target": "/tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "f737024d2ce852f3049c755aac2ceceb28700d6ab9c62942d18f9b73ef0342e9",
+              "newSha256": "f4139afc3d9e118cfd6917dd22d260a2f32c5a7164969272059bb6b365c39b1c",
+              "startedAt": "2026-12-26T06:45:34Z",
+              "updatedAt": "2026-12-26T06:45:34Z"
+            },
+            "user": {
+              "index": 1,
+              "uuid": "a25217a1-4c65-59e2-8ccb-4d36a1caaf76",
+              "email": "sid@example.invalid",
+              "flow": "xtls-rprx-vision",
+              "level": 0,
+              "primary": false
+            },
+            "warnings": [
+              "share-info: --host is required to render a Reality share link: reality serverNames (example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ]
+          }
+PASS user add --short-id rc=0 {
+  "entry": {
+    "id": "1798267534482020088-2799644",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "se
+PASS user add transaction COMMITTED COMMITTED
+PASS user add returned the new client 
+PASS user add appends the shortId ["01f00c117abd480c", "2222222222222222"]
+PASS user add appends exactly one client 2
+PASS user add leaves non-user fields unchanged 
+PASS user add keeps config mode 0640 0o640
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray user add --sandbox /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root --validator /bin/true --service /bin/true --email nosid@example.invalid --json (rc=0 0.01s)
+  stdout: {
+            "entry": {
+              "id": "1798267534496800397-2799656",
+              "state": "COMMITTED",
+              "target": "/tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+              "servicePath": "/bin/true",
+              "oldSha256": "f4139afc3d9e118cfd6917dd22d260a2f32c5a7164969272059bb6b365c39b1c",
+              "newSha256": "9836c25190171e0190a6b311f661affde3f32106f7f45a25f5ee91c5c9975545",
+              "startedAt": "2026-12-26T06:45:34Z",
+              "updatedAt": "2026-12-26T06:45:34Z"
+            },
+            "user": {
+              "index": 2,
+              "uuid": "164a8ed8-f69f-5978-aefd-ac217c2adfff",
+              "email": "nosid@example.invalid",
+              "flow": "xtls-rprx-vision",
+              "level": 0,
+              "primary": false
+            },
+            "warnings": [
+              "share-info: --host is required to render a Reality share link: reality serverNames (example.com) are the SNI/camouflage identity, not the public address clients dial"
+            ]
+          }
+PASS user add without --short-id rc=0 {
+  "entry": {
+    "id": "1798267534496800397-2799656",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+    "se
+PASS user add without shortId mints a fresh 16-hex sID (U02/U11) ["01f00c117abd480c", "2222222222222222", "aef7a804c7c5f9c6"]
+PASS plain user add appended a client 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray user add --sandbox /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root --validator /bin/true --service /bin/true --email dup@example.invalid --json --short-id 2222222222222222 (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId already present
+PASS duplicate shortId rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId already present
+
+PASS duplicate shortId is named in the error 
+PASS duplicate shortId writes nothing 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray user add --sandbox /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root --validator /bin/true --service /bin/true --email bad@example.invalid --json --short-id abc (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          shortId must be 1-16 hex characters with even length
+PASS invalid shortId on user add rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+shortId must be 1-16 hex characters with even length
+
+PASS invalid shortId on user add writes nothing 
+PASS no transaction leftovers after refusals []
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/ws-root xray user add --sandbox /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/ws-root --validator /bin/true --service /bin/true --email reality-only@example.invalid --json --short-id 2222222222222222 (rc=2 0.03s)
+  stderr: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+          --short-id requires a Reality inbound
+PASS --short-id on a non-Reality inbound rc=2 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+--short-id requires a Reality inbound
+
+PASS non-Reality refusal explains the requirement 
+PASS non-Reality refusal writes nothing 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray share --path /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json --host example.com --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+            "email": "me@hey.run",
+            "flow": "xtls-rprx-vision",
+            "host": "example.com",
+            "port": 8443,
+            "shareUri": "vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=01f00c117abd480c&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: e5bc11d6-8358-5e25-ac0d-1d8020655e62\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE\n      short-id: 01f00c117abd480c\n",
+            "warnings": []
+          }
+PASS share rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareU
+PASS share sid is the first accepted inbound shortId ['01f00c117abd480c']
+PASS share has no spx without metadata preference 
+PASS share defaults to chrome 
+PASS share does not modify the runtime config 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray share --path /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json --host example.com --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+            "email": "me@hey.run",
+            "flow": "xtls-rprx-vision",
+            "host": "example.com",
+            "port": 8443,
+            "shareUri": "vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=01f00c117abd480c&spx=/assets/abc.css&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: e5bc11d6-8358-5e25-ac0d-1d8020655e62\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: firefox\n    reality-opts:\n      public-key: uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE\n      short-id: 01f00c117abd480c\n      spider-x: /assets/abc.css\n",
+            "warnings": []
+          }
+PASS share with link-only metadata rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "e5bc11d6-8358-5e25-ac0d-1d8020655e62",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareU
+PASS metadata fingerprint decorates the link ['firefox']
+PASS metadata spiderX decorates the link (literal, Bash quotes it) ['/assets/abc.css']
+PASS link preferences keep the inbound sid 
+PASS link-only preferences never rewrite the runtime config 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray share --path /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json --host example.com --user sid@example.invalid --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality",
+            "transport": "raw",
+            "uuid": "a25217a1-4c65-59e2-8ccb-4d36a1caaf76",
+            "email": "sid@example.invalid",
+            "flow": "xtls-rprx-vision",
+            "host": "example.com",
+            "port": 8443,
+            "shareUri": "vless://a25217a1-4c65-59e2-8ccb-4d36a1caaf76@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=2222222222222222&spx=/static/xxme3a5o.js&type=raw#idleleo-reality",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: example.com\n    port: 8443\n    uuid: a25217a1-4c65-59e2-8ccb-4d36a1caaf76\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: firefox\n    reality-opts:\n      public-key: uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE\n      short-id: 2222222222222222\n      spider-x: /static/xxme3a5o.js\n",
+            "warnings": []
+          }
+PASS share --user rc=0 {
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "a25217a1-4c65-59e2-8ccb-4d36a1caaf76",
+  "email": "sid@example.invalid",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+
+PASS share --user selects the requested client 
+PASS share uses the per-user sID binding from identity state (U11) 
+PASS share no longer falls back to the primary inbound sid 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray share --path /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json --host example.com --user ghost@example.invalid --json (rc=1 0.03s)
+  stderr: 操作失败：user "ghost@example.invalid" not found in inbound 0
+PASS share with unknown user rc=1 操作失败：user "ghost@example.invalid" not found in inbound 0
+
+PASS unknown user error is explicit 
+PASS unknown user produces no URI 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root xray config edit --path /tmp/evidence-final-223-c1f7678/inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json --short-id-list (rc=0 0.01s)
+  stdout: short-id="01f00c117abd480c" share: vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=01f00c117abd480c&spx=/assets/abc.css&type=raw#idleleo-reality
+          short-id="2222222222222222" share: vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=2222222222222222&spx=/assets/abc.css&type=raw#idleleo-reality
+          short-id="aef7a804c7c5f9c6" share: vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=uu3zqcRgExIeVQP3EH2PEf1mWw_1TBd7olAnejWatHE&sid=aef7a804c7c5f9c6&spx=/assets/abc.css&type=raw#idleleo-reality
+PASS short-id-list rc=0 short-id="01f00c117abd480c" share: vless://e5bc11d6-8358-5e25-ac0d-1d8020655e62@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=firefox&pbk=uu3zqcRgExIeVQP3E
+PASS short-id-list prints one line per accepted sid 3 lines / 3 sids
+PASS every listed line is short-id/share shape 
+PASS listed shortIds match the config order 
+PASS listed link carries sid=01f00c117abd480c 
+PASS listed link carries sid=2222222222222222 
+PASS listed link carries sid=aef7a804c7c5f9c6 
+PASS short-id-list writes nothing 
+PASS Bash function generate_reality_short_id found in install.sh 
+$ /bin/bash -c generate_reality_short_id() {
+    if command -v openssl >/dev/null 2>&1; then
+        openssl rand -hex 8 2>/dev/null || tr -dc 'a-f0-9' </dev/urandom | head -c 16
+    else
+        tr -dc 'a-f0-9' </dev/urandom | head -c 16
+    fi
+}
+for i in 1 2 3; do generate_reality_short_id; done
+ (rc=0 0.02s)
+  stdout: d78249f5eeb30078
+          c8f5b8aab39fc86c
+          bed11a4d4f6c147c
+PASS Bash generate_reality_short_id executed d78249f5eeb30078
+c8f5b8aab39fc86c
+bed11a4d4f6c147c
+
+PASS Bash generate_reality_short_id produced 3 values 3
+PASS Bash function generate_spiderx found in install.sh 
+$ /bin/bash -c generate_spiderx() {
+    local r
+    r=$(tr -dc 'a-z0-9' </dev/urandom 2>/dev/null | head -c 8)
+    [[ -z "${r}" ]] && r="default$(date +%s | tail -c 5)"
+    case $((RANDOM % 4)) in
+        0) echo "/assets/${r}.css" ;;
+        1) echo "/static/${r}.js" ;;
+        2) echo "/docs/${r}/index.html" ;;
+        *) echo "/api/status/${r}" ;;
+    esac
+}
+for i in 1 2 3; do generate_spiderx; done
+ (rc=0 0.02s)
+  stdout: /assets/x5wfrxyl.css
+          /static/pwacvw0j.js
+          /static/y503m7xl.js
+PASS Bash generate_spiderx executed /assets/x5wfrxyl.css
+/static/pwacvw0j.js
+/static/y503m7xl.js
+
+PASS Bash generate_spiderx produced 3 values 3
+PASS Bash auto shortId is 16 hex d78249f5eeb30078
+PASS Bash auto shortId is 16 hex c8f5b8aab39fc86c
+PASS Bash auto shortId is 16 hex bed11a4d4f6c147c
+PASS Bash spiderX shape /assets/x5wfrxyl.css
+PASS Bash spiderX shape /static/pwacvw0j.js
+PASS Bash spiderX shape /static/y503m7xl.js
+PASS Bash custom shortId must be exactly 16 hex 
+PASS Bash keeps a per-user reality_clients mapping 
+PASS Bash URL-quotes spiderX in the link 
+PASS Bash reality link template includes target 

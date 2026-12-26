@@ -1,0 +1,13 @@
+{
+  "action": "rolled-back",
+  "backupPath": "/tmp/evidence-final-223-c1f7678/inventory/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "true (GNU coreutils) 9.7\nPackaged by Ubuntu (9.7-3ubuntu2.1)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Jim Meyering.",
+  "installPath": "/tmp/evidence-final-223-c1f7678/inventory/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:55537/manifest-rollback.json",
+  "newSha256": "913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3",
+  "newVersion": "0.3.1",
+  "platform": "linux-amd64",
+  "previousSha256": "0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c",
+  "previousVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "schemaVersion": 1
+}
