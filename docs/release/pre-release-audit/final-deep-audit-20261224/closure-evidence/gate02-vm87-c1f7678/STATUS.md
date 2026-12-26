@@ -10,3 +10,4 @@
 - 证据清单由 `regenerate_evidence_checksums.py` 生成并 `sha256sum -c` 0 FAILED。
   本目录即 F 的实测证据，不是历史 3047 运行。
 - 清洗记录：`bash-install.log` 含 apt 输出 ANSI 颜色/进度控制序列，已按相同 ANSI 规则清洗为纯文本后重新生成清单；六步结果与 rc 不变。
+- 隐私清洗记录：`bash-before/install_config.json`、`bash-install.log` 及 takeover/restore/rollback 状态 JSON 中的 `.87` 测试 VM 公网 IPv6 地址已统一替换为文档保留地址 `2001:db8::1`（非公网、不改变字段类型与布尔/rc 判定），重新生成清单；其余证据内容不变。

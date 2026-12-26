@@ -36,7 +36,7 @@
   "install_config_selected": {
     "shell_version": "0.3.0-rc.3-measured-rework-20261225",
     "shell_mode": "Reality",
-    "host": "240e:3a0:4052:2c9b:51ec:e32c:d528:4c38",
+    "host": "2001:db8::1",
     "port": 443,
     "serverNames": "www.cloudflare.com",
     "target": "www.cloudflare.com",

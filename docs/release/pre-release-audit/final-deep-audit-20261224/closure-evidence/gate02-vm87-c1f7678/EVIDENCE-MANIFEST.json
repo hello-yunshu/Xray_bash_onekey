@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-26T08:31:06Z",
+ "generated_at": "2026-12-26T08:57:43Z",
  "root": "gate02-vm87-c1f7678",
  "checksum_file": "SHA256SUMS",
  "file_count": 33,
- "total_bytes": 68623,
+ "total_bytes": 68593,
  "excluded": [],
  "files": [
   {
    "path": "STATUS.md",
-   "sha256": "3ad19b1e1678713948a24a94baf9f112437531aaefb27ab956fcfb7503b171b7",
-   "size": 1081
+   "sha256": "b4b83f1d7085954a11e4811d27864541bbb22148d4628c37d34c4fb8127cd62e",
+   "size": 1402
   },
   {
    "path": "archive-path.txt",
@@ -63,8 +63,8 @@
   },
   {
    "path": "bash-before/install_config.json",
-   "sha256": "1ad359a37a991554b9c57540e9e73861958ca60931e86e7f424b929d69f631e9",
-   "size": 1152
+   "sha256": "0eed7ec49709852a5e0deb9204098dfef7be66b14e130e453459d87e9d3ce34e",
+   "size": 1098
   },
   {
    "path": "bash-before/runtime-config.json",
@@ -88,18 +88,18 @@
   },
   {
    "path": "bash-install.log",
-   "sha256": "83abf5a06e446ed3667c6d076c8e1d54ea787df57cc0dcccaf1b70145356cf5d",
-   "size": 36461
+   "sha256": "7c8739f35fd2bc1029cc298d64139efc69240c5285cec2518aac61228290fbbf",
+   "size": 36326
   },
   {
    "path": "bash-restored.json",
-   "sha256": "6435b2396845f73d6beb9f76b910b04d1e76bfd1193828dc3a84acf56a63110b",
-   "size": 1784
+   "sha256": "a31b21f21472cee0efde12a548dbdb71df1302303f13f7f3e53d1c90de2548e8",
+   "size": 1757
   },
   {
    "path": "bash-rollback.json",
-   "sha256": "e67d3734b467a60681e22a6b658100fbd970d75b0f5efea8300cc426f50ff322",
-   "size": 1784
+   "sha256": "ddeec1eae4b9c6fca8b039c80ef1a9bd7755ea65b9006bf57248417b1abe214c",
+   "size": 1757
   },
   {
    "path": "binary.sha256",
@@ -113,23 +113,23 @@
   },
   {
    "path": "final-takeover2.json",
-   "sha256": "480a3772fde054698bcca56e78dd71f335e88e833f323e67f10f22ab95f9cf01",
-   "size": 1970
+   "sha256": "bdcea05e7fe78ccb7f0ff821994b4df10bbaf0f3c9942a7bf798a6b4ae975fd3",
+   "size": 1943
   },
   {
    "path": "initial-go-state.json",
-   "sha256": "de868912034e8addbacd952db394eb189583ccf07cd11c17e68125967b3c0996",
-   "size": 1971
+   "sha256": "9a83541fddd5d17b35d0dd2da7ee8c74652934616f324af9ea52005530ae7f80",
+   "size": 1944
   },
   {
    "path": "post-restore.json",
-   "sha256": "aebb83592393b68da9dd666c89bfcc4fac2914cf84cd122077915e4e5d9f6b99",
-   "size": 1967
+   "sha256": "2e918c10f84737aa164d378f98cddbd11578707900082af978bc28cf85eed4e0",
+   "size": 1940
   },
   {
    "path": "post-takeover1.json",
-   "sha256": "5fb726dfa5403fb5e356145c221547a67e22ca180adca324f9f8a8d24fa0744e",
-   "size": 1969
+   "sha256": "23b42c5aa89c9366fa387f0646bcfedb1307def36b7c0b8d9d3c247a07109b07",
+   "size": 1942
   },
   {
    "path": "summary.txt",

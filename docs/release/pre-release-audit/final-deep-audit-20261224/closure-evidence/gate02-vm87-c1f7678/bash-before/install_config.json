@@ -1,10 +1,10 @@
 {
   "shell_mode": "Reality",
   "transport_mode": "None",
-  "host": "240e:3a0:4052:2c9b:51ec:e32c:d528:4c38",
+  "host": "2001:db8::1",
   "ip_version": "IPv4",
   "network_mode": "ipv4",
-  "ipv4_address": "240e:3a0:4052:2c9b:51ec:e32c:d528:4c38",
+  "ipv4_address": "2001:db8::1",
   "ipv6_address": "",
   "port": 443,
   "email": "84e71a614022e@hey.run",

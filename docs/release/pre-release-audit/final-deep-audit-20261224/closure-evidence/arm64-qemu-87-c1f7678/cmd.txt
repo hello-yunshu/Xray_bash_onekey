@@ -1,7 +1,7 @@
 qemu-system-aarch64 -name arm64gate -machine virt -accel tcg,thread=multi -cpu max -smp 6 -m 3072 \
   -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.fd \
-  -drive if=pflash,format=raw,file=/root/arm64-g/AAVMF_VARS.fd \
-  -drive file=/root/arm64-g/disk.raw,if=virtio,format=raw -drive file=/root/arm64-g/seed.iso,format=raw,if=virtio \
+  -drive if=pflash,format=raw,file=/root/arm64/AAVMF_VARS.fd \
+  -drive file=/root/arm64/disk.raw,if=virtio,format=raw -drive file=/root/arm64/seed.iso,format=raw,if=virtio \
   -netdev user,id=n0,hostfwd=tcp:127.0.0.1:2224-:22 -device virtio-net-pci,netdev=n0 \
-  -display none -chardev socket,id=ser0,path=/root/arm64-g/serial.sock,server=on,wait=off -serial chardev:ser0
+  -display none -chardev socket,id=ser0,path=/root/arm64/serial.sock,server=on,wait=off -serial chardev:ser0
 # guest /etc/systemd/system/arm64-acceptance.service -> /usr/local/sbin/arm64-acceptance.sh

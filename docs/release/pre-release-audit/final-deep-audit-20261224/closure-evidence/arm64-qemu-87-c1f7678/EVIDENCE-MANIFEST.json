@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-26T08:31:06Z",
+ "generated_at": "2026-12-26T08:57:43Z",
  "root": "arm64-qemu-87-c1f7678",
  "checksum_file": "SHA256SUMS",
  "file_count": 6,
- "total_bytes": 81362,
+ "total_bytes": 81614,
  "excluded": [],
  "files": [
   {
    "path": "STATUS.md",
-   "sha256": "f6d36ff50cc87270cba8874e2ac6b45d0fd36de6bb44e19c7a9ed3039e934b79",
-   "size": 1439
+   "sha256": "478458c4a0016f716aefc3b011541180ba193bfefc1b5feb605428b67103421b",
+   "size": 1707
   },
   {
    "path": "arm64-acceptance-guest.log",
@@ -18,13 +18,13 @@
   },
   {
    "path": "cmd.txt",
-   "sha256": "0ad122a5908a7cb699bf9bb686ecdb81d149d080ad83ba75de21da3c099c5990",
-   "size": 651
+   "sha256": "de3fba8095774e346c5e0f0a6cd0ed3aafbc054c1fba8f8f2957e050599d6796",
+   "size": 643
   },
   {
    "path": "env.txt",
-   "sha256": "805809d753a46ee6e7db6dc0aae1c54da55e7db3646e578d5c253bbd3243773a",
-   "size": 2457
+   "sha256": "5e851708304953963af95a5ef9f0a020abc4c7deeb3a53bb92481a8a035fb507",
+   "size": 2449
   },
   {
    "path": "serial.log",
