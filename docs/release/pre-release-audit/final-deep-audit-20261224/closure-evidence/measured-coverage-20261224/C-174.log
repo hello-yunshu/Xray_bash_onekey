@@ -1,0 +1,43 @@
+matrix_id: C-174
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:32Z
+result: PASS
+
+assertions:
+  [PASS] manifest signature tampering rejected fail-closed -- rc=3 out={
+  "schemaVersion": 0,
+  "component": "",
+  "previousVersion": "",
+  "newVersion": "",
+  "action": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "verified": false,
+  "health": false,
+  "restarted": false,
+  "rolledBack": false
+}
+ err=The xray component operation did not complete. Details: invalid component manifest: signature verification failed: manifest signature verification failed
+  [PASS] installed binary unchanged
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-174/root --lang en update xray --manifest /tmp/xa-measured-work/cases/C-174/bad-digest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-work/cases/C-174/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 3
+--- stdout ---
+{
+  "schemaVersion": 0,
+  "component": "",
+  "previousVersion": "",
+  "newVersion": "",
+  "action": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "verified": false,
+  "health": false,
+  "restarted": false,
+  "rolledBack": false
+}
+--- stderr ---
+The xray component operation did not complete. Details: invalid component manifest: signature verification failed: manifest signature verification failed

@@ -1,0 +1,37 @@
+matrix_id: G-02
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:39:45Z
+result: PASS
+
+assertions:
+  [PASS] parity-adapter binary prints calibration usage -- rc=4 out= err=usage: parity-adapter operation arg [arg]
+
+  [PASS] parity-adapter executes a real internal/compat operation -- rc=0 out=-1
+ err=
+  [PASS] parity-adapter rejects unknown operation -- rc=4 out= err=unknown op: no-such-op
+
+
+=== command 1 (parity-adapter no-args usage)
+$ /tmp/xa-measured-work/bin/parity-adapter
+exit_code: 4
+--- stdout ---
+
+--- stderr ---
+usage: parity-adapter operation arg [arg]
+
+=== command 2 (parity-adapter real compat operation)
+$ /tmp/xa-measured-work/bin/parity-adapter version_compare 1.0.0 2.0.0
+exit_code: 0
+--- stdout ---
+-1
+--- stderr ---
+
+
+=== command 3 (parity-adapter unknown operation)
+$ /tmp/xa-measured-work/bin/parity-adapter no-such-op
+exit_code: 4
+--- stdout ---
+
+--- stderr ---
+unknown op: no-such-op

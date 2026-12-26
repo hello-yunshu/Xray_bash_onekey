@@ -1,0 +1,58 @@
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+gate_worktree_head: ea3e2d3c3d81456664809e44df66417012c588e2
+started_at_utc: 2026-12-26T09:30:05Z
+command: python3 /home/user/Doubao/chats/38461846619399682/Xray_bash_onekey/docs/release/pre-release-audit/final-deep-audit-20261224/closure-evidence/measured-rework-20261224/scan_evidence_ansi.py
+note: scans measured-rework-20261224, both old -3047 trees and the F-rerun -c1f7678 trees for ESC/C0 control bytes in text files and for symlinks; binary archives/certificates are listed as skipped
+scanned files: 2721
+text files with ANSI/control bytes: 0
+symbolic links: 0
+binary files skipped (not terminal logs): 44
+  binary real-systemd-223-3047/inventory/F12/acme-work/account/account.key (241 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/account2/account.key (241 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/ca/ca.key (1704 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/ca/tls.csr (891 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/ca/tls.key (1704 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/issuing/replacement/xray.key (241 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/sign/1.csr (232 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/sign/2.csr (231 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/sign/3.csr (231 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/sign/4.csr (230 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/sign/5.csr (237 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/sign/6.csr (244 bytes)
+  binary real-systemd-223-3047/inventory/F12/acme-work/standalone/xray.key (241 bytes)
+  binary real-systemd-223-3047/inventory/F13/f13-work/serve/nginx-1.24.1.tar.gz (402 bytes)
+  binary real-systemd-223-3047/inventory/F13/f13-work/serve/nginx-1.24.2.tar.gz (419 bytes)
+  binary real-systemd-223-3047/inventory/F14/release-work/canonical.bin (205 bytes)
+  binary real-systemd-223-3047/inventory/F14/release-work/release.key (119 bytes)
+  binary real-systemd-223-3047/inventory/F14/release-work/signature.bin (64 bytes)
+  binary real-systemd-223-3047/inventory/F22/rill-work/bad-bundle.tar.gz (17 bytes)
+  binary arm64-qemu-87-3047/arm64-backup.tar.gz (1154 bytes)
+  binary real-systemd-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/sbin/nginx (1244720 bytes)
+  binary real-systemd-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/sbin/nginx (1244720 bytes)
+  binary real-systemd-223-c1f7678/inventory/F10/f10-work/reality-root/usr/local/nginx/sbin/nginx (1244720 bytes)
+  binary real-systemd-223-c1f7678/inventory/F10/f10-work/tls-root/usr/local/nginx/sbin/nginx (1244720 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/account/account.key (241 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/account2/account.key (241 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/ca/ca.key (1704 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/ca/tls.csr (891 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/ca/tls.key (1704 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/issuing/replacement/xray.key (241 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/sign/1.csr (230 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/sign/2.csr (230 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/sign/3.csr (232 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/sign/4.csr (231 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/sign/5.csr (236 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/sign/6.csr (243 bytes)
+  binary real-systemd-223-c1f7678/inventory/F12/acme-work/standalone/xray.key (241 bytes)
+  binary real-systemd-223-c1f7678/inventory/F13/f13-work/serve/nginx-1.24.1.tar.gz (402 bytes)
+  binary real-systemd-223-c1f7678/inventory/F13/f13-work/serve/nginx-1.24.2.tar.gz (419 bytes)
+  binary real-systemd-223-c1f7678/inventory/F14/release-work/canonical.bin (205 bytes)
+  binary real-systemd-223-c1f7678/inventory/F14/release-work/release.key (119 bytes)
+  binary real-systemd-223-c1f7678/inventory/F14/release-work/signature.bin (64 bytes)
+  binary real-systemd-223-c1f7678/inventory/F22/rill-work/bad-bundle.tar.gz (17 bytes)
+  binary real-systemd-223-c1f7678/inventory/F24/f24-work/container-root/usr/local/nginx/sbin/nginx (1244720 bytes)
+RESULT: PASS (0 ANSI/control findings, 0 symlinks)
+exit_code: 0
+finished_at_utc: 2026-12-26T09:30:49Z

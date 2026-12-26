@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "configSha256": "933fbe9c04299e35e35cf0274c0c955f9e3beaef66ce7116e1667f57b41ffcfe",
+        "pid": 1446150
+      },
+      "name": "install writes real metadata and a running unit",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "pid": 1446252,
+        "port": 18444,
+        "sha": "aace4bc5ff33b6cf83544ade6de4bf22ec0bf887a7def02687848c09966a0a33"
+      },
+      "name": "port change commits, refreshes metadata and restarts the service",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "email": "realroot@example.com",
+        "uuid": "38c34f3f-beb0-5a8a-8f6d-34845cbc6a68"
+      },
+      "name": "user add commits, updates metadata and restarts the service",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "email": "realroot@example.com"
+      },
+      "name": "user remove commits, updates metadata and restarts the service",
+      "status": "PASS"
+    },
+    {
+      "detail": "rc=2, sandbox-only, no writes, recover converged",
+      "name": "--fault is refused on the real root without any write",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "journal": "REJECTED",
+        "recover": "none"
+      },
+      "name": "xray -test failure leaves the old config and converges",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "journal": "ROLLED_BACK",
+        "recover": "none"
+      },
+      "name": "service restart failure rolls back and converges",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "killedPid": 1446472,
+        "recover": "rolled-back"
+      },
+      "name": "SIGKILL mid-transaction rolls back through change recover",
+      "status": "PASS"
+    }
+  ],
+  "installReport": {
+    "binaryPath": "/usr/local/bin/xray",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "configSha256": "933fbe9c04299e35e35cf0274c0c955f9e3beaef66ce7116e1667f57b41ffcfe",
+    "freedomAllowRule": "added",
+    "idc": "46168e03c1196431",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
+    "mode": "reality",
+    "nginxManaged": false,
+    "nginxVerified": false,
+    "ownedResources": [
+      "usr/local/bin/xray",
+      "etc/idleleo/conf/xray/config.json",
+      "etc/systemd/system/xray.service"
+    ],
+    "preservedConfig": false,
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "shortId": "1310ae8679d9d56b",
+    "spiderX": "/static/oxk2ul3o.js",
+    "tls": "Reality",
+    "transport": "raw",
+    "unitPath": "/etc/systemd/system/xray.service",
+    "uuid": "938f819d-3e0d-551e-8074-614d0b7a0f8c",
+    "validatorExit": 0,
+    "warnings": [
+      "share links require --host <address clients dial>; Reality serverNames/Domain is the SNI/camouflage identity, not necessarily the address clients connect to"
+    ]
+  },
+  "ok": true,
+  "schemaVersion": 1
+}

@@ -1,0 +1,51 @@
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+gate_worktree_head: ea3e2d3c3d81456664809e44df66417012c588e2
+started_at_utc: 2026-12-26T09:29:51Z
+command: python3 docs/release/pre-release-audit/final-deep-audit-20261224/recompute_stats.py
+{
+ "total": 447,
+ "matrixRows": 452,
+ "notApplicable": 5,
+ "bashCovered": 434,
+ "goOnly": 13,
+ "byResult": {
+  "BETTER": 17,
+  "EQUIVALENT": 381,
+  "INTENTIONAL_DIFFERENCE": 49
+ },
+ "byResultBash": {
+  "BETTER": 4,
+  "EQUIVALENT": 381,
+  "INTENTIONAL_DIFFERENCE": 49
+ },
+ "byResultGoOnly": {
+  "BETTER": 13
+ },
+ "bySeverity": {
+  "N/A": 273,
+  "P2": 57,
+  "P3": 122
+ },
+ "evidenceLevel": {
+  "实测": 447,
+  "未验证": 5
+ },
+ "verifiedRows": 447,
+ "verifiedPassRows": 447,
+ "fixed": 389,
+ "pendingDecision": 0,
+ "authorizedIntentional": 49,
+ "p0Open": 0,
+ "p1Open": 0,
+ "p2Open": 0,
+ "p3Open": 0,
+ "goImplementationCoveragePct": 100.0,
+ "behaviorVerifiedCoveragePct": 100.0,
+ "bashEquivalenceOrBetterPct": 100.0,
+ "unverifiedPct": 0.0
+}
+MATCHES 05-FEATURE-PARITY-STATS.json
+exit_code: 0
+finished_at_utc: 2026-12-26T09:29:51Z

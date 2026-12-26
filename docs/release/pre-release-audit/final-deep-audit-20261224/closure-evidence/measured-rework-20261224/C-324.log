@@ -1,0 +1,61 @@
+matrix_id: C-324
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:41:39Z
+result: PASS
+
+assertions:
+  [PASS] valid 10-entry static ELF payload passes --check -- rc=0 out=native payload ok: x86_64-linux-musl (10 个入口)
+ err=
+  [PASS] stage copies 10 files mode 0755 and writes record -- rc=0 err= record={'buildCommit': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'cpu': 'x86_64', 'files': {'rill-xray-agent': {'bytes': 120, 'sha256': 'ceb72b7183437aa4a21345299c4fdb80d1323f6de6050a057357265c709417ee'}, 
+  [PASS] tampered binary rejected with rc=2 and SHA-256 mismatch -- rc=2 out= err=原生载荷校验失败: rill-xray-agent: SHA-256 与 manifest 不一致
+
+  [PASS] wrong ELF machine rejected even with matching manifest hashes -- rc=2 out= err=原生载荷校验失败: rill-xray-agent: ELF machine 183 != 62（x86_64-linux-musl）
+
+  [PASS] symlinked payload entry rejected -- rc=2 out= err=原生载荷校验失败: <WORK>/cases/C-324/symlinkpayload/bin/rill-xray-agent: 无法安全打开（Too many levels of symbolic links）
+
+
+=== command 1 (native payload valid ELF check)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/native_payload_check.py --root <WORK>/cases/C-324/payload --triple x86_64-linux-musl --check
+exit_code: 0
+--- stdout ---
+native payload ok: x86_64-linux-musl (10 个入口)
+--- stderr ---
+
+
+=== command 2 (native payload stage + record)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/native_payload_check.py --root <WORK>/cases/C-324/payload --triple x86_64-linux-musl --dest <WORK>/cases/C-324/staged --record <WORK>/cases/C-324/record.json
+exit_code: 0
+--- stdout ---
+native payload ok: x86_64-linux-musl (10 个入口)
+--- stderr ---
+
+
+=== command 3 (native payload tampered byte)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/native_payload_check.py --root <WORK>/cases/C-324/badpayload --triple x86_64-linux-musl --check
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+原生载荷校验失败: rill-xray-agent: SHA-256 与 manifest 不一致
+
+=== command 4 (native payload wrong ELF machine)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/native_payload_check.py --root <WORK>/cases/C-324/badmachine --triple x86_64-linux-musl --check
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+原生载荷校验失败: rill-xray-agent: ELF machine 183 != 62（x86_64-linux-musl）
+
+=== command 5 (native payload symlink entry)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/native_payload_check.py --root <WORK>/cases/C-324/symlinkpayload --triple x86_64-linux-musl --check
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+原生载荷校验失败: <WORK>/cases/C-324/symlinkpayload/bin/rill-xray-agent: 无法安全打开（Too many levels of symbolic links）

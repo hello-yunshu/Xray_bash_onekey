@@ -1,0 +1,500 @@
+== F11 go=/work/bin/idleleo bash=/tmp/xray-gate/bash host=x86_64
+$ systemctl is-system-running (rc=0 0.02s)
+  stdout: running
+PASS systemd is usable running after 0.0s
+$ systemctl stop xray (rc=5 0.02s)
+  stderr: Failed to stop xray.service: Unit xray.service not loaded.
+$ systemctl disable xray (rc=1 0.04s)
+  stderr: Failed to disable unit: Unit xray.service does not exist
+$ systemctl daemon-reload (rc=0 1.14s)
+$ systemctl reset-failed xray (rc=1 0.03s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.
+$ systemctl daemon-reload (rc=0 1.09s)
+$ systemctl enable --now xray (rc=0 1.13s)
+  stderr: Created symlink '/etc/systemd/system/multi-user.target.wants/xray.service' → '/etc/systemd/system/xray.service'.
+PASS probe unit enabled and started rc=0
+$ /work/bin/idleleo service status --json (rc=0 0.18s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "active",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS service status exit 0 rc=0
+PASS status reports xray active active
+PASS status reports xray enabled enabled
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.11s)
+  stdout: Dec 24 16:14:09 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: A unified platform for anti-censorship.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.128080 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.129703 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: A unified platform for anti-censorship.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.589941 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.591726 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: A unified platform for anti-censorship.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.676024 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.677694 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: A unified platform for anti-censorship.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.220959 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.222454 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.324583 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.325604 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.457731 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.459752 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.614736 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.617554 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.975745 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.977732 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: A unified platform for anti-censorship.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.180842 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.182687 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:26:04 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 24 16:26:04 ubuntu-lts 
+PASS journal contains the probe start marker count=10
+$ /work/bin/idleleo service restart --container --json (rc=0 0.08s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "restart",
+            "unit": "xray.service",
+            "systemctl": "systemctl restart xray.service",
+            "exitCode": 0
+          }
+PASS service restart exit 0 rc=0 
+PASS restart report action restart
+PASS restart targets xray.service xray.service
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.04s)
+  stdout: Dec 24 16:14:09 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: A unified platform for anti-censorship.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.128080 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.129703 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: A unified platform for anti-censorship.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.589941 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.591726 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: A unified platform for anti-censorship.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.676024 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.677694 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: A unified platform for anti-censorship.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.220959 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.222454 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.324583 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.325604 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.457731 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.459752 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.614736 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.617554 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.975745 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.977732 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: A unified platform for anti-censorship.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.180842 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.182687 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:26:04 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 24 16:26:04 ubuntu-lts 
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.04s)
+  stdout: Dec 24 16:14:09 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: A unified platform for anti-censorship.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.128080 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.129703 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: A unified platform for anti-censorship.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.589941 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.591726 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: A unified platform for anti-censorship.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.676024 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.677694 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: A unified platform for anti-censorship.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.220959 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.222454 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.324583 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.325604 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.457731 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.459752 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.614736 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.617554 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.975745 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.977732 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: A unified platform for anti-censorship.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.180842 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.182687 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:26:04 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 24 16:26:04 ubuntu-lts 
+PASS restart added exactly one start 10 -> 11
+$ /work/bin/idleleo service stop --container --json (rc=0 0.08s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "stop",
+            "unit": "xray.service",
+            "systemctl": "systemctl stop xray.service",
+            "exitCode": 0
+          }
+PASS service stop exit 0 rc=0
+$ /work/bin/idleleo service status --json (rc=0 0.24s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/",
+            "units": [
+              {
+                "name": "xray",
+                "unit": "xray.service",
+                "active": "inactive",
+                "enabled": "enabled"
+              },
+              {
+                "name": "nginx",
+                "unit": "nginx.service",
+                "active": "inactive",
+                "enabled": "disabled"
+              },
+              {
+                "name": "idleleo-schedule.timer",
+                "unit": "idleleo-schedule.timer",
+                "active": "inactive",
+                "enabled": "not-found"
+              }
+            ]
+          }
+PASS status reports xray inactive inactive
+$ /work/bin/idleleo service start --container --json (rc=0 0.07s)
+  stdout: {
+            "schemaVersion": 1,
+            "action": "start",
+            "unit": "xray.service",
+            "systemctl": "systemctl start xray.service",
+            "exitCode": 0
+          }
+PASS service start exit 0 rc=0
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.03s)
+  stdout: Dec 24 16:14:09 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: A unified platform for anti-censorship.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.128080 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.129703 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: A unified platform for anti-censorship.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.589941 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.591726 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: A unified platform for anti-censorship.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.676024 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.677694 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: A unified platform for anti-censorship.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.220959 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.222454 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.324583 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.325604 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.457731 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.459752 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.614736 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.617554 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.975745 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.977732 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: A unified platform for anti-censorship.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.180842 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.182687 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:26:04 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 24 16:26:04 ubuntu-lts 
+$ journalctl -u xray.service -n 500 --no-pager (rc=0 0.02s)
+  stdout: Dec 24 16:14:09 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: A unified platform for anti-censorship.
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.128080 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:14:09 ubuntu-lts xray[1056326]: 2026/12/24 16:14:09.129703 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:14 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: A unified platform for anti-censorship.
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.589941 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:16 ubuntu-lts xray[1057422]: 2026/12/24 16:16:16.591726 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: A unified platform for anti-censorship.
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.676024 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:16:17 ubuntu-lts xray[1057523]: 2026/12/24 16:16:17.677694 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:28 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: A unified platform for anti-censorship.
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.220959 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:31 ubuntu-lts xray[1058263]: 2026/12/24 16:17:31.222454 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.324583 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058365]: 2026/12/24 16:17:32.325604 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.457731 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058411]: 2026/12/24 16:17:32.459752 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.614736 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058455]: 2026/12/24 16:17:32.617554 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: A unified platform for anti-censorship.
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.975745 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:32 ubuntu-lts xray[1058555]: 2026/12/24 16:17:32.977732 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: A unified platform for anti-censorship.
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.180842 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+          Dec 24 16:17:33 ubuntu-lts xray[1058630]: 2026/12/24 16:17:33.182687 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.
+          Dec 24 16:25:45 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.
+          Dec 24 16:26:04 ubuntu-lts systemd[1]: Started xray.service - idleleo preview F11 probe.
+          Dec 24 16:26:04 ubuntu-lts 
+PASS start added exactly one start 11 -> 12
+$ /work/bin/idleleo service logs --lines 100 --json (rc=0 0.05s)
+  stdout: {
+            "schemaVersion": 1,
+            "unit": "xray.service",
+            "lines": 100,
+            "journalctl": "journalctl -u xray.service -n 100 --no-pager",
+            "output": "Dec 24 16:39:25 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:39:25 ubuntu-lts xray[1101706]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:39:25 ubuntu-lts xray[1101706]: A unified platform for anti-censorship.\nDec 24 16:39:25 ubuntu-lts xray[1101706]: 2026/12/24 16:39:25.100641 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:39:25 ubuntu-lts xray[1101706]: 2026/12/24 16:39:25.102060 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 24 16:39:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:39:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:39:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:39:26 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:39:26 ubuntu-lts xray[1101858]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:39:26 ubuntu-lts xray[1101858]: A unified platform for anti-censorship.\nDec 24 16:39:26 ubuntu-lts xray[1101858]: 2026/12/24 16:39:26.163679 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:39:26 ubuntu-lts xray[1101858]: 2026/12/24 16:39:26.168355 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 24 16:39:26 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:39:26 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:39:26 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:39:26 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:39:26 ubuntu-lts xray[1101914]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:39:26 ubuntu-lts xray[1101914]: A unified platform for anti-censorship.\nDec 24 16:39:26 ubuntu-lts xray[1101914]: 2026/12/24 16:39:26.933555 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:39:26 ubuntu-lts xray[1101914]: 2026/12/24 16:39:26.938285 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.\nDec 24 16:41:55 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:41:55 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:41:55 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:41:57 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:41:57 ubuntu-lts xray[1106778]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:41:57 ubuntu-lts xray[1106778]: A unified platform for anti-censorship.\nDec 24 16:41:57 ubuntu-lts xray[1106778]: 2026/12/24 16:41:57.923494 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:41:57 ubuntu-lts xray[1106778]: 2026/12/24 16:41:57.925551 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 24 16:41:58 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:41:58 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts xray[1106882]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:41:59 ubuntu-lts xray[1106882]: A unified platform for anti-censorship.\nDec 24 16:41:59 ubuntu-lts xray[1106882]: 2026/12/24 16:41:59.044035 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:41:59 ubuntu-lts xray[1106882]: 2026/12/24 16:41:59.046173 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:41:59 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts xray[1106929]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:41:59 ubuntu-lts xray[1106929]: A unified platform for anti-censorship.\nDec 24 16:41:59 ubuntu-lts xray[1106929]: 2026/12/24 16:41:59.189011 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:41:59 ubuntu-lts xray[1106929]: 2026/12/24 16:41:59.190624 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:41:59 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts xray[1106975]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:41:59 ubuntu-lts xray[1106975]: A unified platform for anti-censorship.\nDec 24 16:41:59 ubuntu-lts xray[1106975]: 2026/12/24 16:41:59.348961 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:41:59 ubuntu-lts xray[1106975]: 2026/12/24 16:41:59.351495 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:41:59 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts xray[1107075]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:41:59 ubuntu-lts xray[1107075]: A unified platform for anti-censorship.\nDec 24 16:41:59 ubuntu-lts xray[1107075]: 2026/12/24 16:41:59.709607 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:41:59 ubuntu-lts xray[1107075]: 2026/12/24 16:41:59.711733 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopping xray.service - Xray Service...\nDec 24 16:41:59 ubuntu-lts systemd[1]: xray.service: Deactivated successfully.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Stopped xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts systemd[1]: Started xray.service - Xray Service.\nDec 24 16:41:59 ubuntu-lts xray[1107149]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)\nDec 24 16:41:59 ubuntu-lts xray[1107149]: A unified platform for anti-censorship.\nDec 24 16:41:59 ubuntu-lts xray[1107149]: 2026/12/24 16:41:59.927503 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}\nDec 24 16:41:59 ubuntu-lts xray[1107149]: 2026/12/24 16:41:59.929205 [Warning] infra/conf: REALITY: Listening on non-443 ports will incr
+PASS service logs exit 0 rc=0
+PASS logs target xray.service xray.service
+PASS logs include the probe marker 
+$ /work/bin/idleleo service restart --unit sshd --container --json (rc=2 0.01s)
+  stderr: unit "sshd" is not managed by idleleo
+PASS unmanaged unit refused with exit 2 rc=2
+PASS unmanaged unit error is explicit unit "sshd" is not managed by idleleo
+$ /work/bin/idleleo --root /tmp/xray-gate/evfinal/inventory/F11/sandbox-root service status --json (rc=2 0.01s)
+  stderr: service commands operate on the real system only (--root must be /)
+PASS sandbox root refused with exit 2 rc=2
+PASS sandbox refusal is explicit service commands operate on the real system only (--root must be /)
+$ systemctl stop xray (rc=0 0.02s)
+$ systemctl disable xray (rc=0 1.02s)
+  stderr: Removed '/etc/systemd/system/multi-user.target.wants/xray.service'.
+$ systemctl daemon-reload (rc=0 1.11s)
+$ systemctl reset-failed xray (rc=1 0.04s)
+  stderr: Failed to reset failed state of unit xray.service: Unit xray.service not loaded.

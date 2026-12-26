@@ -1,0 +1,28 @@
+matrix_id: C-110
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:28Z
+result: PASS
+
+assertions:
+  [PASS] backup create rc=0 with archive -- rc=0 {
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-110<HOME>/etc/idleleo/backup/manual-20261224T130628Z.tar.gz",
+  "archiveSha256": "e6d764490a2b1311404f352058c3dfef09209ec5db097c4660c 
+  [PASS] archive has files and sha256 -- {"schemaVersion": 1, "archive": "<WORK>/cases/C-110<HOME>/etc/idleleo/backup/manual-20261224T130628Z.tar.gz", "archiveSha256": "e6d764490a2b1311404f352058c3dfef09209ec5db097c4660c75229c0
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-110/root --lang en backup create --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-110<HOME>/etc/idleleo/backup/manual-20261224T130628Z.tar.gz",
+  "archiveSha256": "e6d764490a2b1311404f352058c3dfef09209ec5db097c4660c75229c059b108",
+  "bytes": 1812,
+  "files": 3,
+  "createdAt": "2026-12-24T13:06:28Z",
+  "sensitive": true
+}
+--- stderr ---
+

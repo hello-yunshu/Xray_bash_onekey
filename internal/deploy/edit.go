@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
@@ -403,6 +404,14 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if err != nil {
 		return report, err
 	}
+	legacyConfigPath, legacyPathErr := paths.Join(store.LegacyInstallConfigRel, false)
+	if legacyPathErr != nil {
+		return report, legacyPathErr
+	}
+	legacyConfigState, err := captureFile(legacyConfigPath)
+	if err != nil {
+		return report, err
+	}
 	var scheduleState *fileState
 	if schedulePath != "" {
 		st, err := captureFile(schedulePath)
@@ -442,6 +451,9 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	failAt = func(point string, cause error) (EditReport, error) {
 		report.FailurePoint = point
 		restoreErr := restoreEditState(ctx, spec, configState, nginxSnap, frontDir, scheduleState, runtimeChanged)
+		if legacyErr := legacyConfigState.restore(); legacyErr != nil {
+			restoreErr = joinRollbackErr(restoreErr, "install_config.json shell_version", legacyErr)
+		}
 		// The rollback is only complete if the old credential still works. Run
 		// the same real-client handshake with the pre-edit link.
 		if point == "reality-handshake" && res.OldShareURI != "" && !spec.NoProbe && !spec.NoRestart {
@@ -564,6 +576,9 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	updateMetadataAfterEdit(paths, res, g.Config, &report)
 	if err := updateIdentityAfterEdit(paths, res, spec.Request); err != nil {
 		return report, err
+	}
+	if _, err := store.SyncLegacyShellVersion(paths, buildinfo.Current()); err != nil {
+		return fail(err)
 	}
 	pruneEditBackups(paths)
 	return report, nil
@@ -1119,6 +1134,8 @@ func pruneEditBackups(paths host.Paths) {
 	}
 }
 
+var editPortAvailable = xraycfg.PortAvailable
+
 func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []byte, rep *EditReport) {
 	meta, _, err := store.LoadMetadata(paths)
 	if err != nil {
@@ -1132,6 +1149,9 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	}
 	meta.Transport = res.Transport
 	meta.RuntimeSHA256 = store.HashBytes(config)
+	if meta.Install != nil {
+		meta.Install.ShellVersion = buildinfo.Current()
+	}
 	// tlsLabel is the install-time spelling ("Reality"/"TLS"/"None");
 	// LoadMetadata rejects anything else, so an edit must not invent a
 	// lowercase label that would make the next command fail. Direct TLS is an

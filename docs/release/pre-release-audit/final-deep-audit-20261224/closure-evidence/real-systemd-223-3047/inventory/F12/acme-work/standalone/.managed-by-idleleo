@@ -1,0 +1,4 @@
+managed-by=idleleo
+format=2
+file=xray.crt	type=regular	sha256=5d9eb26911a94255afe1dd6d83cda212fd2b1c7e1ea3966ac70d6853880fd42f
+file=xray.key	type=regular	sha256=8c4a8eb6864270cefd017b4a956539373d492307e42a3e4148a9689f638a4b71

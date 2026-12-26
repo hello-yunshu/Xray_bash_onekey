@@ -1,0 +1,27 @@
+matrix_id: C-326
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:45Z
+result: PASS
+
+assertions:
+  [PASS] verify_rill_host_contract.py runs in isolated temp directory and prints usage -- rc=0 out=usage: verify_rill_host_contract.py [-h] [--repo REPO] [--contract CONTRACT]
+
+options:
+  -h, --help           show this help message and exit
+  --repo REPO
+  --contract CONTRACT
+ err=
+
+=== command 1
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && python3 scripts/verify_rill_host_contract.py --help
+exit_code: 0
+--- stdout ---
+usage: verify_rill_host_contract.py [-h] [--repo REPO] [--contract CONTRACT]
+
+options:
+  -h, --help           show this help message and exit
+  --repo REPO
+  --contract CONTRACT
+--- stderr ---
+

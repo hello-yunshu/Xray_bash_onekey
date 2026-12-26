@@ -1,0 +1,47 @@
+matrix_id: C-305
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:31Z
+result: PASS
+
+assertions:
+  [PASS] self-contained Go install does not fetch sub-scripts -- rc=0 err=
+  [PASS] no remote URL or shell sub-script path in install result -- {
+  "mode": "none",
+  "transport": "ws",
+  "tls": "None",
+  "binaryPath": "<WORK>/cases/C-305<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-305<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-305<HOME>/etc/systemd/system/
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-305/root --lang en xray install --mode none --binary /tmp/xa-measured-work/cases/C-305/root/usr/local/bin/xray --no-service --container --json --port 24447 --uuid 11111111-1111-4111-8111-111111111111
+exit_code: 0
+--- stdout ---
+{
+  "mode": "none",
+  "transport": "ws",
+  "tls": "None",
+  "binaryPath": "<WORK>/cases/C-305<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-305<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-305<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-305<HOME>/etc/idleleo/v1/metadata.json",
+  "configSha256": "86c72390583aa7a3b6c6ff9708d74d8c4b7d0a0fac77334d2d2db36b0235e6b6",
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "preservedConfig": true,
+  "freedomAllowRule": "added",
+  "backupDir": "<WORK>/cases/C-305<HOME>/etc/idleleo/backup/migrate-20261224T130731",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-305<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-305<HOME>/etc/idleleo/backup/migrate-20261224T130731; --no-freedom-allow-rule opts out"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+--- stderr ---
+

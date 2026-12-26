@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "lastRun": "2026-12-24T10:20:43Z",
+  "runs": 1,
+  "jobs": {
+    "geodata-refresh": {
+      "lastRun": "2026-12-24T10:20:43Z",
+      "result": "failed",
+      "detail": "geoip.dat: origin returned an empty asset"
+    }
+  }
+}

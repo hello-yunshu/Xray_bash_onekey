@@ -1,0 +1,46 @@
+matrix_id: C-384
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:44Z
+result: PASS
+
+assertions:
+  [PASS] schedule install rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "configPath": "<WORK>/cases/C-384<HOME>/etc/idleleo/schedule/jobs.json",
+  "servicePath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.timer",
+  "alertServicePath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idle err=
+  [PASS] schedule timer unit installed -- [PosixPath('<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.timer'), PosixPath('<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.service'), PosixPath('<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-alert.service')]
+  [PASS] jobs include certificate renewal/geo maintenance -- {
+  "schemaVersion": 1,
+  "configPath": "<WORK>/cases/C-384<HOME>/etc/idleleo/schedule/jobs.json",
+  "servicePath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.timer",
+  "alertServicePath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idle
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-384/root --lang en schedule install --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "configPath": "<WORK>/cases/C-384<HOME>/etc/idleleo/schedule/jobs.json",
+  "servicePath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-schedule.timer",
+  "alertServicePath": "<WORK>/cases/C-384<HOME>/etc/systemd/system/idleleo-alert.service",
+  "intervalSeconds": 3600,
+  "jobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "systemd": "sandbox-not-queried"
+}
+--- stderr ---
+

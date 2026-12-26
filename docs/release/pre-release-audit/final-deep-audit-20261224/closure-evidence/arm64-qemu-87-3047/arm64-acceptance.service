@@ -1,0 +1,11 @@
+[Unit]
+Description=ARM64 final acceptance test (3047)
+After=multi-user.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/arm64-acceptance.sh
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=0
+[Install]
+WantedBy=multi-user.target

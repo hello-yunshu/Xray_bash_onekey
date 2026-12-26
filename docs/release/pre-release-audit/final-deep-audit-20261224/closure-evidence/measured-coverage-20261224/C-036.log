@@ -1,0 +1,38 @@
+matrix_id: C-036
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:07Z
+result: PASS
+
+assertions:
+  [PASS] logs clean rc=0 -- rc=0  out={
+  "truncated": [
+    "<WORK>/cases/C-036<HOME>/var/log/xray/access.log",
+    "<WORK>/cases/C-036<HOME>/var/log/xray/error.log"
+  ],
+  "freedBytes": 350
+}
+
+  [PASS] log files truncated to empty -- sizes=0/0
+
+=== command 1
+$ chmod 600 <WORK>/cases/C-036<HOME>/var/log/xray/access.log <WORK>/cases/C-036<HOME>/var/log/xray/error.log
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-036/root --lang en xray logs clean --json --yes --container
+exit_code: 0
+--- stdout ---
+{
+  "truncated": [
+    "<WORK>/cases/C-036<HOME>/var/log/xray/access.log",
+    "<WORK>/cases/C-036<HOME>/var/log/xray/error.log"
+  ],
+  "freedBytes": 350
+}
+--- stderr ---
+

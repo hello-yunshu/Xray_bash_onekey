@@ -1,0 +1,326 @@
+matrix_id: C-341-A-102
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:41:49Z
+result: PASS
+
+assertions:
+  [PASS] install menu session exits 0 -- rc=0
+  [PASS] install menu shows 'Reality + Nginx front' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 1
+  Reality deployment method
+
+  1  Reality + Nginx front (recommended)
+  2  Standard Reality
+  3  Reality + ws/gRPC/xHTTP
+  4  Reality + ws/gRPC/xHTTP + Nginx
+  5  Reality load balancer primary, manages Nginx
+  6  Reality balance secondary (Reality backend only)
+
+  0  Cancel
+  Choose a node type › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows 'Standard Reality' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 1
+  Reality deployment method
+
+  1  Reality + Nginx front (recommended)
+  2  Standard Reality
+  3  Reality + ws/gRPC/xHTTP
+  4  Reality + ws/gRPC/xHTTP + Nginx
+  5  Reality load balancer primary, manages Nginx
+  6  Reality balance secondary (Reality backend only)
+
+  0  Cancel
+  Choose a node type › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows 'Reality + ws/gRPC/xHTTP' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 1
+  Reality deployment method
+
+  1  Reality + Nginx front (recommended)
+  2  Standard Reality
+  3  Reality + ws/gRPC/xHTTP
+  4  Reality + ws/gRPC/xHTTP + Nginx
+  5  Reality load balancer primary, manages Nginx
+  6  Reality balance secondary (Reality backend only)
+
+  0  Cancel
+  Choose a node type › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows 'Reality load balancer primary' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 1
+  Reality deployment method
+
+  1  Reality + Nginx front (recommended)
+  2  Standard Reality
+  3  Reality + ws/gRPC/xHTTP
+  4  Reality + ws/gRPC/xHTTP + Nginx
+  5  Reality load balancer primary, manages Nginx
+  6  Reality balance secondary (Reality backend only)
+
+  0  Cancel
+  Choose a node type › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] install menu shows 'Reality balance secondary' --   Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 1
+  Reality deployment method
+
+  1  Reality + Nginx front (recommended)
+  2  Standard Reality
+  3  Reality + ws/gRPC/xHTTP
+  4  Reality + ws/gRPC/xHTTP + Nginx
+  5  Reality load balancer primary, manages Nginx
+  6  Reality balance secondary (Reality backend only)
+
+  0  Cancel
+  Choose a node type › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+
+=== command 1 (interactive PTY session)
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-341-A-102/empty-root --lang en  # PTY input: 'I\n' | '1\n' | '0\n' | '0\n'
+env_overrides: {"TERM": "xterm"}
+exit_code: 0
+--- stdout ---
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › I
+  Install proxy node / Environment check
+
+  ✓ Managed root is writable
+  ✓ Service manager available
+  ! Public port is free
+  Node type
+
+  1  Reality, no domain needed · 5 deployment schemes
+  2  TLS + xHTTP, needs a domain · Nginx+TLS / ONLY
+  3  Relay node
+  4  Reality load balancer primary, manages Nginx
+
+  0  Cancel
+  Choose a node type › 1
+  Reality deployment method
+
+  1  Reality + Nginx front (recommended)
+  2  Standard Reality
+  3  Reality + ws/gRPC/xHTTP
+  4  Reality + ws/gRPC/xHTTP + Nginx
+  5  Reality load balancer primary, manages Nginx
+  6  Reality balance secondary (Reality backend only)
+
+  0  Cancel
+  Choose a node type › 0
+  Cancelled; no changes were made.
+  Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+  I  Install proxy node
+  R  Install relay node
+  M  Check previous install
+  D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+--- stderr ---
+

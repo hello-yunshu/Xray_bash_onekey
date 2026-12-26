@@ -1,0 +1,19 @@
+matrix_id: C-167
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:31Z
+result: PASS
+
+assertions:
+  [PASS] import refuses to overwrite Go metadata -- rc=3 out= err=The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+manager metadata already exists; import never overwrites the single source of truth
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-167/root --lang en metadata import --from install_config.json --container --json
+exit_code: 3
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+manager metadata already exists; import never overwrites the single source of truth

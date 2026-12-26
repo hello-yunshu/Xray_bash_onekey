@@ -1,0 +1,59 @@
+matrix_id: C-361-A-098
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:25Z
+result: PASS
+
+assertions:
+  [PASS] generate reality/plain rc=0 -- rc=0 out={
+  "mode": "reality",
+  "transport": "raw",
+  "port": 24443,
+  "publicPort": 24443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": tru err=
+  [PASS] generated config includes inbound -- ['raw']
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-361-A-098/root --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out /tmp/xa-measured-work/cases/C-361-A-098/tp-reality-plain.json --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "port": 24443,
+  "publicPort": 24443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "spiderX": "/docs/rzvrr49x/index.html",
+  "shortId": "0123456789abcdef",
+  "shortIds": [
+    "0123456789abcdef"
+  ],
+  "privateKey": "<REDACTED_KEY>",
+  "publicKey": "efo-jJoYSX149WfoBnezJS0bFwoJQjfATms5gQF891w",
+  "serverName": "www.example.test",
+  "target": "www.example.test:443",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=efo-jJoYSX149WfoBnezJS0bFwoJQjfATms5gQF891w&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: efo-jJoYSX149WfoBnezJS0bFwoJQjfATms5gQF891w\n      short-id: 0123456789abcdef\n",
+  "warnings": []
+}
+--- stderr ---
+

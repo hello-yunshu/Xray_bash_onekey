@@ -48,6 +48,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.inspect", cmd: "config inspect", mode: "local-xray-config"},
 		{key: "menu.action.publicPort", cmd: "xray config edit", mode: "public-port"},
 		{key: "menu.action.editConfig", cmd: "xray config edit", mode: "config-edit"},
+		{ID: "nginx-files", key: "menu.action.nginxFiles", cmd: "xray nginx-files list", mode: "nginx-files"},
 	},
 	"2": {
 		{key: "menu.action.users", cmd: "xray user list", mode: "users"},
@@ -1814,19 +1815,19 @@ func menuHomeStatusExtras(cfg config, data menuDailyData) []menuRow {
 // title remains within the terminal while status and navigation stay visible.
 func menuHomeTitle(lang string, columns int, titleKey string, relay bool) string {
 	if columns <= 48 {
-		compact := "Idleleo / Xray  " + Version
+		compact := "Idleleo / Xray  " + CurrentVersion()
 		if relay {
-			compact = "Idleleo / " + i18n.T(lang, "menu.home.title.relay") + "  " + Version
+			compact = "Idleleo / " + i18n.T(lang, "menu.home.title.relay") + "  " + CurrentVersion()
 		}
 		if displayColumns(compact) <= columns {
 			return compact
 		}
-		compact = "Idleleo  " + Version
+		compact = "Idleleo  " + CurrentVersion()
 		if displayColumns(compact) <= columns {
 			return compact
 		}
 	}
-	return menuHomeLabel(lang, titleKey) + "  " + Version
+	return menuHomeLabel(lang, titleKey) + "  " + CurrentVersion()
 }
 
 func menuHomeLabel(lang, titleKey string) string {

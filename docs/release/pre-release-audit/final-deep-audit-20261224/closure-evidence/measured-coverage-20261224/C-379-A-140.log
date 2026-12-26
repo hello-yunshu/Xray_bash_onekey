@@ -1,0 +1,75 @@
+matrix_id: C-379-A-140
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:28Z
+result: PASS
+
+assertions:
+  [PASS] service status rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "root": "/",
+  "units": [
+    {
+      "name": "xray",
+      "unit": "xray.service",
+      "active": "active",
+      "enabled": "enabled"
+    },
+    {
+      "name": "nginx",
+      "unit": "nginx.service",
+      "active": "active",
+      "enabled": "enabled"
+    },
+    {
+     err=
+  [PASS] service status structured or status text -- {
+  "schemaVersion": 1,
+  "root": "/",
+  "units": [
+    {
+      "name": "xray",
+      "unit": "xray.service",
+      "active": "active",
+      "enabled": "enabled"
+    },
+    {
+      "name": "nginx",
+      "unit": "nginx.service",
+      "active": "active",
+      "enabled": "enabled"
+    },
+    {
+    
+  [PASS] systemctl status/query invoked -- no systemctl call
+
+=== command 1 (service status with isolated systemctl)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/C-379-A-140/rootns-wrapper.sh /tmp/xa-measured-work/cases/C-379-A-140/ns-base /bin/sh /tmp/xa-measured-work/cases/C-379-A-140/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "units": [
+    {
+      "name": "xray",
+      "unit": "xray.service",
+      "active": "active",
+      "enabled": "enabled"
+    },
+    {
+      "name": "nginx",
+      "unit": "nginx.service",
+      "active": "active",
+      "enabled": "enabled"
+    },
+    {
+      "name": "idleleo-schedule.timer",
+      "unit": "idleleo-schedule.timer",
+      "active": "active",
+      "enabled": "enabled"
+    }
+  ]
+}
+--- stderr ---
+

@@ -1,0 +1,5365 @@
+{
+ "generated_at": "2026-12-26T10:59:40Z",
+ "root": "real-systemd-223-c1f7678",
+ "checksum_file": "SHA256SUMS",
+ "file_count": 1071,
+ "total_bytes": 8537306,
+ "excluded": [],
+ "files": [
+  {
+   "path": "STATUS.md",
+   "sha256": "e6d7ddadb03b3f7949c55dfac3ea7db6f0ce6c3afa77260ff4383fb7c0a1151c",
+   "size": 1233
+  },
+  {
+   "path": "env.txt",
+   "sha256": "26f0f1c54494ca638b9ef3e98af45de5445c5de986e3ad195e1fee034d7aa5d3",
+   "size": 1322
+  },
+  {
+   "path": "inventory/EVIDENCE-MANIFEST.json",
+   "sha256": "2250222f728fbeae2a0f6e9a2ec212fea94a77d14a12be70473c56aa0b132eb0",
+   "size": 171121
+  },
+  {
+   "path": "inventory/EXCLUSIONS.md",
+   "sha256": "c327257385cfe276a6095310e57885808b5b8a38ec877120f7ed503f5696cb09",
+   "size": 2887
+  },
+  {
+   "path": "inventory/F01/client-wrong-public-key.json",
+   "sha256": "321198abe88726c051ebd9bf805d106154d789d19b4da72565a0b74eb892e783",
+   "size": 824
+  },
+  {
+   "path": "inventory/F01/client-wrong-public-key.log",
+   "sha256": "c9c2d815469d1d91f729ff00e200dda18c37df5c0051eb19b9875e1bcf7ffd55",
+   "size": 1141
+  },
+  {
+   "path": "inventory/F01/client-wrong-server-name.json",
+   "sha256": "c8dc770a7c5f5429335a4b368a0717770395be7d6a46426f4edfdc44653760ff",
+   "size": 824
+  },
+  {
+   "path": "inventory/F01/client-wrong-server-name.log",
+   "sha256": "942ca1abc8c6f4df855e99452dcad822cfda3bfe87c2902d6e3c3f98359c58fe",
+   "size": 427
+  },
+  {
+   "path": "inventory/F01/client-wrong-short-id.json",
+   "sha256": "be78fb65900db5c58427b4c772a0b6ed0b81fd1ade4e2bb16e30ab0767a18062",
+   "size": 824
+  },
+  {
+   "path": "inventory/F01/client-wrong-short-id.log",
+   "sha256": "fc8a83d3c1ee8e5fc06717141532cf4d1de11decd8eb30786f07336c88bc8eee",
+   "size": 1139
+  },
+  {
+   "path": "inventory/F01/client.json",
+   "sha256": "8db7a49e79c037fee418ad19edf50db33c9cf8faa59938c696357aa78f64be0e",
+   "size": 824
+  },
+  {
+   "path": "inventory/F01/client.log",
+   "sha256": "b92cff36f759a64dfbda82ecabe6fcc227ebb6010238a3647b8a7a55862d6bdc",
+   "size": 409
+  },
+  {
+   "path": "inventory/F01/commands.log",
+   "sha256": "f88a2dfe8ddf73d1b8e49800d73ab778e8708ac69e2d0af675d8be7ee36536e9",
+   "size": 15403
+  },
+  {
+   "path": "inventory/F01/config-redacted.json",
+   "sha256": "0aabe3845fd93766c3820ba39c3f4881c1bfc32acf3a0b6cc6be300f7c8f9421",
+   "size": 1791
+  },
+  {
+   "path": "inventory/F01/fixture-result.json",
+   "sha256": "0a34e7743a9cca517739904c50fcd6f3c2c5bed7c9bef19dedb2b44a629720f0",
+   "size": 392
+  },
+  {
+   "path": "inventory/F01/handshake-evidence.json",
+   "sha256": "1d66b1e95af16bb7864cefd69968f887f1f16579f8a8ef5239288a7c30ad054c",
+   "size": 394
+  },
+  {
+   "path": "inventory/F01/install-report.json",
+   "sha256": "86d526db6aafca47bcd09c9d3c74987295fcdf25eb0c4fbfe7bd50e59593aaa0",
+   "size": 1002
+  },
+  {
+   "path": "inventory/F01/negative-controls.json",
+   "sha256": "c62f4d803913ea457235dc304122be6aff7c228c57842a23508569e2cf0c86ad",
+   "size": 500
+  },
+  {
+   "path": "inventory/F01/origin-body.txt",
+   "sha256": "316e71d1c27105b5ed3ff58de17b9490e8949849f97f722bc93cf7f3aea42fea",
+   "size": 13
+  },
+  {
+   "path": "inventory/F01/origin-http.log",
+   "sha256": "bff1ddc0953e88d759367317e562f635358bce81f50bde47e2a836e06953df1d",
+   "size": 24
+  },
+  {
+   "path": "inventory/F01/process-users.json",
+   "sha256": "f534f785dffc2e1186844f85d2b87c72f245271ab29603f4edeea5aad0b648e9",
+   "size": 16
+  },
+  {
+   "path": "inventory/F01/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F01/run.json",
+   "sha256": "b8858bf7ed80e79e1d26ca327d9eec5cb180bdc2655b61fc9d77a4f6448a2321",
+   "size": 259
+  },
+  {
+   "path": "inventory/F01/share.json",
+   "sha256": "a28b44e89f5a27c80f2934e42fa8dc2b9b634c4a3ce3916fc7f7e6a47cb93be5",
+   "size": 938
+  },
+  {
+   "path": "inventory/F01/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F01/stdout.txt",
+   "sha256": "e5381cb92299f0d468d8fbbcfd869874a10c55a72f08590edb844d9ed48869c3",
+   "size": 2405
+  },
+  {
+   "path": "inventory/F01/target-tls.log",
+   "sha256": "2324019d4e9880f1593da2bfa7a12a3de2f3b38b8c7af5640ad9257db844e82c",
+   "size": 2274
+  },
+  {
+   "path": "inventory/F02/baseline-compare.json",
+   "sha256": "c7feed22c9228593ea6ac86d9d6420d172debb2296e5ad653fac8e994e56cdc3",
+   "size": 3073
+  },
+  {
+   "path": "inventory/F02/bash-result.json",
+   "sha256": "c83bc94869a6b8d48aa3a8fbfa04d5c43f8dd14784c038d8d95653de03437ba5",
+   "size": 12927
+  },
+  {
+   "path": "inventory/F02/commands.log",
+   "sha256": "2ddc5e273b1ff183543a28f570d154b3cda398467543f742a5c84b04b50a91db",
+   "size": 79458
+  },
+  {
+   "path": "inventory/F02/f02-work/bash/config.json",
+   "sha256": "b3037c40eacdb4e44a9eab497b2d470c4c6b8fba9480ebd532b3328f4863d4eb",
+   "size": 2553
+  },
+  {
+   "path": "inventory/F02/f02-work/bash/run-baseline.sh",
+   "sha256": "677fff3bb591c49a71f7a352546547d9e82bb48cee5c287954f764efe0b05c39",
+   "size": 10662
+  },
+  {
+   "path": "inventory/F02/f02-work/cert-pair/config.json",
+   "sha256": "b266aeecee81cf2c4d0361547fb2ad1b82ef052c5da2169ebe31e74781186c3b",
+   "size": 1393
+  },
+  {
+   "path": "inventory/F02/f02-work/cert-pair/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/cert-pair/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F02/f02-work/cert-pair/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/cert-pair/nginx.conf",
+   "sha256": "7aeac0566aa3020f6f834817aea6118abda59fedab86ae20646998d7dadfa681",
+   "size": 1533
+  },
+  {
+   "path": "inventory/F02/f02-work/grpc/config.json",
+   "sha256": "8f46a102f9b67ada14cd354010ac94687e64917de32fd7183480296df180f15c",
+   "size": 1471
+  },
+  {
+   "path": "inventory/F02/f02-work/grpc/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/grpc/fragments/02-xray-server.conf",
+   "sha256": "a9cfc8c3f581684d2860ca11f6bfe3b61ce51a152d532f5afdfc2de79cae7807",
+   "size": 139
+  },
+  {
+   "path": "inventory/F02/f02-work/grpc/fragments/127.0.0.1.grpcServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/grpc/nginx.conf",
+   "sha256": "aefed3db6ba3b8d5005987f8788f918a655d74acca64238c1e20cc9d0ef87dd2",
+   "size": 1734
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any/config.json",
+   "sha256": "8e995a72f639a09c1aeb17fa8e25fbbd4a2cd744a2776d86e14d3897412f1973",
+   "size": 1395
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any/nginx.conf",
+   "sha256": "3c93635b19dfd718dee5fe4d6f03752962b079b265aac78bb1b4f811138a4b9b",
+   "size": 1561
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/config.json",
+   "sha256": "a7fae03b3832dc43ac98b756e3d11688268516382c1928c7aa0e71fb69fece59",
+   "size": 2557
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/fragments/02-xray-server.conf",
+   "sha256": "60fd54989ff38b756a3e83f1aab12a11183d682b1558fae41172431e5755f7b6",
+   "size": 301
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/fragments/127.0.0.1.grpcServers",
+   "sha256": "de45f70c94363edbe34e1d69318f970d79607ecb3f209b2eeb230546c103b097",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/fragments/127.0.0.1.xhttpServers",
+   "sha256": "b7abec6c7c8a0fee10b1a2255b9bb3d702ba4b4a85a7f3c216aafaa5243f39b0",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/listen-any-multi/nginx.conf",
+   "sha256": "3a314e108f3785c8adcaf450b1826d920c3a76807fa0f216252f486b68a39393",
+   "size": 2692
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/config.json",
+   "sha256": "5f525ad5feee9cfbefefb3121e4171ab1181ef5309cff7bd051e22e241813dfd",
+   "size": 2562
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/fragments/02-xray-server.conf",
+   "sha256": "60fd54989ff38b756a3e83f1aab12a11183d682b1558fae41172431e5755f7b6",
+   "size": 301
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/fragments/127.0.0.1.grpcServers",
+   "sha256": "de45f70c94363edbe34e1d69318f970d79607ecb3f209b2eeb230546c103b097",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/fragments/127.0.0.1.xhttpServers",
+   "sha256": "b7abec6c7c8a0fee10b1a2255b9bb3d702ba4b4a85a7f3c216aafaa5243f39b0",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-auto/nginx.conf",
+   "sha256": "24a0731fb65ece70401739de9ce3cc6d0dd4e9c3f4b5880e2d8b9339cf19b2b5",
+   "size": 2695
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/config.json",
+   "sha256": "3120eb4c4877cddf6f315bfc186a04a4f39c0eb9dc722a57d6c5431d56f9d224",
+   "size": 2551
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/fragments/02-xray-server.conf",
+   "sha256": "60fd54989ff38b756a3e83f1aab12a11183d682b1558fae41172431e5755f7b6",
+   "size": 301
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/fragments/127.0.0.1.grpcServers",
+   "sha256": "0d9e625ecefb08163cb5b2d85923f1bf64e6fe5bdc6621a79deacb75602ade58",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/fragments/127.0.0.1.wsServers",
+   "sha256": "ee8e7c516baed4005a887d539a8d089db19670d30e8511cb40c19c91c35f43de",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/fragments/127.0.0.1.xhttpServers",
+   "sha256": "8300387ffe6f82ad1de6f2c5a4601fbf4a512db504c372e48687763001c4d839",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/multi-pinned/nginx.conf",
+   "sha256": "d5200844bb2e6260bbbb5b4f41b24685794a8e7020e2bfaafd33a66799e41cad",
+   "size": 2684
+  },
+  {
+   "path": "inventory/F02/f02-work/port-ignored/config.json",
+   "sha256": "1310aa0d805d6b2d15a6214c10e56b97630af6baefe27da1172c616e6a1f64f0",
+   "size": 1394
+  },
+  {
+   "path": "inventory/F02/f02-work/port-ignored/fragments/01-xray-80.conf",
+   "sha256": "c224233219f72a1781b96c44fd803c34211c5badd27be531b48311a868d2b919",
+   "size": 426
+  },
+  {
+   "path": "inventory/F02/f02-work/port-ignored/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F02/f02-work/port-ignored/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/port-ignored/nginx.conf",
+   "sha256": "cf9e30460d2ee516cdd9875bebc70c70c475aa430654a21e603c5e5bcb1d5724",
+   "size": 1566
+  },
+  {
+   "path": "inventory/F02/f02-work/public-port/config.json",
+   "sha256": "4efb4d90e895e4e990764c4edd3f0e3c6ac05fc4d8e3da5630a12ba18b98080c",
+   "size": 1398
+  },
+  {
+   "path": "inventory/F02/f02-work/public-port/fragments/01-xray-80.conf",
+   "sha256": "82d43c4dc89534b520a839ecce1db0b6cb79330e085d11271745cdf5cdc6e4eb",
+   "size": 425
+  },
+  {
+   "path": "inventory/F02/f02-work/public-port/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F02/f02-work/public-port/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/public-port/nginx.conf",
+   "sha256": "e4960d420dd8143bf65e9f9cbbea3a9e49d6c32f7f5e09634386d1d45a44a764",
+   "size": 1566
+  },
+  {
+   "path": "inventory/F02/f02-work/s5-overwrite/config.json",
+   "sha256": "4eb7f51c97dd13b04c6f279378835fef1f3600fac9bd74d075d872d6ff443ffc",
+   "size": 1469
+  },
+  {
+   "path": "inventory/F02/f02-work/ws/config.json",
+   "sha256": "e16b7aea75cdebccbb94f73b04ab29537eab17f96283d0c51304f8361a5be8bf",
+   "size": 1401
+  },
+  {
+   "path": "inventory/F02/f02-work/ws/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/ws/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F02/f02-work/ws/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/ws/nginx.conf",
+   "sha256": "0f9591deacd8ae086eca76ca5df4ca471547e5e056fcad5f44792c97983eb956",
+   "size": 1565
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp/config.json",
+   "sha256": "2400fefd50a313eedcc3c92b0be8bc6e3ad708fe65411440a9366f0496a230c6",
+   "size": 1430
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp/fragments/02-xray-server.conf",
+   "sha256": "2b6e24c5b85a3e5478cc5ac5c9f96d41168e70308c8b87b2877ed95916daa654",
+   "size": 141
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp/fragments/127.0.0.1.xhttpServers",
+   "sha256": "b7abec6c7c8a0fee10b1a2255b9bb3d702ba4b4a85a7f3c216aafaa5243f39b0",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp/nginx.conf",
+   "sha256": "cb9896defbb26546b7f62609cfac0740bc6b6a18c4b84081b0bc64cb94f2ae0a",
+   "size": 1415
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp-default/config.json",
+   "sha256": "32d50d3c848e244c9a2604a6a2973c7e283a01f75cdb9e211679912c7a603992",
+   "size": 1431
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp-default/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp-default/fragments/02-xray-server.conf",
+   "sha256": "2b6e24c5b85a3e5478cc5ac5c9f96d41168e70308c8b87b2877ed95916daa654",
+   "size": 141
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp-default/fragments/127.0.0.1.xhttpServers",
+   "sha256": "b7abec6c7c8a0fee10b1a2255b9bb3d702ba4b4a85a7f3c216aafaa5243f39b0",
+   "size": 62
+  },
+  {
+   "path": "inventory/F02/f02-work/xhttp-default/nginx.conf",
+   "sha256": "339ba996f0b170fcc9046df2121b72de8862bef43088c88692fa2094fa788134",
+   "size": 1416
+  },
+  {
+   "path": "inventory/F02/fixture-result.json",
+   "sha256": "e63ada18635d7e7a95285b288732cf154f3fb70118bfa7d496301cebd52d24ed",
+   "size": 391
+  },
+  {
+   "path": "inventory/F02/observed.json",
+   "sha256": "a31e8b9d7e3b3373cae08c74113f6251c4dee2ce6920148ba3212728c5b81f5a",
+   "size": 2721
+  },
+  {
+   "path": "inventory/F02/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F02/run.json",
+   "sha256": "46de850e44e11b745e617b2386d38756513018442db0f102e6885c9f75198060",
+   "size": 259
+  },
+  {
+   "path": "inventory/F02/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F02/stdout.txt",
+   "sha256": "5d16a4772c7086d2de309def9f747af116747e433ebe6eef04a89a899e25fe05",
+   "size": 14597
+  },
+  {
+   "path": "inventory/F03/baseline-compare.json",
+   "sha256": "5814cce70d6607c597ac34cc06ff51d98ad15a3910be90aa8cea35429acd4d12",
+   "size": 2969
+  },
+  {
+   "path": "inventory/F03/bash-result.json",
+   "sha256": "aa5600edb130d50a0b5f850b6f5272374904e9f116b82d98a33c83aaffde77c1",
+   "size": 27193
+  },
+  {
+   "path": "inventory/F03/commands.log",
+   "sha256": "0fc7f1db08274304437d24fc564d8eea00d29b77339f08081e9ae742eca1782c",
+   "size": 53159
+  },
+  {
+   "path": "inventory/F03/f03-work/bash/multi-loopback/config.json",
+   "sha256": "2e74d02690ea004652c3c9ad4e74092127bc52f34f38cce79e8aa26a78e7f2e1",
+   "size": 2553
+  },
+  {
+   "path": "inventory/F03/f03-work/bash/multi-loopback/run-baseline.sh",
+   "sha256": "eeb99dad46d95d3cbef80724ba151c48c9d151c115f96db78b79b23368f23b46",
+   "size": 11759
+  },
+  {
+   "path": "inventory/F03/f03-work/bash/multi-nonloopback/config.json",
+   "sha256": "dcc1d2b79c3879ac981ffad38ecf8ed2b3507cd60449976421e2302cdcf08ca6",
+   "size": 2553
+  },
+  {
+   "path": "inventory/F03/f03-work/bash/multi-nonloopback/run-baseline.sh",
+   "sha256": "d9a2a42de65ca02f2ad02bab6b1d44abdefaf8963858ba5f04ec164a15f236c7",
+   "size": 11794
+  },
+  {
+   "path": "inventory/F03/f03-work/bash/single-ws/config.json",
+   "sha256": "061056c11285cf7d5eba647a9730cab518f8754e34d64d8544c0260933e311d6",
+   "size": 1390
+  },
+  {
+   "path": "inventory/F03/f03-work/bash/single-ws/run-baseline.sh",
+   "sha256": "ce693a3b2f97f3393825d962c041e03ba9fd0006d821946a116fa401a8ea581a",
+   "size": 11554
+  },
+  {
+   "path": "inventory/F03/f03-work/default-ws/config.json",
+   "sha256": "253062d7681642ed93fc90ec684d8403e9e5c32546b936d999f363808db76176",
+   "size": 1394
+  },
+  {
+   "path": "inventory/F03/f03-work/grpc/config.json",
+   "sha256": "da076511f4935b68967ed2b3ad6336c3e9a001f111a3576b57bdfb95a6fd4dd2",
+   "size": 1465
+  },
+  {
+   "path": "inventory/F03/f03-work/guard-allow/config.json",
+   "sha256": "2650dff9ed35bdb4396f227b4ea8852713b15aff2440399b98d2097c8295d188",
+   "size": 1400
+  },
+  {
+   "path": "inventory/F03/f03-work/ipv6-allow/config.json",
+   "sha256": "0f8b3747d35c9519ca52c39bdf5f1be70bcd24dbba1cd6a817a8e7b94998fb3f",
+   "size": 1402
+  },
+  {
+   "path": "inventory/F03/f03-work/ipv6-loopback/config.json",
+   "sha256": "3fa1e0c076e2138206de7ccd8085cc3d20fdc81ecd6483e01798356334fb6793",
+   "size": 1389
+  },
+  {
+   "path": "inventory/F03/f03-work/multi-auto/config.json",
+   "sha256": "ed14d98cb0a7d858848fcde2e562d145d6687d4065b3c76901abc9ae322eba5b",
+   "size": 2563
+  },
+  {
+   "path": "inventory/F03/f03-work/multi-nonlocal/config.json",
+   "sha256": "b64f0120051987fe1e9ad3175e8e5d2c6c175a07ffe7ea0e63773c87f64be016",
+   "size": 2571
+  },
+  {
+   "path": "inventory/F03/f03-work/multi-pinned/config.json",
+   "sha256": "bcbfef6907075f9f9300681e3e39e2132d4504f900a867f5d333af11f665bcf5",
+   "size": 2573
+  },
+  {
+   "path": "inventory/F03/f03-work/overwrite/config.json",
+   "sha256": "c31095f284328efa7bd97a474cb4adfc4c956d2acfe6b01183f0f89cb68e36a4",
+   "size": 1396
+  },
+  {
+   "path": "inventory/F03/f03-work/public-port/config.json",
+   "sha256": "df4c4930d71be51e75898b3b9e1e1ba340ffcd799b9c8cd32d267d8947beb724",
+   "size": 1398
+  },
+  {
+   "path": "inventory/F03/f03-work/upper-transport/config.json",
+   "sha256": "b3966984c7c592681e30148ea9e04e120a17b8c7fc081d59e6e7ee293f93a2eb",
+   "size": 1474
+  },
+  {
+   "path": "inventory/F03/f03-work/xhttp/config.json",
+   "sha256": "55c4c0a2e523e6d55085ceff37fa5a7c173e032c2ba114ac99dfb284891114e0",
+   "size": 1436
+  },
+  {
+   "path": "inventory/F03/fixture-result.json",
+   "sha256": "3637365aef55217df37bed962c4763473601858ec628f55aa0da4a695d5e8c89",
+   "size": 392
+  },
+  {
+   "path": "inventory/F03/observed.json",
+   "sha256": "1a8353d8064093b817b037f85dae33904939e9bac12c0ed8e62e0afcf1d7102b",
+   "size": 3265
+  },
+  {
+   "path": "inventory/F03/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F03/run.json",
+   "sha256": "34b49ad88e5bf24d33a2f6e5fbcfe324b6f197775a17d1688c803aaacf0c7935",
+   "size": 259
+  },
+  {
+   "path": "inventory/F03/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F03/stdout.txt",
+   "sha256": "7843b806fc665623faaa66dad82092cfa27f450aafb70491b1a9d14f09a6c691",
+   "size": 21157
+  },
+  {
+   "path": "inventory/F04/baseline-compare.json",
+   "sha256": "898ce0b2fdcb79acb2dcb08d8732520a115cc6838609d490f7d348c45e2f2cb6",
+   "size": 4347
+  },
+  {
+   "path": "inventory/F04/bash-result.json",
+   "sha256": "9bbedf8188abaf5fa301688b60594172f593270424aa3f73d1ca41a52076ab6f",
+   "size": 415
+  },
+  {
+   "path": "inventory/F04/commands.log",
+   "sha256": "da3c06f57f26d33971b67415142608efcdcf8b929bdec2371c787e44fbcd48ee",
+   "size": 113108
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/conf/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/gen.conf",
+   "sha256": "d39c81b19c752cf7a003c03c6fa038658fc1f77b15228c719ff36d8c41d6acfe",
+   "size": 2119
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/main.conf",
+   "sha256": "59d162fe6152776851ca019017bb7cdb10f61e682d04a4a1a45efb6c1e5ae9b3",
+   "size": 492
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S1-primary/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/gen.conf",
+   "sha256": "232a9adb847cc76b5cb443863125892200d214cc6e13eb9451f5ad279801e422",
+   "size": 2115
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/main.conf",
+   "sha256": "3be1aafab5e93bd54139caa0aea981a66d898f73649fdcfeaa72402c3b23e990",
+   "size": 378
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S3-reject/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/conf/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/conf/10.0.0.2.realityServers",
+   "sha256": "ee0473739fc1a88175272a3a8fa58f8a26aefc93768671d0838e33de4b36e1db",
+   "size": 60
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/conf/10.0.0.3.realityServers",
+   "sha256": "925e5bba1bdb54633591f4b6ae942e9a203d169e6e9f6c5a6f7c3107c6fa5175",
+   "size": 60
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/gen.conf",
+   "sha256": "6f3a25c3790e44f8957ac611eb2f16dcc74c905401cb8ff552117af1bbdfb97b",
+   "size": 2123
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/main.conf",
+   "sha256": "97b1836419b059d98d23ecfa0b0d84192d952bcb18e82686f69513e4a5598257",
+   "size": 496
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-backends/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/conf/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/conf/2001_db8__2.realityServers",
+   "sha256": "128bd9ccc85fbdd1cd29d8b71f71cd236becd3633075b167df7edc1df65131fc",
+   "size": 65
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/gen.conf",
+   "sha256": "461024c835c75a154fc15410640301834d136f72ddc869b9cc838eece1b3be82",
+   "size": 2107
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/main.conf",
+   "sha256": "a19072f1bdd4d1edf69922934b07e8549766c785a08ffcdb16a28ec710efc2c0",
+   "size": 480
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S4-ipv6/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/conf/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/gen.conf",
+   "sha256": "a1c8eb315993b514bd0f8638d46f5f0ee64272ee8c8e656de21484b0ddb3563d",
+   "size": 2135
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/main.conf",
+   "sha256": "050f47b3515085efed089109eb6d0a61a16c3f02b50eb7adee4744c47103b295",
+   "size": 508
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S5-public-port/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/conf/00-xray.conf",
+   "sha256": "e8776907851f3fa1674a0a9f1f097003e0b59ae4ba2e31d658692cd8d1064b34",
+   "size": 1963
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/conf/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/gen.conf",
+   "sha256": "e8776907851f3fa1674a0a9f1f097003e0b59ae4ba2e31d658692cd8d1064b34",
+   "size": 1963
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/main.conf",
+   "sha256": "d541945b4e31cde147ab80e76fb44328056ca6098381ad806f2d8e229b327f59",
+   "size": 512
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-isolate/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/conf/00-xray.conf",
+   "sha256": "5f6a443777cd22125d068e021dae0b4c7b12b97ada8b4c0c819db5feadd0b3ef",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/conf/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/conf/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/gen.conf",
+   "sha256": "5f6a443777cd22125d068e021dae0b4c7b12b97ada8b4c0c819db5feadd0b3ef",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/main.conf",
+   "sha256": "b2e0b96df09313d4ca64308c9b267a94a04263a1f8727cc2ebe1085dd7962ccb",
+   "size": 393
+  },
+  {
+   "path": "inventory/F04/f04-work/nginx-runs/S6-bash-reject/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/fixture-result.json",
+   "sha256": "47549251d8ca87bb2e142f4c4925de595e886ef147db6ce405f54168be68c982",
+   "size": 392
+  },
+  {
+   "path": "inventory/F04/observed.json",
+   "sha256": "36fb73abdb5fcfb9a6df99948c02dde0343ee37a793749963eb5a8ed74d8568e",
+   "size": 8817
+  },
+  {
+   "path": "inventory/F04/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F04/run.json",
+   "sha256": "90bc40df17fb0f33b0e240013c8030794341edeb8565c948cea35ee3e92b7554",
+   "size": 259
+  },
+  {
+   "path": "inventory/F04/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F04/stdout.txt",
+   "sha256": "9c4f08a95fa1bdb70392e222cc686fbade16bcae590f1bfdf76a91c8df1d6166",
+   "size": 37780
+  },
+  {
+   "path": "inventory/F05/commands.log",
+   "sha256": "332b5f9d3c4ec6a09f17af1ea3299577bb9603ff09002efce196148792fc91e8",
+   "size": 4835
+  },
+  {
+   "path": "inventory/F05/fixture-result.json",
+   "sha256": "24c2a7579deac452a75a6a25e40cc0c1786149227f1d363fef8f685044c92876",
+   "size": 391
+  },
+  {
+   "path": "inventory/F05/nginx/nginx-error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F05/nginx/nginx.conf",
+   "sha256": "47a080708d09bd37c08d7a2e68b432543a2ec94b50bc127a88a68b581b75d0c4",
+   "size": 336
+  },
+  {
+   "path": "inventory/F05/nginx/relay.conf",
+   "sha256": "0911f079ca4544e50f937270526e2392ad9f15b3baad6f121a32b3d75f57b6db",
+   "size": 269
+  },
+  {
+   "path": "inventory/F05/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F05/relay-report.json",
+   "sha256": "fa43d099e98cd6fea87b7b01be664562c2ad287c9ccf0a28741df6b5780fe58c",
+   "size": 382
+  },
+  {
+   "path": "inventory/F05/run.json",
+   "sha256": "33f92f2a9bc8e4eafe63673dd16b7e4cfc68cebb5d59dbb5f74ab6c97ed62069",
+   "size": 258
+  },
+  {
+   "path": "inventory/F05/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F05/stdout.txt",
+   "sha256": "1ea81fbfc118f328d7a137ec2933c64d0604c2f188a628accb21fac8320671de",
+   "size": 988
+  },
+  {
+   "path": "inventory/F06/baseline-compare.json",
+   "sha256": "a20eb20d739569e470b37d8f9d0c7372312d2fe1aab7863ce1e2fb72411f9912",
+   "size": 1030
+  },
+  {
+   "path": "inventory/F06/commands.log",
+   "sha256": "5537a19ba26f83f5ef150ed8f57735c7713acf33a42e09df27a5b8f45df47783",
+   "size": 51212
+  },
+  {
+   "path": "inventory/F06/fixture-result.json",
+   "sha256": "04c3cde759ad73b052e506c6053ade49cc92ff9e632aaa3cab239994410dc3e5",
+   "size": 392
+  },
+  {
+   "path": "inventory/F06/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F06/run.json",
+   "sha256": "fbc8026fc274e1e3f956ff7b799f519890bb80f4f2ae49d1e71ff5230185c034",
+   "size": 259
+  },
+  {
+   "path": "inventory/F06/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F06/stdout.txt",
+   "sha256": "dc84361f76a381a17574ccb0704be115800c70f3f72ae9952ddaafe2ac5166ee",
+   "size": 15542
+  },
+  {
+   "path": "inventory/F06/user-work/node/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+   "sha256": "7e71728c7ca5fb1d396fe108c7294cbfe94ea21447469b0ec3cf45223e0b1146",
+   "size": 2268
+  },
+  {
+   "path": "inventory/F06/user-work/node/etc/idleleo/v1/identity.json",
+   "sha256": "f1429a2b31f7b3344b538a3033d2716a65961c4ee3d2cdaac5c47b123b027ff1",
+   "size": 187
+  },
+  {
+   "path": "inventory/F06/user-work/node/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F06/user-work/node/var/lib/idleleo/transactions/phase01.json",
+   "sha256": "52099c3a00197a952fc04fa86b48b8dbe3e29868dce3a1712ac5233d9b19d98c",
+   "size": 4965
+  },
+  {
+   "path": "inventory/F06/user-work/unmarked/etc/idleleo/conf/xray/config.json",
+   "sha256": "da9a817ecf5235ff5748843d41b4deb25193b053fe484972f09ac702f8cb518c",
+   "size": 2643
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-generated.json",
+   "sha256": "f8de0357fb4b2a22fcf47463c27b0b486850d148ce2832ce34ce35a0578c7383",
+   "size": 1698
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-multi/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-multi/etc/idleleo/conf/xray/config.json",
+   "sha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865",
+   "size": 2196
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-single/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-single/etc/idleleo/conf/xray/config.json",
+   "sha256": "91a33f328a2a39e88f477a5b61ace7f82a5ed4bf684d57442d6a508fe015aac5",
+   "size": 1892
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-single/etc/idleleo/v1/identity.json",
+   "sha256": "470d313b3b94959b09053c7e9f5a38b953053b4c33475d70d47f102e2718ff09",
+   "size": 48
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-single/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F06/user-work/uuid5-single/var/lib/idleleo/transactions/phase01.json",
+   "sha256": "c5052e95ea02bf8945b2374a6c09cc728ef6c7fdd79bf068b5036d481d5ef50b",
+   "size": 482
+  },
+  {
+   "path": "inventory/F07/baseline-compare.json",
+   "sha256": "33f624508dd91f550e1236942d8ca0bfc98f93350f7b8b5a42e66c3e93dbe5ed",
+   "size": 2359
+  },
+  {
+   "path": "inventory/F07/commands.log",
+   "sha256": "af458e66e9cb1d3e7307874df104219e86d319ebe485c6d08dfbb7b28a015ce0",
+   "size": 29074
+  },
+  {
+   "path": "inventory/F07/f07-work/gen1.json",
+   "sha256": "f737024d2ce852f3049c755aac2ceceb28700d6ab9c62942d18f9b73ef0342e9",
+   "size": 1698
+  },
+  {
+   "path": "inventory/F07/f07-work/gen2.json",
+   "sha256": "a8e56fc886075d25b6c87816bd9c23a597aa2d793a3709c043cd9d18f0be2d99",
+   "size": 1698
+  },
+  {
+   "path": "inventory/F07/f07-work/root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F07/f07-work/root/etc/idleleo/conf/xray/config.json",
+   "sha256": "9836c25190171e0190a6b311f661affde3f32106f7f45a25f5ee91c5c9975545",
+   "size": 2144
+  },
+  {
+   "path": "inventory/F07/f07-work/root/etc/idleleo/v1/identity.json",
+   "sha256": "52a8541e873d90706ccfeb5f6fe5bd69b8e0f25440b93950704202c1dca0fcbe",
+   "size": 323
+  },
+  {
+   "path": "inventory/F07/f07-work/root/etc/idleleo/v1/metadata.json",
+   "sha256": "d3a036078cd7d83b617bc7a6a50605e9083870b91ef546ac055a70c7d3b7b04a",
+   "size": 479
+  },
+  {
+   "path": "inventory/F07/f07-work/root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F07/f07-work/root/var/lib/idleleo/transactions/phase01.json",
+   "sha256": "f71e28c0c38ab3c35e88e0e9c16098cd7468bc12a7c3b0619155f22cd306fa11",
+   "size": 943
+  },
+  {
+   "path": "inventory/F07/f07-work/sid-empty.json",
+   "sha256": "2f8c45eff18301e54a409434d6a687d7eafd9fe58bba146c51fbc8b1534a0a93",
+   "size": 1698
+  },
+  {
+   "path": "inventory/F07/f07-work/sid16.json",
+   "sha256": "5ec20a1b7bc5b48a8c20f6ff5cceb37739f7ce7c7d6ffa2716e52510fdb7eede",
+   "size": 1698
+  },
+  {
+   "path": "inventory/F07/f07-work/sid4.json",
+   "sha256": "bd71cc9875674587ef51b30f2945cfbbd8b14488ce9de96fd7e0a58243155d37",
+   "size": 1686
+  },
+  {
+   "path": "inventory/F07/f07-work/ws-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F07/f07-work/ws-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "0052267be2fb2bffb87ac1ebbc9f21be66ec840605acd06f956f66ee1dc44b4d",
+   "size": 1434
+  },
+  {
+   "path": "inventory/F07/fixture-result.json",
+   "sha256": "3dfa05c27104fc8f23f859a9d6b35d623a7568b47b2a644ba305185f92aa3f94",
+   "size": 391
+  },
+  {
+   "path": "inventory/F07/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F07/run.json",
+   "sha256": "243b0d400bb6b1822e69ebf93f36d54344ad997ff582a024bd2248adaaa34e1f",
+   "size": 259
+  },
+  {
+   "path": "inventory/F07/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F07/stdout.txt",
+   "sha256": "667d9147664c82cca612cd9390b278be3df69d93cfd484081676e8524b84d6f9",
+   "size": 7582
+  },
+  {
+   "path": "inventory/F08/baseline-compare.json",
+   "sha256": "27a3ebfd03bc6db335169ad70151deaaa5f4dab1c66c34631cba7df6d975631b",
+   "size": 3496
+  },
+  {
+   "path": "inventory/F08/commands.log",
+   "sha256": "36f023fcb0f008bf2667159284b674207a75d94189f69dd50c3e297ea9ae7143",
+   "size": 52283
+  },
+  {
+   "path": "inventory/F08/f08-work/none-base.json",
+   "sha256": "e0fc790359f1de32234124ce170a25faa1bcd107924cb996876bf25f55349597",
+   "size": 1401
+  },
+  {
+   "path": "inventory/F08/f08-work/reality-base.json",
+   "sha256": "635e4d7c45410db132ec1a02f849b2aa645b4ff5c568ae9b58254c0a2f9c5d6b",
+   "size": 1699
+  },
+  {
+   "path": "inventory/F08/f08-work/root-none/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F08/f08-work/root-none/etc/idleleo/conf/xray/config.json",
+   "sha256": "e0fc790359f1de32234124ce170a25faa1bcd107924cb996876bf25f55349597",
+   "size": 1401
+  },
+  {
+   "path": "inventory/F08/f08-work/root-none/etc/idleleo/v1/metadata.json",
+   "sha256": "117550c6c75e85ccfe48794ba26abd521bced1e370d526a01e4e62c2402e15ba",
+   "size": 369
+  },
+  {
+   "path": "inventory/F08/f08-work/root-none/usr/local/bin/xray",
+   "sha256": "fdcd5b73e7c12ab6a2e6fb03c71327b87ccf3a19d732e1654f754da49f0dc4aa",
+   "size": 124
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261226T064534/config.json",
+   "sha256": "635e4d7c45410db132ec1a02f849b2aa645b4ff5c568ae9b58254c0a2f9c5d6b",
+   "size": 1699
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261226T064534/manifest.json",
+   "sha256": "cd4f86b61f9d8b578d2c485e9f32d6702ff4ec352862acb6b0d1e732d26ff362",
+   "size": 459
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261226T064534/plan.json",
+   "sha256": "a3713689deff3c003505941a05e6102651e79bffd3f0655c64fbf144241e594a",
+   "size": 624
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261226T064535/config.json",
+   "sha256": "ac3b1c1fb381ff0a06c9b45227df57ebddf9861d6dbb45ff7f8a8837d0f2f72d",
+   "size": 1855
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261226T064535/manifest.json",
+   "sha256": "47a9f1bfb76d41b6b80c5ace8a63c8354be2856f53ff1ee554cfc1c259ae14cf",
+   "size": 494
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/backup/edit-20261226T064535/plan.json",
+   "sha256": "f361b7413331723426db650f4a4ce2a83f635c59b8cb8fc27cd82a40abf621e1",
+   "size": 608
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/config.json",
+   "sha256": "a9c7242602f827e6849448a0430e7ccc773d9ef2f7ec8835a62c16a552102e73",
+   "size": 1856
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/etc/idleleo/v1/metadata.json",
+   "sha256": "828ae266cb36faac31ac0d453dfc4401e6bb956591c367c1d10a0a32664cd29a",
+   "size": 369
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/usr/local/bin/xray",
+   "sha256": "0e94afe820a68a409e4ddb63a97ac2c7799d2863be1c01cbcc0116405f340da1",
+   "size": 127
+  },
+  {
+   "path": "inventory/F08/f08-work/root-reality/var/xray-test.log",
+   "sha256": "5b60afc0221df943db3cd6061be99f8d67b43485377d6b67c9b6b60f3dbe2aa4",
+   "size": 678
+  },
+  {
+   "path": "inventory/F08/f08-work/root-rejected/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F08/f08-work/root-rejected/etc/idleleo/conf/xray/config.json",
+   "sha256": "635e4d7c45410db132ec1a02f849b2aa645b4ff5c568ae9b58254c0a2f9c5d6b",
+   "size": 1699
+  },
+  {
+   "path": "inventory/F08/f08-work/root-rejected/etc/idleleo/v1/metadata.json",
+   "sha256": "b53e242963630c985b0108ab3b8dafb19b8d78eef5ce7ec4c929ad15730a1baf",
+   "size": 369
+  },
+  {
+   "path": "inventory/F08/f08-work/root-rejected/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F08/f08-work/root-rejected/usr/local/bin/xray",
+   "sha256": "9a3a6347654b6477fba39d2e6ea8af3c2dcecba6fb66a5ff141ab87c3ebfdc10",
+   "size": 182
+  },
+  {
+   "path": "inventory/F08/f08-work/root-rejected/var/xray-test.log",
+   "sha256": "750fb8b5d7b8ca9d1d3dac460866b5d67a3e697968842fffb8ec660006a5f2cf",
+   "size": 137
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-isolate/00-xray.conf",
+   "sha256": "90a9ca34268ee9691b17d9f86d13e6807e4337e406ed62a7632846696f46e424",
+   "size": 1882
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-isolate/config.json",
+   "sha256": "014ab4f53be69b86aeed786b79b4a3f650e36b8352033779319f41dd1b27b7c2",
+   "size": 1700
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-isolate/fragments/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-isolate/fragments/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-isolate/fragments/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-reject/00-xray.conf",
+   "sha256": "e9fc1e39b26a877d9828ac8156c2887ede0b00b0dab409297ef597be549f6d78",
+   "size": 1882
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-reject/config.json",
+   "sha256": "c98d247e45e6345bef08f87e9f124ddc6faacb51d614f83d2fe10af2f8d37a97",
+   "size": 1700
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-reject/fragments/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F08/f08-work/sni-reject/fragments/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F08/fixture-result.json",
+   "sha256": "4d5a00f17763d691727f6af44b1453eb5637f823f7f7f037d8bef232b9152b65",
+   "size": 392
+  },
+  {
+   "path": "inventory/F08/observed.json",
+   "sha256": "077e2fc664b362a89410ab29c907d25be35551befaedbe931586cae618e58a8c",
+   "size": 1112
+  },
+  {
+   "path": "inventory/F08/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F08/run.json",
+   "sha256": "1dbaa57226e1424736fa964552986a819f4d84d75f7b22526a1967864b62dd88",
+   "size": 259
+  },
+  {
+   "path": "inventory/F08/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F08/stdout.txt",
+   "sha256": "1e1ed75cc1f18bfc6e4275b12134f4d93ae775be9b6edea3fa7e4713b18dc433",
+   "size": 11105
+  },
+  {
+   "path": "inventory/F09/baseline-compare.json",
+   "sha256": "fac2ad6a7a7fb82d0a85459eebf3e90f6fe89d0f63495c42a35915fe52aa53d1",
+   "size": 1334
+  },
+  {
+   "path": "inventory/F09/commands.log",
+   "sha256": "d6bf7bdfe720f1e5b2c04c820e320fecc65cc060ac20df726df54b67ef319789",
+   "size": 39555
+  },
+  {
+   "path": "inventory/F09/f09-work/bash-create/10.0.0.2.realityServers",
+   "sha256": "7326cff48f5cdcf673fd1a038ad051e2f523d286f6e2f000234822e84fd72ae3",
+   "size": 60
+  },
+  {
+   "path": "inventory/F09/f09-work/bash-create/baseline.sh",
+   "sha256": "a1d6c1cb7661116d58beff8f501a46f21391e6d11f2981e24ffac08da5bc8507",
+   "size": 2884
+  },
+  {
+   "path": "inventory/F09/f09-work/bash-delete/baseline.sh",
+   "sha256": "36acce52a2d7ee0f8a4a7ae5e1764e54d82ab4cb7157e139adc25b04a5619563",
+   "size": 1006
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-anchor/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-anchor/etc/idleleo/logs/install.log",
+   "sha256": "2405c994d14801a8f8b1abc12b3ae1b3457c192bafeb1e05f2e3e06c4fa99c86",
+   "size": 107
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-anchor/etc/idleleo/v1/metadata.json",
+   "sha256": "5500da4216bde37465e880cb1fae53b848e704c52c13f3c2da5f31b60b06be3a",
+   "size": 383
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-metadata/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-metadata/etc/idleleo/logs/install.log",
+   "sha256": "0a956a7d860cb8342b98d444c5087605975500e804949a2e2c24262bdf96eb52",
+   "size": 107
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-nginx/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-nginx/etc/idleleo/conf/nginx/00-xray.conf",
+   "sha256": "b4875949acc178c5db21980fb75634003d26c3dcb92c02e182fa227067be2b50",
+   "size": 2150
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-nginx/etc/idleleo/conf/nginx/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-nginx/etc/idleleo/logs/install.log",
+   "sha256": "2405c994d14801a8f8b1abc12b3ae1b3457c192bafeb1e05f2e3e06c4fa99c86",
+   "size": 107
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-nginx/etc/idleleo/v1/metadata.json",
+   "sha256": "5500da4216bde37465e880cb1fae53b848e704c52c13f3c2da5f31b60b06be3a",
+   "size": 383
+  },
+  {
+   "path": "inventory/F09/f09-work/gate-no-nginx/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-nginx.conf",
+   "sha256": "90a9ca34268ee9691b17d9f86d13e6807e4337e406ed62a7632846696f46e424",
+   "size": 1882
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/config.json",
+   "sha256": "c6b21d367bc07bce7a4390c5d982772979de2f81693429338dfa884fce52db3a",
+   "size": 1690
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+   "sha256": "b4875949acc178c5db21980fb75634003d26c3dcb92c02e182fa227067be2b50",
+   "size": 2150
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/etc/idleleo/logs/install.log",
+   "sha256": "ea0bfadcac90e4aece9a183ec64958d1599d544d0bb7e6fb1f157eb06a12120f",
+   "size": 2896
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/etc/idleleo/v1/metadata.json",
+   "sha256": "8b8f854f577f42a32db2855b668cb35e47f72d5b4fe079e78c9bc3846dedb26a",
+   "size": 431
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/fragments/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/fragments/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/fragments/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf",
+   "sha256": "14f676a810bbb17a0ab61018ff26689ad80f6be4c4565980b4b6bc717a4d30f6",
+   "size": 402
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/usr/local/nginx/logs/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/usr/local/nginx/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/usr/local/nginx/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/usr/local/nginx/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/reality-root/usr/local/nginx/sbin/nginx",
+   "sha256": "84edb5d1364fb470aa1e083343cab9162ac180f2a242e604563851ff3b1e5e2c",
+   "size": 1244720
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/config.json",
+   "sha256": "a5accacc8418182b2ae71ac87fd38aa53c3e0a0ef15096fbb4292f87165aee47",
+   "size": 1398
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/02-xray-server.conf",
+   "sha256": "b9847b8230f659af299949d5c897c8befd4db18a183178de45fe5589272f48c6",
+   "size": 198
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/03-xray-https.conf",
+   "sha256": "098293c86fada587584c8af14400d5c5366a80229676c056db967936779b9198",
+   "size": 73
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/etc/idleleo/logs/install.log",
+   "sha256": "6e93a437f4292254ec7964b217f7a66fae62568dea74a2da2e5125e421ffdc62",
+   "size": 321
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/etc/idleleo/v1/metadata.json",
+   "sha256": "116f4385539f6dd73861ff0975105d3fa381ef85bb2e23b5c61d775f7a106755",
+   "size": 426
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/usr/local/nginx/conf/nginx.conf",
+   "sha256": "77f9f64bdaaa1273233b4a8a7be278c96210450f584834d48de77ed9a2876524",
+   "size": 521
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/usr/local/nginx/logs/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/usr/local/nginx/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-root/usr/local/nginx/sbin/nginx",
+   "sha256": "84edb5d1364fb470aa1e083343cab9162ac180f2a242e604563851ff3b1e5e2c",
+   "size": 1244720
+  },
+  {
+   "path": "inventory/F09/f09-work/tls-server.conf",
+   "sha256": "c4e5b814198436a2aacfd426dc82fadae43889a80165975b8092715efa7994e8",
+   "size": 1562
+  },
+  {
+   "path": "inventory/F09/fixture-result.json",
+   "sha256": "74ecfcfc3172a5fc7e200fb650b626e6b573d833be93b8a43510075a9d123c72",
+   "size": 391
+  },
+  {
+   "path": "inventory/F09/observed.json",
+   "sha256": "38e71e97062772db53df4cf26db861ca3698b84c0a1c43f851ea5d6e2f4618f7",
+   "size": 727
+  },
+  {
+   "path": "inventory/F09/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F09/run.json",
+   "sha256": "f1e786df3cfa40e848c91b0926b19858f9e93f8b9914547e5c2ee9fdef1301ff",
+   "size": 258
+  },
+  {
+   "path": "inventory/F09/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F09/stdout.txt",
+   "sha256": "8a1c76c808c97acf1e09068bc38ed36a8da8c86c6722f4074a0082be962ca9e3",
+   "size": 9543
+  },
+  {
+   "path": "inventory/F10/baseline-compare.json",
+   "sha256": "3f7140bb0a2cdce0be703e1a57356b859895190b396cf130ee03dd01c5094000",
+   "size": 1515
+  },
+  {
+   "path": "inventory/F10/commands.log",
+   "sha256": "889bfa86f6a1ae29d85c0650493c5a133e72f6728c54d2ea86672c9d18e9a47d",
+   "size": 22750
+  },
+  {
+   "path": "inventory/F10/f10-work/bash-compat/00-xray.conf",
+   "sha256": "e8981fd2a7e5d92664d25c10797b198c350e3f6e48168b6a77d6158721c32ded",
+   "size": 2149
+  },
+  {
+   "path": "inventory/F10/f10-work/bash-compat/baseline-tls.sh",
+   "sha256": "5772cf735577211ee1accef7eb743c3ddeb5793462794dce5c30fa59bf724906",
+   "size": 3116
+  },
+  {
+   "path": "inventory/F10/f10-work/bash-secure/00-xray.conf",
+   "sha256": "d29950a2a40a4e8b4d9f84564373df98fd76c6b3f52fd729ea92a0e5d9576b80",
+   "size": 2150
+  },
+  {
+   "path": "inventory/F10/f10-work/bash-secure/baseline-tls.sh",
+   "sha256": "a08eb56b8a8b607c6aaf159d9b55dc86569d8a0e59f13f6598fdd4ecc8efcd1e",
+   "size": 3116
+  },
+  {
+   "path": "inventory/F10/f10-work/bash-tls/03-xray-https.conf",
+   "sha256": "aa6dd713cae9144d1d7a9f444d7529c778d65c85e8e4362df0d2ea0d119509c4",
+   "size": 220
+  },
+  {
+   "path": "inventory/F10/f10-work/bash-tls/baseline-tls.sh",
+   "sha256": "51cebb6b57b11c8d723994a164b4965e99b9477513942153028ccfacecc4760b",
+   "size": 3116
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-no-front/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-no-front/etc/idleleo/logs/install.log",
+   "sha256": "5593e1b34ccda7786639fa4b3ed50e5da8b8bdb208992b7198ba001100ebd129",
+   "size": 66
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-no-front/etc/idleleo/v1/metadata.json",
+   "sha256": "5500da4216bde37465e880cb1fae53b848e704c52c13f3c2da5f31b60b06be3a",
+   "size": 383
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-no-front/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-no-metadata/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-no-metadata/etc/idleleo/logs/install.log",
+   "sha256": "239a929f7522d9dd97e85b5352baa7b3cf1c93d830c95f372a64e553fbb22bcb",
+   "size": 66
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-one-mode/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-one-mode/etc/idleleo/logs/install.log",
+   "sha256": "5593e1b34ccda7786639fa4b3ed50e5da8b8bdb208992b7198ba001100ebd129",
+   "size": 66
+  },
+  {
+   "path": "inventory/F10/f10-work/gate-one-mode/etc/idleleo/v1/metadata.json",
+   "sha256": "c583904fd2811d916352980d9db7a0d185d4f1395a797eb2e62a9cc2f036af66",
+   "size": 379
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-nginx.conf",
+   "sha256": "90a9ca34268ee9691b17d9f86d13e6807e4337e406ed62a7632846696f46e424",
+   "size": 1882
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/config.json",
+   "sha256": "606c8804c0b020d31190006669639d102d3fada16b13153f3d12d499ade7bd01",
+   "size": 1690
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/etc/idleleo/conf/nginx/00-xray.conf",
+   "sha256": "d29950a2a40a4e8b4d9f84564373df98fd76c6b3f52fd729ea92a0e5d9576b80",
+   "size": 2150
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/etc/idleleo/conf/nginx/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/etc/idleleo/conf/nginx/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/etc/idleleo/logs/install.log",
+   "sha256": "9989e48658a5f3cba83c8c3bf4efd28b21f9daba2734f979f7d4f6f27eb2aa2b",
+   "size": 613
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/etc/idleleo/v1/metadata.json",
+   "sha256": "8b8f854f577f42a32db2855b668cb35e47f72d5b4fe079e78c9bc3846dedb26a",
+   "size": 431
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/fragments/03-isolate.conf",
+   "sha256": "29c607d4d5d5502aeeda1c3da75e676640dfe91b0eaa5c6cdbd3cc8bed5a1c11",
+   "size": 218
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/fragments/127.0.0.1.realityServers",
+   "sha256": "757ea7e9dae3baa433971841196938e3fe9fbc608eed8ca84f371ea149a95ac2",
+   "size": 61
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/fragments/example.com.serverNames",
+   "sha256": "0130d877d1f86407483ce2219d5258300b825aaa13cf432e784c411d8e114892",
+   "size": 21
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf",
+   "sha256": "9e14f12471f6894abf9145be949b592649080d80bab9b3cf0d678f6dc0d13d12",
+   "size": 402
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/usr/local/nginx/logs/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/usr/local/nginx/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/usr/local/nginx/logs/sni_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/usr/local/nginx/logs/tls_error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/reality-root/usr/local/nginx/sbin/nginx",
+   "sha256": "84edb5d1364fb470aa1e083343cab9162ac180f2a242e604563851ff3b1e5e2c",
+   "size": 1244720
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/config.json",
+   "sha256": "11e79c2c0d091872096114e0b838f05a4e5132dbaf6dba2b904d47543afc0674",
+   "size": 1399
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/etc/idleleo/conf/nginx/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/etc/idleleo/conf/nginx/02-xray-server.conf",
+   "sha256": "d384c8986c4edfdd03c74fa2a53483f6f083e5383cb5e89914de7350bbbb6ce4",
+   "size": 198
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/etc/idleleo/conf/nginx/03-xray-https.conf",
+   "sha256": "aa6dd713cae9144d1d7a9f444d7529c778d65c85e8e4362df0d2ea0d119509c4",
+   "size": 220
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/etc/idleleo/conf/nginx/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/etc/idleleo/logs/install.log",
+   "sha256": "19160401475958bb722ccdc377ae1811a5d0b26bad88a76a721aa1aec72408a6",
+   "size": 140
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/etc/idleleo/v1/metadata.json",
+   "sha256": "116f4385539f6dd73861ff0975105d3fa381ef85bb2e23b5c61d775f7a106755",
+   "size": 426
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/fragments/01-xray-80.conf",
+   "sha256": "3dd5ee23b9b6f891a5f66ced858e0d4d0c7ae6c852d23568c3f507300d6e7078",
+   "size": 420
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/fragments/02-xray-server.conf",
+   "sha256": "f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22",
+   "size": 135
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/fragments/127.0.0.1.wsServers",
+   "sha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+   "size": 62
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/usr/local/nginx/conf/nginx.conf",
+   "sha256": "a29a753681518b6948d0b390387f60749b7dbcadd1948df23d19bc8a95d22807",
+   "size": 521
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/usr/local/nginx/logs/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/usr/local/nginx/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-root/usr/local/nginx/sbin/nginx",
+   "sha256": "84edb5d1364fb470aa1e083343cab9162ac180f2a242e604563851ff3b1e5e2c",
+   "size": 1244720
+  },
+  {
+   "path": "inventory/F10/f10-work/tls-server.conf",
+   "sha256": "6d533c056a9b5a6a964ceb87ed46060846799045fb3cb1755c433ef6c06a4227",
+   "size": 1563
+  },
+  {
+   "path": "inventory/F10/fixture-result.json",
+   "sha256": "a77a7d9528a013facf7b36df1a46a00e1ff0ac6ce597092acde5ee45ac4d7253",
+   "size": 391
+  },
+  {
+   "path": "inventory/F10/observed.json",
+   "sha256": "70d82e786855dd617760f14447eb7606b3bfa528a722761c927ab3ea9d5333aa",
+   "size": 570
+  },
+  {
+   "path": "inventory/F10/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F10/run.json",
+   "sha256": "fa506f0ff08212b562d550d83b666595d8482434fb448b041ceccd9d7532e066",
+   "size": 259
+  },
+  {
+   "path": "inventory/F10/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F10/stdout.txt",
+   "sha256": "eb2b1fab397c847e813ef8e828b15633b340c05d7377392a3951a375d2bbcfc4",
+   "size": 7136
+  },
+  {
+   "path": "inventory/F11/commands.log",
+   "sha256": "e83ccfb5c4387b6ad776ec5de2c449afc70414632f83ac5eb956cf14ad152654",
+   "size": 18275
+  },
+  {
+   "path": "inventory/F11/fixture-result.json",
+   "sha256": "866b320c651d0349232aeb5effd33bb34491b3cec8016d0ec5bce7ed4c0af098",
+   "size": 391
+  },
+  {
+   "path": "inventory/F11/logs.json",
+   "sha256": "1bc915aaa924e09ca74ef4ca18b920f6353dfafcc4e1dbee5752e2e2020b72fc",
+   "size": 2482
+  },
+  {
+   "path": "inventory/F11/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F11/restart.json",
+   "sha256": "89d02b01e9eedd38aca6ac0ea3a76ba2ef30cc8b686081752e02dd5a1d7c3257",
+   "size": 140
+  },
+  {
+   "path": "inventory/F11/run.json",
+   "sha256": "d286a1d3a1c2bc9871f8e8121c76b3725a4e3437e4d74ef8916c360c0a5e7275",
+   "size": 259
+  },
+  {
+   "path": "inventory/F11/status-initial.json",
+   "sha256": "391bd1245a974af6bfe513397b9aa0713461c5864bb84e09b5eb5867843f770a",
+   "size": 448
+  },
+  {
+   "path": "inventory/F11/status-stopped.json",
+   "sha256": "8d4357320ebb9deb881267b719ab346447b01342591c58cfcb0f8b343683ca37",
+   "size": 450
+  },
+  {
+   "path": "inventory/F11/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F11/stdout.txt",
+   "sha256": "ef24185bf3715c8a3400f88da2fd4adfeca18f33152fced6e0ebeb0f3a4fb0e5",
+   "size": 985
+  },
+  {
+   "path": "inventory/F12/account-state.json",
+   "sha256": "2cd164f7bd0ca8e78fed4c6c28f77dec773af1a83d18437665d1fdbd2b9f86f7",
+   "size": 98
+  },
+  {
+   "path": "inventory/F12/acme-work/account/account.json",
+   "sha256": "2cd164f7bd0ca8e78fed4c6c28f77dec773af1a83d18437665d1fdbd2b9f86f7",
+   "size": 98
+  },
+  {
+   "path": "inventory/F12/acme-work/account/account.key",
+   "sha256": "0e229bf6f346ca84969b602ca1510e685a4d563300e1edc500fcf501e0070eee",
+   "size": 241
+  },
+  {
+   "path": "inventory/F12/acme-work/account2/account.json",
+   "sha256": "2cd164f7bd0ca8e78fed4c6c28f77dec773af1a83d18437665d1fdbd2b9f86f7",
+   "size": 98
+  },
+  {
+   "path": "inventory/F12/acme-work/account2/account.key",
+   "sha256": "432a1bd5fb1f0d03da6c8c4af974534b19047482cb151443c3658ea94c946944",
+   "size": 241
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/ca.crt",
+   "sha256": "1a9b20e9496a68f2703be2875c0f21e0f37ef36b3a36cd0dd620a3def5e65f5e",
+   "size": 1143
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/ca.key",
+   "sha256": "0664122e702229ac55f9d88410474acab5e61e36c325a6eb29df0e0bc6ff6493",
+   "size": 1704
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/ca.srl",
+   "sha256": "0a6504472dd6c94de50ea2790720db6646a50c4033a46dfb8d0ada333286a75f",
+   "size": 41
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/tls.crt",
+   "sha256": "9b92cf08bd13fca3f68e83a661ca2b9394ebd3988958c7221cbb5122c201b183",
+   "size": 1143
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/tls.csr",
+   "sha256": "fd941259789f8862fc41bd27ffcc0e1036db327afe4878fef505604f88bcd930",
+   "size": 891
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/tls.ext",
+   "sha256": "e0083da98370756850cf231b54f94c0971a5a4f738206edbc58bfa9197408768",
+   "size": 42
+  },
+  {
+   "path": "inventory/F12/acme-work/ca/tls.key",
+   "sha256": "ce8eed91ca9938c3bf41f547c5cc44d670cc76558e39205d2986fe28eab885cc",
+   "size": 1704
+  },
+  {
+   "path": "inventory/F12/acme-work/issued/160696ae22c7.pem",
+   "sha256": "b5b2ee389f15a865abe54be6ad2d5bd3d89d5e700c2a10b1e931a40b408c749a",
+   "size": 1982
+  },
+  {
+   "path": "inventory/F12/acme-work/issued/80b31a1851a2.pem",
+   "sha256": "f3685ce8eb75fed0bf3b0dd943956746de5b151af4c02d3ef703501ffbbc3a33",
+   "size": 1965
+  },
+  {
+   "path": "inventory/F12/acme-work/issued/b9930338d616.pem",
+   "sha256": "ac4faa71f48deef0bae292c0769eccd6de0e245e5e646dc0edbaccca723c72e9",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F12/acme-work/issued/ba2b87b68f62.pem",
+   "sha256": "0c6e1f675b3e3bad81edfc335567a968708d4d30c274a2b7362300053c0463f9",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F12/acme-work/issued/e8d58bd03ee2.pem",
+   "sha256": "4b365c713293fcfc901b39afc06118272b6280ab8bc772387ff164be35f054e4",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F12/acme-work/issued/f5fca9f0f80e.pem",
+   "sha256": "384033866d3de80152777c0e1fc62747678b1b24b7dfb09b8449e6be96903e6f",
+   "size": 1969
+  },
+  {
+   "path": "inventory/F12/acme-work/issuing/replacement/.managed-by-idleleo",
+   "sha256": "da46141d34379388e7e3c635d05086dae87b369c6be92aa1f53e1c00e84bbe1b",
+   "size": 226
+  },
+  {
+   "path": "inventory/F12/acme-work/issuing/replacement/xray.crt",
+   "sha256": "b5b2ee389f15a865abe54be6ad2d5bd3d89d5e700c2a10b1e931a40b408c749a",
+   "size": 1982
+  },
+  {
+   "path": "inventory/F12/acme-work/issuing/replacement/xray.key",
+   "sha256": "5b1ed4a82c5f9f9d2f86981f587a875e8f8472ad5b24347e32d1b8e69cba2965",
+   "size": 241
+  },
+  {
+   "path": "inventory/F12/acme-work/operator-old.crt",
+   "sha256": "4b365c713293fcfc901b39afc06118272b6280ab8bc772387ff164be35f054e4",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F12/acme-work/reloads/nginx-reloads",
+   "sha256": "ce752e6bd46fdd76b4e3468bdf522c4ecb63eeb9791d8c94f98d6c0ee08959cf",
+   "size": 7
+  },
+  {
+   "path": "inventory/F12/acme-work/reloads/xray-starts",
+   "sha256": "f3a45967a260e5ac2ddb48909c83363a9b703f532935df0ab8a69be20e8f7970",
+   "size": 12
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/1.crt",
+   "sha256": "b04fec9dd0d6577182d940b0552f01467e6118507d2ef0b7610401b6075b2ae9",
+   "size": 822
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/1.csr",
+   "sha256": "047ad70161f89bec620bf0d09aa3ed4eba6ea2e78bc1d9964733b284940fed44",
+   "size": 230
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/1.ext",
+   "sha256": "e03b6c3d2e81a615b74756b3acc95a1ac5b7eb75299cd711e94a54b11c685537",
+   "size": 31
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/1.pem",
+   "sha256": "45cfc7e52234214ad7d7a4848abe54c0d76a40510812ed2acf1de4b532a1d2c1",
+   "size": 383
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/2.crt",
+   "sha256": "e52e4f43f4693b5283996013a98dd2a0530ad133cc74e725be6d9ec40527befc",
+   "size": 818
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/2.csr",
+   "sha256": "91c206716dad4450ec5e3ded71efdaa49c6847cc2ab473d5c5671478c83bcd66",
+   "size": 230
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/2.ext",
+   "sha256": "e03b6c3d2e81a615b74756b3acc95a1ac5b7eb75299cd711e94a54b11c685537",
+   "size": 31
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/2.pem",
+   "sha256": "d5b69dd77b622bebf04c2dbde0ada5ae460bde6fe283cb8d4e2a316e5ee11c99",
+   "size": 383
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/3.crt",
+   "sha256": "413d7078188071f82b42f61a152f3b79596c452ffab3d6871d0e7476c102bcbc",
+   "size": 818
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/3.csr",
+   "sha256": "0e1109cbbb34de225125be44f00737c68492f65bae388dc34203da1e7861a584",
+   "size": 232
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/3.ext",
+   "sha256": "e03b6c3d2e81a615b74756b3acc95a1ac5b7eb75299cd711e94a54b11c685537",
+   "size": 31
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/3.pem",
+   "sha256": "28cc87a1df97ca03993966b032327bdf2b70c66d0703e6f6673b6e00eedb7df0",
+   "size": 387
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/4.crt",
+   "sha256": "a8a7cd490565f3936bb5ff4a83276d97a32ec4a8cee676510fa854694ffbe338",
+   "size": 818
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/4.csr",
+   "sha256": "190d87f8ba2d4462807a69ccff435d3e55e497e7e4349455309df958c0099810",
+   "size": 231
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/4.ext",
+   "sha256": "e03b6c3d2e81a615b74756b3acc95a1ac5b7eb75299cd711e94a54b11c685537",
+   "size": 31
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/4.pem",
+   "sha256": "7856e1a39b7d8226659e492e742d7cba71a523094282ed523a2fc5fbb4bf6f5e",
+   "size": 383
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/5.crt",
+   "sha256": "8a861ad5fedb3da15a79f0bfa74c2f04f36770169d8594d7e0659f18898b8414",
+   "size": 826
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/5.csr",
+   "sha256": "24c636a71298cc03575b651f50adbf2cff1520e7f1aea251f08882e2a128e2a0",
+   "size": 236
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/5.ext",
+   "sha256": "83dd1b2afb8d37ea78f9fb65edfdc647d93d5875c23a1498e0a02045244a8b41",
+   "size": 36
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/5.pem",
+   "sha256": "cce5fba763e21c596f22a3d34c8fc1f8c7710586984c2b727900e0cb86c51d90",
+   "size": 391
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/6.crt",
+   "sha256": "c5458249133e7cd1f13eb6ae0fe03cf6e7fc7da116c0427d4c746c0af634a357",
+   "size": 839
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/6.csr",
+   "sha256": "0af03051d0f9a0caab6ab21d53d8765f9c670cc7aa9fdb154867edf1935ed7d7",
+   "size": 243
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/6.ext",
+   "sha256": "b68669e29e6a6c294c731d4a5eaa840aceb962c31d964efe4f8ac57ed5f9be14",
+   "size": 43
+  },
+  {
+   "path": "inventory/F12/acme-work/sign/6.pem",
+   "sha256": "1245419054761d65a7e526148812b5b4c21baa18d193eac730c53cc921c02146",
+   "size": 400
+  },
+  {
+   "path": "inventory/F12/acme-work/standalone/.managed-by-idleleo",
+   "sha256": "b4125818d065a66a6d555c91338972a17e6e2df5526ef213286451da8dbc7d06",
+   "size": 226
+  },
+  {
+   "path": "inventory/F12/acme-work/standalone/xray.crt",
+   "sha256": "4b365c713293fcfc901b39afc06118272b6280ab8bc772387ff164be35f054e4",
+   "size": 1961
+  },
+  {
+   "path": "inventory/F12/acme-work/standalone/xray.key",
+   "sha256": "6db1e6599f8220957d43c857dea94eb6679182a80d45e026da672697e33060b0",
+   "size": 241
+  },
+  {
+   "path": "inventory/F12/commands.log",
+   "sha256": "a3c251fbad965fde36ef0147cdf1b503bbf012492d711e1fbacc0ce3adc15733",
+   "size": 36984
+  },
+  {
+   "path": "inventory/F12/dns-eab-dry-run.json",
+   "sha256": "570db319885066f2cb7c1ea1f78926bf27a946534b0c2fefa5514beb3fa36f9f",
+   "size": 506
+  },
+  {
+   "path": "inventory/F12/dry-run-due.json",
+   "sha256": "b2408c2d7626648b3401abc512a518c6a2535908d12a097c1531abc8bf02662b",
+   "size": 503
+  },
+  {
+   "path": "inventory/F12/dry-run-missing.json",
+   "sha256": "a1149cf6054baa0648ede168b0fcaf9464f5a85c1dabbde09dbabf8b520a0934",
+   "size": 394
+  },
+  {
+   "path": "inventory/F12/dry-run-user-managed.json",
+   "sha256": "b8b408d3c7eb863b566872e7a4084b7c8dbbc7567ec04cff5410281f20eee534",
+   "size": 531
+  },
+  {
+   "path": "inventory/F12/dry-run-valid.json",
+   "sha256": "0a9a449a966cada279bd21a69615735ac011ae6b5d1851a9fd1916ee7bf1ecb1",
+   "size": 519
+  },
+  {
+   "path": "inventory/F12/fixture-result.json",
+   "sha256": "a1aabf4d08bddaa13f287486dcd4c6088c1e51d52840c4148f30f0c2a95ba191",
+   "size": 391
+  },
+  {
+   "path": "inventory/F12/issue.json",
+   "sha256": "1fafaaffb4771e2b51b4622c8b53a53ac09c744ba17e604e2c6f80bc3171e7de",
+   "size": 453
+  },
+  {
+   "path": "inventory/F12/local-ca.json",
+   "sha256": "383005e270d650f218b03719d1b9858731746630830cb2e6e87d6b964bc4afce",
+   "size": 181
+  },
+  {
+   "path": "inventory/F12/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F12/renew-skip.json",
+   "sha256": "32c5f1bb8eb179f3369cf24cc000680752dc1d8aebe6eff45915eb40f71a7d81",
+   "size": 486
+  },
+  {
+   "path": "inventory/F12/renew-user-managed.json",
+   "sha256": "ad971ecedfaa1767237f853ffd114f372f858ce91765214eed42f4396a81a0a5",
+   "size": 454
+  },
+  {
+   "path": "inventory/F12/run.json",
+   "sha256": "a8b12c9f2bf340a9384c0b6baa8529219fed109e55b254975639f0169065bf2e",
+   "size": 259
+  },
+  {
+   "path": "inventory/F12/schedule-baseline.json",
+   "sha256": "cfcd9c465a84bf6fe2c00156df32843f0624447280478f92febd35a823cbd381",
+   "size": 302
+  },
+  {
+   "path": "inventory/F12/schedule-reload.json",
+   "sha256": "ed54b69b88b26a912ccd44a5890f40722f1b9c3ab0cc5a9a06f98fef7e2c43bc",
+   "size": 334
+  },
+  {
+   "path": "inventory/F12/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F12/stdout.txt",
+   "sha256": "88f68e6f4b52c489cff6a53e72655296846036ebd12d1b0f07eec44079660e2b",
+   "size": 9607
+  },
+  {
+   "path": "inventory/F13/baseline-compare.json",
+   "sha256": "df68e78ba85de12042098abb43a02ebdecf81b2be1dbf5aeaee72b1c0204b2a1",
+   "size": 1211
+  },
+  {
+   "path": "inventory/F13/commands.log",
+   "sha256": "6be0bae827383713742174b94522f1af8050d880e6b158caccd5245e00581160",
+   "size": 30065
+  },
+  {
+   "path": "inventory/F13/component-verification.pub",
+   "sha256": "888ef4466ea065508bfc55185e1245268a38406d6c376c968dfce2d01a54f1ee",
+   "size": 113
+  },
+  {
+   "path": "inventory/F13/f13-work/baseline-version.sh",
+   "sha256": "8327a77eff31077d8c2942d273dd2ac348c64ee34e0df808ec95b1c9d50545d2",
+   "size": 1052
+  },
+  {
+   "path": "inventory/F13/f13-work/broken.json",
+   "sha256": "92072df399cb74703f8e86f450d552bc0bb01eeeb98a90985a1b7772c8fd0016",
+   "size": 9
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-1.0.0.1.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-1.10.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-1.8.20.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-1.8.24.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-1.8.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-2.0.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-2026.10.15.7679.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/candidate-26.9.30.txt",
+   "sha256": "e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d",
+   "size": 16
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.0.0-1.0.0.1.json",
+   "sha256": "79a5f2ccd531dc5d8d893661918df29e2df3fd544bd9e2999095c20ebb33735b",
+   "size": 366
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.8.0-1.8.json",
+   "sha256": "15d37e585bb8e7570450d057ffa1c3df3421b396b4a87bbfbdb0945d3d12aea7",
+   "size": 358
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.8.20-1.8.20.json",
+   "sha256": "d302a0f0354e045781f5d784c233c87681ccf385163a8a305c352b9000c7a3a9",
+   "size": 364
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.8.20-1.8.24.json",
+   "sha256": "32636d87e0e16c59665d3fc3234b1e7e5cfd75fcc2403674dd80cd0d5cae34e1",
+   "size": 364
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.8.24-1.8.20.json",
+   "sha256": "d302a0f0354e045781f5d784c233c87681ccf385163a8a305c352b9000c7a3a9",
+   "size": 364
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.9-1.10.json",
+   "sha256": "ed3a004d8085a31f6b65a86931f138705c0797590e0158bd05bfd89af8f7f975",
+   "size": 360
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-1.99.99-2.0.json",
+   "sha256": "978ebfc136ffcacb79d2153c9771f3e7b53455b7ccfa2882c97e9fff34d3afc3",
+   "size": 358
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-2026.10.15.2-2026.10.15.7679.json",
+   "sha256": "a35a3237115022b178fa1bf55f2a0e8f6eb8cfab91e6772f74de38add1a2cb49",
+   "size": 382
+  },
+  {
+   "path": "inventory/F13/f13-work/compare/manifest-26.10.31-26.9.30.json",
+   "sha256": "24ce2e6a3b9d8661c3bca9e4cea4e0f5c0739c4afe51045a63661a94a60e3425",
+   "size": 366
+  },
+  {
+   "path": "inventory/F13/f13-work/compare-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F13/f13-work/compare-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "10b33966cc4056901dd242095bbae4cd3a6553cea896d3d1400ef8b3097f2b01",
+   "size": 37
+  },
+  {
+   "path": "inventory/F13/f13-work/compare-root/usr/local/bin/xray",
+   "sha256": "fb979970388ee0c0cca6836e2cda26c73301d24474e8dab9ee50d695b99341a1",
+   "size": 236
+  },
+  {
+   "path": "inventory/F13/f13-work/gate-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F13/f13-work/gate-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "10b33966cc4056901dd242095bbae4cd3a6553cea896d3d1400ef8b3097f2b01",
+   "size": 37
+  },
+  {
+   "path": "inventory/F13/f13-work/gate-root/usr/local/bin/xray",
+   "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1798267551702645076/conf/legacy-marker.txt",
+   "sha256": "2b102564d3d1bf314a7afe408d9d654686f40fc992231cda62185d13c20eb611",
+   "size": 9
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1798267551702645076/conf/nginx.conf",
+   "sha256": "f7ac209edebd438c7a95128171e43545cb089263c6d8fdcafc2444fee87a13ab",
+   "size": 210
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1798267551702645076/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1798267551702645076/sbin/nginx",
+   "sha256": "dda1492f5ddfc98804b604008967ae2cd56bb8148f282216baa46e7963a54f29",
+   "size": 167
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.1-1798267555269783326/conf/nginx.conf",
+   "sha256": "f7ac209edebd438c7a95128171e43545cb089263c6d8fdcafc2444fee87a13ab",
+   "size": 210
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.1-1798267555269783326/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.1-1798267555269783326/sbin/nginx",
+   "sha256": "b0eb7a22838092ea20f0629960c7880a437cee0a1cc8f5d6ba7cb912738b10e7",
+   "size": 167
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "10b33966cc4056901dd242095bbae4cd3a6553cea896d3d1400ef8b3097f2b01",
+   "size": 37
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf",
+   "sha256": "f7ac209edebd438c7a95128171e43545cb089263c6d8fdcafc2444fee87a13ab",
+   "size": 210
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/usr/local/nginx/logs/nginx.pid",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F13/f13-work/nginx-root/usr/local/nginx/sbin/nginx",
+   "sha256": "b0eb7a22838092ea20f0629960c7880a437cee0a1cc8f5d6ba7cb912738b10e7",
+   "size": 167
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/bad-schema.json",
+   "sha256": "50e665f7ad3d66d3bc7b870db0514646023215723328b694fd3a05989dd9a25c",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/bad-version.json",
+   "sha256": "21f1c24ec9a494c358889bcbf0903074adae2c7acc910faeba94aed321f0d679",
+   "size": 321
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/host-probe-nginx.json",
+   "sha256": "10ac3f48b12ef7035897d47fb1d31cd96727c20d00a17562678abe76d4c50557",
+   "size": 317
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/nginx-1.24.1.json",
+   "sha256": "50c610a917b1fa62572556fbbf0d2999b637e4f465f41e6b8ffb179101802ccc",
+   "size": 325
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/nginx-1.24.1.tar.gz",
+   "sha256": "af8785bc57a3ff65247e2864b9886ea1a89c46f590c5982ac246f9ac9cc5d2b4",
+   "size": 402
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/nginx-1.24.2.json",
+   "sha256": "9b342ad2ae55c5ad7035020721efe90875b46980c82830d4f6e76e332aba37b6",
+   "size": 325
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/nginx-1.24.2.tar.gz",
+   "sha256": "b628d3b49769c57c2611f2947675ef605a6a58d4d5b97ee231a2b51d55fbdbe1",
+   "size": 419
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/wrong-component.json",
+   "sha256": "10ac3f48b12ef7035897d47fb1d31cd96727c20d00a17562678abe76d4c50557",
+   "size": 317
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.10",
+   "sha256": "2ef270f94a4631e46ad410863ef9d9f50ab480311aa802bea667a844f365383a",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.10.json",
+   "sha256": "88bd52127057259df73f57e09f8ae5da740918032665065b9fc9256d2680babf",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.24",
+   "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.24-again.json",
+   "sha256": "8db1d7619eddcec75316d1b25ee51bbe71425887da565c60ebceafe9b6b328cf",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.24.json",
+   "sha256": "8db1d7619eddcec75316d1b25ee51bbe71425887da565c60ebceafe9b6b328cf",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.25",
+   "sha256": "4f8b870c923123408deea106edd7cf5c9a7465801a2ba610fbf46d929d86b056",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.25-badsha.json",
+   "sha256": "b2e1c8f65bc80ee6799225d728228296d96d81f6a63ffbbe84d73cbe4237f45b",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.25-badsize.json",
+   "sha256": "14abfd4499e9eadcc5ba1cfea31b7b7bb4770d1cef8cb692cf00c6551d6641da",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.25-good.json",
+   "sha256": "78a82918c833a00c5e966b6c6e0ebc53925262bff77b08b7422fb3da74819519",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.26",
+   "sha256": "7dfb254f4b34a5a1844cf66ca83a71f131ef77a42e502ded1fdc906ce6f0dff6",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/xray-1.8.26.json",
+   "sha256": "73062b5c136448bc7c0590c78e39e4e916d715eb407620d187de2c36d2e59047",
+   "size": 316
+  },
+  {
+   "path": "inventory/F13/f13-work/serve/zero-size.json",
+   "sha256": "3459cd08df890d13a9dc26ec6d9416f58878ebee612f563d702724b4b030fc8c",
+   "size": 314
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1798267549716174421",
+   "sha256": "a726cd25baa330dec824f1efd7fd1fab318cb1634be44bd5c20faadb9027c304",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1798267549743968462",
+   "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1798267549898369769",
+   "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "10b33966cc4056901dd242095bbae4cd3a6553cea896d3d1400ef8b3097f2b01",
+   "size": 37
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F13/f13-work/xray-root/usr/local/bin/xray",
+   "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+   "size": 238
+  },
+  {
+   "path": "inventory/F13/fixture-result.json",
+   "sha256": "8546efad1faf2927902af8fda71d0401cadaf0d8a9d14627f20c90d49d94df9e",
+   "size": 391
+  },
+  {
+   "path": "inventory/F13/observed.json",
+   "sha256": "e962b951b1583041f61ad0a92acc032e699aa58e97d064a3a6b5b6cc8f4c10c7",
+   "size": 327
+  },
+  {
+   "path": "inventory/F13/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F13/run.json",
+   "sha256": "a00c4ef1d6c31aed7ef430cb20e1a4e364a16c9eded887b96530c15b1460a251",
+   "size": 258
+  },
+  {
+   "path": "inventory/F13/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F13/stdout.txt",
+   "sha256": "8fadfe7fba02c27d1b8d7989cab62c2a9677d8595e4bdb5048af58f3a0bb205b",
+   "size": 11009
+  },
+  {
+   "path": "inventory/F14/apply-again.json",
+   "sha256": "f13a86553932dbbcc1f8c557221b2ecbf8d3299294a5e0a67fa63a12aef32a9e",
+   "size": 356
+  },
+  {
+   "path": "inventory/F14/apply-rollback.json",
+   "sha256": "a017cf089f76dc6c897a3f9d05607c377492a0d3506c9d965c16a213effa699b",
+   "size": 985
+  },
+  {
+   "path": "inventory/F14/apply.json",
+   "sha256": "122c2fcca92fcc60b081f8a9f2b3f1b422dee484c42c93bacb51df373e490b61",
+   "size": 567
+  },
+  {
+   "path": "inventory/F14/channel.json",
+   "sha256": "9f68891901beb68038a420929ee9ed50cab62e28001455af98f33df3f1bdbbba",
+   "size": 141
+  },
+  {
+   "path": "inventory/F14/check-available.json",
+   "sha256": "f7f72a8f4f32296c950d33c64893d6e2b9f866302efdc4efa0880ce86a772df1",
+   "size": 464
+  },
+  {
+   "path": "inventory/F14/check-badsha.json",
+   "sha256": "f24fd56e9ab9cc55669356fc01b154fd79f8365baa5635fa945aefb898184d1c",
+   "size": 442
+  },
+  {
+   "path": "inventory/F14/check-downgrade.json",
+   "sha256": "bc1865dac6c6602ce288766faad6f13bc7832d42b891ac43e183627ca6888c0a",
+   "size": 552
+  },
+  {
+   "path": "inventory/F14/commands.log",
+   "sha256": "16c50f8fcbe7ad5718ca5c61c9c915dbbcec9e086eb4ba7080815a963cc3331c",
+   "size": 21645
+  },
+  {
+   "path": "inventory/F14/fixture-result.json",
+   "sha256": "cd37e1a2e5c44a91ca060a8a50aac4ac8c1f6fe5ca298c70012e080b23d924b6",
+   "size": 391
+  },
+  {
+   "path": "inventory/F14/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F14/release-work/canonical.bin",
+   "sha256": "7ae579f68f862066c7c8f36675cd0cca5e354a71cf366459c35bd7920648f210",
+   "size": 205
+  },
+  {
+   "path": "inventory/F14/release-work/release.key",
+   "sha256": "0148c539843d5970455aef496721df30146191f463f7268859c38b6fef741345",
+   "size": 119
+  },
+  {
+   "path": "inventory/F14/release-work/release.pub",
+   "sha256": "8fd37990941b45d3abd76e144fded344fe6b0ac397f7a4f40030f8d38ce4f934",
+   "size": 113
+  },
+  {
+   "path": "inventory/F14/release-work/root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F14/release-work/root/etc/idleleo/logs/install.log",
+   "sha256": "4324bd2c44182b89947aac2a608f0520a34304c142ae01e45a2c692cd766f821",
+   "size": 442
+  },
+  {
+   "path": "inventory/F14/release-work/root/etc/idleleo/release/channel.json",
+   "sha256": "47907b0262a7837d9c5a055721271f2ae7899578956b5a61400c32a100312516",
+   "size": 141
+  },
+  {
+   "path": "inventory/F14/release-work/root/etc/idleleo/schedule/jobs.json",
+   "sha256": "51c3029f51dacbc76e1d4ba8fbc3281d978b04ec8185aeb02cd62216145a777f",
+   "size": 486
+  },
+  {
+   "path": "inventory/F14/release-work/root/etc/systemd/system/idleleo-alert.service",
+   "sha256": "71a06a50400952074611ec14e4efc847e676be53b8617a8af367ede3188d9667",
+   "size": 247
+  },
+  {
+   "path": "inventory/F14/release-work/root/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "f78c742b23ef64c1c47a90a7b8222f1f493a47d57b837f483890311fc47e36a8",
+   "size": 295
+  },
+  {
+   "path": "inventory/F14/release-work/root/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F14/release-work/root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F14/release-work/root/var/lib/idleleo/release/state.json",
+   "sha256": "0c6b8deb5ebb7761764d0a7391890464870a615a88a1a2d429d7a296ed572951",
+   "size": 196
+  },
+  {
+   "path": "inventory/F14/release-work/root/var/lib/idleleo/schedule/state.json",
+   "sha256": "dbba9de0e35fce1f618770252d6094b86da707fd49f4bc349b3e21143b58b3b1",
+   "size": 396
+  },
+  {
+   "path": "inventory/F14/release-work/root/var/log/idleleo/schedule/schedule.log",
+   "sha256": "708865f92e4987f78488c3680116b0858e1b9d257f118ee5f04989777fef1351",
+   "size": 572
+  },
+  {
+   "path": "inventory/F14/release-work/signature.bin",
+   "sha256": "49538e2b29643cdb1ea277c4d1a36acfb184d547b35295bda697087f4e87b95f",
+   "size": 64
+  },
+  {
+   "path": "inventory/F14/run.json",
+   "sha256": "2aff1aee02733a88acf12608ee40e0acbdb81a63a748951248594a09ca0b3757",
+   "size": 259
+  },
+  {
+   "path": "inventory/F14/schedule-auto-update-applied.json",
+   "sha256": "cef0c40af130eb20b29c712c66f57eed37195d4d475119f140c48fbcf6af8a7f",
+   "size": 474
+  },
+  {
+   "path": "inventory/F14/schedule-auto-update-degraded.json",
+   "sha256": "13d888a0bb0d2b8006479576a8873d4b4b224585bee0b06072e9de4a620f4971",
+   "size": 550
+  },
+  {
+   "path": "inventory/F14/schedule-config.json",
+   "sha256": "2d1f201cec8355dba7e8522c8665840768066e8268547d35b8834956753d75ca",
+   "size": 486
+  },
+  {
+   "path": "inventory/F14/schedule-install.json",
+   "sha256": "366409e28089a4182d33c387442e99d444096e06f5afd897c7944be774d8b3b8",
+   "size": 895
+  },
+  {
+   "path": "inventory/F14/state.json",
+   "sha256": "4487585fdbb54c639f3592381fe21568348472ed1be1c19810124b4daafcc97a",
+   "size": 196
+  },
+  {
+   "path": "inventory/F14/status-configured.json",
+   "sha256": "526fbd2ee98f76951cbfb65ee359781241a3fd3986e1b60ec6fe59261d4259cd",
+   "size": 163
+  },
+  {
+   "path": "inventory/F14/status-initial.json",
+   "sha256": "9653bd8f55814d708357803e302ff0429c94f5728bb3ba07275fd6150456a38d",
+   "size": 48
+  },
+  {
+   "path": "inventory/F14/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F14/stdout.txt",
+   "sha256": "22048ae45eae31cc4c003af56107b70f7d03603f9477eb653c29a70045920a70",
+   "size": 8200
+  },
+  {
+   "path": "inventory/F15/bash-stats-normalized.json",
+   "sha256": "b0264407ffa879fac4255bc946123201e1a0d601008984933d95ae6340105f5c",
+   "size": 372
+  },
+  {
+   "path": "inventory/F15/commands.log",
+   "sha256": "d7e08d4cdad6ecd806d6eefb99a141ba5e35a5ca1255c05a8ae5257b0b0ee495",
+   "size": 17629
+  },
+  {
+   "path": "inventory/F15/direct-statsquery.json",
+   "sha256": "1488e2c48f08f974cd5d808403df5342727e3712ffe5a0f3919b8038d91e12d5",
+   "size": 192
+  },
+  {
+   "path": "inventory/F15/exit-code-divergence.json",
+   "sha256": "b174d0c7d0500e5a9cda7d2db74ac02d205b17c6751c18b3cee393833e421d51",
+   "size": 413
+  },
+  {
+   "path": "inventory/F15/fixture-result.json",
+   "sha256": "6692391ca7aa26fc8020030976a595800f64075ddd76ccceb920333c8025c37a",
+   "size": 392
+  },
+  {
+   "path": "inventory/F15/go-stats-raw.json",
+   "sha256": "9c3e7f601b55c86985daec20c74935a974e65edb619a393d059b40a078f8d88f",
+   "size": 346
+  },
+  {
+   "path": "inventory/F15/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F15/reset-contract.json",
+   "sha256": "a852b28514a3e443f6a01262c6e6582917c6956cbbe5cca8becb417e4f146798",
+   "size": 524
+  },
+  {
+   "path": "inventory/F15/run.json",
+   "sha256": "5d1adcac28103512cda390b1ecfcb605cd2bd804dc2e47f79b71208f9be41ee0",
+   "size": 260
+  },
+  {
+   "path": "inventory/F15/schedule-api-down.json",
+   "sha256": "41f983f4107a1268691540a7be51964a9e46123821805914c20a8a3bcd662e7a",
+   "size": 340
+  },
+  {
+   "path": "inventory/F15/schedule-stats-collect.json",
+   "sha256": "14b9d304eba3594109587963d8cb090f4b34d235d2292260147d0e9f01018589",
+   "size": 319
+  },
+  {
+   "path": "inventory/F15/schedule-stats.json",
+   "sha256": "c9ab214f1bd0f0f1bb0edc5a3dba75056dae9c23d710b48d4584a740ca1cfb17",
+   "size": 367
+  },
+  {
+   "path": "inventory/F15/stats-reset.json",
+   "sha256": "512d519179a4f1627fb2bfddbf51eeb601b719f3e5c6ec8034cc109c2823d4a8",
+   "size": 322
+  },
+  {
+   "path": "inventory/F15/stats-work/sandbox/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/bad.json",
+   "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+   "size": 1
+  },
+  {
+   "path": "inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json",
+   "sha256": "69f77742bb1bf203258d4d9edaa18d5530b8176c9ca08a335140c2abbc89b9d1",
+   "size": 701
+  },
+  {
+   "path": "inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/noapi.json",
+   "sha256": "dbf8de02bc34a3fee897476790d22d7ab2f2a5e3a0062eb07423348b058dc8fd",
+   "size": 409
+  },
+  {
+   "path": "inventory/F15/stats-work/schedule-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F15/stats-work/schedule-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "69f77742bb1bf203258d4d9edaa18d5530b8176c9ca08a335140c2abbc89b9d1",
+   "size": 701
+  },
+  {
+   "path": "inventory/F15/stats-work/schedule-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F15/stats-work/schedule-root/var/lib/idleleo/schedule/state.json",
+   "sha256": "5df84f31870c96486e0f7d0da3d3c4b9d31f49c04865af719401487764b1acb8",
+   "size": 256
+  },
+  {
+   "path": "inventory/F15/stats-work/schedule-root/var/lib/idleleo/schedule/stats.json",
+   "sha256": "612f27fb62086e4584e86d1cd474320cf087ea866e60abebc66c54d1c6da8b42",
+   "size": 452
+  },
+  {
+   "path": "inventory/F15/stats-work/schedule-root/var/log/idleleo/schedule/schedule.log",
+   "sha256": "6843b13c75f3977d9e49bd14d2447cd3476e946802c550c65933da1e2d97e459",
+   "size": 199
+  },
+  {
+   "path": "inventory/F15/stats-work/xray.log",
+   "sha256": "07d76fe28ffcd2387e41dcdabbd730863a64dfb9d5e45f9a1d8f41322324019e",
+   "size": 2589
+  },
+  {
+   "path": "inventory/F15/statssys.json",
+   "sha256": "3db520db207210c27a18c2b66990344ad6d31062933d7fc447d18f225ff5dffa",
+   "size": 226
+  },
+  {
+   "path": "inventory/F15/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F15/stdout.txt",
+   "sha256": "4b22876bfe5d430ac856b62101dd2c48024100b44ce80bc0af919ef31f403097",
+   "size": 5406
+  },
+  {
+   "path": "inventory/F15/watch-output.json",
+   "sha256": "414a243907323efa5eecd465856711937ea329eafede8f2b8a0d2a2904075d84",
+   "size": 547
+  },
+  {
+   "path": "inventory/F16/baseline-compare.json",
+   "sha256": "d389a2f80a308340390ae1c407db3fa6f22d148a55022b80cec08b2dc7b8c30d",
+   "size": 2969
+  },
+  {
+   "path": "inventory/F16/bash-contracts.txt",
+   "sha256": "94942f38526bd7ba22389903ecae4464541e42459cb1d15adf972bf97bcb8eb0",
+   "size": 828
+  },
+  {
+   "path": "inventory/F16/commands.log",
+   "sha256": "548e85819a8502d03241e1164ac8e1ef52f12f195e532dbe27fe1cf61135bfe7",
+   "size": 28400
+  },
+  {
+   "path": "inventory/F16/failure-matrix.json",
+   "sha256": "5d988c00d676ea2d5d95cb9229b4976aec627ccb18948ab307cc7db9a33b5424",
+   "size": 2362
+  },
+  {
+   "path": "inventory/F16/fixture-result.json",
+   "sha256": "d9a5c94248489ba000d62edfd446756629921e3d81c8e2f43b58ab766a3984ba",
+   "size": 391
+  },
+  {
+   "path": "inventory/F16/geodata-work/escape-config/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/escape-config/etc/idleleo/schedule/jobs.json",
+   "sha256": "03c187748b266294cc5ec47dd6b84efc8bc62e56da36b632b2e43cb8cdc6004a",
+   "size": 140
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/idleleo/logs/install.log",
+   "sha256": "0225378abfbeaef477f998963843e18e76de3868213ee3a6534c129a5df27bb8",
+   "size": 116
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/idleleo/schedule/jobs.json",
+   "sha256": "e2a56976ba7cbe92f2d5281833bed8693b74ffdf77bd2dfca1239b47700ddaaf",
+   "size": 443
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "378c09094f063c7a4b334f0dcf22f491dd0d135bf38bbb24533411e5de89ace6",
+   "size": 21
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "8449bdf68a26fb5f2968c437980155e92aed41c81470c945faa73aca83ff5433",
+   "size": 23
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/systemd/system/idleleo-alert.service",
+   "sha256": "c81b72e57b4950bf0208ce22c671c1dfaec61e2b0480b45e453f8a418fc71ac8",
+   "size": 254
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "0346e9c22f0d4895ff5c6db4abdffa4d318c414278960aca2b678e73ba860697",
+   "size": 302
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/var/lib/idleleo/schedule/state.json",
+   "sha256": "9adcbab7ec49992fdbcf260921715be08f18ccdf7661104af79597ed7bcc578e",
+   "size": 419
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha/var/log/idleleo/schedule/schedule.log",
+   "sha256": "48a944d0547137705399c2e956a388e79f58cfc868b47ee8437a7a66f435738c",
+   "size": 273
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/etc/idleleo/logs/install.log",
+   "sha256": "bf9253c90a61b1a7598caf4cea5f8f4d58b0863cc605c51340c34c15484ba811",
+   "size": 116
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/etc/idleleo/schedule/jobs.json",
+   "sha256": "e2a56976ba7cbe92f2d5281833bed8693b74ffdf77bd2dfca1239b47700ddaaf",
+   "size": 443
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/etc/systemd/system/idleleo-alert.service",
+   "sha256": "0c348c1282df3c0986db2ae34683f7c9c486b95a50075aae0fd4db6f87d11cb9",
+   "size": 260
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "3bcf8e464dbda3cc4b6599cbcb45f41e12579fb1dda1a1221c66d9fdcbed572e",
+   "size": 308
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/var/lib/idleleo/schedule/state.json",
+   "sha256": "a76a93973fe8d8d3d55e488fa0d1fb2ef8123f1a0510bc394456d570ca839635",
+   "size": 419
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-badsha-fresh/var/log/idleleo/schedule/schedule.log",
+   "sha256": "a05745363cfb8b3578c3bbe9f647e6cd855365432db73504553534fa5634be33",
+   "size": 273
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/idleleo/logs/install.log",
+   "sha256": "07ed3bec11e84ff72cf93a8cde9eba7888c6a8279aad5ee94002955ac28b14f0",
+   "size": 115
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/idleleo/schedule/jobs.json",
+   "sha256": "e7390b33f7a03e898df7225547565204493e174c76615e485bd5ee3feaf8cdae",
+   "size": 442
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "4cfbf51ac8a8f5b464de13a52a4be0e0ed7959d284be7e6218b7fd66aa912cab",
+   "size": 20
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "cd3302d328d0568c44da1232a73681094ae8b32a8037f690d2245c8008bd69fb",
+   "size": 22
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/systemd/system/idleleo-alert.service",
+   "sha256": "ef4772cdb9ef9513729a7449243761f8d42b00c878ee5859716bc2fa98a9405f",
+   "size": 253
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "ca77e5487b1c4f471e333543c9a0a8fb92eb9789bce1ba88cc9d1b3e45cddcf1",
+   "size": 301
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/var/lib/idleleo/schedule/state.json",
+   "sha256": "4dd9a327aef3ba94f139fb907f8daa4c512a5b7f7bd8c1f2f59ee26e5a2904b2",
+   "size": 250
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-empty/var/log/idleleo/schedule/schedule.log",
+   "sha256": "cd9d1f4801193943b0f032a826a4c79fb909c1f76b68d871cc20359fcdc589cb",
+   "size": 104
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/idleleo/logs/install.log",
+   "sha256": "17db921d365d2da8e07fa3706ca91a54e2aa9aa281d209a964eb0c868bae0964",
+   "size": 114
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/idleleo/schedule/jobs.json",
+   "sha256": "a18aa6bb4ffb14fd6bd3720f5b6d287ccd6a1246eb38396562ebbbd6a239191b",
+   "size": 441
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "186ab4150a9a76d0c9fe91456c3aa19242e16ec30ee442cba6910a0bbe301e2b",
+   "size": 19
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "784e034110e7af9ba67eac40ff308ff68beab4c1700f3ac93dfa414af08a347d",
+   "size": 21
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/systemd/system/idleleo-alert.service",
+   "sha256": "50d8dc3f5779807377b5b5c99cf0deaeebd4a1746b36b2dd2388c4f2364f6698",
+   "size": 252
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "5e611650342c87c9a3b3eea12b89c0941c2596e6a2d22fc142558ced9f61cdb3",
+   "size": 300
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/var/lib/idleleo/schedule/state.json",
+   "sha256": "7649bc6d99b55936c219dae74ac965c90bb9423ba72c48d3fa069e3a7b41a103",
+   "size": 272
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-html/var/log/idleleo/schedule/schedule.log",
+   "sha256": "d37cca44bf90bada834e69752dbb334f3c2ab5779d8f9f19ffbb1c61195d09df",
+   "size": 126
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/idleleo/logs/install.log",
+   "sha256": "ce84b71bd28f3816bd5032a0f087ce8c37d915f293c5fbbf234d827d43409eef",
+   "size": 117
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/idleleo/schedule/jobs.json",
+   "sha256": "7572727f82ecee1941753f7d931ce1e99f34966a6a30e42daabc844d3d395ef6",
+   "size": 444
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "1a63e678d245cb8b5e2b9d8f732f1af6dcbb7821cb3f217564d394e085e72460",
+   "size": 22
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "b322e1552aa4039d3f523eb11825e33cec82c0cb77bf39f28c51fb4ae38f74d0",
+   "size": 24
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/systemd/system/idleleo-alert.service",
+   "sha256": "743d4ab4cbd808bbb1b85bf3ceaa87692b9edb9158a402a6f50fae62554cda18",
+   "size": 255
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "4b0987eb904bf9aa37bacd448ebc644fdf96b6ab7bdce567f63c1a603e52a585",
+   "size": 303
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/var/lib/idleleo/schedule/state.json",
+   "sha256": "660346d3fa191faf9234c70bcf5b5370918676d4593e2a350d47cfb839d093cd",
+   "size": 253
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-missing/var/log/idleleo/schedule/schedule.log",
+   "sha256": "26ee2c6cf199f7ae6177e47c341a7de54429df9fdd9799984f11ccf4b68c6db8",
+   "size": 107
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/idleleo/logs/install.log",
+   "sha256": "6cd5527432abb908bd06100133f12cdae3a7a3b77e89100e63510e9af8148bb5",
+   "size": 115
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/idleleo/schedule/jobs.json",
+   "sha256": "5b3b1293db60dae3656970a40e54d0e3982aa9e2141ed133f1dbb4236b70a73a",
+   "size": 442
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "f474b0f41e5b7a1cccb05abe953261c53d8e9e11a4895549f453bf9a750e01fe",
+   "size": 20
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "2cd9bf12b6d5e057be495792231942f0b2b4de6fc34beef13905ea9a9995a57e",
+   "size": 22
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/systemd/system/idleleo-alert.service",
+   "sha256": "b2ba6475a6a27662b54e6102cadb01bb487973b1a3142e4a1f3316d138cd5c3f",
+   "size": 253
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "6622dd0e1a02126ab5ab4fd070f1e54204b4cf40c8b4117987e1b923bb0ed3b9",
+   "size": 301
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/var/lib/idleleo/schedule/state.json",
+   "sha256": "b706351031dc94da66b96ffff8f5d937d45c71c4bf59672b7c0c06ad403437a5",
+   "size": 421
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-mixed/var/log/idleleo/schedule/schedule.log",
+   "sha256": "879d3788ab5f95568436bbe1f4e66b65fe113b641a8cf588cc9148b569b4f116",
+   "size": 275
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/idleleo/logs/install.log",
+   "sha256": "658b56f680f52cc76bc5ebe924a1563fe29b3dd54162c62abd581ac79b38236a",
+   "size": 119
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/idleleo/schedule/jobs.json",
+   "sha256": "fa0006b1cade4335d9189e69354fb8ca8c7c73bb9052e05e76a3792dfbdb2a1b",
+   "size": 446
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "d9582c0b6648eb2a14320839a396fb61ee0b3288e6305daf9b7eab66b3e90712",
+   "size": 24
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "27d99bebcd896e87bd7bdc277a7016994719e7d3131279e6414b49db20e62718",
+   "size": 26
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/systemd/system/idleleo-alert.service",
+   "sha256": "be80c34a9a4c3fa0bcdc1a475ff11eea82ce8b543ee3253edeef3e624bcf3a5c",
+   "size": 257
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "03f371f16299f60a4c51d1ac7993f2e8d36096bc0b0a22ce4cf2a8891b096f6e",
+   "size": 305
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/var/lib/idleleo/schedule/state.json",
+   "sha256": "865f802403f508f349b3d1b6daf653a603f7b12e40f3e25e46a7c2d90c85424e",
+   "size": 419
+  },
+  {
+   "path": "inventory/F16/geodata-work/fail-truncated/var/log/idleleo/schedule/schedule.log",
+   "sha256": "dece4a3aacf1e998a500bba96751c63502212e86cdddea7be9066540355ef642",
+   "size": 273
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/idleleo/conf/xray/geo_assets.json",
+   "sha256": "d97a85f2fe02a963ddf54ce5888c2d454a822feec6592535cf20b8f68800f264",
+   "size": 328
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/idleleo/conf/xray/geo_version.json",
+   "sha256": "a49f66f86ce656a062567e070caa247c632813e61578c577621f201e31422ec4",
+   "size": 79
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/idleleo/logs/install.log",
+   "sha256": "9b6058ac4992b06cd69b385aa8996ea853d5ad1fe9f4941c985fc3002bae7bd9",
+   "size": 114
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/idleleo/schedule/jobs.json",
+   "sha256": "439c4743395a276dd066c849fe1bd315970a2273c343b43501a7640b99e94771",
+   "size": 441
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/idleleo/share/xray/geoip.dat",
+   "sha256": "dda4ad00390e4f2fc5831a615d745562159ee6335c35f213d83ca0856240d544",
+   "size": 381
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/idleleo/share/xray/geosite.dat",
+   "sha256": "2b960e29fb549e7a676059100db701891823cf3b0c9a5d418f9473c950152765",
+   "size": 631
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/systemd/system/idleleo-alert.service",
+   "sha256": "a04549dba8b5331a2053869b0e9c1f5a4e7c2f2d04421c004034423ad9d2d2f3",
+   "size": 250
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/systemd/system/idleleo-schedule.service",
+   "sha256": "95864b18515f0a9b787b5ef80e8aedbeb4ff2b1557a763e7f909b651280c5980",
+   "size": 298
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/etc/systemd/system/idleleo-schedule.timer",
+   "sha256": "975970ee220c3829223250d3169206ab8589cf024dd2703b4fad474c1db5360a",
+   "size": 169
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/usr/local/share/xray.legacy-migrate.2803098/geoip.dat",
+   "sha256": "693620bb70fb7de7fc99fe4c477407d803e865b2a863f7329bcef222df0a9da7",
+   "size": 25
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/usr/local/share/xray.legacy-migrate.2803098/geosite.dat",
+   "sha256": "522489e6cda06058affbf1a2e2e8657c9a8259e5dc8d33f2557bd33134c6dbb6",
+   "size": 27
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/var/lib/idleleo/schedule/state.json",
+   "sha256": "e919aecb75fef35607ca06a03bdc4e9ea4d2f2fc3e64e1a3b8f17142970310e6",
+   "size": 318
+  },
+  {
+   "path": "inventory/F16/geodata-work/success/var/log/idleleo/schedule/schedule.log",
+   "sha256": "915d1a8e70150380e454b837babf710d70adab51b6cedc2015ce1914f02ceb1b",
+   "size": 654
+  },
+  {
+   "path": "inventory/F16/geodata-work/unknown-job/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F16/origin-requests.json",
+   "sha256": "4517a89b9212816c6fb647e0d0f5919a89dbeffc11c4599f1b0920fca1a8e653",
+   "size": 645
+  },
+  {
+   "path": "inventory/F16/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F16/run.json",
+   "sha256": "f874e90bf9f9a3f5bcd8f1af29729b7fb00abc9286b82ddf31024d880e5f7282",
+   "size": 259
+  },
+  {
+   "path": "inventory/F16/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F16/stdout.txt",
+   "sha256": "c53262af899bfbc062fe05bde7c5f6d12b3bd88c620f82d3dc8293d582ab33d0",
+   "size": 10065
+  },
+  {
+   "path": "inventory/F16/success.json",
+   "sha256": "85dd1dbd4448e78e8f63fda0b63a20ae5ea4695b3cfc86ca9e415c700924ec96",
+   "size": 2138
+  },
+  {
+   "path": "inventory/F17/baseline-compare.json",
+   "sha256": "96e2d2d4cdd6e8b8bbe0a72b4e4ab6086fd0c93e748fa67d27ff664cf9bd9db7",
+   "size": 1321
+  },
+  {
+   "path": "inventory/F17/commands.log",
+   "sha256": "a263fa90090fc51295319077d62c9f3a0a309dbcfbc9078578bf2200b0c414a8",
+   "size": 148261
+  },
+  {
+   "path": "inventory/F17/f17-work/baseline-classify.sh",
+   "sha256": "f041aa188983a7d6f45642dbaf94d9718ed6eb66160f55be9a5e8a85194c79f4",
+   "size": 1268
+  },
+  {
+   "path": "inventory/F17/f17-work/baseline-families.sh",
+   "sha256": "aed1c19dbf6d97eca72b1c2560b16df549b1d7b6e0eae159cc74a47de6c618f6",
+   "size": 697
+  },
+  {
+   "path": "inventory/F17/f17-work/dns-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F17/f17-work/fw/v4.rules",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F17/f17-work/fw/v6.rules",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F17/f17-work/fw-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F17/f17-work/fw-root/etc/idleleo/managed_families.json",
+   "sha256": "86f80f9ddf0e5733d2824ef2e42218fc7e62f17334e73477d2761100ff9e6835",
+   "size": 32
+  },
+  {
+   "path": "inventory/F17/f17-work/fw-root/etc/idleleo/managed_ports.json",
+   "sha256": "5f84b8efd9259d180e4b484055a8236ea2916814c9ee23d9467d148310054730",
+   "size": 29
+  },
+  {
+   "path": "inventory/F17/f17-work/fw-root/etc/iptables/rules.v4",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F17/f17-work/fw-root/etc/iptables/rules.v6",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F17/f17-work/gate-fw/v4.rules",
+   "sha256": "c45e12e9a0339857a10dc5b59c58b29dc194676de7cf24b172084b774546c4d4",
+   "size": 71
+  },
+  {
+   "path": "inventory/F17/f17-work/gate-fw/v6.rules",
+   "sha256": "c45e12e9a0339857a10dc5b59c58b29dc194676de7cf24b172084b774546c4d4",
+   "size": 71
+  },
+  {
+   "path": "inventory/F17/f17-work/gate-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F17/f17-work/gate-root/etc/idleleo/managed_families.json",
+   "sha256": "553a5aa7bfe33070691b136447ae35b6a7de2c4c5068c56e1f6e6c86ffdf2ee3",
+   "size": 17
+  },
+  {
+   "path": "inventory/F17/f17-work/gate-root/etc/idleleo/managed_ports.json",
+   "sha256": "b35197da0fa02d8e2059df906f5d972f7f2eeedd7ed923d13e3db22da6c83a97",
+   "size": 40
+  },
+  {
+   "path": "inventory/F17/f17-work/gate-root/etc/iptables/rules.v4",
+   "sha256": "c45e12e9a0339857a10dc5b59c58b29dc194676de7cf24b172084b774546c4d4",
+   "size": 71
+  },
+  {
+   "path": "inventory/F17/f17-work/subset-fw/v4.rules",
+   "sha256": "c45e12e9a0339857a10dc5b59c58b29dc194676de7cf24b172084b774546c4d4",
+   "size": 71
+  },
+  {
+   "path": "inventory/F17/f17-work/subset-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F17/f17-work/subset-root/etc/idleleo/managed_families.json",
+   "sha256": "553a5aa7bfe33070691b136447ae35b6a7de2c4c5068c56e1f6e6c86ffdf2ee3",
+   "size": 17
+  },
+  {
+   "path": "inventory/F17/f17-work/subset-root/etc/idleleo/managed_ports.json",
+   "sha256": "b35197da0fa02d8e2059df906f5d972f7f2eeedd7ed923d13e3db22da6c83a97",
+   "size": 40
+  },
+  {
+   "path": "inventory/F17/f17-work/subset-root/etc/iptables/rules.v4",
+   "sha256": "c45e12e9a0339857a10dc5b59c58b29dc194676de7cf24b172084b774546c4d4",
+   "size": 71
+  },
+  {
+   "path": "inventory/F17/fixture-result.json",
+   "sha256": "181ae4c4858b5f2804945c524e9a6cfa1a34025f6930afdcb405b211e5f7b3e8",
+   "size": 392
+  },
+  {
+   "path": "inventory/F17/observed.json",
+   "sha256": "ea03ed552eb46714e1179515db719f279005aebb9e0580250338250e40bd9224",
+   "size": 248
+  },
+  {
+   "path": "inventory/F17/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F17/run.json",
+   "sha256": "ab38880352ef09f08260082e3509a9d8f2b027d51b3a30930b45eafd4bb39348",
+   "size": 259
+  },
+  {
+   "path": "inventory/F17/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F17/stdout.txt",
+   "sha256": "71d727e5e406f8ca00d3e89c594a7540542e068cc7ee9a07b852e438d9046e8d",
+   "size": 27438
+  },
+  {
+   "path": "inventory/F18/baseline-compare.json",
+   "sha256": "53cad701fc7aa6b6a0fea0446ad21ad3bf5b6968f035c1e29c475806f29522f0",
+   "size": 4303
+  },
+  {
+   "path": "inventory/F18/commands.log",
+   "sha256": "c199207f381b7fe052566a285d7d316411ba1259d215578ae39ea4fe116237c0",
+   "size": 48106
+  },
+  {
+   "path": "inventory/F18/f18-work/none-ws.json",
+   "sha256": "e40b43374155463aaf5f2cc1d6192a1f9d5d95b4abcff5de735223cd0e1e19e5",
+   "size": 1396
+  },
+  {
+   "path": "inventory/F18/f18-work/reality-ws.json",
+   "sha256": "d3812554c3588af4a70f39cf38b828e8dd76528fc72bc3f71fe8cb44f2bba1d9",
+   "size": 2217
+  },
+  {
+   "path": "inventory/F18/f18-work/reality.json",
+   "sha256": "16b763681e7542aedffc5d54279bb6183e84c44364377b1b0bd138deb40c5525",
+   "size": 1698
+  },
+  {
+   "path": "inventory/F18/f18-work/tls-grpc.json",
+   "sha256": "24b074610756df3405c9cc359b17f87dcb49fc6871172ca273a95addeae20520",
+   "size": 1474
+  },
+  {
+   "path": "inventory/F18/f18-work/tls-ws.json",
+   "sha256": "1760fee37d2c05e4dfc35b5aaf042f35715ad8529cc16d4102b327de84b2fa1e",
+   "size": 1392
+  },
+  {
+   "path": "inventory/F18/f18-work/tls-xhttp.json",
+   "sha256": "66539447c7bc1976b765fc194a5caf79810089ae8390461d8b37358a42dba44c",
+   "size": 1439
+  },
+  {
+   "path": "inventory/F18/fixture-result.json",
+   "sha256": "289cd0e730ff2e1e223f69e76c7560c6a558aa327bf2e88b681382d17af5339c",
+   "size": 392
+  },
+  {
+   "path": "inventory/F18/qr-compare.json",
+   "sha256": "24949a57f5cca97ca619b275c1a5b60c7c915bb6d5761b73edacc9c42429dc33",
+   "size": 503
+  },
+  {
+   "path": "inventory/F18/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F18/run.json",
+   "sha256": "f91e6404b596a6ab3d42e98c6690bc59c3868c5be15eadc1d95e4249feda85d8",
+   "size": 259
+  },
+  {
+   "path": "inventory/F18/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F18/stdout.txt",
+   "sha256": "d6b3817620c6b58382600e4e6e1d26f1163e5beee4cb75df1d3d46636abea37d",
+   "size": 12774
+  },
+  {
+   "path": "inventory/F19/bash-baseline.json",
+   "sha256": "2944c653336bb1d7f1b402fb1f42c57993da278875a1cbf310847b3434596eae",
+   "size": 1412
+  },
+  {
+   "path": "inventory/F19/commands.log",
+   "sha256": "90456b11dac9945192eb1214e339427de8b41dc7ceaa5c1a692b9e73422290dd",
+   "size": 27491
+  },
+  {
+   "path": "inventory/F19/fixture-result.json",
+   "sha256": "b5d48a799944ee7309b27b1ea46c126b7b97f789ab9059b4f18d11ba898c7c05",
+   "size": 392
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/etc/idleleo/cert/fullchain.pem",
+   "sha256": "96eb369299f1a8e92fdb643d1c4defc1f8aeb4acd17712a0249ea611445b9bf3",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/etc/idleleo/cert/privkey.pem",
+   "sha256": "dd38df4cc726333779129b5965b356a9b3b1004b5a4f7cba35c7c9b48489e561",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/etc/idleleo/conf/install_config.json",
+   "sha256": "8e7d39b0534ad73130ea8a52903c20cf2851b5cbd76c49c124b81fc3d15027da",
+   "size": 19
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/etc/idleleo/conf/xray/config.json",
+   "sha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+   "size": 1115
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/etc/systemd/system/xray.service",
+   "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+   "size": 108
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/usr/bin/idleleo",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/corrupt-config/var/spool/cron/crontabs/root",
+   "sha256": "d0b9809a46cc410158376d3cea1c7798d5a5106be91ec8f484158923e1769c7b",
+   "size": 122
+  },
+  {
+   "path": "inventory/F19/metadata-work/exports/drift.json",
+   "sha256": "8adde4eb914ee051bdc9c19406979b4729006c833f4e19ef68c069449c957ea5",
+   "size": 715
+  },
+  {
+   "path": "inventory/F19/metadata-work/exports/export.json",
+   "sha256": "86d927a75b4084b40169f46fa88bc5b645eda1f209aa075a7b0354b7c1cac957",
+   "size": 715
+  },
+  {
+   "path": "inventory/F19/metadata-work/exports/fresh.json",
+   "sha256": "1e93bc8b50d93351fdbbc73459c51817f0e18f78a30fc864064d8207891bf4d4",
+   "size": 714
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/idleleo/cert/fullchain.pem",
+   "sha256": "96eb369299f1a8e92fdb643d1c4defc1f8aeb4acd17712a0249ea611445b9bf3",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/idleleo/cert/privkey.pem",
+   "sha256": "dd38df4cc726333779129b5965b356a9b3b1004b5a4f7cba35c7c9b48489e561",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/idleleo/conf/install_config.json",
+   "sha256": "fef2986df3740fb054bbd06d41878723d440cae704c64d6fb84f841860073cbe",
+   "size": 316
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+   "size": 1115
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/idleleo/v1/metadata.json",
+   "sha256": "507a4cfe2e09ef3b7ff0d64f69417537ff4aaf54793219ad760cd1d81c787dad",
+   "size": 640
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/etc/systemd/system/xray.service",
+   "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+   "size": 108
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/usr/bin/idleleo",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/from-root/var/spool/cron/crontabs/root",
+   "sha256": "d0b9809a46cc410158376d3cea1c7798d5a5106be91ec8f484158923e1769c7b",
+   "size": 122
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/etc/idleleo/cert/fullchain.pem",
+   "sha256": "96eb369299f1a8e92fdb643d1c4defc1f8aeb4acd17712a0249ea611445b9bf3",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/etc/idleleo/cert/privkey.pem",
+   "sha256": "dd38df4cc726333779129b5965b356a9b3b1004b5a4f7cba35c7c9b48489e561",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/etc/idleleo/conf/xray/config.json",
+   "sha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+   "size": 1115
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/etc/systemd/system/xray.service",
+   "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+   "size": 108
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/usr/bin/idleleo",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-config/var/spool/cron/crontabs/root",
+   "sha256": "d0b9809a46cc410158376d3cea1c7798d5a5106be91ec8f484158923e1769c7b",
+   "size": 122
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/etc/idleleo/cert/fullchain.pem",
+   "sha256": "96eb369299f1a8e92fdb643d1c4defc1f8aeb4acd17712a0249ea611445b9bf3",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/etc/idleleo/cert/privkey.pem",
+   "sha256": "dd38df4cc726333779129b5965b356a9b3b1004b5a4f7cba35c7c9b48489e561",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/etc/idleleo/conf/install_config.json",
+   "sha256": "fef2986df3740fb054bbd06d41878723d440cae704c64d6fb84f841860073cbe",
+   "size": 316
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/etc/systemd/system/xray.service",
+   "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+   "size": 108
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/usr/bin/idleleo",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/missing-runtime/var/spool/cron/crontabs/root",
+   "sha256": "d0b9809a46cc410158376d3cea1c7798d5a5106be91ec8f484158923e1769c7b",
+   "size": 122
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/idleleo/cert/fullchain.pem",
+   "sha256": "96eb369299f1a8e92fdb643d1c4defc1f8aeb4acd17712a0249ea611445b9bf3",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/idleleo/cert/privkey.pem",
+   "sha256": "dd38df4cc726333779129b5965b356a9b3b1004b5a4f7cba35c7c9b48489e561",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/idleleo/conf/install_config.json",
+   "sha256": "fef2986df3740fb054bbd06d41878723d440cae704c64d6fb84f841860073cbe",
+   "size": 316
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/idleleo/conf/xray/config.json",
+   "sha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+   "size": 1115
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/idleleo/logs/install.log",
+   "sha256": "ad6d7c2c8212a2454d468eb966ba71a2465b3b9b62a3e050ee791deda50adacb",
+   "size": 210
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/etc/systemd/system/xray.service",
+   "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+   "size": 108
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/usr/bin/idleleo",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/var/lib/idleleo/bridge/snapshot/metadata.deactivated.json",
+   "sha256": "507a4cfe2e09ef3b7ff0d64f69417537ff4aaf54793219ad760cd1d81c787dad",
+   "size": 640
+  },
+  {
+   "path": "inventory/F19/metadata-work/node/var/spool/cron/crontabs/root",
+   "sha256": "d0b9809a46cc410158376d3cea1c7798d5a5106be91ec8f484158923e1769c7b",
+   "size": 122
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/etc/idleleo/conf/install_config.json",
+   "sha256": "5f2b3191cf09332ad66882846ca8974408e31cd81330142c37bb25bd639865cf",
+   "size": 209
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/etc/idleleo/conf/nginx/relay-stream.conf",
+   "sha256": "727def9c4c362504fc710a990dd4b2c16822f9228d1e326a17a1202812955416",
+   "size": 113
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/etc/idleleo/install.sh",
+   "sha256": "63fca7b3d8cd58072cf99b6cb44af0b4728266f61b642e6e152757684dc0c964",
+   "size": 42
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/etc/idleleo/v1/metadata.json",
+   "sha256": "4ee4125df1e9dab847902186bf63845d60dfcc5d82f1e139323a9740012d4b55",
+   "size": 371
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/run/lock/idleleo-update.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/metadata-work/relay/usr/bin/idleleo",
+   "sha256": "63fca7b3d8cd58072cf99b6cb44af0b4728266f61b642e6e152757684dc0c964",
+   "size": 42
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/etc/idleleo/cert/fullchain.pem",
+   "sha256": "96eb369299f1a8e92fdb643d1c4defc1f8aeb4acd17712a0249ea611445b9bf3",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/etc/idleleo/cert/privkey.pem",
+   "sha256": "dd38df4cc726333779129b5965b356a9b3b1004b5a4f7cba35c7c9b48489e561",
+   "size": 66
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/etc/idleleo/conf/install_config.json",
+   "sha256": "fef2986df3740fb054bbd06d41878723d440cae704c64d6fb84f841860073cbe",
+   "size": 316
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/etc/idleleo/conf/xray/config.json",
+   "sha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+   "size": 1115
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/etc/systemd/system/xray.service",
+   "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+   "size": 108
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/usr/bin/idleleo",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F19/metadata-work/unmarked/var/spool/cron/crontabs/root",
+   "sha256": "d0b9809a46cc410158376d3cea1c7798d5a5106be91ec8f484158923e1769c7b",
+   "size": 122
+  },
+  {
+   "path": "inventory/F19/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F19/run.json",
+   "sha256": "94c649215a18f6844f6b0909d43956a371c0e8f47cdf6470f79ca537024dc321",
+   "size": 259
+  },
+  {
+   "path": "inventory/F19/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F19/stdout.txt",
+   "sha256": "c77bdcea62e2c78939cb262d0d7deb8960175a301b77f1003e19551c95f5871d",
+   "size": 13065
+  },
+  {
+   "path": "inventory/F20/baseline-compare.json",
+   "sha256": "f0abe23f2e13168b1b0c0ab8730b63fac0b13fb27d2a6df72594563a50a653ac",
+   "size": 3058
+  },
+  {
+   "path": "inventory/F20/bash-result.json",
+   "sha256": "192e70c008d966bfe3da0124cc6fe81987312cc9637e55b54ad2e89861a7ac62",
+   "size": 18719
+  },
+  {
+   "path": "inventory/F20/commands.log",
+   "sha256": "be0527c1543c26717cdd7ae97b5f4c142bf12925a0b577b28211a99e5b7d95f6",
+   "size": 29815
+  },
+  {
+   "path": "inventory/F20/f20-work/bash-baseline.sh",
+   "sha256": "4c0c0014d9c8c91981a6e5a3cc45a6ea50462078cb553db4253b55c4c0a20e49",
+   "size": 1321
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/filter.d/nginx-no-host.conf",
+   "sha256": "6aaa647525e8f7ea33c8ed0e953cbb389aa2a78ceeac63a3fade1d3de609d7e8",
+   "size": 117
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/filter.d/nginx-tls-error.conf",
+   "sha256": "6aaa647525e8f7ea33c8ed0e953cbb389aa2a78ceeac63a3fade1d3de609d7e8",
+   "size": 117
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/jail.d/nginx-badbots.local",
+   "sha256": "9c198d60bf2d84e6953a2eff6f36edfff0c3ec807d61467ced8bb103ec5fcd90",
+   "size": 160
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/jail.d/nginx-botsearch.local",
+   "sha256": "d0d72b6c7664eb9cbc6579b77eb55510e47e50394a9cee0fec3adcf2410f7576",
+   "size": 166
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/jail.d/nginx-no-host.local",
+   "sha256": "d938e1df9f2c539bf5edac04d553d9fa91cb32682b9f66ef11d9de9076f9a319",
+   "size": 150
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/jail.d/nginx-tls-error.local",
+   "sha256": "9c9433b7e0cfc574c056ab107584d75aa27b6e8271247a1e167a67e1d877521e",
+   "size": 153
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/jail.d/zzz-idleleo-incremental.local",
+   "sha256": "465c45b3b5c388c5cb2e763e042bb3f628ae3e1d62f9ce1c9d5dc5fcf8cc056a",
+   "size": 290
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/bash/restart-policy.conf",
+   "sha256": "ef0bc77a6a40116809491b010016b685922a2d844d6bbe8a3595037fb2329fcc",
+   "size": 95
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/filter.d/nginx-no-host.conf",
+   "sha256": "6aaa647525e8f7ea33c8ed0e953cbb389aa2a78ceeac63a3fade1d3de609d7e8",
+   "size": 117
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/filter.d/nginx-tls-error.conf",
+   "sha256": "6aaa647525e8f7ea33c8ed0e953cbb389aa2a78ceeac63a3fade1d3de609d7e8",
+   "size": 117
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/jail.d/nginx-badbots.local",
+   "sha256": "9c198d60bf2d84e6953a2eff6f36edfff0c3ec807d61467ced8bb103ec5fcd90",
+   "size": 160
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/jail.d/nginx-botsearch.local",
+   "sha256": "d0d72b6c7664eb9cbc6579b77eb55510e47e50394a9cee0fec3adcf2410f7576",
+   "size": 166
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/jail.d/nginx-no-host.local",
+   "sha256": "d938e1df9f2c539bf5edac04d553d9fa91cb32682b9f66ef11d9de9076f9a319",
+   "size": 150
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/jail.d/nginx-tls-error.local",
+   "sha256": "9c9433b7e0cfc574c056ab107584d75aa27b6e8271247a1e167a67e1d877521e",
+   "size": 153
+  },
+  {
+   "path": "inventory/F20/f20-work/generated/go/jail.d/zzz-idleleo-incremental.local",
+   "sha256": "465c45b3b5c388c5cb2e763e042bb3f628ae3e1d62f9ce1c9d5dc5fcf8cc056a",
+   "size": 290
+  },
+  {
+   "path": "inventory/F20/f20-work/sandbox-empty/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F20/f20-work/sandbox-nomarker/etc/idleleo/logs/install.log",
+   "sha256": "558e267fedaa18255091fd44b708a708090b07ff0ad542e7e4c760cb358f56e3",
+   "size": 67
+  },
+  {
+   "path": "inventory/F20/fixture-result.json",
+   "sha256": "5a8d04416c6a041cb7e87a1b4263acd0c45dec4f3fa32f8bac496f1eb4bb0345",
+   "size": 393
+  },
+  {
+   "path": "inventory/F20/observed.json",
+   "sha256": "ca0749d482cc9b0fd7cb11a0130233c69c47a23fcfda3a4fa886d93eb154fe75",
+   "size": 21005
+  },
+  {
+   "path": "inventory/F20/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F20/run.json",
+   "sha256": "751a881bccb977387b3c4c742ff278cd8bf88baaeb1d72184613339c880fdc08",
+   "size": 260
+  },
+  {
+   "path": "inventory/F20/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F20/stdout.txt",
+   "sha256": "75acfc3b9414a8f2ba4327fafdd6c596d41f3af130dbf7f3489e3b887b7e47f8",
+   "size": 11434
+  },
+  {
+   "path": "inventory/F21/baseline-compare.json",
+   "sha256": "3820d5eee81a94cb1f4cea84c51f17345e27d73f5287054dd36401507ac2470d",
+   "size": 3228
+  },
+  {
+   "path": "inventory/F21/bash-result.json",
+   "sha256": "0774ad30cdcdd3f5d0d51c407beae756e5eced3de9b01418faeeb3d177e3691e",
+   "size": 754
+  },
+  {
+   "path": "inventory/F21/commands.log",
+   "sha256": "06c89a0203ab5e783fec287a611e744a520897e5f4692cdcf4ea4e4cc03a46b2",
+   "size": 50611
+  },
+  {
+   "path": "inventory/F21/f21-work/backup-files.txt",
+   "sha256": "1e16c1e65d61820c0d61e3b43369a7bd10978446db30373b3b244176efdd01fc",
+   "size": 38
+  },
+  {
+   "path": "inventory/F21/f21-work/bash-state.json",
+   "sha256": "6f069d70569b8083d3a04abc8939393c175d2194562346aec4a73bb58b8c16e0",
+   "size": 97
+  },
+  {
+   "path": "inventory/F21/f21-work/dropin.txt",
+   "sha256": "19559c9e314b1c005d20dd0111ae6cc7d9f2c8a503acd8401b4c6fd1f7a1fd22",
+   "size": 66
+  },
+  {
+   "path": "inventory/F21/f21-work/rules-applied.json",
+   "sha256": "d154027b949b7991649e773a5167563e43b336653d2c53f86444766ce8d30518",
+   "size": 931
+  },
+  {
+   "path": "inventory/F21/f21-work/state-applied.json",
+   "sha256": "700b573a1dcd020b96c9e65a16734c55ed00d9d5fa5471f19016b70652b485e3",
+   "size": 1265
+  },
+  {
+   "path": "inventory/F21/fixture-result.json",
+   "sha256": "f73270259d5cdd2cc528a81bcb969e4479243285a76a354f57696f11cb0f944d",
+   "size": 391
+  },
+  {
+   "path": "inventory/F21/observed.json",
+   "sha256": "43992f37658c32ebd7fac44e8d255a95fbd786a0776d36f9efab72f5ab44f759",
+   "size": 7509
+  },
+  {
+   "path": "inventory/F21/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F21/run.json",
+   "sha256": "0e7cba74d567276849c724e4d1c155ca663b1cbbb1c7082d75466ae11d14009f",
+   "size": 259
+  },
+  {
+   "path": "inventory/F21/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F21/stdout.txt",
+   "sha256": "25a239db6c0faf00be75e301a294738040e86a692f017bf17bd2855ff2e44482",
+   "size": 11903
+  },
+  {
+   "path": "inventory/F22/baseline-compare.json",
+   "sha256": "f99431550443b535176ef9984a0c1a94d149d26c3c8cfcfbc354c3838b6329fe",
+   "size": 900
+  },
+  {
+   "path": "inventory/F22/bash-fake-manage.sh",
+   "sha256": "2e17779838e8a5ce8d654ef3f1938f3a53f985469517a7ae1ee4d9f833dda189",
+   "size": 503
+  },
+  {
+   "path": "inventory/F22/bash-status-absent.json",
+   "sha256": "f13fcf08a7f3a45c773e3e69e1b785efe11fa1fe71f8d2acc11c106eed60783d",
+   "size": 128
+  },
+  {
+   "path": "inventory/F22/bash-status.json",
+   "sha256": "f13fcf08a7f3a45c773e3e69e1b785efe11fa1fe71f8d2acc11c106eed60783d",
+   "size": 128
+  },
+  {
+   "path": "inventory/F22/commands.log",
+   "sha256": "02827e1064be03f8528d56a6a783554601c6a1cf18b90e10d71756b907a153b5",
+   "size": 17564
+  },
+  {
+   "path": "inventory/F22/fixture-result.json",
+   "sha256": "9eb741c93ee587deb5e372678e679b0a79758de05eab4a6fbcf712b76bfb66ff",
+   "size": 391
+  },
+  {
+   "path": "inventory/F22/management-forwarding.json",
+   "sha256": "72c0296439d88993965dd5b8c8d6daa7d011bebe01368dfd1a6158b1cd564f84",
+   "size": 977
+  },
+  {
+   "path": "inventory/F22/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F22/rill-work/active/etc/rill-xray-agent/config.json",
+   "sha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+   "size": 147
+  },
+  {
+   "path": "inventory/F22/rill-work/active/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/active/var/lib/rill-xray-agent-xray/status/xray-observation.json",
+   "sha256": "f9ec1108d8a1b0c5a432d670b88ad0eb071e7cead538ab8116ceae23ad3c04bb",
+   "size": 93
+  },
+  {
+   "path": "inventory/F22/rill-work/bad-bundle.tar.gz",
+   "sha256": "914756c899adf27285146ff421c0d2924e5112ed2f6bc0266d1adbd0101a2064",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/badconfig/etc/rill-xray-agent/config.json",
+   "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+   "size": 1
+  },
+  {
+   "path": "inventory/F22/rill-work/badconfig/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/badconfig/var/lib/rill-xray-agent-xray/status/xray-observation.json",
+   "sha256": "cbe36ac1222da0a4f197bba0fd39784faa9b432e7d84d88be35ded81fd0c9ae0",
+   "size": 93
+  },
+  {
+   "path": "inventory/F22/rill-work/bash-absent/etc/rill-xray-agent/config.json",
+   "sha256": "a539910d901b99afb750de07725519224b6a97540ee45afac40de9cd3e73d498",
+   "size": 162
+  },
+  {
+   "path": "inventory/F22/rill-work/bash-active/etc/rill-xray-agent/config.json",
+   "sha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+   "size": 147
+  },
+  {
+   "path": "inventory/F22/rill-work/bash-active/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/bash-active/var/lib/rill-xray-agent-xray/status/xray-observation.json",
+   "sha256": "7c4cc26dede802ca6c22f84cbd9c9ad7db444bfe88e4b008897bbf7e25072bb5",
+   "size": 93
+  },
+  {
+   "path": "inventory/F22/rill-work/manage/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F22/rill-work/manage/etc/idleleo/logs/install.log",
+   "sha256": "cc958d7a61dc3f0cc43748c3eb01dbebd7337c58beddda4dc32400e78f9cb09f",
+   "size": 826
+  },
+  {
+   "path": "inventory/F22/rill-work/manage/etc/rill-xray-agent/config.json",
+   "sha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+   "size": 147
+  },
+  {
+   "path": "inventory/F22/rill-work/manage/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/manage/opt/rill-xray-agent/bin/rill-xray-agent-manage",
+   "sha256": "866fe534733dc464ccdf74fd0b5e9bb7f7af32ccb6037bdff1fa5fea5bf12969",
+   "size": 148
+  },
+  {
+   "path": "inventory/F22/rill-work/manage/var/lib/rill-xray-agent-xray/status/xray-observation.json",
+   "sha256": "cbe36ac1222da0a4f197bba0fd39784faa9b432e7d84d88be35ded81fd0c9ae0",
+   "size": 93
+  },
+  {
+   "path": "inventory/F22/rill-work/manager-calls.log",
+   "sha256": "5999549c2ff6472f4c65edd0c737f6ce42719c7a4d7eff594abdfcb65c465df8",
+   "size": 151
+  },
+  {
+   "path": "inventory/F22/rill-work/rootless/etc/rill-xray-agent/config.json",
+   "sha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+   "size": 147
+  },
+  {
+   "path": "inventory/F22/rill-work/rootless/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/rootless/var/lib/rill-xray-agent-xray/status/xray-observation.json",
+   "sha256": "b8cc0a9a9a828c4eed77dd8c98a7f7c699a3237209a35a49a17b6e655c4dd7cf",
+   "size": 93
+  },
+  {
+   "path": "inventory/F22/rill-work/stale/etc/rill-xray-agent/config.json",
+   "sha256": "1c529dabc9ea1cd987e61dd8bb7eea50a17f635be314c94c1f35450355010ae7",
+   "size": 153
+  },
+  {
+   "path": "inventory/F22/rill-work/stale/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/rill-work/stale/var/lib/rill-xray-agent-xray/status/xray-observation.json",
+   "sha256": "1579ad6a9229bc284bba4654b2346fc4169b12ea4bd2ecfbd91db4b6a8f34f2a",
+   "size": 93
+  },
+  {
+   "path": "inventory/F22/rill-work/uninstall-absent/etc/idleleo/logs/install.log",
+   "sha256": "0d77861b1dc19c461d61d7554df844db3a8701e418c54236bdcb824998c16555",
+   "size": 65
+  },
+  {
+   "path": "inventory/F22/rill-work/unobserved/etc/rill-xray-agent/config.json",
+   "sha256": "0b3ec16017de385eacdd679885b5b4d8c55f18e8f2882f0fa3d6b2071d40c493",
+   "size": 147
+  },
+  {
+   "path": "inventory/F22/rill-work/unobserved/opt/rill-xray-agent/bin/rill-xray-agent",
+   "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+   "size": 17
+  },
+  {
+   "path": "inventory/F22/run.json",
+   "sha256": "9719567555f5012af4d19a0a7db3718a5f1a3b90bd9357ca7be1088d20e74aab",
+   "size": 259
+  },
+  {
+   "path": "inventory/F22/status-absent.json",
+   "sha256": "352c91be198253335630dd8c7516b7e8c15fe5fc08d439bae24a979456074701",
+   "size": 97
+  },
+  {
+   "path": "inventory/F22/status-active.json",
+   "sha256": "ce0ae106c63c806832423e95a4e174c2e1ffedfda2c04645afe8a141d7bdf739",
+   "size": 481
+  },
+  {
+   "path": "inventory/F22/status-badconfig.json",
+   "sha256": "62d62ee7e72f071a1cd23a9a8a52a2b287b9749a53799723dbe53c783e248a1c",
+   "size": 507
+  },
+  {
+   "path": "inventory/F22/status-stale.json",
+   "sha256": "a24d8c38177a2bed8875713f90e9b26e302a6a76a26385a045017ed1736a1800",
+   "size": 541
+  },
+  {
+   "path": "inventory/F22/status-unobserved.json",
+   "sha256": "a4e9dac71da639b2bbc89d8e3917e405f234a7345ff4066f42223fc2429cc2a4",
+   "size": 366
+  },
+  {
+   "path": "inventory/F22/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F22/stdout.txt",
+   "sha256": "864ba54e7d05fbcc1d16553949fc439e0fbffadda1b99e5d6feab7b6141a7e2b",
+   "size": 5285
+  },
+  {
+   "path": "inventory/F23/baseline-compare.json",
+   "sha256": "f736cc166404175f074d55c2c556d1d5ea63793d191cf2e152cf9ba8a304b288",
+   "size": 2988
+  },
+  {
+   "path": "inventory/F23/commands.log",
+   "sha256": "2448a2cc81280e71f1ffa5cd45fcb2708f69b4e0f6eb7d88d820807f14523d34",
+   "size": 53017
+  },
+  {
+   "path": "inventory/F23/fixture-result.json",
+   "sha256": "30a073999c865574613f967a2ee47fd9bc4cdb01d2180de0ca43bf2876cef521",
+   "size": 392
+  },
+  {
+   "path": "inventory/F23/i18n-work/installed-menu/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F23/i18n-work/installed-menu/etc/idleleo/conf/xray/config.json",
+   "sha256": "1a074b2207b6911ea43b2a923b1aa64c9e064b2de82d4b91a1862add3b51db61",
+   "size": 189
+  },
+  {
+   "path": "inventory/F23/i18n-work/installed-menu/etc/idleleo/v1/metadata.json",
+   "sha256": "687b2a76e0250d332257654a972076f364a666579246f59e9730a97d3c4008f4",
+   "size": 335
+  },
+  {
+   "path": "inventory/F23/i18n-work/installed-menu/usr/local/bin/idleleo",
+   "sha256": "1da6188a2ee4d0fc5f3c431260b0931dbd62ef8e9581e1492cf3548bab06d7ac",
+   "size": 12
+  },
+  {
+   "path": "inventory/F23/i18n-work/installed-menu/usr/local/bin/xray",
+   "sha256": "1da6188a2ee4d0fc5f3c431260b0931dbd62ef8e9581e1492cf3548bab06d7ac",
+   "size": 12
+  },
+  {
+   "path": "inventory/F23/i18n-work/language-conf/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F23/i18n-work/language-conf/etc/idleleo/language.conf",
+   "sha256": "0bbf424d0fc062c4856973d623a52b41c8bc45a6c5680f0cd0f9bfb3f5a3aade",
+   "size": 41
+  },
+  {
+   "path": "inventory/F23/language-matrix.json",
+   "sha256": "897c9022de53cc1cfda473c914bdcc122660549b5b283c36c75a728752e84d0f",
+   "size": 3830
+  },
+  {
+   "path": "inventory/F23/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F23/run.json",
+   "sha256": "301ffcfa337259fcc03070a90853b8be11a226d1265d288418993d500479aaa0",
+   "size": 259
+  },
+  {
+   "path": "inventory/F23/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F23/stdout.txt",
+   "sha256": "e7c166ac09c03de62f45754ac0b54c8cf7ff88d9f71edde5d946fb2237fc36ba",
+   "size": 14037
+  },
+  {
+   "path": "inventory/F23/tty-help.json",
+   "sha256": "e2b36ecfce0f1fbe5ff45064daebba73176463c7344f6d3145f08fef6125a835",
+   "size": 10846
+  },
+  {
+   "path": "inventory/F23/tty.json",
+   "sha256": "b7593adce4d61d0d66141725bc820ca437047cb6685f76f9dc034b473a472e9e",
+   "size": 8147
+  },
+  {
+   "path": "inventory/F24/baseline-compare.json",
+   "sha256": "15f29d7641a6ddf8a865f6217ca4e45d55840a86bc5e0d7e20b9f0626731709f",
+   "size": 717
+  },
+  {
+   "path": "inventory/F24/commands.log",
+   "sha256": "23431392f6b9118cb8f7e228a1cd17c07ecd065b39e85cf8415683c42d2cdb30",
+   "size": 15804
+  },
+  {
+   "path": "inventory/F24/f24-work/bash-baseline.sh",
+   "sha256": "7c9852887a03ec3bf89a18301024bde30b96198778bac25a141326ea1e3808de",
+   "size": 1374
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "size": 3
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/etc/idleleo/v1/metadata.json",
+   "sha256": "21e5ebd1f1b3f0a58fe9efdfc5cfb6f056e2d3fa00003729f1875486691f6f7e",
+   "size": 317
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/usr/local/bin/xray",
+   "sha256": "fb92d928702237b4be1e761873b85635d0f8067be5d12bc80060c6e205d3e7cc",
+   "size": 55
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/usr/local/nginx/conf/nginx.conf",
+   "sha256": "9a05b2d12adb054d5d002d98ac1200cf849691b16d6814d2f1e9a7d87f2725c5",
+   "size": 236
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/usr/local/nginx/logs/error.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/usr/local/nginx/sbin/nginx",
+   "sha256": "84edb5d1364fb470aa1e083343cab9162ac180f2a242e604563851ff3b1e5e2c",
+   "size": 1244720
+  },
+  {
+   "path": "inventory/F24/f24-work/container-root/var/log/idleleo/container.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F24/f24-work/empty-root/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F24/f24-work/no-metadata/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F24/f24-work/systemctl-baseline.log",
+   "sha256": "a31c19d50ce24dcc846f4e2086309b72711bc47e300087b43162795f5b0c6337",
+   "size": 44
+  },
+  {
+   "path": "inventory/F24/fixture-result.json",
+   "sha256": "a1c67469d4f66b0198618f3c135e924ae9292cb36eb0e568fcf33ebca49d6b90",
+   "size": 391
+  },
+  {
+   "path": "inventory/F24/observed.json",
+   "sha256": "95c2e8b0897e7b544906b451936e4c3db4928b1b231873723f0617fb69e8d22b",
+   "size": 2533
+  },
+  {
+   "path": "inventory/F24/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F24/run.json",
+   "sha256": "cfb3102a436659cdc638c961602b78921fbf8ec1b70d54c91688259dfa25eec8",
+   "size": 259
+  },
+  {
+   "path": "inventory/F24/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F24/stdout.txt",
+   "sha256": "aaf220b623a8b17565a7ac2a651b1ff5d001a7d8d79382ed9713de6423881317",
+   "size": 6266
+  },
+  {
+   "path": "inventory/F25/apply-second.json",
+   "sha256": "1d94f6629efbec375ac5edefee3db4b383aaf51398a19ac24160b05ce966371f",
+   "size": 552
+  },
+  {
+   "path": "inventory/F25/apply.json",
+   "sha256": "bf6bdbded93c00082e9322230bac6a55d48fc043d4c633c84e3b55999389e01d",
+   "size": 535
+  },
+  {
+   "path": "inventory/F25/baseline-absence.json",
+   "sha256": "9818592358aa1e1fd077c12ce12a5e474d6431f0ceac90b8e6d7a108eec0f26d",
+   "size": 979
+  },
+  {
+   "path": "inventory/F25/bash-tcp-entry.txt",
+   "sha256": "2e571684d32a58af51109d43a9b9a57d53d9169fdc8f96b225555fe94d83dfa1",
+   "size": 410
+  },
+  {
+   "path": "inventory/F25/commands.log",
+   "sha256": "b5a4269ab1c8c3b6943b1e3367cb7378da71b0cd8e11a8b19e1b34678bcd5e74",
+   "size": 28374
+  },
+  {
+   "path": "inventory/F25/fixture-result.json",
+   "sha256": "7901af7a881eb26946242aeb35a7d8c28e7bcb0398eca9122b516e275dc43dcb",
+   "size": 391
+  },
+  {
+   "path": "inventory/F25/journal-applied.json",
+   "sha256": "cce5f9fa3c40c0198a0898360ef982a3996df91d98b510bcdcc2a35488764715",
+   "size": 877
+  },
+  {
+   "path": "inventory/F25/plan.json",
+   "sha256": "7639ed1dd871a750b234e25ca52d812be20ace228106be366f1a49f6140369f4",
+   "size": 1345
+  },
+  {
+   "path": "inventory/F25/product-tcp-entry.txt",
+   "sha256": "2e571684d32a58af51109d43a9b9a57d53d9169fdc8f96b225555fe94d83dfa1",
+   "size": 410
+  },
+  {
+   "path": "inventory/F25/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F25/rollback-pending.json",
+   "sha256": "fb81480ce664a25c9933c1f9e62b34d74e631bd1d7ba9b0b0342435df604be92",
+   "size": 537
+  },
+  {
+   "path": "inventory/F25/rollback.json",
+   "sha256": "fb81480ce664a25c9933c1f9e62b34d74e631bd1d7ba9b0b0342435df604be92",
+   "size": 537
+  },
+  {
+   "path": "inventory/F25/run.json",
+   "sha256": "736bcc9cf4a5e8485ceb20debacc852a58acdb023e48eaa6757961d510a9bf26",
+   "size": 259
+  },
+  {
+   "path": "inventory/F25/status-after.json",
+   "sha256": "ffaed4f355812391198fe4de64491718d90724222dcb7f2106cf0a8aa77ebc24",
+   "size": 2181
+  },
+  {
+   "path": "inventory/F25/status-before.json",
+   "sha256": "df2943d818b57bfce64ed4944b82e0f8daf5787c2791df12fbd862e8b1b1cfcb",
+   "size": 752
+  },
+  {
+   "path": "inventory/F25/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/stdout.txt",
+   "sha256": "ad57a2f0a62c4c04feca842be99658785662d3a66812c87c7fc95729562628a7",
+   "size": 5664
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/etc/sysctl.d/90-idleleo-tcp.conf",
+   "sha256": "b87579042f685a1d834eb7772a5f33292b9c65458ca2cc52a2de868fe973ab98",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/foreign/run/lock/idleleo-tcp.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/tcp-work/isolated/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/isolated/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/isolated/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/isolated/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/isolated/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/isolated/run/lock/idleleo-tcp.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/tcp-work/nobbr/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/nobbr/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/nobbr/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/nobbr/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "677e6e040cc2939202e3ace9360758a0b0b253be3ff4707ac14fab30c8668b60",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/nobbr/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/nobbr/run/lock/idleleo-tcp.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/etc/sysctl.d/99-operator.conf",
+   "sha256": "b81d172a8e9e7924239cb8c165ddae5d3b58ceaab5872ea49db70b96a2439975",
+   "size": 39
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/override/run/lock/idleleo-tcp.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/tcp-work/poison/curl",
+   "sha256": "fc05b83a7d1a82eacacd9b9733647ba1034763ac28d8a68b9c99739835eb4656",
+   "size": 98
+  },
+  {
+   "path": "inventory/F25/tcp-work/poison/tcp.sh",
+   "sha256": "fc05b83a7d1a82eacacd9b9733647ba1034763ac28d8a68b9c99739835eb4656",
+   "size": 98
+  },
+  {
+   "path": "inventory/F25/tcp-work/poison/wget",
+   "sha256": "fc05b83a7d1a82eacacd9b9733647ba1034763ac28d8a68b9c99739835eb4656",
+   "size": 98
+  },
+  {
+   "path": "inventory/F25/tcp-work/primary/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/primary/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/primary/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/primary/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/primary/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/primary/run/lock/idleleo-tcp.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/tcp-work/rootless/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/rootless/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/rootless/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/rootless/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/rootless/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/symlink/.idleleo-phase01-sandbox",
+   "sha256": "e3cf6d07ee4b8c9613213d7b52bcdcd060fcfaddc22cc039c9982bfce0b25d4a",
+   "size": 28
+  },
+  {
+   "path": "inventory/F25/tcp-work/symlink/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/symlink/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/symlink/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/symlink/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F25/tcp-work/symlink/run/lock/idleleo-tcp.lock",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F25/tcp-work/unmarked/proc/sys/kernel/osrelease",
+   "sha256": "d6838171f73b2995ba5bc8c99cc24d631b58e5dc9a0a3ec9f2ae119e3b49a6f6",
+   "size": 11
+  },
+  {
+   "path": "inventory/F25/tcp-work/unmarked/proc/sys/net/core/default_qdisc",
+   "sha256": "7b3f645ed5d1123d4e52999449fc6c55d413dfc68f346acfc5a98c1b043a4c46",
+   "size": 9
+  },
+  {
+   "path": "inventory/F25/tcp-work/unmarked/proc/sys/net/ipv4/tcp_available_congestion_control",
+   "sha256": "17d51eb57253d4fa96fe763df423a2506057ae323d57c9099b750a20025c0337",
+   "size": 15
+  },
+  {
+   "path": "inventory/F25/tcp-work/unmarked/proc/sys/net/ipv4/tcp_congestion_control",
+   "sha256": "01ffe148817eb9f4242a62139e1f0e96f179eacca3dcfe9b02e4e6b8d02f5c55",
+   "size": 6
+  },
+  {
+   "path": "inventory/F26/audit.json",
+   "sha256": "3453f296a8c565f01c51bae159565749663914eb5d28350bb0609b9baf2828a1",
+   "size": 2504
+  },
+  {
+   "path": "inventory/F26/candidate-idleleo",
+   "sha256": "715b17712e77f88dd055ff46472101498741674f51738a6bde1e6ce85e7c9e23",
+   "size": 25
+  },
+  {
+   "path": "inventory/F26/commands.log",
+   "sha256": "71e5e7888e165a8026548e7e1239eef687331c6836ed070f5242b80dcd82dad3",
+   "size": 6115
+  },
+  {
+   "path": "inventory/F26/fixture-result.json",
+   "sha256": "5b17f6485e631886e62c579870c494d12980e807325d5b2a300348a6cb48bffa",
+   "size": 391
+  },
+  {
+   "path": "inventory/F26/legacy-xtls-root/etc/idleleo/conf/install_config.json",
+   "sha256": "32ade387f0c69cbcea311be2f8b4f4458681e9d3e71c9c2db7e4445431c83cd4",
+   "size": 355
+  },
+  {
+   "path": "inventory/F26/legacy-xtls-root/etc/idleleo/conf/xray/config.json",
+   "sha256": "f445a56caad2000c384b9ce7d32a244f357ce5753656da46239b7aac8c65571e",
+   "size": 605
+  },
+  {
+   "path": "inventory/F26/legacy-xtls-root/etc/idleleo/install.sh",
+   "sha256": "9a686bada70383c02d77ee1889206503ca7267f583d0bcf0ea55122a14d5b38a",
+   "size": 44
+  },
+  {
+   "path": "inventory/F26/legacy-xtls-root/etc/systemd/system/xray.service",
+   "sha256": "08d2bce2321c7af903c0bada8bf949699b6dbe4177aa69e1ddec4421c914d275",
+   "size": 34
+  },
+  {
+   "path": "inventory/F26/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F26/run.json",
+   "sha256": "ad55d82bd0b63b2dcfa75613b52a2cebdb4d4948d3bb903c1a9c573ebf99edd2",
+   "size": 259
+  },
+  {
+   "path": "inventory/F26/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F26/stdout.txt",
+   "sha256": "6325545633f3b712735f98ee3a48e39f5d5d1689862b88bd31dc3bf548435e5a",
+   "size": 1891
+  },
+  {
+   "path": "inventory/F27/commands.log",
+   "sha256": "7a210e3fd1327ac0d70a3a9e0f7ac53f5433182cbbf3bcf32e9c513d1594ec7a",
+   "size": 10401
+  },
+  {
+   "path": "inventory/F27/fixture-result.json",
+   "sha256": "fbbd38285a529a77d943964e7121695f9c0e2fef6912701d0ab322116baea262",
+   "size": 391
+  },
+  {
+   "path": "inventory/F27/purge.json",
+   "sha256": "6ebcecc0054e62f1f4d0bdc2599d8ef777b521be766c1603c8222fc6fbfd05a5",
+   "size": 290
+  },
+  {
+   "path": "inventory/F27/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F27/run.json",
+   "sha256": "c268cfeb7b631060b96f414ef6ca92fb3522a10c45f5c8c3358b1b92a4df58e6",
+   "size": 258
+  },
+  {
+   "path": "inventory/F27/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F27/stdout.txt",
+   "sha256": "79cea02c69cdbbcdf6335fbe177cedd5f640f56ec3114aab91811447250b760a",
+   "size": 2460
+  },
+  {
+   "path": "inventory/F27/uninstall.json",
+   "sha256": "4e0cd20cc3b0f4fe05edafa2cb46939ecdd37eb3e695594ccc485647300799f6",
+   "size": 223
+  },
+  {
+   "path": "inventory/F28/commands.log",
+   "sha256": "60857945315240273bd35d32389c9e296be034e0b32fa56ac97be95ee73c1db7",
+   "size": 10456
+  },
+  {
+   "path": "inventory/F28/fixture-result.json",
+   "sha256": "689121daf218990fe2bdaded2964106c2437ef55b745b556ef490ae38d32521d",
+   "size": 391
+  },
+  {
+   "path": "inventory/F28/rc.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "inventory/F28/run.json",
+   "sha256": "0a4af9ef851e394f725c9bcffee6c7b162f7912dcea6feba269f4090e8b69840",
+   "size": 259
+  },
+  {
+   "path": "inventory/F28/share.json",
+   "sha256": "3971f5ff2059d7efe662ae33fdf28749d26f8cc5cd7d032c30fcc747312de6c9",
+   "size": 912
+  },
+  {
+   "path": "inventory/F28/show.json",
+   "sha256": "d15ab3f29d1ee79c2dc4cf2db97d28a9a6d54f2bed88d59e9365b1c8077d2214",
+   "size": 579
+  },
+  {
+   "path": "inventory/F28/status.json",
+   "sha256": "5f6ed8dfebbf2a414f3ada4ea62b202846900fe07025007feb462d16eff214b7",
+   "size": 543
+  },
+  {
+   "path": "inventory/F28/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "inventory/F28/stdout.txt",
+   "sha256": "89c71380509f4d6b42db7b69df9f605fd48a985559775e85ad631183d7570ae8",
+   "size": 7197
+  },
+  {
+   "path": "inventory/checksums.sha256",
+   "sha256": "fce66eefb64e18a11c446a230a834ff87011a7bd87d3797ffcf49fd801635df9",
+   "size": 117101
+  },
+  {
+   "path": "inventory/summary.json",
+   "sha256": "9240cbcee8c02a54d54034e64988f4469c62b306158d9f1012b3e20083a67c7a",
+   "size": 11176
+  },
+  {
+   "path": "inventory/summary.md",
+   "sha256": "80b8a1cd777d8043cfbc2b56165d3377a2d7c9bce423f560265a47f18dd1a6b0",
+   "size": 2339
+  },
+  {
+   "path": "inventory-final.log",
+   "sha256": "ac0cf10e214de19f5d18cfc23736671e10b6c0e997f1ece70313b1d2d21a9751",
+   "size": 277
+  },
+  {
+   "path": "l0/functional_parity.json",
+   "sha256": "0aa23a675c12851dee9239f0b82a568839c7bc1976a5edf00d17c9fa3b1fcce3",
+   "size": 32347
+  },
+  {
+   "path": "l0/functional_parity.md",
+   "sha256": "356aaed2dc9e9add7f2b1efb23b83b936f26faecc90d88b2b1ac1388de36b1f1",
+   "size": 288
+  },
+  {
+   "path": "l0.log",
+   "sha256": "6d95a768e7f7b2e58df7b8259e5f600588d4cec3631d08dcef60caab27ef3ed9",
+   "size": 83
+  },
+  {
+   "path": "realroot-result.json",
+   "sha256": "89a0631fe64eb0091b19d1bc357e56a9b06bdae765e83cc05a39b7fe730bec30",
+   "size": 2834
+  },
+  {
+   "path": "realroot.log",
+   "sha256": "6f81fb6a836ed5e32e8482349cb7dda74fdc8bf76c9dfca7338ce0e1e62b1f8b",
+   "size": 1178
+  }
+ ]
+}

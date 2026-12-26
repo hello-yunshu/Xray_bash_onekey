@@ -1,0 +1,36 @@
+matrix_id: C-077
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:26Z
+result: PASS
+
+assertions:
+  [PASS] firewall status reports managed state -- rc=0 out={
+  "stateFile": "<WORK>/cases/C-077<HOME>/etc/idleleo/managed_ports.json",
+  "installed": false,
+  "ports": {
+    "tcp": [],
+    "udp": []
+  },
+  "families": [],
+  "checks": []
+}
+ err=
+  [PASS] status includes drift/plan fields -- {"stateFile": "<WORK>/cases/C-077<HOME>/etc/idleleo/managed_ports.json", "installed": false, "ports": {"tcp": [], "udp": []}, "families": [], "checks": []}
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-077/root --lang en net firewall status --json
+exit_code: 0
+--- stdout ---
+{
+  "stateFile": "<WORK>/cases/C-077<HOME>/etc/idleleo/managed_ports.json",
+  "installed": false,
+  "ports": {
+    "tcp": [],
+    "udp": []
+  },
+  "families": [],
+  "checks": []
+}
+--- stderr ---
+

@@ -1,0 +1,16 @@
+{
+  "asset": {
+    "name": "idleleo",
+    "sha256": "0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c",
+    "size": 16990368,
+    "url": "/idleleo"
+  },
+  "currentVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "detail": "installed version 0.3.0-rc.3-measured-rework-20261226 is newer than manifest version 0.0.0-0; no downgrade",
+  "latestVersion": "0.0.0-0",
+  "manifestUrl": "http://127.0.0.1:55537/manifest-downgrade.json",
+  "platform": "linux-amd64",
+  "schemaVersion": 1,
+  "state": "refused-downgrade",
+  "verified": false
+}

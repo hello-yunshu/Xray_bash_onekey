@@ -1,0 +1,82 @@
+matrix_id: C-354
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:12Z
+result: PASS
+
+assertions:
+  [PASS] TLS install rc=0 in isolated root -- rc=0 out={
+  "mode": "tls",
+  "transport": "ws",
+  "tls": "TLS",
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "configSha256": "64c98e3dc56fe85844cc32372e1044d3150fa1afaae28f4feba72a9877980f03",
+  "uuid": "d8fe0ebf-9268-58d7-8b26-8c889a8baaf1",
+  "idc": "49104e5cbd8fa784",
+  "preservedConfig": false,
+  "freedomAllowRule": "added",
+  "validatorExit": 0,
+  "o err=
+  [PASS] TLS install manages nginx + writes metadata -- {
+  "mode": "tls",
+  "transport": "ws",
+  "tls": "TLS",
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "configSha256": "64c98e3dc56fe85844cc32372e1044d3150fa1afaae28f4feba72a9877980f03",
+  "uuid": "d8fe0ebf-9268-58d7-8b26-8c889a8baaf1",
+  "idc": "49104e5cbd8fa784",
+  "preservedConfig": false,
+  "freedomAllowRule": "added",
+  "validatorExit": 0,
+  "o
+  [PASS] report records TLS transport and managed nginx -- {"mode": "tls", "transport": "ws", "tls": "TLS", "binaryPath": "/usr/local/bin/xray", "configPath": "/etc/idleleo/conf/xray/config.json", "unitPath": "/etc/systemd/system/xray.service", "metadataPath": "/etc/idleleo/v1/metadata.json", "configSha256": "64c98e3dc56fe85844cc32372e1044d3150fa1afaae28f4feba72a9877980f03", "uuid": "d8fe0ebf-9268-58d7-8b26-8c889a8baaf1", "idc": "49104e5cbd8fa784", "preservedConfig": false, "freedomAllowRule": "added", "validatorExit": 0, "ownedResources": ["usr/local/b
+
+=== command 1 (TLS install in private root namespace)
+$ unshare -Ur -m /bin/sh <WORK>/cases/C-354<HOME>ns-wrapper.sh <WORK>/cases/C-354/ns-base /bin/sh <WORK>/cases/C-354<HOME>ns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "mode": "tls",
+  "transport": "ws",
+  "tls": "TLS",
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "configSha256": "64c98e3dc56fe85844cc32372e1044d3150fa1afaae28f4feba72a9877980f03",
+  "uuid": "d8fe0ebf-9268-58d7-8b26-8c889a8baaf1",
+  "idc": "49104e5cbd8fa784",
+  "preservedConfig": false,
+  "freedomAllowRule": "added",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service",
+    "etc/idleleo/conf/nginx/00-xray.conf",
+    "etc/idleleo/conf/nginx/127.0.0.1.wsServers",
+    "etc/idleleo/conf/nginx/01-xray-80.conf",
+    "etc/idleleo/conf/nginx/02-xray-server.conf"
+  ],
+  "warnings": [
+    "nginx main config has no error_page ... 504 anchor; local-IP 403 guard not applied",
+    "nginx-syntax-verified; routing verified only by the Docker e2e harness",
+    "existing certificate <WORK>/cases/C-354/tls.crt kept and marked user-managed; native renewal will not overwrite it"
+  ],
+  "nginxManaged": true,
+  "nginxVerified": true,
+  "nginxDir": "/etc/idleleo/conf/nginx"
+}
+--- stderr ---
+

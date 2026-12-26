@@ -1,0 +1,55 @@
+matrix_id: C-016
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:01Z
+result: PASS
+
+assertions:
+  [PASS] backup create rc=0 with archive -- rc=0 {
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-016<HOME>/etc/idleleo/backup/manual-20261224T130601Z.tar.gz",
+  "archiveSha256": "9e2e29af9f0a1c6857170c9848f072f397024ef40a5206b6c4e 
+  [PASS] archive has files and sha256 -- {"schemaVersion": 1, "archive": "<WORK>/cases/C-016<HOME>/etc/idleleo/backup/manual-20261224T130601Z.tar.gz", "archiveSha256": "9e2e29af9f0a1c6857170c9848f072f397024ef40a5206b6c4e60ba89c
+  [PASS] backup restore rc=0 -- rc=0 err= out={
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-016<HOME>/etc/idleleo/backup/manual-20261224T130601Z.tar.gz",
+  "archiveSha256": "9e2e29af9f0a1c6857170c9848f072f397024ef40a5206b6c4e
+  [PASS] runtime config restored from archive -- not restored
+  [PASS] restore report lists restored files -- {"schemaVersion": 1, "archive": "<WORK>/cases/C-016<HOME>/etc/idleleo/backup/manual-20261224T130601Z.tar.gz", "archiveSha256": "9e2e29af9f0a1c6857170c9848f072f397024ef40a5206b6c4e60ba89c
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-016/root --lang en backup create --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-016<HOME>/etc/idleleo/backup/manual-20261224T130601Z.tar.gz",
+  "archiveSha256": "9e2e29af9f0a1c6857170c9848f072f397024ef40a5206b6c4e60ba89c82fa7e",
+  "bytes": 1813,
+  "files": 3,
+  "createdAt": "2026-12-24T13:06:01Z",
+  "sensitive": true
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-016/root --lang en backup restore --archive /tmp/xa-measured-work/cases/C-016/root/etc/idleleo/backup/manual-20261224T130601Z.tar.gz --yes --no-pre-backup --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/C-016<HOME>/etc/idleleo/backup/manual-20261224T130601Z.tar.gz",
+  "archiveSha256": "9e2e29af9f0a1c6857170c9848f072f397024ef40a5206b6c4e60ba89c82fa7e",
+  "bytes": 0,
+  "files": 3,
+  "createdAt": "",
+  "restored": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/v1/metadata.json",
+    "usr/local/bin/xray"
+  ],
+  "sensitive": true
+}
+--- stderr ---
+

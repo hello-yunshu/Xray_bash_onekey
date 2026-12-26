@@ -1,0 +1,2 @@
+2026-12-26 14:46:25 [INFO] cmd=bridge args=[deactivate] rc=2
+2026-12-26 14:46:25 [INFO] cmd=bridge args=[deactivate --export /tmp/evidence-final-223-c1f7678/inventory/F19/metadata-work/exports/fresh.json] rc=0

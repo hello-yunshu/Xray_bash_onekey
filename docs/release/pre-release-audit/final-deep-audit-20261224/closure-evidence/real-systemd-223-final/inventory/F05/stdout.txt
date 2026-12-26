@@ -1,0 +1,20 @@
+PASS relay exit 0: rc=0 
+PASS listenAddress echoed: 127.0.0.1
+PASS listenPort echoed: 53333
+PASS target echoed: 127.0.0.1:43953
+PASS stream fragment written
+PASS fragment binds the requested port
+PASS fragment forwards to the backend
+PASS fragment keeps 10s connect timeout
+PASS fragment keeps 720m proxy timeout
+PASS fragment keeps socket keepalive
+PASS nginx -t accepts the rendered fragment: rc=0 nginx: the configuration file /tmp/xray-gate/evfinal/inventory/F05/nginx/nginx.conf syntax is ok
+nginx: configuration file /tmp/xray-gate/evfinal/inventory/F05/nginx/nginx.conf test is successful
+
+PASS dedicated nginx started: rc=0 
+PASS relay port is listening: 127.0.0.1:53333
+PASS first TCP connection echoed byte-for-byte: sent=22 got=22
+PASS second TCP connection echoed byte-for-byte: sent=87 got=87
+PASS relay created no Xray/UUID/certificate state: e496a515329397e7 -> e496a515329397e7
+PASS invalid target wrote no fragment
+== F05: 17 passed, 0 failed, 0.1s ==

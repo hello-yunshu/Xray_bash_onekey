@@ -1,0 +1,45 @@
+matrix_id: C-378
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:28Z
+result: PASS
+
+assertions:
+  [PASS] rewrite install rc=0 -- rc=0 err= out={
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-378<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-378<HOME>/et
+  [PASS] minClientVer restored/present -- {"minClientVer": "1.0.0", "privateKey": "<REDACTED_KEY>", "serverNames": ["www.example.test"], "shortIds": ["0123456789abcdef"], "target": "www.example.test:443"}
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-378/root --lang en xray install --mode reality --binary /tmp/xa-measured-work/cases/C-378/root/usr/local/bin/xray --rewrite-config --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-378<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-378<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-378<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-378<HOME>/etc/idleleo/v1/metadata.json",
+  "configSha256": "0eb5a75b3d35ab72bd7a366802f9df653e6f15bbef981ced9fd7ef2993ab954c",
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "shortId": "0123456789abcdef",
+  "spiderX": "/api/status/dtrh4ypr",
+  "preservedConfig": false,
+  "freedomAllowRule": "added",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+--- stderr ---
+

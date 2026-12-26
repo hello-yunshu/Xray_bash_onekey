@@ -16,11 +16,18 @@ import (
 func stubTrafficSeams(t *testing.T, look func(string) (string, error), run func(context.Context, host.ExecSpec) (host.ExecResult, error)) {
 	t.Helper()
 	oldLook, oldRun := trafficLookPath, trafficRun
+	oldEuid, oldInstall := trafficGeteuid, trafficInstallPackage
 	oldLang := menuSessionLang
 	menuSessionLang = ""
 	trafficLookPath, trafficRun = look, run
+	trafficGeteuid = func() int { return 1001 }
+	trafficInstallPackage = func(context.Context) error {
+		t.Fatal("package manager must not run from menu test")
+		return nil
+	}
 	t.Cleanup(func() {
 		trafficLookPath, trafficRun = oldLook, oldRun
+		trafficGeteuid, trafficInstallPackage = oldEuid, oldInstall
 		menuSessionLang = oldLang
 	})
 }

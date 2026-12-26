@@ -1,0 +1,159 @@
+matrix_id: N-15
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:39:46Z
+result: PASS
+
+assertions:
+  [PASS] blocking rules installed before off -- rc=0 out=a261170c7278d82bceee659cce0558bba6bb20c063522a018",
+  "backupDir": "<WORK>/cases/N-15<HOME>/etc/idleleo/backup/block-20261224T133946Z",
+  "assetEnv": "created etc/systemd/system/xray.service.d/50-xray-geodata.conf",
+  "serviceRestarted": true,
+  "controlProbe": "skipped: --no-probe"
+}
+ err=
+  [PASS] xray block off plans reset of all installed blocking rules -- rc=0 out={
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": false,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": null,
+  "customDomains": {
+    "enabled": false,
+    "items": null
+  },
+  "customIps": {
+    "enabled": false,
+    "items": null
+  },
+  "ownedRuleCount": 0,
+  "domainStrategy": "AsIs",
+  "sniffingEnabled": false,
+  "geosite": {
+    "path": "<WORK> err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-15/root --lang en xray block ads enable --container --json
+exit_code: 0
+--- stdout ---
+{
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": true,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": [],
+  "customDomains": {
+    "enabled": false,
+    "items": []
+  },
+  "customIps": {
+    "enabled": false,
+    "items": []
+  },
+  "ownedRuleCount": 0,
+  "domainStrategy": "AsIs",
+  "sniffingEnabled": false,
+  "geosite": {
+    "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geosite.dat",
+    "missing": true
+  },
+  "geoip": {
+    "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geoip.dat",
+    "missing": true
+  },
+  "configPath": "<WORK>/cases/N-15<HOME>/etc/idleleo/conf/xray/config.json",
+  "serviceRestarted": false,
+  "warnings": [
+    "geosite.dat is missing; enable blocking again or run 'idleleo schedule install'",
+    "geoip.dat is missing; enable blocking again or run 'idleleo schedule install'"
+  ]
+}
+--- stderr ---
+
+
+=== command 2 (install blocking rules before off)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/N-15/rootns-wrapper.sh /tmp/xa-measured-work/cases/N-15/ns-base /bin/sh /tmp/xa-measured-work/cases/N-15/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "configured": true,
+  "applied": true,
+  "drift": false,
+  "ads": true,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": [],
+  "customDomains": {
+    "enabled": false,
+    "items": []
+  },
+  "customIps": {
+    "enabled": false,
+    "items": []
+  },
+  "ownedRuleCount": 1,
+  "domainStrategy": "AsIs",
+  "sniffingEnabled": true,
+  "geosite": {
+    "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geosite.dat",
+    "missing": true
+  },
+  "geoip": {
+    "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geoip.dat",
+    "missing": true
+  },
+  "configPath": "<WORK>/cases/N-15<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "5fddcb84e6708c204b10b2bbc74638bff37d7386b8bf7bb383b838f7a59e2c73",
+  "newSha256": "381f0d049950b1ba261170c7278d82bceee659cce0558bba6bb20c063522a018",
+  "backupDir": "<WORK>/cases/N-15<HOME>/etc/idleleo/backup/block-20261224T133946Z",
+  "assetEnv": "created etc/systemd/system/xray.service.d/50-xray-geodata.conf",
+  "serviceRestarted": true,
+  "controlProbe": "skipped: --no-probe"
+}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-15/root --lang en xray block off --dry-run --container --json
+exit_code: 0
+--- stdout ---
+{
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": false,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": null,
+  "customDomains": {
+    "enabled": false,
+    "items": null
+  },
+  "customIps": {
+    "enabled": false,
+    "items": null
+  },
+  "ownedRuleCount": 0,
+  "domainStrategy": "AsIs",
+  "sniffingEnabled": false,
+  "geosite": {
+    "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geosite.dat",
+    "size": 13,
+    "mtime": "2026-12-24T13:39:46Z"
+  },
+  "geoip": {
+    "path": "<WORK>/cases/N-15<HOME>/etc/idleleo/share/xray/geoip.dat",
+    "missing": true
+  },
+  "configPath": "<WORK>/cases/N-15<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "381f0d049950b1ba261170c7278d82bceee659cce0558bba6bb20c063522a018",
+  "newSha256": "55bdfce2d0c6bedfb963b95b38680411f2774fbfbe99931d1a2f7dfb44d03125",
+  "serviceRestarted": false,
+  "controlProbe": "skipped: --dry-run"
+}
+--- stderr ---
+

@@ -44,6 +44,12 @@
   ],
   "rawOutputAllowlist": [
     {
+      "path": "internal/cli/backup.go",
+      "literal": "systemctl daemon-reload exited %d: %s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
       "path": "internal/acme/acme.go",
       "literal": "ACME state target %s is not a regular file; refusing to migrate",
       "kind": "internal-error",
@@ -2945,12 +2951,6 @@
       "kind": "localized-usage",
       "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
       "catalogKey": "cli.usage.portRange"
-    },
-    {
-      "path": "internal/cli/traffic.go",
-      "literal": "iftop is not installed; install it first (Debian/Ubuntu: apt-get install -y iftop) then re-run `idleleo xray traffic`",
-      "kind": "machine",
-      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
     },
     {
       "path": "internal/cli/update.go",
@@ -10296,6 +10296,170 @@
     {
       "path": "internal/xraycfg/camouflage.go",
       "literal": "camouflage probe handshake: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: no managed configuration installed: %v\n",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests; it is emitted before any managed configuration exists."
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "--port is required and must be 1-65535",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.rawWithLocalizedSummary"
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "--weight must be 1-1000",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.rawWithLocalizedSummary"
+    },
+    {
+      "path": "internal/cli/menu_nginx_files.go",
+      "literal": "%s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "%s %s failed (exit %d): %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "install fail2ban package: %w; %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "upstream %q must be reality, ws, grpc, or xhttp",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "invalid upstream host %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "invalid upstream port %d: want 1-65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "invalid upstream weight %d: want 1-1000",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "firewall update failed: %v; fragment rollback also failed: %v",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "firewall update failed and the new fragment was rolled back: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/firewall.go",
+      "literal": "port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/store/legacyconfig.go",
+      "literal": "%s is not a regular file; refusing to update shell_version",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/store/legacyconfig.go",
+      "literal": "install_config.json is not a JSON object: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/store/legacyconfig.go",
+      "literal": "install_config.json is not a JSON object",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "no supported package manager found",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; automatic installation is disabled by --no-install-package; %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; package installation is only allowed for --root / as root (sandbox roots never call a package manager); %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; installing system package iftop...",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop installation failed: %v; %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop installation completed but the binary is still unavailable; %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "restore %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "systemctl restart xray failed (exit %d): %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "xray did not become active after GeoData refresh",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "%s %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "%s %s failed (exit %d): %s",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }

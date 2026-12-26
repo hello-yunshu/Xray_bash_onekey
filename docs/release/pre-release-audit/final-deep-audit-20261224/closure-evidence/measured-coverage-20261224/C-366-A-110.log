@@ -1,0 +1,62 @@
+matrix_id: C-366-A-110
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:26Z
+result: PASS
+
+assertions:
+  [PASS] uuid reset rc=0 -- rc=0 err=
+  [PASS] new UUID persisted, old removed
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-366-A-110/root --lang en xray user uuid --sandbox /tmp/xa-measured-work/cases/C-366-A-110/root --path /tmp/xa-measured-work/cases/C-366-A-110/root/etc/idleleo/conf/xray/config.json --validator /bin/true --service /bin/true --email me@hey.run --new-uuid 22222222-2222-4222-8222-222222222222 --container --json
+exit_code: 0
+--- stdout ---
+{
+  "change": {
+    "Ident": "me@hey.run",
+    "NewUUID": "22222222-2222-4222-8222-222222222222",
+    "Previous": [
+      {
+        "Inbound": 0,
+        "User": {
+          "index": 0,
+          "uuid": "11111111-1111-4111-8111-111111111111",
+          "email": "me@hey.run",
+          "flow": "xtls-rprx-vision",
+          "level": 0,
+          "primary": true
+        }
+      }
+    ],
+    "Updated": [
+      {
+        "Inbound": 0,
+        "User": {
+          "index": 0,
+          "uuid": "22222222-2222-4222-8222-222222222222",
+          "email": "me@hey.run",
+          "flow": "xtls-rprx-vision",
+          "level": 0,
+          "primary": true
+        }
+      }
+    ],
+    "NoChanges": false
+  },
+  "entry": {
+    "id": "1798117706085667621-37692",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/C-366-A-110<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "newSha256": "0e227959cf7759f253bf0ad90daf386bf00dd8ae314e7631f04198024e94e2dd",
+    "startedAt": "2026-12-24T13:08:26Z",
+    "updatedAt": "2026-12-24T13:08:26Z"
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---
+

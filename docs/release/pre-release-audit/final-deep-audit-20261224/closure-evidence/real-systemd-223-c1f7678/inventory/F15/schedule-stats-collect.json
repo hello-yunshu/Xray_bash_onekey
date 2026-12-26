@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-26T06:46:00Z",
+      "detail": "server=127.0.0.1:42867 bytes=452",
+      "job": "stats-collect",
+      "result": "ok"
+    }
+  ],
+  "root": "/tmp/evidence-final-223-c1f7678/inventory/F15/stats-work/schedule-root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-26T06:46:00Z"
+}

@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-12-25T13:09:37Z",
+  "shell_version": "3.3.7",
+  "mode": "Reality",
+  "port": 443,
+  "uuid": "71e4f130-9816-5658-bc1b-d8afa4733c3a",
+  "serverNames": "www.cloudflare.com",
+  "target": "www.cloudflare.com",
+  "transport_mode": "None",
+  "inbound_ports": [
+    443
+  ],
+  "xray_active": "active",
+  "unit_user": "User=root",
+  "config_mode": "0o600",
+  "config_owner": "root:root",
+  "xray_version": "Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)"
+}

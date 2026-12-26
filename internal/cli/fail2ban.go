@@ -10,8 +10,9 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
-// fail2banCommand owns the fail2ban vocabulary. Every mutating path writes only
-// under /etc/fail2ban or /etc/idleleo and never installs the package.
+// fail2banCommand owns the fail2ban vocabulary. It writes managed files under
+// /etc/fail2ban or /etc/idleleo and, like Bash, can install the distro package
+// on a real-root host unless --no-install-package is passed.
 func fail2banCommand(ctx context.Context, opts Options, cfg config, args []string) int {
 	if len(args) == 0 {
 		return usage(opts, cfg.lang, "help")
@@ -52,6 +53,7 @@ func fail2banCommand(ctx context.Context, opts Options, cfg config, args []strin
 			AllowContainerWrites: hasFlag(rest, "--container"),
 			DisableNoHost:        hasFlag(rest, "--no-nginx-no-host"),
 			DisableTLSError:      hasFlag(rest, "--no-nginx-tls-error"),
+			InstallPackage:       !hasFlag(rest, "--no-install-package"),
 		})
 		if err != nil {
 			if err.Error() == deploy.Fail2banInstallHint && cfg.logState != nil {

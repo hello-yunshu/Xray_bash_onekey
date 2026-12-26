@@ -1,0 +1,16 @@
+
+sha256sum -c results:
+NOTE measured-rework-20261224/final-build/SHA256SUMS: hashes the 4 release binaries kept outside the repo (verified in the artifacts dir)
+NOTE measured-rework-20261224/sec01-live/SHA256SUMS: hashes the external release tarballs deleted after verification (see verify.log)
+arm64-qemu-87-3047/SHA256SUMS: rc=0 failed=0 listed=9 ok
+gate02-vm87-3047/SHA256SUMS: rc=0 failed=0 listed=31 ok
+real-systemd-223-3047/inventory/checksums.sha256: rc=0 failed=0 listed=1056 ok
+real-systemd-223-3047/SHA256SUMS: rc=0 failed=0 listed=1066 ok
+arm64-qemu-87-c1f7678/SHA256SUMS: rc=0 failed=0 listed=6 ok
+gate02-vm87-c1f7678/SHA256SUMS: rc=0 failed=0 listed=33 ok
+real-systemd-223-c1f7678/inventory/checksums.sha256: rc=0 failed=0 listed=1061 ok
+real-systemd-223-c1f7678/SHA256SUMS: rc=0 failed=0 listed=1071 ok
+measured-rework-20261224/SHA256SUMS: rc=0 failed=0 listed=494 ok
+
+result: ALL PASS (0 FAILED)
+generated_at_utc: 2026-12-26T10:59:40Z

@@ -1,0 +1,92 @@
+matrix_id: N-11
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:39:45Z
+result: PASS
+
+assertions:
+  [PASS] fail2ban rules add rc=0 -- rc=0 out={
+  "name": "xray-custom-test",
+  "file": "<WORK>/cases/N-11<HOME>/etc/fail2ban/jail.d/xray-custom-test.local",
+  "filter": "xray-custom",
+  "logPath": "<WORK>/cases/N-11<HOME>/var/log/xray/access.log",
+  "maxRetry": 5,
+  "banTime": 600,
+  "serviceRestarted": false,
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ]
+}
+ err=
+  [PASS] custom rule file persisted with jail settings -- [xray-custom-test]
+enabled  = true
+filter   = xray-custom
+logpath  = <WORK>/cases/N-11<HOME>/var/log/xray/access.log
+maxretry = 5
+bantime  = 600
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-11/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/N-11<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/N-11<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": false,
+      "reason": "disabled by --no-nginx-no-host"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": false,
+      "reason": "disabled by --no-nginx-tls-error"
+    }
+  ],
+  "files": [
+    "<WORK>/cases/N-11<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/N-11<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ],
+  "serviceRestarted": false
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-11/root --lang en fail2ban rules add --name xray-custom-test --filter xray-custom --logpath /tmp/xa-measured-work/cases/N-11/root/var/log/xray/access.log --maxretry 5 --bantime 600 --force --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "name": "xray-custom-test",
+  "file": "<WORK>/cases/N-11<HOME>/etc/fail2ban/jail.d/xray-custom-test.local",
+  "filter": "xray-custom",
+  "logPath": "<WORK>/cases/N-11<HOME>/var/log/xray/access.log",
+  "maxRetry": 5,
+  "banTime": 600,
+  "serviceRestarted": false,
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ]
+}
+--- stderr ---
+

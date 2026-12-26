@@ -1,0 +1,612 @@
+### go test ./internal/cli -count=1 -v -run TestUninstallDispatchesToManagedUninstallFlow|TestMenuUninstallUsesSharedCoreAndKeepsConfiguration|TestMenuUninstallDefaultsToCancelAcrossLanguages|TestMenuBackupRestoreConfirmationUsesSharedRestoreCore|TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags|TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure|TestMenuFail2banRuleEntryWritesAndPreservesOnFailure|TestMenuFail2banStatusCountsWithoutBannedIPs|TestXrayTargetProbeCommandJSON|TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries|TestMenuIAGroupIncludesRelayAndStableRoutes|TestRenderRelayHomeDistinguishesNginxFromForwarding|TestXrayShareWriteInfoPersistsSensitiveFiles|TestMenuConfigNginxFiles|TestVersionHelpAndNoTTY|TestValidate.*Fail2ban|TestFail2ban
+=== RUN   TestVersionHelpAndNoTTY
+--- PASS: TestVersionHelpAndNoTTY (0.01s)
+=== RUN   TestUninstallDispatchesToManagedUninstallFlow
+--- PASS: TestUninstallDispatchesToManagedUninstallFlow (0.00s)
+=== RUN   TestRenderRelayHomeDistinguishesNginxFromForwarding
+--- PASS: TestRenderRelayHomeDistinguishesNginxFromForwarding (0.00s)
+=== RUN   TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure
+--- PASS: TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure (0.01s)
+=== RUN   TestMenuFail2banRuleEntryWritesAndPreservesOnFailure
+--- PASS: TestMenuFail2banRuleEntryWritesAndPreservesOnFailure (0.01s)
+=== RUN   TestMenuFail2banStatusCountsWithoutBannedIPs
+--- PASS: TestMenuFail2banStatusCountsWithoutBannedIPs (0.00s)
+=== RUN   TestMenuIAGroupIncludesRelayAndStableRoutes
+--- PASS: TestMenuIAGroupIncludesRelayAndStableRoutes (0.00s)
+=== RUN   TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags
+=== RUN   TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/install_default_no
+=== RUN   TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/install_yes
+=== RUN   TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/uninstall_first_attempt_does_not_force
+=== RUN   TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/missing_manifest_second_confirmation_default_No
+=== RUN   TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/missing_manifest_explicitly_confirms_force
+--- PASS: TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags (0.00s)
+    --- PASS: TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/install_default_no (0.00s)
+    --- PASS: TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/install_yes (0.00s)
+    --- PASS: TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/uninstall_first_attempt_does_not_force (0.00s)
+    --- PASS: TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/missing_manifest_second_confirmation_default_No (0.00s)
+    --- PASS: TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags/missing_manifest_explicitly_confirms_force (0.00s)
+=== RUN   TestMenuConfigNginxFilesRouteHandledAndListsFragments
+--- PASS: TestMenuConfigNginxFilesRouteHandledAndListsFragments (0.00s)
+=== RUN   TestMenuConfigNginxFilesCreateServerNamesUsesCLI
+--- PASS: TestMenuConfigNginxFilesCreateServerNamesUsesCLI (0.00s)
+=== RUN   TestMenuConfigNginxFilesGuidedUpstreamPromptsAndAddsFirewall
+--- PASS: TestMenuConfigNginxFilesGuidedUpstreamPromptsAndAddsFirewall (0.00s)
+=== RUN   TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes
+=== RUN   TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/edit_serverNames
+=== RUN   TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/delete_fragment
+=== RUN   TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/balance_list
+=== RUN   TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/serverNames_config_edit
+--- PASS: TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes (0.00s)
+    --- PASS: TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/edit_serverNames (0.00s)
+    --- PASS: TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/delete_fragment (0.00s)
+    --- PASS: TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/balance_list (0.00s)
+    --- PASS: TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes/serverNames_config_edit (0.00s)
+=== RUN   TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries
+--- PASS: TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries (0.00s)
+=== RUN   TestMenuUninstallDefaultsToCancelAcrossLanguages
+--- PASS: TestMenuUninstallDefaultsToCancelAcrossLanguages (0.01s)
+=== RUN   TestMenuUninstallUsesSharedCoreAndKeepsConfiguration
+--- PASS: TestMenuUninstallUsesSharedCoreAndKeepsConfiguration (0.02s)
+=== RUN   TestMenuBackupRestoreConfirmationUsesSharedRestoreCore
+--- PASS: TestMenuBackupRestoreConfirmationUsesSharedRestoreCore (0.02s)
+=== RUN   TestXrayShareWriteInfoPersistsSensitiveFiles
+--- PASS: TestXrayShareWriteInfoPersistsSensitiveFiles (0.00s)
+=== RUN   TestXrayTargetProbeCommandJSON
+--- PASS: TestXrayTargetProbeCommandJSON (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.210s
+### go test ./internal/deploy -count=1 -v -run TestPurgeRemovesTrafficBlockerStateAndBlockBackups|TestUninstallDirectContainerStopsContainerRuntime|TestUninstallReportsIgnoredComponentRemovalFailure|TestEditConfigResetsRealityTargetAndRejectsInvalidPorts|TestSetTLSVersion|TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure|TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed|TestFail2banTrustPersistsAndRollsBackOnReloadFailure|TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue|TestInstallRelayWritesConfAndInclude|TestEnableLogRotationWritesBashBlockAndDropin|TestRotationTimerStateIsObservedAfterEnableAndDisable|TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities|TestDetectSystemSupportedAndUnsupported|TestInstallSyncsLegacyShellVersion|TestInstallRollsBackWhenLegacyShellSyncFails|TestAddUpstreamFragment|TestEnsureFail2banClient|TestEditTargetAndServerNames
+=== RUN   TestInstallSyncsLegacyShellVersionWithoutDroppingFields
+--- PASS: TestInstallSyncsLegacyShellVersionWithoutDroppingFields (0.04s)
+=== RUN   TestInstallRollsBackWhenLegacyShellSyncFails
+--- PASS: TestInstallRollsBackWhenLegacyShellSyncFails (0.02s)
+=== RUN   TestUninstallReportsIgnoredComponentRemovalFailure
+--- PASS: TestUninstallReportsIgnoredComponentRemovalFailure (0.02s)
+=== RUN   TestUninstallDirectContainerStopsContainerRuntime
+--- PASS: TestUninstallDirectContainerStopsContainerRuntime (0.01s)
+=== RUN   TestPurgeRemovesTrafficBlockerStateAndBlockBackups
+--- PASS: TestPurgeRemovesTrafficBlockerStateAndBlockBackups (0.02s)
+=== RUN   TestEnsureFail2banClientInstallsPackageOnlyWhenAllowed
+--- PASS: TestEnsureFail2banClientInstallsPackageOnlyWhenAllowed (0.00s)
+=== RUN   TestEnsureFail2banClientSurfacesPackageManagerFailure
+--- PASS: TestEnsureFail2banClientSurfacesPackageManagerFailure (0.00s)
+=== RUN   TestFail2banTrustPersistsAndRollsBackOnReloadFailure
+--- PASS: TestFail2banTrustPersistsAndRollsBackOnReloadFailure (0.01s)
+=== RUN   TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed
+--- PASS: TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed (0.00s)
+=== RUN   TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure
+--- PASS: TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure (0.01s)
+=== RUN   TestEnableLogRotationWritesBashBlockAndDropin
+--- PASS: TestEnableLogRotationWritesBashBlockAndDropin (0.00s)
+=== RUN   TestRotationTimerStateIsObservedAfterEnableAndDisable
+--- PASS: TestRotationTimerStateIsObservedAfterEnableAndDisable (0.00s)
+=== RUN   TestSetTLSVersionRewritesAndReloads
+--- PASS: TestSetTLSVersionRewritesAndReloads (0.00s)
+=== RUN   TestSetTLSVersionRefusesTLS12OnTLSMode
+--- PASS: TestSetTLSVersionRefusesTLS12OnTLSMode (0.00s)
+=== RUN   TestSetTLSVersionRestoresOnNginxFailure
+--- PASS: TestSetTLSVersionRestoresOnNginxFailure (0.00s)
+=== RUN   TestAddUpstreamFragmentGuidedBuildsServerAndAddsFirewall
+--- PASS: TestAddUpstreamFragmentGuidedBuildsServerAndAddsFirewall (0.00s)
+=== RUN   TestAddUpstreamFragmentFirewallFailureRollsBackFile
+--- PASS: TestAddUpstreamFragmentFirewallFailureRollsBackFile (0.00s)
+=== RUN   TestAddUpstreamFragmentRejectsInvalidGuidedInput
+--- PASS: TestAddUpstreamFragmentRejectsInvalidGuidedInput (0.00s)
+=== RUN   TestInstallRelayWritesConfAndInclude
+--- PASS: TestInstallRelayWritesConfAndInclude (0.01s)
+=== RUN   TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue
+--- PASS: TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue (0.01s)
+=== RUN   TestDetectSystemSupportedAndUnsupported
+--- PASS: TestDetectSystemSupportedAndUnsupported (0.00s)
+=== RUN   TestEditConfigResetsRealityTargetAndRejectsInvalidPorts
+--- PASS: TestEditConfigResetsRealityTargetAndRejectsInvalidPorts (0.01s)
+=== RUN   TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities
+--- PASS: TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.200s
+### go test ./internal/xraycfg -count=1 -v -run TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters|TestApplyRoutingBlockIsIdempotent|TestRemoveRoutingBlockRestoresPreviousValues|TestEditUUIDKeepsTrafficBlock|TestGenerateIPv6ShareAuthority|TestA1BindIPv4IPv6|TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning|TestProbeCamouflage|TestGenerateRejectsInvalidRealityTargetPort|TestEditTargetAndServerNames|TestRetargetTLSFrontListenSwitchesProfiles
+=== RUN   TestApplyRoutingBlockIsIdempotent
+--- PASS: TestApplyRoutingBlockIsIdempotent (0.00s)
+=== RUN   TestRemoveRoutingBlockRestoresPreviousValues
+--- PASS: TestRemoveRoutingBlockRestoresPreviousValues (0.00s)
+=== RUN   TestEditUUIDKeepsTrafficBlock
+--- PASS: TestEditUUIDKeepsTrafficBlock (0.00s)
+=== RUN   TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters
+--- PASS: TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters (0.00s)
+=== RUN   TestProbeCamouflageRequiresHost
+--- PASS: TestProbeCamouflageRequiresHost (0.00s)
+=== RUN   TestProbeCamouflageReachesLocalTLSFront
+--- PASS: TestProbeCamouflageReachesLocalTLSFront (0.02s)
+=== RUN   TestProbeCamouflageReportsRedirectAsDegraded
+--- PASS: TestProbeCamouflageReportsRedirectAsDegraded (0.00s)
+=== RUN   TestProbeCamouflageRejectsUnreachableFront
+--- PASS: TestProbeCamouflageRejectsUnreachableFront (0.00s)
+=== RUN   TestEditTargetAndServerNames
+--- PASS: TestEditTargetAndServerNames (0.00s)
+=== RUN   TestWSBackendListenEnvAppliesOnlyToModeNone
+--- PASS: TestWSBackendListenEnvAppliesOnlyToModeNone (0.00s)
+=== RUN   TestWSBackendListenEnvInvalidFallsBackWithWarning
+--- PASS: TestWSBackendListenEnvInvalidFallsBackWithWarning (0.00s)
+=== RUN   TestGenerateRejectsInvalidRealityTargetPort
+--- PASS: TestGenerateRejectsInvalidRealityTargetPort (0.00s)
+=== RUN   TestRetargetTLSFrontListenSwitchesProfiles
+--- PASS: TestRetargetTLSFrontListenSwitchesProfiles (0.00s)
+=== RUN   TestGenerateIPv6ShareAuthority
+--- PASS: TestGenerateIPv6ShareAuthority (0.00s)
+=== RUN   TestA1BindIPv4IPv6
+--- PASS: TestA1BindIPv4IPv6 (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.062s
+### go test ./internal/nginx ./internal/netcfg ./internal/tcpcfg ./internal/store ./internal/legacybridge -count=1 -v -run TestUninstallRemovesManagedLayout|TestEnsurePortIsIdempotentAndCoversIPv4IPv6|Test|TestSyncLegacyShellVersion|TestShellVersionBashGoBashRoundTrip
+=== RUN   TestParseManifestRejectsInvalidRecords
+--- PASS: TestParseManifestRejectsInvalidRecords (0.00s)
+=== RUN   TestResolveDownloadsAndVerifies
+--- PASS: TestResolveDownloadsAndVerifies (0.02s)
+=== RUN   TestDefaultClientTimeoutMatchesBash
+--- PASS: TestDefaultClientTimeoutMatchesBash (0.00s)
+=== RUN   TestDownloadVerifiedRetriesTransientFailures
+--- PASS: TestDownloadVerifiedRetriesTransientFailures (3.01s)
+=== RUN   TestDownloadVerifiedStopsAfterTwoRetries
+--- PASS: TestDownloadVerifiedStopsAfterTwoRetries (3.00s)
+=== RUN   TestDownloadVerifiedDoesNotRetryDigestMismatch
+--- PASS: TestDownloadVerifiedDoesNotRetryDigestMismatch (0.00s)
+=== RUN   TestResolveRejectsBadDigest
+--- PASS: TestResolveRejectsBadDigest (0.00s)
+=== RUN   TestExtractRejectsUnsafeEntries
+--- PASS: TestExtractRejectsUnsafeEntries (0.01s)
+=== RUN   TestVerifyBinaryRejectsWrongArchAndDigest
+--- PASS: TestVerifyBinaryRejectsWrongArchAndDigest (0.00s)
+=== RUN   TestArchMapping
+--- PASS: TestArchMapping (0.00s)
+=== RUN   TestResolveFromCacheNeverTouchesTheNetwork
+--- PASS: TestResolveFromCacheNeverTouchesTheNetwork (0.00s)
+=== RUN   TestResolveFromCacheRejectsCorruptArtifact
+--- PASS: TestResolveFromCacheRejectsCorruptArtifact (0.00s)
+=== RUN   TestResolveFromCacheRejectsPartialCache
+--- PASS: TestResolveFromCacheRejectsPartialCache (0.00s)
+=== RUN   TestResolveFromCacheRejectsBuildMismatch
+--- PASS: TestResolveFromCacheRejectsBuildMismatch (0.00s)
+=== RUN   TestRewriteMainConfigHTTPMode
+--- PASS: TestRewriteMainConfigHTTPMode (0.00s)
+=== RUN   TestRewriteMainConfigStreamMode
+--- PASS: TestRewriteMainConfigStreamMode (0.00s)
+=== RUN   TestRewriteMainConfigIsIdempotent
+--- PASS: TestRewriteMainConfigIsIdempotent (0.00s)
+=== RUN   TestInstallPublishesManagedTree
+--- PASS: TestInstallPublishesManagedTree (0.01s)
+=== RUN   TestInstallCreatesStreamPlaceholder
+--- PASS: TestInstallCreatesStreamPlaceholder (0.01s)
+=== RUN   TestInstallRollsBackWhenConfigTestFails
+--- PASS: TestInstallRollsBackWhenConfigTestFails (0.00s)
+=== RUN   TestInstallSkipsSameBuild
+--- PASS: TestInstallSkipsSameBuild (0.01s)
+=== RUN   TestCertDirForWorkerAssertionFollowsSymlink
+--- PASS: TestCertDirForWorkerAssertionFollowsSymlink (0.00s)
+=== RUN   TestSameBuildRepairWarnsOnSymlinkedCertDir
+--- PASS: TestSameBuildRepairWarnsOnSymlinkedCertDir (0.00s)
+=== RUN   TestUninstallRemovesManagedLayout
+--- PASS: TestUninstallRemovesManagedLayout (0.01s)
+=== RUN   TestInstallAddsLocalIPGuard
+--- PASS: TestInstallAddsLocalIPGuard (0.00s)
+=== RUN   TestRewriteWarnsWhenAnchorMissing
+--- PASS: TestRewriteWarnsWhenAnchorMissing (0.00s)
+=== RUN   TestStreamModeIncludesIsolate
+--- PASS: TestStreamModeIncludesIsolate (0.00s)
+=== RUN   TestVerifyLayeredPermissionsDetectsDrift
+--- PASS: TestVerifyLayeredPermissionsDetectsDrift (0.00s)
+=== RUN   TestInstallToleratesSymlinkInCertDir
+--- PASS: TestInstallToleratesSymlinkInCertDir (0.00s)
+=== RUN   TestCertDirResolutionWarning
+--- PASS: TestCertDirResolutionWarning (0.00s)
+=== RUN   TestRestoreKeepsGoingAfterDaemonReloadFailure
+--- PASS: TestRestoreKeepsGoingAfterDaemonReloadFailure (0.00s)
+=== RUN   TestSameBuildRepairsMainConfigDrift
+--- PASS: TestSameBuildRepairsMainConfigDrift (0.00s)
+=== RUN   TestSameBuildStreamRepairCreatesMissingIncludeTargetsBeforeConfigTest
+--- PASS: TestSameBuildStreamRepairCreatesMissingIncludeTargetsBeforeConfigTest (0.01s)
+=== RUN   TestDeferredServiceEnableDoesNotStartOrRestartNginx
+--- PASS: TestDeferredServiceEnableDoesNotStartOrRestartNginx (0.00s)
+=== RUN   TestEnsureServiceSkipsRestartWhenUnchanged
+--- PASS: TestEnsureServiceSkipsRestartWhenUnchanged (0.00s)
+=== RUN   TestIsPublicIPv4
+--- PASS: TestIsPublicIPv4 (0.00s)
+=== RUN   TestPublicAddressRejectsPrivateResponseAndFallsBack
+--- PASS: TestPublicAddressRejectsPrivateResponseAndFallsBack (0.00s)
+=== RUN   TestFetchVersionsIncludesTestedVersion
+--- PASS: TestFetchVersionsIncludesTestedVersion (0.00s)
+=== RUN   TestFetchVersionsRejectsInvalidTestedVersion
+--- PASS: TestFetchVersionsRejectsInvalidTestedVersion (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.140s
+=== RUN   TestClassifyLiterals
+--- PASS: TestClassifyLiterals (0.00s)
+=== RUN   TestClassifyKeepsOrderAndDuplicates
+--- PASS: TestClassifyKeepsOrderAndDuplicates (0.00s)
+=== RUN   TestValidateTable
+=== RUN   TestValidateTable/dual
+=== RUN   TestValidateTable/a-ok-aaaa-foreign
+=== RUN   TestValidateTable/aaaa-ok-a-foreign
+=== RUN   TestValidateTable/only-a
+=== RUN   TestValidateTable/only-aaaa
+=== RUN   TestValidateTable/no-match
+=== RUN   TestValidateTable/explicit-ipv4-foreign-aaaa
+=== RUN   TestValidateTable/explicit-ipv4-no-aaaa
+=== RUN   TestValidateTable/explicit-ipv6-foreign-a
+=== RUN   TestValidateTable/explicit-ipv6-no-a
+=== RUN   TestValidateTable/explicit-ipv4-no-a
+=== RUN   TestValidateTable/empty
+=== RUN   TestValidateTable/canonical-equal
+--- PASS: TestValidateTable (0.00s)
+    --- PASS: TestValidateTable/dual (0.00s)
+    --- PASS: TestValidateTable/a-ok-aaaa-foreign (0.00s)
+    --- PASS: TestValidateTable/aaaa-ok-a-foreign (0.00s)
+    --- PASS: TestValidateTable/only-a (0.00s)
+    --- PASS: TestValidateTable/only-aaaa (0.00s)
+    --- PASS: TestValidateTable/no-match (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv4-foreign-aaaa (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv4-no-aaaa (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv6-foreign-a (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv6-no-a (0.00s)
+    --- PASS: TestValidateTable/explicit-ipv4-no-a (0.00s)
+    --- PASS: TestValidateTable/empty (0.00s)
+    --- PASS: TestValidateTable/canonical-equal (0.00s)
+=== RUN   TestValidateWithoutServerAddress
+--- PASS: TestValidateWithoutServerAddress (0.00s)
+=== RUN   TestLookupRejectsEmptyDomain
+--- PASS: TestLookupRejectsEmptyDomain (0.00s)
+=== RUN   TestLocalPublicIPsTypes
+--- PASS: TestLocalPublicIPsTypes (0.00s)
+=== RUN   TestEnsurePortIsIdempotentAndCoversIPv4IPv6
+--- PASS: TestEnsurePortIsIdempotentAndCoversIPv4IPv6 (0.01s)
+=== RUN   TestFamiliesForMode
+--- PASS: TestFamiliesForMode (0.00s)
+=== RUN   TestParsePortList
+--- PASS: TestParsePortList (0.00s)
+=== RUN   TestApplyReconcilesDiffAndPersists
+--- PASS: TestApplyReconcilesDiffAndPersists (0.00s)
+=== RUN   TestApplyIsIdempotent
+--- PASS: TestApplyIsIdempotent (0.00s)
+=== RUN   TestApplyDryRunWritesNothing
+--- PASS: TestApplyDryRunWritesNothing (0.00s)
+=== RUN   TestApplyRollsBackOnCommandFailure
+--- PASS: TestApplyRollsBackOnCommandFailure (0.00s)
+=== RUN   TestApplyFailsClosedWithoutFamilyTool
+--- PASS: TestApplyFailsClosedWithoutFamilyTool (0.00s)
+=== RUN   TestApplyRollsBackWhenStateWriteFails
+--- PASS: TestApplyRollsBackWhenStateWriteFails (0.00s)
+=== RUN   TestApplyRollsBackWhenPersistenceFails
+--- PASS: TestApplyRollsBackWhenPersistenceFails (0.00s)
+=== RUN   TestStatusAndRevert
+--- PASS: TestStatusAndRevert (0.00s)
+=== RUN   TestStatusChecksOnlyManagedFamilies
+--- PASS: TestStatusChecksOnlyManagedFamilies (0.00s)
+=== RUN   TestFreshApplyPersistsOnlyRequestedFamilies
+--- PASS: TestFreshApplyPersistsOnlyRequestedFamilies (0.00s)
+=== RUN   TestLegacyStateCleansEveryInstalledFamily
+--- PASS: TestLegacyStateCleansEveryInstalledFamily (0.00s)
+=== RUN   TestApplyRejectsUnmarkedSandbox
+--- PASS: TestApplyRejectsUnmarkedSandbox (0.00s)
+=== RUN   TestPortListenersRejectsInvalidAndDecodesProcAddress
+--- PASS: TestPortListenersRejectsInvalidAndDecodesProcAddress (0.00s)
+=== RUN   TestIsProjectServicePIDIdentifiesOwnExecutableCopy
+--- PASS: TestIsProjectServicePIDIdentifiesOwnExecutableCopy (0.03s)
+=== RUN   TestNetcfgHelperProcess
+--- PASS: TestNetcfgHelperProcess (0.00s)
+=== RUN   TestEnsureRuntimeStateAutoAndConfigured
+--- PASS: TestEnsureRuntimeStateAutoAndConfigured (0.00s)
+=== RUN   TestIsProjectServicePIDRejectsUnknown
+--- PASS: TestIsProjectServicePIDRejectsUnknown (0.00s)
+=== RUN   TestPrefixListAndOverlap
+--- PASS: TestPrefixListAndOverlap (0.00s)
+=== RUN   TestListsOverlapReportsPair
+--- PASS: TestListsOverlapReportsPair (0.00s)
+=== RUN   TestDetectPublicNetworkCapabilitiesModes
+--- PASS: TestDetectPublicNetworkCapabilitiesModes (0.00s)
+=== RUN   TestProbePublicIPValidatesAndFallsBackAcrossEndpoints
+--- PASS: TestProbePublicIPValidatesAndFallsBackAcrossEndpoints (0.01s)
+=== RUN   TestFetchPublicIPRejectsNon200AndInvalidURL
+--- PASS: TestFetchPublicIPRejectsNon200AndInvalidURL (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.100s
+=== RUN   TestApplyBasicOptimizationAppendsAndDedupes
+--- PASS: TestApplyBasicOptimizationAppendsAndDedupes (0.00s)
+=== RUN   TestApplyBasicOptimizationSELinuxWarning
+--- PASS: TestApplyBasicOptimizationSELinuxWarning (0.00s)
+=== RUN   TestStatusNonLinux
+--- PASS: TestStatusNonLinux (0.00s)
+=== RUN   TestParseSysctlStripsIgnoreFailurePrefix
+--- PASS: TestParseSysctlStripsIgnoreFailurePrefix (0.00s)
+=== RUN   TestReadSourceSkipsDistributionSymlink
+--- PASS: TestReadSourceSkipsDistributionSymlink (0.00s)
+=== RUN   TestStatusReportsSourcesAndConflicts
+--- PASS: TestStatusReportsSourcesAndConflicts (0.00s)
+=== RUN   TestPlanCreateWithoutWrites
+--- PASS: TestPlanCreateWithoutWrites (0.00s)
+=== RUN   TestPlanUnknownProfile
+--- PASS: TestPlanUnknownProfile (0.00s)
+=== RUN   TestApplyThenIdempotent
+--- PASS: TestApplyThenIdempotent (0.00s)
+=== RUN   TestApplyRefusesForeignFile
+--- PASS: TestApplyRefusesForeignFile (0.00s)
+=== RUN   TestApplyRefusesUnsupportedKernel
+--- PASS: TestApplyRefusesUnsupportedKernel (0.00s)
+=== RUN   TestApplyNonLinux
+--- PASS: TestApplyNonLinux (0.00s)
+=== RUN   TestApplyRequiresRootOnRealRoot
+--- PASS: TestApplyRequiresRootOnRealRoot (0.00s)
+=== RUN   TestApplyReadOnlyFileLeavesKernelAlone
+--- PASS: TestApplyReadOnlyFileLeavesKernelAlone (0.00s)
+=== RUN   TestApplyPartialFailureRollsBack
+--- PASS: TestApplyPartialFailureRollsBack (0.00s)
+=== RUN   TestApplyRollbackFailureKeepsJournal
+--- PASS: TestApplyRollbackFailureKeepsJournal (0.00s)
+=== RUN   TestRollbackRestoresKernelAndFile
+--- PASS: TestRollbackRestoresKernelAndFile (0.00s)
+=== RUN   TestRollbackRestoresExistingFileBytesAndOwner
+--- PASS: TestRollbackRestoresExistingFileBytesAndOwner (0.00s)
+=== RUN   TestRollbackFileRestoreFailureRequiresRecovery
+--- PASS: TestRollbackFileRestoreFailureRequiresRecovery (0.00s)
+=== RUN   TestRollbackRetryAfterFileRestoredAndRuntimeFailure
+--- PASS: TestRollbackRetryAfterFileRestoredAndRuntimeFailure (0.00s)
+=== RUN   TestRollbackRetryAfterJournalRemovalFailure
+--- PASS: TestRollbackRetryAfterJournalRemovalFailure (0.00s)
+=== RUN   TestRollbackRetryStillRefusesThirdPartyFileChange
+--- PASS: TestRollbackRetryStillRefusesThirdPartyFileChange (0.00s)
+=== RUN   TestRollbackRefusesFileDrift
+--- PASS: TestRollbackRefusesFileDrift (0.00s)
+=== RUN   TestRollbackRefusesRuntimeDrift
+--- PASS: TestRollbackRefusesRuntimeDrift (0.00s)
+=== RUN   TestRollbackWithoutJournalIsNoop
+--- PASS: TestRollbackWithoutJournalIsNoop (0.00s)
+=== RUN   TestApplyRefusesPendingJournal
+--- PASS: TestApplyRefusesPendingJournal (0.00s)
+=== RUN   TestStatusCorruptJournal
+--- PASS: TestStatusCorruptJournal (0.00s)
+=== RUN   TestApplyRefusesSymlinkedManagedFile
+--- PASS: TestApplyRefusesSymlinkedManagedFile (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.028s
+=== RUN   TestIdentityRoundTripIsPrivateAndImportsLegacy
+--- PASS: TestIdentityRoundTripIsPrivateAndImportsLegacy (0.02s)
+=== RUN   TestSyncLegacyShellVersionPreservesFieldsAndMode
+--- PASS: TestSyncLegacyShellVersionPreservesFieldsAndMode (0.00s)
+=== RUN   TestSyncLegacyShellVersionAbsentAndSymlink
+--- PASS: TestSyncLegacyShellVersionAbsentAndSymlink (0.00s)
+=== RUN   TestLoadMetadataErrors
+--- PASS: TestLoadMetadataErrors (0.00s)
+=== RUN   TestLoadConfigPreservesCustomSections
+--- PASS: TestLoadConfigPreservesCustomSections (0.00s)
+=== RUN   TestLoadConfigRefusesSymlinkAndBadJSON
+--- PASS: TestLoadConfigRefusesSymlinkAndBadJSON (0.00s)
+=== RUN   TestMetadataFileModeIsOwnerOnly
+--- PASS: TestMetadataFileModeIsOwnerOnly (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.040s
+=== RUN   TestRestoreCronPreservesOriginalRowOrder
+--- PASS: TestRestoreCronPreservesOriginalRowOrder (0.01s)
+=== RUN   TestRestoreCronAppendsPostSnapshotThirdPartyLines
+--- PASS: TestRestoreCronAppendsPostSnapshotThirdPartyLines (0.00s)
+=== RUN   TestAuditRealityDirectConvertible
+--- PASS: TestAuditRealityDirectConvertible (0.01s)
+=== RUN   TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot
+--- PASS: TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot (0.00s)
+=== RUN   TestAuditAcceptsKeyReadableByXrayServiceGroup
+--- PASS: TestAuditAcceptsKeyReadableByXrayServiceGroup (0.00s)
+=== RUN   TestScanUnitsFindsVendorUnitInsideInstallationRoot
+--- PASS: TestScanUnitsFindsVendorUnitInsideInstallationRoot (0.00s)
+=== RUN   TestWriteSnapshotCopiesAuditedVendorUnit
+--- PASS: TestWriteSnapshotCopiesAuditedVendorUnit (0.01s)
+=== RUN   TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot
+--- PASS: TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot (0.00s)
+=== RUN   TestAuditXTLSBlocked
+--- PASS: TestAuditXTLSBlocked (0.01s)
+=== RUN   TestAuditMissingMetadataBlocked
+--- PASS: TestAuditMissingMetadataBlocked (0.00s)
+=== RUN   TestAuditCorruptMetadataBlocked
+--- PASS: TestAuditCorruptMetadataBlocked (0.00s)
+=== RUN   TestAuditPortConflictBlocked
+--- PASS: TestAuditPortConflictBlocked (0.00s)
+=== RUN   TestAuditNginxFrontedPublicPortIsNotAConflict
+--- PASS: TestAuditNginxFrontedPublicPortIsNotAConflict (0.01s)
+=== RUN   TestAuditRealityKeyMissingBlocked
+--- PASS: TestAuditRealityKeyMissingBlocked (0.00s)
+=== RUN   TestAuditAlreadyMigratedBlocked
+--- PASS: TestAuditAlreadyMigratedBlocked (0.00s)
+=== RUN   TestPrepareLeavesRuntimeEntryCronUntouched
+--- PASS: TestPrepareLeavesRuntimeEntryCronUntouched (1.01s)
+=== RUN   TestActivateSwitchesEntryAndCronOnly
+--- PASS: TestActivateSwitchesEntryAndCronOnly (0.09s)
+=== RUN   TestActivateRefusesWithoutRecoveryEntry
+--- PASS: TestActivateRefusesWithoutRecoveryEntry (0.06s)
+=== RUN   TestValidateRejectsDrift
+--- PASS: TestValidateRejectsDrift (0.04s)
+=== RUN   TestPrepareRefusesUnfinishedJournal
+--- PASS: TestPrepareRefusesUnfinishedJournal (0.01s)
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/ACTIVATING
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/ROLLBACK_REQUIRED
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED
+=== RUN   TestPrepareDoesNotOverwriteRecoveryEvidence/COMMITTED
+--- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence (0.05s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/ACTIVATING (0.01s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/ROLLBACK_REQUIRED (0.01s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED (0.01s)
+    --- PASS: TestPrepareDoesNotOverwriteRecoveryEvidence/COMMITTED (0.01s)
+=== RUN   TestRequireWriteAccessDelegatesToHostGate
+--- PASS: TestRequireWriteAccessDelegatesToHostGate (0.00s)
+=== RUN   TestActivateRefusesChangedEntry
+--- PASS: TestActivateRefusesChangedEntry (0.06s)
+=== RUN   TestRecoverPreservesThirdPartyEntry
+--- PASS: TestRecoverPreservesThirdPartyEntry (0.05s)
+=== RUN   TestRecoverPreparedDiscards
+--- PASS: TestRecoverPreparedDiscards (0.03s)
+=== RUN   TestRecoverActivatingRestoresEntryAndCron
+--- PASS: TestRecoverActivatingRestoresEntryAndCron (0.10s)
+=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff
+=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/retain_without_Go_account_handoff
+=== RUN   TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/remove_only_after_Go_account_handoff
+--- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff (0.01s)
+    --- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/retain_without_Go_account_handoff (0.00s)
+    --- PASS: TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff/remove_only_after_Go_account_handoff (0.01s)
+=== RUN   TestRollbackRemovesOnlyIdentityBoundStagedCertAccount
+--- PASS: TestRollbackRemovesOnlyIdentityBoundStagedCertAccount (0.04s)
+=== RUN   TestRecoverCommittedRefuses
+--- PASS: TestRecoverCommittedRefuses (0.07s)
+=== RUN   TestRecoverCorruptJournal
+--- PASS: TestRecoverCorruptJournal (0.00s)
+=== RUN   TestRecoverIdempotentRolledBack
+--- PASS: TestRecoverIdempotentRolledBack (0.01s)
+=== RUN   TestStatusReadsJournal
+--- PASS: TestStatusReadsJournal (0.03s)
+=== RUN   TestPrepareRejectsTextCandidateWithExecBit
+--- PASS: TestPrepareRejectsTextCandidateWithExecBit (0.00s)
+=== RUN   TestPrepareRejectsWrongArchitectureCandidate
+--- PASS: TestPrepareRejectsWrongArchitectureCandidate (0.00s)
+=== RUN   TestPrepareAcceptsTrustedManifest
+--- PASS: TestPrepareAcceptsTrustedManifest (0.03s)
+=== RUN   TestPrepareRejectsManifestDigestMismatch
+--- PASS: TestPrepareRejectsManifestDigestMismatch (0.01s)
+=== RUN   TestPrepareRejectsManifestVersionMismatch
+--- PASS: TestPrepareRejectsManifestVersionMismatch (0.02s)
+=== RUN   TestRecoverAfterMetadataCrashLeavesNoHalfMigration
+--- PASS: TestRecoverAfterMetadataCrashLeavesNoHalfMigration (0.06s)
+=== RUN   TestRecoverAfterMetadataCrashRestoresPreviousMetadata
+--- PASS: TestRecoverAfterMetadataCrashRestoresPreviousMetadata (0.03s)
+=== RUN   TestNginxMainConfPrefersInstalledBashLayout
+--- PASS: TestNginxMainConfPrefersInstalledBashLayout (0.00s)
+=== RUN   TestInspectOtherRenewalSources
+--- PASS: TestInspectOtherRenewalSources (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesAllowsSafeSystemdUnitLinks
+--- PASS: TestInspectOtherRenewalSourcesAllowsSafeSystemdUnitLinks (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesRejectsExternalSystemdUnitLink
+--- PASS: TestInspectOtherRenewalSourcesRejectsExternalSystemdUnitLink (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesAllowsUsrMergeLibAlias
+--- PASS: TestInspectOtherRenewalSourcesAllowsUsrMergeLibAlias (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesRejectsSymlinkedDirectory
+--- PASS: TestInspectOtherRenewalSourcesRejectsSymlinkedDirectory (0.00s)
+=== RUN   TestInspectOtherRenewalSourcesRejectsNestedCronDirectory
+--- PASS: TestInspectOtherRenewalSourcesRejectsNestedCronDirectory (0.00s)
+=== RUN   TestCertPlanEnvironmentStopsAtRenewalEntry
+--- PASS: TestCertPlanEnvironmentStopsAtRenewalEntry (0.00s)
+=== RUN   TestCertPlanAccountKeyRelativeMatchesAcmeShLayout
+--- PASS: TestCertPlanAccountKeyRelativeMatchesAcmeShLayout (0.00s)
+=== RUN   TestCertPlanAcceptsACMEDirectoryQueryAndIgnoresItForKeyPath
+--- PASS: TestCertPlanAcceptsACMEDirectoryQueryAndIgnoresItForKeyPath (0.00s)
+=== RUN   TestInspectCertRenewalPlanSingleWriter
+--- PASS: TestInspectCertRenewalPlanSingleWriter (0.00s)
+=== RUN   TestInspectCertRenewalPlanFailsClosed
+=== RUN   TestInspectCertRenewalPlanFailsClosed/missing_host
+=== RUN   TestInspectCertRenewalPlanFailsClosed/multiple_cron_writers
+=== RUN   TestInspectCertRenewalPlanFailsClosed/other_renewal_source
+=== RUN   TestInspectCertRenewalPlanFailsClosed/multiple_acme_domains
+=== RUN   TestInspectCertRenewalPlanFailsClosed/dynamic_cron_environment
+=== RUN   TestInspectCertRenewalPlanFailsClosed/update_lock_bypass_environment
+=== RUN   TestInspectCertRenewalPlanFailsClosed/non_legacy_entry
+=== RUN   TestInspectCertRenewalPlanFailsClosed/missing_root_crontab_snapshot
+=== RUN   TestInspectCertRenewalPlanFailsClosed/account_key_outside_acme_home
+=== RUN   TestInspectCertRenewalPlanFailsClosed/account_key_permissions_too_broad
+=== RUN   TestInspectCertRenewalPlanFailsClosed/symlink_webroot
+=== RUN   TestInspectCertRenewalPlanFailsClosed/escaping_acme_home
+=== RUN   TestInspectCertRenewalPlanFailsClosed/unsupported_acme_config_syntax
+=== RUN   TestInspectCertRenewalPlanFailsClosed/missing_required_config_field
+--- PASS: TestInspectCertRenewalPlanFailsClosed (0.01s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/missing_host (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/multiple_cron_writers (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/other_renewal_source (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/multiple_acme_domains (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/dynamic_cron_environment (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/update_lock_bypass_environment (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/non_legacy_entry (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/missing_root_crontab_snapshot (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/account_key_outside_acme_home (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/account_key_permissions_too_broad (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/symlink_webroot (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/escaping_acme_home (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/unsupported_acme_config_syntax (0.00s)
+    --- PASS: TestInspectCertRenewalPlanFailsClosed/missing_required_config_field (0.00s)
+=== RUN   TestGuardFaultInjectionAllowsOnlySandbox
+--- PASS: TestGuardFaultInjectionAllowsOnlySandbox (0.00s)
+=== RUN   TestBuildMetadataPreservesHostAndBalanceRole
+--- PASS: TestBuildMetadataPreservesHostAndBalanceRole (0.00s)
+=== RUN   TestPrepareRefusesUnfinishedPreparedTransaction
+--- PASS: TestPrepareRefusesUnfinishedPreparedTransaction (0.08s)
+=== RUN   TestRollbackCleansStagedGoArtifacts
+--- PASS: TestRollbackCleansStagedGoArtifacts (0.09s)
+=== RUN   TestDeactivateArchivesIdentitySidecar
+--- PASS: TestDeactivateArchivesIdentitySidecar (0.01s)
+=== RUN   TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource
+--- PASS: TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource (0.01s)
+=== RUN   TestExportRecordsRuntimeDigestAndRefusesManagedTarget
+--- PASS: TestExportRecordsRuntimeDigestAndRefusesManagedTarget (0.01s)
+=== RUN   TestDeactivateReleasesImportedMetadataWithoutJournal
+--- PASS: TestDeactivateReleasesImportedMetadataWithoutJournal (0.01s)
+=== RUN   TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry
+--- PASS: TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry (0.09s)
+=== RUN   TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets
+--- PASS: TestImportMetadataPersistsLegacyIDCAndRealityClientsWithoutSecrets (0.01s)
+=== RUN   TestRillStatusUsesCapturedAtEpochSeconds
+--- PASS: TestRillStatusUsesCapturedAtEpochSeconds (0.00s)
+=== RUN   TestRillStatusFreshCapturedAtWithOldMtime
+--- PASS: TestRillStatusFreshCapturedAtWithOldMtime (0.00s)
+=== RUN   TestRillStatusAbsentIsReadOnly
+--- PASS: TestRillStatusAbsentIsReadOnly (0.00s)
+=== RUN   TestRillStatusInstalledWithoutObservation
+--- PASS: TestRillStatusInstalledWithoutObservation (0.00s)
+=== RUN   TestRillStatusInvalidConfigDegrades
+--- PASS: TestRillStatusInvalidConfigDegrades (0.00s)
+=== RUN   TestShellVersionBashGoBashRoundTrip
+--- PASS: TestShellVersionBashGoBashRoundTrip (0.01s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	2.239s
+### go test ./internal/acme -count=1 -v -run TestIssueRefusesUnmarkedExistingAndUserManaged|TestValidateConfigDNS01AndEAB|TestExecDNSProviderRunsHookWithChallengeRecord|TestRFC2136ProviderPresentCleanupAndTSIG|TestEABRegistrationSucceedsAndMissingEABReportsHint|TestReplacePair|TestReloadFailureRestoresPreviousPair
+=== RUN   TestReplacePairInstallsModes
+--- PASS: TestReplacePairInstallsModes (0.01s)
+=== RUN   TestReplacePairRejectsNonPEM
+--- PASS: TestReplacePairRejectsNonPEM (0.00s)
+=== RUN   TestReplacePairRestoresOldCertificateWhenKeyCannotBeInstalled
+--- PASS: TestReplacePairRestoresOldCertificateWhenKeyCannotBeInstalled (0.00s)
+=== RUN   TestReloadFailureRestoresPreviousPair
+--- PASS: TestReloadFailureRestoresPreviousPair (0.01s)
+=== RUN   TestValidateConfigDNS01AndEAB
+=== RUN   TestValidateConfigDNS01AndEAB/http-01_rejects_wildcard
+=== RUN   TestValidateConfigDNS01AndEAB/dns-01_accepts_wildcard_with_exec_hook
+=== RUN   TestValidateConfigDNS01AndEAB/dns-01_requires_provider
+=== RUN   TestValidateConfigDNS01AndEAB/exec_requires_hook
+=== RUN   TestValidateConfigDNS01AndEAB/exec_rejects_non_executable_hook
+=== RUN   TestValidateConfigDNS01AndEAB/rfc2136_requires_nameserver
+=== RUN   TestValidateConfigDNS01AndEAB/rfc2136_tsig_key_requires_secret
+=== RUN   TestValidateConfigDNS01AndEAB/rfc2136_rejects_bad_tsig_secret
+=== RUN   TestValidateConfigDNS01AndEAB/rfc2136_accepts_nameserver_without_port
+=== RUN   TestValidateConfigDNS01AndEAB/eab_requires_both_values
+=== RUN   TestValidateConfigDNS01AndEAB/eab_rejects_invalid_hmac
+=== RUN   TestValidateConfigDNS01AndEAB/eab_accepts_valid_pair
+=== RUN   TestValidateConfigDNS01AndEAB/unknown_challenge_rejected
+--- PASS: TestValidateConfigDNS01AndEAB (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/http-01_rejects_wildcard (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/dns-01_accepts_wildcard_with_exec_hook (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/dns-01_requires_provider (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/exec_requires_hook (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/exec_rejects_non_executable_hook (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/rfc2136_requires_nameserver (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/rfc2136_tsig_key_requires_secret (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/rfc2136_rejects_bad_tsig_secret (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/rfc2136_accepts_nameserver_without_port (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/eab_requires_both_values (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/eab_rejects_invalid_hmac (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/eab_accepts_valid_pair (0.00s)
+    --- PASS: TestValidateConfigDNS01AndEAB/unknown_challenge_rejected (0.00s)
+=== RUN   TestExecDNSProviderRunsHookWithChallengeRecord
+--- PASS: TestExecDNSProviderRunsHookWithChallengeRecord (0.01s)
+=== RUN   TestRFC2136ProviderPresentCleanupAndTSIG
+--- PASS: TestRFC2136ProviderPresentCleanupAndTSIG (0.01s)
+=== RUN   TestEABRegistrationSucceedsAndMissingEABReportsHint
+--- PASS: TestEABRegistrationSucceedsAndMissingEABReportsHint (0.02s)
+=== RUN   TestIssueRefusesUnmarkedExistingAndUserManaged
+--- PASS: TestIssueRefusesUnmarkedExistingAndUserManaged (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.084s
+### backup restore pruning regression
+=== RUN   TestRestorePrunesStaleManagedTreeFilesAndRollsBack
+--- PASS: TestRestorePrunesStaleManagedTreeFilesAndRollsBack (0.02s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.037s

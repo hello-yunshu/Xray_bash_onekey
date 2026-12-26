@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "mode": "normal",
+  "sentinelEnabled": false,
+  "routeStage": "observe",
+  "routeAssistEnabled": false,
+  "boundedAutoAllowed": false
+}

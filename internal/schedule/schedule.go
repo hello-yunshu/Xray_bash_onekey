@@ -18,6 +18,7 @@
 package schedule
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"crypto/x509"
@@ -605,6 +606,7 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				parts = append(parts, component+"=unconfigured")
 				continue
 			}
+			anyConfigured = true
 			manifest, loadErr := componentupdate.LoadManifest(ctx, url)
 			if loadErr != nil {
 				parts = append(parts, component+"=failed: "+loadErr.Error())
@@ -626,7 +628,6 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 				parts = append(parts, component+"=skipped (manifest is "+manifest.Component+")")
 				continue
 			}
-			anyConfigured = true
 			if rec, skip := ShouldSkipComponentFailure(root, component, manifest.Version, url, manifest.SHA256); skip {
 				parts = append(parts, fmt.Sprintf("%s=skipped: target %s already failed (attempts=%d, manual: %s; %s)",
 					component, manifest.Version, rec.Attempts, rec.ManualRetry, rec.RetryHint))
@@ -674,10 +675,10 @@ func autoUpdateJob(ctx context.Context, root, at string, lock *host.UpdateLock) 
 		parts = append(parts, "components=failed: "+chErr.Error())
 		upgradeFailed("")
 	}
-	if !anyConfigured {
+	if !anyConfigured && result != "failed" {
 		result = "degraded"
 		parts = append(parts, "no Go or component release channel configured; automatic Go/Xray/Nginx updates are disabled (explicit product degradation)")
-	} else if result == "degraded" {
+	} else if anyConfigured && result == "degraded" {
 		result = "ok"
 	}
 	return JobResult{Job: "auto-update", Result: result, At: at, Detail: strings.Join(parts, "; ")}
@@ -1131,6 +1132,40 @@ func snapshotFile(path string) previousFile {
 	return previousFile{data: raw, mode: info.Mode().Perm(), exists: true}
 }
 
+// geodataServiceManaged/geodataServiceRun are seams so the real-root
+// restart/rollback branch can be exercised against a disposable root without
+// touching a live systemd.
+var (
+	geodataServiceManaged = func(root string) bool { return root == "/" }
+	geodataServiceRun     = host.Run
+)
+
+// geodataMatchesCurrent mirrors Bash geo_update.sh's version+checksum compare:
+// when the recorded tag and both installed payloads already match the pinned
+// release bytes, refresh is a no-op and must not rewrite assets or restart Xray.
+func geodataMatchesCurrent(root, geodataDir, version string, payloads map[string][]byte) bool {
+	raw, err := os.ReadFile(path(root, geodata.VersionRel))
+	if err != nil {
+		return false
+	}
+	var doc struct {
+		Versions map[string]string `json:"geo_versions"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return false
+	}
+	for _, asset := range geodata.Assets {
+		if doc.Versions[asset] != version {
+			return false
+		}
+		existing, err := os.ReadFile(filepath.Join(path(root, geodataDir), asset))
+		if err != nil || !bytes.Equal(existing, payloads[asset]) {
+			return false
+		}
+	}
+	return true
+}
+
 func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResult {
 	detailPrefix := ""
 	if migrated, changed, err := geodata.MigrateLegacyDir(root); err != nil {
@@ -1147,6 +1182,13 @@ func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResu
 	payloads, err := geodata.Fetch(ctx, cfg.GeodataURL)
 	if err != nil {
 		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+	}
+	if geodataMatchesCurrent(root, cfg.GeodataDir, version, payloads) {
+		return JobResult{
+			Job: "geodata-refresh", Result: "ok", At: at,
+			Detail: fmt.Sprintf("%sgeoip.dat=%d bytes geosite.dat=%d bytes version=%s; all GeoData files are current and match release checksums",
+				detailPrefix, len(payloads["geoip.dat"]), len(payloads["geosite.dat"]), version),
+		}
 	}
 	dir := path(root, cfg.GeodataDir)
 	stage, err := os.MkdirTemp("", "idleo-geodata-stage-")
@@ -1166,36 +1208,53 @@ func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResu
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
 	}
-	// Keep the previous payloads so a failed commit or metadata write restores
-	// byte-identical assets instead of leaving a half-updated directory.
+	// Keep the previous payloads so a failed commit, metadata write or service
+	// reload restores byte-identical assets instead of leaving half-updated state.
 	previous := map[string]previousFile{}
 	versionPath := path(root, geodata.VersionRel)
+	manifestPath := path(root, geodata.AssetManifestRel)
 	previous[versionPath] = snapshotFile(versionPath)
+	previous[manifestPath] = snapshotFile(manifestPath)
 	for _, asset := range geodata.Assets {
 		previous[filepath.Join(dir, asset)] = snapshotFile(filepath.Join(dir, asset))
 	}
-	restore := func() {
+	restore := func() error {
+		var firstErr error
 		for name, snap := range previous {
+			var restoreErr error
 			if snap.exists {
-				_ = writeAtomic(name, snap.data, snap.mode)
-			} else {
-				_ = os.Remove(name)
+				restoreErr = writeAtomic(name, snap.data, snap.mode)
+			} else if err := os.Remove(name); err != nil && !os.IsNotExist(err) {
+				restoreErr = err
+			}
+			if restoreErr != nil && firstErr == nil {
+				firstErr = fmt.Errorf("restore %s: %w", filepath.Base(name), restoreErr)
 			}
 		}
+		return firstErr
 	}
 	for _, asset := range geodata.Assets {
 		if err := writeAtomic(filepath.Join(dir, asset), payloads[asset], 0o644); err != nil {
-			restore()
-			return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+			detail := err.Error()
+			if rollbackErr := restore(); rollbackErr != nil {
+				detail += "; rollback failed: " + rollbackErr.Error()
+			}
+			return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: detail}
 		}
 	}
 	if _, err := geodata.WriteVersionMetadata(root, version); err != nil {
-		restore()
-		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+		detail := err.Error()
+		if rollbackErr := restore(); rollbackErr != nil {
+			detail += "; rollback failed: " + rollbackErr.Error()
+		}
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: detail}
 	}
 	if err := geodata.WriteAssetManifest(root, version); err != nil {
-		restore()
-		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: err.Error()}
+		detail := err.Error()
+		if rollbackErr := restore(); rollbackErr != nil {
+			detail += "; rollback failed: " + rollbackErr.Error()
+		}
+		return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: detail}
 	}
 	_, _ = geodata.RemoveLegacyCronLines(root)
 	_ = geodata.ResetFailureMarker(root)
@@ -1203,18 +1262,40 @@ func geodataJob(ctx context.Context, root string, cfg Config, at string) JobResu
 	if validationDetail != "" {
 		detail += "; " + validationDetail
 	}
-	if root == "/" {
+	if geodataServiceManaged(root) {
 		state := "unknown"
-		if res, err := host.Run(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"is-active", "xray"}, Timeout: 10 * time.Second}); err == nil && res.ExitCode == 0 {
+		if res, err := geodataServiceRun(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"is-active", "xray"}, Timeout: 10 * time.Second}); err == nil && res.ExitCode == 0 {
 			state = strings.TrimSpace(res.Stdout)
 		}
 		if state == "active" {
-			if res, err := host.Run(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"restart", "xray"}, Timeout: 30 * time.Second}); err != nil || res.ExitCode != 0 {
-				msg := "systemctl restart xray failed"
+			restartErr := func() error {
+				res, err := geodataServiceRun(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"restart", "xray"}, Timeout: 30 * time.Second})
 				if err != nil {
-					msg = err.Error()
+					return err
 				}
-				return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: detail + "; " + msg}
+				if res.ExitCode != 0 {
+					return fmt.Errorf("systemctl restart xray failed (exit %d): %s", res.ExitCode, strings.TrimSpace(res.Stderr))
+				}
+				return nil
+			}()
+			if restartErr == nil {
+				res, err := geodataServiceRun(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"is-active", "xray"}, Timeout: 10 * time.Second})
+				if err != nil || res.ExitCode != 0 || strings.TrimSpace(res.Stdout) != "active" {
+					restartErr = fmt.Errorf("xray did not become active after GeoData refresh")
+				}
+			}
+			if restartErr != nil {
+				msg := detail + "; " + restartErr.Error()
+				if rollbackErr := restore(); rollbackErr != nil {
+					msg += "; rollback failed: " + rollbackErr.Error()
+				} else {
+					msg += "; previous GeoData generation restored"
+					// Best effort: bring the restored generation back up.
+					if res, err := geodataServiceRun(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"restart", "xray"}, Timeout: 30 * time.Second}); err == nil && res.ExitCode == 0 {
+						msg += "; restored xray restarted"
+					}
+				}
+				return JobResult{Job: "geodata-refresh", Result: "failed", At: at, Detail: msg}
 			}
 			detail += "; xray restarted"
 		} else {

@@ -1,0 +1,18 @@
+{
+  "reset": true,
+  "stat": [
+    {
+      "name": "inbound>>>api-in>>>traffic>>>uplink",
+      "value": 182
+    },
+    {
+      "name": "inbound>>>api-in>>>traffic>>>downlink"
+    },
+    {
+      "name": "inbound>>>http-in>>>traffic>>>uplink"
+    },
+    {
+      "name": "inbound>>>http-in>>>traffic>>>downlink"
+    }
+  ]
+}

@@ -23899,6 +23899,216 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "ae7b7cf8f1e3eac7cae8e3863e4118cd8cfcae7b5dd0d60a8366253a1d04a373"
+    },
+    "menu.action.nginxFiles": {
+      "source": "Nginx fragment files",
+      "context": "Go CLI message and menu: menu.action.nginxFiles",
+      "translations": {
+        "en": "Nginx fragment files",
+        "zh": "Nginx 片段文件",
+        "fa": "فایل‌های قطعهٔ Nginx",
+        "fr": "Fichiers de fragments Nginx",
+        "ko": "Nginx 조각 파일",
+        "ru": "Файлы фрагментов Nginx"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ceb11033067d00f53d5c85302b19b9541682ec86c0e44b47211df6b43007536a"
+    },
+    "menu.nginxFiles.empty": {
+      "source": "No managed Nginx fragments yet",
+      "context": "Go CLI message and menu: menu.nginxFiles.empty",
+      "translations": {
+        "en": "No managed Nginx fragments yet",
+        "zh": "还没有受管的 Nginx 片段",
+        "fa": "هنوز قطعهٔ مدیریت‌شدهٔ Nginx وجود ندارد",
+        "fr": "Aucun fragment Nginx géré pour le moment",
+        "ko": "관리되는 Nginx 조각이 아직 없습니다",
+        "ru": "Управляемых фрагментов Nginx пока нет"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "907d7b490dc1f55745ecf2c2ae894aa68b41f27ab0ecadbcb56d31a32682d317"
+    },
+    "menu.nginxFiles.refresh": {
+      "source": "Refresh fragment list",
+      "context": "Go CLI message and menu: menu.nginxFiles.refresh",
+      "translations": {
+        "en": "Refresh fragment list",
+        "zh": "刷新片段列表",
+        "fa": "بازخوانی فهرست قطعه‌ها",
+        "fr": "Actualiser la liste des fragments",
+        "ko": "조각 목록 새로고침",
+        "ru": "Обновить список фрагментов"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dcfc47b7830673604e8105a125c31e78bd5bc6773dfd46ed3382a546011650b5"
+    },
+    "menu.nginxFiles.createServerName": {
+      "source": "Create serverNames fragment",
+      "context": "Go CLI message and menu: menu.nginxFiles.createServerName",
+      "translations": {
+        "en": "Create serverNames fragment",
+        "zh": "创建 serverNames 片段",
+        "fa": "ایجاد قطعهٔ serverNames",
+        "fr": "Créer un fragment serverNames",
+        "ko": "serverNames 조각 만들기",
+        "ru": "Создать фрагмент serverNames"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ef6316c084ec18eceb03cffcc3f807fe3d8178969ee9dc0db11f32fb46dea0c5"
+    },
+    "menu.nginxFiles.addUpstream": {
+      "source": "Add upstream backend (guided)",
+      "context": "Go CLI message and menu: menu.nginxFiles.addUpstream",
+      "translations": {
+        "en": "Add upstream backend (guided)",
+        "zh": "添加上游后端（向导）",
+        "fa": "افزودن سرور بالادستی (راهنما)",
+        "fr": "Ajouter un backend amont (assisté)",
+        "ko": "업스트림 백엔드 추가(안내)",
+        "ru": "Добавить вышестоящий сервер (мастер)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1de9ab38584abfc4c2783febb1c9ac375fef42763e54404c733ba276e33ca626"
+    },
+    "menu.nginxFiles.edit": {
+      "source": "Edit fragment",
+      "context": "Go CLI message and menu: menu.nginxFiles.edit",
+      "translations": {
+        "en": "Edit fragment",
+        "zh": "编辑片段",
+        "fa": "ویرایش قطعه",
+        "fr": "Modifier le fragment",
+        "ko": "조각 편집",
+        "ru": "Изменить фрагмент"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8ad17d04309bae3cdf4ae43d6cc3773bd8c2f7b3f40e1b134fc8ac44ad1e3f28"
+    },
+    "menu.nginxFiles.delete": {
+      "source": "Delete fragment",
+      "context": "Go CLI message and menu: menu.nginxFiles.delete",
+      "translations": {
+        "en": "Delete fragment",
+        "zh": "删除片段",
+        "fa": "حذف قطعه",
+        "fr": "Supprimer le fragment",
+        "ko": "조각 삭제",
+        "ru": "Удалить фрагмент"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6042938e7f88c6eb0cde15ef5a0066a55fd3473be0ae4bfa7634d69bba6ddbab"
+    },
+    "menu.nginxFiles.select": {
+      "source": "Select a fragment:",
+      "context": "Go CLI message and menu: menu.nginxFiles.select",
+      "translations": {
+        "en": "Select a fragment:",
+        "zh": "选择片段：",
+        "fa": "یک قطعه انتخاب کنید:",
+        "fr": "Sélectionnez un fragment :",
+        "ko": "조각을 선택하세요:",
+        "ru": "Выберите фрагмент:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "00da90540ea8e7d4ca55a5c35aa37ea6838ac0bb5bfa2e0d578a893f3ce9cb3f"
+    },
+    "menu.nginxFiles.editContent": {
+      "source": "New fragment content",
+      "context": "Go CLI message and menu: menu.nginxFiles.editContent",
+      "translations": {
+        "en": "New fragment content",
+        "zh": "新的片段内容",
+        "fa": "محتوای جدید قطعه",
+        "fr": "Nouveau contenu du fragment",
+        "ko": "새 조각 내용",
+        "ru": "Новое содержимое фрагмента"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5eef58410a9ab81514af44966fbbda1fed4202e0708dfb55fd2064401fe87901"
+    },
+    "menu.nginxFiles.deleteConfirm": {
+      "source": "Delete fragment %s? Nginx will be validated and reloaded.",
+      "context": "Go CLI message and menu: menu.nginxFiles.deleteConfirm",
+      "translations": {
+        "en": "Delete fragment %s? Nginx will be validated and reloaded.",
+        "zh": "删除片段 %s？系统会校验 Nginx 配置并重载。",
+        "fa": "قطعهٔ %s حذف شود؟ پیکربندی Nginx بررسی و بازبارگذاری می‌شود.",
+        "fr": "Supprimer le fragment %s ? Nginx sera validé et rechargé.",
+        "ko": "%s 조각을 삭제할까요? Nginx 설정을 검증하고 다시 불러옵니다.",
+        "ru": "Удалить фрагмент %s? Конфигурация Nginx будет проверена и перезагружена."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "84809a1e4b711c1e6238bba849b3a593938980fcb9026542387eef1b545434bb"
+    },
+    "menu.nginxFiles.firewallConfirm": {
+      "source": "Also add TCP port %s to the managed IPv4/IPv6 firewall rules?",
+      "context": "Go CLI message and menu: menu.nginxFiles.firewallConfirm",
+      "translations": {
+        "en": "Also add TCP port %s to the managed IPv4/IPv6 firewall rules?",
+        "zh": "同时将 TCP 端口 %s 加入受管的 IPv4/IPv6 防火墙规则？",
+        "fa": "درگاه TCP %s نیز به قواعد دیوار آتش مدیریت‌شدهٔ IPv4/IPv6 افزوده شود؟",
+        "fr": "Ajouter aussi le port TCP %s aux règles pare-feu IPv4/IPv6 gérées ?",
+        "ko": "TCP 포트 %s도 관리되는 IPv4/IPv6 방화벽 규칙에 추가할까요?",
+        "ru": "Также добавить TCP-порт %s в управляемые правила брандмауэра IPv4/IPv6?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "21ecbfe6210f2d833d608e107f65ada8e1443dd6ab7d4b6f1cc3a1f0773323a7"
+    },
+    "menu.nginxFiles.serverNamesPrompt": {
+      "source": "Server name (domain)",
+      "context": "Go CLI message and menu: menu.nginxFiles.serverNamesPrompt",
+      "translations": {
+        "en": "Server name (domain)",
+        "zh": "服务器域名",
+        "fa": "نام سرور (دامنه)",
+        "fr": "Nom du serveur (domaine)",
+        "ko": "서버 이름(도메인)",
+        "ru": "Имя сервера (домен)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb764ff0d3f5185b26de246fb5503fe8f2fb661bfc91aa1079e930a892a3fabc"
+    },
+    "menu.nginxFiles.serverNamesConfirm": {
+      "source": "Update serverNames to %s? Nginx will be validated and reloaded.",
+      "context": "Go CLI message and menu: menu.nginxFiles.serverNamesConfirm",
+      "translations": {
+        "en": "Update serverNames to %s? Nginx will be validated and reloaded.",
+        "zh": "将 serverNames 更新为 %s？系统会校验 Nginx 配置并重载。",
+        "fa": "serverNames به %s به‌روز شود؟ پیکربندی Nginx بررسی و بازبارگذاری می‌شود.",
+        "fr": "Mettre à jour serverNames vers %s ? Nginx sera validé et rechargé.",
+        "ko": "serverNames를 %s(으)로 업데이트할까요? Nginx 설정을 검증하고 다시 불러옵니다.",
+        "ru": "Обновить serverNames до %s? Конфигурация Nginx будет проверена и перезагружена."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fc2bc3605825e1a8b6653956375ca0fd195973b30d80c44c8c42517c05ed650b"
+    },
+    "menu.nginxFiles.editImpact": {
+      "source": "Only this managed fragment is written; nginx -t and reload roll back on failure.",
+      "context": "Go CLI message and menu: menu.nginxFiles.editImpact",
+      "translations": {
+        "en": "Only this managed fragment is written; nginx -t and reload roll back on failure.",
+        "zh": "只写入这个受管片段；Nginx -t 或重载失败会自动回滚。",
+        "fa": "فقط همین قطعهٔ مدیریت‌شده نوشته می‌شود؛ در صورت خطای nginx -t یا بازبارگذاری، تغییرات بازگردانی می‌شوند.",
+        "fr": "Seul ce fragment géré est écrit ; nginx -t et le rechargement sont annulés en cas d’échec.",
+        "ko": "이 관리 조각만 기록되며 nginx -t 또는 재적재 실패 시 롤백됩니다.",
+        "ru": "Записывается только этот управляемый фрагмент; при сбое nginx -t или перезагрузки изменения откатываются."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3b5c6461655592645ee679ef722e8b6a84374cc313a354909f1850516bfc9160"
+    },
+    "menu.nginxFiles.contentInvalid": {
+      "source": "Enter one nginx server block line ending with ;",
+      "context": "Go CLI message and menu: menu.nginxFiles.contentInvalid",
+      "translations": {
+        "en": "Enter one nginx server block line ending with ;",
+        "zh": "请输入一行以分号结尾的 Nginx server 配置块",
+        "fa": "یک خط بلوک سرور nginx وارد کنید که با ; پایان یابد",
+        "fr": "Saisissez une ligne de bloc serveur nginx terminée par ;",
+        "ko": "세미콜론으로 끝나는 nginx server 블록 한 줄을 입력하세요",
+        "ru": "Введите одну строку блока server nginx, заканчивающуюся ;"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5b9f850cec18e6af9fa5f2300679add05cff9f01076704bb193a75760934c2a9"
     }
   },
   "translationAcceptance": {

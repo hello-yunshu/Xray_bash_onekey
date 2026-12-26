@@ -1,0 +1,44 @@
+matrix_id: G-08
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:52Z
+result: PASS
+
+assertions:
+  [PASS] identity.json persists shortId binding -- {"schemaVersion": 1, "reality_clients": {"651a60f8-7391-5a77-b217-b2c2ea4c9bb7": {"shortIds": "fedcba9876543210", "spiderx_path": "/static/rmah9dp5.js"}}}
+  [PASS] runtime config accepts shortId
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/G-08<HOME> --lang en xray user add --sandbox <WORK>/cases/G-08<HOME> --validator /bin/true --service /bin/true --email id@example.test --short-id fedcba9876543210 --path <WORK>/cases/G-08<HOME>/etc/idleleo/conf/xray/config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "entry": {
+    "id": "1798224172564951496-24681",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/G-08<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "232e008bd8ff6d54ea886561b9e43a36350b81fadcc16b01063bc907e886b20b",
+    "newSha256": "9263061e2b0b511dbe7dc36bfc583d84e5c8a36eb3440251f1aaa19b1e659641",
+    "startedAt": "2026-12-25T18:42:52Z",
+    "updatedAt": "2026-12-25T18:42:52Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "651a60f8-7391-5a77-b217-b2c2ea4c9bb7",
+    "email": "id@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---
+

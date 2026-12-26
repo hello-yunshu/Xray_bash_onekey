@@ -146,7 +146,13 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 	snapshotIndex := 0
 	for _, e := range manifest.Entries {
 		backed[e.Path] = true
-		dst, err := securePath(root, e.Path, true)
+		var dst string
+		var err error
+		if e.Type == "symlink" {
+			dst, err = securePathAllowLeafSymlink(root, e.Path)
+		} else {
+			dst, err = securePath(root, e.Path, true)
+		}
 		if err != nil {
 			_ = os.RemoveAll(snapDir)
 			return rep, err
@@ -212,10 +218,30 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 	}
 	// Cross-mode cleanup: remove script-owned files absent from the archive,
 	// recording snapshots so a failed restore can roll them back.
-	for _, rel := range pruneCandidates {
-		if backed[rel] {
+	pruneList := append([]string{}, pruneCandidates...)
+	for _, tree := range pruneTrees {
+		dir := filepath.Join(root, filepath.FromSlash(tree))
+		_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, walkErr error) error {
+			if walkErr != nil || d.IsDir() || !d.Type().IsRegular() {
+				return nil
+			}
+			rel, err := filepath.Rel(root, path)
+			if err != nil {
+				return nil
+			}
+			rel = filepath.ToSlash(rel)
+			if rel != "" && !backed[rel] {
+				pruneList = append(pruneList, rel)
+			}
+			return nil
+		})
+	}
+	seenPrune := map[string]bool{}
+	for _, rel := range pruneList {
+		if backed[rel] || seenPrune[rel] {
 			continue
 		}
+		seenPrune[rel] = true
 		dst, err := securePath(root, rel, true)
 		if err != nil {
 			_ = os.RemoveAll(snapDir)
@@ -309,7 +335,13 @@ func applyRestoreFile(root, stage string, f *restoreFile) error {
 	if _, err := secureMkdirAll(root, filepath.Dir(f.Path), 0o750); err != nil {
 		return err
 	}
-	dst, err := securePath(root, f.Path, true)
+	var dst string
+	var err error
+	if f.Type == "symlink" {
+		dst, err = securePathAllowLeafSymlink(root, f.Path)
+	} else {
+		dst, err = securePath(root, f.Path, true)
+	}
 	if err != nil {
 		return err
 	}
@@ -375,7 +407,7 @@ func rollbackRestore(root string, rec *restoreRecord) error {
 			if _, err := secureMkdirAll(root, filepath.Dir(f.Path), 0o750); err != nil {
 				return err
 			}
-			dst, err := securePath(root, f.Path, true)
+			dst, err := securePathAllowLeafSymlink(root, f.Path)
 			if err != nil {
 				return err
 			}
@@ -555,6 +587,10 @@ func permissionFloor(rel string, mode os.FileMode) os.FileMode {
 	}
 	switch {
 	case strings.HasPrefix(clean, "etc/idleleo/cert/"):
+		capTo(0o640)
+	case clean == "etc/idleleo/conf/xray/config.json":
+		// The Xray service runs as xray and requires group read; deployment
+		// writes root:xray 0640. Never widen beyond that ceiling.
 		capTo(0o640)
 	case strings.HasPrefix(clean, "etc/idleleo/conf/"),
 		strings.HasPrefix(clean, "etc/idleleo/v1/"),

@@ -1,0 +1,32 @@
+matrix_id: C-282
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:28Z
+result: PASS
+
+assertions:
+  [PASS] active inbound port read from runtime -- {"path": "<WORK>/cases/C-282<HOME>/etc/idleleo/conf/xray/config.json", "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb", "authority": "0.0.0.0", "inbounds": [{"index": 0, "tag": "VLESS-Reality-in", "protocol": "vless", "listen": "0.0.0.0", "port": "24443", "
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-282/root --lang en show --json
+exit_code: 0
+--- stdout ---
+{
+  "path": "<WORK>/cases/C-282<HOME>/etc/idleleo/conf/xray/config.json",
+  "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+  "authority": "0.0.0.0",
+  "inbounds": [
+    {
+      "index": 0,
+      "tag": "VLESS-Reality-in",
+      "protocol": "vless",
+      "listen": "0.0.0.0",
+      "port": "24443",
+      "network": "raw",
+      "security": "reality"
+    }
+  ],
+  "warnings": []
+}
+--- stderr ---
+

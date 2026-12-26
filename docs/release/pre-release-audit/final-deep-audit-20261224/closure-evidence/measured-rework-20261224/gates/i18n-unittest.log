@@ -1,0 +1,18 @@
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+gate_worktree_head: ea3e2d3c3d81456664809e44df66417012c588e2
+started_at_utc: 2026-12-26T09:28:37Z
+command: python3 -m unittest discover -s i18n/tests
+................................Go catalog generated: 2 messages
+Go catalog generated: 2 messages
+.........Go catalog error: simulated provider failure
+....Go catalog error: simulated provider failure
+............Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+.
+----------------------------------------------------------------------
+Ran 58 tests in 54.579s
+
+OK
+exit_code: 0
+finished_at_utc: 2026-12-26T09:29:32Z

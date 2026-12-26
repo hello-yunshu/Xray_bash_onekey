@@ -1,0 +1,17 @@
+matrix_id: C-197
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:44Z
+result: PASS
+
+assertions:
+  [PASS] IDLELEO_ACME_DIRECTORY is consumed (requests configured endpoint) -- Operation failed: get directory at 'https://127.0.0.1:1/dir': unable to communicate with the API server: error: Get "https://127.0.0.1:1/dir": dial tcp 127.0.0.1:1: connect: connection refused
+
+
+=== command 1 (ACME directory env override)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/C-197/rootns-wrapper.sh /tmp/xa-measured-work/cases/C-197/ns-base /bin/sh /tmp/xa-measured-work/cases/C-197/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+Operation failed: get directory at 'https://127.0.0.1:1/dir': unable to communicate with the API server: error: Get "https://127.0.0.1:1/dir": dial tcp 127.0.0.1:1: connect: connection refused

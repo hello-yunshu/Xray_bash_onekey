@@ -1,0 +1,64 @@
+matrix_id: C-375-A-129
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:26Z
+result: PASS
+
+assertions:
+  [PASS] user add rc=0 -- rc=0 err=
+  [PASS] list shows two users -- [{"index": 0, "uuid": "11111111-1111-4111-8111-111111111111", "email": "me@hey.run", "flow": "xtls-rprx-vision", "level": 0, "primary": true}, {"index": 1, "uuid": "836bf9ac-6ab6-5e97-857d-0e583ff70be1", "email": "new@example.test", "flow": "xtls-rprx-vision", "level": 0, "primary": false}]
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-375-A-129/root --lang en xray user add --email new@example.test --sandbox /tmp/xa-measured-work/cases/C-375-A-129/root --validator /bin/true --service /bin/true --path /tmp/xa-measured-work/cases/C-375-A-129/root/etc/idleleo/conf/xray/config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "entry": {
+    "id": "1798117706507357458-37907",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/C-375-A-129<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "newSha256": "ecea8f4d8483cfa31e6767f8fb363cabd9bb9a434b5fa0765ae480ab3f865865",
+    "startedAt": "2026-12-24T13:08:26Z",
+    "updatedAt": "2026-12-24T13:08:26Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "836bf9ac-6ab6-5e97-857d-0e583ff70be1",
+    "email": "new@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-375-A-129/root --lang en xray user list --path /tmp/xa-measured-work/cases/C-375-A-129/root/etc/idleleo/conf/xray/config.json --json
+exit_code: 0
+--- stdout ---
+[
+  {
+    "index": 0,
+    "uuid": "11111111-1111-4111-8111-111111111111",
+    "email": "me@hey.run",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": true
+  },
+  {
+    "index": 1,
+    "uuid": "836bf9ac-6ab6-5e97-857d-0e583ff70be1",
+    "email": "new@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  }
+]
+--- stderr ---
+

@@ -1,0 +1,57 @@
+matrix_id: C-017
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:01Z
+result: PASS
+
+assertions:
+  [PASS] rill verify rc=0 -- rc=0
+  [PASS] rill diagnose rc=0 -- rc=0
+  [PASS] rill timeline rc=0 -- rc=0
+  [PASS] rill auto status rc=0 -- rc=0
+  [PASS] rill mode observe-only rc=0 -- rc=0
+  [PASS] call 'verify-live' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'runtime-forward diagnose' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'runtime-forward timeline' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'auto-status' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+  [PASS] call 'apply-mode observe-only' dispatched -- calls=['verify-live', 'runtime-forward diagnose', 'runtime-forward timeline', 'auto-status', 'apply-mode observe-only']
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-017/root --lang en rill verify --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"verify-live"}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-017/root --lang en rill diagnose --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"runtime-forward diagnose"}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-017/root --lang en rill timeline --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"runtime-forward timeline"}
+--- stderr ---
+
+
+=== command 4
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-017/root --lang en rill auto status --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"auto-status"}
+--- stderr ---
+
+
+=== command 5
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-017/root --lang en rill mode observe-only --json
+exit_code: 0
+--- stdout ---
+{"schemaVersion":1,"ok":true,"args":"apply-mode observe-only"}
+--- stderr ---
+

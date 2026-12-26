@@ -1,0 +1,11 @@
+{
+  "action": "applied",
+  "backupPath": "/tmp/xray-gate/out-final/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "idleleo 0.3.0-rc.3-closure\uff08Go\uff09",
+  "installPath": "/tmp/xray-gate/out-final/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:45363/manifest.json",
+  "newSha256": "68f805a6e8a96db565b09e91eac882a0714cdbd049f485973d7ff6379a4576c3",
+  "newVersion": "0.3.0-rc.3-closure",
+  "platform": "linux-amd64",
+  "schemaVersion": 1
+}

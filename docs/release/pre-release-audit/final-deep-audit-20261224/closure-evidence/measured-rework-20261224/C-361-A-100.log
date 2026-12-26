@@ -1,0 +1,66 @@
+matrix_id: C-361-A-100
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:20Z
+result: PASS
+
+assertions:
+  [PASS] generate reality/ws rc=0 -- rc=0 out={
+  "mode": "reality",
+  "transport": "ws",
+  "port": 24443,
+  "publicPort": 24443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true err=
+  [PASS] generated config includes inbound -- ['raw', 'ws']
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-361-A-100<HOME> --lang en xray generate --mode reality --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out <WORK>/cases/C-361-A-100/tp-reality-ws.json --json --transport ws
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "ws",
+  "port": 24443,
+  "publicPort": 24443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "spiderX": "/docs/8dc7k95u/index.html",
+  "shortId": "0123456789abcdef",
+  "shortIds": [
+    "0123456789abcdef"
+  ],
+  "privateKey": "<REDACTED_KEY>",
+  "publicKey": "HGEDDAB80wi2_BSvUBHMAJnWFix01WvdD0CzSNoLO3c",
+  "serverName": "www.example.test",
+  "target": "www.example.test:443",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=HGEDDAB80wi2_BSvUBHMAJnWFix01WvdD0CzSNoLO3c&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality\"\n    type: vless\n    server: node.example.test\n    port: 24443\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: HGEDDAB80wi2_BSvUBHMAJnWFix01WvdD0CzSNoLO3c\n      short-id: 0123456789abcdef\n",
+  "warnings": [
+    "ws port 10000 is in use on 0.0.0.0; trying the next candidate"
+  ]
+}
+--- stderr ---
+

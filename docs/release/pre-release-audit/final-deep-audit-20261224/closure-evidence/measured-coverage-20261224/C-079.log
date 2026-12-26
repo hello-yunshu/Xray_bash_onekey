@@ -1,0 +1,47 @@
+matrix_id: C-079
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:27Z
+result: PASS
+
+assertions:
+  [PASS] geodata refresh rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-079<HOME>",
+  "startedAt": "2026-12-24T13:06:26Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "migrated legacy GeoData directory to <WORK>/cases/C-079<HOME>/etc/idleleo/share/xray and linked <WORK>/cases/C-079<HOME>/usr/local/share/xray; geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no serv err=
+  [PASS] geoip.dat written from source -- b'GEOIP-TEST-DATA\n'
+  [PASS] geosite.dat written from source
+  [PASS] geo version metadata recorded -- {
+  "geo_versions": {
+    "geoip.dat": "v20261224",
+    "geosite.dat": "v20261224"
+  }
+}
+
+  [PASS] legacy geo directory replaced by compatibility symlink -- legacy dir is not a symlink
+  [PASS] managed geodata copy exists -- <WORK>/cases/C-079<HOME>/etc/idleleo/share/xray/geoip.dat
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-079/root --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-079<HOME>",
+  "startedAt": "2026-12-24T13:06:26Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "migrated legacy GeoData directory to <WORK>/cases/C-079<HOME>/etc/idleleo/share/xray and linked <WORK>/cases/C-079<HOME>/usr/local/share/xray; geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-24T13:06:26Z"
+    }
+  ]
+}
+--- stderr ---
+

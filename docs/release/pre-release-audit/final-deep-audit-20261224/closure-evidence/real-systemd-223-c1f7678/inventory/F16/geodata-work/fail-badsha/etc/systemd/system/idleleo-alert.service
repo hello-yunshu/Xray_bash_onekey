@@ -1,0 +1,6 @@
+[Unit]
+Description=idleleo scheduled-job failure alert
+
+[Service]
+Type=oneshot
+ExecStart=/tmp/evidence-final-223-c1f7678/inventory/F16/geodata-work/fail-badsha/usr/bin/idleleo schedule alert --job service-failure --detail idleleo-schedule.service_failed

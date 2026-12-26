@@ -1,0 +1,58 @@
+matrix_id: G-07
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:52Z
+result: PASS
+
+assertions:
+  [PASS] ACME issue rc=0 -- rc=0 out={
+  "domain": "127.0.0.1.nip.io",
+  "directoryUrl": "https://127.0.0.1:50143/dir",
+  "accountUrl": "https://127.0.0.1:50143/my-account/4a75f174d6ae3f3e",
+  "orderUrl": "",
+  "certificateFile": "<WORK>/cases/G-07/issued/cert.pem",
+  "keyFile": "<WORK>/cases/G-07/issued/key.pem",
+  "notAfter": "2031-12-25T18:42:49Z",
+  "serial": "493992750086cb7a",
+  "issued": true,
+  "skipped": false
+}
+ err=time=2026-12-25T18:42:43.954Z level=INFO msg="Registering the account." email=test@example.invalid
+time=2026-12-25T18:42:43.958Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:42:44.016Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
+time=2026-12-25T18:42:44.016Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
+time=2026-12-25T18:42:50.331Z level=INFO msg="The server validated our request." domain=127.0.
+  [PASS] certificate + key written
+  [PASS] certificate SAN covers test domain
+  [PASS] key file mode is 0600 -- 0o600
+
+=== command 1 (ACME HTTP-01 issue against local Pebble)
+$ unshare -Ur -m /bin/sh <WORK>/cases/G-07<HOME>ns-wrapper.sh <WORK>/cases/G-07/ns-base /bin/sh <WORK>/cases/G-07<HOME>ns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "domain": "127.0.0.1.nip.io",
+  "directoryUrl": "https://127.0.0.1:50143/dir",
+  "accountUrl": "https://127.0.0.1:50143/my-account/4a75f174d6ae3f3e",
+  "orderUrl": "",
+  "certificateFile": "<WORK>/cases/G-07/issued/cert.pem",
+  "keyFile": "<WORK>/cases/G-07/issued/key.pem",
+  "notAfter": "2031-12-25T18:42:49Z",
+  "serial": "493992750086cb7a",
+  "issued": true,
+  "skipped": false
+}
+--- stderr ---
+time=2026-12-25T18:42:43.954Z level=INFO msg="Registering the account." email=test@example.invalid
+time=2026-12-25T18:42:43.958Z level=INFO msg="Obtaining bundled SAN certificate." domains=127.0.0.1.nip.io
+time=2026-12-25T18:42:44.016Z level=INFO msg="Use solver." domain=127.0.0.1.nip.io type=http-01
+time=2026-12-25T18:42:44.016Z level=INFO msg="http01: Trying to solve HTTP-01." domain=127.0.0.1.nip.io
+time=2026-12-25T18:42:50.331Z level=INFO msg="The server validated our request." domain=127.0.0.1.nip.io
+time=2026-12-25T18:42:50.331Z level=INFO msg="Validations succeeded; requesting certificates." domains=127.0.0.1.nip.io
+time=2026-12-25T18:42:50.332Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=127.0.0.1.nip.io
+time=2026-12-25T18:42:52.335Z level=INFO msg="Server responded with a certificate." domains=127.0.0.1.nip.io

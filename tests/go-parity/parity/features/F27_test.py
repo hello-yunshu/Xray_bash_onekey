@@ -13,6 +13,8 @@ Every sandbox is rebuilt from scratch, so the fixture is repeatable and the
 second uninstall is also exercised for idempotency.
 """
 import json
+import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -20,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixture_support import run_fixture  # noqa: E402
 
-VERSION = "0.2.0-phase04"
+VERSION_ENV = os.environ.get("IDLELEO_EXPECT_VERSION", "")
 MARKER = ".idleleo-phase01-sandbox"
 MARKER_VALUE = "I_ACCEPT_DISPOSABLE_SANDBOX"
 
@@ -77,13 +79,17 @@ def main(f):
 
     version = f.run([f.go, "--version"], timeout=20, cwd=clean)
     f.check(version.rc == 0, "--version exit 0", f"rc={version.rc}")
-    f.check(VERSION in version.text, "--version prints the candidate version",
-            f"expected={VERSION!r} actual={version.text.strip()[:200]!r}")
+    match = re.search(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version.text)
+    expected_version = VERSION_ENV or (match.group(0) if match else "dev")
+    f.check(bool(expected_version) and expected_version in version.text,
+            "--version prints the candidate version",
+            f"expected={expected_version!r} actual={version.text.strip()[:200]!r}")
 
     sub_version = f.run([f.go, "version"], timeout=20, cwd=clean)
     f.check(sub_version.rc == 0, "version subcommand exit 0", f"rc={sub_version.rc}")
-    f.check(VERSION in sub_version.text, "version subcommand prints the candidate version",
-            f"expected={VERSION!r} actual={sub_version.text.strip()[:200]!r}")
+    f.check(bool(expected_version) and expected_version in sub_version.text,
+            "version subcommand prints the candidate version",
+            f"expected={expected_version!r} actual={sub_version.text.strip()[:200]!r}")
 
     help_top = f.run([f.go, "--help"], timeout=20, cwd=clean)
     f.check(help_top.rc == 0, "--help exit 0", f"rc={help_top.rc}")

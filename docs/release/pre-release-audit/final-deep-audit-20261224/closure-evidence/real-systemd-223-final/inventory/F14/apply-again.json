@@ -1,0 +1,9 @@
+{
+  "action": "up-to-date",
+  "installPath": "/tmp/xray-gate/evfinal/inventory/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:53263/manifest.json",
+  "newVersion": "0.3.0-rc.3-closure",
+  "platform": "linux-amd64",
+  "previousVersion": "0.3.0-rc.3-closure",
+  "schemaVersion": 1
+}

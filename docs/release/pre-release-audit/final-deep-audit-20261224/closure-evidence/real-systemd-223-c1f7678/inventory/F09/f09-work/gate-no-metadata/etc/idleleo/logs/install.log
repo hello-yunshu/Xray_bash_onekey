@@ -1,0 +1,1 @@
+2026-12-26 14:45:36 [INFO] cmd=xray args=[balance add --upstream reality --host 10.0.0.9 --port 8443] rc=3

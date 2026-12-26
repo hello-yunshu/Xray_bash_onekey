@@ -715,3 +715,29 @@ func writeFileAtomic(path string, data []byte, mode os.FileMode) error {
 	}
 	return os.Rename(name, path)
 }
+
+// EnsurePort adds one TCP port to the managed set, preserving existing ports
+// and families. Families default to both IPv4 and IPv6 when ip6tables is
+// available. Re-running it is idempotent; Apply owns rollback on failure.
+func EnsurePort(ctx context.Context, root string, port int, families FamilySet, allowContainer bool) (Report, error) {
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		return Report{}, &change.UsageError{Msg: err.Error()}
+	}
+	oldPorts, oldFamilies, _, err := loadState(paths.Root)
+	if err != nil {
+		return Report{}, err
+	}
+	if port < 1 || port > 65535 {
+		return Report{}, &change.UsageError{Msg: "port must be between 1 and 65535"}
+	}
+	wanted := NewPorts(append(append([]int{}, oldPorts.TCP...), port), oldPorts.UDP)
+	fams := canonicalFamilies(families)
+	if len(fams) == 0 {
+		fams = canonicalFamilies(oldFamilies)
+	}
+	if len(fams) == 0 {
+		fams = canonicalFamilies(FamiliesForMode("dual", toolAvailable(FamilyV6)))
+	}
+	return Apply(ctx, Spec{Root: paths.Root, New: wanted, Families: fams, AllowContainerWrites: allowContainer})
+}

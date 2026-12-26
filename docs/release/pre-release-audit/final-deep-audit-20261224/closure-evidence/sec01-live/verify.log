@@ -1,0 +1,4 @@
+preflight: manifest carries a valid ed25519 signature
+asset xray-nginx-custom-arm.tar.gz 710cd35ed93e0868f8dacdab4998b38ddd2a04153b05aa66e8885da52cb2e2fd manifest_matches_SHA256SUMS= True
+asset xray-nginx-custom-x86.tar.gz 372157603b4c752ddfe9a42fe6e2618e197542602ab9d168740cfefa417fd2c1 manifest_matches_SHA256SUMS= True
+ALL_ASSETS_MATCH= True

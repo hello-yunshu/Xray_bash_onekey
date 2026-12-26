@@ -1,0 +1,47 @@
+matrix_id: C-168
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:31Z
+result: PASS
+
+assertions:
+  [PASS] update xray rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "def537cd9f0798314bde2edf86ff5578a3a974f5f60a4a8475f8d419a1b9b306",
+  "sizeBytes": 111,
+  "backupPath": "<WORK>/cases/C-168<HOME>/etc/idleleo/backup/xray-1.0.0-1798117591141495459",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  "rolle err=
+  [PASS] component report applied/verified/health -- {"schemaVersion": 1, "component": "xray", "previousVersion": "1.0.0", "newVersion": "2.0.0", "action": "update", "sha256": "def537cd9f0798314bde2edf86ff5578a3a974f5f60a4a8475f8d419a1b9b306", "sizeBytes": 111, "backupPath": "<WORK>/cases/C-168<HOME>/etc/idleleo/backup/xray-1.0.0-1798117591141495459", "verified": true, "health": true, "restarted": false, "rolledBack": false, "warnings"
+  [PASS] layer1 backup captured -- <WORK>/cases/C-168<HOME>/etc/idleleo/backup/xray-1.0.0-1798117591141495459
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-168/root --lang en update xray --manifest /tmp/xa-measured-work/cases/C-168/component-manifest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-work/cases/C-168/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "def537cd9f0798314bde2edf86ff5578a3a974f5f60a4a8475f8d419a1b9b306",
+  "sizeBytes": 111,
+  "backupPath": "<WORK>/cases/C-168<HOME>/etc/idleleo/backup/xray-1.0.0-1798117591141495459",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  "rolledBack": false,
+  "warnings": [
+    "restart disabled by --no-restart"
+  ]
+}
+--- stderr ---
+

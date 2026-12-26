@@ -125,6 +125,54 @@ func TestBackupScopeCoversHostAssetsAndRestoreHardens(t *testing.T) {
 	}
 }
 
+func TestRestoreReplacesExistingManagedShareSymlink(t *testing.T) {
+	// A live Bash/Go install already has /usr/local/share/xray pointing at
+	// /etc/idleleo/share/xray. Restoring a backup that carries the same managed
+	// link must replace it in place instead of failing with "symlink refused".
+	src := t.TempDir()
+	writeFixture(t, src, "etc/idleleo/conf/xray/config.json", `{"inbounds":[]}`, 0o600)
+	if err := os.MkdirAll(filepath.Join(src, "etc/idleleo/share/xray"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(src, "usr/local/share/xray")
+	if err := os.MkdirAll(filepath.Dir(link), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/etc/idleleo/share/xray", link); err != nil {
+		t.Fatal(err)
+	}
+	archive := filepath.Join(t.TempDir(), "backup.tar.gz")
+	if _, err := Create(context.Background(), src, archive, CreateOptions{Now: time.Unix(1700000000, 0).UTC()}); err != nil {
+		t.Fatalf("create: %v", err)
+	}
+
+	dst := t.TempDir()
+	writeFixture(t, dst, "etc/idleleo/conf/xray/config.json", "{}", 0o600)
+	if err := os.MkdirAll(filepath.Join(dst, "etc/idleleo/share/xray"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	dstLink := filepath.Join(dst, "usr/local/share/xray")
+	if err := os.MkdirAll(filepath.Dir(dstLink), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/etc/idleleo/share/xray", dstLink); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Restore(context.Background(), dst, archive, RestoreOptions{NoPreBackup: true}); err != nil {
+		t.Fatalf("restore over existing managed share symlink: %v", err)
+	}
+	fi, err := os.Lstat(dstLink)
+	if err != nil {
+		t.Fatalf("share link missing after restore: %v", err)
+	}
+	if fi.Mode()&os.ModeSymlink == 0 {
+		t.Fatalf("share path is not a symlink: %v", fi.Mode())
+	}
+	if target, _ := os.Readlink(dstLink); target != "/etc/idleleo/share/xray" {
+		t.Fatalf("share link target=%q", target)
+	}
+}
+
 func TestVerifyRejectsDisallowedSymlink(t *testing.T) {
 	// Directly crafted archive with symlink outside the allowlist must fail.
 	src := t.TempDir()
@@ -173,4 +221,57 @@ func countEntries(entries []Entry, path string) int {
 		}
 	}
 	return n
+}
+
+func TestRestorePrunesStaleManagedTreeFilesAndRollsBack(t *testing.T) {
+	// Build a minimal archive containing one config file, then leave stale
+	// generated files elsewhere under managed config trees on the target.
+	src := t.TempDir()
+	writeFixture(t, src, "etc/idleleo/conf/xray/config.json", "{}", 0o600)
+	archive := filepath.Join(t.TempDir(), "backup.tar.gz")
+	if _, err := Create(context.Background(), src, archive, CreateOptions{}); err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	dst := t.TempDir()
+	writeFixture(t, dst, "etc/idleleo/conf/nginx/custom-upstream.conf", "stale", 0o644)
+	writeFixture(t, dst, "etc/idleleo/v1/jobs/stale.json", "stale", 0o600)
+	writeFixture(t, dst, "usr/local/nginx/conf/conf.d/old-server.conf", "stale", 0o644)
+	if _, err := Restore(context.Background(), dst, archive, RestoreOptions{NoPreBackup: true}); err != nil {
+		t.Fatalf("restore: %v", err)
+	}
+	for _, rel := range []string{
+		"etc/idleleo/conf/nginx/custom-upstream.conf",
+		"etc/idleleo/v1/jobs/stale.json",
+		"usr/local/nginx/conf/conf.d/old-server.conf",
+	} {
+		if _, err := os.Stat(filepath.Join(dst, rel)); !os.IsNotExist(err) {
+			t.Fatalf("stale managed file %s was not pruned: %v", rel, err)
+		}
+	}
+}
+
+// A live Go install writes /etc/idleleo/conf/xray/config.json as 0640
+// root:xray because the unprivileged xray service must read it. Restoring a
+// backup that carries that mode must not clamp it back to 0600 (which makes
+// systemd restart fail with permission denied), while still refusing group or
+// world write and world read.
+func TestRestorePreservesXrayConfigGroupRead(t *testing.T) {
+	src := t.TempDir()
+	writeFixture(t, src, "etc/idleleo/conf/xray/config.json", `{"inbounds":[]}`, 0o640)
+	writeFixture(t, src, "etc/systemd/system/xray.service", "[Unit]\n", 0o644)
+	archive := filepath.Join(t.TempDir(), "backup.tar.gz")
+	if _, err := Create(context.Background(), src, archive, CreateOptions{Now: time.Unix(1700000000, 0).UTC()}); err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	dst := t.TempDir()
+	if _, err := Restore(context.Background(), dst, archive, RestoreOptions{NoPreBackup: true}); err != nil {
+		t.Fatalf("restore: %v", err)
+	}
+	st, err := os.Stat(filepath.Join(dst, "etc/idleleo/conf/xray/config.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := st.Mode().Perm(); got != 0o640 {
+		t.Fatalf("restored xray config mode=%04o, want 0640", got)
+	}
 }

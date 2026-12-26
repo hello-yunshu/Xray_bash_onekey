@@ -1,0 +1,10 @@
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+gate_worktree_head: ea3e2d3c3d81456664809e44df66417012c588e2
+started_at_utc: 2026-12-26T09:29:32Z
+command: tmp=$(mktemp -d /tmp/xa-archive-XXXXXX) && git archive c1f76783f817581d439bc4c2b35e58788dcba9c2 | tar -x -C "$tmp" && (cd "$tmp" && git init -q && git add -A && git -c user.name=archive -c user.email=archive@local commit -qm archive && python3 i18n/tools/check_go_user_messages.py); rc=$?; rm -rf "$tmp"; exit $rc
+note: git archive c1f76783f817581d439bc4c2b35e58788dcba9c2 export of frozen candidate F has no .git; a fresh local git repo was initialized solely to provide the tracked-file enumeration required by check_go_user_messages.py; no source repository metadata is reused
+Go user-message source scan passed (190 product Go sources)
+exit_code: 0
+finished_at_utc: 2026-12-26T09:29:51Z

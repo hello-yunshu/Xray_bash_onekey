@@ -1,0 +1,95 @@
+{
+  "repo": "hello-yunshu/Xray_bash_onekey",
+  "head_sha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+  "captured_at": "2026-12-26T10:58:50Z",
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:10Z",
+      "databaseId": 51935028968,
+      "event": "pull_request",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:37:18Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028968",
+      "workflowName": "Go parity stage gate"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:10Z",
+      "databaseId": 51935028967,
+      "event": "pull_request",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:34:51Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028967",
+      "workflowName": "Go preview qualification (NOT FOR RELEASE)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:10Z",
+      "databaseId": 51935028972,
+      "event": "pull_request",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:37:05Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028972",
+      "workflowName": "Go production parity release qualification"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:10Z",
+      "databaseId": 51935028958,
+      "event": "pull_request",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:36:58Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028958",
+      "workflowName": "Go real-root change acceptance (container)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:10Z",
+      "databaseId": 51935028985,
+      "event": "pull_request",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:35:19Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028985",
+      "workflowName": "Privacy Guard"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:10Z",
+      "databaseId": 51935028963,
+      "event": "pull_request",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:57:11Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963",
+      "workflowName": "Test Install"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:07Z",
+      "databaseId": 51935023037,
+      "event": "push",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:34:38Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935023037",
+      "workflowName": "Privacy Guard"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T10:31:07Z",
+      "databaseId": 51935023702,
+      "event": "push",
+      "headSha": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+      "status": "completed",
+      "updatedAt": "2026-12-26T10:35:42Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935023702",
+      "workflowName": "Privacy Guard"
+    }
+  ]
+}

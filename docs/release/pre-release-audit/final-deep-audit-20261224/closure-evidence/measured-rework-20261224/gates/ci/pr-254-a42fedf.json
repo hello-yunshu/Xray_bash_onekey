@@ -1,0 +1,197 @@
+{
+  "state": "OPEN",
+  "mergedAt": null,
+  "headRefOid": "a42fedf8ef525f90053279bad9e6a501243d29e4",
+  "headRefName": "fix/final-deep-audit-20261224-closure",
+  "url": "https://github.com/hello-yunshu/Xray_bash_onekey/pull/254",
+  "mergeStateStatus": "CLEAN",
+  "checks": [
+    {
+      "name": "stage-parity",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028968/job/160572507761"
+    },
+    {
+      "name": "preview",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028967/job/160572507736"
+    },
+    {
+      "name": "native-core-release-qualification",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028972/job/160572507898"
+    },
+    {
+      "name": "realroot",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028958/job/160572507801"
+    },
+    {
+      "name": "scan",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028985/job/160572508142"
+    },
+    {
+      "name": "scan",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935023037/job/160572490940"
+    },
+    {
+      "name": "scan",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935023702/job/160572493154"
+    },
+    {
+      "name": "security-regression",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580238775"
+    },
+    {
+      "name": "rill-qualification",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580250199"
+    },
+    {
+      "name": "Install (relay)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196181"
+    },
+    {
+      "name": "Install (ws_grpc_xhttp)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580236180"
+    },
+    {
+      "name": "Install (reality)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196536"
+    },
+    {
+      "name": "Install (reality_nginx)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196340"
+    },
+    {
+      "name": "Install (tls)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580244689"
+    },
+    {
+      "name": "Relay mixing and legacy-mode guards",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580249178"
+    },
+    {
+      "name": "Minimal Bootstrap (debian:12-slim)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580241547"
+    },
+    {
+      "name": "Minimal Bootstrap (debian:13-slim)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196657"
+    },
+    {
+      "name": "Minimal Bootstrap (ubuntu:24.04)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196184"
+    },
+    {
+      "name": "Minimal Bootstrap (ubuntu:26.04)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580249449"
+    },
+    {
+      "name": "Minimal Bootstrap (quay.io/centos/centos:stream10)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580229578"
+    },
+    {
+      "name": "Stats Readout (debian:12-slim)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580250521"
+    },
+    {
+      "name": "Stats Readout (ubuntu:24.04)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196374"
+    },
+    {
+      "name": "Stats Readout (quay.io/centos/centos:stream10)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580195655"
+    },
+    {
+      "name": "True Fresh Install (Ubuntu 24.04)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580231446"
+    },
+    {
+      "name": "True Fresh Mode (relay)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580196362"
+    },
+    {
+      "name": "True Fresh Mode (ws_grpc_xhttp)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580194911"
+    },
+    {
+      "name": "True Fresh Mode (reality)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580228239"
+    },
+    {
+      "name": "True Fresh Mode (reality_nginx)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580224736"
+    },
+    {
+      "name": "True Fresh Mode (tls)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580241516"
+    },
+    {
+      "name": "release-gate",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160580637451"
+    },
+    {
+      "name": "release-candidate-gate",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/51935028963/job/160581215894"
+    }
+  ],
+  "captured_at": "2026-12-26T10:58:50Z"
+}

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-25T13:36:50Z",
+  "includeGeodata": false,
+  "sourceArch": "amd64",
+  "sourceVersion": "0.3.0-rc.3-measured-rework-20261225",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts",
+    "etc/idleleo/acme",
+    "etc/idleleo/schedule",
+    "etc/idleleo/scripts",
+    "usr/local/nginx",
+    "etc/systemd/system/xray.service.d",
+    "etc/systemd/system/fail2ban.service.d",
+    "etc/systemd/system/logrotate.service.d",
+    "root/.acme.sh",
+    "usr/local/bin/xray",
+    "opt/idleleo/bin/idleleo",
+    "etc/systemd/system/xray.service",
+    "etc/systemd/system/nginx.service",
+    "etc/systemd/system/idleleo-schedule.service",
+    "etc/systemd/system/idleleo-schedule.timer",
+    "etc/systemd/system/idleleo-alert.service",
+    "var/spool/cron/crontabs/root",
+    "var/spool/cron/root",
+    "usr/local/share/xray"
+  ],
+  "restoreLimits": [
+    "only manager-owned state, Nginx, xray binary, systemd units/drop-ins, root crontab and legacy acme.sh trees",
+    "regular files and the managed share symlink only; other symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/install_config.json",
+      "mode": 384,
+      "size": 1182,
+      "sha256": "9fe914fec96322b74d3424fa677df0f2dea3e4d56e1ac3203d47692515470f82"
+    },
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "mode": 416,
+      "size": 2238,
+      "sha256": "4395461058b38653df328096bf904a72945fea166fd539310449e22f298f457f"
+    },
+    {
+      "path": "etc/idleleo/info/xray_info.inf",
+      "mode": 384,
+      "size": 549,
+      "sha256": "ab73da587d6df443e35d83408319f0aa50e69dc2f2941a1d0603ed18f7ceb83b"
+    },
+    {
+      "path": "etc/idleleo/info/xray_info_clash.yaml",
+      "mode": 384,
+      "size": 433,
+      "sha256": "548dad32d7fd42c675cd8fc8e1d70e37e0bc6ed5e144398f8aaf8b1fe7e6381b"
+    },
+    {
+      "path": "etc/idleleo/scripts/xray_stats.sh",
+      "mode": 384,
+      "size": 28199,
+      "sha256": "c38baf649ae8291eedc9471ca1b19e5a3f1cba0ed5a9bfe991678891afd3fba5"
+    },
+    {
+      "path": "etc/idleleo/v1/identity.json",
+      "mode": 384,
+      "size": 176,
+      "sha256": "bd22220e08634b92aeb1273634b68ee7a30fce15c2fa502a91d4d30f6167d2ba"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "mode": 384,
+      "size": 740,
+      "sha256": "0b308db4dfadc353350fc12c29c1810d69ccece34d99eec65dca73bd872c9f87"
+    },
+    {
+      "path": "etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf",
+      "mode": 420,
+      "size": 48,
+      "sha256": "f20b681fd97ffc9edaa09d102e7f3f05c24b26b56de6979ed38090d692c70084"
+    },
+    {
+      "path": "etc/systemd/system/xray.service",
+      "mode": 420,
+      "size": 470,
+      "sha256": "8974a0f6b049a2a4e9b0e1c68612ca2cc9138ddfdbeda8e57dcceeacc2ee81c4"
+    },
+    {
+      "path": "usr/local/bin/xray",
+      "mode": 493,
+      "size": 35151996,
+      "sha256": "cc4b84d3069569f297a61f04b914f2bb37e9d202fd7b84cb50def1fc30fd40e1"
+    },
+    {
+      "path": "usr/local/nginx/conf/fastcgi.conf",
+      "mode": 416,
+      "size": 1077,
+      "sha256": "b2c3d480a58f61f3a7dc61850b461e892e36f236317765a4f2f6d558c928fa57"
+    },
+    {
+      "path": "usr/local/nginx/conf/fastcgi.conf.default",
+      "mode": 416,
+      "size": 1077,
+      "sha256": "b2c3d480a58f61f3a7dc61850b461e892e36f236317765a4f2f6d558c928fa57"
+    },
+    {
+      "path": "usr/local/nginx/conf/fastcgi_params",
+      "mode": 416,
+      "size": 1007,
+      "sha256": "f37852d0113de30fa6bfc3d9b180ef99383c06739530dd482a8538503afd5a58"
+    },
+    {
+      "path": "usr/local/nginx/conf/fastcgi_params.default",
+      "mode": 416,
+      "size": 1007,
+      "sha256": "f37852d0113de30fa6bfc3d9b180ef99383c06739530dd482a8538503afd5a58"
+    },
+    {
+      "path": "usr/local/nginx/conf/koi-utf",
+      "mode": 416,
+      "size": 2837,
+      "sha256": "b5f8a6d411db5e5d11d151d50cd1e962444732593adec0e1ef0a8c6eebec63ee"
+    },
+    {
+      "path": "usr/local/nginx/conf/koi-win",
+      "mode": 416,
+      "size": 2223,
+      "sha256": "de518a9eafe86c8bc705e296d0ef26135835b46bdc0de01d1d50a630fa5d341e"
+    },
+    {
+      "path": "usr/local/nginx/conf/mime.types",
+      "mode": 416,
+      "size": 5349,
+      "sha256": "6f95d1d7d75e3c072907d845622a69d23110d1266c16ff122b3109b8b21f3ae9"
+    },
+    {
+      "path": "usr/local/nginx/conf/mime.types.default",
+      "mode": 416,
+      "size": 5349,
+      "sha256": "6f95d1d7d75e3c072907d845622a69d23110d1266c16ff122b3109b8b21f3ae9"
+    },
+    {
+      "path": "usr/local/nginx/conf/nginx.conf",
+      "mode": 416,
+      "size": 2825,
+      "sha256": "e30eb4cf2b7223bb6753fb38cdbb6c9c3173ce39aa9b122be5902e17b4652437"
+    },
+    {
+      "path": "usr/local/nginx/conf/nginx.conf.default",
+      "mode": 416,
+      "size": 2630,
+      "sha256": "28924d8c868aedb98e996bd4af1e3c4342d532e59f0ed7bd0e406905e0fb2fa0"
+    },
+    {
+      "path": "usr/local/nginx/conf/scgi_params",
+      "mode": 416,
+      "size": 636,
+      "sha256": "f27b2027c571ccafcfb0fbb3f54d7aeee11a984e3a0f5a1fdf14629030fc9011"
+    },
+    {
+      "path": "usr/local/nginx/conf/scgi_params.default",
+      "mode": 416,
+      "size": 636,
+      "sha256": "f27b2027c571ccafcfb0fbb3f54d7aeee11a984e3a0f5a1fdf14629030fc9011"
+    },
+    {
+      "path": "usr/local/nginx/conf/uwsgi_params",
+      "mode": 416,
+      "size": 664,
+      "sha256": "015cb581c2eb84b1a1ac9b575521d5881f791f632bfa62f34b26ba97d70c0d4f"
+    },
+    {
+      "path": "usr/local/nginx/conf/uwsgi_params.default",
+      "mode": 416,
+      "size": 664,
+      "sha256": "015cb581c2eb84b1a1ac9b575521d5881f791f632bfa62f34b26ba97d70c0d4f"
+    },
+    {
+      "path": "usr/local/nginx/conf/win-utf",
+      "mode": 416,
+      "size": 3611,
+      "sha256": "0f221e54163907249b5397cb7357a4a9c946907ed4839c262dd09d8c9f9ca185"
+    },
+    {
+      "path": "usr/local/nginx/html/50x.html",
+      "mode": 416,
+      "size": 497,
+      "sha256": "876766b4e80133fd490603e073d3567425b88794828a9292104244c9e40875ed"
+    },
+    {
+      "path": "usr/local/nginx/html/index.html",
+      "mode": 416,
+      "size": 896,
+      "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+    },
+    {
+      "path": "usr/local/nginx/logs/access.log",
+      "mode": 416,
+      "size": 86,
+      "sha256": "d57f4990138eb12ea93df752441a610a4d71f049c69dc567f535c80c1ae4e4eb"
+    },
+    {
+      "path": "usr/local/nginx/logs/error.log",
+      "mode": 416,
+      "size": 61,
+      "sha256": "5f4022f8b3766436ab8d14c28f273988ed13b1622767fd09ed64997ac91255ac"
+    },
+    {
+      "path": "usr/local/nginx/logs/sni_error.log",
+      "mode": 416,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "usr/local/nginx/logs/tls_error.log",
+      "mode": 416,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "usr/local/nginx/sbin/nginx",
+      "mode": 493,
+      "size": 23344520,
+      "sha256": "b6ff8f370cdedb30b5099f1dd1491804e7897da83576f0f8e39791cce312fa0c"
+    },
+    {
+      "path": "usr/local/share/xray",
+      "mode": 511,
+      "size": 0,
+      "sha256": "e55e0adf48f7cebfdb2582b9d05d5a194038f2bb8473011e47b26f7406fb4309",
+      "type": "symlink",
+      "link": "/etc/idleleo/share/xray"
+    },
+    {
+      "path": "var/spool/cron/crontabs/root",
+      "mode": 384,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "skipped": [
+    "etc/idleleo/alerts (absent)",
+    "etc/idleleo/acme (absent)",
+    "etc/idleleo/schedule (absent)",
+    "etc/systemd/system/xray.service.d (absent)",
+    "etc/systemd/system/fail2ban.service.d (absent)",
+    "root/.acme.sh (absent)",
+    "opt/idleleo/bin/idleleo (absent)",
+    "etc/systemd/system/nginx.service (absent)",
+    "etc/systemd/system/idleleo-schedule.service (absent)",
+    "etc/systemd/system/idleleo-schedule.timer (absent)",
+    "etc/systemd/system/idleleo-alert.service (absent)",
+    "var/spool/cron/root (absent)"
+  ]
+}

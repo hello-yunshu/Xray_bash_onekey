@@ -1,0 +1,35 @@
+matrix_id: C-324
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:45Z
+result: PASS
+
+assertions:
+  [PASS] native_payload_check.py runs in isolated temp directory and prints usage -- rc=0 out=usage: native_payload_check.py [-h] --root ROOT --triple TRIPLE
+                               (--check | --dest DEST) [--record RECORD]
+                               [--expect-commit EXPECT_COMMIT]
+                               [--expect-source-sha EXPECT_SOURCE_SHA]
+
+options:
+  -h, --help        err=
+
+=== command 1
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && python3 scripts/native_payload_check.py --help
+exit_code: 0
+--- stdout ---
+usage: native_payload_check.py [-h] --root ROOT --triple TRIPLE
+                               (--check | --dest DEST) [--record RECORD]
+                               [--expect-commit EXPECT_COMMIT]
+                               [--expect-source-sha EXPECT_SOURCE_SHA]
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --triple TRIPLE
+  --check
+  --dest DEST
+  --record RECORD
+  --expect-commit EXPECT_COMMIT
+  --expect-source-sha EXPECT_SOURCE_SHA
+--- stderr ---
+

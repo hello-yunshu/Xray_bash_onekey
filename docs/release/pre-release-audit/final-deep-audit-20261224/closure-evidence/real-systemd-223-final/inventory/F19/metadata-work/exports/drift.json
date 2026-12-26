@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "/tmp/xray-gate/evfinal/inventory/F19/metadata-work/node/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "4e43c3dc042c412d15b7aa3f69258f6da181bcbb1879761cefeadf4eb4433860",
+  "metadataRuntimeSha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "949ac1fcd9d25d77e58da5ef9e859c986b71a0838660cad07ebf61c2ad74870d",
+  "matchesMetadata": false,
+  "exportedAt": "2026-12-24T10:20:56Z",
+  "out": "/tmp/xray-gate/evfinal/inventory/F19/metadata-work/exports/drift.json"
+}

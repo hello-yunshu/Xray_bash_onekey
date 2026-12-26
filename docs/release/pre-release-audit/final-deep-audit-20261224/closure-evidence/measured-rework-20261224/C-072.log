@@ -1,0 +1,127 @@
+matrix_id: C-072
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:40:39Z
+result: PASS
+
+assertions:
+  [PASS] update configure rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "channel": "go",
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "installPath": "opt/idleleo/bin/idleleo"
+}
+ err=
+  [PASS] update check reports verified available -- rc=0 out={
+  "schemaVersion": 1,
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "platform": "linux-amd64",
+  "latestVersion": "9.9.9",
+  "state": "available",
+  "asset": {
+    "name": "idleleo",
+    "sha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+    "size": 23568530,
+    "url": "http://127.0.0.1:41641/idleleo"
+  },
+  "verified": true,
+  "detail": "no applied Go re err=
+  [PASS] manager update apply rc=0 installed -- rc=0 out={
+  "schemaVersion": 1,
+  "action": "applied",
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "platform": "linux-amd64",
+  "newVersion": "9.9.9",
+  "previousSha256": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6",
+  "newSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "installPath": "<WORK>/cases/C-072<HOME>/opt/id err=
+  [PASS] new manager binary has candidate digest
+  [PASS] update status records applied version -- {
+  "schemaVersion": 1,
+  "configured": true,
+  "channel": "go",
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "installPath": "opt/idleleo/bin/idleleo",
+  "currentVersion": "9.9.9",
+  "currentSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "appliedAt": "20
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-072<HOME> --lang en update configure --manifest-url http://127.0.0.1:41641/manifest.json --container --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "<WORK>/cases/C-072/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "channel": "go",
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "installPath": "opt/idleleo/bin/idleleo"
+}
+--- stderr ---
+
+
+=== command 2
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-072<HOME> --lang en update check --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "<WORK>/cases/C-072/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "platform": "linux-amd64",
+  "latestVersion": "9.9.9",
+  "state": "available",
+  "asset": {
+    "name": "idleleo",
+    "sha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+    "size": 23568530,
+    "url": "http://127.0.0.1:41641/idleleo"
+  },
+  "verified": true,
+  "detail": "no applied Go release recorded; the channel can install this version"
+}
+--- stderr ---
+
+
+=== command 3
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-072<HOME> --lang en update apply --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "<WORK>/cases/C-072/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "action": "applied",
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "platform": "linux-amd64",
+  "newVersion": "9.9.9",
+  "previousSha256": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6",
+  "newSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "installPath": "<WORK>/cases/C-072<HOME>/opt/idleleo/bin/idleleo",
+  "backupPath": "<WORK>/cases/C-072<HOME>/opt/idleleo/bin/idleleo.previous",
+  "healthOutput": "idleleo 9.9.9（Go）"
+}
+--- stderr ---
+
+
+=== command 4
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-072<HOME> --lang en update status --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "<WORK>/cases/C-072/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "configured": true,
+  "channel": "go",
+  "manifestUrl": "http://127.0.0.1:41641/manifest.json",
+  "installPath": "opt/idleleo/bin/idleleo",
+  "currentVersion": "9.9.9",
+  "currentSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "appliedAt": "2026-12-25T18:40:39Z"
+}
+--- stderr ---
+

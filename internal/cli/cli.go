@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -21,11 +22,24 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
-// Version is the Phase 04 release-candidate version, deliberately not the
-// Bash 3.3.4 release string and not a published Go release. It is a variable
-// so release qualification can build fixtures with distinct versions via
-// -ldflags -X, which is how the update channel is exercised end to end.
-var Version = "0.2.0-phase04"
+// Version is injected by release builds with -ldflags -X. Empty means the
+// binary version is resolved from module build info, then "dev".
+var Version = ""
+
+func init() {
+	if Version != "" {
+		buildinfo.Version = Version
+	}
+}
+
+// CurrentVersion is the single version string shown to operators and recorded
+// in install metadata.
+func CurrentVersion() string {
+	if Version != "" {
+		return Version
+	}
+	return buildinfo.Current()
+}
 
 // Options injects streams and TTY detection for tests.
 type Options struct {
@@ -112,7 +126,7 @@ func Run(ctx context.Context, args []string, opts Options) int {
 			lang = "en"
 		}
 		announceFallback(opts, lang)
-		fmt.Fprintf(opts.Out, i18n.T(lang, "version"), Version)
+		fmt.Fprintf(opts.Out, i18n.T(lang, "version"), CurrentVersion())
 		return 0
 	}
 	if !i18n.Supported(cfg.lang) {
@@ -306,7 +320,7 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		printHelp(opts, cfg.lang)
 		return 0
 	case "version":
-		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "version"), Version)
+		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "version"), CurrentVersion())
 		return 0
 	case "doctor":
 		return doctorCommand(ctx, opts, cfg, paths, args)
@@ -674,7 +688,7 @@ func usage(opts Options, lang, key string) int {
 // printHelp renders the help text with the same version string that
 // `idleleo version` prints, so the help header cannot drift from the binary.
 func printHelp(opts Options, lang string) {
-	help := i18n.T(lang, "help", Version)
+	help := i18n.T(lang, "help", CurrentVersion())
 	if !opts.TTY {
 		fmt.Fprint(opts.Out, help)
 		return

@@ -1,0 +1,47 @@
+matrix_id: C-066
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:23Z
+result: PASS
+
+assertions:
+  [PASS] failed-health update rolls back (rc=6) -- rc=6 out={
+  "schemaVersion": 1,
+  "component": "nginx",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "83398891b4e3b1ca57bead7377b70eeeb01b49f4ddb56f0bd6df14ac197dd7b3",
+  "sizeBytes": 230,
+  "backupPath": "<WORK>/cases/C-066<HOME>/etc/idleleo/backup/nginx-1.0.0-1798117583478776066",
+  "verified": true,
+  "health": false,
+  "restarted": false,
+  "ro err=The nginx component operation did not complete. Details: new component failed its health check: nginx health check failed:  (layer 1 restored 1.0.0)
+  [PASS] previous version restored after rollback -- #!/bin/sh
+case "$1" in -v) echo 'nginx version: nginx/1.0.0' >&2; exit 0;; *) exit 0;; esac
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-066/root --lang en update nginx --manifest /tmp/xa-measured-work/cases/C-066/component-manifest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-work/cases/C-066/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 6
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "component": "nginx",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "83398891b4e3b1ca57bead7377b70eeeb01b49f4ddb56f0bd6df14ac197dd7b3",
+  "sizeBytes": 230,
+  "backupPath": "<WORK>/cases/C-066<HOME>/etc/idleleo/backup/nginx-1.0.0-1798117583478776066",
+  "verified": true,
+  "health": false,
+  "restarted": false,
+  "rolledBack": true,
+  "rollbackLayer": 1,
+  "restoredVersion": "1.0.0"
+}
+--- stderr ---
+The nginx component operation did not complete. Details: new component failed its health check: nginx health check failed:  (layer 1 restored 1.0.0)
