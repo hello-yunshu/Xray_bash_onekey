@@ -1,0 +1,10 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/24 18:19:09.597961 [Info] infra/conf/serial: Reading config: &{Name:/tmp/xray-gate/evfinal/inventory/F01/client-wrong-public-key.json Format:json}
+2026/12/24 18:19:09.607093 [Warning] core: Xray 26.11.9 started
+2026/12/24 18:19:09.772293 from tcp:127.0.0.1:59876 accepted tcp:127.0.0.1:18080
+2026/12/24 18:19:09.846946 [Error] [974074225] transport/internet/reality: REALITY: received real certificate (potential MITM or redirection)
+2026/12/24 18:19:09.857812 [Error] [974074225] transport/internet/reality: REALITY: received real certificate (potential MITM or redirection)
+2026/12/24 18:19:10.072234 [Error] [974074225] transport/internet/reality: REALITY: received real certificate (potential MITM or redirection)
+2026/12/24 18:19:10.493771 [Error] [974074225] transport/internet/reality: REALITY: received real certificate (potential MITM or redirection)
+2026/12/24 18:19:11.117903 [Error] [974074225] transport/internet/reality: REALITY: received real certificate (potential MITM or redirection)

@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-26T06:45:57Z",
+      "detail": "manager=ok: updated  -> 0.3.0-rc.3-measured-rework-20261226 sha256=0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c health=idleleo 0.3.0-rc.3-measured-rework-20261226\uff08Go\uff09",
+      "job": "auto-update",
+      "result": "ok"
+    }
+  ],
+  "root": "/tmp/evidence-final-223-c1f7678/inventory/F14/release-work/root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-26T06:45:57Z"
+}

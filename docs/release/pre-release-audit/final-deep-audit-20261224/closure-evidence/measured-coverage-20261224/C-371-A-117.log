@@ -1,0 +1,78 @@
+matrix_id: C-371-A-117
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:26Z
+result: PASS
+
+assertions:
+  [PASS] config edit xhttp path rc=0 -- rc=0 err= out={
+  "mode": "none",
+  "transport": "xhttp",
+  "changed": [
+    "xhttp-path"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.xhttpSettings.path"
+  ],
+  "configPath": "<WORK>/cases/C-371
+  [PASS] xhttp path persisted -- {
+  "dns": {
+    "disableCache": false,
+    "servers": [
+      "https+local://dns.google/dns-query",
+      "https+local://cloudflare-dns.com/dns-query",
+      "https+local://doh.opendns.com/dns-query"
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-371-A-117/root --lang en xray config edit --path /tmp/xa-measured-work/cases/C-371-A-117/root/etc/idleleo/conf/xray/config.json --xhttp-path /edit-xhttp --no-restart --no-probe --yes --container --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "none",
+  "transport": "xhttp",
+  "changed": [
+    "xhttp-path"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.xhttpSettings.path"
+  ],
+  "configPath": "<WORK>/cases/C-371-A-117<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "4f78570cabdb340cfcbf9a2f2d7fc715a516fe81956c3c2adc412447490157cb",
+  "newSha256": "29d8b58095776d85892aec9d73a2a15bc0d47d59d1ba746704e82d1bf232a290",
+  "backupDir": "<WORK>/cases/C-371-A-117<HOME>/etc/idleleo/backup/edit-20261224T130826",
+  "noChanges": false,
+  "noRestart": true,
+  "noProbe": true,
+  "freedomAllowRule": "added",
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24449?encryption=none&security=none&type=xhttp&path=/edit-xhttp&host=127.0.0.1#idleleo-none",
+  "tlsSystemTrusted": false,
+  "disconnect": false,
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-371-A-117<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-371-A-117<HOME>/etc/idleleo/backup/edit-20261224T130826; --no-freedom-allow-rule opts out"
+  ],
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "<WORK>/cases/C-371-A-117<HOME>/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "4f78570cabdb340cfcbf9a2f2d7fc715a516fe81956c3c2adc412447490157cb",
+    "newSha256": "29d8b58095776d85892aec9d73a2a15bc0d47d59d1ba746704e82d1bf232a290",
+    "changed": [
+      "xhttp-path"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "none: no live session is dropped",
+    "validationSteps": [
+      "xray -test"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "c85235b614fbdac4"
+  }
+}
+--- stderr ---
+

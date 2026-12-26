@@ -247,6 +247,9 @@ class Fixture:
         return h.hexdigest()
 
     def finish(self):
+        # A fixture that records no assertions is an evidence gap, never a pass.
+        if self.failed == 0 and self.passed == 0:
+            self.bad("no assertions recorded", "missing check records must not count as PASS")
         elapsed = round(self.elapsed(), 2)
         if elapsed > TOTAL_BUDGET and self.failed == 0:
             self.bad("internal budget exceeded", f"{elapsed}s > {TOTAL_BUDGET}s")

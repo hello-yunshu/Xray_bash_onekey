@@ -1,0 +1,11 @@
+{
+  "accountUrl": "",
+  "certificateFile": "/tmp/xray-gate/evfinal/inventory/F12/acme-work/standalone/xray.crt",
+  "directoryUrl": "https://127.0.0.1:54319/directory",
+  "domain": "example.com",
+  "issued": false,
+  "keyFile": "/tmp/xray-gate/evfinal/inventory/F12/acme-work/standalone/xray.key",
+  "orderUrl": "",
+  "reason": "certificate is marked user-managed; renewal is external (pass --takeover to adopt it)",
+  "skipped": true
+}

@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"strconv"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
@@ -31,6 +32,36 @@ func xrayNginxFiles(ctx context.Context, opts Options, cfg config, args []string
 		}
 		return 0
 	case "write", "add-server-name", "add-upstream":
+		if action == "add-upstream" && flagValue(rest, "--host") != "" {
+			port, err := strconv.Atoi(flagValue(rest, "--port"))
+			if err != nil || port < 1 || port > 65535 {
+				return fail(opts, cfg, &change.UsageError{Msg: "--port is required and must be 1-65535"})
+			}
+			weight := 0
+			if raw := flagValue(rest, "--weight"); raw != "" {
+				parsed, err := strconv.Atoi(raw)
+				if err != nil || parsed < 1 || parsed > 1000 {
+					return fail(opts, cfg, &change.UsageError{Msg: "--weight must be 1-1000"})
+				}
+				weight = parsed
+			}
+			files, path, firewallPort, warnings, err := deploy.AddUpstreamFragment(ctx, deploy.UpstreamFragmentSpec{
+				Root: cfg.root, AllowContainerWrites: hasFlag(rest, "--container"),
+				Upstream: flagValue(rest, "--upstream"), Host: flagValue(rest, "--host"),
+				Port: port, Weight: weight, ManageFirewall: hasFlag(rest, "--firewall"),
+			})
+			if err != nil {
+				return fail(opts, cfg, err)
+			}
+			if cfg.json {
+				return writeJSON(opts, map[string]any{"files": files, "file": path, "firewallPort": firewallPort, "warnings": warnings})
+			}
+			fmt.Fprintf(opts.Out, "written=%s files=%d\n", path, len(files))
+			for _, w := range warnings {
+				fmt.Fprintf(opts.Out, "warning=%s\n", w)
+			}
+			return 0
+		}
 		spec := deploy.NginxFileSpec{
 			Root: cfg.root, AllowContainerWrites: hasFlag(rest, "--container"),
 			Name: flagValue(rest, "--name"), Upstream: flagValue(rest, "--upstream"),

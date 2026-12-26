@@ -60,6 +60,15 @@ def sandbox(root, bbr=True):
     write(root / "proc/sys/net/ipv4/tcp_available_congestion_control",
           "cubic bbr reno" if bbr else "cubic reno")
     write(root / "proc/sys/net/core/default_qdisc", "fq_codel")
+    # The fixture is an isolated copy of the kernel sysctl interface: every
+    # simulated file must be a regular file, never a symlink to the real host.
+    for rel in ("proc/sys/kernel/osrelease",
+                "proc/sys/net/ipv4/tcp_congestion_control",
+                "proc/sys/net/ipv4/tcp_available_congestion_control",
+                "proc/sys/net/core/default_qdisc"):
+        path = root / rel
+        if not path.is_file() or path.is_symlink():
+            raise RuntimeError(f"invalid sysctl fixture {rel}: regular file required")
     return root
 
 
@@ -114,6 +123,9 @@ def main(f):
     real_qdisc_before = read(REAL_QDISC, "unavailable")
 
     sb = sandbox(work / "primary")
+    f.check((sb / "proc/sys/net/ipv4/tcp_congestion_control").is_file()
+            and not (sb / "proc/sys/net/ipv4/tcp_congestion_control").is_symlink(),
+            "F25 sysctl fixture is an isolated regular-file copy, not a symlink to host /proc")
     before_status = f.tree_digest(sb)
 
     # 1) status / plan are read-only.
@@ -342,17 +354,25 @@ def main(f):
     f.check(read(REAL_QDISC, "unavailable") == real_qdisc_before,
             "real default_qdisc is unchanged", real_qdisc_before)
 
-    (f.evidence / "baseline-absence.json").write_text(json.dumps({
+    absence = {
         "baseline": "install.sh -tcp / menu item",
         "automation": "none; the entry executes a local tcp.sh and refuses to download one (D3/R09)",
         "goContract": "native bbr-fq transaction; no remote download or execution",
+        "fixtureMode": "isolated regular-file copy of proc/sys (never host symlinks)",
         "remoteReferences": lines,
         "assertions": {
             "noCurlWgetOrTcpSh": not marker.exists(),
             "realKernelUnchanged": read(REAL_CC, "unavailable") == real_cc_before
                                   and read(REAL_QDISC, "unavailable") == real_qdisc_before,
         },
-    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    }
+    (f.evidence / "baseline-absence.json").write_text(
+        json.dumps(absence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    saved = json.loads((f.evidence / "baseline-absence.json").read_text(encoding="utf-8"))
+    f.check(set(saved.get("assertions", {})) == {"noCurlWgetOrTcpSh", "realKernelUnchanged"}
+            and all(v is True for v in saved["assertions"].values()),
+            "baseline-absence record is complete and every assertion is true",
+            str(saved.get("assertions")))
 
 
 if __name__ == "__main__":

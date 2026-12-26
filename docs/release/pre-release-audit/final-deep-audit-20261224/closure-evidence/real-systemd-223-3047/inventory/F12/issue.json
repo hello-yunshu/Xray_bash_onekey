@@ -1,0 +1,12 @@
+{
+  "accountUrl": "https://127.0.0.1:43125/acct/1",
+  "certificateFile": "/tmp/evidence-final-223-3047/inventory/F12/acme-work/standalone/xray.crt",
+  "directoryUrl": "https://127.0.0.1:43125/directory",
+  "domain": "example.com",
+  "issued": true,
+  "keyFile": "/tmp/evidence-final-223-3047/inventory/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-25T13:37:04Z",
+  "orderUrl": "",
+  "serial": "ba3751032307754d",
+  "skipped": false
+}

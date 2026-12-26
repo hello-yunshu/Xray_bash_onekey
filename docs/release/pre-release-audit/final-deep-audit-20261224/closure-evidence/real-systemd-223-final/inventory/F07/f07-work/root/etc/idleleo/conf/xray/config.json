@@ -1,0 +1,94 @@
+{
+  "dns": {
+    "disableCache": false,
+    "servers": [
+      "https+local://dns.google/dns-query",
+      "https+local://cloudflare-dns.com/dns-query",
+      "https+local://doh.opendns.com/dns-query",
+      "208.67.222.222",
+      "8.8.8.8",
+      "1.1.1.1",
+      "localhost"
+    ]
+  },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": 8443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "email": "me@hey.run",
+            "flow": "xtls-rprx-vision",
+            "id": "a9bd994f-36dd-52f1-90bb-2e3c93881c82",
+            "level": 0
+          },
+          {
+            "email": "sid@example.invalid",
+            "flow": "xtls-rprx-vision",
+            "id": "e1ca9e5f-c007-516c-8549-0b0066f14ca4",
+            "level": 0
+          },
+          {
+            "email": "nosid@example.invalid",
+            "flow": "xtls-rprx-vision",
+            "id": "d0fda028-69ea-52aa-9fc9-963bb546514a",
+            "level": 0
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "raw",
+        "realitySettings": {
+          "minClientVer": "1.0.0",
+          "privateKey": "xXeUzcr69FFoUkFtOOkCo2cGm8Cq_TBqHYciTQxFoSI",
+          "serverNames": [
+            "example.com"
+          ],
+          "shortIds": [
+            "987b77a8893ae259",
+            "2222222222222222",
+            "dec8622b1c643c1b"
+          ],
+          "target": "example.com:443"
+        },
+        "security": "reality"
+      },
+      "tag": "VLESS-Reality-in"
+    }
+  ],
+  "log": {
+    "access": "/var/log/xray/access.log",
+    "error": "/var/log/xray/error.log",
+    "loglevel": "warning"
+  },
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "streamSettings": {
+        "sockopt": {
+          "domainStrategy": "UseIPv4v6"
+        }
+      },
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "blocked"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "inboundTag": [
+          "VLESS-Reality-in"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      }
+    ]
+  }
+}

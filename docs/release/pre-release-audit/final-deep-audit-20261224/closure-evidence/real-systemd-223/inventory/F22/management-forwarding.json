@@ -1,0 +1,63 @@
+{
+  "forwarded": [
+    {
+      "args": [
+        "verify"
+      ],
+      "managerArgs": "verify-live"
+    },
+    {
+      "args": [
+        "diagnose"
+      ],
+      "managerArgs": "runtime-forward diagnose"
+    },
+    {
+      "args": [
+        "timeline"
+      ],
+      "managerArgs": "runtime-forward timeline"
+    },
+    {
+      "args": [
+        "auto",
+        "status"
+      ],
+      "managerArgs": "auto-status"
+    },
+    {
+      "args": [
+        "mode",
+        "observe-only"
+      ],
+      "managerArgs": "apply-mode observe-only"
+    },
+    {
+      "args": [
+        "route-stage",
+        "assist"
+      ],
+      "managerArgs": "route-stage assist"
+    },
+    {
+      "args": [
+        "auto",
+        "confirm"
+      ],
+      "managerArgs": "auto-confirm"
+    },
+    {
+      "args": [
+        "auto",
+        "revoke"
+      ],
+      "managerArgs": "auto-revoke"
+    },
+    {
+      "args": [
+        "fuse-ack"
+      ],
+      "managerArgs": "fuse-ack"
+    }
+  ]
+}

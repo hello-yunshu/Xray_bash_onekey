@@ -1,0 +1,7 @@
+time=2026-12-24T16:44:08.012+08:00 level=INFO msg="Obtaining bundled SAN certificate." domains=acme.local
+time=2026-12-24T16:44:08.072+08:00 level=INFO msg="Use solver." domain=acme.local type=http-01
+time=2026-12-24T16:44:08.072+08:00 level=INFO msg="http01: Trying to solve HTTP-01." domain=acme.local
+time=2026-12-24T16:44:14.522+08:00 level=INFO msg="The server validated our request." domain=acme.local
+time=2026-12-24T16:44:14.522+08:00 level=INFO msg="Validations succeeded; requesting certificates." domains=acme.local
+time=2026-12-24T16:44:14.524+08:00 level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=acme.local
+time=2026-12-24T16:44:14.526+08:00 level=INFO msg="Server responded with a certificate." domains=acme.local

@@ -36,6 +36,12 @@ func runMenuNetworkTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 	cfg = menuSessionConfig(cfg)
 	_ = data // The bounded snapshot is advisory; live reads below authorize defaults.
 	switch selected.mode {
+	case "nginx-files":
+		if selected.cmd != "xray nginx-files list" {
+			return false
+		}
+		menuNginxFilesTask(ctx, scanner, opts, cfg, selected)
+		return true
 	case "firewall-status":
 		if selected.cmd != "net firewall status" {
 			return false

@@ -626,6 +626,7 @@ func legacyInstallSnapshot(root string, fallbackPort int) *store.InstallSnapshot
 	}
 	snap := &store.InstallSnapshot{
 		EngineVersion: str("xray_version"),
+		ShellVersion:  str("shell_version"),
 		Port:          port,
 		RedirectPort:  legacyPortField(cfg, "redirect_port", "redirectPort"),
 		Host:          str("host"),

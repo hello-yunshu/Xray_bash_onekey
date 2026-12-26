@@ -1,0 +1,46 @@
+{
+  "install": {
+    "alertServicePath": "/tmp/xray-gate/out-final/F16/geodata-work/success/etc/systemd/system/idleleo-alert.service",
+    "configPath": "/tmp/xray-gate/out-final/F16/geodata-work/success/etc/idleleo/schedule/jobs.json",
+    "degradedJobs": [
+      "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+    ],
+    "intervalSeconds": 3600,
+    "jobs": [
+      "auto-update",
+      "cert-renew",
+      "geodata-refresh",
+      "stats-collect"
+    ],
+    "schemaVersion": 1,
+    "servicePath": "/tmp/xray-gate/out-final/F16/geodata-work/success/etc/systemd/system/idleleo-schedule.service",
+    "systemd": "sandbox-not-queried",
+    "timerPath": "/tmp/xray-gate/out-final/F16/geodata-work/success/etc/systemd/system/idleleo-schedule.timer"
+  },
+  "run": {
+    "results": [
+      {
+        "at": "2026-12-24T08:38:54Z",
+        "detail": "migrated legacy GeoData directory to /tmp/xray-gate/out-final/F16/geodata-work/success/etc/idleleo/share/xray; conflicting legacy copies kept in /tmp/xray-gate/out-final/F16/geodata-work/success/usr/local/share/xray.legacy-migrate.1097739; geoip.dat=381 bytes geosite.dat=631 bytes version=good; xray binary unavailable; skipped staged asset pre-validation; sandbox root, no service reload",
+        "job": "geodata-refresh",
+        "result": "ok"
+      }
+    ],
+    "root": "/tmp/xray-gate/out-final/F16/geodata-work/success",
+    "schemaVersion": 1,
+    "startedAt": "2026-12-24T08:38:54Z"
+  },
+  "secondRun": {
+    "results": [
+      {
+        "at": "2026-12-24T08:38:54Z",
+        "detail": "geoip.dat=381 bytes geosite.dat=631 bytes version=good; xray binary unavailable; skipped staged asset pre-validation; sandbox root, no service reload",
+        "job": "geodata-refresh",
+        "result": "ok"
+      }
+    ],
+    "root": "/tmp/xray-gate/out-final/F16/geodata-work/success",
+    "schemaVersion": 1,
+    "startedAt": "2026-12-24T08:38:54Z"
+  }
+}

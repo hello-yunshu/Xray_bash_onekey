@@ -1,0 +1,147 @@
+matrix_id: C-237
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:41:09Z
+result: PASS
+
+assertions:
+  [PASS] doctor JSON ignores COLUMNS and emits unchanged structured diagnostics -- rc=1 out={
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-237<HOME>",
+  "generatedAt": "2026-12-25T18:41:09Z",
+  "checks": [
+    {
+      "id": "layout",
+      "status": "ok",
+      "message": "managed directories are present",
+      "method": "read-only inspection",
+      "evidence": " err=
+
+notes:
+  - COLUMNS: Go diagnostics/JSON do not derive content from shell gettext/layout env. Scope: doctor --json command path (CLI JSON output; interactive layout is covered by menu PTY probes).
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-237<HOME> --lang en doctor --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 1
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-237<HOME>",
+  "generatedAt": "2026-12-25T18:41:09Z",
+  "checks": [
+    {
+      "id": "layout",
+      "status": "ok",
+      "message": "managed directories are present",
+      "method": "read-only inspection",
+      "evidence": "ok"
+    },
+    {
+      "id": "metadata",
+      "status": "ok",
+      "message": "manager metadata is readable",
+      "method": "read-only inspection",
+      "evidence": "ok"
+    },
+    {
+      "id": "validator",
+      "status": "ok",
+      "message": "xray accepted the runtime config",
+      "method": "xray run -test",
+      "evidence": "ok"
+    },
+    {
+      "id": "permissions",
+      "status": "fail",
+      "message": "runtime config is world-accessible",
+      "detail": "mode 0644",
+      "method": "mode bits",
+      "evidence": "fail",
+      "suggestion": "run idleleo repair --dry-run to preview the reversible fix"
+    },
+    {
+      "id": "service-access",
+      "status": "skip",
+      "message": "service account xray is not present",
+      "method": "read-only inspection",
+      "evidence": "skip"
+    },
+    {
+      "id": "certificate",
+      "status": "skip",
+      "message": "no managed certificate to check",
+      "method": "x509 parse",
+      "evidence": "skip"
+    },
+    {
+      "id": "nginx",
+      "status": "skip",
+      "message": "managed nginx is not installed",
+      "method": "nginx -t",
+      "evidence": "skip"
+    },
+    {
+      "id": "services",
+      "status": "skip",
+      "message": "sandbox root: host units are not queried",
+      "method": "systemctl is-active",
+      "evidence": "skip"
+    },
+    {
+      "id": "backup",
+      "status": "warn",
+      "message": "no backup is available",
+      "method": "read-only inspection",
+      "evidence": "warn",
+      "suggestion": "run idleleo backup create"
+    },
+    {
+      "id": "disk",
+      "status": "ok",
+      "message": "enough free disk space",
+      "detail": "8616 MiB",
+      "method": "statfs",
+      "evidence": "ok"
+    },
+    {
+      "id": "lock",
+      "status": "ok",
+      "message": "no update lock is held",
+      "method": "lstat",
+      "evidence": "ok"
+    },
+    {
+      "id": "geodata",
+      "status": "warn",
+      "message": "geo assets are missing",
+      "detail": "[geoip.dat geosite.dat]",
+      "method": "read-only inspection",
+      "evidence": "warn",
+      "suggestion": "inspect the detail; this check never writes"
+    }
+  ],
+  "summary": {
+    "ok": 5,
+    "warn": 2,
+    "fail": 1,
+    "skip": 4,
+    "unknown": 0
+  },
+  "healthy": false,
+  "evidenceLevel": "FILE_AND_SERVICE",
+  "limitations": [
+    "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+    "an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested",
+    "a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one",
+    "a TLS listener probe proves the tunnel, not the public certificate chain",
+    "a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session"
+  ]
+}
+--- stderr ---
+

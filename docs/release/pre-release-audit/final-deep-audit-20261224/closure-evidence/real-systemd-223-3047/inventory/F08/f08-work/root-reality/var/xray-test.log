@@ -1,0 +1,5 @@
+-test -config /tmp/evidence-final-223-3047/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-550806218.json
+-test -config /tmp/evidence-final-223-3047/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-3746834516.json
+-test -config /tmp/evidence-final-223-3047/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-2028992063.json
+-test -config /tmp/evidence-final-223-3047/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-3892495767.json
+-test -config /tmp/evidence-final-223-3047/inventory/F08/f08-work/root-reality/etc/idleleo/conf/xray/.edit-candidate-975719346.json

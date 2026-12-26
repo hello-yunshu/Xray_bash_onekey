@@ -1,0 +1,8 @@
+Gate-02 real Bash v3.3.7 legacy migration on isolated Ubuntu 24.04.5 x86_64 QEMU/KVM VM (host .87 WSL2)
+binary: idleleo-linux-amd64 sha256 5022185f5aef746f589f1a6e2ebf52d95b9144cf53de94b32eeded913f9199f3 version 0.3.0-rc.3-closure sourceCommit 3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31
+Bash installer v3.3.7 sha256 9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22; Xray 26.10.31
+1. Bash fresh install: PASS; xray.service User=root, config 0600 root:root, UUID f76cd161-0732-5adc-9d85-303d38d71ddc, install_config.shell_version=3.3.7; snapshot in bash-before/.
+2. Go takeover #1: PASS; xray active, UUID unchanged, unit User=xray, config 0640 root:xray, metadata.Install snapshot engineVersion=26.10.31 shellVersion=0.3.0-rc.3-closure port=443 host=example.com target=www.cloudflare.com:443 serverNames=[www.cloudflare.com]; install_config.shell_version synchronized to 0.3.0-rc.3-closure.
+3. Go backup create+verify: RC=0, archive /etc/idleleo/backup/manual-20261224T100753Z.tar.gz; backup restore with fixed binary: RC=0, xray active, config 0640 root:xray (round-1 defect: restored 0600 permission denied is fixed), install_config/metadata preserved shell_version 0.3.0-rc.3-closure.
+4. Rollback to pre-migration Bash snapshot (/etc/idleleo + xray binary + xray.service): PASS; xray active, User=root, config 0600, UUID f76cd161... preserved, install_config.shell_version=3.3.7, xray version 26.10.31.
+5. Go takeover #2 (idempotent rerun): RC=0; xray active listening :443, UUID f76cd161... preserved, install_config.shell_version=0.3.0-rc.3-closure, metadata.Install snapshot intact, config 0640 root:xray.

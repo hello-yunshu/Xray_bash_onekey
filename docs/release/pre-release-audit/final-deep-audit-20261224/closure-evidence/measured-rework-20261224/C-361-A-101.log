@@ -1,0 +1,86 @@
+matrix_id: C-361-A-101
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:20Z
+result: PASS
+
+assertions:
+  [PASS] generate reality-nginx/ws rc=0 -- rc=0 out={
+  "mode": "reality-nginx",
+  "transport": "ws",
+  "port": 9443,
+  "publicPort": 24444,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary err=
+  [PASS] nginx config emitted for nginx profile -- {
+  "mode": "reality-nginx",
+  "transport": "ws",
+  "port": 9443,
+  "publicPort": 24444,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary
+  [PASS] generated config includes inbound -- ['raw', 'ws']
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-361-A-101<HOME> --lang en xray generate --mode reality-nginx --domain node.example.test --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111 --out <WORK>/cases/C-361-A-101/tp-reality-nginx-ws.json --json --transport ws --domain www.example.test --port 24444 --public-port 24444 --redirect-port 24446
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality-nginx",
+  "transport": "ws",
+  "port": 9443,
+  "publicPort": 24444,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary": true
+    }
+  ],
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "spiderX": "/api/status/n1crvgqc",
+  "shortId": "0123456789abcdef",
+  "shortIds": [
+    "0123456789abcdef"
+  ],
+  "privateKey": "<REDACTED_KEY>",
+  "publicKey": "zss1YE37T-NJM8MjP--HDZ2B3DsmQetDaRMtYZg_Pwk",
+  "serverName": "www.example.test",
+  "target": "www.example.test:443",
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@node.example.test:24444?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=zss1YE37T-NJM8MjP--HDZ2B3DsmQetDaRMtYZg_Pwk&sid=0123456789abcdef&type=raw#idleleo-reality-nginx",
+  "clashYaml": "proxies:\n  - name: \"idleleo-reality-nginx\"\n    type: vless\n    server: node.example.test\n    port: 24444\n    uuid: 11111111-1111-4111-8111-111111111111\n    network: tcp\n    udp: true\n    tls: true\n    servername: www.example.test\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: zss1YE37T-NJM8MjP--HDZ2B3DsmQetDaRMtYZg_Pwk\n      short-id: 0123456789abcdef\n",
+  "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 24444 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
+  "nginxFragments": {
+    "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
+    "127.0.0.1.realityServers": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n",
+    "www.example.test.serverNames": "www.example.test reality;\n"
+  },
+  "warnings": [
+    "ws port 10000 is in use on 127.0.0.1; trying the next candidate"
+  ]
+}
+--- stderr ---
+

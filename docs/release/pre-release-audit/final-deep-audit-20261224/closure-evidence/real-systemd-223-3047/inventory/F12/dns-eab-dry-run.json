@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "cert renew (dry-run): domain=*.example.com state=missing\ncertificate: /tmp/evidence-final-223-3047/inventory/F12/acme-work/dns-missing.crt\nkey: /tmp/evidence-final-223-3047/inventory/F12/acme-work/dns-missing.key\nrenewBefore: 720h0m0s\nchallenge: dns-01 (exec hook /bin/true)\neab: kid=kid-1 (hmac configured)\ndirectory: https://ca.example/dir\nreload: none (idleleo schedule reloads services after renewal)\nreason: certificate file does not exist"
+}

@@ -717,6 +717,17 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 	schedulePath, schedulePathErr := paths.Join(schedule.ConfigRel, false)
 	scheduleExists := schedulePathErr == nil
 	if scheduleExists {
+		// Paths.Join treats a missing final component as a valid write target.
+		// Status must distinguish "file absent" from "schedule installed".
+		if _, statErr := os.Stat(schedulePath); statErr != nil {
+			if !os.IsNotExist(statErr) {
+				fmt.Fprintln(opts.Err, statErr)
+				return 1
+			}
+			scheduleExists = false
+		}
+	}
+	if scheduleExists {
 		var saved struct {
 			CertFile    string   `json:"certFile"`
 			CertKeyFile string   `json:"certKeyFile"`
@@ -740,7 +751,7 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 		}
 		renewalDomainConfigured = saved.CertDomain != ""
 		renewalJobConfigured = containsString(saved.Jobs, "cert-renew")
-	} else if !os.IsNotExist(schedulePathErr) {
+	} else if schedulePathErr != nil && !os.IsNotExist(schedulePathErr) {
 		fmt.Fprintln(opts.Err, schedulePathErr)
 		return 1
 	}

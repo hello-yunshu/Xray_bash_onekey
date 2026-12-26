@@ -1,0 +1,39 @@
+matrix_id: G-08
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] identity.json persists shortId binding -- {"schemaVersion": 1, "reality_clients": {"3a84409c-c941-5981-899c-150a2512702d": {"shortIds": "fedcba9876543210", "spiderx_path": "/docs/0zdi1xhj/index.html"}}}
+  [PASS] runtime config accepts shortId
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-08/root --lang en xray user add --sandbox /tmp/xa-measured-work/cases/G-08/root --validator /bin/true --service /bin/true --email id@example.test --short-id fedcba9876543210 --path /tmp/xa-measured-work/cases/G-08/root/etc/idleleo/conf/xray/config.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "entry": {
+    "id": "1798117747104872752-38339",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/G-08<HOME>/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "newSha256": "ddb8758b7f3bf003e5af127a9856cac4d35c4fcd9acd1b6cb11ce12c9019a054",
+    "startedAt": "2026-12-24T13:09:07Z",
+    "updatedAt": "2026-12-24T13:09:07Z"
+  },
+  "user": {
+    "index": 1,
+    "uuid": "3a84409c-c941-5981-899c-150a2512702d",
+    "email": "id@example.test",
+    "flow": "xtls-rprx-vision",
+    "level": 0,
+    "primary": false
+  },
+  "warnings": [
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ]
+}
+--- stderr ---
+

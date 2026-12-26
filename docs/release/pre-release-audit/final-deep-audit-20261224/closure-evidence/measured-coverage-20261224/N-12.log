@@ -1,0 +1,112 @@
+matrix_id: N-12
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] fail2ban status probe rc=0 -- rc=0 err=
+  [PASS] fail2ban uninstall rc=0 -- rc=0 out={
+  "removed": [
+    "<WORK>/cases/N-12<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/N-12<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "preserved": [],
+  "needForce": false,
+  "warnings": [],
+  "serviceRestarted":  err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-12/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/N-12<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/N-12<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": false,
+      "reason": "disabled by --no-nginx-no-host"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": false,
+      "reason": "disabled by --no-nginx-tls-error"
+    }
+  ],
+  "files": [
+    "<WORK>/cases/N-12<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/N-12<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ],
+  "serviceRestarted": false
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-12/root --lang en fail2ban status --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "installed": true,
+  "jails": [
+    {
+      "name": "sshd",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    },
+    {
+      "name": "xray-nginx",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    }
+  ],
+  "raw": "Status\n|- Number of jail:\t2\n`- Jail list:\tsshd, xray-nginx\n"
+}
+--- stderr ---
+
+
+=== command 3
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-12/root --lang en fail2ban uninstall --force --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "removed": [
+    "<WORK>/cases/N-12<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/N-12<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "preserved": [],
+  "needForce": false,
+  "warnings": [],
+  "serviceRestarted": false
+}
+--- stderr ---
+

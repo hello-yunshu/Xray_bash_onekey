@@ -1,0 +1,161 @@
+{
+ "audit": "final-deep-audit-20261224 · Agent A 独立符号对账（Bash v3.3.7 基准；源码提取）",
+ "baseline": {
+  "tag": "v3.3.7",
+  "commit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc",
+  "install_sh_sha256": "9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22"
+ },
+ "feature_list": {
+  "source": "old 434-item inventory (re-verified by this round) + 17 independently found gap items A-GAP-01..17",
+  "baseline_a_items": 421,
+  "baseline_b_main_only": 13,
+  "gap_items": 17,
+  "effective_baseline_a_features": 438,
+  "matrix": {
+   "rows": 452,
+   "bashRows": 439,
+   "goOnlyRows": 13,
+   "specialDecisionRows": [
+    "C-034 (N11)"
+   ],
+   "notApplicableRows": 5,
+   "applicableDenominator": 447,
+   "idUniqueness": "452 unique IDs"
+  }
+ },
+ "reconciliation": [
+  {
+   "symbolType": "functions",
+   "total": 793,
+   "mapped": 624,
+   "internal": 169,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "note": "install.sh 539 + scripts/*.sh 254 = 793（旧 coverage 541 含 4 个嵌套函数与 gettext fallback 计数差异）。已映射=在旧清单/新缺口项可定位；internal=通用辅助/渲染/校验/内部实现。"
+  },
+  {
+   "symbolType": "menu_items",
+   "total": 132,
+   "mapped": 132,
+   "internal": 0,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "note": "menu_item 调用点（install.sh 111 + scripts 21）；含 file_manager/fail2ban/traffic_blocker 子菜单。"
+  },
+  {
+   "symbolType": "cli_flags",
+   "total": 104,
+   "mapped": 104,
+   "internal": 0,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "note": "show_help + list()/dispatch_pure_readonly/offline 分支 flag（含别名与已取消 -4/--install-xtls）。"
+  },
+  {
+   "symbolType": "config_fields",
+   "total": 45,
+   "mapped": 45,
+   "internal": 0,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "note": "install_config.json via info_extraction 字段；完整 JSON 字段结构见 evidence/baseline-symbols.json。"
+  },
+  {
+   "symbolType": "systemd_units",
+   "total": 24,
+   "mapped": 24,
+   "internal": 0,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "note": "systemd/ 目录 9 个单元 + 安装流程生成的 xray.service/nginx.service。"
+  },
+  {
+   "symbolType": "cron_entries",
+   "total": 5,
+   "mapped": 5,
+   "internal": 0,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "items": [
+    {
+     "entry": "auto_update.sh 每日 01:00",
+     "source": "install.sh:auto_update@7929",
+     "feature_ids": [
+      "A-156",
+      "A-GAP-07",
+      "A-GAP-08"
+     ]
+    },
+    {
+     "entry": "geo_update.sh 旧版 cron（迁移时清理）",
+     "source": "install.sh:geodata_cron@5698",
+     "feature_ids": [
+      "A-177",
+      "A-175"
+     ]
+    },
+    {
+     "entry": "acme.sh --cron（证书续签，cron/定时器/ cron.d）",
+     "source": "install.sh:acme_cron_update@9385",
+     "feature_ids": [
+      "A-146",
+      "A-147"
+     ]
+    },
+    {
+     "entry": "rill-xray-agent-xray-observe.timer（OnBootSec 2min/OnUnitActiveSec 5min）",
+     "source": "systemd/rill-xray-agent-xray-observe.timer",
+     "feature_ids": [
+      "A-338"
+     ]
+    },
+    {
+     "entry": "rill-xray-agent-*.path（watch 触发 apply/auto-evaluate/observe）",
+     "source": "systemd/rill-xray-agent-*.path",
+     "feature_ids": [
+      "A-338",
+      "A-339",
+      "A-340"
+     ]
+    }
+   ],
+   "note": "cron + systemd path/timer 定时/触发点。"
+  },
+  {
+   "symbolType": "i18n_keys",
+   "total": 1267,
+   "mapped": 1139,
+   "internal": 128,
+   "unmapped": 0,
+   "unmapped_items": [],
+   "note": "en/fa/fr/ko/ru 各 1267 条带非空 msgid（zh_CN 1258 条）；按 po #: 行号归属到函数/脚本后映射到功能项；未定位到函数的消息均为脚本级提示，按同类域归属功能项，不含独立用户功能。其余 5 语言与 en 同条目数，按 en 计一次。"
+  }
+ ],
+ "gaps_found_in_old_inventory": [
+  {
+   "id": "A-GAP-01..06,17",
+   "topic": "scripts/file_manager.sh Nginx 片段文件管理器（371 行，9 个函数，install.sh L4827-4867 接线）",
+   "evidence": "旧 434 清单 0 次出现 file_manager/fm_*；旧矩阵 G-15 写“Bash 无对应”与源码不符"
+  },
+  {
+   "id": "A-GAP-07..08",
+   "topic": "auto_update.sh 按组件持久化失败记录(schema:2)、目标版本+安装器身份抑制、legacy marker 迁移与重试提示",
+   "evidence": "旧 434 仅 A-156 一句“失败记 update_failed.json”；旧矩阵 G-06 写“Bash 无对应/单条 update_failed.json”与 scripts/auto_update.sh L113-230 不符"
+  },
+  {
+   "id": "A-GAP-09..12",
+   "topic": "Fail2ban 安装/模块管理/自定义规则/服务与配置检查/卸载/状态",
+   "evidence": "旧清单仅 A-182..187 六个粗粒度项，未拆出 fail2ban_manager.sh L63-68,L723-730,L907-911 的独立功能；违反 §4.3 拆分粒度"
+  },
+  {
+   "id": "A-GAP-13..15",
+   "topic": "流量阻断状态查看/规则管理/手动刷新 GeoData/重置规则",
+   "evidence": "旧清单 A-188..191 四项过粗，未覆盖 traffic_blocker.sh L631-635,L891-894,L983 子功能"
+  },
+  {
+   "id": "A-GAP-16",
+   "topic": "ssl_update.sh 续签主流程（锁/预检/权限/重启恢复）",
+   "evidence": "旧清单未单列 ssl_update.sh 的 7 个函数；仅 A-152"
+  }
+ ]
+}

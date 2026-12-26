@@ -1,0 +1,62 @@
+matrix_id: G-10
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:39:45Z
+result: PASS
+
+assertions:
+  [PASS] xray api enable commits or reports only reachability failure -- rc=0 out={
+  "changed": true,
+  "entry": {
+    "id": "1798119585132882090-3485",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/G-10<HOME>/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "5fddcb84e6708c204b10b2bbc74638bff37d7386b8bf7bb383b838f7a59e2c73",
+    "newSha256": "e47bbacecdb653ab3c3d51522095980277a43ed1c13a824be4dba86ff85c89d8",
+    "startedAt": "2026-12-24T13:39:45Z",
+   err=
+  [PASS] api inbound and api service configured in xray config -- {"api": {"services": ["StatsService", "HandlerService"], "tag": "api"}, "dns": {"disableCache": false, "servers": ["https+local://dns.google/dns-query", "https+local://cloudflare-dns.com/dns-query", "https+local://doh.opendns.com/dns-query", "<IP>", "<IP>", "<IP>", "localhost"]}, "inbounds": [{"listen": "0.0.0.0", "port": 24443, "protocol": "vless", "settings": {"clients": [{"email": "me@hey.run", "flow": "xtls-rprx-vision", "id": "11111111-1111-4111-8111-111111111111", "level": 
+  [PASS] api status detects configured inbound -- rc=0 out={
+  "configured": true,
+  "inboundTag": "VLESS-Reality-in",
+  "reachable": true,
+  "server": "127.0.0.1:25085"
+}
+ err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-10/root --lang en xray api enable --api-port 25085 --validator /bin/true --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "changed": true,
+  "entry": {
+    "id": "1798119585132882090-3485",
+    "state": "COMMITTED",
+    "target": "<WORK>/cases/G-10<HOME>/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "5fddcb84e6708c204b10b2bbc74638bff37d7386b8bf7bb383b838f7a59e2c73",
+    "newSha256": "e47bbacecdb653ab3c3d51522095980277a43ed1c13a824be4dba86ff85c89d8",
+    "startedAt": "2026-12-24T13:39:45Z",
+    "updatedAt": "2026-12-24T13:39:45Z"
+  },
+  "port": 25085,
+  "reachable": true,
+  "server": "127.0.0.1:25085"
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-10/root --lang en xray api status --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "configured": true,
+  "inboundTag": "VLESS-Reality-in",
+  "reachable": true,
+  "server": "127.0.0.1:25085"
+}
+--- stderr ---
+

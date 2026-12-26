@@ -1,0 +1,2 @@
+time=2026-12-24T16:44:02.629+08:00 level=INFO msg="Registering the account (EAB)." email=acme@idleleo.example
+操作失败：acme: error signing eab content: EAB: sign content: go-jose/go-jose: invalid key size for algorithm

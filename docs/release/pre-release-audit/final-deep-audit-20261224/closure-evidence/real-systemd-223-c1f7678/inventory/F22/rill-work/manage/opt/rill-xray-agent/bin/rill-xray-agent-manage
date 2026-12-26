@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' "$*" >> '/tmp/evidence-final-223-c1f7678/inventory/F22/rill-work/manager-calls.log'
+printf '{"ok":true,"args":"%s"}\n' "$*"

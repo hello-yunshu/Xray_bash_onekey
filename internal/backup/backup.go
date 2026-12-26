@@ -93,6 +93,22 @@ var pruneCandidates = []string{
 	"etc/idleleo/conf/xray/status_config.json",
 }
 
+// pruneTrees are script-owned configuration trees restored as an exact
+// snapshot: files present on the live host but absent from the archive are
+// stale generated config and are pruned (with rollback snapshots).
+var pruneTrees = []string{
+	"etc/idleleo/conf",
+	"etc/idleleo/v1",
+	"etc/idleleo/schedule",
+	"etc/idleleo/scripts",
+	"etc/idleleo/alerts",
+	"etc/idleleo/acme",
+	"usr/local/nginx/conf",
+	"etc/systemd/system/xray.service.d",
+	"etc/systemd/system/fail2ban.service.d",
+	"etc/systemd/system/logrotate.service.d",
+}
+
 const geodataDir = "etc/idleleo/share/xray"
 
 // Entry is one archived file or managed symlink.
@@ -816,6 +832,18 @@ func restoreFileMode(name string, archived os.FileMode) os.FileMode {
 	}
 	mode &^= 0o022
 	lower := strings.ToLower(filepath.ToSlash(name))
+	// The unprivileged Xray service reads /etc/idleleo/conf/xray/config.json.
+	// Deployment writes it 0640 root:xray; restoring it as 0600 makes the
+	// service fail with permission denied. Keep the group-read bit only when
+	// the archive already carried it, and never allow group/world write or
+	// world read.
+	if strings.HasSuffix(lower, "/xray/config.json") && strings.Contains(lower, "/conf/") {
+		kept := mode & 0o600
+		if mode&0o040 != 0 {
+			kept |= 0o040
+		}
+		return kept
+	}
 	sensitive := strings.HasSuffix(lower, ".key") ||
 		strings.HasSuffix(lower, "/identity.json") ||
 		strings.HasSuffix(lower, "/install_config.json") ||

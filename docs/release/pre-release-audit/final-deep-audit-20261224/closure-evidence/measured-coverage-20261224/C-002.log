@@ -1,0 +1,67 @@
+matrix_id: C-002
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:00Z
+result: PASS
+
+assertions:
+  [PASS] show json rc=0 -- rc=0
+  [PASS] show reports runtime config and inbounds
+  [PASS] status json rc=0 + installed
+  [PASS] status reports sandbox service source
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-002/root --lang en show --json
+exit_code: 0
+--- stdout ---
+{
+  "path": "<WORK>/cases/C-002<HOME>/etc/idleleo/conf/xray/config.json",
+  "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+  "authority": "0.0.0.0",
+  "inbounds": [
+    {
+      "index": 0,
+      "tag": "VLESS-Reality-in",
+      "protocol": "vless",
+      "listen": "0.0.0.0",
+      "port": "24443",
+      "network": "raw",
+      "security": "reality"
+    }
+  ],
+  "warnings": []
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-002/root --lang en status --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "tcp",
+  "config": {
+    "path": "<WORK>/cases/C-002<HOME>/etc/idleleo/conf/xray/config.json",
+    "sha256": "b7db9aac92535a86d1ac213b5758de07f517e5e95d625c215f915fe29bae12eb",
+    "matchesMetadata": true
+  },
+  "service": {
+    "xray": "sandbox-not-queried",
+    "nginx": "sandbox-not-queried",
+    "enabled": "sandbox-not-queried",
+    "source": "sandbox",
+    "sandbox": true
+  },
+  "drift": [],
+  "warnings": [
+    "custom-dns-present",
+    "custom-routing-present"
+  ]
+}
+--- stderr ---
+

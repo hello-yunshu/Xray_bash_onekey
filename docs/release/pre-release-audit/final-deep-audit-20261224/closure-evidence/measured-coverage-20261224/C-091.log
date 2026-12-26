@@ -1,0 +1,36 @@
+matrix_id: C-091
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:28Z
+result: PASS
+
+assertions:
+  [PASS] trust add rc=0 -- rc=0 out={
+  "jail": "sshd",
+  "value": "203.0.113.99",
+  "applied": true,
+  "persisted": true,
+  "file": "<WORK>/cases/C-091<HOME>/etc/fail2ban/jail.d/zzz-idleleo-trust.local",
+  "warnings": []
+}
+ err=
+  [PASS] trust add persists value -- # Managed by Idleleo. Trusted IPs/CIDRs survive a fail2ban restart.
+[sshd]
+ignoreip = 203.0.113.99
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-091/root --lang en fail2ban trust add --jail sshd --ip 203.0.113.99 --container --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jail": "sshd",
+  "value": "203.0.113.99",
+  "applied": true,
+  "persisted": true,
+  "file": "<WORK>/cases/C-091<HOME>/etc/fail2ban/jail.d/zzz-idleleo-trust.local",
+  "warnings": []
+}
+--- stderr ---
+

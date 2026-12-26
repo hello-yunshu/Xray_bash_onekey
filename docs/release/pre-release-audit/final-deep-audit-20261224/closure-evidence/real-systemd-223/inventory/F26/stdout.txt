@@ -1,0 +1,25 @@
+PASS bridge audit exit 0: rc=0 
+PASS audit verdict is blocked: expected='blocked' actual='blocked'
+PASS audit role is node: expected='node' actual='node'
+PASS audit preserves the legacy TLS mode: expected='XTLS' actual='XTLS'
+PASS audit reads the legacy version: expected='3.3.4' actual='3.3.4'
+PASS audit counts the runtime users: expected=1 actual=1
+PASS audit fingerprints the real runtime config: expected='f445a56caad2000c384b9ce7d32a244f357ce5753656da46239b7aac8c65571e' actual='f445a56caad2000c384b9ce7d32a244f357ce5753656da46239b7aac8c65571e'
+PASS audit reports legacy-xtls-removed: codes=['entry-missing', 'legacy-xtls-removed']
+PASS legacy-xtls-removed is a block: expected='block' actual='block'
+PASS audit changed no byte under the root: before=5763acd4b4e391f5 after=5763acd4b4e391f5
+PASS bridge prepare refused with exit 3: expected=3 actual=3 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+migration blocked by audit
+
+PASS prepare names the audit block: 操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+migration blocked by audit
+PASS prepare created no bridge directory: /tmp/xray-gate/out-final/F26/legacy-xtls-root/var/lib/idleleo/bridge
+PASS prepare left no journal file anywhere: found=[]
+PASS prepare staged no candidate: opt/idleleo/bin/idleleo.candidate
+PASS prepare wrote no manager metadata: etc/idleleo/v1/metadata.json
+PASS prepare wrote no plan: var/lib/idleleo/bridge/plan.json
+PASS prepare changed no byte under the root: before=5763acd4b4e391f5 after=5763acd4b4e391f5
+PASS second prepare is still refused with exit 3: expected=3 actual=3
+PASS second prepare still left no journal: found=[]
+PASS second prepare still created no bridge directory: /tmp/xray-gate/out-final/F26/legacy-xtls-root/var/lib/idleleo/bridge
+== F26: 21 passed, 0 failed, 0.07s ==

@@ -1,0 +1,73 @@
+matrix_id: C-289
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:28Z
+result: PASS
+
+assertions:
+  [PASS] DNS result separates A and AAAA addresses -- {
+  "domain": "localhost",
+  "policy": "auto",
+  "serverIPv4": "127.0.0.1",
+  "serverIPv6": "::1",
+  "resolved4": [
+    "127.0.0.1"
+  ],
+  "resolved6": [
+    "::1"
+  ],
+  "mode": "dual",
+  "hasA": true,
+  "hasAAAA": true,
+  "aOK": true,
+  "aaaaOK": true,
+  "badA": false,
+  "badAAAA": false
+}
+
+  [PASS] DNS result marks both resolved families OK -- {
+  "domain": "localhost",
+  "policy": "auto",
+  "serverIPv4": "127.0.0.1",
+  "serverIPv6": "::1",
+  "resolved4": [
+    "127.0.0.1"
+  ],
+  "resolved6": [
+    "::1"
+  ],
+  "mode": "dual",
+  "hasA": true,
+  "hasAAAA": true,
+  "aOK": true,
+  "aaaaOK": true,
+  "badA": false,
+  "badAAAA": false
+}
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-289/root --lang en net dns --domain localhost --server-ipv4 127.0.0.1 --server-ipv6 ::1 --json
+exit_code: 0
+--- stdout ---
+{
+  "domain": "localhost",
+  "policy": "auto",
+  "serverIPv4": "127.0.0.1",
+  "serverIPv6": "::1",
+  "resolved4": [
+    "127.0.0.1"
+  ],
+  "resolved6": [
+    "::1"
+  ],
+  "mode": "dual",
+  "hasA": true,
+  "hasAAAA": true,
+  "aOK": true,
+  "aaaaOK": true,
+  "badA": false,
+  "badAAAA": false
+}
+--- stderr ---
+

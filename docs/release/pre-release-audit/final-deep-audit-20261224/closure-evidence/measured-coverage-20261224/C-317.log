@@ -1,0 +1,35 @@
+matrix_id: C-317
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:34Z
+result: PASS
+
+assertions:
+  [PASS] preflight validates signature with embedded Go anchor -- rc=0 out=preflight: manifest carries a valid ed25519 signature
+ err=
+  [PASS] preflight rejects invalid signature -- rc2=1 out= err=preflight: manifest signature is not 64 bytes
+
+
+=== command 1
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/sign_json_ed25519.sh <WORK>/cases/C-317/manifest.json <WORK>/cases/C-317/test-ed25519.pem signature > <WORK>/cases/C-317/signed.json
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_manifest_signature.sh <WORK>/cases/C-317/signed.json <WORK>/cases/C-317/signature.go signature
+exit_code: 0
+--- stdout ---
+preflight: manifest carries a valid ed25519 signature
+--- stderr ---
+
+
+=== command 3
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/preflight_manifest_signature.sh <WORK>/cases/C-317/bad.json <WORK>/cases/C-317/signature.go signature
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+preflight: manifest signature is not 64 bytes

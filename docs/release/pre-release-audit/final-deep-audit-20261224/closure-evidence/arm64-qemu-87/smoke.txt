@@ -1,0 +1,68 @@
+== ENV ==
+Thu Dec 24 11:02:26 UTC 2026
+Linux xray-arm64 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:46:24 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               0x00
+               total        used        free      shared  buff/cache   available
+Mem:            2955         201        2494           1         339        2754
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+== BIN SIZES/SHA ==
+-rwxr-xr-x 1 ubuntu ubuntu 15401120 Dec 24 11:00 /home/<redacted>/idleleo-linux-arm64
+-rwxr-xr-x 1 ubuntu ubuntu  5767328 Dec 24 11:00 /home/<redacted>/idleleo-recover-linux-arm64
+0a4e05fe0360e357afac53f28918642b4caa9346343ef60aa8857c7544f98bfa  /home/<redacted>/idleleo-linux-arm64
+5274d7837e10865ce9c7a5d8255f5511462f0a6109215dec3a38f2d53686f6ee  /home/<redacted>/idleleo-recover-linux-arm64
+== MAIN VERSION ==
+idleleo 0.3.0-rc.3-closure（Go）
+rc=0
+== MAIN HELP ==
+Idleleo · Xray 管理器 0.3.0-rc.3-closure
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+rc=0
+== MAIN EN HELP ==
+Idleleo · Xray Manager 0.3.0-rc.3-closure
+Usage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>
+
+Commands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.
+
+Nodes and sharing: xray generate, xray share, xray relay, show
+Users: xray user list|add|remove|uuid, xray config edit
+Network and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban
+rc=0
+== RECOVER HELP ==
+Usage of /home/<redacted>/idleleo-recover-linux-arm64:
+  -container
+    	allow writes to the real root inside a container
+  -json
+    	print the recovery report as JSON
+  -root string
+    	bridge root (default "/")
+rc=0
+== RECOVER EMPTY SANDBOX ==
+{
+  "schemaVersion": 1,
+  "previousState": "",
+  "state": "",
+  "actions": [],
+  "requiresManual": false,
+  "rillUnchanged": true
+}
+write access refused: sandbox marker value mismatch
+rc=2
+== DONE ==

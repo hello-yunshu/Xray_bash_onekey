@@ -1,0 +1,120 @@
+matrix_id: G-13
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:52Z
+result: PASS
+
+assertions:
+  [PASS] backup created for verify
+  [PASS] backup verify rc=0 with manifest -- rc=0 err=
+  [PASS] tampered archive rejected -- rc=1
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/G-13<HOME> --lang en backup create --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "archive": "<WORK>/cases/G-13<HOME>/etc/idleleo/backup/manual-20261225T184252Z.tar.gz",
+  "archiveSha256": "efc2b037511085029a6022b1467d135660a8aa948c17106f46d7e3a7fad86eab",
+  "bytes": 1841,
+  "files": 3,
+  "createdAt": "2026-12-25T18:42:52Z",
+  "sensitive": true
+}
+--- stderr ---
+
+
+=== command 2
+$ <WORK>/bin/idleleo --root <WORK>/cases/G-13<HOME> --lang en backup verify --archive <WORK>/cases/G-13<HOME>/etc/idleleo/backup/manual-20261225T184252Z.tar.gz --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-25T18:42:52Z",
+  "includeGeodata": false,
+  "sourceArch": "amd64",
+  "sourceVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts",
+    "etc/idleleo/acme",
+    "etc/idleleo/schedule",
+    "etc/idleleo/scripts",
+    "usr/local/nginx",
+    "etc/systemd/system/xray.service.d",
+    "etc/systemd/system/fail2ban.service.d",
+    "etc/systemd/system/logrotate.service.d",
+    "root/.acme.sh",
+    "usr/local/bin/xray",
+    "opt/idleleo/bin/idleleo",
+    "etc/systemd/system/xray.service",
+    "etc/systemd/system/nginx.service",
+    "etc/systemd/system/idleleo-schedule.service",
+    "etc/systemd/system/idleleo-schedule.timer",
+    "etc/systemd/system/idleleo-alert.service",
+    "var/spool/cron/crontabs<HOME>",
+    "var/spool/cron<HOME>",
+    "usr/local/share/xray"
+  ],
+  "restoreLimits": [
+    "only manager-owned state, Nginx, xray binary, systemd units/drop-ins, root crontab and legacy acme.sh trees",
+    "regular files and the managed share symlink only; other symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "mode": 420,
+      "size": 1708,
+      "sha256": "232e008bd8ff6d54ea886561b9e43a36350b81fadcc16b01063bc907e886b20b"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "mode": 420,
+      "size": 347,
+      "sha256": "7ee27463a7779302cf419d27bb224d2e2d03b9c7134f6b1b969a0c6662aaab5d"
+    },
+    {
+      "path": "usr/local/bin/xray",
+      "mode": 493,
+      "size": 113,
+      "sha256": "c36fbd140a7e36ca54dc36d082e72229ecefaa80b94dfac2b230bb9e6d687231"
+    }
+  ],
+  "skipped": [
+    "etc/idleleo/scripts (absent)",
+    "etc/systemd/system/xray.service.d (absent)",
+    "etc/systemd/system/fail2ban.service.d (absent)",
+    "etc/systemd/system/logrotate.service.d (absent)",
+    "root/.acme.sh (absent)",
+    "opt/idleleo/bin/idleleo (absent)",
+    "etc/systemd/system/xray.service (absent)",
+    "etc/systemd/system/nginx.service (absent)",
+    "etc/systemd/system/idleleo-schedule.service (absent)",
+    "etc/systemd/system/idleleo-schedule.timer (absent)",
+    "etc/systemd/system/idleleo-alert.service (absent)",
+    "var/spool/cron/crontabs<HOME> (absent)",
+    "var/spool/cron<HOME> (absent)",
+    "usr/local/share/xray (absent)"
+  ]
+}
+--- stderr ---
+
+
+=== command 3
+$ <WORK>/bin/idleleo --root <WORK>/cases/G-13<HOME> --lang en backup verify --archive <WORK>/cases/G-13/tampered.tar.gz --json
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+Operation failed: archive has trailing or corrupt data: gzip: invalid checksum

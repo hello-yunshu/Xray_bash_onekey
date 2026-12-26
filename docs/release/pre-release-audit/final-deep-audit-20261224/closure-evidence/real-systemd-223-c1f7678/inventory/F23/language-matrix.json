@@ -1,0 +1,159 @@
+{
+  "completeCatalogs": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "enHelpSha256": "a0ad3424ea10d24f861a6d18365b93d89b6b2211890e282b73ef6265b9584809",
+  "enVersion": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n",
+  "fallbackLanguages": [],
+  "invalidLanguages": {
+    "ZH": {
+      "rc": 2,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    },
+    "de": {
+      "rc": 2,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    },
+    "zh_CN": {
+      "rc": 2,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    }
+  },
+  "languages": {
+    "en": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": true,
+        "stdoutSha256": "a0ad3424ea10d24f861a6d18365b93d89b6b2211890e282b73ef6265b9584809"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "fa": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "dde0061fa4bfa188a977fdc023f46d014a7ec15b483074f1a4fb9bbd88a9ef7e"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "fr": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "fbb75026ac0f821976851151870599df486e2f7145b63cf1213cf8c01154f77f"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "ko": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "558c4c2ea8417cfab86217b9e68face463af5778dad332c049bdfa1ea448f058"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "ru": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "fd3297b33f6ed476dcdb23b5debe29d446651ec92b3a2a4e81eadae1e71245e2"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n",
+        "stdoutEqualsEn": true
+      }
+    },
+    "zh": {
+      "help": {
+        "hasAnsi": false,
+        "rc": 0,
+        "stderr": "",
+        "stdoutEqualsEn": false,
+        "stdoutSha256": "873707e2be4f125fcca3b3aaccb8faf8ae5bf776448f06cc008d4782426f78d5"
+      },
+      "version": {
+        "hasAnsi": false,
+        "matchesVersionPattern": true,
+        "rc": 0,
+        "stderr": "",
+        "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226\uff08Go\uff09\n",
+        "stdoutEqualsEn": false
+      }
+    }
+  },
+  "preValidation": {
+    "deHelp": {
+      "rc": 0,
+      "stderr": "",
+      "stdoutEqualsEnHelp": true
+    },
+    "deVersion": {
+      "rc": 0,
+      "stderr": "",
+      "stdout": "idleleo 0.3.0-rc.3-measured-rework-20261226 (Go)\n"
+    },
+    "frVersion": {
+      "rc": 0,
+      "stderr": "",
+      "stdoutEqualsEnVersion": true
+    }
+  },
+  "supportedLanguages": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-24T10:20:20Z",
+      "detail": "manager=degraded: no Go release channel is configured; no automatic update runs (explicit product degradation, see `idleleo update configure`); no Go or component release channel configured; automatic Go/Xray/Nginx updates are disabled (explicit product degradation)",
+      "job": "auto-update",
+      "result": "degraded"
+    }
+  ],
+  "root": "/tmp/xray-gate/evfinal/inventory/F14/release-work/root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-24T10:20:20Z"
+}

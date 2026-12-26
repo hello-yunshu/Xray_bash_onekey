@@ -1,0 +1,17 @@
+matrix_id: C-303
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:29Z
+result: PASS
+
+assertions:
+  [PASS] version exits 0 -- rc=0
+  [PASS] version identifies idleleo -- idleleo v0.0.0-20261224124107-eb23164f517f+dirty (Go)
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --lang en --version
+exit_code: 0
+--- stdout ---
+idleleo v0.0.0-20261224124107-eb23164f517f+dirty (Go)
+--- stderr ---
+

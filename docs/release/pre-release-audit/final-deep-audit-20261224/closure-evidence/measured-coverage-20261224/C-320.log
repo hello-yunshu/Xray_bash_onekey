@@ -1,0 +1,26 @@
+matrix_id: C-320
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:34Z
+result: PASS
+
+assertions:
+  [PASS] merge_checked_pr.sh shell syntax valid -- rc=0 err=
+  [PASS] merge_checked_pr.sh requires explicit arguments and refuses empty invocation -- rc=1 out= err=<HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/merge_checked_pr.sh: line 4: 1: repository is required
+
+
+=== command 1
+$ bash -n <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/merge_checked_pr.sh
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/merge_checked_pr.sh
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+<HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/merge_checked_pr.sh: line 4: 1: repository is required

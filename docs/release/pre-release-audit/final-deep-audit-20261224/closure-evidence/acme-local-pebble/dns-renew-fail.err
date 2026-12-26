@@ -1,0 +1,7 @@
+time=2026-12-24T16:44:30.563+08:00 level=INFO msg="Obtaining bundled SAN certificate." domains=*.acme.local
+time=2026-12-24T16:44:30.624+08:00 level=INFO msg="Use solver." domain=*.acme.local type=dns-01
+time=2026-12-24T16:44:30.624+08:00 level=INFO msg="dns01: preparing to solve the challenge." domain=*.acme.local
+time=2026-12-24T16:44:30.626+08:00 level=INFO msg="dns01: cleaning DNS-01 challenge." domain=*.acme.local
+time=2026-12-24T16:44:30.628+08:00 level=WARN msg="Cleaning up failed." domain=*.acme.local error="dns hook cleanup failed: exit status 3: dns-hook-simulated-failure"
+time=2026-12-24T16:44:30.630+08:00 level=INFO msg="Deactivating authorization." url=https://127.0.0.1:14000/authZ/H2lKxOPJsJY0ZfJj9y7qhst16-xsvypTIpSgT6keg_s
+操作失败：resolver: one or more domains had a problem: [*.acme.local: dns01: error presenting token (*.acme.local): dns hook present failed: exit status 3: dns-hook-simulated-failure]

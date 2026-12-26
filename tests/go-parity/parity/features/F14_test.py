@@ -203,7 +203,7 @@ def main(f):
         "/manifest-badsha.json": sign_manifest(
             f, manifest(bump_patch(current), "idleleo", binary, "/idleleo", plat), key, work),
         "/manifest-downgrade.json": sign_manifest(
-            f, manifest("0.1.0", "idleleo", binary, "/idleleo", plat), key, work),
+            f, manifest("0.0.0-0", "idleleo", binary, "/idleleo", plat), key, work),
     }
     # Corrupt the digest of the badsha manifest after signing: the signature is
     # over the manifest, so this must fail before any download/install.

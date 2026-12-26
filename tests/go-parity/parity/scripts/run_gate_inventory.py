@@ -274,13 +274,16 @@ def main():
             'generatedAt': datetime.now(timezone.utc).isoformat(),
         }, ensure_ascii=False) + '\n', encoding='utf-8')
         blocked = rc == 2 and 'UNSUPPORTED_ENVIRONMENT' in ((stdout or '') + (stderr or ''))
-        status = 'PASS' if rc == 0 else ('BLOCKED' if blocked else 'FAIL')
+        passed_count = _passed_count(stdout)
+        # rc=0 with no recorded assertions is a missing-record gap, not PASS.
+        no_records = rc == 0 and (passed_count is None or passed_count <= 0)
+        status = 'FAIL' if no_records else ('PASS' if rc == 0 else ('BLOCKED' if blocked else 'FAIL'))
         results.append({
             'id': fid, 'class': CLASS[fid], 'requires': REQUIRES[fid], 'rc': rc,
             'status': status, 'seconds': seconds, 'timedOut': timed_out,
-            'failureReason': '' if status == 'PASS' else failure_reason(stdout, stderr),
+            'failureReason': ('' if status == 'PASS' else ('no assertion records: missing evidence is not PASS' if no_records else failure_reason(stdout, stderr))),
             'evidenceDir': str(ev.relative_to(out)),
-            'passed': _passed_count(stdout),
+            'passed': passed_count,
         })
         print(f'{fid} {status}{"" if status == "PASS" else ": " + results[-1]["failureReason"][:160]}', flush=True)
 

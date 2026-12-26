@@ -1,0 +1,47 @@
+matrix_id: C-070
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:25Z
+result: PASS
+
+assertions:
+  [PASS] update nginx rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "component": "nginx",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "3c9a29de5422bf456ec5bdd52d2ad0636998f9e87cad81ea363ad825465c70d8",
+  "sizeBytes": 229,
+  "backupPath": "<WORK>/cases/C-070<HOME>/etc/idleleo/backup/nginx-1.0.0-1798117585373762471",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  "rol err=
+  [PASS] component report applied/verified/health -- {"schemaVersion": 1, "component": "nginx", "previousVersion": "1.0.0", "newVersion": "2.0.0", "action": "update", "sha256": "3c9a29de5422bf456ec5bdd52d2ad0636998f9e87cad81ea363ad825465c70d8", "sizeBytes": 229, "backupPath": "<WORK>/cases/C-070<HOME>/etc/idleleo/backup/nginx-1.0.0-1798117585373762471", "verified": true, "health": true, "restarted": false, "rolledBack": false, "warning
+  [PASS] layer1 backup captured -- <WORK>/cases/C-070<HOME>/etc/idleleo/backup/nginx-1.0.0-1798117585373762471
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-070/root --lang en update nginx --manifest /tmp/xa-measured-work/cases/C-070/component-manifest.json --container --no-restart --json
+env_overrides: {"IDLELEO_ALLOW_TEST_PUBKEY": "1", "IDLELEO_RELEASE_PUBKEY_FILE": "/tmp/xa-measured-work/cases/C-070/release.pub", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "component": "nginx",
+  "previousVersion": "1.0.0",
+  "newVersion": "2.0.0",
+  "action": "update",
+  "sha256": "3c9a29de5422bf456ec5bdd52d2ad0636998f9e87cad81ea363ad825465c70d8",
+  "sizeBytes": 229,
+  "backupPath": "<WORK>/cases/C-070<HOME>/etc/idleleo/backup/nginx-1.0.0-1798117585373762471",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  "rolledBack": false,
+  "warnings": [
+    "restart disabled by --no-restart"
+  ]
+}
+--- stderr ---
+

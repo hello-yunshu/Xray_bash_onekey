@@ -1,0 +1,82 @@
+matrix_id: C-339-A-062
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:45Z
+result: PASS
+
+assertions:
+  [PASS] menu session exits 0 -- rc=0
+  [PASS] menu renders manager header --   Idleleo · Xray Manager v0.0.0-20261224124107-eb23164f517f+dirty
+
+  Xray: Unknown                                               Nginx: Not applicable
+  Protocol: Reality + tcp
+  Users 1                                                     Cert N/
+  [PASS] menu renders numbered groups 1-7 --   Idleleo · Xray Manager v0.0.0-20261224124107-eb23164f517f+dirty
+
+  Xray: Unknown                                               Nginx: Not applicable
+  Protocol: Reality + tcp
+  Users 1                                                     Cert N/A
+  Rill: not installed
+  RillML: not installed
+  Local connectivity: unverified
+
+  Service state was not detected. Recheck status or run diagnostics.
+  D  Run diagnostics
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+  [PASS] menu contains 'Nodes and sharing' --   Idleleo · Xray Manager v0.0.0-20261224124107-eb23164f517f+dirty
+
+  Xray: Unknown                                               Nginx: Not applicable
+  Protocol: Reality + tcp
+  Users 1                                                     Cert N/A
+  Rill: not installed
+  RillML: not installed
+  Local connectivity: unverified
+
+  Service state was not detected. Recheck status or run diagnostics.
+  D  Run diagnostics
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  C
+
+=== command 1 (interactive PTY session)
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-339-A-062/root --lang en  # PTY input: '0\n'
+env_overrides: {"TERM": "xterm"}
+exit_code: 0
+--- stdout ---
+  Idleleo · Xray Manager v0.0.0-20261224124107-eb23164f517f+dirty
+
+  Xray: Unknown                                               Nginx: Not applicable
+  Protocol: Reality + tcp
+  Users 1                                                     Cert N/A
+  Rill: not installed
+  RillML: not installed
+  Local connectivity: unverified
+
+  Service state was not detected. Recheck status or run diagnostics.
+  D  Run diagnostics
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+--- stderr ---
+

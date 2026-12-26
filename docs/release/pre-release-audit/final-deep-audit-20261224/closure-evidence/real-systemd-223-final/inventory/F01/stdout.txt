@@ -1,0 +1,39 @@
+PASS systemd is usable: running after 0.0s
+PASS local CA and TLS certificate created: /tmp/f01-pki-hqfk4ghb/server.crt
+PASS local HTTP origin is listening: 127.0.0.1:18080
+PASS local TLS 1.3 target is listening: 127.0.0.1:18443
+PASS invalid serverName refused with exit 2: rc=2
+PASS invalid request wrote nothing: config=False unit=False bin=False
+PASS reality install exit 0: rc=0 
+PASS report mode=reality: reality
+PASS report tls=Reality: Reality
+PASS report validatorExit=0: 0
+PASS report serviceActive=active: active
+PASS report serviceEnabled=enabled: enabled
+PASS runtime config exists: /etc/idleleo/conf/xray/config.json
+PASS report configSha256 matches file: cbf3340101914bbab5c410442e65c4d7340c3ad21efdad9a924157a6e19f6fd5 vs cbf3340101914bbab5c410442e65c4d7340c3ad21efdad9a924157a6e19f6fd5
+PASS systemctl is-active active: active
+PASS systemctl is-enabled enabled: enabled
+PASS unit runs as User=xray
+PASS xray process is owned by user xray: {"xray": 1}
+PASS installed xray -test accepts the config: rc=0 
+PASS share exit 0: rc=0
+PASS shareUri is a vless URI: vless://01717ec7-ae0f-59e2-b312-a0304873957c@127.0.0.1:8443?encryption=none&flow
+PASS client SOCKS listener ready: 127.0.0.1:10808
+PASS real handshake fetched HTTP bytes: attempt=1 status=200 bytes=13
+PASS Reality data path works end to end: http://127.0.0.1:18080/
+PASS origin saw exactly one tunnelled request: hits=1 path=/f01-probe-a9c1acf4
+PASS xray access log records the proxied destination: 2026/12/24 18:18:33.676121 from 127.0.0.1:54424 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: me@hey.run
+2026/12/24 18:19:09.424160 from 127.0.0.1:52080 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: me@hey.run
+
+PASS Reality server completed a TLS 1.3 handshake with the local target: er=127.0.0.1: [SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)
+tls handshake error peer=127.0.0.1: [SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)
+tls handshake error peer=127.0.0.1: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+
+PASS negative wrong-public-key is rejected: rc=56 status=000 bytes=0
+PASS negative wrong-public-key never reaches the origin: hits=0
+PASS negative wrong-short-id is rejected: rc=56 status=000 bytes=0
+PASS negative wrong-short-id never reaches the origin: hits=0
+PASS negative wrong-server-name is rejected: rc=56 status=000 bytes=0
+PASS negative wrong-server-name never reaches the origin: hits=0
+== F01: 33 passed, 0 failed, 31.56s ==

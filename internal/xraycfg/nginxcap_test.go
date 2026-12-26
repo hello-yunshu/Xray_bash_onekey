@@ -93,6 +93,7 @@ func stringsJoin(lines []string) string {
 }
 
 func TestRetargetTLSFrontListenSwitchesProfiles(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
 	base := Spec{Mode: ModeTLS, Domain: "example.com", Transport: TransportWS, Port: 10080, WSPort: 10080, Path: "/ws", UUID: "11111111-2222-3333-4444-555555555555", Email: "audit@example.com", FrontNginx: NginxCapabilities{Probed: true}}
 	legacy, err := Generate(base)
 	if err != nil {

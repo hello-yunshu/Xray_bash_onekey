@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Real-root change acceptance inside a privileged systemd container.
+"""Real-root change acceptance on a host with real systemd (container or VM).
 
-Everything runs against the container's own /etc, /var and systemd: the
+Everything runs against the host's own /etc, /var and systemd: the
 environment is installed with `idleleo xray install` (no hand-written metadata),
 and every mutation goes through the real host.RequireSystemWrite gate and the
 real change transaction.
@@ -236,7 +236,8 @@ def phase_install():
         sh(["systemctl", "daemon-reload"], timeout=30, ack=False)
         write_hooks()
         audit = AUDIT.read_text() if AUDIT.is_file() else ""
-        require("mode=container" in audit, "install did not record a container write in the audit log")
+        require("mode=container" in audit or "mode=host" in audit,
+                "install did not record a container or host write in the audit log")
         return {"configSha256": sha256(CONFIG), "pid": ident["pid"]}
 
     return check("install writes real metadata and a running unit", do)
@@ -436,7 +437,10 @@ def main():
     fn = EVIDENCE / "realroot-result.json"
     try:
         phase_install()
-        phase_gate()
+        # Container-only gate: a bare-metal/VM host records mode=host and
+        # intentionally allows writes without --container/env ack.
+        if Path("/.dockerenv").exists() or Path("/run/.containerenv").exists():
+            phase_gate()
         phase_port()
         phase_user_add()
         phase_user_remove()

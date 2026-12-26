@@ -1,0 +1,8 @@
+time=2026-12-24T16:44:02.689+08:00 level=INFO msg="Registering the account (EAB)." email=acme@idleleo.example
+time=2026-12-24T16:44:02.692+08:00 level=INFO msg="Obtaining bundled SAN certificate." domains=acme.local
+time=2026-12-24T16:44:02.752+08:00 level=INFO msg="Use solver." domain=acme.local type=http-01
+time=2026-12-24T16:44:02.752+08:00 level=INFO msg="http01: Trying to solve HTTP-01." domain=acme.local
+time=2026-12-24T16:44:07.763+08:00 level=INFO msg="The server validated our request." domain=acme.local
+time=2026-12-24T16:44:07.763+08:00 level=INFO msg="Validations succeeded; requesting certificates." domains=acme.local
+time=2026-12-24T16:44:07.765+08:00 level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=acme.local
+time=2026-12-24T16:44:07.767+08:00 level=INFO msg="Server responded with a certificate." domains=acme.local

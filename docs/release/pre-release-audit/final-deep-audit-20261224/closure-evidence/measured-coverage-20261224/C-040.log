@@ -1,0 +1,78 @@
+matrix_id: C-040
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:21Z
+result: PASS
+
+assertions:
+  [PASS] fail2ban install rc=0 -- rc=0 out={
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/C-040<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      "reaso err=
+  [PASS] install writes managed jail/filter files -- ["<WORK>/cases/C-040<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local", "<WORK>/cases/C-040<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"]
+  [PASS] written fail2ban files exist under sandbox -- no files
+
+=== command 1
+$ mkdir -p <WORK>/cases/C-040<HOME>/var/log/nginx && echo '' > <WORK>/cases/C-040<HOME>/var/log/nginx/access.log
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-040/root --lang en fail2ban install --container --no-install-package --no-nginx-no-host --no-nginx-tls-error --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "sandbox root: systemd journal is not reachable"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/C-040<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": false,
+      "reason": "log file does not exist yet: <WORK>/cases/C-040<HOME>/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": false,
+      "reason": "disabled by --no-nginx-no-host"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": false,
+      "reason": "disabled by --no-nginx-tls-error"
+    }
+  ],
+  "files": [
+    "<WORK>/cases/C-040<HOME>/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "<WORK>/cases/C-040<HOME>/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "warnings": [
+    "sandbox root: systemd service not touched"
+  ],
+  "serviceRestarted": false
+}
+--- stderr ---
+

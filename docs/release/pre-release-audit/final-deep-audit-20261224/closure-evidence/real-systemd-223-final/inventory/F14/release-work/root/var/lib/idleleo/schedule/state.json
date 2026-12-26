@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "lastRun": "2026-12-24T10:20:21Z",
+  "runs": 2,
+  "jobs": {
+    "auto-update": {
+      "lastRun": "2026-12-24T10:20:20Z",
+      "result": "ok",
+      "detail": "manager=ok: updated  -\u003e 0.3.0-rc.3-closure sha256=5022185f5aef746f589f1a6e2ebf52d95b9144cf53de94b32eeded913f9199f3 health=idleleo 0.3.0-rc.3-closure（Go）"
+    }
+  }
+}

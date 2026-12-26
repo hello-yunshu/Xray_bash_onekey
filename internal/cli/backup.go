@@ -187,6 +187,15 @@ func restoreServiceApply(paths host.Paths) func(context.Context) error {
 				return fmt.Errorf("nginx -t exited %d: %s", res.ExitCode, firstLine(res.Stderr))
 			}
 		}
+		// Restore may have replaced unit files from the archive; reload systemd
+		// before restarting so the restored unit (not the pre-restore one) is used.
+		reload, err := host.Run(ctx, host.ExecSpec{Path: "systemctl", Args: []string{"daemon-reload"}, Timeout: 30 * time.Second})
+		if err != nil {
+			return err
+		}
+		if reload.ExitCode != 0 {
+			return fmt.Errorf("systemctl daemon-reload exited %d: %s", reload.ExitCode, firstLine(reload.Stderr))
+		}
 		// A relay node runs Nginx only, while every Xray node (Reality, TLS,
 		// multi-transport) runs both. The restored state must reload whichever
 		// units actually exist instead of assuming one layout.

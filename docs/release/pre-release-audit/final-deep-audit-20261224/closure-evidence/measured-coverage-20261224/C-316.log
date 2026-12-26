@@ -1,0 +1,25 @@
+matrix_id: C-316
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:34Z
+result: PASS
+
+assertions:
+  [PASS] signer emits ed25519 signature -- rc=0 out={
+  "schema": 1,
+  "name": "fixture",
+  "signature": "ed25519:Voq6c67LkkFo8VPqOWgGoM2ckycdgw1wtE548JcAQYzQzdpAoQBKqiMX6rfKdxqchEhOmD8jgQlpaRd97ErbAw=="
+}
+ err=
+
+=== command 1
+$ bash <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/sign_json_ed25519.sh <WORK>/cases/C-316/input.json <WORK>/cases/C-316/test-ed25519.pem signature
+exit_code: 0
+--- stdout ---
+{
+  "schema": 1,
+  "name": "fixture",
+  "signature": "ed25519:Voq6c67LkkFo8VPqOWgGoM2ckycdgw1wtE548JcAQYzQzdpAoQBKqiMX6rfKdxqchEhOmD8jgQlpaRd97ErbAw=="
+}
+--- stderr ---
+

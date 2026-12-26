@@ -1,0 +1,55 @@
+matrix_id: C-179
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:34Z
+result: PASS
+
+assertions:
+  [PASS] logs rotate enable rc=0 -- rc=0 out={
+  "enabled": true,
+  "configPath": "<WORK>/cases/C-179<HOME>/etc/logrotate.d/xray_log_cleanup",
+  "dropinPath": "<WORK>/cases/C-179<HOME>/etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf",
+  "timerActive": false,
+  "timerStateKnown": false,
+  "warnings": err=
+  [PASS] managed logrotate config written -- <WORK>/cases/C-179<HOME>/etc/logrotate.d/xray_log_cleanup
+  [PASS] rotation config references managed xray log glob and retention -- <WORK>/cases/C-179<HOME>/var/log/xray/*.log {
+    weekly
+    rotate 3
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+<WORK>/cases/C-179<HOME>/usr/local/nginx/logs/*.log {
+    weekly
+    rotate 3
+    compress
+    missingok
+    notifempty
+    create 640 nobody
+
+=== command 1
+$ mkdir -p <WORK>/cases/C-179<HOME>/etc/logrotate.d <WORK>/cases/C-179<HOME>/var/log/xray && printf 'line\n' > <WORK>/cases/C-179<HOME>/var/log/xray/access.log
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+
+
+=== command 2 (logrotate enable with managed binary present)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/C-179/rootns-wrapper.sh /tmp/xa-measured-work/cases/C-179/ns-base /bin/sh /tmp/xa-measured-work/cases/C-179/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "enabled": true,
+  "configPath": "<WORK>/cases/C-179<HOME>/etc/logrotate.d/xray_log_cleanup",
+  "dropinPath": "<WORK>/cases/C-179<HOME>/etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf",
+  "timerActive": false,
+  "timerStateKnown": false,
+  "warnings": [
+    "sandbox root: systemd timer not touched"
+  ]
+}
+--- stderr ---
+

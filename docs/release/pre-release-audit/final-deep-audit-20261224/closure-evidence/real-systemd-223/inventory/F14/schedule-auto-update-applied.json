@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-24T08:38:34Z",
+      "detail": "manager=ok: updated  -> 0.3.0-rc.3-closure sha256=68f805a6e8a96db565b09e91eac882a0714cdbd049f485973d7ff6379a4576c3 health=idleleo 0.3.0-rc.3-closure\uff08Go\uff09",
+      "job": "auto-update",
+      "result": "ok"
+    }
+  ],
+  "root": "/tmp/xray-gate/out-final/F14/release-work/root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-24T08:38:34Z"
+}

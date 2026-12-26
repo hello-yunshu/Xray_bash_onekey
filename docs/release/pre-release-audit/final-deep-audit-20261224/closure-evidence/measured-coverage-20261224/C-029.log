@@ -1,0 +1,35 @@
+matrix_id: C-029
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:05Z
+result: PASS
+
+assertions:
+  [PASS] xray relay rc=0 -- rc=0 out={
+  "conf": "# Managed by Xray_bash_onekey (Go). Standalone relay, no Xray/UUID/cert.\nstream {\n    server {\n        listen 127.0.0.1:28443;\n        proxy_pass 192.0.2.50:443;\n        proxy_connect_timeout 10s;\n        proxy_timeout 720m;\n        proxy_socket_keepalive on;\n    }\n}\n",
+  "lis err=
+  [PASS] relay config has stream/proxy_pass -- # Managed by Xray_bash_onekey (Go). Standalone relay, no Xray/UUID/cert.
+stream {
+    server {
+        listen 127.0.0.1:28443;
+        proxy_pass 192.0.2.50:443;
+        proxy_connect_timeout 10s;
+        proxy_timeout 720m;
+        proxy_socket_keepalive on;
+    }
+}
+
+  [PASS] relay is a single stream front profile
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-029/root --lang en xray relay --target 192.0.2.50:443 --listen-port 28443 --listen-address 127.0.0.1 --out /tmp/xa-measured-work/cases/C-029/relay.conf --json
+exit_code: 0
+--- stdout ---
+{
+  "conf": "# Managed by Xray_bash_onekey (Go). Standalone relay, no Xray/UUID/cert.\nstream {\n    server {\n        listen 127.0.0.1:28443;\n        proxy_pass 192.0.2.50:443;\n        proxy_connect_timeout 10s;\n        proxy_timeout 720m;\n        proxy_socket_keepalive on;\n    }\n}\n",
+  "listenAddress": "127.0.0.1",
+  "listenPort": 28443,
+  "target": "192.0.2.50:443"
+}
+--- stderr ---
+

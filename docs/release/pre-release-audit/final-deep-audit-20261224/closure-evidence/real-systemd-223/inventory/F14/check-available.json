@@ -1,0 +1,15 @@
+{
+  "asset": {
+    "name": "idleleo",
+    "sha256": "68f805a6e8a96db565b09e91eac882a0714cdbd049f485973d7ff6379a4576c3",
+    "size": 16973984,
+    "url": "/idleleo"
+  },
+  "detail": "no applied Go release recorded; the channel can install this version",
+  "latestVersion": "0.3.0-rc.3-closure",
+  "manifestUrl": "http://127.0.0.1:45363/manifest.json",
+  "platform": "linux-amd64",
+  "schemaVersion": 1,
+  "state": "available",
+  "verified": true
+}

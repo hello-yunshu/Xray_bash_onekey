@@ -1,0 +1,109 @@
+[
+  {
+    "id": "1798267533421400480-2799241",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "6efdf173b0cf377d28901ab8681821aefd5fc00e2f0141294c3f54bd712cd865",
+    "newSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533443568894-2799253",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "402b6f4a256393dc6130e25630f255db1dae06032b25aab6bd5b68d388db5259",
+    "newSha256": "da9a817ecf5235ff5748843d41b4deb25193b053fe484972f09ac702f8cb518c",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533667486003-2799340",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "da9a817ecf5235ff5748843d41b4deb25193b053fe484972f09ac702f8cb518c",
+    "newSha256": "947b30d2acb5141badf536f96b351c70d1cbae164b874a115c90473aed767bc0",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533704135130-2799366",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "947b30d2acb5141badf536f96b351c70d1cbae164b874a115c90473aed767bc0",
+    "newSha256": "cf3329b1925ccb71aedfb5cdef97439e733c461f87a82d8a6e2bafddd525cd83",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533776947790-2799398",
+    "state": "ROLLED_BACK",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "cf3329b1925ccb71aedfb5cdef97439e733c461f87a82d8a6e2bafddd525cd83",
+    "newSha256": "1da981e581a8d5f3224b405706409c6e7a62dd1578dccbd2cba2c5b25d2daa3a",
+    "serviceExit": 1,
+    "reason": "injected service failure",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533813383020-2799412",
+    "state": "REJECTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "cf3329b1925ccb71aedfb5cdef97439e733c461f87a82d8a6e2bafddd525cd83",
+    "newSha256": "c19f05d5069d4ba4b4a92c3e604d4ebb124443af89cd475b41331ed5d258796a",
+    "validatorExit": 1,
+    "reason": "candidate rejected by validator (exit 1): ",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533849071159-2799425",
+    "state": "FAILED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "cf3329b1925ccb71aedfb5cdef97439e733c461f87a82d8a6e2bafddd525cd83",
+    "newSha256": "613bb5680d91a0b4be75d0ad1c7637d65aa5467bb3356e54731f2c042baca0d9",
+    "reason": "injected write failure",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533880437654-2799436",
+    "state": "ROLLED_BACK",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "cf3329b1925ccb71aedfb5cdef97439e733c461f87a82d8a6e2bafddd525cd83",
+    "newSha256": "aad472393b76b48a44602bfc2e036d530f5c4bb6f5f1ac87d5a0283d0d929b75",
+    "serviceExit": 1,
+    "reason": "injected service failure",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533949705160-2799461",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "cf3329b1925ccb71aedfb5cdef97439e733c461f87a82d8a6e2bafddd525cd83",
+    "newSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  },
+  {
+    "id": "1798267533964522369-2799473",
+    "state": "COMMITTED",
+    "target": "/tmp/evidence-final-223-c1f7678/inventory/F06/user-work/node/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/bin/true",
+    "oldSha256": "a344d3048c7ed078eea92d05b55e6119ac22ff85aa784d96eb43da020d926029",
+    "newSha256": "7e71728c7ca5fb1d396fe108c7294cbfe94ea21447469b0ec3cf45223e0b1146",
+    "startedAt": "2026-12-26T06:45:33Z",
+    "updatedAt": "2026-12-26T06:45:33Z"
+  }
+]

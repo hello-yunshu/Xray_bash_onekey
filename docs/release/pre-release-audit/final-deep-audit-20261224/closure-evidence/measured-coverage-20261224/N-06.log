@@ -1,0 +1,22 @@
+matrix_id: N-06
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] fragment remove rc=0 -- rc=0 err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-06/root --lang en xray nginx-files remove --name gone.wsServers --container --json
+exit_code: 0
+--- stdout ---
+{
+  "files": [],
+  "removed": "<WORK>/cases/N-06<HOME>/etc/idleleo/conf/nginx/gone.wsServers",
+  "warnings": [
+    "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+  ]
+}
+--- stderr ---
+

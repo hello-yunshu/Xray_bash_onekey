@@ -1,0 +1,17 @@
+proxies:
+
+  - name: VLESS-<REDACTED-IP>-tcp
+    type: vless
+    server: '<REDACTED-IP>'
+    port: 443
+    uuid: f76cd161-0732-5adc-9d85-303d38d71ddc
+    client-fingerprint: chrome
+    tls: true
+    flow: xtls-rprx-vision
+    network: tcp
+    skip-cert-verify: false
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: pKZ3yesVHXYabzhO8HI8wVXY5kIfY42vioxmp1RCTzU
+      short-id: cb02d7009f7f35e7
+      spider-x: /static/ejsbbqo8.js

@@ -1,0 +1,38 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "address": "127.0.0.1",
+        "port": 8443,
+        "id": "2b574899-2b39-5c97-8909-cce6e210b999",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+      },
+      "streamSettings": {
+        "network": "raw",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "example.com",
+          "fingerprint": "chrome",
+          "publicKey": "vaV_oeyzldhRESC_YYBfhRYVmgkQ3VlAxkbd6HIcXh0",
+          "shortId": "078dbd010d989922",
+          "spiderX": "/api/status/yh3bibu4"
+        }
+      }
+    }
+  ]
+}

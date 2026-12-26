@@ -1,0 +1,8 @@
+{
+  "bytes": 5720,
+  "goQrSha256": "743a3bd3916a3c749d697f6b714de966dbb1825590d725cbe0485b4ad9c5b504",
+  "lines": 33,
+  "qrencodeSha256": "743a3bd3916a3c749d697f6b714de966dbb1825590d725cbe0485b4ad9c5b504",
+  "qrencodeVersion": "qrencode version 4.1.1",
+  "uri": "vless://43d08a79-e1a6-51ae-a713-ff0705d9a853@example.com:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=91WrO_MnZ5RNbIzHJReL2ggSt2GMdYW0NuJCYrmMskw&sid=06147ee6d4855b17&type=raw#idleleo-reality"
+}

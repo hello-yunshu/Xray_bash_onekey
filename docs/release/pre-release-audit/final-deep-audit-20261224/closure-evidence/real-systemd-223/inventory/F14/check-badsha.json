@@ -1,0 +1,15 @@
+{
+  "asset": {
+    "name": "idleleo",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size": 16973984,
+    "url": "/idleleo"
+  },
+  "detail": "no applied Go release recorded; the channel can install this version",
+  "latestVersion": "0.3.1",
+  "manifestUrl": "http://127.0.0.1:45363/manifest-badsha.json",
+  "platform": "linux-amd64",
+  "schemaVersion": 1,
+  "state": "available",
+  "verified": false
+}

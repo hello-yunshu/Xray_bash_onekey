@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stderr": "",
+  "stdout": "sample=1/2 at=2026-12-24T08:38:37.138650946Z\ninbound>>>http-in>>>traffic>>>uplink=83\ninbound>>>http-in>>>traffic>>>downlink=65769\ninbound>>>api-in>>>traffic>>>uplink=3988\ninbound>>>api-in>>>traffic>>>downlink=797\nsample=2/2 at=2026-12-24T08:38:37.377272429Z\ninbound>>>http-in>>>traffic>>>uplink=83 rate=0.00 B/s\ninbound>>>http-in>>>traffic>>>downlink=65769 rate=0.00 B/s\ninbound>>>api-in>>>traffic>>>uplink=5521 rate=6424.40 B/s\ninbound>>>api-in>>>traffic>>>downlink=797 rate=0.00 B/s\n"
+}

@@ -47,6 +47,7 @@ func TestGenerateUUIDv5AndIDC(t *testing.T) {
 }
 
 func TestGenerateRandomDefaultPaths(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
 	re := regexp.MustCompile(`^/[0-9a-f]{4,15}/?$`)
 	for _, transport := range []string{TransportWS, TransportXHTTP, TransportWSXHTTP, TransportMulti} {
 		g, err := Generate(Spec{Mode: ModeTLS, Domain: "example.com", Transport: transport, Port: 10080, WSPort: 10080, GRPCPort: 10180, XHTTPPort: 10280})
@@ -116,6 +117,7 @@ func TestGenerateRejectsInvalidListenAndLoneCert(t *testing.T) {
 }
 
 func TestGenerateWSXHTTP(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
 	for _, mode := range []string{ModeTLS, ModeReality} {
 		spec := Spec{Mode: mode, Domain: "example.com", Transport: TransportWSXHTTP, Port: 8443, WSPort: 10000, XHTTPPort: 11000}
 		if mode == ModeReality {

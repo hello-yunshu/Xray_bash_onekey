@@ -1,0 +1,30 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "configSha256": "79a1a83e063802100516934378c6f0f3cfb6d5398464e94977462ca3411b4c51",
+  "uuid": "f76cd161-0732-5adc-9d85-303d38d71ddc",
+  "idc": "65fecbfae242bf34",
+  "shortId": "cb02d7009f7f35e7",
+  "serviceActive": "active",
+  "serviceEnabled": "enabled",
+  "preservedConfig": true,
+  "freedomAllowRule": "added",
+  "backupDir": "/etc/idleleo/backup/migrate-20261224T100835",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "share links require --host <address clients dial>; Reality serverNames/Domain is the SNI/camouflage identity, not necessarily the address clients connect to",
+    "existing runtime config /etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in /etc/idleleo/backup/migrate-20261224T100835; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}

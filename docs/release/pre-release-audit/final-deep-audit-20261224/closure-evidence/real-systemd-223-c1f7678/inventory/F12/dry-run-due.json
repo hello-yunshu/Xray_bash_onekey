@@ -1,0 +1,14 @@
+{
+  "certificateFile": "/tmp/evidence-final-223-c1f7678/inventory/F12/acme-work/standalone/xray.crt",
+  "domain": "example.com",
+  "due": true,
+  "elapsedDays": 0,
+  "expired": false,
+  "keyFile": "/tmp/evidence-final-223-c1f7678/inventory/F12/acme-work/standalone/xray.key",
+  "notAfter": "2027-03-26T06:45:42Z",
+  "notBefore": "2026-12-26T06:45:42Z",
+  "reason": "renew window reached (expires in 2160h0m0s)",
+  "remainingDays": 89,
+  "renewAt": "2026-12-26T05:45:42Z",
+  "renewBefore": "2161h0m0s"
+}

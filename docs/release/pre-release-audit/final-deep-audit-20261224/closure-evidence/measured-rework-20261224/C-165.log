@@ -1,0 +1,123 @@
+matrix_id: C-165
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:40:45Z
+result: PASS
+
+assertions:
+  [PASS] bridge audit rc=0 -- rc=0 err=
+  [PASS] audit reads legacy entry and runtime info -- {"schemaVersion": 1, "root": "<WORK>/cases/C-165/legacy-root", "legacyVersion": "3.3.4", "xrayVersion": "26.10.31", "role": "node", "tls": "Reality", "transport": "raw", "nginxRequired": false, "port": 9443, "userCount": 1, "runtimePath": "<WORK>/cases/C-165/legacy-root/etc/idleleo/conf/xray/config.json", "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e8
+  [PASS] audit report has verdict -- {"schemaVersion": 1, "root": "<WORK>/cases/C-165/legacy-root", "legacyVersion": "3.3.4", "xrayVersion": "26.10.31", "role": "node", "tls": "Reality", "transport": "raw", "nginxR
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-165/legacy-root --lang en bridge audit --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-165/legacy-root",
+  "legacyVersion": "3.3.4",
+  "xrayVersion": "26.10.31",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "nginxRequired": false,
+  "port": 9443,
+  "userCount": 1,
+  "runtimePath": "<WORK>/cases/C-165/legacy-root/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "runtimeBytes": 1692,
+  "customDns": true,
+  "customRouting": true,
+  "customOutbounds": true,
+  "customItems": [
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"dns\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"routing\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"outbounds\" section is preserved but needs a manual merge review"
+    }
+  ],
+  "certFiles": [
+    {
+      "path": "fullchain.pem",
+      "sha256": "a3966d9e90a9c29b8850f74e765a7e82afcfc875327bf70761d6e9fdf84ba394",
+      "mode": "-rw-r--r--"
+    },
+    {
+      "path": "privkey.pem",
+      "sha256": "4a3ec3730504983f960fb2df35a1d68d640ff55d151fa3128ca0fc707f86882e",
+      "mode": "-rw-------"
+    }
+  ],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "<WORK>/cases/C-165/legacy-root/etc/systemd/system/nginx.service",
+      "present": true,
+      "sha256": "e5adc80da0909c7cafb425bf4af238a096a8954b04a693dc50bc4676de72c4b2",
+      "user": "root",
+      "execStart": "/usr/sbin/nginx -g daemon off;"
+    },
+    "xray": {
+      "path": "<WORK>/cases/C-165/legacy-root/etc/systemd/system/xray.service",
+      "present": true,
+      "sha256": "a319417ec339d311a33cc57d38a2c3fbbafdcd06c4c38b4e69515fb070df40db",
+      "user": "xray",
+      "group": "xray",
+      "execStart": "/usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json"
+    }
+  },
+  "entry": {
+    "path": "<WORK>/cases/C-165/legacy-root/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "<WORK>/cases/C-165/legacy-root/etc/idleleo/install.sh",
+    "sha256": "5b1ae9cb23230c17e3bcd99a908f79b3e3a2e301765d7b208a2e07a06a553640",
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "<WORK>/cases/C-165/legacy-root/etc/idleleo/install.sh",
+    "sha256": "5b1ae9cb23230c17e3bcd99a908f79b3e3a2e301765d7b208a2e07a06a553640"
+  },
+  "geoLegacyCron": true,
+  "projectCronLines": 3,
+  "certRenewalInventory": {
+    "domain": "203.0.113.10",
+    "scannedDomains": 0,
+    "cronSchedule": "0 4 * * *",
+    "inventoryComplete": false,
+    "otherRenewalWriters": [],
+    "blockers": [
+      "cron must provide a literal absolute HOME or IDLELEO_ACME_HOME"
+    ]
+  },
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [],
+  "findings": [],
+  "verdict": "convertible"
+}
+--- stderr ---
+

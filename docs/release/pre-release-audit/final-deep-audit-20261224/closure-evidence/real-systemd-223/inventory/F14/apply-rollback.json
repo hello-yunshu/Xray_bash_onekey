@@ -1,0 +1,13 @@
+{
+  "action": "rolled-back",
+  "backupPath": "/tmp/xray-gate/out-final/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "true (GNU coreutils) 9.7\nPackaged by Ubuntu (9.7-3ubuntu2.1)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Jim Meyering.",
+  "installPath": "/tmp/xray-gate/out-final/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:45363/manifest-rollback.json",
+  "newSha256": "913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3",
+  "newVersion": "0.3.1",
+  "platform": "linux-amd64",
+  "previousSha256": "68f805a6e8a96db565b09e91eac882a0714cdbd049f485973d7ff6379a4576c3",
+  "previousVersion": "0.3.0-rc.3-closure",
+  "schemaVersion": 1
+}

@@ -1,0 +1,8 @@
+local-client - - [24/Dec/2026 16:44:02] code 404, message File not found
+local-client - - [24/Dec/2026 16:44:02] "GET /.well-known/acme-challenge/probe HTTP/1.1" 404 -
+local-client - - [24/Dec/2026 16:44:02] "GET /.well-known/acme-challenge/EC9s06ODJ_RUASu5-gVpKHSOA5LbemycRVN4QqiAhpo HTTP/1.1" 200 -
+local-client - - [24/Dec/2026 16:44:02] "GET /.well-known/acme-challenge/EC9s06ODJ_RUASu5-gVpKHSOA5LbemycRVN4QqiAhpo HTTP/1.1" 200 -
+local-client - - [24/Dec/2026 16:44:02] "GET /.well-known/acme-challenge/EC9s06ODJ_RUASu5-gVpKHSOA5LbemycRVN4QqiAhpo HTTP/1.1" 200 -
+local-client - - [24/Dec/2026 16:44:08] "GET /.well-known/acme-challenge/W6sFnrfucJDGv-DV8niT_pGxLHzVfFaCSy7hWZrYizc HTTP/1.1" 200 -
+local-client - - [24/Dec/2026 16:44:08] "GET /.well-known/acme-challenge/W6sFnrfucJDGv-DV8niT_pGxLHzVfFaCSy7hWZrYizc HTTP/1.1" 200 -
+local-client - - [24/Dec/2026 16:44:08] "GET /.well-known/acme-challenge/W6sFnrfucJDGv-DV8niT_pGxLHzVfFaCSy7hWZrYizc HTTP/1.1" 200 -

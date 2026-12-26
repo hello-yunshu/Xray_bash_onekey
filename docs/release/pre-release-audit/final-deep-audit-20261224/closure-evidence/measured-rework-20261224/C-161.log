@@ -1,0 +1,195 @@
+matrix_id: C-161
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:40:44Z
+result: PASS
+
+assertions:
+  [PASS] prepare rc=0 before activate -- rc=0 err=
+  [PASS] bridge validate rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "state": "VALIDATED",
+  "xrayExit": 0,
+  "nginxExit": 0,
+  "candidateExit": 0,
+  "candidateStatusExit": 0,
+  "candidateInstalled": true,
+  "candidateMatchesMetadata": true,
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "rillStatus" err=
+  [PASS] bridge activate rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "state": "COMMITTED",
+  "entry": "<WORK>/cases/C-161/legacy-root/usr/bin/idleleo",
+  "entryLink": "<WORK>/cases/C-161/legacy-root/opt/idleleo/bin/idleleo",
+  "installedSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "removedCronLines": 1,
+  "retainedCronLines": [
+    "* * * * * /etc/idleleo/scrip err=
+  [PASS] entry switched to Go manager -- <WORK>/cases/C-161/legacy-root/opt/idleleo/bin/idleleo
+  [PASS] project cron taken over, user cron retained -- 17 3 * * * /bin/true user-job
+* * * * * /etc/idleleo/scripts/auto_update.sh >/dev/null 2>&1
+0 4 * * * /etc/idleleo/scripts/ssl_update.sh
+
+  [PASS] metadata export rc=0 after activate -- rc=0 err=
+  [PASS] bridge deactivate rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "state": "ROLLED_BACK",
+  "entry": "<WORK>/cases/C-161/legacy-root/usr/bin/idleleo",
+  "actions": [
+    "restored entry",
+    "restored project cron lines",
+    "archived manager metadata to <WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/snapshot/metadata.deactivated.json",
+    "archived identity sidecar to <WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/snapshot/identity.deactivated.json" err=
+  [PASS] entry restored to legacy install.sh -- <WORK>/cases/C-161/legacy-root/etc/idleleo/install.sh
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-161/legacy-root --lang en bridge prepare --candidate <WORK>/bin/idleleo-candidate --recovery <WORK>/bin/idleleo-recover --acknowledge-custom --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "convertible",
+  "planPath": "<WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "<WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "candidateVersion": "9.9.9（Go）",
+  "candidatePinned": false,
+  "recoverySha256": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6",
+  "metadataPath": "<WORK>/cases/C-161/legacy-root/etc/idleleo/v1/metadata.json",
+  "projectCronLines": 3,
+  "retainedCronLines": [
+    "* * * * * /etc/idleleo/scripts/auto_update.sh >/dev/null 2>&1",
+    "0 4 * * * /etc/idleleo/scripts/ssl_update.sh"
+  ],
+  "customItems": 3,
+  "customAcknowledged": true,
+  "permissionFixes": 0,
+  "rillStatus": "absent",
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "warnings": [
+    "custom-content:3 acknowledged for manual merge",
+    "candidate-unpinned: no --candidate-manifest given; sha256 a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f was computed locally and is not compared with a trusted release manifest",
+    "retained 2 legacy cron line(s) for jobs without a Go executor yet (auto_update.sh, ssl_update.sh)",
+    "degraded:auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-161/legacy-root --lang en bridge validate --xray <WORK>/cases/C-161/fake-xray --nginx <WORK>/cases/C-161/fake-nginx --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "VALIDATED",
+  "xrayExit": 0,
+  "nginxExit": 0,
+  "candidateExit": 0,
+  "candidateStatusExit": 0,
+  "candidateInstalled": true,
+  "candidateMatchesMetadata": true,
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}
+--- stderr ---
+
+
+=== command 3
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-161/legacy-root --lang en bridge activate --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "COMMITTED",
+  "entry": "<WORK>/cases/C-161/legacy-root/usr/bin/idleleo",
+  "entryLink": "<WORK>/cases/C-161/legacy-root/opt/idleleo/bin/idleleo",
+  "installedSha256": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f",
+  "removedCronLines": 1,
+  "retainedCronLines": [
+    "* * * * * /etc/idleleo/scripts/auto_update.sh >/dev/null 2>&1",
+    "0 4 * * * /etc/idleleo/scripts/ssl_update.sh"
+  ],
+  "deferredTasks": [],
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "serviceXray": "sandbox-not-queried",
+  "serviceNginx": "sandbox-not-queried",
+  "serviceEnabled": "sandbox-not-queried",
+  "timer": "sandbox-not-queried",
+  "permissionFixes": 0,
+  "certRenewalWriterHandedOff": false,
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}
+--- stderr ---
+
+
+=== command 4
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-161/legacy-root --lang en metadata export --out <WORK>/cases/C-161/export.json --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "<WORK>/cases/C-161/legacy-root/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "dd1fc7d67dcb97ff7904eb4bc94b6d5204cfca754f29c9a3c6db6c98e685aac4",
+  "metadataRuntimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "matchesMetadata": true,
+  "exportedAt": "2026-12-25T18:40:44Z",
+  "out": "<WORK>/cases/C-161/export.json"
+}
+--- stderr ---
+
+
+=== command 5
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-161/legacy-root --lang en bridge deactivate --export <WORK>/cases/C-161/export.json --container --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "state": "ROLLED_BACK",
+  "entry": "<WORK>/cases/C-161/legacy-root/usr/bin/idleleo",
+  "actions": [
+    "restored entry",
+    "restored project cron lines",
+    "archived manager metadata to <WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/snapshot/metadata.deactivated.json",
+    "archived identity sidecar to <WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/snapshot/identity.deactivated.json",
+    "kept the installed Go binary for a later re-activation"
+  ],
+  "exportPath": "<WORK>/cases/C-161/export.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "metadataArchive": "<WORK>/cases/C-161/legacy-root/var/lib/idleleo/bridge/snapshot/metadata.deactivated.json",
+  "rillUnchanged": true
+}
+--- stderr ---
+

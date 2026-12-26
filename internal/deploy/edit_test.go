@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -16,6 +17,19 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
+
+func tempEditPort(t *testing.T) int {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	port := ln.Addr().(*net.TCPAddr).Port
+	if err := ln.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return port
+}
 
 func editSandbox(t *testing.T) (root, configPath string, raw []byte) {
 	t.Helper()
@@ -118,9 +132,10 @@ func stubEditService(t *testing.T, fn func(ctx context.Context, args ...string) 
 
 func TestEditConfigWritesCandidateAndBackup(t *testing.T) {
 	root, configPath, old := editSandbox(t)
+	port := tempEditPort(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
 	report, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080}, NoRestart: true,
+		Root: root, Request: xraycfg.EditRequest{Port: port}, NoRestart: true,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -140,8 +155,8 @@ func TestEditConfigWritesCandidateAndBackup(t *testing.T) {
 	if err := json.Unmarshal(newBody, &rootCfg); err != nil {
 		t.Fatal(err)
 	}
-	if rootCfg.Inbounds[0].Port != 8080 {
-		t.Fatalf("port = %d, want 8080", rootCfg.Inbounds[0].Port)
+	if rootCfg.Inbounds[0].Port != port {
+		t.Fatalf("port = %d, want %d", rootCfg.Inbounds[0].Port, port)
 	}
 	if report.BackupDir == "" {
 		t.Fatal("edit must leave a backup directory")
@@ -166,7 +181,7 @@ func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
 	root, configPath, old := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
 	report, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080}, NoRestart: true,
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)}, NoRestart: true,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -202,7 +217,7 @@ func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
 	}
 
 	second, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8081}, NoRestart: true,
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)}, NoRestart: true,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -323,7 +338,7 @@ func TestEditClassifiesAPIFirstConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	report, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080}, DryRun: true,
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)}, DryRun: true,
 	})
 	if err != nil {
 		t.Fatalf("an api-first config must still be editable: %v", err)
@@ -336,7 +351,7 @@ func TestEditClassifiesAPIFirstConfig(t *testing.T) {
 func TestEditPlanMatchesDryRunAndApply(t *testing.T) {
 	root, _, _ := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
-	req := xraycfg.EditRequest{Port: 8080}
+	req := xraycfg.EditRequest{Port: tempEditPort(t)}
 	dry, err := EditConfig(context.Background(), EditSpec{Root: root, Request: req, DryRun: true})
 	if err != nil {
 		t.Fatal(err)
@@ -425,7 +440,7 @@ func TestEditConfigSelfCheckFailureWritesNothing(t *testing.T) {
 	root, configPath, old := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return errors.New("syntax error") })
 	_, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080}, NoRestart: true,
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)}, NoRestart: true,
 	})
 	if err == nil || !strings.Contains(err.Error(), "not changed") {
 		t.Fatalf("validation failure must abort the edit, got %v", err)
@@ -581,7 +596,7 @@ func TestEditConfigRestartFailureRollsBack(t *testing.T) {
 		return nil
 	})
 	_, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080},
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)},
 	})
 	if err == nil || !strings.Contains(err.Error(), "restored") {
 		t.Fatalf("restart failure must roll back, got %v", err)
@@ -609,7 +624,7 @@ func TestEditConfigRestartsOnSuccess(t *testing.T) {
 func TestEditConfigDryRunWritesNothing(t *testing.T) {
 	root, configPath, old := editSandbox(t)
 	report, err := EditConfig(context.Background(), EditSpec{
-		Root: root, Request: xraycfg.EditRequest{Port: 8080}, DryRun: true,
+		Root: root, Request: xraycfg.EditRequest{Port: tempEditPort(t)}, DryRun: true,
 	})
 	if err != nil {
 		t.Fatal(err)

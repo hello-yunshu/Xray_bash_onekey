@@ -73,8 +73,11 @@ type ShareLinkPrefs struct {
 // Reality origin. Metadata written before this field existed simply lacks it.
 type InstallSnapshot struct {
 	EngineVersion string `json:"engineVersion,omitempty"`
-	Port          int    `json:"port"`
-	RedirectPort  int    `json:"redirectPort,omitempty"`
+	// ShellVersion mirrors the non-secret shell_version field Bash keeps in
+	// install_config.json so a Go-managed install can round-trip to Bash.
+	ShellVersion string `json:"shellVersion,omitempty"`
+	Port         int    `json:"port"`
+	RedirectPort int    `json:"redirectPort,omitempty"`
 	// Host is the operator-visible public address used in share links
 	// (Bash install_config.json host). It is not exported to the runtime config.
 	Host        string   `json:"host,omitempty"`

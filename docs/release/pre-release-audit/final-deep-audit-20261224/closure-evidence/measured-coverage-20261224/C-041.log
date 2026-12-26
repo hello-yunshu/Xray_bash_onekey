@@ -1,0 +1,94 @@
+matrix_id: C-041
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:21Z
+result: PASS
+
+assertions:
+  [PASS] fail2ban status rc=0 installed -- rc=0 out={
+  "installed": true,
+  "jails": [
+    {
+      "name": "sshd",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    },
+    err=
+  [PASS] fail2ban banned rc=0 with IPs -- rc=0 out={
+  "installed": true,
+  "jails": [
+    {
+      "name": "sshd",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    }
+  ]
+}
+
+  [PASS] fail2ban-client invoked -- status
+status sshd
+status xray-nginx
+status sshd
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-041/root --lang en fail2ban status --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "installed": true,
+  "jails": [
+    {
+      "name": "sshd",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    },
+    {
+      "name": "xray-nginx",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    }
+  ],
+  "raw": "Status\n|- Number of jail:\t2\n`- Jail list:\tsshd, xray-nginx\n"
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-041/root --lang en fail2ban banned --jail sshd --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "installed": true,
+  "jails": [
+    {
+      "name": "sshd",
+      "currentlyBanned": 2,
+      "totalBanned": 2,
+      "bannedIPs": [
+        "203.0.113.7",
+        "203.0.113.8"
+      ]
+    }
+  ]
+}
+--- stderr ---
+

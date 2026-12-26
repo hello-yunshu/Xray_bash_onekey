@@ -479,7 +479,7 @@ func TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries(t *testin
 	if strings.Contains(text, i18n.T("en", "menu.category.2")) || strings.Contains(text, i18n.T("en", "menu.category.1")) {
 		t.Errorf("relay home still shows general category IA: %q", text)
 	}
-	if !strings.Contains(text, Version) {
+	if !strings.Contains(text, CurrentVersion()) {
 		t.Errorf("relay home version should be inline with its title: %q", text)
 	}
 	if !strings.Contains(text, i18n.T("en", "menu.relay.menu.info")) {
@@ -2537,7 +2537,7 @@ func TestTTYHelpWrapsByDisplayColumnsAndPreservesNonTTYOutput(t *testing.T) {
 
 		var pipeOut bytes.Buffer
 		printHelp(Options{Out: &pipeOut, TTY: false}, language)
-		if want := i18n.T(language, "help", Version); pipeOut.String() != want {
+		if want := i18n.T(language, "help", CurrentVersion()); pipeOut.String() != want {
 			t.Errorf("%s non-TTY help changed: got %q, want %q", language, pipeOut.String(), want)
 		}
 	}
@@ -3233,15 +3233,15 @@ func TestMenuInstallWarningRowKeepsNginxVersionInformational(t *testing.T) {
 
 func TestMenuHomeTitleKeepsVersionInlineWithinCommonWidths(t *testing.T) {
 	compact := menuHomeTitle("en", 40, "menu.title", false)
-	if displayColumns(compact) > 40 || !strings.Contains(compact, Version) || !strings.HasPrefix(compact, "Idleleo ") {
+	if displayColumns(compact) > 40 || !strings.Contains(compact, CurrentVersion()) || !strings.HasPrefix(compact, "Idleleo ") {
 		t.Fatalf("compact home title does not fit or include version: %q (%d columns)", compact, displayColumns(compact))
 	}
 	wide := menuHomeTitle("en", 80, "menu.title", false)
-	if displayColumns(wide) > 80 || !strings.Contains(wide, Version) || !strings.Contains(wide, i18n.T("en", "menu.title")) {
+	if displayColumns(wide) > 80 || !strings.Contains(wide, CurrentVersion()) || !strings.Contains(wide, i18n.T("en", "menu.title")) {
 		t.Fatalf("wide home title does not retain localized title and version: %q", wide)
 	}
 	compactRelay := menuHomeTitle("en", 40, "menu.home.title.relay", true)
-	if displayColumns(compactRelay) > 40 || !strings.Contains(strings.ToLower(compactRelay), "relay") || !strings.Contains(compactRelay, Version) {
+	if displayColumns(compactRelay) > 40 || !strings.Contains(strings.ToLower(compactRelay), "relay") || !strings.Contains(compactRelay, CurrentVersion()) {
 		t.Fatalf("compact relay title lost role or version: %q", compactRelay)
 	}
 }

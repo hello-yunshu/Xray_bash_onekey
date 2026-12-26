@@ -1,0 +1,463 @@
+== F09 go=/tmp/f-build-223/idleleo-linux-amd64 bash=/tmp/bash-v337 host=x86_64
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray generate --mode reality-balance --role primary --uuid eeeeeeee-4444-4444-8444-444444444444 --short-id abcd1234 --server-names example.com --out /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/config.json --nginx-out /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-nginx.conf --fragments-out /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/fragments --json (rc=0 0.01s)
+  stdout: {
+            "mode": "reality-balance",
+            "transport": "raw",
+            "port": 9443,
+            "publicPort": 443,
+            "listen": "0.0.0.0",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+                "email": "me@hey.run",
+                "flow": "xtls-rprx-vision",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+            "spiderX": "/assets/cofw3wal.css",
+            "shortId": "abcd1234",
+            "shortIds": [
+              "abcd1234"
+            ],
+            "privateKey": "PAALtVwTH1KTkzPOZGbHoJP5F0TYq5qDwzLTLGyCj84",
+            "publicKey": "MJ_yby9eCmv2-v-JCNRw-dGLeH3PrTs4H2wM4PuYwj8",
+            "serverName": "example.com",
+            "target": "example.com:443",
+            "shareUri": "vless://eeeeeeee-4444-4444-8444-444444444444@example.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=example.com&fp=chrome&pbk=MJ_yby9eCmv2-v-JCNRw-dGLeH3PrTs4H2wM4PuYwj8&sid=abcd1234&type=raw#idleleo-reality-balance",
+            "clashYaml": "proxies:\n  - name: \"idleleo-reality-balance\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: eeeeeeee-4444-4444-8444-444444444444\n    network: tcp\n    udp: true\n    tls: true\n    servername: example.com\n    flow: xtls-rprx-vision\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: MJ_yby9eCmv2-v-JCNRw-dGLeH3PrTs4H2wM4PuYwj8\n      short-id: abcd1234\n",
+            "nginxConf": "\nstream {\n    map $ssl_preread_protocol $is_valid_protocol {\n        #TLSv1.2    1;\n        TLSv1.3    1;\n        default    0;\n    }\n\n    map $ssl_preread_server_name $sni_upstream {\n        include /etc/idleleo/conf/nginx/*.serverNames;\n        default deny;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $final_upstream {\n        # 格式：上游名称:协议标记 => 最终上游\n        ~^reality:1$     reality;\n        default          deny;\n    }\n\n    map $final_upstream $is_abnormal {\n        deny    1;\n        default 0;\n    }\n\n    map \"$sni_upstream:$is_valid_protocol\" $error_type {\n        ~^reality:0$     \"tls_error\";\n        ~^deny:1$        \"sni_error\";\n        ~^deny:0$        \"tls_sni_error\";\n        default          \"other_error\";\n    }\n\n    map $error_type $is_tls_error {\n        \"tls_error\"      1;\n        #\"tls_sni_error\"  1;\n        default          0;\n    }\n\n    map $error_type $is_sni_error {\n        \"sni_error\"      1;\n        \"tls_sni_error\"  1;\n        default          0;\n    }\n\n    upstream reality {\n        include /etc/idleleo/conf/nginx/*.realityServers;\n    }\n\n    upstream deny {\n        server 127.0.0.1:9403;\n    }\n\n    log_format tls_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    log_format sni_error_log '$remote_addr [$time_local] \"$ssl_preread_server_name\" '\n                             '$ssl_preread_protocol $status';\n\n    server {\n        listen 443 reuseport so_keepalive=on backlog=65535;\n        proxy_pass $final_upstream;\n        ssl_preread on;\n        proxy_connect_timeout 5s;\n        proxy_timeout 300s;\n        access_log /usr/local/nginx/logs/tls_error.log tls_error_log buffer=8k flush=3s if=$is_tls_error;\n        access_log /usr/local/nginx/logs/sni_error.log sni_error_log buffer=8k flush=3s if=$is_sni_error;\n    }\n}\n",
+            "nginxFragments": {
+              "03-isolate.conf": "# isolate 策略 - 由 SNI Guard 自动生成，未知 SNI 流量回落到此 server 触发 TLS alert\nserver {\n    listen 127.0.0.1:9403 ssl;\n    ssl_reject_handshake on;\n    access_log off;\n    error_log /dev/null;\n}\n",
+              "127.0.0.1.realityServers": "server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;\n",
+              "example.com.serverNames": "example.com reality;\n"
+            },
+            "balanceRole": "primary",
+            "warnings": []
+          }
+PASS generate reality-balance rc=0 {
+  "mode": "reality-balance",
+  "transport": "raw",
+  "port": 9443,
+  "publicPort": 443,
+  "listen": "0.0.0.0",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+      "email": "me@hey.run",
+      "flow": "xtls-rprx-vision",
+      "level": 0,
+      "primary"
+PASS generated loopback fragment has weight 50 server 127.0.0.1:9443 weight=50 max_fails=2 fail_timeout=10;
+
+$ /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/sbin/nginx -t -p /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/ -c /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf (rc=0 0.02s)
+  stderr: nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf syntax is ok
+          nginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf test is successful
+PASS real nginx -t accepts the generated Reality install nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf test is successful
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance list --upstream reality (rc=0 0.01s)
+  stdout: 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+PASS reality balance list rc=0 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+
+PASS reality list has exactly the loopback backend 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+
+PASS reality list TSV host/port/weight 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+PASS reality list TSV file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance list --upstream reality --json (rc=0 0.01s)
+  stdout: {
+            "upstream": "reality",
+            "backends": [
+              {
+                "host": "127.0.0.1",
+                "port": 9443,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"
+              }
+            ],
+            "changed": false,
+            "probed": false,
+            "warnings": []
+          }
+PASS list json upstream reality
+PASS list json changed/probed are false 
+PASS list json has no warnings []
+PASS list json loopback entry [{"host": "127.0.0.1", "port": 9443, "weight": 50, "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"}]
+PASS list never mutates the config tree 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.2 --port 8443 --weight 60 --json (rc=0 0.03s)
+  stdout: {
+            "upstream": "reality",
+            "backends": [
+              {
+                "host": "10.0.0.2",
+                "port": 8443,
+                "weight": 60,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers"
+              },
+              {
+                "host": "127.0.0.1",
+                "port": 9443,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"
+              }
+            ],
+            "changed": true,
+            "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers",
+            "probed": false,
+            "warnings": [
+              "no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10",
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS balance add rc=0 {
+  "upstream": "reality",
+  "backends": [
+    {
+      "host": "10.0.0.2",
+      "port": 8443,
+      "weight": 60,
+      "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers"
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 
+PASS go fragment bytes server 10.0.0.2:8443 weight=60 max_fails=2 fail_timeout=10;
+
+PASS fragment mode is 0644 0o644
+PASS add json changed=true 
+PASS add json file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers
+PASS add json probed=false 
+PASS add json backends sorted ['10.0.0.2', '127.0.0.1']
+PASS add warns about the skipped probe ['no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10', "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]
+PASS add warns about the skipped reload ['no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10', "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]
+PASS add mutates the config tree 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 192.168.3.223 --port 55445 --probe --json (rc=0 0.04s)
+  stdout: {
+            "upstream": "reality",
+            "backends": [
+              {
+                "host": "10.0.0.2",
+                "port": 8443,
+                "weight": 60,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers"
+              },
+              {
+                "host": "127.0.0.1",
+                "port": 9443,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"
+              },
+              {
+                "host": "192.168.3.223",
+                "port": 55445,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/192.168.3.223.realityServers"
+              }
+            ],
+            "changed": true,
+            "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/192.168.3.223.realityServers",
+            "probed": true,
+            "warnings": [
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS probe add rc=0 {
+  "upstream": "reality",
+  "backends": [
+    {
+      "host": "10.0.0.2",
+      "port": 8443,
+      "weight": 60,
+      "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx
+PASS probe add reports probed=true 
+PASS probe add omits the no-probe warning ["managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"]
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 192.168.3.223 (rc=0 0.03s)
+  stdout: 10.0.0.2	8443	60	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers
+          127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+          changed: upstream=reality file=/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/192.168.3.223.realityServers probed=false
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+PASS probe backend cleaned up 10.0.0.2	8443	60	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers
+127.0.0.1	9443	50	/tmp/evide
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.2 --port 8443 --weight 60 (rc=1 0.04s)
+  stderr: 操作失败：a backend for host 10.0.0.2 already exists in /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers; remove it first
+PASS duplicate host rc=1 操作失败：a backend for host 10.0.0.2 already exists in /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers; remove it first
+
+PASS duplicate add leaves the tree unchanged 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 10.0.0.2 --port 8443 --json (rc=0 0.03s)
+  stdout: {
+            "upstream": "reality",
+            "backends": [
+              {
+                "host": "127.0.0.1",
+                "port": 9443,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"
+              }
+            ],
+            "changed": true,
+            "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers",
+            "probed": false,
+            "warnings": [
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS remove deletes the fragment {
+  "upstream": "reality",
+  "backends": [
+    {
+      "host": "127.0.0.1",
+      "port": 9443,
+      "weight": 50,
+      "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/e
+PASS remove json changed/file 
+PASS remove json keeps only loopback 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 10.0.0.2 --port 8443 (rc=1 0.03s)
+  stderr: 操作失败：no backend file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers; check 'xray balance list --upstream reality'
+PASS second remove rc=1 操作失败：no backend file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.2.realityServers; check 'xray balance list --upstream reality'
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 127.0.0.1 (rc=1 0.04s)
+  stderr: 操作失败：refusing to remove the managed 127.0.0.1 backend: it is the local Xray front this install owns
+PASS remove loopback rc=1 操作失败：refusing to remove the managed 127.0.0.1 backend: it is the local Xray front this install owns
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.3 --port 443 (rc=1 0.03s)
+  stderr: 操作失败：port 443 is reserved by the managed install (443/9403/9404/9443/9444)
+PASS reserved port rc=1 操作失败：port 443 is reserved by the managed install (443/9403/9404/9443/9444)
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host bad host --port 8443 (rc=1 0.04s)
+  stderr: 操作失败：invalid backend host "bad host": expected an IPv4 address, DNS name or IPv6 address
+PASS invalid host rc=1 操作失败：invalid backend host "bad host": expected an IPv4 address, DNS name or IPv6 address
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.3 --port 0 (rc=1 0.03s)
+  stderr: 操作失败：backend port must be between 1 and 65535
+PASS port zero rc=1 操作失败：backend port must be between 1 and 65535
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.3 --port 65536 (rc=1 0.04s)
+  stderr: 操作失败：backend port must be between 1 and 65535
+PASS port too high rc=1 操作失败：backend port must be between 1 and 65535
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.3 --port 8443 --weight 101 (rc=1 0.03s)
+  stderr: 操作失败：backend weight must be between 0 and 100
+PASS weight too high rc=1 操作失败：backend weight must be between 0 and 100
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.3 --port 8443 --weight -1 (rc=1 0.03s)
+  stderr: 操作失败：backend weight must be between 0 and 100
+PASS weight negative rc=1 操作失败：backend weight must be between 0 and 100
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance list --upstream nope (rc=1 0.03s)
+  stderr: 操作失败：upstream "nope" is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary
+PASS unknown upstream rc=1 操作失败：upstream "nope" is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.3 --port abc (rc=2 0.03s)
+  stdout: Idleleo · Xray 管理器 0.3.0-rc.3-measured-rework-20261226
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS non-integer port exits 2 Idleleo · Xray 管理器 0.3.0-rc.3-measured-rework-20261226
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --host 10.0.0.9 --port 8443 (rc=2 0.03s)
+  stdout: Idleleo · Xray 管理器 0.3.0-rc.3-measured-rework-20261226
+          用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+          
+          命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+          
+          节点与分享：xray generate、xray share、xray relay、show
+          用户管理：xray user list|add|remove|uuid、xray config edit
+          网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+          证书管理：xray cert status|issue|renew|clear（HTTP-01/DNS-01、EAB）、schedule
+          运行与诊断：status、ops summary、doctor、service、container、stats [--reset --yes]、xray logs、speedtest
+          维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+          系统设置：language show|set、rill status|verify|diagnose|timeline|mode|route-stage|auto|fuse-ack|install|uninstall
+          
+          危险操作沿用 CLI 的权限、预检、确认和事务保护。
+PASS missing --upstream exits 2 Idleleo · Xray 管理器 0.3.0-rc.3-measured-rework-20261226
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance list --upstream reality --bogus (rc=2 0.01s)
+  stderr: unknown flag: --bogus
+PASS unknown balance flag exits 2 unknown flag: --bogus
+
+PASS all rejected commands leave the config tree unchanged 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.9 --port 8443 (rc=0 0.03s)
+  stdout: 10.0.0.9	8443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.9.realityServers
+          127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+          changed: upstream=reality file=/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.9.realityServers probed=false
+          warning=no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+PASS prepare 10.0.0.9 backend 10.0.0.9	8443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.9.realityServers
+127.0.0.1	9443	50	/tmp/evide
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 10.0.0.9 --port 9999 (rc=1 0.03s)
+  stderr: 操作失败：/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.9.realityServers has no server on port 9999; refusing to remove the wrong backend
+PASS wrong-port remove rc=1 操作失败：/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.9.realityServers has no server on port 9999; refusing to remove the wrong backend
+
+PASS wrong-port remove keeps the file 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 10.0.0.8 --port 8443 (rc=1 0.03s)
+  stderr: 操作失败：no backend file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.8.realityServers; check 'xray balance list --upstream reality'
+PASS missing-file remove rc=1 操作失败：no backend file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.8.realityServers; check 'xray balance list --upstream reality'
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 10.0.0.9 (rc=0 0.03s)
+  stdout: 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+          changed: upstream=reality file=/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.9.realityServers probed=false
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+PASS cleanup 10.0.0.9 backend 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+changed: upstream=reality 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.7 --port 8443 (rc=1 0.05s)
+  stderr: 操作失败：nginx -t rejected the configuration (exit 1): 2026/12/26 14:45:36 [emerg] 2800226#2800226: unknown directive "bogus_directive" in /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf:7
+          nginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf test failed; the new backend file was removed
+PASS broken nginx makes add fail 操作失败：nginx -t rejected the configuration (exit 1): 2026/12/26 14:45:36 [emerg] 2800226#2800226: unknown directive "bogus_directive" in /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf:7
+nginx: configuration fi
+PASS failed nginx -t removes the new fragment 
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance add --upstream reality --host 10.0.0.7 --port 8443 (rc=0 0.03s)
+  stdout: 10.0.0.7	8443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.7.realityServers
+          127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+          changed: upstream=reality file=/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.7.realityServers probed=false
+          warning=no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+PASS restored nginx lets the same add succeed 10.0.0.7	8443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.7.realityServers
+127.0.0.1	9443	50	/tmp/evide
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance remove --upstream reality --host 10.0.0.7 (rc=0 0.03s)
+  stdout: 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+          changed: upstream=reality file=/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/10.0.0.7.realityServers probed=false
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root xray generate --mode tls --transport ws --domain example.com --port 443 --uuid eeeeeeee-4444-4444-8444-444444444444 --out /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/config.json --nginx-out /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-server.conf --fragments-out /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/fragments --json (rc=0 0.01s)
+  stdout: {
+            "mode": "tls",
+            "transport": "ws",
+            "port": 10000,
+            "publicPort": 443,
+            "listen": "127.0.0.1",
+            "users": [
+              {
+                "index": 0,
+                "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+                "email": "me@hey.run",
+                "level": 0,
+                "primary": true
+              }
+            ],
+            "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+            "privateKey": "",
+            "publicKey": "",
+            "serverName": "example.com",
+            "shareUri": "vless://eeeeeeee-4444-4444-8444-444444444444@example.com:443?encryption=none&security=tls&sni=example.com&type=ws&path=/b875fd68210/&host=example.com#idleleo-tls",
+            "clashYaml": "proxies:\n  - name: \"idleleo-tls\"\n    type: vless\n    server: example.com\n    port: 443\n    uuid: eeeeeeee-4444-4444-8444-444444444444\n    network: ws\n    udp: true\n    tls: true\n    servername: example.com\n    ws-opts:\n      path: /b875fd68210/\n      headers:\n        Host: example.com\n",
+            "nginxConf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 443 ssl reuseport;\n    listen [::]:443 ssl reuseport;\n    http2 on;\n    listen 443 quic reuseport;\n    listen [::]:443 quic reuseport;\n\n    set_real_ip_from      127.0.0.1;\n    real_ip_header        X-Forwarded-For;\n    real_ip_recursive     on;\n    ssl_certificate       /etc/idleleo/cert/xray.crt;\n    ssl_certificate_key   /etc/idleleo/cert/xray.key;\n    ssl_protocols         TLSv1.3;\n    ssl_ciphers           ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305;\n    ssl_ecdh_curve        X25519:prime256v1:secp384r1;\n    server_name           example.com;\n    root /var/www/html;\n    error_page 403 https://hey.run/helloworld;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 1d;\n    ssl_session_tickets off;\n    ssl_early_data on;\n    ssl_prefer_server_ciphers on;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n\n    location /b875fd68210/ {\n        proxy_redirect off;\n        proxy_http_version 1.1;\n        proxy_connect_timeout 60s;\n        proxy_send_timeout 720m;\n        proxy_read_timeout 720m;\n        proxy_buffering off;\n        client_max_body_size 0;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $http_host;\n        proxy_pass http://xray-ws-server;\n    }\n\n    location / {\n        return 403;\n    }\n}\n",
+            "nginxFragments": {
+              "01-xray-80.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nserver {\n    listen 80;\n    listen [::]:80;\n    server_name example.com;\n\n    location ^~ /.well-known/acme-challenge/ {\n        root /etc/idleleo/conf;\n        default_type \"text/plain\";\n        allow all;\n    }\n    location = /.well-known/acme-challenge/ {\n        return 404;\n    }\n\n    location / {\n        return 301 https://example.com$request_uri;\n    }\n}\n",
+              "02-xray-server.conf": "# Managed by Xray_bash_onekey (Go). Do not edit by hand.\nupstream xray-ws-server {\n    include /etc/idleleo/conf/nginx/*.wsServers;\n}\n\n",
+              "127.0.0.1.wsServers": "server 127.0.0.1:10000 weight=50 max_fails=2 fail_timeout=10;\n"
+            },
+            "warnings": []
+          }
+PASS generate TLS ws rc=0 {
+  "mode": "tls",
+  "transport": "ws",
+  "port": 10000,
+  "publicPort": 443,
+  "listen": "127.0.0.1",
+  "users": [
+    {
+      "index": 0,
+      "uuid": "eeeeeeee-4444-4444-8444-444444444444",
+      "email": "me@hey.run",
+      "level": 0,
+$ /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/sbin/nginx -t -p /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/ -c /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/conf/nginx.conf (rc=0 0.01s)
+  stderr: nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/conf/nginx.conf syntax is ok
+          nginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/conf/nginx.conf test is successful
+PASS real nginx -t accepts the TLS ws install nginx: the configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/usr/local/nginx/conf/nginx.conf test is successful
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root xray balance add --upstream reality --host 10.0.0.6 --port 8443 (rc=1 0.03s)
+  stderr: 操作失败：upstream "reality" is not available on a TLS install; use ws, grpc or xhttp
+PASS TLS install refuses the reality upstream 操作失败：upstream "reality" is not available on a TLS install; use ws, grpc or xhttp
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root xray balance add --upstream ws --host 10.0.0.5 --port 8443 --weight 60 --json (rc=0 0.02s)
+  stdout: {
+            "upstream": "ws",
+            "backends": [
+              {
+                "host": "10.0.0.5",
+                "port": 8443,
+                "weight": 60,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/10.0.0.5.wsServers"
+              },
+              {
+                "host": "127.0.0.1",
+                "port": 10000,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/127.0.0.1.wsServers"
+              }
+            ],
+            "changed": true,
+            "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/10.0.0.5.wsServers",
+            "probed": false,
+            "warnings": [
+              "no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10",
+              "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+            ]
+          }
+PASS TLS ws add writes .wsServers {
+  "upstream": "ws",
+  "backends": [
+    {
+      "host": "10.0.0.5",
+      "port": 8443,
+      "weight": 60,
+      "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/10.0.0.5.wsServers"
+    },
+ 
+PASS TLS add json upstream/changed 
+PASS TLS backends sorted ['10.0.0.5', '127.0.0.1']
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root xray balance remove --upstream ws --host 10.0.0.5 (rc=0 0.02s)
+  stdout: 127.0.0.1	10000	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/127.0.0.1.wsServers
+          changed: upstream=ws file=/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/10.0.0.5.wsServers probed=false
+          warning=managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually
+PASS TLS ws remove deletes the fragment 127.0.0.1	10000	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/tls-root/etc/idleleo/conf/nginx/127.0.0.1.wsServers
+changed: upstream=ws file=/tmp/evidence-final-223-c1f7678/inventory/F09/f0
+PASS Bash fm_create_server_file is byte-identical to Go bash=7326cff48f5cdcf673fd1a038ad051e2f523d286f6e2f000234822e84fd72ae3 go=7326cff48f5cdcf673fd1a038ad051e2f523d286f6e2f000234822e84fd72ae3
+PASS Bash fm_delete_file removes the loopback (no guard) 
+$ /tmp/f-build-223/idleleo-linux-amd64 --lang en --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-metadata xray balance add --upstream reality --host 10.0.0.9 --port 8443 (rc=3 0.03s)
+  stderr: not installed: manager metadata is missing; read-only commands create no files
+PASS root without metadata exits 3 not installed: manager metadata is missing; read-only commands create no files
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-anchor xray balance add --upstream reality --host 10.0.0.9 --port 8443 (rc=1 0.03s)
+  stderr: 操作失败：this install is not a managed Nginx front for upstream "reality": lstat /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-anchor/etc/idleleo/conf: no such file or directory
+PASS root without the upstream anchor fails 操作失败：this install is not a managed Nginx front for upstream "reality": lstat /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-anchor/etc/idleleo/conf: no such file or directory
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-nginx xray balance add --upstream reality --host 10.0.0.9 --port 8443 (rc=1 0.03s)
+  stderr: 操作失败：stat /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-nginx/usr/local/nginx/sbin/nginx: no such file or directory; the new backend file was removed
+PASS root without nginx removes the new fragment 操作失败：stat /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/gate-no-nginx/usr/local/nginx/sbin/nginx: no such file or directory; the new backend file was removed
+
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance list --upstream reality (rc=0 0.01s)
+  stdout: 127.0.0.1	9443	50	/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers
+$ /tmp/f-build-223/idleleo-linux-amd64 --root /tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root xray balance list --upstream reality --json (rc=0 0.01s)
+  stdout: {
+            "upstream": "reality",
+            "backends": [
+              {
+                "host": "127.0.0.1",
+                "port": 9443,
+                "weight": 50,
+                "file": "/tmp/evidence-final-223-c1f7678/inventory/F09/f09-work/reality-root/etc/idleleo/conf/nginx/127.0.0.1.realityServers"
+              }
+            ],
+            "changed": false,
+            "probed": false,
+            "warnings": []
+          }
+PASS repeated list commands never mutate the tree 

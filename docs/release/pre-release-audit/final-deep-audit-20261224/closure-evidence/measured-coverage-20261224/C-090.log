@@ -1,0 +1,41 @@
+matrix_id: C-090
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:28Z
+result: PASS
+
+assertions:
+  [PASS] unban rc=0 -- rc=0 out={
+  "jail": "sshd",
+  "ip": "203.0.113.7",
+  "wasBanned": true,
+  "unbanned": true,
+  "remainingIPs": [
+    "203.0.113.8"
+  ],
+  "alreadyAbsent": false
+}
+ err=
+  [PASS] unban issued fail2ban-client set unbanip -- status
+status sshd
+set sshd unbanip 203.0.113.7
+status sshd
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-090/root --lang en fail2ban unban --jail sshd --ip 203.0.113.7 --json
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "jail": "sshd",
+  "ip": "203.0.113.7",
+  "wasBanned": true,
+  "unbanned": true,
+  "remainingIPs": [
+    "203.0.113.8"
+  ],
+  "alreadyAbsent": false
+}
+--- stderr ---
+

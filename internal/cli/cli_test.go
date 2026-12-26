@@ -273,7 +273,7 @@ func snapshot(t *testing.T, root string) map[string]string {
 }
 
 func TestVersionHelpAndNoTTY(t *testing.T) {
-	if code, out, _ := run(t, "version"); code != 0 || !strings.Contains(out, "phase04") {
+	if code, out, _ := run(t, "version"); code != 0 || !strings.Contains(out, CurrentVersion()) {
 		t.Fatalf("version: %d %q", code, out)
 	}
 	if code, out, _ := run(t, "--help"); code != 0 || !strings.Contains(out, "status") {
@@ -355,7 +355,7 @@ func TestHelpListsEveryTopLevelCommand(t *testing.T) {
 	}
 	for _, want := range []string{
 		"xray generate", "xray share", "xray relay", "xray user", "xray install",
-		"xray cert status|issue|renew|clear", "recover", "0.2.0-phase04",
+		"xray cert status|issue|renew|clear", "recover", CurrentVersion(),
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("help is missing %q:\n%s", want, out)

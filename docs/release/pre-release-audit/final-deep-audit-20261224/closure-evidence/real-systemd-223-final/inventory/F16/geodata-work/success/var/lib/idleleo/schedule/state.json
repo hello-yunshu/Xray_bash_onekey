@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "lastRun": "2026-12-24T10:20:43Z",
+  "runs": 2,
+  "jobs": {
+    "geodata-refresh": {
+      "lastRun": "2026-12-24T10:20:43Z",
+      "result": "ok",
+      "detail": "geoip.dat=381 bytes geosite.dat=631 bytes version=good; xray binary unavailable; skipped staged asset pre-validation; sandbox root, no service reload"
+    }
+  }
+}

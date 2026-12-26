@@ -1,0 +1,2 @@
+time=2026-12-24T16:44:02.561+08:00 level=INFO msg="Registering the account." email=acme@idleleo.example
+操作失败：acme: error: 403 :: POST :: https://127.0.0.1:14000/sign-me-up :: urn:ietf:params:acme:error:externalAccountRequired :: ACME server policy requires newAccount requests must include a value for the 'externalAccountBinding' field (this CA requires external account binding; pass --eab-kid and --eab-hmac or set IDLELEO_ACME_EAB_KID/IDLELEO_ACME_EAB_HMAC)

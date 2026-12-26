@@ -1,0 +1,42 @@
+matrix_id: C-388
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:44Z
+result: PASS
+
+assertions:
+  [PASS] cert status rc=0 -- rc=0 err= out={
+  "certificate": {
+    "certificateFile": "<WORK>/cases/C-388<HOME>/etc/idleleo/cert/xray.crt",
+    "keyFile": "<WORK>/cases/C-388<HOME>/etc/idleleo/cert/xray.key",
+    "
+  [PASS] cert status reports certificate path/expiry -- {"certificate": {"certificateFile": "<WORK>/cases/C-388<HOME>/etc/idleleo/cert/xray.crt", "keyFile": "<WORK>/cases/C-388<HOME>/etc/idleleo/cert/xray.key", "notBefore": "2026-12-24T13:06:00Z", "notAfter": "2026-12-26T13:06:00Z", "renewAt": "2026-11-26T13:06:00Z", "renewBef
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-388/root --lang en xray cert status --json
+exit_code: 0
+--- stdout ---
+{
+  "certificate": {
+    "certificateFile": "<WORK>/cases/C-388<HOME>/etc/idleleo/cert/xray.crt",
+    "keyFile": "<WORK>/cases/C-388<HOME>/etc/idleleo/cert/xray.key",
+    "notBefore": "2026-12-24T13:06:00Z",
+    "notAfter": "2026-12-26T13:06:00Z",
+    "renewAt": "2026-11-26T13:06:00Z",
+    "renewBefore": "720h0m0s",
+    "elapsedDays": 0,
+    "remainingDays": 1,
+    "due": true,
+    "expired": false,
+    "reason": "renew window reached (expires in 48h0m0s)"
+  },
+  "keyPresent": true,
+  "renewal": {
+    "configured": false,
+    "jobEnabled": false,
+    "timer": "not-installed",
+    "alert": false
+  }
+}
+--- stderr ---
+

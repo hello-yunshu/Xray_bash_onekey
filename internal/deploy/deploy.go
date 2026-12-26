@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/buildinfo"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/container"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/nginx"
@@ -531,6 +532,11 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// A failed install or reinstall must be able to return to exactly this
 	// state; if it cannot, the error must say so instead of pretending success.
 	targets := []string{configPath, installedBin, unitPath, metaPath, identityPath}
+	if legacyConfigPath, legacyPathErr := paths.Join(store.LegacyInstallConfigRel, false); legacyPathErr == nil {
+		if _, statErr := os.Lstat(legacyConfigPath); statErr == nil {
+			targets = append(targets, legacyConfigPath)
+		}
+	}
 	targets = append(targets, nginxFiles...)
 	backups, err := captureFiles(targets)
 	if err != nil {
@@ -759,6 +765,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		}
 		meta.Install = &store.InstallSnapshot{
 			EngineVersion: engineVersion(ctx, installedBin),
+			ShellVersion:  buildinfo.Current(),
 			Port:          port,
 			RedirectPort:  effectiveRedirectPort,
 			Host:          publicShareHost(spec, serverNames, target),
@@ -800,6 +807,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		return fail(err)
 	}
 	if err := writeFileAtomic(metaPath, metaBytes, store.MetadataFileMode); err != nil {
+		return fail(err)
+	}
+	if _, err := store.SyncLegacyShellVersion(paths, buildinfo.Current()); err != nil {
 		return fail(err)
 	}
 

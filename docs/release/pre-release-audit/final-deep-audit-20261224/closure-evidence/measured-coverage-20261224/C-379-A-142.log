@@ -1,0 +1,39 @@
+matrix_id: C-379-A-142
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:08:28Z
+result: PASS
+
+assertions:
+  [PASS] service stop rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "action": "stop",
+  "unit": "xray.service",
+  "systemctl": "systemctl stop xray.service",
+  "exitCode": 0
+}
+ err=
+  [PASS] service stop structured or status text -- {
+  "schemaVersion": 1,
+  "action": "stop",
+  "unit": "xray.service",
+  "systemctl": "systemctl stop xray.service",
+  "exitCode": 0
+}
+
+  [PASS] systemctl stop invoked -- stop xray.service
+
+
+=== command 1 (service stop with isolated systemctl)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/C-379-A-142/rootns-wrapper.sh /tmp/xa-measured-work/cases/C-379-A-142/ns-base /bin/sh /tmp/xa-measured-work/cases/C-379-A-142/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "action": "stop",
+  "unit": "xray.service",
+  "systemctl": "systemctl stop xray.service",
+  "exitCode": 0
+}
+--- stderr ---
+

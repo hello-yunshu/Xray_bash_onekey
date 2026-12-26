@@ -1,0 +1,83 @@
+matrix_id: C-371-A-116
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:20Z
+result: PASS
+
+assertions:
+  [PASS] config edit grpc path rc=0 -- rc=0 err= out={
+  "mode": "none",
+  "transport": "grpc",
+  "changed": [
+    "grpc-service-name"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.grpcSettings.serviceName"
+  ],
+  "configPath": "/tmp/xa-measured-rewo
+  [PASS] grpc path persisted -- {
+  "dns": {
+    "disableCache": false,
+    "servers": [
+      "https+local://dns.google/dns-query",
+      "https+local://cloudflare-dns.com/dns-query",
+      "https+local://doh.opendns.com/dns-query"
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-371-A-116<HOME> --lang en xray config edit --path <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json --grpc-service-name edit-grpc --no-restart --no-probe --yes --container --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "none",
+  "transport": "grpc",
+  "changed": [
+    "grpc-service-name"
+  ],
+  "diff": [
+    "inbounds[0].streamSettings.grpcSettings.serviceName"
+  ],
+  "configPath": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "4c240571aae8232bcc35dd6b7c7b76e81e9ba87a93c99bd4a797aba20433a0a8",
+  "newSha256": "de8913ab8a5bcf132f40973e82aaaca1a640c3f200a238941ddfbc517852af74",
+  "backupDir": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/backup/edit-20261225T184220",
+  "noChanges": false,
+  "noRestart": true,
+  "noProbe": true,
+  "freedomAllowRule": "added",
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@127.0.0.1:24448?encryption=none&security=none&type=grpc&serviceName=edit-grpc#idleleo-none",
+  "tlsSystemTrusted": false,
+  "disconnect": false,
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-371-A-116<HOME>/etc/idleleo/backup/edit-20261225T184220; --no-freedom-allow-rule opts out"
+  ],
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "<WORK>/cases/C-371-A-116<HOME>/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "4c240571aae8232bcc35dd6b7c7b76e81e9ba87a93c99bd4a797aba20433a0a8",
+    "newSha256": "de8913ab8a5bcf132f40973e82aaaca1a640c3f200a238941ddfbc517852af74",
+    "changed": [
+      "grpc-service-name"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "none: no live session is dropped",
+    "validationSteps": [
+      "xray -test"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "f6244229bd3e7b90"
+  }
+}
+--- stderr ---
+

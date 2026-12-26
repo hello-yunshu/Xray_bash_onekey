@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-24T10:20:24Z",
+      "detail": "server=127.0.0.1:40533 bytes=452",
+      "job": "stats-collect",
+      "result": "ok"
+    }
+  ],
+  "root": "/tmp/xray-gate/evfinal/inventory/F15/stats-work/schedule-root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-24T10:20:24Z"
+}

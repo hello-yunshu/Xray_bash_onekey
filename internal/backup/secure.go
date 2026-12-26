@@ -62,6 +62,39 @@ func securePath(root, rel string, forWrite bool) (string, error) {
 	return cur, nil
 }
 
+// securePathAllowLeafSymlink resolves rel under root and rejects symlinks in
+// every parent component, but accepts a symlink at the final component. It is
+// used for the small allowlist of managed symlinks (for example the Xray geo
+// share link) so a restore can replace an existing managed link in place.
+func securePathAllowLeafSymlink(root, rel string) (string, error) {
+	clean, err := cleanRel(rel)
+	if err != nil {
+		return "", err
+	}
+	parts := strings.Split(clean, "/")
+	cur := root
+	for i, part := range parts {
+		cur = filepath.Join(cur, part)
+		last := i == len(parts)-1
+		fi, statErr := os.Lstat(cur)
+		if statErr != nil {
+			if errors.Is(statErr, os.ErrNotExist) {
+				return cur, nil
+			}
+			return "", statErr
+		}
+		if !last {
+			if fi.Mode()&os.ModeSymlink != 0 {
+				return "", fmt.Errorf("symlink refused: %s", cur)
+			}
+			if !fi.IsDir() {
+				return "", fmt.Errorf("unsafe parent: %s", cur)
+			}
+		}
+	}
+	return cur, nil
+}
+
 // secureMkdirAll creates rel under root one component at a time, refusing to
 // pass through an existing symlink.
 func secureMkdirAll(root, rel string, mode os.FileMode) (string, error) {

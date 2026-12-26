@@ -28,7 +28,7 @@ var modernFront = xraycfg.NginxCapabilities{HTTP2Directive: true, HTTP3: true, S
 func TestD02UnprobedTLSFrontKeepsModernParityDefault(t *testing.T) {
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
-		Port: 10080, WSPort: 10080,
+		Port: tempEditPort(t), WSPort: tempEditPort(t),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -47,7 +47,7 @@ func TestD02UnprobedTLSFrontKeepsModernParityDefault(t *testing.T) {
 func TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic(t *testing.T) {
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
-		Port: 10080, WSPort: 10080,
+		Port: tempEditPort(t), WSPort: tempEditPort(t),
 		FrontNginx: xraycfg.NginxCapabilities{Probed: true},
 	})
 	if err != nil {
@@ -79,7 +79,7 @@ func TestD02LegacyTLSFrontOmitsHttp2DirectiveAndQuic(t *testing.T) {
 func TestD02ModernTLSFrontRendersHttp2AndQuic(t *testing.T) {
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
-		Port: 10080, WSPort: 10080, FrontNginx: modernFront,
+		Port: tempEditPort(t), WSPort: tempEditPort(t), FrontNginx: modernFront,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -104,7 +104,7 @@ func TestD02ModernWithoutHTTP3OmitsQuic(t *testing.T) {
 	cap := xraycfg.NginxCapabilities{HTTP2Directive: true, HTTP3: false, StreamModule: true}
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
-		Port: 10080, WSPort: 10080, FrontNginx: cap,
+		Port: tempEditPort(t), WSPort: tempEditPort(t), FrontNginx: cap,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -257,7 +257,7 @@ func TestD02LegacySitePassesRealNginxT(t *testing.T) {
 	cert, key := writeSelfSignedCert(t, tmp)
 	g, err := xraycfg.Generate(xraycfg.Spec{
 		Mode: xraycfg.ModeTLS, Domain: "example.com", Transport: xraycfg.TransportWS,
-		Port: 10080, PublicPort: 8443, RedirectPort: 8080, WSPort: 10080, CertFile: cert, KeyFile: key,
+		Port: tempEditPort(t), PublicPort: tempEditPort(t), RedirectPort: tempEditPort(t), WSPort: tempEditPort(t), CertFile: cert, KeyFile: key,
 		FrontNginx: xraycfg.NginxCapabilities{Probed: true},
 	})
 	if err != nil {

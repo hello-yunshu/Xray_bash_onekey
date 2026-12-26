@@ -311,7 +311,9 @@ func TestRestoreFileModeNeverWidensSensitiveFiles(t *testing.T) {
 	}{
 		{"etc/idleleo/cert/xray.key", 0o666, 0o600},
 		{"etc/idleleo/v1/identity.json", 0o644, 0o600},
-		{"etc/idleleo/conf/xray/config.json", 0o666, 0o600},
+		{"etc/idleleo/conf/xray/config.json", 0o666, 0o640},
+		{"etc/idleleo/conf/xray/config.json", 0o600, 0o600},
+		{"etc/idleleo/conf/xray/config.json", 0o640, 0o640},
 		{"etc/idleleo/acme/account.key", 0o666, 0o600},
 		{"usr/local/bin/xray", 0o777, 0o755},
 		{"etc/idleleo/scripts/helper.sh", 0o775, 0o755},

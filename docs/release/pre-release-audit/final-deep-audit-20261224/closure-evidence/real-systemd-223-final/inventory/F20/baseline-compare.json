@@ -1,0 +1,103 @@
+{
+  "bashScript": "scripts/fail2ban_manager.sh",
+  "bashScriptSha256": "8400787a9585ef591a7480e843e7e166a7d861256693df9950d4e1c2402f4b39",
+  "entries": [
+    {
+      "aligned": true,
+      "path": "jail.d/nginx-badbots.local",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "jail.d/nginx-botsearch.local",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "jail.d/nginx-no-host.local",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "jail.d/nginx-tls-error.local",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "jail.d/zzz-idleleo-incremental.local",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "jail.local",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "filter.d/nginx-no-host.conf",
+      "status": "aligned"
+    },
+    {
+      "aligned": true,
+      "path": "filter.d/nginx-tls-error.conf",
+      "status": "aligned"
+    },
+    {
+      "aligned": false,
+      "detail": "Bash duplicates the package [sshd] jail (fail2ban 1.1 refuses to start); Go reuses /etc/fail2ban/jail.d/defaults-debian.conf",
+      "path": "jail.d/sshd.local",
+      "status": "approved-difference"
+    },
+    {
+      "detail": "Bash writes a duplicate [sshd] section; Go reuses /etc/fail2ban/jail.d/defaults-debian.conf",
+      "path": "sshd.local",
+      "status": "approved-difference"
+    },
+    {
+      "detail": "Go prints apt/dnf/apk hints and never runs the package manager (G13)",
+      "path": "package installation",
+      "status": "approved-difference"
+    },
+    {
+      "detail": "Go removes manifest entries only; Bash deletes globs (ED-002)",
+      "path": "uninstall scope",
+      "status": "approved-difference"
+    },
+    {
+      "detail": "Go writes zzz-idleleo-trust.local; Bash edits the jail file",
+      "path": "trust persistence",
+      "status": "approved-difference"
+    },
+    {
+      "detail": "Go only toggles manifest-owned files",
+      "path": "jail enable/disable ownership",
+      "status": "approved-difference"
+    },
+    {
+      "detail": "Go attempts restart and reports serviceRestarted=true or an explicit warning; Bash baseline stubs systemctl so file comparison does not mutate the live unit",
+      "path": "systemd restart",
+      "status": "aligned"
+    },
+    {
+      "detail": "after Go's restart, S3 polls fail2ban-client ping instead of forcing `-x start` into a starting server",
+      "path": "daemon readiness",
+      "status": "covered"
+    },
+    {
+      "detail": "real ssh unit + journald in this environment",
+      "path": "SSH journal trigger",
+      "status": "covered"
+    },
+    {
+      "detail": "bans were created through fail2ban-client, not by real log traffic",
+      "path": "iptables data plane",
+      "status": "gap"
+    },
+    {
+      "detail": "Debian 13 ships fail2ban 1.0/1.1 depending on point release; other versions are not covered here",
+      "path": "fail2ban 1.1.x",
+      "status": "gap"
+    }
+  ],
+  "fixture": "F20"
+}
