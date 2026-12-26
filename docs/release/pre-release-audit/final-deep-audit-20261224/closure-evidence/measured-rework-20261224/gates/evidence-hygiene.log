@@ -1,9 +1,10 @@
-candidate_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
-product_commit: 3ba697533a98fa3bd6c87be7f96158fc44b9553a
-source_tree_hash: bfcddbd5f4f870a9ed7966aacc3f3cd4c5cafc22
-started_at_utc: 2026-12-25T19:29:18Z
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+gate_worktree_head: ea3e2d3c3d81456664809e44df66417012c588e2
+started_at_utc: 2026-12-26T09:30:49Z
 command: python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
-note: scan covers the complete final evidence tree at candidate commit; allowlist values are documented inline in tests/go-parity/parity/scripts/evidence_hygiene_allowlist.txt
-hygiene: 0 finding(s) in 9936 file(s)
+note: scan covers the complete final evidence tree on the clean worktree whose product/test source equals frozen candidate F; allowlist values are documented inline in tests/go-parity/parity/scripts/evidence_hygiene_allowlist.txt
+hygiene: 0 finding(s) in 11048 file(s)
 exit_code: 0
-finished_at_utc: 2026-12-25T19:31:54Z
+finished_at_utc: 2026-12-26T09:33:18Z

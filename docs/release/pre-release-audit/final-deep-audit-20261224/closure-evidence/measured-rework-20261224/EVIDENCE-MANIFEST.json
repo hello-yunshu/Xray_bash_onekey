@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-26T09:16:10Z",
+ "generated_at": "2026-12-26T09:40:02Z",
  "root": "measured-rework-20261224",
  "checksum_file": "SHA256SUMS",
  "file_count": 491,
- "total_bytes": 2260073,
+ "total_bytes": 2259786,
  "excluded": [],
  "files": [
   {
@@ -1548,67 +1548,67 @@
   },
   {
    "path": "gates/ansi-scan.log",
-   "sha256": "e20f3b7a9f7f741130871d36f0bbc8d270b9ffac883fef42c7b0cbb8af0ecf78",
+   "sha256": "d09c6c582f272a083f2d2c10abd0e35fbc8d4e6ef59f927934acf521739cbab4",
    "size": 4724
   },
   {
    "path": "gates/evidence-hygiene.log",
-   "sha256": "5d35b77cf958725d0c2c423f529b7c302067b1e1edc2de2d53428349a960e8b2",
-   "size": 963
+   "sha256": "ddd9bb20190be7a2685d2baaa2f9fe21e6eb7bce27687b1c7c5da36e397a7cef",
+   "size": 676
   },
   {
    "path": "gates/git-diff-check.log",
-   "sha256": "c38f17d1d97410843b4b26ec5c8191284a48c65f71dac5227d199cafb97adc8b",
+   "sha256": "9d7ab26b03b7c454e89afdc19c754b643dbd754da5eb45fe78d0df441024df15",
    "size": 350
   },
   {
    "path": "gates/git-status-snapshot.log",
-   "sha256": "2275528793a30b95c3d582b22bb4b72d71c81bb2226ad92ef1fa3a6cbee215b7",
+   "sha256": "900fa343afaf0879749e18dc090c0d5e58cf7f1762f674f6ce0729ae9afcf9e5",
    "size": 593
   },
   {
    "path": "gates/go-test-all.log",
-   "sha256": "5e34306c8b7fcde5ccfda7be2eb580ad9d0c81df08364697f8920d3ad2fb7e6c",
+   "sha256": "dec9d4a6fe152c1ea9099eeeee101abc72d61569ef218d4c444931217810d356",
    "size": 3913
   },
   {
    "path": "gates/go-vet.log",
-   "sha256": "771fb31f3af94253cdec3b895870786fb154fd737ba5d250c94b5c7eb6fe90ed",
+   "sha256": "4efba0cfafc729c541a1a4e97e5e5f659e4427e0835ae829387ddac73cb9b572",
    "size": 425
   },
   {
    "path": "gates/gofmt.log",
-   "sha256": "abf349f170046c763d2692dc199274f7fb67b6f7f80aa9d356b338d2c609c989",
+   "sha256": "7894fb3c8061f6044ed737fde954c06ed61371b532377945fa70b0222cdc6036",
    "size": 479
   },
   {
    "path": "gates/i18n-archive-standalone.log",
-   "sha256": "edfdeb6db4eba24ecaa4305af81a87a997e7d2c6eb8c07ea7d4e87d400994185",
+   "sha256": "e4b22bee39e6d3f69d2c8bdc4b3fefa04d7ca14baa0d44fc83914293996e0a3c",
    "size": 973
   },
   {
    "path": "gates/i18n-check-messages.log",
-   "sha256": "89895c9d4c70ddd7bffb1129e702084b2cbd4036576d0980e0d06ff500b81718",
+   "sha256": "dfb6efd5744d2fd4c4a7bc654fc902c14a5545449c7a8ffe8eff6ce7690bc7fc",
    "size": 438
   },
   {
    "path": "gates/i18n-translate-check.log",
-   "sha256": "b34d3ebe13687d4d1705427d75b1193d41d72d0fba2232b2ecf3a2b116b41302",
+   "sha256": "ff843c97d263390cdbd0de42ccfd24fa02cff6f255f66b050e449176ff2755d8",
    "size": 412
   },
   {
    "path": "gates/i18n-unittest.log",
-   "sha256": "bc12100cc6be56d56d8d2bf0db172274bd916e6c7a9a5aee7cbd2bd242c5f9ab",
+   "sha256": "022d95505ba9f6ee01efa53b047f274386d071260d34e876db8795f7196cd425",
    "size": 785
   },
   {
    "path": "gates/recompute-stats.log",
-   "sha256": "ab1b4792712d6c3eb3932040ac5d43cd8289007eed6170c69bd8f710909368df",
+   "sha256": "642642a54de52418cd38918477fe67f45a2509eab4d583339c2e63ccede23607",
    "size": 1194
   },
   {
    "path": "gates/sha256sum-check.log",
-   "sha256": "1c5374c1ebbce566d05e9f32db82fb1a28a5e7d732968383924aee267e336b78",
+   "sha256": "9bc8da980b8d66cf531f057f092f28ad33fed5dc2f6ed5fa560956fb2647da41",
    "size": 950
   },
   {
