@@ -1,0 +1,500 @@
+matrix_id: C-074
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:40:39Z
+result: PASS
+
+assertions:
+  [PASS] firewall status rc=0 -- rc=0 out={
+  "stateFile": "<WORK>/cases/C-074<HOME>/etc/idleleo/managed_ports.json",
+  "installed": false,
+  "ports": {
+    "tcp": [],
+    "udp": []
+  },
+  "families": [],
+  "checks": []
+}
+ err=
+  [PASS] firewall apply dry-run rc=0 -- rc=0 out={
+  "old": {
+    "tcp": [],
+    "udp": []
+  },
+  "new": {
+    "tcp": [
+      24443
+    ],
+    "udp": []
+  },
+  "oldFamilies": [],
+  "newFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+    err=
+  [PASS] firewall apply succeeds in isolated netns -- rc=0 out=
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": true,
+  "rolledBack": false,
+  "dryRun": false
+}
+APPLY_RC=0
+---IPTABLES---
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
+-A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
+---IP6TABLES---
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
+-A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
+ err=
+  [PASS] iptables contains managed rules in same netns -- 
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
+-A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
+---IP6TABLES---
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
+-A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
+
+  [PASS] firewall revert rc=0 -- rc=0 out={
+  "old": {
+    "tcp": [
+      24443
+    ],
+    "udp": []
+  },
+  "new": {
+    "tcp": [],
+    "udp": []
+  },
+  "oldFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "newFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+   err=
+
+=== command 1 (firewall status before)
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; <WORK>/bin/idleleo --root <WORK>/cases/C-074<HOME> --lang en net firewall status --json'
+exit_code: 0
+--- stdout ---
+{
+  "stateFile": "<WORK>/cases/C-074<HOME>/etc/idleleo/managed_ports.json",
+  "installed": false,
+  "ports": {
+    "tcp": [],
+    "udp": []
+  },
+  "families": [],
+  "checks": []
+}
+--- stderr ---
+
+
+=== command 2 (firewall apply dry-run)
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; <WORK>/bin/idleleo --root <WORK>/cases/C-074<HOME> --lang en net firewall apply --tcp 24443 --dry-run --container --json'
+exit_code: 0
+--- stdout ---
+{
+  "old": {
+    "tcp": [],
+    "udp": []
+  },
+  "new": {
+    "tcp": [
+      24443
+    ],
+    "udp": []
+  },
+  "oldFamilies": [],
+  "newFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": false,
+  "rolledBack": false,
+  "dryRun": true
+}
+--- stderr ---
+
+
+=== command 3 (firewall apply and inspect same netns)
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; /bin/sh -c '"'"'<WORK>/bin/idleleo --root <WORK>/cases/C-074<HOME> --lang en net firewall apply --tcp 24443 --container --json; echo APPLY_RC=$?; echo '"'"'"'"'"'"'"'"'---IPTABLES---'"'"'"'"'"'"'"'"'; iptables -S; echo '"'"'"'"'"'"'"'"'---IP6TABLES---'"'"'"'"'"'"'"'"'; ip6tables -S'"'"''
+exit_code: 0
+--- stdout ---
+{
+  "old": {
+    "tcp": [],
+    "udp": []
+  },
+  "new": {
+    "tcp": [
+      24443
+    ],
+    "udp": []
+  },
+  "oldFamilies": [],
+  "newFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": true,
+  "rolledBack": false,
+  "dryRun": false
+}
+APPLY_RC=0
+---IPTABLES---
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
+-A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
+---IP6TABLES---
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -p tcp -m tcp --dport 24443 -j ACCEPT
+-A OUTPUT -p tcp -m tcp --sport 24443 -j ACCEPT
+--- stderr ---
+
+
+=== command 4 (firewall revert)
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /usr/local; mkdir -p /usr/local/bin; printf '"'"'#!/bin/sh\nexec /usr/sbin/iptables -S\n'"'"' > /usr/local/bin/iptables-save; printf '"'"'#!/bin/sh\nexec /usr/sbin/ip6tables -S\n'"'"' > /usr/local/bin/ip6tables-save; chmod 755 /usr/local/bin/iptables-save /usr/local/bin/ip6tables-save; <WORK>/bin/idleleo --root <WORK>/cases/C-074<HOME> --lang en net firewall revert --container --json'
+exit_code: 0
+--- stdout ---
+{
+  "old": {
+    "tcp": [
+      24443
+    ],
+    "udp": []
+  },
+  "new": {
+    "tcp": [],
+    "udp": []
+  },
+  "oldFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "newFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "24443",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": true,
+  "rolledBack": false,
+  "dryRun": false
+}
+--- stderr ---
+

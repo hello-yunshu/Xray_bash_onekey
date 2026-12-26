@@ -1,0 +1,26 @@
+matrix_id: C-033
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:07Z
+result: PASS
+
+assertions:
+  [PASS] guard show rc=0 -- rc=0 err=
+  [PASS] guard show reports applicability -- {"applicable": false, "tls": "Reality", "managedFront": false, "enabled": false, "status": "not-applicable", "metadataSynced": false, "evidence": [], "warnings": []}
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-033/root --lang en xray guard show --json
+exit_code: 0
+--- stdout ---
+{
+  "applicable": false,
+  "tls": "Reality",
+  "managedFront": false,
+  "enabled": false,
+  "status": "not-applicable",
+  "metadataSynced": false,
+  "evidence": [],
+  "warnings": []
+}
+--- stderr ---
+

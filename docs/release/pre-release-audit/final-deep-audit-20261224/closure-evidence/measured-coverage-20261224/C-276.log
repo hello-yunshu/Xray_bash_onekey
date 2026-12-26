@@ -1,0 +1,55 @@
+matrix_id: C-276
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:28Z
+result: PASS
+
+assertions:
+  [PASS] net listeners rc=0 -- rc=0 out={
+  "listeners": [
+    {
+      "proto": "tcp",
+      "address": "127.0.0.1",
+      "port": 33837,
+      "pid": 33666,
+      "process": "/opt/python3.12/bin/python3.12"
+    }
+  ],
+  "port": 33837,
+  "schemaVersion": 1
+}
+ err=
+  [PASS] occupied loopback port detected -- {
+  "listeners": [
+    {
+      "proto": "tcp",
+      "address": "127.0.0.1",
+      "port": 33837,
+      "pid": 33666,
+      "process": "/opt/python3.12/bin/python3.12"
+    }
+  ],
+  "port": 33837,
+  "schemaVersion": 1
+}
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-276/root --lang en net listeners --port 33837 --json
+exit_code: 0
+--- stdout ---
+{
+  "listeners": [
+    {
+      "proto": "tcp",
+      "address": "127.0.0.1",
+      "port": 33837,
+      "pid": 33666,
+      "process": "/opt/python3.12/bin/python3.12"
+    }
+  ],
+  "port": 33837,
+  "schemaVersion": 1
+}
+--- stderr ---
+

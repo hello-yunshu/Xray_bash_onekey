@@ -1,0 +1,56 @@
+{
+  "name": "initial-go-state",
+  "time_utc": "2026-12-25T13:36:43Z",
+  "systemctl_active": {
+    "rc": 0,
+    "stdout": "active",
+    "stderr": ""
+  },
+  "systemctl_enabled": {
+    "rc": 0,
+    "stdout": "enabled",
+    "stderr": ""
+  },
+  "unit": "[Unit]\nDescription=Xray Service\nDocumentation=https://github.com/xtls/xray-core\nAfter=network.target nss-lookup.target\n\n[Service]\nUser=root\nNoNewPrivileges=true\nExecStart=/usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json\nRestart=on-failure\nRestartPreventExitStatus=23\n\n[Install]\nWantedBy=multi-user.target\n",
+  "config_stat": {
+    "mode": "0o600",
+    "uid": 0,
+    "gid": 0
+  },
+  "install_config_raw": "<redacted-see-sanitized-install-config.json>",
+  "share_link": {
+    "rc": 0,
+    "stdout": "lrwxrwxrwx 1 root root 23 Dec 25 13:11 /usr/local/share/xray -> /etc/idleleo/share/xray",
+    "stderr": ""
+  },
+  "listener_443": {
+    "rc": 0,
+    "stdout": "LISTEN 0      4096               *:443             *:*    users:((\"xray\",pid=80487,fd=3))",
+    "stderr": ""
+  },
+  "xray_version": {
+    "rc": 0,
+    "stdout": "Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)\nA unified platform for anti-censorship.",
+    "stderr": ""
+  },
+  "install_config_selected": {
+    "shell_version": "3.3.7",
+    "shell_mode": "Reality",
+    "host": "<REDACTED-HOST>",
+    "port": 443,
+    "serverNames": "www.cloudflare.com",
+    "target": "www.cloudflare.com",
+    "transport_mode": "None"
+  },
+  "config_selected": {
+    "inbound_port": 443,
+    "protocol": "VLESS",
+    "network": "raw",
+    "security": "reality",
+    "client_uuid": "71e4f130-9816-5658-bc1b-d8afa4733c3a",
+    "has_private_key": true,
+    "server_name": [
+      "www.cloudflare.com"
+    ]
+  }
+}

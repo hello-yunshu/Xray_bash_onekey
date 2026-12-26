@@ -1,0 +1,207 @@
+=== ARM64 F ACCEPTANCE START 2026-12-26T08:13:20Z ===
+qemu_overrides: -smp 6 -m 3072 -accel tcg,thread=multi; masked background unit services in guest: dpkg-db-backup.service apt-daily.service apt-daily-upgrade.service apt-daily.timer apt-daily-upgrade.timer unattended-upgrades.service fwupd.service e2scrub_reap.service grub-common.service
+uname: Linux arm64gate 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:46:24 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+arch: aarch64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+systemd: systemd 255 (255.4-1ubuntu8.19)
+binary_sha256:
+7773450f238bfe832f94307b92cae35224e715e3b3508e9f3b0b833fce5ed60c  /usr/local/bin/idleleo-f-arm64
+7bceb93fee538553c601941878ef9ccc8999c219bd40c70f3631f381f980fd9b  /usr/local/bin/idleleo-recover-f-arm64
+--- wait for systemd to settle
+systemd_state[1]=starting
+systemd_state[2]=starting
+systemd_state[3]=starting
+systemd_state[4]=starting
+systemd_state[5]=starting
+systemd_state[6]=starting
+systemd_state[7]=starting
+systemd_state[8]=starting
+systemd_state[9]=starting
+systemd_state[10]=starting
+systemd_state[11]=starting
+systemd_state[12]=starting
+systemd_state[13]=starting
+systemd_state[14]=starting
+systemd_state[15]=starting
+systemd_state[16]=starting
+systemd_state[17]=starting
+systemd_state[18]=starting
+systemd_state[19]=starting
+systemd_state[20]=starting
+systemd_state[21]=starting
+systemd_state[22]=starting
+systemd_state[23]=starting
+systemd_state[24]=starting
+systemd_state[25]=starting
+systemd_state[26]=starting
+systemd_state[27]=starting
+systemd_state[28]=starting
+systemd_state[29]=starting
+systemd_state[30]=starting
+systemd_final_state=starting
+probe_daemon_reload_rc=0 elapsed_ms=52739
+--- version
+idleleo 0.3.0-rc.3-measured-rework-20261226（Go）
+version_rc=0
+--- help
+help_rc=0
+Idleleo · Xray 管理器 0.3.0-rc.3-measured-rework-20261226
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+--- status fresh root (expect rc=3 uninstalled)
+未安装：缺少管理器 metadata；只读命令不会创建文件
+status_rc=3
+--- real-root backup create/verify/dry-run/restore with existing managed share symlink
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/arm64-backup.tar.gz",
+  "archiveSha256": "21ca4626e638c2884370ac031e0a3bad5892b9fa9b4757727489943e012c60c2",
+  "bytes": 1154,
+  "files": 3,
+  "createdAt": "2026-12-26T08:20:09Z",
+  "sensitive": true
+}
+create_rc=0
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-26T08:20:09Z",
+  "includeGeodata": false,
+  "sourceArch": "arm64",
+  "sourceVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts",
+    "etc/idleleo/acme",
+    "etc/idleleo/schedule",
+    "etc/idleleo/scripts",
+    "usr/local/nginx",
+    "etc/systemd/system/xray.service.d",
+    "etc/systemd/system/fail2ban.service.d",
+    "etc/systemd/system/logrotate.service.d",
+    "root/.acme.sh",
+    "usr/local/bin/xray",
+    "opt/idleleo/bin/idleleo",
+    "etc/systemd/system/xray.service",
+    "etc/systemd/system/nginx.service",
+    "etc/systemd/system/idleleo-schedule.service",
+    "etc/systemd/system/idleleo-schedule.timer",
+    "etc/systemd/system/idleleo-alert.service",
+    "var/spool/cron/crontabs/root",
+    "var/spool/cron/root",
+    "usr/local/share/xray"
+  ],
+  "restoreLimits": [
+    "only manager-owned state, Nginx, xray binary, systemd units/drop-ins, root crontab and legacy acme.sh trees",
+    "regular files and the managed share symlink only; other symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/install_config.json",
+      "mode": 420,
+      "size": 118,
+      "sha256": "69126eff40743a6335f9235c4edffe4d661ff6335b91f18f5529a321404f6a88"
+    },
+    {
+      "path": "etc/idleleo/v1/data.json",
+      "mode": 420,
+      "size": 20,
+      "sha256": "36f3f8a29f2a93c753ed7fb6a54c059f8aa5c057807fe957c8b416dff28f78e8"
+    },
+    {
+      "path": "usr/local/share/xray",
+      "mode": 511,
+      "size": 0,
+      "sha256": "e55e0adf48f7cebfdb2582b9d05d5a194038f2bb8473011e47b26f7406fb4309",
+      "type": "symlink",
+      "link": "/etc/idleleo/share/xray"
+    }
+  ],
+  "skipped": [
+    "etc/idleleo/cert (absent)",
+    "etc/idleleo/info (absent)",
+    "etc/idleleo/alerts (absent)",
+    "etc/idleleo/acme (absent)",
+    "etc/idleleo/schedule (absent)",
+    "etc/idleleo/scripts (absent)",
+    "usr/local/nginx (absent)",
+    "etc/systemd/system/xray.service.d (absent)",
+    "etc/systemd/system/fail2ban.service.d (absent)",
+    "etc/systemd/system/logrotate.service.d (absent)",
+    "root/.acme.sh (absent)",
+    "usr/local/bin/xray (absent)",
+    "opt/idleleo/bin/idleleo (absent)",
+    "etc/systemd/system/xray.service (absent)",
+    "etc/systemd/system/nginx.service (absent)",
+    "etc/systemd/system/idleleo-schedule.service (absent)",
+    "etc/systemd/system/idleleo-schedule.timer (absent)",
+    "etc/systemd/system/idleleo-alert.service (absent)",
+    "var/spool/cron/crontabs/root (absent)",
+    "var/spool/cron/root (absent)"
+  ]
+}
+verify_rc=0
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/arm64-backup.tar.gz",
+  "archiveSha256": "21ca4626e638c2884370ac031e0a3bad5892b9fa9b4757727489943e012c60c2",
+  "bytes": 0,
+  "files": 3,
+  "createdAt": "",
+  "changes": [
+    {
+      "path": "etc/idleleo/conf/install_config.json",
+      "action": "unchanged"
+    },
+    {
+      "path": "etc/idleleo/v1/data.json",
+      "action": "replace"
+    },
+    {
+      "path": "usr/local/share/xray",
+      "action": "unchanged"
+    }
+  ],
+  "dryRun": true,
+  "sensitive": true
+}
+dryrun_rc=0
+--- REAL ROOT backup restore --yes --no-pre-backup
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/arm64-backup.tar.gz",
+  "archiveSha256": "21ca4626e638c2884370ac031e0a3bad5892b9fa9b4757727489943e012c60c2",
+  "bytes": 0,
+  "files": 3,
+  "createdAt": "",
+  "restored": [
+    "etc/idleleo/conf/install_config.json",
+    "etc/idleleo/v1/data.json",
+    "usr/local/share/xray"
+  ],
+  "sensitive": true
+}
+操作失败：service apply failed: command timed out after 30s
+real_restore_rc=1
+real_restored_data={"data":"changed"}
+real_share_link=/etc/idleleo/share/xray
+real_share_link_ok=yes
+--- isolated sandbox with preexisting managed share symlink: backup create/verify/restore + stale prune
+{
+  "schemaVersion": 1,
+  "archive": "/tmp/arm64-sandbox.tar.gz",
+  "archiveSha256": "c0ec0551b39801eda3c96acfa156a8a0f07e79712f63cf150ec341924d0143cb",
+  "bytes": 1029,
+  "files": 2,
+  "createdAt": "2026-12-26T08:20:54Z",
+  "sensitive": true
+}
+sandbox_create_rc=0
+sandbox_verify_rc=0

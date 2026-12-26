@@ -1,0 +1,18 @@
+matrix_id: C-108
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:28Z
+result: PASS
+
+assertions:
+  [PASS] traffic runs when iftop exists -- rc=0 out=iftop-ok -nNP -t
+ err=
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-108/root --lang en xray traffic --duration 1
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+iftop-ok -nNP -t
+--- stderr ---
+

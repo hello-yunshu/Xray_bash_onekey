@@ -1,0 +1,2888 @@
+{
+  "generated_at": "2026-12-25T18:57:32Z",
+  "candidate_commit": "c1f76783f817581d439bc4c2b35e58788dcba9c2",
+  "product_commit": "c1f76783f817581d439bc4c2b35e58788dcba9c2",
+  "source_tree_hash": "b475048561a31d546684a72f1c54b2319dec5c45",
+  "go": "go version go1.27.4 linux/amd64",
+  "source_sha256": "7aa032371a4536498f30898c1480ec4a6b72c497b3958d9def1b1637b3cfddc2",
+  "total_rows": 155,
+  "passed": 155,
+  "failed": 0,
+  "failed_ids": [],
+  "targeted_filter_rows": 155,
+  "unfiltered_rows": 0,
+  "unfiltered_ids": [],
+  "targeted_filter_coverage": "155/155",
+  "rows": [
+    {
+      "id": "C-003-A-003",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "observed_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-003-A-003.log"
+    },
+    {
+      "id": "C-003-A-004",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "observed_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-003-A-004.log"
+    },
+    {
+      "id": "C-003-A-057",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "observed_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-003-A-057.log"
+    },
+    {
+      "id": "C-003-A-058",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "observed_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-003-A-058.log"
+    },
+    {
+      "id": "C-004-A-005",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestHelpListsEveryTopLevelCommand)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsHelpEnumeratesHiddenChildren",
+        "TestHelpListsEveryTopLevelCommand"
+      ],
+      "observed_tests": [
+        "TestHelpListsEveryTopLevelCommand",
+        "TestStatsHelpEnumeratesHiddenChildren"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-004-A-005.log"
+    },
+    {
+      "id": "C-004-A-006",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestHelpListsEveryTopLevelCommand)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsHelpEnumeratesHiddenChildren",
+        "TestHelpListsEveryTopLevelCommand"
+      ],
+      "observed_tests": [
+        "TestHelpListsEveryTopLevelCommand",
+        "TestStatsHelpEnumeratesHiddenChildren"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-004-A-006.log"
+    },
+    {
+      "id": "C-009",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-009.log"
+    },
+    {
+      "id": "C-010",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^(TestPurgeRemovesTrafficBlockerStateAndBlockBackups|TestUninstallDirectContainerStopsContainerRuntime)$' -count=1 -v",
+        "go test ./internal/cli -run '^TestUninstallDispatchesToManagedUninstallFlow$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestPurgeRemovesTrafficBlockerStateAndBlockBackups",
+        "TestUninstallDirectContainerStopsContainerRuntime",
+        "TestUninstallDispatchesToManagedUninstallFlow"
+      ],
+      "observed_tests": [
+        "TestPurgeRemovesTrafficBlockerStateAndBlockBackups",
+        "TestUninstallDirectContainerStopsContainerRuntime",
+        "TestUninstallDispatchesToManagedUninstallFlow"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-010.log"
+    },
+    {
+      "id": "C-014",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsResetQueriesResetThenReportsPostResetCounters|TestStatsResetRequiresConfirmationAndRejectsWatch)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsResetQueriesResetThenReportsPostResetCounters",
+        "TestStatsResetRequiresConfirmationAndRejectsWatch"
+      ],
+      "observed_tests": [
+        "TestStatsResetQueriesResetThenReportsPostResetCounters",
+        "TestStatsResetRequiresConfirmationAndRejectsWatch"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-014.log"
+    },
+    {
+      "id": "C-024",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli ./internal/rill -run '^(TestRillUninstallAbsentNoopConfirmAndPurge|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillUninstallAbsentNoopConfirmAndPurge",
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData"
+      ],
+      "observed_tests": [
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData",
+        "TestRillUninstallAbsentNoopConfirmAndPurge"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-024.log"
+    },
+    {
+      "id": "C-031",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuNetworkBalanceAddAndRemove|TestXrayBalanceList)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuNetworkBalanceAddAndRemove",
+        "TestXrayBalanceList"
+      ],
+      "observed_tests": [
+        "TestMenuNetworkBalanceAddAndRemove",
+        "TestXrayBalanceList"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-031.log"
+    },
+    {
+      "id": "C-035",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestAutoUpdateJobReportsExplicitDegradationWithoutChannels|TestStatusDefaultsAndLastLog|TestNginxVersionsOptionsForwardsChannelSource)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd",
+        "TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget",
+        "TestAutoUpdateJobReportsExplicitDegradationWithoutChannels",
+        "TestStatusDefaultsAndLastLog",
+        "TestNginxVersionsOptionsForwardsChannelSource"
+      ],
+      "observed_tests": [
+        "TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd",
+        "TestAutoUpdateJobReportsExplicitDegradationWithoutChannels",
+        "TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget",
+        "TestNginxVersionsOptionsForwardsChannelSource",
+        "TestStatusDefaultsAndLastLog"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-035.log"
+    },
+    {
+      "id": "C-045",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLegacyTrafficBlockerFlagMapsToBlockStatus)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLegacyTrafficBlockerFlagMapsToBlockStatus"
+      ],
+      "observed_tests": [
+        "TestLegacyTrafficBlockerFlagMapsToBlockStatus"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-045.log"
+    },
+    {
+      "id": "C-047",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^TestManualNginxTestedVersionHonorsExplicitFlags$' -count=1 -v",
+        "go test ./internal/schedule -run '^TestNginxVersionsOptionsForwardsChannelSource$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestNginxVersionsOptionsForwardsChannelSource"
+      ],
+      "observed_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestNginxVersionsOptionsForwardsChannelSource"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-047.log"
+    },
+    {
+      "id": "C-052",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+        "go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestEditTargetAndServerNames"
+      ],
+      "observed_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestEditTargetAndServerNames"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-052.log"
+    },
+    {
+      "id": "C-053",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/tcpcfg -run '^(TestPlanCreateWithoutWrites|TestApplyThenIdempotent|TestRollbackRestoresKernelAndFile|TestApplyRefusesForeignFile|TestApplyRequiresRootOnRealRoot)$' -count=1 -v",
+        "go test ./internal/cli -run '^(TestMenuTCPPreviewShowsChangesWithoutRawPathsOrWrite|TestMenuTCPApplyCancelAndConfirmUseTransactionService|TestMenuTCPApplyDriftDoesNotClaimNoChangesOrLeakPath)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestPlanCreateWithoutWrites",
+        "TestApplyThenIdempotent",
+        "TestRollbackRestoresKernelAndFile",
+        "TestApplyRefusesForeignFile",
+        "TestApplyRequiresRootOnRealRoot",
+        "TestMenuTCPPreviewShowsChangesWithoutRawPathsOrWrite",
+        "TestMenuTCPApplyCancelAndConfirmUseTransactionService",
+        "TestMenuTCPApplyDriftDoesNotClaimNoChangesOrLeakPath"
+      ],
+      "observed_tests": [
+        "TestApplyRefusesForeignFile",
+        "TestApplyRequiresRootOnRealRoot",
+        "TestApplyThenIdempotent",
+        "TestPlanCreateWithoutWrites",
+        "TestRollbackRestoresKernelAndFile",
+        "TestMenuTCPApplyCancelAndConfirmUseTransactionService",
+        "TestMenuTCPApplyDriftDoesNotClaimNoChangesOrLeakPath",
+        "TestMenuTCPPreviewShowsChangesWithoutRawPathsOrWrite"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-053.log"
+    },
+    {
+      "id": "C-054",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^(TestSetTLSVersionRewritesAndReloads|TestSetTLSVersionRefusesTLS12OnTLSMode|TestSetTLSVersionRestoresOnNginxFailure|TestSetTLSProtocolsPinsTLS13|TestSetRealityTLS12TogglesBothWays)$' -count=1 -v",
+        "go test ./internal/cli -run '^TestXrayTLSRequiresExplicitVersion$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSetTLSVersionRewritesAndReloads",
+        "TestSetTLSVersionRefusesTLS12OnTLSMode",
+        "TestSetTLSVersionRestoresOnNginxFailure",
+        "TestSetTLSProtocolsPinsTLS13",
+        "TestSetRealityTLS12TogglesBothWays",
+        "TestXrayTLSRequiresExplicitVersion"
+      ],
+      "observed_tests": [
+        "TestSetRealityTLS12TogglesBothWays",
+        "TestSetTLSProtocolsPinsTLS13",
+        "TestSetTLSVersionRefusesTLS12OnTLSMode",
+        "TestSetTLSVersionRestoresOnNginxFailure",
+        "TestSetTLSVersionRewritesAndReloads",
+        "TestXrayTLSRequiresExplicitVersion"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-054.log"
+    },
+    {
+      "id": "C-057",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli ./internal/rill -run '^(TestRillInstallWithPinExtractsAndInstallsThenUpgrades|TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper|TestLoadPinAndSHA256SUMS)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades",
+        "TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper",
+        "TestLoadPinAndSHA256SUMS"
+      ],
+      "observed_tests": [
+        "TestLoadPinAndSHA256SUMS",
+        "TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper",
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-057.log"
+    },
+    {
+      "id": "C-059",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestManualNginxTestedVersionHonorsExplicitFlags)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags"
+      ],
+      "observed_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-059.log"
+    },
+    {
+      "id": "C-060",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestAutoUpdateJobReportsExplicitDegradationWithoutChannels|TestNginxVersionsOptionsForwardsChannelSource)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd",
+        "TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget",
+        "TestAutoUpdateJobReportsExplicitDegradationWithoutChannels",
+        "TestNginxVersionsOptionsForwardsChannelSource"
+      ],
+      "observed_tests": [
+        "TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd",
+        "TestAutoUpdateJobReportsExplicitDegradationWithoutChannels",
+        "TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget",
+        "TestNginxVersionsOptionsForwardsChannelSource"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-060.log"
+    },
+    {
+      "id": "C-065",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^TestManualNginxTestedVersionHonorsExplicitFlags$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags"
+      ],
+      "observed_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-065.log"
+    },
+    {
+      "id": "C-080",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine"
+      ],
+      "observed_tests": [
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-080.log"
+    },
+    {
+      "id": "C-082",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/geodata -run '^(TestConfigStateFourWay)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestConfigStateFourWay"
+      ],
+      "observed_tests": [
+        "TestConfigStateFourWay"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-082.log"
+    },
+    {
+      "id": "C-083",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyDirAndWritesManagedBlock|TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSelfHealMigratesLegacyDirAndWritesManagedBlock",
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine"
+      ],
+      "observed_tests": [
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine",
+        "TestSelfHealMigratesLegacyDirAndWritesManagedBlock"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-083.log"
+    },
+    {
+      "id": "C-088",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags|TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure|TestMenuFail2banRuleEntryWritesAndPreservesOnFailure|TestMenuFail2banStatusCountsWithoutBannedIPs)$' -count=1 -v",
+        "go test ./internal/deploy -run '^(TestFail2banModulesToggleAndCustomRule|TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure|TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed|TestFail2banTrustPersistsAndRollsBackOnReloadFailure|TestFail2banUnbanVerifiesLiveList)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags",
+        "TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure",
+        "TestMenuFail2banRuleEntryWritesAndPreservesOnFailure",
+        "TestMenuFail2banStatusCountsWithoutBannedIPs",
+        "TestFail2banModulesToggleAndCustomRule",
+        "TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure",
+        "TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed",
+        "TestFail2banTrustPersistsAndRollsBackOnReloadFailure",
+        "TestFail2banUnbanVerifiesLiveList"
+      ],
+      "observed_tests": [
+        "TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure",
+        "TestMenuFail2banRuleEntryWritesAndPreservesOnFailure",
+        "TestMenuFail2banStatusCountsWithoutBannedIPs",
+        "TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags",
+        "TestFail2banModulesToggleAndCustomRule",
+        "TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure",
+        "TestFail2banTrustPersistsAndRollsBackOnReloadFailure",
+        "TestFail2banUnbanVerifiesLiveList",
+        "TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-088.log"
+    },
+    {
+      "id": "C-092",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLegacyTrafficBlockerFlagMapsToBlockStatus)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLegacyTrafficBlockerFlagMapsToBlockStatus"
+      ],
+      "observed_tests": [
+        "TestLegacyTrafficBlockerFlagMapsToBlockStatus"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-092.log"
+    },
+    {
+      "id": "C-093",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine|TestConfigStateFourWay)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine",
+        "TestConfigStateFourWay"
+      ],
+      "observed_tests": [
+        "TestConfigStateFourWay",
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-093.log"
+    },
+    {
+      "id": "C-094",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters|TestBuildBlockRulesRejectsBadInput|TestApplyReplacesBashRulesOnFirstRun|TestApplyRoutingBlockIsIdempotent|TestRemoveRoutingBlockRestoresPreviousValues)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters",
+        "TestBuildBlockRulesRejectsBadInput",
+        "TestApplyReplacesBashRulesOnFirstRun",
+        "TestApplyRoutingBlockIsIdempotent",
+        "TestRemoveRoutingBlockRestoresPreviousValues"
+      ],
+      "observed_tests": [
+        "TestApplyReplacesBashRulesOnFirstRun",
+        "TestApplyRoutingBlockIsIdempotent",
+        "TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters",
+        "TestBuildBlockRulesRejectsBadInput",
+        "TestRemoveRoutingBlockRestoresPreviousValues"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-094.log"
+    },
+    {
+      "id": "C-095",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestRemoveRoutingBlockRestoresPreviousValues|TestEditUUIDKeepsTrafficBlock)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRemoveRoutingBlockRestoresPreviousValues",
+        "TestEditUUIDKeepsTrafficBlock"
+      ],
+      "observed_tests": [
+        "TestEditUUIDKeepsTrafficBlock",
+        "TestRemoveRoutingBlockRestoresPreviousValues"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-095.log"
+    },
+    {
+      "id": "C-096",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsEnableDisableAndRepairCLI)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsEnableDisableAndRepairCLI"
+      ],
+      "observed_tests": [
+        "TestStatsEnableDisableAndRepairCLI"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-096.log"
+    },
+    {
+      "id": "C-097",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsEnableDisableAndRepairCLI|TestStatsEnableRemovesLegacyStatusConfig|TestMenuStatsRowsAggregateInboundCounters)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsEnableDisableAndRepairCLI",
+        "TestStatsEnableRemovesLegacyStatusConfig",
+        "TestMenuStatsRowsAggregateInboundCounters"
+      ],
+      "observed_tests": [
+        "TestMenuStatsRowsAggregateInboundCounters",
+        "TestStatsEnableDisableAndRepairCLI",
+        "TestStatsEnableRemovesLegacyStatusConfig"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-097.log"
+    },
+    {
+      "id": "C-098",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsEnableRemovesLegacyStatusConfig)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsEnableRemovesLegacyStatusConfig"
+      ],
+      "observed_tests": [
+        "TestStatsEnableRemovesLegacyStatusConfig"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-098.log"
+    },
+    {
+      "id": "C-099",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsListen|TestStatsWatchJSONReportsZeroCounters|TestStatsHelpEnumeratesHiddenChildren)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsListen",
+        "TestStatsWatchJSONReportsZeroCounters",
+        "TestStatsHelpEnumeratesHiddenChildren"
+      ],
+      "observed_tests": [
+        "TestStatsHelpEnumeratesHiddenChildren",
+        "TestStatsListen",
+        "TestStatsWatchJSONReportsZeroCounters"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-099.log"
+    },
+    {
+      "id": "C-101",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestXrayShareMultiInboundSurvivesIdentityRebinding|TestXrayShareWriteInfoPersistsSensitiveFiles)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXrayShareMultiInboundSurvivesIdentityRebinding",
+        "TestXrayShareWriteInfoPersistsSensitiveFiles"
+      ],
+      "observed_tests": [
+        "TestXrayShareMultiInboundSurvivesIdentityRebinding",
+        "TestXrayShareWriteInfoPersistsSensitiveFiles"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-101.log"
+    },
+    {
+      "id": "C-102",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestXrayShareWriteInfoPersistsSensitiveFiles|TestXrayShareMultiInboundPropagatesXHTTPClashWarning|TestXrayShareMultiInboundSurvivesIdentityRebinding)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXrayShareWriteInfoPersistsSensitiveFiles",
+        "TestXrayShareMultiInboundPropagatesXHTTPClashWarning",
+        "TestXrayShareMultiInboundSurvivesIdentityRebinding"
+      ],
+      "observed_tests": [
+        "TestXrayShareMultiInboundPropagatesXHTTPClashWarning",
+        "TestXrayShareMultiInboundSurvivesIdentityRebinding",
+        "TestXrayShareWriteInfoPersistsSensitiveFiles"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-102.log"
+    },
+    {
+      "id": "C-103",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^TestXrayShareWriteInfoPersistsSensitiveFiles$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXrayShareWriteInfoPersistsSensitiveFiles"
+      ],
+      "observed_tests": [
+        "TestXrayShareWriteInfoPersistsSensitiveFiles"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-103.log"
+    },
+    {
+      "id": "C-109",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestGenerateIPv6ShareAuthority|TestA1BindIPv4IPv6)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestGenerateIPv6ShareAuthority",
+        "TestA1BindIPv4IPv6"
+      ],
+      "observed_tests": [
+        "TestA1BindIPv4IPv6",
+        "TestGenerateIPv6ShareAuthority"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-109.log"
+    },
+    {
+      "id": "C-112",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestBackupVerifyRestore)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestBackupVerifyRestore"
+      ],
+      "observed_tests": [
+        "TestBackupVerifyRestore"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-112.log"
+    },
+    {
+      "id": "C-113",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestBackupVerifyRestore|TestVerifyBackupDetectsTamper)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestBackupVerifyRestore",
+        "TestVerifyBackupDetectsTamper"
+      ],
+      "observed_tests": [
+        "TestBackupVerifyRestore",
+        "TestVerifyBackupDetectsTamper"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-113.log"
+    },
+    {
+      "id": "C-114",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestValidateDeployUsesRunnerAndFailsClosed)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestValidateDeployUsesRunnerAndFailsClosed"
+      ],
+      "observed_tests": [
+        "TestValidateDeployUsesRunnerAndFailsClosed"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-114.log"
+    },
+    {
+      "id": "C-115",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestPreservationDetectsUUIDLossAndKeepsHost)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestPreservationDetectsUUIDLossAndKeepsHost"
+      ],
+      "observed_tests": [
+        "TestPreservationDetectsUUIDLossAndKeepsHost"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-115.log"
+    },
+    {
+      "id": "C-116",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestFinalizeWritesLastReinstallAtomically)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestFinalizeWritesLastReinstallAtomically"
+      ],
+      "observed_tests": [
+        "TestFinalizeWritesLastReinstallAtomically"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-116.log"
+    },
+    {
+      "id": "C-117",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestRollbackOnReturnRestoresAfterFailure)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRollbackOnReturnRestoresAfterFailure"
+      ],
+      "observed_tests": [
+        "TestRollbackOnReturnRestoresAfterFailure"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-117.log"
+    },
+    {
+      "id": "C-118",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyDirAndWritesManagedBlock|TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine|TestSelfHealPreservesCustomConfigAndLegacyCron)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSelfHealMigratesLegacyDirAndWritesManagedBlock",
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine",
+        "TestSelfHealPreservesCustomConfigAndLegacyCron"
+      ],
+      "observed_tests": [
+        "TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine",
+        "TestSelfHealMigratesLegacyDirAndWritesManagedBlock",
+        "TestSelfHealPreservesCustomConfigAndLegacyCron"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-118.log"
+    },
+    {
+      "id": "C-119",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestEditMenuMergesPreservesUnknownAndAtomic)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEditMenuMergesPreservesUnknownAndAtomic"
+      ],
+      "observed_tests": [
+        "TestEditMenuMergesPreservesUnknownAndAtomic"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-119.log"
+    },
+    {
+      "id": "C-121",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/reinstall -run '^(TestEditMenuMergesPreservesUnknownAndAtomic)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEditMenuMergesPreservesUnknownAndAtomic"
+      ],
+      "observed_tests": [
+        "TestEditMenuMergesPreservesUnknownAndAtomic"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-121.log"
+    },
+    {
+      "id": "C-123",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/nginx -run '^TestUninstallRemovesManagedLayout$' -count=1 -v",
+        "go test ./internal/deploy -run '^TestUninstallDirectContainerStopsContainerRuntime$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallRemovesManagedLayout",
+        "TestUninstallDirectContainerStopsContainerRuntime"
+      ],
+      "observed_tests": [
+        "TestUninstallRemovesManagedLayout",
+        "TestUninstallDirectContainerStopsContainerRuntime"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-123.log"
+    },
+    {
+      "id": "C-124",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuUninstallUsesSharedCoreAndKeepsConfiguration|TestMenuUninstallDefaultsToCancelAcrossLanguages|TestUninstallDispatchesToManagedUninstallFlow)$' -count=1 -v",
+        "go test ./internal/deploy -run '^(TestUninstallDirectContainerStopsContainerRuntime|TestPurgeRemovesTrafficBlockerStateAndBlockBackups)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuUninstallUsesSharedCoreAndKeepsConfiguration",
+        "TestMenuUninstallDefaultsToCancelAcrossLanguages",
+        "TestUninstallDispatchesToManagedUninstallFlow",
+        "TestUninstallDirectContainerStopsContainerRuntime",
+        "TestPurgeRemovesTrafficBlockerStateAndBlockBackups"
+      ],
+      "observed_tests": [
+        "TestMenuUninstallDefaultsToCancelAcrossLanguages",
+        "TestMenuUninstallUsesSharedCoreAndKeepsConfiguration",
+        "TestUninstallDispatchesToManagedUninstallFlow",
+        "TestPurgeRemovesTrafficBlockerStateAndBlockBackups",
+        "TestUninstallDirectContainerStopsContainerRuntime"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-124.log"
+    },
+    {
+      "id": "C-125",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^(TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue|TestInstallRelayWritesConfAndInclude)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue",
+        "TestInstallRelayWritesConfAndInclude"
+      ],
+      "observed_tests": [
+        "TestInstallRelayWritesConfAndInclude",
+        "TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-125.log"
+    },
+    {
+      "id": "C-126",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^(TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue|TestUninstallReportsIgnoredComponentRemovalFailure)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue",
+        "TestUninstallReportsIgnoredComponentRemovalFailure"
+      ],
+      "observed_tests": [
+        "TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue",
+        "TestUninstallReportsIgnoredComponentRemovalFailure"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-126.log"
+    },
+    {
+      "id": "C-129",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^(TestEnableLogRotationWritesBashBlockAndDropin|TestRotationTimerStateIsObservedAfterEnableAndDisable|TestEnableLogRotationKeepsLiveConfigWhenCheckFails|TestDisableLogRotationRemovesOnlyManagedFiles)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnableLogRotationWritesBashBlockAndDropin",
+        "TestRotationTimerStateIsObservedAfterEnableAndDisable",
+        "TestEnableLogRotationKeepsLiveConfigWhenCheckFails",
+        "TestDisableLogRotationRemovesOnlyManagedFiles"
+      ],
+      "observed_tests": [
+        "TestDisableLogRotationRemovesOnlyManagedFiles",
+        "TestEnableLogRotationKeepsLiveConfigWhenCheckFails",
+        "TestEnableLogRotationWritesBashBlockAndDropin",
+        "TestRotationTimerStateIsObservedAfterEnableAndDisable"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-129.log"
+    },
+    {
+      "id": "C-130",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-130.log"
+    },
+    {
+      "id": "C-131",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli ./internal/rill -run '^(TestRillInstallWithPinExtractsAndInstallsThenUpgrades|TestExtractHelperVerifiesMemberAndMode)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades",
+        "TestExtractHelperVerifiesMemberAndMode"
+      ],
+      "observed_tests": [
+        "TestExtractHelperVerifiesMemberAndMode",
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-131.log"
+    },
+    {
+      "id": "C-133",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestReconfigureEnterLeaveGuardsHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestReconfigureEnterLeaveGuardsHealth"
+      ],
+      "observed_tests": [
+        "TestReconfigureEnterLeaveGuardsHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-133.log"
+    },
+    {
+      "id": "C-134",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestReconfigureEnterLeaveGuardsHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestReconfigureEnterLeaveGuardsHealth"
+      ],
+      "observed_tests": [
+        "TestReconfigureEnterLeaveGuardsHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-134.log"
+    },
+    {
+      "id": "C-135",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-135.log"
+    },
+    {
+      "id": "C-136",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-136.log"
+    },
+    {
+      "id": "C-137",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestPrepareAndCommitWriteNativeCompatibleIntentLedger)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallAndAbortIntent",
+        "TestPrepareAndCommitWriteNativeCompatibleIntentLedger"
+      ],
+      "observed_tests": [
+        "TestPrepareAndCommitWriteNativeCompatibleIntentLedger",
+        "TestUninstallAndAbortIntent"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-137.log"
+    },
+    {
+      "id": "C-138",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallAndAbortIntent",
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData"
+      ],
+      "observed_tests": [
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData",
+        "TestUninstallAndAbortIntent"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-138.log"
+    },
+    {
+      "id": "C-139",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestPrepareAndCommitWriteNativeCompatibleIntentLedger)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallAndAbortIntent",
+        "TestPrepareAndCommitWriteNativeCompatibleIntentLedger"
+      ],
+      "observed_tests": [
+        "TestPrepareAndCommitWriteNativeCompatibleIntentLedger",
+        "TestUninstallAndAbortIntent"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-139.log"
+    },
+    {
+      "id": "C-140",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestUninstallAndAbortIntent)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallAndAbortIntent"
+      ],
+      "observed_tests": [
+        "TestUninstallAndAbortIntent"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-140.log"
+    },
+    {
+      "id": "C-141",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUninstallAndAbortIntent",
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData"
+      ],
+      "observed_tests": [
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData",
+        "TestUninstallAndAbortIntent"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-141.log"
+    },
+    {
+      "id": "C-142",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper"
+      ],
+      "observed_tests": [
+        "TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-142.log"
+    },
+    {
+      "id": "C-144",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestCandidateGuardAcceptsValidRejectsBad)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestCandidateGuardAcceptsValidRejectsBad"
+      ],
+      "observed_tests": [
+        "TestCandidateGuardAcceptsValidRejectsBad"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-144.log"
+    },
+    {
+      "id": "C-145",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestCandidateGuardAcceptsValidRejectsBad)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestCandidateGuardAcceptsValidRejectsBad"
+      ],
+      "observed_tests": [
+        "TestCandidateGuardAcceptsValidRejectsBad"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-145.log"
+    },
+    {
+      "id": "C-146",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill ./internal/cli -run '^(TestReloadManagerInvokesSystemctlTryRestart|TestRillReloadManagerCLIForwardsTryRestart|TestRillManagerSubcommandsForwardToNativeManager)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestReloadManagerInvokesSystemctlTryRestart",
+        "TestRillReloadManagerCLIForwardsTryRestart",
+        "TestRillManagerSubcommandsForwardToNativeManager"
+      ],
+      "observed_tests": [
+        "TestReloadManagerInvokesSystemctlTryRestart",
+        "TestRillManagerSubcommandsForwardToNativeManager",
+        "TestRillReloadManagerCLIForwardsTryRestart"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-146.log"
+    },
+    {
+      "id": "C-147",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestSyncHelpersVerifiesManifestAndCopies)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSyncHelpersVerifiesManifestAndCopies"
+      ],
+      "observed_tests": [
+        "TestSyncHelpersVerifiesManifestAndCopies"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-147.log"
+    },
+    {
+      "id": "C-148",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestReconcileReleaseRefusesDowngradeAndWritesMarker)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestReconcileReleaseRefusesDowngradeAndWritesMarker"
+      ],
+      "observed_tests": [
+        "TestReconcileReleaseRefusesDowngradeAndWritesMarker"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-148.log"
+    },
+    {
+      "id": "C-149",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestReconcileReleaseRefusesDowngradeAndWritesMarker)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestReconcileReleaseRefusesDowngradeAndWritesMarker"
+      ],
+      "observed_tests": [
+        "TestReconcileReleaseRefusesDowngradeAndWritesMarker"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-149.log"
+    },
+    {
+      "id": "C-150",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestDownloadCandidateFetchGuardAndFailures)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDownloadCandidateFetchGuardAndFailures"
+      ],
+      "observed_tests": [
+        "TestDownloadCandidateFetchGuardAndFailures"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-150.log"
+    },
+    {
+      "id": "C-151",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRefreshMainAndReplaceCandidateRollback"
+      ],
+      "observed_tests": [
+        "TestRefreshMainAndReplaceCandidateRollback"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-151.log"
+    },
+    {
+      "id": "C-152",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRefreshMainAndReplaceCandidateRollback"
+      ],
+      "observed_tests": [
+        "TestRefreshMainAndReplaceCandidateRollback"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-152.log"
+    },
+    {
+      "id": "C-153",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRefreshMainAndReplaceCandidateRollback"
+      ],
+      "observed_tests": [
+        "TestRefreshMainAndReplaceCandidateRollback"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-153.log"
+    },
+    {
+      "id": "C-155",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill ./internal/cli -run '^(TestRillMLLifecycleForwardsRootedBinaryAndArguments|TestRillMLRejectsSymlinkedManagerBinary|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData|TestRillMLCLIForwardsLifecycleCommand)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillMLLifecycleForwardsRootedBinaryAndArguments",
+        "TestRillMLRejectsSymlinkedManagerBinary",
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData",
+        "TestRillMLCLIForwardsLifecycleCommand"
+      ],
+      "observed_tests": [
+        "TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData",
+        "TestRillMLCLIForwardsLifecycleCommand",
+        "TestRillMLLifecycleForwardsRootedBinaryAndArguments",
+        "TestRillMLRejectsSymlinkedManagerBinary"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-155.log"
+    },
+    {
+      "id": "C-156",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill ./internal/cli -run '^(TestSHA256AndValidateScriptFile|TestExtractHelperVerifiesMemberAndMode|TestRillInstallWithPinExtractsAndInstallsThenUpgrades)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSHA256AndValidateScriptFile",
+        "TestExtractHelperVerifiesMemberAndMode",
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades"
+      ],
+      "observed_tests": [
+        "TestExtractHelperVerifiesMemberAndMode",
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades",
+        "TestSHA256AndValidateScriptFile"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-156.log"
+    },
+    {
+      "id": "C-157",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli ./internal/rill -run '^(TestRillUninstallAbsentNoopConfirmAndPurge|TestPrepareAndCommitWriteNativeCompatibleIntentLedger)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillUninstallAbsentNoopConfirmAndPurge",
+        "TestPrepareAndCommitWriteNativeCompatibleIntentLedger"
+      ],
+      "observed_tests": [
+        "TestPrepareAndCommitWriteNativeCompatibleIntentLedger",
+        "TestRillUninstallAbsentNoopConfirmAndPurge"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-157.log"
+    },
+    {
+      "id": "C-158",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill ./internal/cli -run '^(TestStaticVerifyRunsSyntaxAndNativeVerifyStatic|TestStaticVerifyRejectsMissingFilesAndStaging|TestStaticVerifyPropagatesCommandFailures|TestRillStaticVerifyRequiresCompleteTree|TestRillManagerSubcommandsForwardToNativeManager|TestRillManagerArgsMapsVerifyToLiveVerify)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStaticVerifyRunsSyntaxAndNativeVerifyStatic",
+        "TestStaticVerifyRejectsMissingFilesAndStaging",
+        "TestStaticVerifyPropagatesCommandFailures",
+        "TestRillStaticVerifyRequiresCompleteTree",
+        "TestRillManagerSubcommandsForwardToNativeManager",
+        "TestRillManagerArgsMapsVerifyToLiveVerify"
+      ],
+      "observed_tests": [
+        "TestRillManagerArgsMapsVerifyToLiveVerify",
+        "TestRillManagerSubcommandsForwardToNativeManager",
+        "TestRillStaticVerifyRequiresCompleteTree",
+        "TestStaticVerifyPropagatesCommandFailures",
+        "TestStaticVerifyRejectsMissingFilesAndStaging",
+        "TestStaticVerifyRunsSyntaxAndNativeVerifyStatic"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-158.log"
+    },
+    {
+      "id": "C-159",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestRillMutationRequiresSandboxMarkerAndManagerPresence|TestRillInstallWithPinExtractsAndInstallsThenUpgrades)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRillMutationRequiresSandboxMarkerAndManagerPresence",
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades"
+      ],
+      "observed_tests": [
+        "TestRillInstallWithPinExtractsAndInstallsThenUpgrades",
+        "TestRillMutationRequiresSandboxMarkerAndManagerPresence"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-159.log"
+    },
+    {
+      "id": "C-173",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/release -run '^(TestManifestURLRequiresHTTPSOutsideLoopback|TestApplyRejectsTamperedManifest|TestApplyRestoresPreviousBinaryWhenStateCannotBeWritten|TestVerifyManifestAcceptsScriptSignature|TestVerifyManifestRejectsTampering|TestVerifyManifestRequiresSignature)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManifestURLRequiresHTTPSOutsideLoopback",
+        "TestApplyRejectsTamperedManifest",
+        "TestApplyRestoresPreviousBinaryWhenStateCannotBeWritten",
+        "TestVerifyManifestAcceptsScriptSignature",
+        "TestVerifyManifestRejectsTampering",
+        "TestVerifyManifestRequiresSignature"
+      ],
+      "observed_tests": [
+        "TestApplyRejectsTamperedManifest",
+        "TestApplyRestoresPreviousBinaryWhenStateCannotBeWritten",
+        "TestManifestURLRequiresHTTPSOutsideLoopback",
+        "TestVerifyManifestAcceptsScriptSignature",
+        "TestVerifyManifestRejectsTampering",
+        "TestVerifyManifestRequiresSignature"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-173.log"
+    },
+    {
+      "id": "C-175",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/logging -run '^(TestInitCreatesPrivateLogAndRecordsRedactedSafeLines|TestInitRefusesSymlinkLogFile)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestInitCreatesPrivateLogAndRecordsRedactedSafeLines",
+        "TestInitRefusesSymlinkLogFile"
+      ],
+      "observed_tests": [
+        "TestInitCreatesPrivateLogAndRecordsRedactedSafeLines",
+        "TestInitRefusesSymlinkLogFile"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-175.log"
+    },
+    {
+      "id": "C-177",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/logging -run '^(TestInitCreatesPrivateLogAndRecordsRedactedSafeLines|TestLegacyLogPermissionsAreTightenedOnInit)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestInitCreatesPrivateLogAndRecordsRedactedSafeLines",
+        "TestLegacyLogPermissionsAreTightenedOnInit"
+      ],
+      "observed_tests": [
+        "TestInitCreatesPrivateLogAndRecordsRedactedSafeLines",
+        "TestLegacyLogPermissionsAreTightenedOnInit"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-177.log"
+    },
+    {
+      "id": "C-178",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLogInvocationAppendsRedactedRecordWithPrivatePermissions|TestMutatingInvocationDetection)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLogInvocationAppendsRedactedRecordWithPrivatePermissions",
+        "TestMutatingInvocationDetection"
+      ],
+      "observed_tests": [
+        "TestLogInvocationAppendsRedactedRecordWithPrivatePermissions",
+        "TestMutatingInvocationDetection"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-178.log"
+    },
+    {
+      "id": "C-180",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/logging -run '^(TestCompressedRotationKeepsBoundedArchives)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestCompressedRotationKeepsBoundedArchives"
+      ],
+      "observed_tests": [
+        "TestCompressedRotationKeepsBoundedArchives"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-180.log"
+    },
+    {
+      "id": "C-181",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/host -run '^(TestStripTerminalEscapesRemovesControlSequences)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStripTerminalEscapesRemovesControlSequences"
+      ],
+      "observed_tests": [
+        "TestStripTerminalEscapesRemovesControlSequences"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-181.log"
+    },
+    {
+      "id": "C-182",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/host -run '^(TestRedactDiagnosticMasksExtendedSecretShapes|TestRedactMasksAuthorizationAndCredentialHeaders|TestRedactDiagnosticMasksShareLinksAndGithubTokens)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestRedactDiagnosticMasksExtendedSecretShapes",
+        "TestRedactMasksAuthorizationAndCredentialHeaders",
+        "TestRedactDiagnosticMasksShareLinksAndGithubTokens"
+      ],
+      "observed_tests": [
+        "TestRedactDiagnosticMasksExtendedSecretShapes",
+        "TestRedactDiagnosticMasksShareLinksAndGithubTokens",
+        "TestRedactMasksAuthorizationAndCredentialHeaders"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-182.log"
+    },
+    {
+      "id": "C-183",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/host -run '^(TestSecureRemoveOverwritesRegularFilesBeforeUnlink|TestSecureRemoveIgnoresMissingTargets)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSecureRemoveOverwritesRegularFilesBeforeUnlink",
+        "TestSecureRemoveIgnoresMissingTargets"
+      ],
+      "observed_tests": [
+        "TestSecureRemoveIgnoresMissingTargets",
+        "TestSecureRemoveOverwritesRegularFilesBeforeUnlink"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-183.log"
+    },
+    {
+      "id": "C-185",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities"
+      ],
+      "observed_tests": [
+        "TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-185.log"
+    },
+    {
+      "id": "C-186",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities"
+      ],
+      "observed_tests": [
+        "TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-186.log"
+    },
+    {
+      "id": "C-189",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities"
+      ],
+      "observed_tests": [
+        "TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-189.log"
+    },
+    {
+      "id": "C-193",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/store -run '^TestIdentityRoundTripIsPrivateAndImportsLegacy$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestIdentityRoundTripIsPrivateAndImportsLegacy"
+      ],
+      "observed_tests": [
+        "TestIdentityRoundTripIsPrivateAndImportsLegacy"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-193.log"
+    },
+    {
+      "id": "C-196",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuPlainModesControlOnlySupportedTerminalFeatures)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuPlainModesControlOnlySupportedTerminalFeatures"
+      ],
+      "observed_tests": [
+        "TestMenuPlainModesControlOnlySupportedTerminalFeatures"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-196.log"
+    },
+    {
+      "id": "C-199",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestAlertWebhookEnvOverride)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAlertWebhookEnvOverride"
+      ],
+      "observed_tests": [
+        "TestAlertWebhookEnvOverride"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-199.log"
+    },
+    {
+      "id": "C-222",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning"
+      ],
+      "observed_tests": [
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-222.log"
+    },
+    {
+      "id": "C-240",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-240.log"
+    },
+    {
+      "id": "C-241",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-241.log"
+    },
+    {
+      "id": "C-242",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-242.log"
+    },
+    {
+      "id": "C-243",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-243.log"
+    },
+    {
+      "id": "C-244",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "observed_tests": [
+        "TestEnsureUnitsSelfCheckAndHealth"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-244.log"
+    },
+    {
+      "id": "C-245",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v",
+        "sh -n docker/docker-entrypoint.sh",
+        "grep -q 'gobuild' docker/Dockerfile && grep -q 'fake-systemctl' docker/Dockerfile"
+      ],
+      "expected_tests": [
+        "TestDockerAssetsUseGoSupervisorWithCompatibilityShim"
+      ],
+      "observed_tests": [
+        "TestDockerAssetsUseGoSupervisorWithCompatibilityShim"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-245.log"
+    },
+    {
+      "id": "C-246",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v",
+        "sh -n docker/docker-entrypoint.sh",
+        "grep -q 'container supervise --container' docker/docker-entrypoint.sh"
+      ],
+      "expected_tests": [
+        "TestDockerAssetsUseGoSupervisorWithCompatibilityShim"
+      ],
+      "observed_tests": [
+        "TestDockerAssetsUseGoSupervisorWithCompatibilityShim"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-246.log"
+    },
+    {
+      "id": "C-247",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v",
+        "sh -n docker/fake-systemctl",
+        "grep -q 'fake-systemctl' docker/Dockerfile"
+      ],
+      "expected_tests": [
+        "TestDockerAssetsUseGoSupervisorWithCompatibilityShim"
+      ],
+      "observed_tests": [
+        "TestDockerAssetsUseGoSupervisorWithCompatibilityShim"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-247.log"
+    },
+    {
+      "id": "C-254",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair"
+      ],
+      "observed_tests": [
+        "TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-254.log"
+    },
+    {
+      "id": "C-261",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^TestXrayShareWriteInfoPersistsSensitiveFiles$' -count=1 -v",
+        "go test ./internal/xraycfg -run '^TestGenerateIPv6ShareAuthority$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestXrayShareWriteInfoPersistsSensitiveFiles",
+        "TestGenerateIPv6ShareAuthority"
+      ],
+      "observed_tests": [
+        "TestXrayShareWriteInfoPersistsSensitiveFiles",
+        "TestGenerateIPv6ShareAuthority"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-261.log"
+    },
+    {
+      "id": "C-273",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli ./internal/release -run '^(TestUpdateCheckSummaryFormatsCurrentAndLatestVersions|TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure|TestAssetURLMustStayOnTrustedOrigin)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestUpdateCheckSummaryFormatsCurrentAndLatestVersions",
+        "TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure",
+        "TestAssetURLMustStayOnTrustedOrigin"
+      ],
+      "observed_tests": [
+        "TestAssetURLMustStayOnTrustedOrigin",
+        "TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure",
+        "TestUpdateCheckSummaryFormatsCurrentAndLatestVersions"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-273.log"
+    },
+    {
+      "id": "C-274",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestA1HostnameValidation|TestProbeCamouflageRequiresHost|TestProbeCamouflageReachesLocalTLSFront|TestProbeCamouflageReportsRedirectAsDegraded|TestProbeCamouflageRejectsUnreachableFront)$' -count=1 -v",
+        "go test ./internal/cli -run '^TestXrayTargetProbeCommandJSON$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestA1HostnameValidation",
+        "TestProbeCamouflageRequiresHost",
+        "TestProbeCamouflageReachesLocalTLSFront",
+        "TestProbeCamouflageReportsRedirectAsDegraded",
+        "TestProbeCamouflageRejectsUnreachableFront",
+        "TestXrayTargetProbeCommandJSON"
+      ],
+      "observed_tests": [
+        "TestA1HostnameValidation",
+        "TestProbeCamouflageReachesLocalTLSFront",
+        "TestProbeCamouflageRejectsUnreachableFront",
+        "TestProbeCamouflageReportsRedirectAsDegraded",
+        "TestProbeCamouflageRequiresHost",
+        "TestXrayTargetProbeCommandJSON"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-274.log"
+    },
+    {
+      "id": "C-277",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg -run '^(TestPortListenersRejectsInvalidAndDecodesProcAddress)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestPortListenersRejectsInvalidAndDecodesProcAddress"
+      ],
+      "observed_tests": [
+        "TestPortListenersRejectsInvalidAndDecodesProcAddress"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-277.log"
+    },
+    {
+      "id": "C-278",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg -run '^(TestIsProjectServicePIDIdentifiesOwnExecutableCopy)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestIsProjectServicePIDIdentifiesOwnExecutableCopy"
+      ],
+      "observed_tests": [
+        "TestIsProjectServicePIDIdentifiesOwnExecutableCopy"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-278.log"
+    },
+    {
+      "id": "C-281",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+        "go test ./internal/xraycfg -run '^TestGenerateRejectsInvalidRealityTargetPort$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestGenerateRejectsInvalidRealityTargetPort"
+      ],
+      "observed_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestGenerateRejectsInvalidRealityTargetPort"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-281.log"
+    },
+    {
+      "id": "C-286",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg -run '^(TestPrefixListAndOverlap|TestListsOverlapReportsPair)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestPrefixListAndOverlap",
+        "TestListsOverlapReportsPair"
+      ],
+      "observed_tests": [
+        "TestListsOverlapReportsPair",
+        "TestPrefixListAndOverlap"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-286.log"
+    },
+    {
+      "id": "C-287",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg -run '^(TestClassifyLiterals|TestValidateTable|TestLookupRejectsEmptyDomain)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestClassifyLiterals",
+        "TestValidateTable",
+        "TestLookupRejectsEmptyDomain"
+      ],
+      "observed_tests": [
+        "TestClassifyLiterals",
+        "TestLookupRejectsEmptyDomain",
+        "TestValidateTable"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-287.log"
+    },
+    {
+      "id": "C-288",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg ./internal/cli -run '^(TestDetectPublicNetworkCapabilitiesModes|TestProbePublicIPValidatesAndFallsBackAcrossEndpoints|TestFetchPublicIPRejectsNon200AndInvalidURL|TestNetPublicCommandJSONAndText)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDetectPublicNetworkCapabilitiesModes",
+        "TestProbePublicIPValidatesAndFallsBackAcrossEndpoints",
+        "TestFetchPublicIPRejectsNon200AndInvalidURL",
+        "TestNetPublicCommandJSONAndText"
+      ],
+      "observed_tests": [
+        "TestDetectPublicNetworkCapabilitiesModes",
+        "TestFetchPublicIPRejectsNon200AndInvalidURL",
+        "TestNetPublicCommandJSONAndText",
+        "TestProbePublicIPValidatesAndFallsBackAcrossEndpoints"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-288.log"
+    },
+    {
+      "id": "C-290",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg -run '^(TestEnsureRuntimeStateAutoAndConfigured|TestFamiliesForMode)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureRuntimeStateAutoAndConfigured",
+        "TestFamiliesForMode"
+      ],
+      "observed_tests": [
+        "TestEnsureRuntimeStateAutoAndConfigured",
+        "TestFamiliesForMode"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-290.log"
+    },
+    {
+      "id": "C-291",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/netcfg -run '^(TestEnsureRuntimeStateAutoAndConfigured)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEnsureRuntimeStateAutoAndConfigured"
+      ],
+      "observed_tests": [
+        "TestEnsureRuntimeStateAutoAndConfigured"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-291.log"
+    },
+    {
+      "id": "C-293",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestDetectSystemSupportedAndUnsupported$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDetectSystemSupportedAndUnsupported"
+      ],
+      "observed_tests": [
+        "TestDetectSystemSupportedAndUnsupported"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-293.log"
+    },
+    {
+      "id": "C-294",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestDetectSystemSupportedAndUnsupported$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDetectSystemSupportedAndUnsupported"
+      ],
+      "observed_tests": [
+        "TestDetectSystemSupportedAndUnsupported"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-294.log"
+    },
+    {
+      "id": "C-295",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestDepsInstallRequiresYesBeforeRunningPackageManager|TestDepsInstallInvokesWhitelistedPackageManagerWithYes|TestDepsInstallRefusesNonRoot|TestDepsCheckLooksForDbusDaemonBinary)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDepsInstallRequiresYesBeforeRunningPackageManager",
+        "TestDepsInstallInvokesWhitelistedPackageManagerWithYes",
+        "TestDepsInstallRefusesNonRoot",
+        "TestDepsCheckLooksForDbusDaemonBinary"
+      ],
+      "observed_tests": [
+        "TestDepsCheckLooksForDbusDaemonBinary",
+        "TestDepsInstallInvokesWhitelistedPackageManagerWithYes",
+        "TestDepsInstallRefusesNonRoot",
+        "TestDepsInstallRequiresYesBeforeRunningPackageManager"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-295.log"
+    },
+    {
+      "id": "C-296",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestDepsInstallRequiresYesBeforeRunningPackageManager|TestDepsInstallInvokesWhitelistedPackageManagerWithYes|TestDepsInstallRefusesNonRoot)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDepsInstallRequiresYesBeforeRunningPackageManager",
+        "TestDepsInstallInvokesWhitelistedPackageManagerWithYes",
+        "TestDepsInstallRefusesNonRoot"
+      ],
+      "observed_tests": [
+        "TestDepsInstallInvokesWhitelistedPackageManagerWithYes",
+        "TestDepsInstallRefusesNonRoot",
+        "TestDepsInstallRequiresYesBeforeRunningPackageManager"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-296.log"
+    },
+    {
+      "id": "C-297",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/tcpcfg -run '^(TestApplyBasicOptimizationAppendsAndDedupes|TestApplyBasicOptimizationSELinuxWarning)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestApplyBasicOptimizationAppendsAndDedupes",
+        "TestApplyBasicOptimizationSELinuxWarning"
+      ],
+      "observed_tests": [
+        "TestApplyBasicOptimizationAppendsAndDedupes",
+        "TestApplyBasicOptimizationSELinuxWarning"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-297.log"
+    },
+    {
+      "id": "C-300",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/i18n -run '^(TestEmbeddedCatalogSchemaAndCoverage|TestCatalogHasEveryCanonicalMessageInAllLanguages)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEmbeddedCatalogSchemaAndCoverage",
+        "TestCatalogHasEveryCanonicalMessageInAllLanguages"
+      ],
+      "observed_tests": [
+        "TestCatalogHasEveryCanonicalMessageInAllLanguages",
+        "TestEmbeddedCatalogSchemaAndCoverage"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-300.log"
+    },
+    {
+      "id": "C-301",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestG03ASCIIHelpFallsBackToEnglish|TestDoctorJSONKeepsEnglishMessagesAndLimitations)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestG03ASCIIHelpFallsBackToEnglish",
+        "TestDoctorJSONKeepsEnglishMessagesAndLimitations"
+      ],
+      "observed_tests": [
+        "TestDoctorJSONKeepsEnglishMessagesAndLimitations",
+        "TestG03ASCIIHelpFallsBackToEnglish"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-301.log"
+    },
+    {
+      "id": "C-302",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/release -run '^(TestApplyRejectsTamperedManifest|TestVerifyManifestRejectsTampering|TestNoUnsignedManifestInReleaseInputPath)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestApplyRejectsTamperedManifest",
+        "TestVerifyManifestRejectsTampering",
+        "TestNoUnsignedManifestInReleaseInputPath"
+      ],
+      "observed_tests": [
+        "TestApplyRejectsTamperedManifest",
+        "TestNoUnsignedManifestInReleaseInputPath",
+        "TestVerifyManifestRejectsTampering"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-302.log"
+    },
+    {
+      "id": "C-304",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli ./internal/repair -run '^(TestDoctorHealthySandbox|TestRepairFixesModesAndReports|TestRepairCreatesDirsAndRestrictsModes)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestDoctorHealthySandbox",
+        "TestRepairFixesModesAndReports",
+        "TestRepairCreatesDirsAndRestrictsModes"
+      ],
+      "observed_tests": [
+        "TestDoctorHealthySandbox",
+        "TestRepairCreatesDirsAndRestrictsModes",
+        "TestRepairFixesModesAndReports"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-304.log"
+    },
+    {
+      "id": "C-308",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/release -run '^(TestManifestURLRequiresHTTPSOutsideLoopback|TestApplyRejectsTamperedManifest)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManifestURLRequiresHTTPSOutsideLoopback",
+        "TestApplyRejectsTamperedManifest"
+      ],
+      "observed_tests": [
+        "TestApplyRejectsTamperedManifest",
+        "TestManifestURLRequiresHTTPSOutsideLoopback"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-308.log"
+    },
+    {
+      "id": "C-309",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/release ./internal/xrayartifact -run '^(TestVerifyManifestRejectsTampering|TestAssetURLMustStayOnTrustedOrigin|TestResolveRejectsDigestMismatch)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestVerifyManifestRejectsTampering",
+        "TestAssetURLMustStayOnTrustedOrigin",
+        "TestResolveRejectsDigestMismatch"
+      ],
+      "observed_tests": [
+        "TestAssetURLMustStayOnTrustedOrigin",
+        "TestResolveRejectsDigestMismatch",
+        "TestVerifyManifestRejectsTampering"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-309.log"
+    },
+    {
+      "id": "C-312",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xrayartifact -run '^(TestResolveDownloadsVerifiesAndCaches|TestResolvePrefersManagedBinary|TestResolveRejectsWrongArchitecture|TestResolveRejectsDigestMismatch)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestResolveDownloadsVerifiesAndCaches",
+        "TestResolvePrefersManagedBinary",
+        "TestResolveRejectsWrongArchitecture",
+        "TestResolveRejectsDigestMismatch"
+      ],
+      "observed_tests": [
+        "TestResolveDownloadsVerifiesAndCaches",
+        "TestResolvePrefersManagedBinary",
+        "TestResolveRejectsDigestMismatch",
+        "TestResolveRejectsWrongArchitecture"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-312.log"
+    },
+    {
+      "id": "C-315",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/store -run '^(TestSyncLegacyShellVersionPreservesFieldsAndMode|TestSyncLegacyShellVersionAbsentAndSymlink)$' -count=1 -v",
+        "go test ./internal/deploy -run '^(TestInstallSyncsLegacyShellVersionWithoutDroppingFields|TestInstallRollsBackWhenLegacyShellSyncFails|TestInstallMetadataSnapshot)$' -count=1 -v",
+        "go test ./internal/legacybridge -run '^TestShellVersionBashGoBashRoundTrip$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSyncLegacyShellVersionPreservesFieldsAndMode",
+        "TestSyncLegacyShellVersionAbsentAndSymlink",
+        "TestInstallSyncsLegacyShellVersionWithoutDroppingFields",
+        "TestInstallRollsBackWhenLegacyShellSyncFails",
+        "TestInstallMetadataSnapshot",
+        "TestShellVersionBashGoBashRoundTrip"
+      ],
+      "observed_tests": [
+        "TestSyncLegacyShellVersionAbsentAndSymlink",
+        "TestSyncLegacyShellVersionPreservesFieldsAndMode",
+        "TestInstallMetadataSnapshot",
+        "TestInstallRollsBackWhenLegacyShellSyncFails",
+        "TestInstallSyncsLegacyShellVersionWithoutDroppingFields",
+        "TestShellVersionBashGoBashRoundTrip"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-315.log"
+    },
+    {
+      "id": "C-343",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning"
+      ],
+      "observed_tests": [
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-343.log"
+    },
+    {
+      "id": "C-344-A-070",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestInstallRelayWritesConfAndInclude$' -count=1 -v",
+        "go test ./internal/cli -run '^(TestMenuIAGroupIncludesRelayAndStableRoutes|TestRenderRelayHomeDistinguishesNginxFromForwarding|TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries|TestMenuRelayEditRequiresKnownRelaySnapshot)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestInstallRelayWritesConfAndInclude",
+        "TestMenuIAGroupIncludesRelayAndStableRoutes",
+        "TestRenderRelayHomeDistinguishesNginxFromForwarding",
+        "TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries",
+        "TestMenuRelayEditRequiresKnownRelaySnapshot"
+      ],
+      "observed_tests": [
+        "TestInstallRelayWritesConfAndInclude",
+        "TestMenuIAGroupIncludesRelayAndStableRoutes",
+        "TestMenuRelayEditRequiresKnownRelaySnapshot",
+        "TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries",
+        "TestRenderRelayHomeDistinguishesNginxFromForwarding"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-344-A-070.log"
+    },
+    {
+      "id": "C-344-A-083",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestInstallRelayWritesConfAndInclude$' -count=1 -v",
+        "go test ./internal/cli -run '^(TestMenuIAGroupIncludesRelayAndStableRoutes|TestRenderRelayHomeDistinguishesNginxFromForwarding|TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries|TestMenuRelayEditRequiresKnownRelaySnapshot)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestInstallRelayWritesConfAndInclude",
+        "TestMenuIAGroupIncludesRelayAndStableRoutes",
+        "TestRenderRelayHomeDistinguishesNginxFromForwarding",
+        "TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries",
+        "TestMenuRelayEditRequiresKnownRelaySnapshot"
+      ],
+      "observed_tests": [
+        "TestInstallRelayWritesConfAndInclude",
+        "TestMenuIAGroupIncludesRelayAndStableRoutes",
+        "TestMenuRelayEditRequiresKnownRelaySnapshot",
+        "TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries",
+        "TestRenderRelayHomeDistinguishesNginxFromForwarding"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-344-A-083.log"
+    },
+    {
+      "id": "C-345-A-084",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestManualNginxTestedVersionHonorsExplicitFlags|TestMenuComponentUpdateUsesItsOwnSignedChannel)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestMenuComponentUpdateUsesItsOwnSignedChannel"
+      ],
+      "observed_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestMenuComponentUpdateUsesItsOwnSignedChannel"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-345-A-084.log"
+    },
+    {
+      "id": "C-345-A-085",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestManualNginxTestedVersionHonorsExplicitFlags|TestMenuComponentUpdateUsesItsOwnSignedChannel)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestMenuComponentUpdateUsesItsOwnSignedChannel"
+      ],
+      "observed_tests": [
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestMenuComponentUpdateUsesItsOwnSignedChannel"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-345-A-085.log"
+    },
+    {
+      "id": "C-347",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "observed_tests": [
+        "TestLogsShowDefaultsToAccessLog"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-347.log"
+    },
+    {
+      "id": "C-349",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule ./internal/cli -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestUpdateCheckSummaryFormatsCurrentAndLatestVersions|TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure|TestManualNginxTestedVersionHonorsExplicitFlags)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd",
+        "TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget",
+        "TestUpdateCheckSummaryFormatsCurrentAndLatestVersions",
+        "TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure",
+        "TestManualNginxTestedVersionHonorsExplicitFlags"
+      ],
+      "observed_tests": [
+        "TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd",
+        "TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget",
+        "TestManualNginxTestedVersionHonorsExplicitFlags",
+        "TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure",
+        "TestUpdateCheckSummaryFormatsCurrentAndLatestVersions"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-349.log"
+    },
+    {
+      "id": "C-350",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestStatsEnableDisableAndRepairCLI)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStatsHelpEnumeratesHiddenChildren",
+        "TestStatsEnableDisableAndRepairCLI"
+      ],
+      "observed_tests": [
+        "TestStatsEnableDisableAndRepairCLI",
+        "TestStatsHelpEnumeratesHiddenChildren"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-350.log"
+    },
+    {
+      "id": "C-351",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuBlockObjectRealDispatchPersistsCountryAndCustomList|TestLegacyTrafficBlockerFlagMapsToBlockStatus)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuBlockObjectRealDispatchPersistsCountryAndCustomList",
+        "TestLegacyTrafficBlockerFlagMapsToBlockStatus"
+      ],
+      "observed_tests": [
+        "TestLegacyTrafficBlockerFlagMapsToBlockStatus",
+        "TestMenuBlockObjectRealDispatchPersistsCountryAndCustomList"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-351.log"
+    },
+    {
+      "id": "C-352",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuUninstallUsesSharedCoreAndKeepsConfiguration|TestMenuUninstallDefaultsToCancelAcrossLanguages|TestMenuBackupRestoreConfirmationUsesSharedRestoreCore|TestBackupCreateVerifyRestoreRoundTrip|TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles)$' -count=1 -v",
+        "go test ./internal/deploy -run '^(TestPurgeRemovesTrafficBlockerStateAndBlockBackups|TestUninstallDirectContainerStopsContainerRuntime)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuUninstallUsesSharedCoreAndKeepsConfiguration",
+        "TestMenuUninstallDefaultsToCancelAcrossLanguages",
+        "TestMenuBackupRestoreConfirmationUsesSharedRestoreCore",
+        "TestBackupCreateVerifyRestoreRoundTrip",
+        "TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles",
+        "TestPurgeRemovesTrafficBlockerStateAndBlockBackups",
+        "TestUninstallDirectContainerStopsContainerRuntime"
+      ],
+      "observed_tests": [
+        "TestBackupCreateVerifyRestoreRoundTrip",
+        "TestMenuBackupRestoreConfirmationUsesSharedRestoreCore",
+        "TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles",
+        "TestMenuUninstallDefaultsToCancelAcrossLanguages",
+        "TestMenuUninstallUsesSharedCoreAndKeepsConfiguration",
+        "TestPurgeRemovesTrafficBlockerStateAndBlockBackups",
+        "TestUninstallDirectContainerStopsContainerRuntime"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-352.log"
+    },
+    {
+      "id": "C-362",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning|TestGenerateNoneMultiTransportHonoursListen)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning",
+        "TestGenerateNoneMultiTransportHonoursListen"
+      ],
+      "observed_tests": [
+        "TestGenerateNoneMultiTransportHonoursListen",
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-362.log"
+    },
+    {
+      "id": "C-365",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^TestSetUserEmailRenamesAndRejectsDuplicate$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestSetUserEmailRenamesAndRejectsDuplicate"
+      ],
+      "observed_tests": [
+        "TestSetUserEmailRenamesAndRejectsDuplicate"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-365.log"
+    },
+    {
+      "id": "C-367-A-111",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+        "go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestEditTargetAndServerNames"
+      ],
+      "observed_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestEditTargetAndServerNames"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-367-A-111.log"
+    },
+    {
+      "id": "C-367-A-127",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+        "go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestEditTargetAndServerNames"
+      ],
+      "observed_tests": [
+        "TestEditConfigResetsRealityTargetAndRejectsInvalidPorts",
+        "TestEditTargetAndServerNames"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-367-A-127.log"
+    },
+    {
+      "id": "C-373",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning|TestGenerateNoneMultiTransportHonoursListen|TestGenerateTLSRequiresDomainAndLoopback)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning",
+        "TestGenerateNoneMultiTransportHonoursListen",
+        "TestGenerateTLSRequiresDomainAndLoopback"
+      ],
+      "observed_tests": [
+        "TestGenerateNoneMultiTransportHonoursListen",
+        "TestGenerateTLSRequiresDomainAndLoopback",
+        "TestWSBackendListenEnvAppliesOnlyToModeNone",
+        "TestWSBackendListenEnvInvalidFallsBackWithWarning"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-373.log"
+    },
+    {
+      "id": "C-377-A-134",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestConfigEditUUID5DerivesAndValidates|TestMenuConfigEditOffersUUID5Mapping)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestConfigEditUUID5DerivesAndValidates",
+        "TestMenuConfigEditOffersUUID5Mapping"
+      ],
+      "observed_tests": [
+        "TestConfigEditUUID5DerivesAndValidates",
+        "TestMenuConfigEditOffersUUID5Mapping"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-377-A-134.log"
+    },
+    {
+      "id": "C-377-A-135",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestConfigEditUUID5DerivesAndValidates|TestMenuConfigEditOffersUUID5Mapping)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestConfigEditUUID5DerivesAndValidates",
+        "TestMenuConfigEditOffersUUID5Mapping"
+      ],
+      "observed_tests": [
+        "TestConfigEditUUID5DerivesAndValidates",
+        "TestMenuConfigEditOffersUUID5Mapping"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-377-A-135.log"
+    },
+    {
+      "id": "C-380-A-137",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/service -run '^(TestApplyAcceptsEnableDisable|TestApplyRejectsSandboxRootAndUnsupportedAction)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestApplyAcceptsEnableDisable",
+        "TestApplyRejectsSandboxRootAndUnsupportedAction"
+      ],
+      "observed_tests": [
+        "TestApplyAcceptsEnableDisable",
+        "TestApplyRejectsSandboxRootAndUnsupportedAction"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-380-A-137.log"
+    },
+    {
+      "id": "C-380-A-138",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/service -run '^(TestApplyAcceptsEnableDisable|TestApplyRejectsSandboxRootAndUnsupportedAction)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestApplyAcceptsEnableDisable",
+        "TestApplyRejectsSandboxRootAndUnsupportedAction"
+      ],
+      "observed_tests": [
+        "TestApplyAcceptsEnableDisable",
+        "TestApplyRejectsSandboxRootAndUnsupportedAction"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-380-A-138.log"
+    },
+    {
+      "id": "C-381",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestStopAllWithAggregatesEveryManagedUnitAndFailures)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestStopAllWithAggregatesEveryManagedUnitAndFailures"
+      ],
+      "observed_tests": [
+        "TestStopAllWithAggregatesEveryManagedUnitAndFailures"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-381.log"
+    },
+    {
+      "id": "C-382",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestTakeOverLegacyCronRemovesProjectLines|TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestTakeOverLegacyCronRemovesProjectLines",
+        "TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt"
+      ],
+      "observed_tests": [
+        "TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt",
+        "TestTakeOverLegacyCronRemovesProjectLines"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-382.log"
+    },
+    {
+      "id": "C-385",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestCertRenewalSchedulerStatusAndRenewalDays)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestCertRenewalSchedulerStatusAndRenewalDays"
+      ],
+      "observed_tests": [
+        "TestCertRenewalSchedulerStatusAndRenewalDays"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-385.log"
+    },
+    {
+      "id": "C-386-A-148",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestAssertCertRenewalSchedulerStatesAndFailures)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAssertCertRenewalSchedulerStatesAndFailures"
+      ],
+      "observed_tests": [
+        "TestAssertCertRenewalSchedulerStatesAndFailures"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-386-A-148.log"
+    },
+    {
+      "id": "C-386-A-149",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestAssertCertRenewalSchedulerStatesAndFailures)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAssertCertRenewalSchedulerStatesAndFailures"
+      ],
+      "observed_tests": [
+        "TestAssertCertRenewalSchedulerStatesAndFailures"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/C-386-A-149.log"
+    },
+    {
+      "id": "N-01",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuConfigNginxFilesRouteHandledAndListsFragments|TestMenuConfigNginxFilesCreateServerNamesUsesCLI|TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuConfigNginxFilesRouteHandledAndListsFragments",
+        "TestMenuConfigNginxFilesCreateServerNamesUsesCLI",
+        "TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes"
+      ],
+      "observed_tests": [
+        "TestMenuConfigNginxFilesCreateServerNamesUsesCLI",
+        "TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes",
+        "TestMenuConfigNginxFilesRouteHandledAndListsFragments"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/N-01.log"
+    },
+    {
+      "id": "N-03",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/deploy -run '^(TestAddUpstreamFragmentGuidedBuildsServerAndAddsFirewall|TestAddUpstreamFragmentFirewallFailureRollsBackFile|TestAddUpstreamFragmentRejectsInvalidGuidedInput)$' -count=1 -v",
+        "go test ./internal/netcfg -run '^TestEnsurePortIsIdempotentAndCoversIPv4IPv6$' -count=1 -v",
+        "go test ./internal/cli -run '^TestMenuConfigNginxFilesGuidedUpstreamPromptsAndAddsFirewall$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestAddUpstreamFragmentGuidedBuildsServerAndAddsFirewall",
+        "TestAddUpstreamFragmentFirewallFailureRollsBackFile",
+        "TestAddUpstreamFragmentRejectsInvalidGuidedInput",
+        "TestEnsurePortIsIdempotentAndCoversIPv4IPv6",
+        "TestMenuConfigNginxFilesGuidedUpstreamPromptsAndAddsFirewall"
+      ],
+      "observed_tests": [
+        "TestAddUpstreamFragmentFirewallFailureRollsBackFile",
+        "TestAddUpstreamFragmentGuidedBuildsServerAndAddsFirewall",
+        "TestAddUpstreamFragmentRejectsInvalidGuidedInput",
+        "TestEnsurePortIsIdempotentAndCoversIPv4IPv6",
+        "TestMenuConfigNginxFilesGuidedUpstreamPromptsAndAddsFirewall"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/N-03.log"
+    },
+    {
+      "id": "N-07",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestComponentFailuresPersistPerComponentAndStatus|TestComponentFailureSuppressesIdenticalTargetOnly|TestComponentFailuresRejectsFilenameComponentMismatch)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestComponentFailuresPersistPerComponentAndStatus",
+        "TestComponentFailureSuppressesIdenticalTargetOnly",
+        "TestComponentFailuresRejectsFilenameComponentMismatch"
+      ],
+      "observed_tests": [
+        "TestComponentFailureSuppressesIdenticalTargetOnly",
+        "TestComponentFailuresPersistPerComponentAndStatus",
+        "TestComponentFailuresRejectsFilenameComponentMismatch"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/N-07.log"
+    },
+    {
+      "id": "N-08",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/schedule -run '^(TestComponentFailuresPersistPerComponentAndStatus|TestComponentFailureSuppressesIdenticalTargetOnly)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestComponentFailuresPersistPerComponentAndStatus",
+        "TestComponentFailureSuppressesIdenticalTargetOnly"
+      ],
+      "observed_tests": [
+        "TestComponentFailureSuppressesIdenticalTargetOnly",
+        "TestComponentFailuresPersistPerComponentAndStatus"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/N-08.log"
+    },
+    {
+      "id": "N-17",
+      "result": "PASS",
+      "commands": [
+        "go test ./internal/cli -run '^(TestMenuConfigNginxFilesCreateServerNamesUsesCLI|TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes|TestMenuConfigNginxFilesRouteHandledAndListsFragments)$' -count=1 -v"
+      ],
+      "expected_tests": [
+        "TestMenuConfigNginxFilesCreateServerNamesUsesCLI",
+        "TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes",
+        "TestMenuConfigNginxFilesRouteHandledAndListsFragments"
+      ],
+      "observed_tests": [
+        "TestMenuConfigNginxFilesCreateServerNamesUsesCLI",
+        "TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes",
+        "TestMenuConfigNginxFilesRouteHandledAndListsFragments"
+      ],
+      "targeted_filter": true,
+      "reason": "",
+      "log": "tests/N-17.log"
+    }
+  ]
+}

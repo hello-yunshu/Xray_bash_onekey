@@ -1,0 +1,27 @@
+GATE-02 amd64 KVM VM evidence (final source commit c1f76783f817581d439bc4c2b35e58788dcba9c2)
+binary_sha256: 0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c
+bash_installer_sha256: 9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22
+bash_snapshot_captured: {
+  "captured_at": "2026-12-25T13:09:37Z",
+  "shell_version": "3.3.7",
+  "mode": "Reality",
+  "port": 443,
+  "uuid": "71e4f130-9816-5658-bc1b-d8afa4733c3a",
+  "serverNames": "www.cloudflare.com",
+  "target": "www.cloudflare.com",
+  "transport_mode": "None",
+  "inbound_ports": [
+    443
+  ],
+  "xray_active": "active",
+  "unit_user": "User=root",
+  "config_mode": "0o600",
+  "config_owner": "root:root",
+  "xray_version": "Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)"
+step takeover1 rc: 0
+step backup-create rc: 0 archive: /etc/idleleo/backup/manual-20261226T070458Z.tar.gz
+step backup-verify rc: 0
+step backup-restore rc: 0
+step rollback-to-bash rc: 0 (state in bash-rollback.json)
+step takeover2 rc: 0
+captured_at: 2026-12-26T07:05:14Z

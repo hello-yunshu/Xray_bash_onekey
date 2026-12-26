@@ -1,0 +1,368 @@
+== F15 go=/home/ubuntu/xray-final/idleleo-linux-amd64 bash=/tmp/bash-v337 host=x86_64
+PASS Bash xray_stats.sh baseline is present /tmp/bash-v337/scripts/xray_stats.sh
+$ /opt/xray/xray version (rc=0 0.02s)
+  stdout: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+          A unified platform for anti-censorship.
+PASS real Xray Stats API is listening 127.0.0.1:58099
+PASS real Xray HTTP inbound is listening 35677
+PASS HTTP proxy request reached the origin HTTP/1.1 200 OK
+Content-Length: 65536
+Connection: keep-alive
+Content-Type: ap
+PASS origin body came back through Xray 
+$ /opt/xray/xray api statsquery --server=127.0.0.1:58099 -pattern inbound>>> -reset=false (rc=0 0.02s)
+  stdout: {
+              "stat": [
+                  {
+                      "name": "inbound>>>http-in>>>traffic>>>uplink",
+                      "value": 83
+                  },
+                  {
+                      "name": "inbound>>>http-in>>>traffic>>>downlink",
+                      "value": 65769
+                  },
+                  {
+                      "name": "inbound>>>api-in>>>traffic>>>uplink"
+                  },
+                  {
+                      "name": "inbound>>>api-in>>>traffic>>>downlink"
+                  }
+              ]
+          }
+PASS StatsService recorded inbound uplink 83
+PASS StatsService recorded inbound downlink >= body size 65769
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --json (rc=0 0.03s)
+  stdout: {
+            "stat": [
+              {
+                "name": "inbound>>>http-in>>>traffic>>>uplink",
+                "value": 83
+              },
+              {
+                "name": "inbound>>>http-in>>>traffic>>>downlink",
+                "value": 65769
+              },
+              {
+                "name": "inbound>>>api-in>>>traffic>>>uplink"
+              },
+              {
+                "name": "inbound>>>api-in>>>traffic>>>downlink"
+              }
+            ]
+          }
+PASS stats --json exit 0 rc=0 
+PASS Go --json passes the raw stat array through <class 'list'>
+PASS Go JSON uplink equals direct statsquery 83 vs 83
+PASS Go JSON downlink equals direct statsquery 65769 vs 65769
+PASS Go JSON is passthrough, not the Bash schema 
+$ /opt/xray/xray api statssys --server=127.0.0.1:58099 (rc=0 0.02s)
+  stdout: {
+              "Alloc": 2053968,
+              "Frees": 5122,
+              "LiveObjects": 8345,
+              "Mallocs": 13467,
+              "NumGC": 4,
+              "NumGoroutine": 22,
+              "PauseTotalNs": 1097585,
+              "Sys": 14539016,
+              "TotalAlloc": 2584464
+          }
+$ /opt/xray/xray api statssys --server=127.0.0.1:58099 (rc=0 0.02s)
+  stdout: {
+              "Alloc": 2085304,
+              "Frees": 5131,
+              "LiveObjects": 8672,
+              "Mallocs": 13803,
+              "NumGC": 4,
+              "NumGoroutine": 24,
+              "PauseTotalNs": 1097585,
+              "Sys": 14539016,
+              "TotalAlloc": 2615800
+          }
+$ /opt/xray/xray api statssys --server=127.0.0.1:58099 (rc=0 0.03s)
+  stdout: {
+              "Alloc": 2121832,
+              "Frees": 5163,
+              "LiveObjects": 9277,
+              "Mallocs": 14440,
+              "NumGC": 4,
+              "NumGoroutine": 33,
+              "PauseTotalNs": 1097585,
+              "Sys": 14539016,
+              "TotalAlloc": 2652328
+          }
+$ /opt/xray/xray api statssys --server=127.0.0.1:58099 (rc=0 0.02s)
+  stdout: {
+              "Alloc": 2137152,
+              "Frees": 5171,
+              "LiveObjects": 9478,
+              "Mallocs": 14649,
+              "NumGC": 4,
+              "NumGoroutine": 35,
+              "PauseTotalNs": 1097585,
+              "Sys": 14539016,
+              "TotalAlloc": 2667648
+          }
+$ /opt/xray/xray api statssys --server=127.0.0.1:58099 (rc=0 0.02s)
+  stdout: {
+              "Alloc": 2151432,
+              "Frees": 5180,
+              "LiveObjects": 9678,
+              "Mallocs": 14858,
+              "NumGC": 4,
+              "NumGoroutine": 27,
+              "PauseTotalNs": 1097585,
+              "Sys": 14539016,
+              "TotalAlloc": 2681928,
+              "Uptime": 1
+          }
+PASS direct statssys returns Uptime {
+    "Alloc": 2151432,
+    "Frees": 5180,
+    "LiveObjects": 9678,
+    "Mallocs": 14858,
+    "NumGC": 4,
+    "NumGoroutine": 27,
+    "PauseTotalNs": 1097585,
+ 
+$ bash /tmp/bash-v337/scripts/xray_stats.sh --config /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json --json (rc=0 0.1s)
+  stdout: {
+            "schemaVersion": 1,
+            "version": "1.2.0",
+            "server": "127.0.0.1:58099",
+            "uptimeSeconds": 1,
+            "reset": false,
+            "inbounds": [
+              {
+                "tag": "api-in",
+                "uplinkBytes": 1218,
+                "downlinkBytes": 187,
+                "totalBytes": 1405
+              },
+              {
+                "tag": "http-in",
+                "uplinkBytes": 83,
+                "downlinkBytes": 65769,
+                "totalBytes": 65852
+              }
+            ]
+          }
+PASS Bash stats baseline exit 0 rc=0 
+PASS Bash uplink equals direct statsquery 83 vs 83
+PASS Bash downlink equals direct statsquery 65769 vs 65769
+PASS Bash total is uplink+downlink 65852
+PASS Bash reports the same API server 127.0.0.1:58099
+PASS Bash reports the traffic inbound tag ['api-in', 'http-in']
+PASS Bash and Go observe the same inbound tag set bash=['api-in', 'http-in'] go=['api-in', 'http-in']
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats (rc=0 0.04s)
+  stdout: inbound>>>http-in>>>traffic>>>uplink=83
+          inbound>>>http-in>>>traffic>>>downlink=65769
+          inbound>>>api-in>>>traffic>>>uplink=2084
+          inbound>>>api-in>>>traffic>>>downlink=187
+PASS stats text exit 0 rc=0
+PASS text uplink matches statsquery 83
+PASS text downlink matches statsquery 65769
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --json --pattern inbound>>>http-in>>>traffic>>>downlink (rc=0 0.03s)
+  stdout: {
+            "stat": [
+              {
+                "name": "inbound>>>http-in>>>traffic>>>downlink",
+                "value": 65769
+              }
+            ]
+          }
+PASS stats --pattern exit 0 rc=0
+PASS pattern returns exactly the requested counter ['inbound>>>http-in>>>traffic>>>downlink']
+PASS stats queries leave the root tree byte-identical 945b35458660 -> 945b35458660
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --watch --samples 2 --interval 250ms (rc=0 0.28s)
+  stdout: sample=1/2 at=2026-12-25T13:37:20.797541454Z
+          inbound>>>http-in>>>traffic>>>uplink=83
+          inbound>>>http-in>>>traffic>>>downlink=65769
+          inbound>>>api-in>>>traffic>>>uplink=2084
+          inbound>>>api-in>>>traffic>>>downlink=187
+          sample=2/2 at=2026-12-25T13:37:21.047723805Z
+          inbound>>>http-in>>>traffic>>>uplink=83 rate=0.00 B/s
+          inbound>>>http-in>>>traffic>>>downlink=65769 rate=0.00 B/s
+          inbound>>>api-in>>>traffic>>>uplink=2266 rate=727.47 B/s
+          inbound>>>api-in>>>traffic>>>downlink=187 rate=0.00 B/s
+PASS stats --watch exits 0 rc=0 
+PASS stats --watch emits both bounded samples sample=1/2 at=2026-12-25T13:37:20.797541454Z
+inbound>>>http-in>>>traffic>>>uplink=83
+inbound>>>http-in>>>traffic>>>downlink=65769
+inbound>>>api-in>>>traffic>>>uplink=2084
+inbound>>>api-in>>>traffic>>>downlink=187
+sample=2/2 at=2026-12-25T13:37:21.047723805Z
+inbound>>>http-in>>>traffic>>>uplink=83 rate=0.00 B/s
+inbound>>>http-in>>>traffic>>>downlink=65769 rate=0.00 B/s
+inbound>>>api-in>>>traffic>>>uplink=2266 rate=727.47 B/s
+inbound>>>api-in>>>traffic>>>downlink=187 rate=0.00 B/s
+
+PASS stats --watch includes live inbound counters sample=1/2 at=2026-12-25T13:37:20.797541454Z
+inbound>>>http-in>>>traffic>>>uplink=83
+inbound>>>http-in>>>traffic>>>downlink=65769
+inbound>>>api-in>>>traffic>>>uplink=2084
+inbound>>>api-in>>>traffic>>>downlink=187
+sample=2/2 at=2026-12-25T13:37:21.047723805Z
+inbound>>>http-in>>>traffic>>>uplink=83 rate=0.00 B/s
+inbound>>>http-in>>>traffic>>>downlink=65769 rate=0.00 B/s
+inbound>>>api-in>>>traffic>>>uplink=2266 rate=727.47 B/s
+inbound>>>api-in>>>traffic>>>downlink=187 rate=0.00 B/s
+
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --bogus (rc=2 0.01s)
+  stderr: unknown flag: --bogus
+PASS unknown stats flag exits 2 rc=2 unknown flag: --bogus
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --timeout nope (rc=2 0.03s)
+  stderr: --timeout 无效
+PASS invalid --timeout exits 2 rc=2
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --path ../escape.json (rc=2 0.03s)
+  stderr: stats --path 必须是 --root 内的相对路径（unsafe relative path）
+PASS path traversal exits 2 rc=2
+PASS path traversal error is explicit stats --path 必须是 --root 内的相对路径（unsafe relative path）
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --json --path etc/idleleo/conf/xray/noapi.json (rc=3 0.03s)
+  stderr: 统计不可用：未配置 stats/api.listen
+PASS missing api.listen exits 3 rc=3
+PASS missing api.listen is explained 统计不可用：未配置 stats/api.listen
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --path etc/idleleo/conf/xray/bad.json (rc=3 0.03s)
+  stderr: 运行时配置不是合法的 JSON
+PASS invalid config JSON exits 3 rc=3
+PASS invalid JSON is explained in the selected language 运行时配置不是合法的 JSON
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/empty-root stats (rc=3 0.03s)
+  stderr: 流量统计不可用：未找到运行配置文件 /tmp/evidence-final-223-3047/inventory/F15/stats-work/empty-root/etc/idleleo/conf/xray/config.json
+PASS missing runtime config exits 3 rc=3
+$ setpriv --reuid=65534 --regid=65534 --clear-groups /home/ubuntu/xray-final/idleleo-linux-amd64 stats --json (rc=5 0.04s)
+  stderr: 统计查询需要 root 权限
+PASS non-root stats exits 5 rc=5
+PASS non-root refusal is explicit in the selected language 统计查询需要 root 权限
+$ setpriv --reuid=65534 --regid=65534 --clear-groups bash /tmp/bash-v337/scripts/xray_stats.sh --config /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json --json (rc=5 0.02s)
+  stderr: xray_stats: 统计查询需要 root 权限
+PASS Bash non-root baseline also exits 5 rc=5
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/schedule-root schedule run --job stats-collect --json (rc=0 0.03s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/tmp/evidence-final-223-3047/inventory/F15/stats-work/schedule-root",
+            "startedAt": "2026-12-25T13:37:21Z",
+            "results": [
+              {
+                "job": "stats-collect",
+                "result": "ok",
+                "detail": "server=127.0.0.1:58099 bytes=452",
+                "at": "2026-12-25T13:37:21Z"
+              }
+            ]
+          }
+PASS schedule stats-collect exits 0 rc=0 
+PASS schedule ran stats-collect stats-collect
+PASS schedule stats-collect result ok ok
+PASS schedule wrote stats.json /tmp/evidence-final-223-3047/inventory/F15/stats-work/schedule-root/var/lib/idleleo/schedule/stats.json
+PASS saved stats.json retains the inbound uplink 83
+PASS stats.json is 0640 0o640
+PASS schedule stats-collect leaves the runtime config untouched 
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --reset (rc=1 0.03s)
+  stderr: --reset 会清零入站计数；请传入 --yes 确认
+PASS stats --reset without --yes exits 1 rc=1 --reset 会清零入站计数；请传入 --yes 确认
+$ /opt/xray/xray api statsquery --server=127.0.0.1:58099 -pattern inbound>>> -reset=false (rc=0 0.02s)
+  stdout: {
+              "stat": [
+                  {
+                      "name": "inbound>>>http-in>>>traffic>>>uplink",
+                      "value": 83
+                  },
+                  {
+                      "name": "inbound>>>http-in>>>traffic>>>downlink",
+                      "value": 65769
+                  },
+                  {
+                      "name": "inbound>>>api-in>>>traffic>>>uplink",
+                      "value": 2537
+                  },
+                  {
+                      "name": "inbound>>>api-in>>>traffic>>>downlink",
+                      "value": 360
+                  }
+              ]
+          }
+PASS counters still hold traffic before confirmed reset 83
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --reset --watch (rc=2 0.03s)
+  stderr: --reset 与 --watch 互斥
+PASS reset plus watch exits 2 rc=2
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --yes (rc=2 0.03s)
+  stderr: --yes 只能与 --reset 一起使用
+PASS --yes without --reset exits 2 rc=2
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --reset --yes --json (rc=0 0.06s)
+  stdout: {
+            "reset": true,
+            "stat": [
+              {
+                "name": "inbound>>>api-in>>>traffic>>>uplink",
+                "value": 182
+              },
+              {
+                "name": "inbound>>>api-in>>>traffic>>>downlink"
+              },
+              {
+                "name": "inbound>>>http-in>>>traffic>>>uplink"
+              },
+              {
+                "name": "inbound>>>http-in>>>traffic>>>downlink"
+              }
+            ]
+          }
+PASS stats --reset --yes exits 0 rc=0 
+PASS reset JSON reports reset=true True
+PASS reset response reports zeroed inbound counters {'inbound>>>api-in>>>traffic>>>uplink': 182, 'inbound>>>api-in>>>traffic>>>downlink': 0, 'inbound>>>http-in>>>traffic>>>uplink': 0, 'inbound>>>http-in>>>traffic>>>downlink': 0}
+$ /opt/xray/xray api statsquery --server=127.0.0.1:58099 -pattern inbound>>> -reset=false (rc=0 0.02s)
+  stdout: {
+              "stat": [
+                  {
+                      "name": "inbound>>>http-in>>>traffic>>>uplink"
+                  },
+                  {
+                      "name": "inbound>>>http-in>>>traffic>>>downlink"
+                  },
+                  {
+                      "name": "inbound>>>api-in>>>traffic>>>uplink",
+                      "value": 635
+                  },
+                  {
+                      "name": "inbound>>>api-in>>>traffic>>>downlink"
+                  }
+              ]
+          }
+PASS direct statsquery confirms traffic counters were cleared {'inbound>>>http-in>>>traffic>>>uplink': 0, 'inbound>>>http-in>>>traffic>>>downlink': 0, 'inbound>>>api-in>>>traffic>>>uplink': 635, 'inbound>>>api-in>>>traffic>>>downlink': 0}
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --reset --yes (rc=0 0.06s)
+  stdout: reset=true
+          inbound>>>api-in>>>traffic>>>downlink=0
+          inbound>>>http-in>>>traffic>>>uplink=0
+          inbound>>>http-in>>>traffic>>>downlink=0
+          inbound>>>api-in>>>traffic>>>uplink=89
+PASS repeat confirmed reset is idempotent reset=true
+inbound>>>api-in>>>traffic>>>downlink=0
+inbound>>>http-in>>>traffic>>>uplink=0
+inbound>>>http-in>>>traffic>>>downlink=0
+inbound>>>api-in>>>traffic>>>uplink=89
+
+PASS confirmed reset leaves the root tree byte-identical 9d0dae9c687f -> 9d0dae9c687f
+PASS Xray API is down 
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox stats --json (rc=8 3.05s)
+  stderr: 统计查询失败（退出码 1）：failed to dial 127.0.0.1:58099
+PASS stats with the API down exits 8 rc=8
+PASS API-down error is explicit in the selected language 统计查询失败（退出码 1）：failed to dial 127.0.0.1:58099
+$ bash /tmp/bash-v337/scripts/xray_stats.sh --config /tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json --json (rc=2 3.06s)
+  stderr: xray_stats: Xray 未运行或统计 API 不可达 127.0.0.1:58099
+PASS Bash API-down baseline exits 2 (documented divergence) rc=2
+$ /home/ubuntu/xray-final/idleleo-linux-amd64 --root /tmp/evidence-final-223-3047/inventory/F15/stats-work/schedule-root schedule run --job stats-collect --json (rc=1 9.69s)
+  stdout: {
+            "schemaVersion": 1,
+            "root": "/tmp/evidence-final-223-3047/inventory/F15/stats-work/schedule-root",
+            "startedAt": "2026-12-25T13:37:28Z",
+            "results": [
+              {
+                "job": "stats-collect",
+                "result": "failed",
+                "detail": "statsquery exit 1: failed to dial 127.0.0.1:58099",
+                "at": "2026-12-25T13:37:28Z"
+              }
+            ]
+          }
+PASS schedule stats-collect fails when the API is down rc=1
+PASS schedule reports the Stats failure explicitly failed

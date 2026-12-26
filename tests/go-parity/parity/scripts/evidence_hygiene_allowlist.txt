@@ -50,3 +50,6 @@ e::  # regex artifact from the apt option "Acquire::Retries" in the rill PID1 Do
 ::d  # scanner artifact: C++-style scope separator in go-inventory source references, not an address
 ::fa  # scanner artifact: scope separator fragment in go-inventory, not an address
 ::bac  # scanner artifact: scope separator fragment in go-inventory, not an address
+/home/ubuntu  # generic Ubuntu test-VM account in real-systemd-223 and gate02 evidence; not a personal user name
+/root/arm64  # generic guest root path inside the arm64 QEMU test image; not a developer home
+/root/arm64-acceptance.log  # guest-side acceptance log path inside the arm64 QEMU test image; not a developer home

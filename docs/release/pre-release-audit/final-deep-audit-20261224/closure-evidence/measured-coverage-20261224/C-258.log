@@ -1,0 +1,52 @@
+matrix_id: C-258
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:52Z
+result: PASS
+
+assertions:
+  [PASS] geodata schedule run rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-258<HOME>",
+  "startedAt": "2026-12-24T13:06:51Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-24T13:06:51Z"
+    }
+  ]
+}
+ err=
+  [PASS] server served checksum and assets -- [('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat')]
+  [PASS] geoip.dat written from source -- b'GEOIP-TEST-DATA\n'
+  [PASS] geosite.dat written from source
+  [PASS] geo version metadata recorded -- {
+  "geo_versions": {
+    "geoip.dat": "v20261224",
+    "geosite.dat": "v20261224"
+  }
+}
+
+  [PASS] asset source is configurable URL
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-258/root --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-258<HOME>",
+  "startedAt": "2026-12-24T13:06:51Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-24T13:06:51Z"
+    }
+  ]
+}
+--- stderr ---
+

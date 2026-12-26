@@ -1,0 +1,30 @@
+matrix_id: C-299
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:29Z
+result: PASS
+
+assertions:
+  [PASS] language set rc=0 -- rc=0 out=fr
+ err=
+  [PASS] language persisted under root -- LANG=fr_FR.UTF-8
+LC_MESSAGES=fr_FR.UTF-8
+
+  [PASS] language show after set -- fr
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-299/root --lang en language set fr --container
+exit_code: 0
+--- stdout ---
+fr
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-299/root --lang en language show
+exit_code: 0
+--- stdout ---
+fr
+--- stderr ---
+

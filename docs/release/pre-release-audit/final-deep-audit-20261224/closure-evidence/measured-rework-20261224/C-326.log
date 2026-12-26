@@ -1,0 +1,65 @@
+matrix_id: C-326
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:41:39Z
+result: PASS
+
+assertions:
+  [PASS] matching schema 2 contract and surface digests PASS -- rc=0 out={"contract": "xray-rill-host-surface", "digest": "b258534fe3961b4a6e28d006d77a819d3e64edd02de21211c7fdc9288f7c8aa3", "schemaVersion": 2, "semanticVersion": 2}
+PASS: Rill host contract matches install.sh source
+ err=
+  [PASS] surface SHA drift rejected -- rc=1 err=host surface drift: install.sh#RILL_XRAY_AGENT_RELEASE_SURFACE 498c2a29384905dfdad69195de6d2ec0d58a418fc732ad4aa597c1aeb6fc10e0 != 0000000000000000000000000000000000000000000000000000000000000000
+
+  [PASS] contract canonical digest mismatch rejected -- rc=1 err=host contract digest mismatch: b258534fe3961b4a6e28d006d77a819d3e64edd02de21211c7fdc9288f7c8aa3 != 0000000000000000000000000000000000000000000000000000000000000000
+
+  [PASS] schema 1 contract accepts only integration surface -- rc=0 out={"contract": "xray-rill-host-surface", "digest": "cc0749b1d6f5fccbb669879b9e13b463e8695f8ecf899aa428a09669a7cb9fa0", "schemaVersion": 1, "semanticVersion": 1}
+PASS: Rill host contract matches install. err=
+  [PASS] unexpected contract key rejected -- rc=1 err=host contract keys mismatch: ['contract', 'digest', 'extra', 'hostOwnedFiles', 'repository', 'schemaVersion', 'semanticVersion']
+
+
+=== command 1 (verify Rill host contract schema 2 fixture)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/verify_rill_host_contract.py --repo <WORK>/cases/C-326/rill-contract-repo
+exit_code: 0
+--- stdout ---
+{"contract": "xray-rill-host-surface", "digest": "b258534fe3961b4a6e28d006d77a819d3e64edd02de21211c7fdc9288f7c8aa3", "schemaVersion": 2, "semanticVersion": 2}
+PASS: Rill host contract matches install.sh source
+--- stderr ---
+
+
+=== command 2 (verify Rill host contract surface drift)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/verify_rill_host_contract.py --repo <WORK>/cases/C-326/rill-contract-repo
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+host surface drift: install.sh#RILL_XRAY_AGENT_RELEASE_SURFACE 498c2a29384905dfdad69195de6d2ec0d58a418fc732ad4aa597c1aeb6fc10e0 != 0000000000000000000000000000000000000000000000000000000000000000
+
+=== command 3 (verify Rill host contract digest mismatch)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/verify_rill_host_contract.py --repo <WORK>/cases/C-326/rill-contract-repo
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+host contract digest mismatch: b258534fe3961b4a6e28d006d77a819d3e64edd02de21211c7fdc9288f7c8aa3 != 0000000000000000000000000000000000000000000000000000000000000000
+
+=== command 4 (verify Rill host contract schema 1 fixture)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/verify_rill_host_contract.py --repo <WORK>/cases/C-326/rill-contract-repo
+exit_code: 0
+--- stdout ---
+{"contract": "xray-rill-host-surface", "digest": "cc0749b1d6f5fccbb669879b9e13b463e8695f8ecf899aa428a09669a7cb9fa0", "schemaVersion": 1, "semanticVersion": 1}
+PASS: Rill host contract matches install.sh source
+--- stderr ---
+
+
+=== command 5 (verify Rill host contract extra key)
+$ python3 <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey/scripts/verify_rill_host_contract.py --repo <WORK>/cases/C-326/rill-contract-repo
+exit_code: 1
+--- stdout ---
+
+--- stderr ---
+host contract keys mismatch: ['contract', 'digest', 'extra', 'hostOwnedFiles', 'repository', 'schemaVersion', 'semanticVersion']

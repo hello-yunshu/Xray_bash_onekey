@@ -44,12 +44,6 @@
   ],
   "rawOutputAllowlist": [
     {
-      "path": "internal/cli/backup.go",
-      "literal": "systemctl daemon-reload exited %d: %s",
-      "kind": "raw-diagnostic",
-      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
-    },
-    {
       "path": "internal/acme/acme.go",
       "literal": "ACME state target %s is not a regular file; refusing to migrate",
       "kind": "internal-error",
@@ -705,6 +699,12 @@
     },
     {
       "path": "internal/app/app.go",
+      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/app/app.go",
       "literal": "failure injection (--fault) is only available in a marked sandbox",
       "kind": "raw-diagnostic",
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
@@ -1186,6 +1186,12 @@
       "literal": "restored=%d archive=%s preBackup=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "systemctl daemon-reload exited %d: %s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
     },
     {
       "path": "internal/cli/backup.go",
@@ -1963,6 +1969,54 @@
     },
     {
       "path": "internal/cli/container.go",
+      "literal": "container converge failed: %v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Supervisor restart convergence diagnostic mirrors the wrapped Go error."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container down failed: %v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Supervisor shutdown failure diagnostic mirrors the wrapped Go error."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: no managed configuration installed: %v\n",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests; it is emitted before any managed configuration exists."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: restarting drifted services",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: services started",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: services stopped",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container supervisor: stopping services",
+      "kind": "machine",
+      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "container up failed: %v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Supervisor startup failure diagnostic mirrors the wrapped Go error."
+    },
+    {
+      "path": "internal/cli/container.go",
       "literal": "mode=%s started=%v skipped=%v\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
@@ -2361,6 +2415,12 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/cli/menu_nginx_files.go",
+      "literal": "%s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/cli/menu_port.go",
       "literal": "%s",
       "kind": "internal-error",
@@ -2416,9 +2476,22 @@
     },
     {
       "path": "internal/cli/net.go",
+      "literal": "%s %s:%d pid=%d process=%s project=%t\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/net.go",
       "literal": "--domain is required",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "--port must be between 1 and 65535",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.netPortRange"
     },
     {
       "path": "internal/cli/net.go",
@@ -2458,6 +2531,18 @@
     },
     {
       "path": "internal/cli/net.go",
+      "literal": "networkMode=%s ipv4=%s ipv6=%s localIPv4=%s localIPv6=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "networkMode=%s publicIPv4=%s publicIPv6=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
       "literal": "new: tcp=%s udp=%s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
@@ -2470,9 +2555,27 @@
     },
     {
       "path": "internal/cli/net.go",
+      "literal": "overlap=false",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "overlap=true left=%s right=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/net.go",
       "literal": "persisted=%t rolledBack=%t dryRun=%t\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "port=%d listeners=0\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
     },
     {
       "path": "internal/cli/net.go",
@@ -2512,6 +2615,13 @@
     },
     {
       "path": "internal/cli/net.go",
+      "literal": "usage: idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.netOverlapUsage"
+    },
+    {
+      "path": "internal/cli/net.go",
       "literal": "warning=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
@@ -2519,6 +2629,20 @@
     {
       "path": "internal/cli/nginxfiles.go",
       "literal": "--name is required",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.rawWithLocalizedSummary"
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "--port is required and must be 1-65535",
+      "kind": "localized-usage",
+      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
+      "catalogKey": "cli.usage.rawWithLocalizedSummary"
+    },
+    {
+      "path": "internal/cli/nginxfiles.go",
+      "literal": "--weight must be 1-1000",
       "kind": "localized-usage",
       "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
       "catalogKey": "cli.usage.rawWithLocalizedSummary"
@@ -2552,6 +2676,67 @@
       "literal": "warning=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/ops.go",
+      "literal": "reason=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/ops.go",
+      "literal": "system=%s version=%s family=%s major=%d kernel=%s arch=%s supported=%t supportedArch=%t\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "backup=%s files=%d manifest=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "dry-run mode=%s transport=%s domain=%s listen=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "mode=%s transport=%s domain=%s listen=%s host=%s balanceRole=%s last=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "path=%s changed=%t mode=%s transport=%s domain=%s listen=%s host=%s balanceRole=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "reinstall rolled back: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "reinstall=ok backup=%s report=%s validation=%t preservation=%t\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "restored=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/reinstall.go",
+      "literal": "usage: idleleo xray reinstall restore --dir <backup>",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.reinstallRestoreUsage"
     },
     {
       "path": "internal/cli/repair.go",
@@ -2609,7 +2794,19 @@
     },
     {
       "path": "internal/cli/rill.go",
+      "literal": "rill uninstall: state=aborted data=preserved",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/rill.go",
       "literal": "rill uninstall: state=removed purged=%t phases=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "rill verify-static: mode=static root=%s status=ok\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
     },
@@ -2618,6 +2815,75 @@
       "literal": "warning=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "candidateGuard=failed stage=%s reasons=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "candidateGuard=ok stage=%s capability=%s sha256=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "download candidate: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "healthy=%t reasons=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "http status %d",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "manager reload failed: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "refresh main: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "unit=%s sha256=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "usage: idleleo rill candidate-guard --file <script>",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.rillCandidateGuardUsage"
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "usage: idleleo rill reconfigure enter|leave [--force]",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.rillReconfigureUsage"
+    },
+    {
+      "path": "internal/cli/rill_native.go",
+      "literal": "usage: idleleo rill units [ensure] --payload <dir>",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.rillUnitsUsage"
     },
     {
       "path": "internal/cli/schedule.go",
@@ -2639,6 +2905,24 @@
     },
     {
       "path": "internal/cli/schedule.go",
+      "literal": "certRenewalAssert=ok",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "certRenewalScheduler=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "certRenewalWarning=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/schedule.go",
       "literal": "config=%s\nservice=%s\ntimer=%s\nalertService=%s\ninterval=%ds\njobs=%s\nsystemd=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
@@ -2654,6 +2938,12 @@
       "literal": "%s\n",
       "kind": "machine",
       "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/service.go",
+      "literal": "%s %s exit=%d output=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
     },
     {
       "path": "internal/cli/service.go",
@@ -2873,6 +3163,12 @@
     },
     {
       "path": "internal/cli/tcp.go",
+      "literal": "limits=%s changed=%t\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/tcp.go",
       "literal": "managed: path=%s exists=%t owned=%t mode=%04o sha256=%s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
@@ -2927,9 +3223,34 @@
     },
     {
       "path": "internal/cli/tcp.go",
+      "literal": "usage: idleleo tcp base status|apply",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.tcpBaseUsage"
+    },
+    {
+      "path": "internal/cli/tcp.go",
       "literal": "warning: %s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "%s %s failed (exit %d): %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "%s %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
       "path": "internal/cli/traffic.go",
@@ -2954,9 +3275,45 @@
     },
     {
       "path": "internal/cli/traffic.go",
+      "literal": "iftop installation completed but the binary is still unavailable; %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop installation failed: %v; %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; automatic installation is disabled by --no-install-package; %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
       "literal": "iftop is not installed; install it first (Debian/Ubuntu: apt-get install -y iftop) then re-run `idleleo xray traffic`",
       "kind": "machine",
       "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; installing system package iftop...",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "iftop is not installed; package installation is only allowed for --root / as root (sandbox roots never call a package manager); %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
+    },
+    {
+      "path": "internal/cli/traffic.go",
+      "literal": "no supported package manager found",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
       "path": "internal/cli/update.go",
@@ -3158,6 +3515,12 @@
     },
     {
       "path": "internal/cli/xray.go",
+      "literal": "dry-run: %s -> %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xray.go",
       "literal": "enabling the API on a real root requires --service so the service loads it",
       "kind": "raw-diagnostic",
       "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
@@ -3215,6 +3578,12 @@
       "literal": "nginx: %s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "no changes for %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
     },
     {
       "path": "internal/cli/xray.go",
@@ -3326,6 +3695,12 @@
     },
     {
       "path": "internal/cli/xray.go",
+      "literal": "state: %s (%s)\nemail: %s -> %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xray.go",
       "literal": "target: %s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
@@ -3345,6 +3720,12 @@
     {
       "path": "internal/cli/xray.go",
       "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray_probe.go",
+      "literal": "host=%s port=%d tool=%s tls13=%t x25519=%t http2=%t redirect=%t degraded=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
     },
@@ -3521,6 +3902,145 @@
       "literal": "warning=%s\n",
       "kind": "machine",
       "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "asset=%s bytes=%d sha256=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "asset=%s missing\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "assetDir=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "configPath=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "configState=%s assetState=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "geoVersions=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "geoVersions=unknown",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "geodata reset state=%s assetState=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "geodata state=%s assetState=%s nativeCron=%s legacyCronPresent=%t\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "managedCron=%s managedAssets=%d\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "migrationReason=%s\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "nativeCron=%s legacyCronPresent=%t legacyDirPresent=%t migrationFailed=%t\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "removed=%d\n",
+      "kind": "machine",
+      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
+    },
+    {
+      "path": "internal/cli/xrayblock_geo.go",
+      "literal": "usage: idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.geoUsage"
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--file <overlay.json|-> is required",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--file and --from-overlay are mutually exclusive",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--yes is required to apply an overlay: show the diff to the user, get explicit confirmation, then re-run with --yes (or add --dry-run to preview)",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "--yes is required to rebaseline: confirm with the user that the current config.json becomes the new baseline, then re-run with --accept --yes",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "overlay file does not exist: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "overlay file exceeds the 4 MiB limit",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "overlay file is not a regular file: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "read overlay from stdin: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/cli/xrayconfig.go",
+      "literal": "xray config apply needs --file <overlay.json|-> or --from-overlay",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     },
     {
       "path": "internal/cli/xrayedit.go",
@@ -4653,6 +5173,72 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/deploy/configapply.go",
+      "literal": "--accept is required to rebaseline: it explicitly accepts the current config.json fingerprint",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "a pending transaction journal must be recovered before rebaselining",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "journal: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "overlay file %s does not exist",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "pending journal cannot be inspected: ",
+      "kind": "raw-diagnostic",
+      "reason": "Prefix of change.RecoveryError shown after the localized recovery message; preserves the underlying OS error verbatim for diagnosis."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "transaction journal is corrupt or unreadable",
+      "kind": "internal-error",
+      "reason": "Internal config-apply diagnostic wrapped into change.RecoveryError; the CLI prints the localized recovery prefix plus this cause through the standard error boundary. Exit code 10 and config non-mutation are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray binary is missing or not a regular file; install the Xray core before validating",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray did not become active after applying the overlay (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray did not become active after rollback (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/configapply.go",
+      "literal": "xray exited after applying the overlay (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/deploy/deploy.go",
       "literal": "%s is not a regular file",
       "kind": "internal-error",
@@ -4876,6 +5462,12 @@
     },
     {
       "path": "internal/deploy/edit.go",
+      "literal": "overlay.json is not valid JSON; fix it or apply a new overlay with 'idleleo xray config apply --file' before editing",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/edit.go",
       "literal": "private-key rotation requires the typed confirmation phrase",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
@@ -4937,6 +5529,12 @@
     {
       "path": "internal/deploy/edit.go",
       "literal": "xray exited after the edit (state %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "%s %s failed (exit %d): %s",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -5023,6 +5621,12 @@
       "literal": "findtime = %d\n",
       "kind": "machine",
       "reason": "Machine-readable configuration/template or stable key=value report; keys, directives and values must not be translated. Human menu pages localize their summary and may show this only as raw detail."
+    },
+    {
+      "path": "internal/deploy/fail2ban.go",
+      "literal": "install fail2ban package: %w; %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
       "path": "internal/deploy/fail2ban.go",
@@ -5463,6 +6067,42 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "firewall update failed and the new fragment was rolled back: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "firewall update failed: %v; fragment rollback also failed: %v",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "invalid upstream host %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "invalid upstream port %d: want 1-65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "invalid upstream weight %d: want 1-1000",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/nginxupstream.go",
+      "literal": "upstream %q must be reality, ws, grpc, or xhttp",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/deploy/probe.go",
       "literal": "%w: target %q has no host",
       "kind": "internal-error",
@@ -5627,6 +6267,12 @@
     {
       "path": "internal/deploy/relay.go",
       "literal": "relay listen port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/deploy/system.go",
+      "literal": "%s",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -5837,6 +6483,24 @@
     {
       "path": "internal/geodata/geodata.go",
       "literal": "release checksum file has no entry for %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/managed.go",
+      "literal": "GeoData config state after apply is %s, not managed",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/managed.go",
+      "literal": "runtime config %s is not a regular file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/geodata/managed.go",
+      "literal": "runtime config is not valid JSON: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -7010,6 +7674,12 @@
       "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
     },
     {
+      "path": "internal/logging/logging.go",
+      "literal": "log directory is not a real directory: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/netcfg/dns.go",
       "literal": "resolve %s: both A and AAAA queries failed",
       "kind": "internal-error",
@@ -7077,7 +7747,31 @@
     },
     {
       "path": "internal/netcfg/firewall.go",
+      "literal": "port must be between 1 and 65535",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/firewall.go",
       "literal": "state %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/inspect.go",
+      "literal": "invalid port %d",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/overlap.go",
+      "literal": "invalid CIDR %q: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/netcfg/overlap.go",
+      "literal": "invalid IP %q: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -7568,6 +8262,60 @@
       "reason": "Machine-readable configuration/template or stable key=value report; keys, directives and values must not be translated. Human menu pages localize their summary and may show this only as raw detail."
     },
     {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "backup file %s checksum mismatch",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "backup file %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "backup has no files tree: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "backup manifest missing: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "invalid edit %q, expected field=value",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "malformed manifest line %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "rollback restore failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "rollback verification failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/reinstall/reinstall.go",
+      "literal": "unknown edit field %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/release/release.go",
       "literal": "%w: health check failed (%v); restore failed: %v",
       "kind": "internal-error",
@@ -7916,6 +8664,36 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/rill/native.go",
+      "literal": "no prior mode recorded: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/native.go",
+      "literal": "parse Rill config: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/native.go",
+      "literal": "read Rill config: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/native.go",
+      "literal": "unit %s is not a valid unit file",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/native.go",
+      "literal": "unit template %s: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
       "path": "internal/rill/rill.go",
       "literal": "%s must be a regular non-symlink file",
       "kind": "internal-error",
@@ -8032,6 +8810,48 @@
     {
       "path": "internal/rill/rill.go",
       "literal": "verified Rill bundle does not contain %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "Rill manager script syntax check failed: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "Rill native manage binary is missing or not executable: %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "Rill native verify-static failed (exit %d): %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "missing Rill apply staging directory: /%s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "missing required Rill file: /%s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "run Rill native verify-static: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/rill/static.go",
+      "literal": "run bash -n for Rill manager script: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -8241,6 +9061,18 @@
     },
     {
       "path": "internal/schedule/schedule.go",
+      "literal": "certificate renewal assertion failed: Le_RenewalDays=%d in %s exceeds the 60-day window",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "certificate renewal assertion failed: invalid Le_RenewalDays %q in %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
       "literal": "certificate renewal assertion failed: legacy scheduler %s does not prove a renewal within 30 days. Step: renewal window check. Cause: the script does not call 'xray cert renew' or 'acme.sh --cron'. Impact: renewal may miss the expiry window. Rollback: not applicable. Next step: run 'idleleo xray cert auto-update --domain <domain>'",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
@@ -8260,6 +9092,12 @@
     {
       "path": "internal/schedule/schedule.go",
       "literal": "enable timer failed: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "restore %s: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -8289,6 +9127,12 @@
     },
     {
       "path": "internal/schedule/schedule.go",
+      "literal": "systemctl restart xray failed (exit %d): %s",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
       "literal": "unknown scheduled job %q",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
@@ -8296,6 +9140,12 @@
     {
       "path": "internal/schedule/schedule.go",
       "literal": "unsafe schedule config path: %s %q",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/schedule/schedule.go",
+      "literal": "xray did not become active after GeoData refresh",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -8362,6 +9212,24 @@
     {
       "path": "internal/store/identity.go",
       "literal": "identity state schema is invalid: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/store/legacyconfig.go",
+      "literal": "%s is not a regular file; refusing to update shell_version",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/store/legacyconfig.go",
+      "literal": "install_config.json is not a JSON object",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/store/legacyconfig.go",
+      "literal": "install_config.json is not a JSON object: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -8668,6 +9536,12 @@
     {
       "path": "internal/xraycfg/camouflage.go",
       "literal": "camouflage probe dial: %w",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/camouflage.go",
+      "literal": "camouflage probe handshake: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -9056,6 +9930,36 @@
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "direct TLS configs are not overlay-compilable",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay has trailing data after the JSON object",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay is empty",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay is not valid JSON: ",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
+      "path": "internal/xraycfg/overlay.go",
+      "literal": "overlay must be a JSON object",
+      "kind": "raw-diagnostic",
+      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+    },
+    {
       "path": "internal/xraycfg/relay.go",
       "literal": "backend host required",
       "kind": "internal-error",
@@ -9195,6 +10099,12 @@
     },
     {
       "path": "internal/xraycfg/users.go",
+      "literal": "--new-email is required",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/users.go",
       "literal": "--new-uuid is not a valid RFC4122 value",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
@@ -9226,6 +10136,12 @@
     {
       "path": "internal/xraycfg/users.go",
       "literal": "config must be a JSON object",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/users.go",
+      "literal": "email %q is already used by inbound %d client %d",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -9714,856 +10630,6 @@
       "literal": "uuid is not a valid RFC4122 value",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "usage: idleleo net overlap --left <ip,cidr> --right <ip,cidr>",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.netOverlapUsage"
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "--port must be between 1 and 65535",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.netPortRange"
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "usage: idleleo xray reinstall restore --dir <backup>",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.reinstallRestoreUsage"
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "usage: idleleo rill candidate-guard --file <script>",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.rillCandidateGuardUsage"
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "usage: idleleo rill reconfigure enter|leave [--force]",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.rillReconfigureUsage"
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "usage: idleleo rill units [ensure] --payload <dir>",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.rillUnitsUsage"
-    },
-    {
-      "path": "internal/cli/tcp.go",
-      "literal": "usage: idleleo tcp base status|apply",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.tcpBaseUsage"
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "usage: idleleo xray block geo status|manifest|heal|cleanup-cron|reset",
-      "kind": "localized-usage",
-      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
-      "catalogKey": "cli.usage.geoUsage"
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "overlap=true left=%s right=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "overlap=false",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "networkMode=%s ipv4=%s ipv6=%s localIPv4=%s localIPv6=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "%s %s:%d pid=%d process=%s project=%t\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "port=%d listeners=0\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/ops.go",
-      "literal": "system=%s version=%s family=%s major=%d kernel=%s arch=%s supported=%t supportedArch=%t\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/ops.go",
-      "literal": "reason=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "backup=%s files=%d manifest=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "restored=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "path=%s changed=%t mode=%s transport=%s domain=%s listen=%s host=%s balanceRole=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "mode=%s transport=%s domain=%s listen=%s host=%s balanceRole=%s last=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "dry-run mode=%s transport=%s domain=%s listen=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "reinstall rolled back: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/reinstall.go",
-      "literal": "reinstall=ok backup=%s report=%s validation=%t preservation=%t\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/rill.go",
-      "literal": "rill uninstall: state=aborted data=preserved",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "healthy=%t reasons=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "manager reload failed: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "candidateGuard=ok stage=%s capability=%s sha256=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "candidateGuard=failed stage=%s reasons=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "http status %d",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "download candidate: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "refresh main: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/rill_native.go",
-      "literal": "unit=%s sha256=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/schedule.go",
-      "literal": "certRenewalScheduler=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/schedule.go",
-      "literal": "certRenewalWarning=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/schedule.go",
-      "literal": "certRenewalAssert=ok",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/service.go",
-      "literal": "%s %s exit=%d output=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/tcp.go",
-      "literal": "limits=%s changed=%t\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/tcp.go",
-      "literal": "warning=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xray.go",
-      "literal": "no changes for %s\n",
-      "kind": "raw-diagnostic",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xray.go",
-      "literal": "dry-run: %s -> %s\n",
-      "kind": "raw-diagnostic",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xray.go",
-      "literal": "state: %s (%s)\nemail: %s -> %s\n",
-      "kind": "raw-diagnostic",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "geodata state=%s assetState=%s nativeCron=%s legacyCronPresent=%t\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "removed=%d\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "geodata reset state=%s assetState=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "configState=%s assetState=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "configPath=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "assetDir=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "nativeCron=%s legacyCronPresent=%t legacyDirPresent=%t migrationFailed=%t\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "migrationReason=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "asset=%s bytes=%d sha256=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "asset=%s missing\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "geoVersions=%s\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "geoVersions=unknown",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/cli/xrayblock_geo.go",
-      "literal": "managedCron=%s managedAssets=%d\n",
-      "kind": "machine",
-      "reason": "Key=value status or diagnostic line emitted for scripts and logs; structured --json output remains the machine contract and this line is not a translated sentence."
-    },
-    {
-      "path": "internal/deploy/system.go",
-      "literal": "%s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/geodata/managed.go",
-      "literal": "runtime config %s is not a regular file",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/geodata/managed.go",
-      "literal": "runtime config is not valid JSON: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/geodata/managed.go",
-      "literal": "GeoData config state after apply is %s, not managed",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/logging/logging.go",
-      "literal": "log directory is not a real directory: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/netcfg/inspect.go",
-      "literal": "invalid port %d",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/netcfg/overlap.go",
-      "literal": "invalid CIDR %q: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/netcfg/overlap.go",
-      "literal": "invalid IP %q: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "backup manifest missing: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "malformed manifest line %q",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "backup file %s: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "backup file %s checksum mismatch",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "backup has no files tree: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "invalid edit %q, expected field=value",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "unknown edit field %q",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "rollback restore failed: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/reinstall/reinstall.go",
-      "literal": "rollback verification failed: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/native.go",
-      "literal": "read Rill config: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/native.go",
-      "literal": "parse Rill config: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/native.go",
-      "literal": "no prior mode recorded: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/native.go",
-      "literal": "unit template %s: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/native.go",
-      "literal": "unit %s is not a valid unit file",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/schedule/schedule.go",
-      "literal": "certificate renewal assertion failed: invalid Le_RenewalDays %q in %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/schedule/schedule.go",
-      "literal": "certificate renewal assertion failed: Le_RenewalDays=%d in %s exceeds the 60-day window",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/xraycfg/users.go",
-      "literal": "--new-email is required",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/xraycfg/users.go",
-      "literal": "email %q is already used by inbound %d client %d",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container up failed: %v\n",
-      "kind": "raw-diagnostic",
-      "reason": "Supervisor startup failure diagnostic mirrors the wrapped Go error."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container down failed: %v\n",
-      "kind": "raw-diagnostic",
-      "reason": "Supervisor shutdown failure diagnostic mirrors the wrapped Go error."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container converge failed: %v\n",
-      "kind": "raw-diagnostic",
-      "reason": "Supervisor restart convergence diagnostic mirrors the wrapped Go error."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container supervisor: services started",
-      "kind": "machine",
-      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container supervisor: stopping services",
-      "kind": "machine",
-      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container supervisor: services stopped",
-      "kind": "machine",
-      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container supervisor: restarting drifted services",
-      "kind": "machine",
-      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests."
-    },
-    {
-      "path": "internal/cli/net.go",
-      "literal": "networkMode=%s publicIPv4=%s publicIPv6=%s\n",
-      "kind": "machine",
-      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
-    },
-    {
-      "path": "internal/cli/rill.go",
-      "literal": "rill verify-static: mode=static root=%s status=ok\n",
-      "kind": "machine",
-      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
-    },
-    {
-      "path": "internal/cli/xray_probe.go",
-      "literal": "host=%s port=%d tool=%s tls13=%t x25519=%t http2=%t redirect=%t degraded=%s\n",
-      "kind": "machine",
-      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "missing required Rill file: /%s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "missing Rill apply staging directory: /%s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "run bash -n for Rill manager script: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "Rill manager script syntax check failed: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "Rill native manage binary is missing or not executable: %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "run Rill native verify-static: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/rill/static.go",
-      "literal": "Rill native verify-static failed (exit %d): %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/xraycfg/camouflage.go",
-      "literal": "camouflage probe handshake: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/container.go",
-      "literal": "container supervisor: no managed configuration installed: %v\n",
-      "kind": "machine",
-      "reason": "Stable container supervisor lifecycle marker consumed by docker CI logs and tests; it is emitted before any managed configuration exists."
-    },
-    {
-      "path": "internal/cli/nginxfiles.go",
-      "literal": "--port is required and must be 1-65535",
-      "kind": "localized-usage",
-      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
-      "catalogKey": "cli.usage.rawWithLocalizedSummary"
-    },
-    {
-      "path": "internal/cli/nginxfiles.go",
-      "literal": "--weight must be 1-1000",
-      "kind": "localized-usage",
-      "reason": "Stable usage validation; the CLI boundary localizes recognized usage errors and preserves exit code 2.",
-      "catalogKey": "cli.usage.rawWithLocalizedSummary"
-    },
-    {
-      "path": "internal/cli/menu_nginx_files.go",
-      "literal": "%s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/fail2ban.go",
-      "literal": "%s %s failed (exit %d): %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/fail2ban.go",
-      "literal": "install fail2ban package: %w; %s",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/nginxupstream.go",
-      "literal": "upstream %q must be reality, ws, grpc, or xhttp",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/nginxupstream.go",
-      "literal": "invalid upstream host %q",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/nginxupstream.go",
-      "literal": "invalid upstream port %d: want 1-65535",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/nginxupstream.go",
-      "literal": "invalid upstream weight %d: want 1-1000",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/nginxupstream.go",
-      "literal": "firewall update failed: %v; fragment rollback also failed: %v",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/nginxupstream.go",
-      "literal": "firewall update failed and the new fragment was rolled back: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/netcfg/firewall.go",
-      "literal": "port must be between 1 and 65535",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/store/legacyconfig.go",
-      "literal": "%s is not a regular file; refusing to update shell_version",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/store/legacyconfig.go",
-      "literal": "install_config.json is not a JSON object: %w",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/store/legacyconfig.go",
-      "literal": "install_config.json is not a JSON object",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "--file <overlay.json|-> is required",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "read overlay from stdin: ",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "overlay file does not exist: ",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "overlay file is not a regular file: ",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "overlay file exceeds the 4 MiB limit",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "--file and --from-overlay are mutually exclusive",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "xray config apply needs --file <overlay.json|-> or --from-overlay",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "overlay file %s does not exist",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "xray did not become active after rollback (state %s)",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "xray did not become active after applying the overlay (state %s)",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "xray exited after applying the overlay (state %s)",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "--accept is required to rebaseline: it explicitly accepts the current config.json fingerprint",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "journal: ",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "a pending transaction journal must be recovered before rebaselining",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/edit.go",
-      "literal": "overlay.json is not valid JSON; fix it or apply a new overlay with 'idleleo xray config apply --file' before editing",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/xraycfg/overlay.go",
-      "literal": "direct TLS configs are not overlay-compilable",
-      "kind": "internal-error",
-      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
-    },
-    {
-      "path": "internal/xraycfg/overlay.go",
-      "literal": "overlay is empty",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/xraycfg/overlay.go",
-      "literal": "overlay is not valid JSON: ",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/xraycfg/overlay.go",
-      "literal": "overlay must be a JSON object",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/xraycfg/overlay.go",
-      "literal": "overlay has trailing data after the JSON object",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "--yes is required to apply an overlay: show the diff to the user, get explicit confirmation, then re-run with --yes (or add --dry-run to preview)",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/cli/xrayconfig.go",
-      "literal": "--yes is required to rebaseline: confirm with the user that the current config.json becomes the new baseline, then re-run with --accept --yes",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "xray binary is missing or not a regular file; install the Xray core before validating",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/app/app.go",
-      "literal": "config ownership is manual: managed commands that rewrite config.json are disabled; edit config.json directly, or run xray config rebaseline --accept --yes to return to managed ownership",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "transaction journal is corrupt or unreadable",
-      "kind": "internal-error",
-      "reason": "Internal config-apply diagnostic wrapped into change.RecoveryError; the CLI prints the localized recovery prefix plus this cause through the standard error boundary. Exit code 10 and config non-mutation are unchanged."
-    },
-    {
-      "path": "internal/deploy/configapply.go",
-      "literal": "pending journal cannot be inspected: ",
-      "kind": "raw-diagnostic",
-      "reason": "Prefix of change.RecoveryError shown after the localized recovery message; preserves the underlying OS error verbatim for diagnosis."
     }
   ],
   "dynamicKeyAllowlist": [

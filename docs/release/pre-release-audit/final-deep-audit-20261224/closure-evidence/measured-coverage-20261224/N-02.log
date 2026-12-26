@@ -1,0 +1,23 @@
+matrix_id: N-02
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] nginx-files list rc=0 -- rc=0 err=
+  [PASS] list includes managed fragment -- [{"name": "demo.serverNames", "kind": ".serverNames", "content": "demo reality;\n"}]
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/N-02/root --lang en xray nginx-files list --json
+exit_code: 0
+--- stdout ---
+[
+  {
+    "name": "demo.serverNames",
+    "kind": ".serverNames",
+    "content": "demo reality;\n"
+  }
+]
+--- stderr ---
+

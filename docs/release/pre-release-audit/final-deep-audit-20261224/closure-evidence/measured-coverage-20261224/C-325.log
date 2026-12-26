@@ -1,0 +1,32 @@
+matrix_id: C-325
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:45Z
+result: PASS
+
+assertions:
+  [PASS] release_automation.py runs in isolated temp directory and prints usage -- rc=0 out=usage: release_automation.py [-h]
+                             {sync-rill,apply-rill,check-rill-drift,stage-rill,update-api}
+                             ...
+
+positional arguments:
+  {sync-rill,apply-rill,check-rill-drift,stage-rill,update-api}
+
+options:
+  -h, --help            show this help messag err=
+
+=== command 1
+$ cd <HOME>/Doubao/chats/38461846619399682/Xray_bash_onekey && python3 scripts/release_automation.py --help
+exit_code: 0
+--- stdout ---
+usage: release_automation.py [-h]
+                             {sync-rill,apply-rill,check-rill-drift,stage-rill,update-api}
+                             ...
+
+positional arguments:
+  {sync-rill,apply-rill,check-rill-drift,stage-rill,update-api}
+
+options:
+  -h, --help            show this help message and exit
+--- stderr ---
+

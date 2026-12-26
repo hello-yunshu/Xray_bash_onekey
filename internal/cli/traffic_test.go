@@ -11,8 +11,12 @@ import (
 )
 
 func TestXrayTrafficUsesIftopAndValidates(t *testing.T) {
-	oldLook, oldRun := trafficLookPath, trafficRun
-	t.Cleanup(func() { trafficLookPath, trafficRun = oldLook, oldRun })
+	oldLook, oldRun, oldEuid, oldInstall := trafficLookPath, trafficRun, trafficGeteuid, trafficInstallPackage
+	t.Cleanup(func() {
+		trafficLookPath, trafficRun, trafficGeteuid, trafficInstallPackage = oldLook, oldRun, oldEuid, oldInstall
+	})
+	trafficGeteuid = func() int { return 1001 }
+	trafficInstallPackage = func(context.Context) error { t.Fatal("package manager must not run without real root"); return nil }
 	var got host.ExecSpec
 	trafficLookPath = func(string) (string, error) { return "/usr/bin/iftop", nil }
 	trafficRun = func(_ context.Context, spec host.ExecSpec) (host.ExecResult, error) {

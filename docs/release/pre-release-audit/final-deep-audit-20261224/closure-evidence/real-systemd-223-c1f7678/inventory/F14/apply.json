@@ -1,0 +1,11 @@
+{
+  "action": "applied",
+  "backupPath": "/tmp/evidence-final-223-c1f7678/inventory/F14/release-work/root/tmp/release/idleleo.previous",
+  "healthOutput": "idleleo 0.3.0-rc.3-measured-rework-20261226\uff08Go\uff09",
+  "installPath": "/tmp/evidence-final-223-c1f7678/inventory/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:55537/manifest.json",
+  "newSha256": "0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c",
+  "newVersion": "0.3.0-rc.3-measured-rework-20261226",
+  "platform": "linux-amd64",
+  "schemaVersion": 1
+}

@@ -1,0 +1,39 @@
+matrix_id: C-013
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:01Z
+result: PASS
+
+assertions:
+  [PASS] service restart rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "action": "restart",
+  "unit": "xray.service",
+  "systemctl": "systemctl restart xray.service",
+  "exitCode": 0
+}
+ err=
+  [PASS] service restart structured or status text -- {
+  "schemaVersion": 1,
+  "action": "restart",
+  "unit": "xray.service",
+  "systemctl": "systemctl restart xray.service",
+  "exitCode": 0
+}
+
+  [PASS] systemctl restart invoked -- restart xray.service
+
+
+=== command 1 (service restart with isolated systemctl)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/C-013/rootns-wrapper.sh /tmp/xa-measured-work/cases/C-013/ns-base /bin/sh /tmp/xa-measured-work/cases/C-013/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "action": "restart",
+  "unit": "xray.service",
+  "systemctl": "systemctl restart xray.service",
+  "exitCode": 0
+}
+--- stderr ---
+

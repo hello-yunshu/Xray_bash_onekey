@@ -1,0 +1,8 @@
+vm: Linux gate02 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+os: Ubuntu 24.04.5 LTS
+qemu-host-kvm: crw-rw---- 1 root kvm 10, 232 Dec 26 06:56 /dev/kvm
+go-binary-sha256: 0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c
+source-commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+captured_at: 2026-12-26T07:04:52Z
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"

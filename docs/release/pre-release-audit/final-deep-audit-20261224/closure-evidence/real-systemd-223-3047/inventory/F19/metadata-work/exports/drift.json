@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "provenance": "legacy",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "metadataPath": "/tmp/evidence-final-223-3047/inventory/F19/metadata-work/node/etc/idleleo/v1/metadata.json",
+  "metadataSha256": "f500d2e00bfb5d4ad049d72508c45f4ce2fb48d4013a58831675c6ea47b03ab6",
+  "metadataRuntimeSha256": "4a7700847a9737298bd5165bab8affb4b25b8424069cf48a1e672a4ed6603506",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "949ac1fcd9d25d77e58da5ef9e859c986b71a0838660cad07ebf61c2ad74870d",
+  "matchesMetadata": false,
+  "exportedAt": "2026-12-25T13:37:46Z",
+  "out": "/tmp/evidence-final-223-3047/inventory/F19/metadata-work/exports/drift.json"
+}

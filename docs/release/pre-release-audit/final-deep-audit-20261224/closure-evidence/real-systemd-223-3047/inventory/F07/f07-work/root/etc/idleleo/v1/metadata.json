@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "activeEngine": "xray",
+  "provenance": "native",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "cf2b4f220b0b0866eb9be7fde8beafee5d7ef636864c161ddc61228ff9311ed3",
+  "ownedResources": [
+    "etc/idleleo/conf/xray/config.json"
+  ],
+  "updatedAt": "2026-11-17T00:00:00Z",
+  "shareLinkOnly": {
+    "fingerprint": "firefox",
+    "spiderX": "/assets/abc.css"
+  }
+}

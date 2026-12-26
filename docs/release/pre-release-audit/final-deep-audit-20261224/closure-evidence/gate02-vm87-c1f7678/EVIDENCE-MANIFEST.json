@@ -1,0 +1,175 @@
+{
+ "generated_at": "2026-12-26T10:59:40Z",
+ "root": "gate02-vm87-c1f7678",
+ "checksum_file": "SHA256SUMS",
+ "file_count": 33,
+ "total_bytes": 68593,
+ "excluded": [],
+ "files": [
+  {
+   "path": "STATUS.md",
+   "sha256": "b4b83f1d7085954a11e4811d27864541bbb22148d4628c37d34c4fb8127cd62e",
+   "size": 1402
+  },
+  {
+   "path": "archive-path.txt",
+   "sha256": "a7635a29f29d2e36e5e698eeb8b241311233699ded26dcd4a40ac26c71ef86f0",
+   "size": 51
+  },
+  {
+   "path": "backup-create.err",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "backup-create.json",
+   "sha256": "1675cd330bec65e3e71f08ba5c8d5b97a366cadaf4aaf8f85aa3e8dcb4755351",
+   "size": 275
+  },
+  {
+   "path": "backup-create.rc",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "backup-restore.err",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "backup-restore.json",
+   "sha256": "6d4d341b8449c933b43f51b578db98f51d91496d8be27b8e3057cb5a4226f298",
+   "size": 1737
+  },
+  {
+   "path": "backup-restore.rc",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "backup-verify.err",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "backup-verify.json",
+   "sha256": "d2ecd626833df7c32ef652313eac97616ef5f3dbb23a1eb0fd4b6ad8c1575244",
+   "size": 8283
+  },
+  {
+   "path": "backup-verify.rc",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "bash-before/install_config.json",
+   "sha256": "0eed7ec49709852a5e0deb9204098dfef7be66b14e130e453459d87e9d3ce34e",
+   "size": 1098
+  },
+  {
+   "path": "bash-before/runtime-config.json",
+   "sha256": "ed7ee5b0f6a008623834b94c69f5c734263dcb1b94beaf8be8349df1f3f17a3a",
+   "size": 2084
+  },
+  {
+   "path": "bash-before/sha256sums.txt",
+   "sha256": "747ae619b1c17bee45e667ac2ec6582483e9872855d9e44c73a32702c79e27e1",
+   "size": 335
+  },
+  {
+   "path": "bash-before/summary.json",
+   "sha256": "caa0e9f9170d55d58080892df944f4123135ff8ace8b3371bc3ed354cf76ce92",
+   "size": 502
+  },
+  {
+   "path": "bash-before/xray.service",
+   "sha256": "cfc75dd93d5b1f043732d86f26e71f81378eb14d0a53f0b2f91d4001d5f6e189",
+   "size": 323
+  },
+  {
+   "path": "bash-install.log",
+   "sha256": "7c8739f35fd2bc1029cc298d64139efc69240c5285cec2518aac61228290fbbf",
+   "size": 36326
+  },
+  {
+   "path": "bash-restored.json",
+   "sha256": "a31b21f21472cee0efde12a548dbdb71df1302303f13f7f3e53d1c90de2548e8",
+   "size": 1757
+  },
+  {
+   "path": "bash-rollback.json",
+   "sha256": "ddeec1eae4b9c6fca8b039c80ef1a9bd7755ea65b9006bf57248417b1abe214c",
+   "size": 1757
+  },
+  {
+   "path": "binary.sha256",
+   "sha256": "6824071846040c62a4eb474d6bf103c112c6cfd30f708f9d2abbc0a3d9c591f4",
+   "size": 95
+  },
+  {
+   "path": "env.txt",
+   "sha256": "f732fdb453f8ee5b280c2f94ab3b56eec764f53565298a57a7f5f8bfacf807e8",
+   "size": 494
+  },
+  {
+   "path": "final-takeover2.json",
+   "sha256": "bdcea05e7fe78ccb7f0ff821994b4df10bbaf0f3c9942a7bf798a6b4ae975fd3",
+   "size": 1943
+  },
+  {
+   "path": "initial-go-state.json",
+   "sha256": "9a83541fddd5d17b35d0dd2da7ee8c74652934616f324af9ea52005530ae7f80",
+   "size": 1944
+  },
+  {
+   "path": "post-restore.json",
+   "sha256": "2e918c10f84737aa164d378f98cddbd11578707900082af978bc28cf85eed4e0",
+   "size": 1940
+  },
+  {
+   "path": "post-takeover1.json",
+   "sha256": "23b42c5aa89c9366fa387f0646bcfedb1307def36b7c0b8d9d3c247a07109b07",
+   "size": 1942
+  },
+  {
+   "path": "summary.txt",
+   "sha256": "6df0c6fbe97777c827129115f548770589097f59e10fdf63cee13912dc66a13a",
+   "size": 1055
+  },
+  {
+   "path": "takeover1.err",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "takeover1.json",
+   "sha256": "646500f7e9c59f8ef12f7d049efd2cdd5161b4da773e2d6efcb1669ec85a3260",
+   "size": 1399
+  },
+  {
+   "path": "takeover1.rc",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "takeover2.err",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "takeover2.json",
+   "sha256": "a5798729db2cb565769ad397c3b32e51c76b1fcf65663af73d72570128eb4d62",
+   "size": 1399
+  },
+  {
+   "path": "takeover2.rc",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "size": 2
+  },
+  {
+   "path": "vm-info.txt",
+   "sha256": "4ecf67856e91758baac5aea6776275558c28968a23db68c6438eea297b5e7fed",
+   "size": 442
+  }
+ ]
+}

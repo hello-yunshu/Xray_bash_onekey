@@ -1,0 +1,74 @@
+matrix_id: N-06
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:53Z
+result: PASS
+
+assertions:
+  [PASS] fragment remove succeeds only after nginx -t and reload -- out={
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+       err= log=reload nginx
+reload nginx
+
+  [PASS] reload failure restores removed fragment and returns non-zero -- out=ind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    }
+  ],
+  "removed": "/etc/idleleo/conf/nginx/gone.wsServers",
+  "warnings": []
+}
+REMOVED
+FAILRC=1
+ fail=Operation failed: reload nginx: systemctl reload nginx failed (exit 1): reload failed; the removed fragment was restored
+ restored='server 192.0.2.65:28889 weight=50;\n'
+
+=== command 1 (managed nginx fragment remove + reload failure restore)
+$ unshare -Ur -m /bin/sh <WORK>/cases/N-06<HOME>ns-wrapper.sh <WORK>/cases/N-06/ns-base /bin/sh <WORK>/cases/N-06<HOME>ns-inner.sh
+exit_code: 0
+--- stdout ---
+{
+  "files": [
+    {
+      "name": "00-placeholder.realityServers",
+      "kind": ".realityServers",
+      "content": "server 192.0.2.60:27770;\n"
+    },
+    {
+      "name": "00-placeholder.serverNames",
+      "kind": ".serverNames",
+      "content": "www.example.test reality;\n"
+    },
+    {
+      "name": "00-placeholder.wsServers",
+      "kind": ".wsServers",
+      "content": "server 192.0.2.61:27771;\n"
+    }
+  ],
+  "removed": "/etc/idleleo/conf/nginx/gone.wsServers",
+  "warnings": []
+}
+REMOVED
+FAILRC=1
+--- stderr ---
+

@@ -1,0 +1,126 @@
+matrix_id: C-084
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:40:41Z
+result: PASS
+
+assertions:
+  [PASS] geodata schedule run rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-084<HOME>",
+  "startedAt": "2026-12-25T18:40:40Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-25T18:40:40Z"
+    }
+  ]
+}
+ err=
+  [PASS] server served checksum and assets -- [('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat')]
+  [PASS] geoip.dat written from source -- b'GEOIP-TEST-DATA\n'
+  [PASS] geosite.dat written from source
+  [PASS] geo version metadata recorded -- {
+  "geo_versions": {
+    "geoip.dat": "v20261224",
+    "geosite.dat": "v20261224"
+  }
+}
+
+  [PASS] same version + matching checksum skips rewrite and service reload -- rc=0 detail=geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; all GeoData files are current and match release checksums new_requests=4
+  [PASS] new version updates both assets and geo_version.json -- rc=0 detail=geoip.dat=14 bytes geosite.dat=16 bytes version=v20261225; staged assets accepted by xray run -test; sandbox root, no service reload ver={
+  "geo_versions": {
+    "geoip.dat": "v20261225",
+    "geosite.dat": "v20261225"
+  }
+}
+
+  [PASS] checksum mismatch fails and preserves previous assets/version -- rc=1 result=failed detail=geoip.dat: sha256 mismatch (downloaded 6e7311e1e0f669e1b4b02523ccb22ec30eafab4f7471d300ccbf400fc84f489a, release says 0000000000000000000000000000000000000000000000000000000000000000); keeping the previous file
+  [PASS] configured URL served checksum and both asset paths -- [('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat'), ('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat'), ('GET', '/v20261225/geoip.dat.sha256sum'), ('GET', '/v20261225/geoip.dat')]
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-084<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-084<HOME>",
+  "startedAt": "2026-12-25T18:40:40Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-25T18:40:40Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-084<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-084<HOME>",
+  "startedAt": "2026-12-25T18:40:40Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; all GeoData files are current and match release checksums",
+      "at": "2026-12-25T18:40:40Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 3
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-084<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-084<HOME>",
+  "startedAt": "2026-12-25T18:40:40Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=14 bytes geosite.dat=16 bytes version=v20261225; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-25T18:40:40Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 4
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-084<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 1
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/C-084<HOME>",
+  "startedAt": "2026-12-25T18:40:40Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "failed",
+      "detail": "geoip.dat: sha256 mismatch (downloaded 6e7311e1e0f669e1b4b02523ccb22ec30eafab4f7471d300ccbf400fc84f489a, release says 0000000000000000000000000000000000000000000000000000000000000000); keeping the previous file",
+      "at": "2026-12-25T18:40:40Z"
+    }
+  ]
+}
+--- stderr ---
+

@@ -1,0 +1,58 @@
+matrix_id: C-200
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:44Z
+result: PASS
+
+assertions:
+  [PASS] wrong IDLELEO_ALLOW_SYSTEM_WRITES value is rejected -- ---BAD---
+{
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+container root writes require IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY
+
+  [PASS] exact container acknowledgement passes the env gate -- 
+{
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+not installed: manager metadata is missing; read-only commands create no files
+
+
+=== command 1 (system-write gate acknowledgement in container-like root)
+$ unshare -Ur -m /bin/sh /tmp/xa-measured-work/cases/C-200/rootns-wrapper.sh /tmp/xa-measured-work/cases/C-200/ns-base /bin/sh /tmp/xa-measured-work/cases/C-200/rootns-inner.sh
+exit_code: 0
+--- stdout ---
+---BAD---
+{
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+container root writes require IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY
+---OK---
+{
+  "id": "",
+  "state": "",
+  "target": "",
+  "oldSha256": "",
+  "startedAt": "",
+  "updatedAt": ""
+}
+not installed: manager metadata is missing; read-only commands create no files
+--- stderr ---
+

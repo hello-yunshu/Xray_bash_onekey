@@ -1,0 +1,302 @@
+matrix_id: N-14
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:42:58Z
+result: PASS
+
+assertions:
+  [PASS] country rule registered before geodata apply -- rc=0 out={
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": false,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": [
+    "cn"
+  ],
+  "customDomains": {
+    "enabled": false,
+    "items": []
+  },
+  "customIps": {
+    "enabled": false,
+    "items": []
+  },
+  "ownedRuleCount": 0, err=
+  [PASS] block apply without --yes refuses non-interactively -- rc=2 out= err=The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+applying traffic blocking rewrites routing rules and restarts xray; re-run with --yes to confirm
+
+  [PASS] block apply PTY answer n aborts without config change -- rc=1 out=applying traffic blocking rewrites routing rules and restarts xray
+Continue? [y/N]: n
+aborted; nothing was changed
+
+  [PASS] block apply downloads configured GeoData URL checksums and both assets -- rc=0 out=APPLY2RC=0
+ err= j1={'configured': True, 'applied': True, 'drift': False, 'ads': False, 'privateIp': False, 'bittorrent': False, 'countries': ['cn'], 'customDomains': {'enabled': False, 'items': []}, 'customIps': {'enabled': False, 'items': []}, 'ownedRuleCount': 2, 'domainStrategy': 'IPIfNonMatch', 'sniffingEnabled':  req=[('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat')]
+  [PASS] status reports applied managed rules after apply -- {"configured": true, "applied": true, "drift": false, "ads": false, "privateIp": false, "bittorrent": false, "countries": ["cn"], "customDomains": {"enabled": false, "items": []}, "customIps": {"enabled": false, "items": []}, "ownedRuleCount": 2, "domainStrategy": "IPIfNonMatch", "sniffingEnabled": 
+  [PASS] re-apply is idempotent, skips GeoData download/replacement and keeps bytes -- out=APPLY2RC=0
+ j2={'configured': True, 'applied': True, 'drift': False, 'ads': False, 'privateIp': False, 'bittorrent': False, 'countries': ['cn'], 'customDomains': {'enabled': False, 'items': []}, 'customIps': {'enabled': False, 'items': []}, 'ownedRuleCount': 2, 'domainStrategy': 'IPIfNonMatch', 'sniffingEnabled':  requests=[('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat')]
+  [PASS] bad GeoData checksum fails without applying or mutating config -- rc=1 out={
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": false,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": [
+    "cn"
+  ],
+  "customDomains": {
+    "enabled": false,
+    "items": []
+  },
+  "customIps": {
+    "enabled": false,
+    "items": []
+  },
+  "ownedRuleCount": 2, err=Operation failed: GeoData files geosite.dat, geoip.dat are missing and the download failed: geoip.dat: sha256 mismatch (downloaded [REDACTED TOKEN], release says [REDACTED TOKEN]); keeping the previous file; traffic blocking was not applied
+
+  [PASS] geodata schedule run rc=0 -- rc=0 out={
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/N-14<HOME>",
+  "startedAt": "2026-12-25T18:42:57Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-25T18:42:57Z"
+    }
+  ]
+}
+ err=
+  [PASS] server served checksum and assets -- [('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat')]
+  [PASS] geoip.dat written from source -- b'GEOIP-TEST-DATA\n'
+  [PASS] geosite.dat written from source
+  [PASS] geo version metadata recorded -- {
+  "geo_versions": {
+    "geoip.dat": "v20261224",
+    "geosite.dat": "v20261224"
+  }
+}
+
+  [PASS] same version + matching checksum skips rewrite and service reload -- rc=0 detail=geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; all GeoData files are current and match release checksums new_requests=4
+  [PASS] new version updates both assets and geo_version.json -- rc=0 detail=geoip.dat=14 bytes geosite.dat=16 bytes version=v20261225; staged assets accepted by xray run -test; sandbox root, no service reload ver={
+  "geo_versions": {
+    "geoip.dat": "v20261225",
+    "geosite.dat": "v20261225"
+  }
+}
+
+  [PASS] checksum mismatch fails and preserves previous assets/version -- rc=1 result=failed detail=geoip.dat: sha256 mismatch (downloaded 6e7311e1e0f669e1b4b02523ccb22ec30eafab4f7471d300ccbf400fc84f489a, release says 0000000000000000000000000000000000000000000000000000000000000000); keeping the previous file
+  [PASS] configured URL served checksum and both asset paths -- [('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat'), ('GET', '/v20261224/geoip.dat.sha256sum'), ('GET', '/v20261224/geoip.dat'), ('GET', '/v20261224/geosite.dat.sha256sum'), ('GET', '/v20261224/geosite.dat'), ('GET', '/v20261225/geoip.dat.sha256sum'), ('GET', '/v20261225/geoip.dat')]
+  [PASS] geodata restart failure reports failed job and restores previous generation assets/version -- rc_rns=0 out=GEO_ROLLBACK_RC=1
+ err= stderr= res={'job': 'geodata-refresh', 'result': 'failed', 'detail': 'geoip.dat=19 bytes geosite.dat=21 bytes version=vrestart; staged assets accepted by xray run -test; systemctl restart xray failed (exit 1): simulated restart failure; previous GeoData generation restored', 'at': '2026-12-25T18:42:57Z'} slog=is-active xray
+restart xray
+restart xray
+ req=[('GET', '/vrestart/geoip.dat.sha256sum'), ('GET', '/vrestart/geoip.dat'), ('GET', '/vrestart/geosite.dat.sha256sum'), ('GET', '/vrestart/geosite.dat')]
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en xray block country add --value CN --container --json
+exit_code: 0
+--- stdout ---
+{
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": false,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": [
+    "cn"
+  ],
+  "customDomains": {
+    "enabled": false,
+    "items": []
+  },
+  "customIps": {
+    "enabled": false,
+    "items": []
+  },
+  "ownedRuleCount": 0,
+  "domainStrategy": "AsIs",
+  "sniffingEnabled": false,
+  "geosite": {
+    "path": "<WORK>/cases/N-14<HOME>/etc/idleleo/share/xray/geosite.dat",
+    "missing": true
+  },
+  "geoip": {
+    "path": "<WORK>/cases/N-14<HOME>/etc/idleleo/share/xray/geoip.dat",
+    "missing": true
+  },
+  "configPath": "<WORK>/cases/N-14<HOME>/etc/idleleo/conf/xray/config.json",
+  "serviceRestarted": false,
+  "warnings": [
+    "geosite.dat is missing; enable blocking again or run 'idleleo schedule install'",
+    "geoip.dat is missing; enable blocking again or run 'idleleo schedule install'"
+  ]
+}
+--- stderr ---
+
+
+=== command 2
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en xray block apply --geodata-url http://127.0.0.1:41805/v20261224 --no-probe --container --json
+exit_code: 2
+--- stdout ---
+
+--- stderr ---
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+applying traffic blocking rewrites routing rules and restarts xray; re-run with --yes to confirm
+
+=== command 3 (block apply PTY confirmation aborted with n)
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en --json xray block apply --geodata-url http://127.0.0.1:41805/v20261224 --no-probe --container  # PTY input: 'n\n'
+env_overrides: {"TERM": "xterm"}
+exit_code: 1
+--- stdout ---
+applying traffic blocking rewrites routing rules and restarts xray
+Continue? [y/N]: n
+aborted; nothing was changed
+--- stderr ---
+
+
+=== command 4 (block apply with fixture geodata, confirmation --yes, idempotent re-apply)
+$ unshare -Ur -m /bin/sh <WORK>/cases/N-14<HOME>ns-wrapper.sh <WORK>/cases/N-14/ns-base /bin/sh <WORK>/cases/N-14<HOME>ns-inner.sh
+exit_code: 0
+--- stdout ---
+APPLY2RC=0
+--- stderr ---
+
+
+=== command 5
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en xray block apply --geodata-url http://127.0.0.1:34839/vbad --yes --no-probe --container --json
+exit_code: 1
+--- stdout ---
+{
+  "configured": true,
+  "applied": false,
+  "drift": false,
+  "ads": false,
+  "privateIp": false,
+  "bittorrent": false,
+  "countries": [
+    "cn"
+  ],
+  "customDomains": {
+    "enabled": false,
+    "items": []
+  },
+  "customIps": {
+    "enabled": false,
+    "items": []
+  },
+  "ownedRuleCount": 2,
+  "domainStrategy": "IPIfNonMatch",
+  "sniffingEnabled": true,
+  "geosite": {
+    "path": "<WORK>/cases/N-14<HOME>/etc/idleleo/share/xray/geosite.dat",
+    "missing": true
+  },
+  "geoip": {
+    "path": "<WORK>/cases/N-14<HOME>/etc/idleleo/share/xray/geoip.dat",
+    "missing": true
+  },
+  "configPath": "<WORK>/cases/N-14<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "232e008bd8ff6d54ea886561b9e43a36350b81fadcc16b01063bc907e886b20b",
+  "newSha256": "0b4a975a0c8a5f28a94b4474bf484c8656a23bb9f34a646194e757cac931f947",
+  "serviceRestarted": false
+}
+--- stderr ---
+Operation failed: GeoData files geosite.dat, geoip.dat are missing and the download failed: geoip.dat: sha256 mismatch (downloaded [REDACTED TOKEN], release says [REDACTED TOKEN]); keeping the previous file; traffic blocking was not applied
+
+=== command 6
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/N-14<HOME>",
+  "startedAt": "2026-12-25T18:42:57Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-25T18:42:57Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 7
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/N-14<HOME>",
+  "startedAt": "2026-12-25T18:42:57Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=16 bytes geosite.dat=18 bytes version=v20261224; all GeoData files are current and match release checksums",
+      "at": "2026-12-25T18:42:57Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 8
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/N-14<HOME>",
+  "startedAt": "2026-12-25T18:42:57Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=14 bytes geosite.dat=16 bytes version=v20261225; staged assets accepted by xray run -test; sandbox root, no service reload",
+      "at": "2026-12-25T18:42:57Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 9
+$ <WORK>/bin/idleleo --root <WORK>/cases/N-14<HOME> --lang en schedule run --jobs geodata-refresh --json
+exit_code: 1
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "root": "<WORK>/cases/N-14<HOME>",
+  "startedAt": "2026-12-25T18:42:57Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "failed",
+      "detail": "geoip.dat: sha256 mismatch (downloaded 6e7311e1e0f669e1b4b02523ccb22ec30eafab4f7471d300ccbf400fc84f489a, release says 0000000000000000000000000000000000000000000000000000000000000000); keeping the previous file",
+      "at": "2026-12-25T18:42:57Z"
+    }
+  ]
+}
+--- stderr ---
+
+
+=== command 10 (N-14 geodata restart failure rollback in real-root namespace)
+$ unshare -Ur -m /bin/sh <WORK>/cases/N-14<HOME>ns-wrapper.sh <WORK>/cases/N-14/ns-base /bin/sh <WORK>/cases/N-14<HOME>ns-inner.sh
+exit_code: 0
+--- stdout ---
+GEO_ROLLBACK_RC=1
+--- stderr ---
+

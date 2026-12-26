@@ -1,0 +1,493 @@
+{
+  "C-003-A-003": [
+    "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+  ],
+  "C-003-A-004": [
+    "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+  ],
+  "C-003-A-057": [
+    "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+  ],
+  "C-003-A-058": [
+    "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+  ],
+  "C-004-A-005": [
+    "go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestHelpListsEveryTopLevelCommand)$' -count=1 -v"
+  ],
+  "C-004-A-006": [
+    "go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestHelpListsEveryTopLevelCommand)$' -count=1 -v"
+  ],
+  "C-009": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-010": [
+    "go test ./internal/deploy -run '^(TestPurgeRemovesTrafficBlockerStateAndBlockBackups|TestUninstallDirectContainerStopsContainerRuntime)$' -count=1 -v",
+    "go test ./internal/cli -run '^TestUninstallDispatchesToManagedUninstallFlow$' -count=1 -v"
+  ],
+  "C-014": [
+    "go test ./internal/cli -run '^(TestStatsResetQueriesResetThenReportsPostResetCounters|TestStatsResetRequiresConfirmationAndRejectsWatch)$' -count=1 -v"
+  ],
+  "C-024": [
+    "go test ./internal/cli ./internal/rill -run '^(TestRillUninstallAbsentNoopConfirmAndPurge|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData)$' -count=1 -v"
+  ],
+  "C-031": [
+    "go test ./internal/cli -run '^(TestMenuNetworkBalanceAddAndRemove|TestXrayBalanceList)$' -count=1 -v"
+  ],
+  "C-035": [
+    "go test ./internal/schedule -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestAutoUpdateJobReportsExplicitDegradationWithoutChannels|TestStatusDefaultsAndLastLog|TestNginxVersionsOptionsForwardsChannelSource)$' -count=1 -v"
+  ],
+  "C-045": [
+    "go test ./internal/cli -run '^(TestLegacyTrafficBlockerFlagMapsToBlockStatus)$' -count=1 -v"
+  ],
+  "C-047": [
+    "go test ./internal/cli -run '^TestManualNginxTestedVersionHonorsExplicitFlags$' -count=1 -v",
+    "go test ./internal/schedule -run '^TestNginxVersionsOptionsForwardsChannelSource$' -count=1 -v"
+  ],
+  "C-052": [
+    "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+    "go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v"
+  ],
+  "C-053": [
+    "go test ./internal/tcpcfg -run '^(TestPlanCreateWithoutWrites|TestApplyThenIdempotent|TestRollbackRestoresKernelAndFile|TestApplyRefusesForeignFile|TestApplyRequiresRootOnRealRoot)$' -count=1 -v",
+    "go test ./internal/cli -run '^(TestMenuTCPPreviewShowsChangesWithoutRawPathsOrWrite|TestMenuTCPApplyCancelAndConfirmUseTransactionService|TestMenuTCPApplyDriftDoesNotClaimNoChangesOrLeakPath)$' -count=1 -v"
+  ],
+  "C-054": [
+    "go test ./internal/deploy -run '^(TestSetTLSVersionRewritesAndReloads|TestSetTLSVersionRefusesTLS12OnTLSMode|TestSetTLSVersionRestoresOnNginxFailure|TestSetTLSProtocolsPinsTLS13|TestSetRealityTLS12TogglesBothWays)$' -count=1 -v",
+    "go test ./internal/cli -run '^TestXrayTLSRequiresExplicitVersion$' -count=1 -v"
+  ],
+  "C-057": [
+    "go test ./internal/cli ./internal/rill -run '^(TestRillInstallWithPinExtractsAndInstallsThenUpgrades|TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper|TestLoadPinAndSHA256SUMS)$' -count=1 -v"
+  ],
+  "C-059": [
+    "go test ./internal/cli -run '^(TestManualNginxTestedVersionHonorsExplicitFlags)$' -count=1 -v"
+  ],
+  "C-060": [
+    "go test ./internal/schedule -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestAutoUpdateJobReportsExplicitDegradationWithoutChannels|TestNginxVersionsOptionsForwardsChannelSource)$' -count=1 -v"
+  ],
+  "C-065": [
+    "go test ./internal/cli -run '^TestManualNginxTestedVersionHonorsExplicitFlags$' -count=1 -v"
+  ],
+  "C-080": [
+    "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine)$' -count=1 -v"
+  ],
+  "C-082": [
+    "go test ./internal/geodata -run '^(TestConfigStateFourWay)$' -count=1 -v"
+  ],
+  "C-083": [
+    "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyDirAndWritesManagedBlock|TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine)$' -count=1 -v"
+  ],
+  "C-088": [
+    "go test ./internal/cli -run '^(TestMenuNetworkFail2banInstallAndUninstallUseConfirmedCoreFlags|TestMenuFail2banModuleEntryWritesToggleAndRollsBackOnValidationFailure|TestMenuFail2banRuleEntryWritesAndPreservesOnFailure|TestMenuFail2banStatusCountsWithoutBannedIPs)$' -count=1 -v",
+    "go test ./internal/deploy -run '^(TestFail2banModulesToggleAndCustomRule|TestFail2banRegexSelfCheckRunsForNonEmptyLogsAndReportsFailure|TestValidIPOrCIDRAcceptsIPv4IPv6AndRejectsMalformed|TestFail2banTrustPersistsAndRollsBackOnReloadFailure|TestFail2banUnbanVerifiesLiveList)$' -count=1 -v"
+  ],
+  "C-092": [
+    "go test ./internal/cli -run '^(TestLegacyTrafficBlockerFlagMapsToBlockStatus)$' -count=1 -v"
+  ],
+  "C-093": [
+    "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine|TestConfigStateFourWay)$' -count=1 -v"
+  ],
+  "C-094": [
+    "go test ./internal/xraycfg -run '^(TestBuildBlockRulesAcceptsBashCountryPresetsAndAnyTwoLetters|TestBuildBlockRulesRejectsBadInput|TestApplyReplacesBashRulesOnFirstRun|TestApplyRoutingBlockIsIdempotent|TestRemoveRoutingBlockRestoresPreviousValues)$' -count=1 -v"
+  ],
+  "C-095": [
+    "go test ./internal/xraycfg -run '^(TestRemoveRoutingBlockRestoresPreviousValues|TestEditUUIDKeepsTrafficBlock)$' -count=1 -v"
+  ],
+  "C-096": [
+    "go test ./internal/cli -run '^(TestStatsEnableDisableAndRepairCLI)$' -count=1 -v"
+  ],
+  "C-097": [
+    "go test ./internal/cli -run '^(TestStatsEnableDisableAndRepairCLI|TestStatsEnableRemovesLegacyStatusConfig|TestMenuStatsRowsAggregateInboundCounters)$' -count=1 -v"
+  ],
+  "C-098": [
+    "go test ./internal/cli -run '^(TestStatsEnableRemovesLegacyStatusConfig)$' -count=1 -v"
+  ],
+  "C-099": [
+    "go test ./internal/cli -run '^(TestStatsListen|TestStatsWatchJSONReportsZeroCounters|TestStatsHelpEnumeratesHiddenChildren)$' -count=1 -v"
+  ],
+  "C-101": [
+    "go test ./internal/cli -run '^(TestXrayShareMultiInboundSurvivesIdentityRebinding|TestXrayShareWriteInfoPersistsSensitiveFiles)$' -count=1 -v"
+  ],
+  "C-102": [
+    "go test ./internal/cli -run '^(TestXrayShareWriteInfoPersistsSensitiveFiles|TestXrayShareMultiInboundPropagatesXHTTPClashWarning|TestXrayShareMultiInboundSurvivesIdentityRebinding)$' -count=1 -v"
+  ],
+  "C-103": [
+    "go test ./internal/cli -run '^TestXrayShareWriteInfoPersistsSensitiveFiles$' -count=1 -v"
+  ],
+  "C-109": [
+    "go test ./internal/xraycfg -run '^(TestGenerateIPv6ShareAuthority|TestA1BindIPv4IPv6)$' -count=1 -v"
+  ],
+  "C-112": [
+    "go test ./internal/reinstall -run '^(TestBackupVerifyRestore)$' -count=1 -v"
+  ],
+  "C-113": [
+    "go test ./internal/reinstall -run '^(TestBackupVerifyRestore|TestVerifyBackupDetectsTamper)$' -count=1 -v"
+  ],
+  "C-114": [
+    "go test ./internal/reinstall -run '^(TestValidateDeployUsesRunnerAndFailsClosed)$' -count=1 -v"
+  ],
+  "C-115": [
+    "go test ./internal/reinstall -run '^(TestPreservationDetectsUUIDLossAndKeepsHost)$' -count=1 -v"
+  ],
+  "C-116": [
+    "go test ./internal/reinstall -run '^(TestFinalizeWritesLastReinstallAtomically)$' -count=1 -v"
+  ],
+  "C-117": [
+    "go test ./internal/reinstall -run '^(TestRollbackOnReturnRestoresAfterFailure)$' -count=1 -v"
+  ],
+  "C-118": [
+    "go test ./internal/geodata -run '^(TestSelfHealMigratesLegacyDirAndWritesManagedBlock|TestSelfHealMigratesLegacyCronAndRemovesOnlyManagedLine|TestSelfHealPreservesCustomConfigAndLegacyCron)$' -count=1 -v"
+  ],
+  "C-119": [
+    "go test ./internal/reinstall -run '^(TestEditMenuMergesPreservesUnknownAndAtomic)$' -count=1 -v"
+  ],
+  "C-121": [
+    "go test ./internal/reinstall -run '^(TestEditMenuMergesPreservesUnknownAndAtomic)$' -count=1 -v"
+  ],
+  "C-123": [
+    "go test ./internal/nginx -run '^TestUninstallRemovesManagedLayout$' -count=1 -v",
+    "go test ./internal/deploy -run '^TestUninstallDirectContainerStopsContainerRuntime$' -count=1 -v"
+  ],
+  "C-124": [
+    "go test ./internal/cli -run '^(TestMenuUninstallUsesSharedCoreAndKeepsConfiguration|TestMenuUninstallDefaultsToCancelAcrossLanguages|TestUninstallDispatchesToManagedUninstallFlow)$' -count=1 -v",
+    "go test ./internal/deploy -run '^(TestUninstallDirectContainerStopsContainerRuntime|TestPurgeRemovesTrafficBlockerStateAndBlockBackups)$' -count=1 -v"
+  ],
+  "C-125": [
+    "go test ./internal/deploy -run '^(TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue|TestInstallRelayWritesConfAndInclude)$' -count=1 -v"
+  ],
+  "C-126": [
+    "go test ./internal/deploy -run '^(TestUninstallRelayRemovesFrontAndMisinstalledXrayResidue|TestUninstallReportsIgnoredComponentRemovalFailure)$' -count=1 -v"
+  ],
+  "C-129": [
+    "go test ./internal/deploy -run '^(TestEnableLogRotationWritesBashBlockAndDropin|TestRotationTimerStateIsObservedAfterEnableAndDisable|TestEnableLogRotationKeepsLiveConfigWhenCheckFails|TestDisableLogRotationRemovesOnlyManagedFiles)$' -count=1 -v"
+  ],
+  "C-130": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-131": [
+    "go test ./internal/cli ./internal/rill -run '^(TestRillInstallWithPinExtractsAndInstallsThenUpgrades|TestExtractHelperVerifiesMemberAndMode)$' -count=1 -v"
+  ],
+  "C-133": [
+    "go test ./internal/rill -run '^(TestReconfigureEnterLeaveGuardsHealth)$' -count=1 -v"
+  ],
+  "C-134": [
+    "go test ./internal/rill -run '^(TestReconfigureEnterLeaveGuardsHealth)$' -count=1 -v"
+  ],
+  "C-135": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-136": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-137": [
+    "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestPrepareAndCommitWriteNativeCompatibleIntentLedger)$' -count=1 -v"
+  ],
+  "C-138": [
+    "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData)$' -count=1 -v"
+  ],
+  "C-139": [
+    "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestPrepareAndCommitWriteNativeCompatibleIntentLedger)$' -count=1 -v"
+  ],
+  "C-140": [
+    "go test ./internal/rill -run '^(TestUninstallAndAbortIntent)$' -count=1 -v"
+  ],
+  "C-141": [
+    "go test ./internal/rill -run '^(TestUninstallAndAbortIntent|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData)$' -count=1 -v"
+  ],
+  "C-142": [
+    "go test ./internal/cli -run '^(TestRillInstallReleaseChannelDownloadsVerifiesAndRejectsTamper)$' -count=1 -v"
+  ],
+  "C-144": [
+    "go test ./internal/rill -run '^(TestCandidateGuardAcceptsValidRejectsBad)$' -count=1 -v"
+  ],
+  "C-145": [
+    "go test ./internal/rill -run '^(TestCandidateGuardAcceptsValidRejectsBad)$' -count=1 -v"
+  ],
+  "C-146": [
+    "go test ./internal/rill ./internal/cli -run '^(TestReloadManagerInvokesSystemctlTryRestart|TestRillReloadManagerCLIForwardsTryRestart|TestRillManagerSubcommandsForwardToNativeManager)$' -count=1 -v"
+  ],
+  "C-147": [
+    "go test ./internal/rill -run '^(TestSyncHelpersVerifiesManifestAndCopies)$' -count=1 -v"
+  ],
+  "C-148": [
+    "go test ./internal/rill -run '^(TestReconcileReleaseRefusesDowngradeAndWritesMarker)$' -count=1 -v"
+  ],
+  "C-149": [
+    "go test ./internal/rill -run '^(TestReconcileReleaseRefusesDowngradeAndWritesMarker)$' -count=1 -v"
+  ],
+  "C-150": [
+    "go test ./internal/rill -run '^(TestDownloadCandidateFetchGuardAndFailures)$' -count=1 -v"
+  ],
+  "C-151": [
+    "go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v"
+  ],
+  "C-152": [
+    "go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v"
+  ],
+  "C-153": [
+    "go test ./internal/rill -run '^(TestRefreshMainAndReplaceCandidateRollback)$' -count=1 -v"
+  ],
+  "C-155": [
+    "go test ./internal/rill ./internal/cli -run '^(TestRillMLLifecycleForwardsRootedBinaryAndArguments|TestRillMLRejectsSymlinkedManagerBinary|TestCommitUninstallPurgeCleansRillMLAndFailureKeepsData|TestRillMLCLIForwardsLifecycleCommand)$' -count=1 -v"
+  ],
+  "C-156": [
+    "go test ./internal/rill ./internal/cli -run '^(TestSHA256AndValidateScriptFile|TestExtractHelperVerifiesMemberAndMode|TestRillInstallWithPinExtractsAndInstallsThenUpgrades)$' -count=1 -v"
+  ],
+  "C-157": [
+    "go test ./internal/cli ./internal/rill -run '^(TestRillUninstallAbsentNoopConfirmAndPurge|TestPrepareAndCommitWriteNativeCompatibleIntentLedger)$' -count=1 -v"
+  ],
+  "C-158": [
+    "go test ./internal/rill ./internal/cli -run '^(TestStaticVerifyRunsSyntaxAndNativeVerifyStatic|TestStaticVerifyRejectsMissingFilesAndStaging|TestStaticVerifyPropagatesCommandFailures|TestRillStaticVerifyRequiresCompleteTree|TestRillManagerSubcommandsForwardToNativeManager|TestRillManagerArgsMapsVerifyToLiveVerify)$' -count=1 -v"
+  ],
+  "C-159": [
+    "go test ./internal/cli -run '^(TestRillMutationRequiresSandboxMarkerAndManagerPresence|TestRillInstallWithPinExtractsAndInstallsThenUpgrades)$' -count=1 -v"
+  ],
+  "C-173": [
+    "go test ./internal/release -run '^(TestManifestURLRequiresHTTPSOutsideLoopback|TestApplyRejectsTamperedManifest|TestApplyRestoresPreviousBinaryWhenStateCannotBeWritten|TestVerifyManifestAcceptsScriptSignature|TestVerifyManifestRejectsTampering|TestVerifyManifestRequiresSignature)$' -count=1 -v"
+  ],
+  "C-175": [
+    "go test ./internal/logging -run '^(TestInitCreatesPrivateLogAndRecordsRedactedSafeLines|TestInitRefusesSymlinkLogFile)$' -count=1 -v"
+  ],
+  "C-177": [
+    "go test ./internal/logging -run '^(TestInitCreatesPrivateLogAndRecordsRedactedSafeLines|TestLegacyLogPermissionsAreTightenedOnInit)$' -count=1 -v"
+  ],
+  "C-178": [
+    "go test ./internal/cli -run '^(TestLogInvocationAppendsRedactedRecordWithPrivatePermissions|TestMutatingInvocationDetection)$' -count=1 -v"
+  ],
+  "C-180": [
+    "go test ./internal/logging -run '^(TestCompressedRotationKeepsBoundedArchives)$' -count=1 -v"
+  ],
+  "C-181": [
+    "go test ./internal/host -run '^(TestStripTerminalEscapesRemovesControlSequences)$' -count=1 -v"
+  ],
+  "C-182": [
+    "go test ./internal/host -run '^(TestRedactDiagnosticMasksExtendedSecretShapes|TestRedactMasksAuthorizationAndCredentialHeaders|TestRedactDiagnosticMasksShareLinksAndGithubTokens)$' -count=1 -v"
+  ],
+  "C-183": [
+    "go test ./internal/host -run '^(TestSecureRemoveOverwritesRegularFilesBeforeUnlink|TestSecureRemoveIgnoresMissingTargets)$' -count=1 -v"
+  ],
+  "C-185": [
+    "go test ./internal/deploy -run '^TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities$' -count=1 -v"
+  ],
+  "C-186": [
+    "go test ./internal/deploy -run '^TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities$' -count=1 -v"
+  ],
+  "C-189": [
+    "go test ./internal/deploy -run '^TestXraySystemdUnitRunsAsDedicatedUserGroupWithMinimalCapabilities$' -count=1 -v"
+  ],
+  "C-193": [
+    "go test ./internal/store -run '^TestIdentityRoundTripIsPrivateAndImportsLegacy$' -count=1 -v"
+  ],
+  "C-196": [
+    "go test ./internal/cli -run '^(TestMenuPlainModesControlOnlySupportedTerminalFeatures)$' -count=1 -v"
+  ],
+  "C-199": [
+    "go test ./internal/schedule -run '^(TestAlertWebhookEnvOverride)$' -count=1 -v"
+  ],
+  "C-222": [
+    "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning)$' -count=1 -v"
+  ],
+  "C-240": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-241": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-242": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-243": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-244": [
+    "go test ./internal/rill -run '^(TestEnsureUnitsSelfCheckAndHealth)$' -count=1 -v"
+  ],
+  "C-245": [
+    "go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v",
+    "sh -n docker/docker-entrypoint.sh",
+    "grep -q 'gobuild' docker/Dockerfile && grep -q 'fake-systemctl' docker/Dockerfile"
+  ],
+  "C-246": [
+    "go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v",
+    "sh -n docker/docker-entrypoint.sh",
+    "grep -q 'container supervise --container' docker/docker-entrypoint.sh"
+  ],
+  "C-247": [
+    "go test ./internal/container -run '^TestDockerAssetsUseGoSupervisorWithCompatibilityShim$' -count=1 -v",
+    "sh -n docker/fake-systemctl",
+    "grep -q 'fake-systemctl' docker/Dockerfile"
+  ],
+  "C-254": [
+    "go test ./internal/cli -run '^(TestLegacyACMEShFallbackAdoptsManagedOwnershipAndProtectsCustomPair)$' -count=1 -v"
+  ],
+  "C-261": [
+    "go test ./internal/cli -run '^TestXrayShareWriteInfoPersistsSensitiveFiles$' -count=1 -v",
+    "go test ./internal/xraycfg -run '^TestGenerateIPv6ShareAuthority$' -count=1 -v"
+  ],
+  "C-273": [
+    "go test ./internal/cli ./internal/release -run '^(TestUpdateCheckSummaryFormatsCurrentAndLatestVersions|TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure|TestAssetURLMustStayOnTrustedOrigin)$' -count=1 -v"
+  ],
+  "C-274": [
+    "go test ./internal/xraycfg -run '^(TestA1HostnameValidation|TestProbeCamouflageRequiresHost|TestProbeCamouflageReachesLocalTLSFront|TestProbeCamouflageReportsRedirectAsDegraded|TestProbeCamouflageRejectsUnreachableFront)$' -count=1 -v",
+    "go test ./internal/cli -run '^TestXrayTargetProbeCommandJSON$' -count=1 -v"
+  ],
+  "C-277": [
+    "go test ./internal/netcfg -run '^(TestPortListenersRejectsInvalidAndDecodesProcAddress)$' -count=1 -v"
+  ],
+  "C-278": [
+    "go test ./internal/netcfg -run '^(TestIsProjectServicePIDIdentifiesOwnExecutableCopy)$' -count=1 -v"
+  ],
+  "C-281": [
+    "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+    "go test ./internal/xraycfg -run '^TestGenerateRejectsInvalidRealityTargetPort$' -count=1 -v"
+  ],
+  "C-286": [
+    "go test ./internal/netcfg -run '^(TestPrefixListAndOverlap|TestListsOverlapReportsPair)$' -count=1 -v"
+  ],
+  "C-287": [
+    "go test ./internal/netcfg -run '^(TestClassifyLiterals|TestValidateTable|TestLookupRejectsEmptyDomain)$' -count=1 -v"
+  ],
+  "C-288": [
+    "go test ./internal/netcfg ./internal/cli -run '^(TestDetectPublicNetworkCapabilitiesModes|TestProbePublicIPValidatesAndFallsBackAcrossEndpoints|TestFetchPublicIPRejectsNon200AndInvalidURL|TestNetPublicCommandJSONAndText)$' -count=1 -v"
+  ],
+  "C-290": [
+    "go test ./internal/netcfg -run '^(TestEnsureRuntimeStateAutoAndConfigured|TestFamiliesForMode)$' -count=1 -v"
+  ],
+  "C-291": [
+    "go test ./internal/netcfg -run '^(TestEnsureRuntimeStateAutoAndConfigured)$' -count=1 -v"
+  ],
+  "C-293": [
+    "go test ./internal/deploy -run '^TestDetectSystemSupportedAndUnsupported$' -count=1 -v"
+  ],
+  "C-294": [
+    "go test ./internal/deploy -run '^TestDetectSystemSupportedAndUnsupported$' -count=1 -v"
+  ],
+  "C-295": [
+    "go test ./internal/cli -run '^(TestDepsInstallRequiresYesBeforeRunningPackageManager|TestDepsInstallInvokesWhitelistedPackageManagerWithYes|TestDepsInstallRefusesNonRoot|TestDepsCheckLooksForDbusDaemonBinary)$' -count=1 -v"
+  ],
+  "C-296": [
+    "go test ./internal/cli -run '^(TestDepsInstallRequiresYesBeforeRunningPackageManager|TestDepsInstallInvokesWhitelistedPackageManagerWithYes|TestDepsInstallRefusesNonRoot)$' -count=1 -v"
+  ],
+  "C-297": [
+    "go test ./internal/tcpcfg -run '^(TestApplyBasicOptimizationAppendsAndDedupes|TestApplyBasicOptimizationSELinuxWarning)$' -count=1 -v"
+  ],
+  "C-300": [
+    "go test ./internal/i18n -run '^(TestEmbeddedCatalogSchemaAndCoverage|TestCatalogHasEveryCanonicalMessageInAllLanguages)$' -count=1 -v"
+  ],
+  "C-301": [
+    "go test ./internal/cli -run '^(TestG03ASCIIHelpFallsBackToEnglish|TestDoctorJSONKeepsEnglishMessagesAndLimitations)$' -count=1 -v"
+  ],
+  "C-302": [
+    "go test ./internal/release -run '^(TestApplyRejectsTamperedManifest|TestVerifyManifestRejectsTampering|TestNoUnsignedManifestInReleaseInputPath)$' -count=1 -v"
+  ],
+  "C-304": [
+    "go test ./internal/cli ./internal/repair -run '^(TestDoctorHealthySandbox|TestRepairFixesModesAndReports|TestRepairCreatesDirsAndRestrictsModes)$' -count=1 -v"
+  ],
+  "C-308": [
+    "go test ./internal/release -run '^(TestManifestURLRequiresHTTPSOutsideLoopback|TestApplyRejectsTamperedManifest)$' -count=1 -v"
+  ],
+  "C-309": [
+    "go test ./internal/release ./internal/xrayartifact -run '^(TestVerifyManifestRejectsTampering|TestAssetURLMustStayOnTrustedOrigin|TestResolveRejectsDigestMismatch)$' -count=1 -v"
+  ],
+  "C-312": [
+    "go test ./internal/xrayartifact -run '^(TestResolveDownloadsVerifiesAndCaches|TestResolvePrefersManagedBinary|TestResolveRejectsWrongArchitecture|TestResolveRejectsDigestMismatch)$' -count=1 -v"
+  ],
+  "C-315": [
+    "go test ./internal/store -run '^(TestSyncLegacyShellVersionPreservesFieldsAndMode|TestSyncLegacyShellVersionAbsentAndSymlink)$' -count=1 -v",
+    "go test ./internal/deploy -run '^(TestInstallSyncsLegacyShellVersionWithoutDroppingFields|TestInstallRollsBackWhenLegacyShellSyncFails|TestInstallMetadataSnapshot)$' -count=1 -v",
+    "go test ./internal/legacybridge -run '^TestShellVersionBashGoBashRoundTrip$' -count=1 -v"
+  ],
+  "C-343": [
+    "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning)$' -count=1 -v"
+  ],
+  "C-344-A-070": [
+    "go test ./internal/deploy -run '^TestInstallRelayWritesConfAndInclude$' -count=1 -v",
+    "go test ./internal/cli -run '^(TestMenuIAGroupIncludesRelayAndStableRoutes|TestRenderRelayHomeDistinguishesNginxFromForwarding|TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries|TestMenuRelayEditRequiresKnownRelaySnapshot)$' -count=1 -v"
+  ],
+  "C-344-A-083": [
+    "go test ./internal/deploy -run '^TestInstallRelayWritesConfAndInclude$' -count=1 -v",
+    "go test ./internal/cli -run '^(TestMenuIAGroupIncludesRelayAndStableRoutes|TestRenderRelayHomeDistinguishesNginxFromForwarding|TestRelayCompactMenuKeepsLocalActionsOutAndRoutesDedicatedEntries|TestMenuRelayEditRequiresKnownRelaySnapshot)$' -count=1 -v"
+  ],
+  "C-345-A-084": [
+    "go test ./internal/cli -run '^(TestManualNginxTestedVersionHonorsExplicitFlags|TestMenuComponentUpdateUsesItsOwnSignedChannel)$' -count=1 -v"
+  ],
+  "C-345-A-085": [
+    "go test ./internal/cli -run '^(TestManualNginxTestedVersionHonorsExplicitFlags|TestMenuComponentUpdateUsesItsOwnSignedChannel)$' -count=1 -v"
+  ],
+  "C-347": [
+    "go test ./internal/cli -run '^(TestLogsShowDefaultsToAccessLog)$' -count=1 -v"
+  ],
+  "C-349": [
+    "go test ./internal/schedule ./internal/cli -run '^(TestAutoUpdateJobAppliesConfiguredXrayChannelEndToEnd|TestAutoUpdateJobSuppressesIdenticalFailedComponentTarget|TestUpdateCheckSummaryFormatsCurrentAndLatestVersions|TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure|TestManualNginxTestedVersionHonorsExplicitFlags)$' -count=1 -v"
+  ],
+  "C-350": [
+    "go test ./internal/cli -run '^(TestStatsHelpEnumeratesHiddenChildren|TestStatsEnableDisableAndRepairCLI)$' -count=1 -v"
+  ],
+  "C-351": [
+    "go test ./internal/cli -run '^(TestMenuBlockObjectRealDispatchPersistsCountryAndCustomList|TestLegacyTrafficBlockerFlagMapsToBlockStatus)$' -count=1 -v"
+  ],
+  "C-352": [
+    "go test ./internal/cli -run '^(TestMenuUninstallUsesSharedCoreAndKeepsConfiguration|TestMenuUninstallDefaultsToCancelAcrossLanguages|TestMenuBackupRestoreConfirmationUsesSharedRestoreCore|TestBackupCreateVerifyRestoreRoundTrip|TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles)$' -count=1 -v",
+    "go test ./internal/deploy -run '^(TestPurgeRemovesTrafficBlockerStateAndBlockBackups|TestUninstallDirectContainerStopsContainerRuntime)$' -count=1 -v"
+  ],
+  "C-362": [
+    "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning|TestGenerateNoneMultiTransportHonoursListen)$' -count=1 -v"
+  ],
+  "C-365": [
+    "go test ./internal/xraycfg -run '^TestSetUserEmailRenamesAndRejectsDuplicate$' -count=1 -v"
+  ],
+  "C-367-A-111": [
+    "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+    "go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v"
+  ],
+  "C-367-A-127": [
+    "go test ./internal/deploy -run '^TestEditConfigResetsRealityTargetAndRejectsInvalidPorts$' -count=1 -v",
+    "go test ./internal/xraycfg -run '^TestEditTargetAndServerNames$' -count=1 -v"
+  ],
+  "C-373": [
+    "go test ./internal/xraycfg -run '^(TestWSBackendListenEnvAppliesOnlyToModeNone|TestWSBackendListenEnvInvalidFallsBackWithWarning|TestGenerateNoneMultiTransportHonoursListen|TestGenerateTLSRequiresDomainAndLoopback)$' -count=1 -v"
+  ],
+  "C-377-A-134": [
+    "go test ./internal/cli -run '^(TestConfigEditUUID5DerivesAndValidates|TestMenuConfigEditOffersUUID5Mapping)$' -count=1 -v"
+  ],
+  "C-377-A-135": [
+    "go test ./internal/cli -run '^(TestConfigEditUUID5DerivesAndValidates|TestMenuConfigEditOffersUUID5Mapping)$' -count=1 -v"
+  ],
+  "C-380-A-137": [
+    "go test ./internal/service -run '^(TestApplyAcceptsEnableDisable|TestApplyRejectsSandboxRootAndUnsupportedAction)$' -count=1 -v"
+  ],
+  "C-380-A-138": [
+    "go test ./internal/service -run '^(TestApplyAcceptsEnableDisable|TestApplyRejectsSandboxRootAndUnsupportedAction)$' -count=1 -v"
+  ],
+  "C-381": [
+    "go test ./internal/cli -run '^(TestStopAllWithAggregatesEveryManagedUnitAndFailures)$' -count=1 -v"
+  ],
+  "C-382": [
+    "go test ./internal/schedule -run '^(TestTakeOverLegacyCronRemovesProjectLines|TestInstallTakesOverLegacyCronByDefaultAndBridgeCanPreserveIt)$' -count=1 -v"
+  ],
+  "C-385": [
+    "go test ./internal/schedule -run '^(TestCertRenewalSchedulerStatusAndRenewalDays)$' -count=1 -v"
+  ],
+  "C-386-A-148": [
+    "go test ./internal/schedule -run '^(TestAssertCertRenewalSchedulerStatesAndFailures)$' -count=1 -v"
+  ],
+  "C-386-A-149": [
+    "go test ./internal/schedule -run '^(TestAssertCertRenewalSchedulerStatesAndFailures)$' -count=1 -v"
+  ],
+  "N-01": [
+    "go test ./internal/cli -run '^(TestMenuConfigNginxFilesRouteHandledAndListsFragments|TestMenuConfigNginxFilesCreateServerNamesUsesCLI|TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes)$' -count=1 -v"
+  ],
+  "N-03": [
+    "go test ./internal/deploy -run '^(TestAddUpstreamFragmentGuidedBuildsServerAndAddsFirewall|TestAddUpstreamFragmentFirewallFailureRollsBackFile|TestAddUpstreamFragmentRejectsInvalidGuidedInput)$' -count=1 -v",
+    "go test ./internal/netcfg -run '^TestEnsurePortIsIdempotentAndCoversIPv4IPv6$' -count=1 -v",
+    "go test ./internal/cli -run '^TestMenuConfigNginxFilesGuidedUpstreamPromptsAndAddsFirewall$' -count=1 -v"
+  ],
+  "N-07": [
+    "go test ./internal/schedule -run '^(TestComponentFailuresPersistPerComponentAndStatus|TestComponentFailureSuppressesIdenticalTargetOnly|TestComponentFailuresRejectsFilenameComponentMismatch)$' -count=1 -v"
+  ],
+  "N-08": [
+    "go test ./internal/schedule -run '^(TestComponentFailuresPersistPerComponentAndStatus|TestComponentFailureSuppressesIdenticalTargetOnly)$' -count=1 -v"
+  ],
+  "N-17": [
+    "go test ./internal/cli -run '^(TestMenuConfigNginxFilesCreateServerNamesUsesCLI|TestMenuConfigNginxFilesEditDeleteAndBalanceServerNamesRoutes|TestMenuConfigNginxFilesRouteHandledAndListsFragments)$' -count=1 -v"
+  ]
+}

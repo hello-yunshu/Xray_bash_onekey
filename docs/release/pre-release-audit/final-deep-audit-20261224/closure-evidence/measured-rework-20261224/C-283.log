@@ -1,0 +1,97 @@
+matrix_id: C-283
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:41:18Z
+result: PASS
+
+assertions:
+  [PASS] set-inbound-port rc=0 -- rc=0 err= out={
+  "id": "1798224078675088781-23012",
+  "state": "COMMITTED",
+  "target": "<WORK>/cases/C-283<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha25
+  [PASS] runtime config inbound port updated -- {"dns": {"disableCache": false, "servers": ["https+local://dns.google/dns-query", "https+local://cloudflare-dns.com/dns-query", "https+local://doh.opendns.com/dns-query", "<IP>", "<IP>", 
+  [PASS] config edit --port resets port -- rc2=0 
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-283<HOME> --lang en change set-inbound-port --sandbox <WORK>/cases/C-283<HOME> --port 25443 --validator /bin/true --service /bin/true --container --json
+exit_code: 0
+--- stdout ---
+{
+  "id": "1798224078675088781-23012",
+  "state": "COMMITTED",
+  "target": "<WORK>/cases/C-283<HOME>/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/bin/true",
+  "oldSha256": "232e008bd8ff6d54ea886561b9e43a36350b81fadcc16b01063bc907e886b20b",
+  "newSha256": "8aa1232f2078ccee4534be01d7af528055b051f34ba796ae1e1b65fb58a52fd7",
+  "startedAt": "2026-12-25T18:41:18Z",
+  "updatedAt": "2026-12-25T18:41:18Z"
+}
+--- stderr ---
+
+
+=== command 2
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-283<HOME> --lang en xray config edit --port 24443 --no-restart --no-probe --yes --container --json
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "<WORK>/cases/C-283<HOME>/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "8aa1232f2078ccee4534be01d7af528055b051f34ba796ae1e1b65fb58a52fd7",
+  "newSha256": "ca9894d0cc2944ff60cb6fa07445033991051584531abe8d71c17c6ef16b4f0b",
+  "backupDir": "<WORK>/cases/C-283<HOME>/etc/idleleo/backup/edit-20261225T184118",
+  "noChanges": false,
+  "noRestart": true,
+  "noProbe": true,
+  "freedomAllowRule": "added",
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:24443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=MCe8464n0MDLdn_wOZHsVYX-sCgfRzGySIyZUSJA80M&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "tlsSystemTrusted": false,
+  "disconnect": true,
+  "warnings": [
+    "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link",
+    "existing runtime config <WORK>/cases/C-283<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-283<HOME>/etc/idleleo/backup/edit-20261225T184118; --no-freedom-allow-rule opts out",
+    "share-info: --host is required to render a Reality share link: reality serverNames (www.example.test) are the SNI/camouflage identity, not the public address clients dial"
+  ],
+  "shortIds": [
+    "0123456789abcdef"
+  ],
+  "oldShareUri": "vless://11111111-1111-4111-8111-111111111111@www.example.test:25443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test&fp=chrome&pbk=MCe8464n0MDLdn_wOZHsVYX-sCgfRzGySIyZUSJA80M&sid=0123456789abcdef&type=raw#idleleo-reality",
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "<WORK>/cases/C-283<HOME>/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "8aa1232f2078ccee4534be01d7af528055b051f34ba796ae1e1b65fb58a52fd7",
+    "newSha256": "ca9894d0cc2944ff60cb6fa07445033991051584531abe8d71c17c6ef16b4f0b",
+    "changed": [
+      "port"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "drops live client sessions until clients reconnect",
+    "validationSteps": [
+      "xray -test"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "b42ebe9a61dd1337"
+  }
+}
+--- stderr ---
+

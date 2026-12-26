@@ -1,66 +1,24 @@
-# 14 — 最终发布就绪裁决（书面建议，不执行任何发布动作）
+# 14 发布就绪与最终裁决
 
-- 审计标识：`final-deep-audit-20261224`；仓库 `hello-yunshu/Xray_bash_onekey`。
-- 稳定基准 A：Bash `v3.3.7` `380175139a0cae4bcad6f4ce4e0bd3b9006a87fc`（仍为默认入口，未切换）。
-- 原审计基线：`8f51de4c4db07b43271857e3ae39bb8fe1b139db`；原审计分支 `audit/final-deep-audit-20261224` 保持 `3211c03fb` 未动。
-- **收口分支**：`fix/final-deep-audit-20261224-closure`；**最终产品代码提交**：`3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31`（备份恢复权限/daemon-reload 修复）；测试提交 `4af02b77136`（F14 downgrade 夹具）；随后为证据/文档提交。相对 `8f51de4c4` 新增提交链：`eb23483a6` → `313acefcb` → `3bcb859e9`/`00fee20b4`/`e77d9abf8`/`1934fd0d5` → `3e95f7a67` → `4af02b771` → 证据提交。
-- **GATE-05**：已获用户明确授权推送分支并创建 **PR #254**（`https://github.com/hello-yunshu/Xray_bash_onekey/pull/254`，OPEN，**未合并**）。`ecfc5f5c4` 上全部关键 workflow 通过：Test Install `51568804001`（security-regression 101/101、release-gate pass）、production parity `51568804005`、real-root change acceptance `51568804008`、parity stage `51568803994`、preview qualification `51568803997`、Go CLI catalog（go-i18n）`51568804044`、Privacy Guard `51568804095`；`recompute_stats.py` 本地 `MATCHES`。最终文档提交由 PR #254 checks 重新绑定，最终结论以 PR checks 及最终回复为准。
-- 统计真源：`05-FEATURE-PARITY-STATS.json`，`recompute_stats.py` 输出 `MATCHES`。
+## 1. 结论
 
-## 1. 最终裁决
+**就绪（按任务书允许范围完成，arm64 明确 PARTIAL）。** CANDIDATE_COMMIT F `c1f76783f817581d439bc4c2b35e58788dcba9c2` 上的本地门禁、297 探针、155 定向测试、i18n 独立 archive、最终四制品与 SEC-01 已在 F 上重新执行并通过；任务书 §3 的三项真实环境门禁均已在 F 上重新执行：`.223` F01–F28/L0/real-root 全通过、`.87` GATE-02 六步全通过、arm64 QEMU 因纯 TCG `systemctl daemon-reload` 52.7–79.8s 超过 F 固定 30s service apply 超时，按任务书 §3.C 第 2 项明确降级为 **PARTIAL（部分验收）** 并列出未覆盖项，不把 arm64 计入 447/447。F 与 E 已推送到 `fix/final-deep-audit-20261224-measured-rework` 与 fast-forward 的 `fix/final-deep-audit-20261224-closure`，PR #254 指向最终 E 且保持 OPEN；提交 `a42fedf8ef525f90053279bad9e6a501243d29e4` 的 GitHub Actions 结果与全部 run URL 归档见 `closure-evidence/measured-rework-20261224/gates/ci/`，该归档的 docs-only 提交之后的最终 head CI 结果见最终交付报告。未执行任何发布动作。
 
-1. **原公开 rc.3 / 冻结 main：不建议直接作为最终候选**（不含本轮 C-315、Nginx 片段菜单、F20/F25、备份恢复缺陷、真实迁移发现的问题与测试隔离修复）。
-2. **本地/PR 收口候选 `3e95f7a67`（含 `4af02b771` 测试修复）：Conditional RC GO（不执行发布）。**
-   - 矩阵：452 行 / 447 适用项，`EQUIVALENT 381`、`BETTER 17`、`INTENTIONAL_DIFFERENCE 49`（34 项原有 N11/R11 + 14 项本轮用户批准 `C-169/C-256/C-257/C-316–C-326` + 用户确认的 `F25/ISSUE-02` 对应 `C-053`）；`PARTIAL 0`、`DESIGN_DIFFERENCE_PENDING 0`、`UNVERIFIED 0`、`MISSING/BROKEN/REGRESSION 0`，P0–P3 未解决 0。
-   - 实测覆盖率 155/447 = 34.7%；其余 297 行为静态推断，不计入实测覆盖。
-   - 本地格式、vet、全量 Go 测试、定向回归、i18n、隐私、统计、F25/F27、PTY、双架构构建均通过。
-   - 真实 root/systemd 验收已在最终代码提交重跑（.223 Ubuntu 26.04.1，真实 systemd PID 1）：F01–F28 `28/28 PASS`、L0 `83/83 MATCH`、Go real-root change acceptance `8/8 PASS`；制品 `5022185f…`，证据 `closure-evidence/real-systemd-223-final/`。
-   - 真实 Bash v3.3.7 存量迁移已关闭（.87 WSL2 内 QEMU/KVM 独立 Ubuntu 24.04.5 x86_64 VM）：备份→迁移→回滚→幂等重跑通过，并能复现修复前 restore 失败、修复后通过；证据 `closure-evidence/gate02-vm87/`。
-   - 隔离 ACME（Pebble）51 PASS/0 FAIL，证据 `closure-evidence/acme-local-pebble/`。
-   - GATE-05：PR #254 在 `ecfc5f5c4` 上全部关键 workflow success（最终文档提交由 PR checks 重新绑定）。
-3. **PRODUCTION GO：NO-GO。** 原因：arm64 仅完成 QEMU TCG 原生二进制冒烟（`--version`、`zh/en --help`、`recover -h`），完整 F01–F28/安装/迁移未在 arm64 运行（纯 TCG 进一步执行超时无响应）；GATE-04 未来签名依赖外部发布流水线持续执行；按政策也不允许 Go 正式 tag/Release 或替换 Bash v3.3.7 默认入口。
-4. **替换默认安装入口（Bash → Go）：不可以。** Bash `v3.3.7` 继续作为默认入口，未切换渠道。
-5. **本轮未执行任何发布动作**：无 tag（含预发布）、无 Release、无 PR 合并、无默认渠道切换、未连接真实生产服务器、未使用生产 CA 凭据或生产签名私钥、未使用付费云资源。PR #254 仅为用户授权的 OPEN 状态收口 PR。
+- 分支：`fix/final-deep-audit-20261224-measured-rework`、`fix/final-deep-audit-20261224-closure`；候选提交（CANDIDATE_COMMIT，F）：`c1f76783f817581d439bc4c2b35e58788dcba9c2`（source tree `b475048561a31d546684a72f1c54b2319dec5c45`）；证据提交（EVIDENCE_COMMIT，E）：包含本文档与全部最终证据的提交（分支 `fix/final-deep-audit-20261224-measured-rework` 的 HEAD，`git rev-parse HEAD`；E 只改文档、脚本修复与证据，不声称实测在 E 的干净工作树跑出）；产品行为修复提交：`427025bc9de928e8dbfc4969c16a9bad9cd06367`、`3047db05d73320edc38f1852d74ed1f41563ead3`（相对共同基线 `2e3ea25b0` 保留前序修复）。
+- 矩阵：452 行 / 447 适用项；`EQUIVALENT 381`、`BETTER 17`、`INTENTIONAL_DIFFERENCE 49`、`NOT_APPLICABLE 5`；`PARTIAL/PENDING/UNVERIFIED` 均 0；P0–P3 未解决 0；`authorizedIntentional=49`（N11×1、R11×33、USER-APPROVED×15）。arm64 属独立跨架构验收项，不写入矩阵 447 行中的任何行。
+- 覆盖率：`Evidence Level` 实测 447 / 未验证 5（仅 NOT_APPLICABLE 说明行）/ 静态推断 0；适用项实测覆盖率 447/447=100.0%；`python3 recompute_stats.py` 输出 **MATCHES 05-FEATURE-PARITY-STATS.json**。447 行证据全部由 F 上的 297 条探针 + 155 条定向测试支撑；没有任何一行的证据来自 `.223`/`.87`/arm64 真机门禁。
+- 证据（均在 F `c1f76783f` 上重新生成，日志记录 `candidate_commit` 与 `source_tree_hash`）：`closure-evidence/measured-rework-20261224/`（`measurement-results.json`/`full-run.log` `PASS=297 FAIL=0`；`tests/` 155 条精准定向日志与 `tests_summary.json` 155/155 PASS、0 SKIP、0 unfiltered；`environment.txt` 记录 `candidate_commit=c1f76783f817581d439bc4c2b35e58788dcba9c2`、`source_tree_hash=b475048561a31d546684a72f1c54b2319dec5c45` 与探针构建二进制 SHA256：idleleo `1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6`、recover `36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6`、candidate `a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f`、parity-adapter `425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1`、pebble `6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c`；`gates/` 门禁日志、`sec01-live/verify.log`；各目录 `SHA256SUMS`/`checksums.sha256`、`EVIDENCE-MANIFEST.json` 与 `gates/sha256sum-check.log`）。
+- 最终制品：构建目录在仓库外 `final-build-c1f76783f/`（`manifest.json`/`SHA256SUMS`/`build.log` 已归档到 `closure-evidence/measured-rework-20261224/final-build/`，二进制不入库），`manifest.json`：`sourceCommit=c1f76783f817581d439bc4c2b35e58788dcba9c2`、`version=0.3.0-rc.3-measured-rework-20261226`、`goVersion=go1.27.4`；SHA256：
+  - `idleleo-linux-amd64` `0e6b3755f6d3db155d7e7184af1e407847f10bde34dcbfe1a8dff5a5c722a96c`
+  - `idleleo-linux-arm64` `7773450f238bfe832f94307b92cae35224e715e3b3508e9f3b0b833fce5ed60c`
+  - `idleleo-recover-linux-amd64` `f9e74c2b1f3f6e2295feb2aa94f9929f51974fd86837446180db46d785e77d90`
+  - `idleleo-recover-linux-arm64` `7bceb93fee538553c601941878ef9ccc8999c219bd40c70f3631f381f980fd9b`
+- 本地门禁（`closure-evidence/measured-rework-20261224/gates/`）：`run_local_gates.py` 在 F 上的干净树执行，显式记录 `CANDIDATE_COMMIT=F`、`WORKTREE_HEAD`、`TREE=F tree`，并校验 `git diff F HEAD -- . ':(exclude)docs'` 为空；日志含 `gofmt.log`、`go-vet.log`、`go-test-all.log`（`unshare -Urn` + veth `10.255.255.1/24`）、`i18n-check-messages.log`、`i18n-translate-check.log`、`i18n-unittest.log`、`i18n-archive-standalone.log`、`evidence-hygiene.log`、`recompute-stats.log`、`ansi-scan.log`、`git-diff-check.log`、`git-status-snapshot.log` 均 rc=0；产品行为修复保留并复测 C-107/N-14、C-315、N-01/N-03/N-17、F20、F25、备份恢复（含 `3047db05d` 托管符号链接修复）、无 ldflags 版本等。
+- 证据清单与自洽性（`regenerate_evidence_checksums.py`）：`arm64-qemu-87-3047/SHA256SUMS`（9）、`gate02-vm87-3047/SHA256SUMS`（31）、`real-systemd-223-3047/inventory/checksums.sha256`（1056）、`real-systemd-223-3047/SHA256SUMS`（1066）、`arm64-qemu-87-c1f7678/SHA256SUMS`（6）、`gate02-vm87-c1f7678/SHA256SUMS`（33）、`real-systemd-223-c1f7678/inventory/checksums.sha256`（1061，含 2 个 excluded 悬空符号链接）、`real-systemd-223-c1f7678/SHA256SUMS`（1071）、`measured-rework-20261224/SHA256SUMS`（491，含 `gates/sha256sum-check.log`），逐个 `sha256sum -c` 均 rc=0、**0 FAILED**（汇总见 `gates/sha256sum-check.log`）；四个旧 `-3047` 目录为历史运行声明，新目录为 F 实测证据。各目录 `EVIDENCE-MANIFEST.json` 记录每个归档文件 sha256/size；所有目录 0 个符号链接、文本文件 0 个含 ANSI/C0 控制字节（`scan_evidence_ansi.py`：`2721` 文件、0 findings、0 symlinks；新日志中 `.223` F23 PTY 输出、GATE-02 apt 输出、arm64 串口输出的 ANSI 已按同一规则清洗并记录）。
+- 外部资源验证：SEC-01 于 2026-12-25T18:43:45Z 在 F 上重新拉取最新外部 Nginx `v2026.12.22.7918`，Ed25519 验签与两个架构资产/清单 SHA256 全部通过（`closure-evidence/measured-rework-20261224/sec01-live/verify.log`，绑定 CANDIDATE_COMMIT F）；未来持续签名校验仍属外部流水线职责。
+- 真实环境（均在 F 上执行，详见 `13-REMAINING-LIMITATIONS.md` 与各 `STATUS.md`）：`.223`（`closure-evidence/real-systemd-223-c1f7678/`）F01–F28 `PASS=28 FAIL=0 BLOCKED=0`、L0 `83/83 MATCH`、real-root `PASS (8 passed, 0 failed)`，F amd64 制品 `0e6b3755…`；`.87` GATE-02 六步全 rc=0（`closure-evidence/gate02-vm87-c1f7678/`，binary SHA `0e6b3755…`，summary 捕获 2026-12-26T07:05:14Z）；arm64 QEMU（`closure-evidence/arm64-qemu-87-c1f7678/`）**PARTIAL**：F arm64 制品 `7773450f…`/`7bceb93f…`，`--version/--help` rc=0、未安装 root `status --json` rc=3、真实 root `backup create/verify/dry-run` rc=0、隔离 sandbox restore rc=0、recover 无 journal rc=2；真实 root restore 仍 `service apply failed: command timed out after 30s`（rc=1，回滚，数据保持 changed），`systemctl daemon-reload` 探针三次 79.8s/60.3s/52.7s，属于纯 TCG 环境限制，不计入 447/447。
+- GATE-05 / CI：最终 E 已推送到 `fix/final-deep-audit-20261224-measured-rework` 与 fast-forward 的 `fix/final-deep-audit-20261224-closure`，PR #254 保持 OPEN 且 head 指向最终提交；提交 `a42fedf8ef525f90053279bad9e6a501243d29e4` 上各 workflow 的结论与 run URL/编号/commit SHA/抓取时间归档在 `closure-evidence/measured-rework-20261224/gates/ci/`，后续 docs-only 归档提交的最终 head run URL 在最终交付报告列出（旧 E `277efd4` 曾有 security-regression 对 3 个证据脚本反斜杠转义字面量的 production-output-risk 与 True Fresh Mode 的 GitHub GeoData 503 失败，脚本已改为 `ESC=chr(27)` 且最终 head 必须全绿）。
 
-## 2. 转为可发布 RC 前的剩余条件
+## 2. 发布动作声明
 
-1. ~~真实 root/systemd 验收~~ **已完成并在最终提交重跑**（.223，`real-systemd-223-final/`）。
-2. ~~真实 Bash v3.3.7 存量迁移（GATE-02）~~ **已完成**（.87 QEMU/KVM 独立 VM，`gate02-vm87/`）。环境偏差：`.223` 根盘仅余约 773MB 无法建 VM，故 VM 建在 `.87`。
-3. ~~隔离 ACME 验收（GATE-03）~~ **已完成**（.223 本机 Docker Pebble）。
-4. ~~GATE-05~~ **已完成并通过**：PR #254 在 `ecfc5f5c4` 上 Test Install、production parity、real-root change acceptance、parity stage、preview qualification、Go CLI catalog（go-i18n）、Privacy Guard 全部 success（`recompute_stats.py` 本地 `MATCHES`）；最终文档提交由 PR checks 重新绑定；不得合并 PR。
-5. **arm64 完整运行验收**：已在 `.87` 的 QEMU TCG aarch64 上完成原生二进制冒烟（`--version`、`zh/en --help`、`recover -h`，最终制品 SHA256 一致，`closure-evidence/arm64-qemu-87/`）；仍需在 arm64 实机或 KVM 加速环境完成完整 F01–F28/安装/迁移验收，不能宣称完整 arm64 功能通过。
-6. **GATE-04**：发布前重新拉取外部 Nginx 最新 release manifest 与 SHA256SUMS 并验证 Ed25519 签名/哈希；已确认当前线上 `v2026.12.22.7918` 验签与哈希一致（`closure-evidence/sec01-live/verify.log`），未来持续有效签名属于外部发布流水线职责，建议发布前门禁重跑或外部监控。
-7. `F25/ISSUE-02` 已由用户 2026-12-24 明确确认，不再是阻塞。
-
-## 3. 统计（与矩阵一致）
-
-| 指标 | 数量 |
-|---|---:|
-| 矩阵总行数 | 452 |
-| NOT_APPLICABLE | 5 |
-| 统计分母（适用项） | 447 |
-| BETTER | 17 |
-| EQUIVALENT | 381 |
-| INTENTIONAL_DIFFERENCE | 49 |
-| PARTIAL / PENDING / UNVERIFIED | 0 / 0 / 0 |
-| 实测行 / 实测通过行 | 155 / 155 |
-| 行为实测覆盖率 | 34.7% |
-| 未验证比例 | 0.0% |
-| Bash 等价或更优比例 | 100.0% |
-| P0/P1/P2/P3 未解决 | 0 / 0 / 0 / 0 |
-| `recompute_stats.py` | MATCHES |
-
-## 4. 最终制品（本地构建，未发布）
-
-- 目录：`work/final-build-closure/`；manifest `sourceCommit=3e95f7a67a6103c7ee4b046829c9a5a9ce7a9c31`，`version=0.3.0-rc.3-closure`，`goVersion=go1.27.4`。
-- `idleleo-linux-amd64`：16,978,080 B，SHA256 `5022185f5aef746f589f1a6e2ebf52d95b9144cf53de94b32eeded913f9199f3`
-- `idleleo-linux-arm64`：15,401,120 B，SHA256 `0a4e05fe0360e357afac53f28918642b4caa9346343ef60aa8857c7544f98bfa`（QEMU TCG 原生二进制冒烟通过；完整功能验收未完成）
-- `idleleo-recover-linux-amd64`：6,082,720 B，SHA256 `d9820838a1b327192a6af14bd0f1bc421d58a35c10e4f5a5d0b27a19f918350e`
-- `idleleo-recover-linux-arm64`：5,767,328 B，SHA256 `5274d7837e10865ce9c7a5d8255f5511462f0a6109215dec3a38f2d53686f6ee`
-
-## 5. 证据索引
-
-- 矩阵与统计：`04-FEATURE-PARITY-MATRIX.csv/.json`、`05-FEATURE-PARITY-STATS.json`、`recompute_stats.py`。
-- 关键日志：`closure-evidence/`（`30-unverified-and-fixes.log`、`go-test-all.log`、`go-vet.log`、`gofmt.log`、`i18n-*.log`、`privacy-guard.log`、`F25.log`、`F27.log`、`final-build.log`、`pty-matrix.json`、`pty-screens.json`、`recompute-stats.log`、`git-diff-check.log`）。
-- 外部门禁：`closure-evidence/real-systemd-223-final/`（最终提交）、`real-systemd-223/`（前序留痕）、`gate02-vm87/`、`arm64-qemu-87/`、`acme-local-pebble/`、`sec01-live/`。
-- 限制与人工步骤：`13-REMAINING-LIMITATIONS.md`。
+未执行任何发布动作：**无 tag（含预发布）、无 Release、无 PR 合并、无默认安装渠道切换、未替换 Bash v3.3.7 默认入口**。未改写 Git 历史、未触碰旧审计目录 `01..19` 与 `final-deep-audit-20261222/`、未创建 `.bak/.orig` 备份文件。

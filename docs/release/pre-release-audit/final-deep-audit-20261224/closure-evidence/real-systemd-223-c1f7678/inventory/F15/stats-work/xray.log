@@ -1,0 +1,27 @@
+Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/26 14:45:58.646788 [Info] infra/conf/serial: Reading config: &{Name:/tmp/evidence-final-223-c1f7678/inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json Format:json}
+2026/12/26 14:45:58.648840 [Warning] core: Xray 26.10.31 started
+2026/12/26 14:45:58.731337 from 127.0.0.1:39772 accepted http://127.0.0.1:44311/payload [http-in >> direct]
+2026/12/26 14:45:58.751548 from 127.0.0.1:34838 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:58.807528 from 127.0.0.1:34872 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:58.807982 from 127.0.0.1:34880 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.905203 from 127.0.0.1:34932 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.905373 from 127.0.0.1:34936 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.905719 from 127.0.0.1:34946 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.960282 from 127.0.0.1:34978 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.960696 from 127.0.0.1:34982 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.961057 from 127.0.0.1:34986 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.961418 from 127.0.0.1:34988 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.991470 from 127.0.0.1:35010 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.991780 from 127.0.0.1:35016 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.992260 from 127.0.0.1:35022 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.992758 from 127.0.0.1:35028 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:45:59.993013 from 127.0.0.1:35032 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.117825 from 127.0.0.1:35068 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.118069 from 127.0.0.1:35078 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.371410 from 127.0.0.1:35098 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.610444 from 127.0.0.1:35128 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.666751 from 127.0.0.1:35136 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.758292 from 127.0.0.1:35154 accepted tcp:127.0.0.1:42867 [api-in >> direct]
+2026/12/26 14:46:00.782185 from 127.0.0.1:35180 accepted tcp:127.0.0.1:42867 [api-in >> direct]

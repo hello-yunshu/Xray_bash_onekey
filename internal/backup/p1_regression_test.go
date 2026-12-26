@@ -125,6 +125,54 @@ func TestBackupScopeCoversHostAssetsAndRestoreHardens(t *testing.T) {
 	}
 }
 
+func TestRestoreReplacesExistingManagedShareSymlink(t *testing.T) {
+	// A live Bash/Go install already has /usr/local/share/xray pointing at
+	// /etc/idleleo/share/xray. Restoring a backup that carries the same managed
+	// link must replace it in place instead of failing with "symlink refused".
+	src := t.TempDir()
+	writeFixture(t, src, "etc/idleleo/conf/xray/config.json", `{"inbounds":[]}`, 0o600)
+	if err := os.MkdirAll(filepath.Join(src, "etc/idleleo/share/xray"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(src, "usr/local/share/xray")
+	if err := os.MkdirAll(filepath.Dir(link), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/etc/idleleo/share/xray", link); err != nil {
+		t.Fatal(err)
+	}
+	archive := filepath.Join(t.TempDir(), "backup.tar.gz")
+	if _, err := Create(context.Background(), src, archive, CreateOptions{Now: time.Unix(1700000000, 0).UTC()}); err != nil {
+		t.Fatalf("create: %v", err)
+	}
+
+	dst := t.TempDir()
+	writeFixture(t, dst, "etc/idleleo/conf/xray/config.json", "{}", 0o600)
+	if err := os.MkdirAll(filepath.Join(dst, "etc/idleleo/share/xray"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	dstLink := filepath.Join(dst, "usr/local/share/xray")
+	if err := os.MkdirAll(filepath.Dir(dstLink), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/etc/idleleo/share/xray", dstLink); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Restore(context.Background(), dst, archive, RestoreOptions{NoPreBackup: true}); err != nil {
+		t.Fatalf("restore over existing managed share symlink: %v", err)
+	}
+	fi, err := os.Lstat(dstLink)
+	if err != nil {
+		t.Fatalf("share link missing after restore: %v", err)
+	}
+	if fi.Mode()&os.ModeSymlink == 0 {
+		t.Fatalf("share path is not a symlink: %v", fi.Mode())
+	}
+	if target, _ := os.Readlink(dstLink); target != "/etc/idleleo/share/xray" {
+		t.Fatalf("share link target=%q", target)
+	}
+}
+
 func TestVerifyRejectsDisallowedSymlink(t *testing.T) {
 	// Directly crafted archive with symlink outside the allowlist must fail.
 	src := t.TempDir()

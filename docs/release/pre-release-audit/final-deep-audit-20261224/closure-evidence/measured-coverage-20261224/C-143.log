@@ -1,0 +1,48 @@
+matrix_id: C-143
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:30Z
+result: PASS
+
+assertions:
+  [PASS] rill status rc=0 -- rc=0
+  [PASS] installed rill reports active -- {"installed": true, "binary": "opt/rill-xray-agent/bin/rill-xray-agent", "configPath": "etc/rill-xray-agent/config.json", "configSha256": "472f27060779574d9698c27cf46a849e91ca1bffbc861aa4ff9a1c126f50e
+  [PASS] absent rill reports absent
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-143/root --lang en rill status --json
+exit_code: 0
+--- stdout ---
+{
+  "rill": {
+    "installed": true,
+    "binary": "opt/rill-xray-agent/bin/rill-xray-agent",
+    "configPath": "etc/rill-xray-agent/config.json",
+    "configSha256": "472f27060779574d9698c27cf46a849e91ca1bffbc861aa4ff9a1c126f50eda0",
+    "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+    "observationSha256": "f7a530953c5e76c263da39ee371402918bb10c2311d8893b92ea605b66a6693a",
+    "observationAgeSeconds": 0,
+    "status": "active",
+    "mode": "observe-only",
+    "enabled": true
+  },
+  "schemaVersion": 1
+}
+--- stderr ---
+
+
+=== command 2
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-143/root-absent --lang en rill status --json
+exit_code: 0
+--- stdout ---
+{
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "schemaVersion": 1
+}
+--- stderr ---
+

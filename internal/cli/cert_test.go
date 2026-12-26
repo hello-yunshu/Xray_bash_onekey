@@ -40,6 +40,27 @@ func TestCertStatusIsReadOnlyAndReportsMissing(t *testing.T) {
 	}
 }
 
+func TestCertStatusSucceedsWhenManagedConfDirExistsButScheduleMissing(t *testing.T) {
+	root := t.TempDir()
+	// A normal install creates etc/idleleo before any renewal schedule exists.
+	if err := os.MkdirAll(filepath.Join(root, "etc", "idleleo", "schedule"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := xrayCertStatus(context.Background(), Options{Out: &out, Err: &errOut},
+		config{root: root, lang: "en"}, []string{"--json"})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("status code=%d out=%s err=%s", code, out.String(), errOut.String())
+	}
+	var report certStatusReport
+	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
+		t.Fatal(err)
+	}
+	if !report.Certificate.Missing || report.Renewal.Timer != "not-installed" || report.Renewal.Configured {
+		t.Fatalf("status report = %+v, want missing cert and no renewal configuration", report)
+	}
+}
+
 func captureCertSpec(t *testing.T, args ...string) acme.Config {
 	t.Helper()
 	spec, _ := captureCertRun(t, args...)

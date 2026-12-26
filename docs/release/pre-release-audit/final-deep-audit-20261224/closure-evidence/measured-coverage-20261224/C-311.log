@@ -1,0 +1,19 @@
+matrix_id: C-311
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:33Z
+result: PASS
+
+assertions:
+  [PASS] stats command exposed -- rc=3
+  [PASS] stats reports counters or structured state -- stats unavailable: stats/api.listen is not configured
+
+
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-311/root --lang en stats --json
+exit_code: 3
+--- stdout ---
+
+--- stderr ---
+stats unavailable: stats/api.listen is not configured

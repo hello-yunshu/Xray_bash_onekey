@@ -1,0 +1,11 @@
+{
+  "accountUrl": "",
+  "certificateFile": "/tmp/evidence-final-223-3047/inventory/F12/acme-work/standalone/xray.crt",
+  "directoryUrl": "https://127.0.0.1:43125/directory",
+  "domain": "example.com",
+  "issued": false,
+  "keyFile": "/tmp/evidence-final-223-3047/inventory/F12/acme-work/standalone/xray.key",
+  "orderUrl": "",
+  "reason": "certificate is marked user-managed; renewal is external (pass --takeover to adopt it)",
+  "skipped": true
+}

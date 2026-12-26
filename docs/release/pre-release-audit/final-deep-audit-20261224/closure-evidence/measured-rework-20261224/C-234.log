@@ -1,0 +1,56 @@
+matrix_id: C-234
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:41:05Z
+result: PASS
+
+assertions:
+  [PASS] install path succeeds with APT_LOCK_FILES set and writes only under --root -- rc=0 out={
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-234<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-234<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases err=
+
+notes:
+  - APT_LOCK_FILES: shell-only setting is not read by the Go install/update path; sentinel path was neither created nor surfaced in output. Scope: install command path (not a claim that the Bash variable has identical semantics elsewhere).
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-234<HOME> --lang en xray install --mode reality --binary <WORK>/cases/C-234<HOME>/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+env_overrides: {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-234<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-234<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-234<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-234<HOME>/etc/idleleo/v1/metadata.json",
+  "configSha256": "39a97c4f1bb8ea9e276873c6c49c288448792fa7cee21ff9a1d2cb95fab24b0f",
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "shortId": "0123456789abcdef",
+  "preservedConfig": true,
+  "freedomAllowRule": "added",
+  "backupDir": "<WORK>/cases/C-234<HOME>/etc/idleleo/backup/migrate-20261225T184105",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-234<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-234<HOME>/etc/idleleo/backup/migrate-20261225T184105; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+--- stderr ---
+

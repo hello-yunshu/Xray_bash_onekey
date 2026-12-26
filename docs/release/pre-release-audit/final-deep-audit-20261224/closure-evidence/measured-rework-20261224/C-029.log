@@ -1,0 +1,40 @@
+matrix_id: C-029
+candidate_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+product_commit: c1f76783f817581d439bc4c2b35e58788dcba9c2
+source_tree_hash: b475048561a31d546684a72f1c54b2319dec5c45
+binary_sha256: {"idleleo": "1e144b0c9a15e798dd4e2bd437a1dbb2e00bba2d66efb4674a6b7ee665898fe6", "idleleo-candidate": "a9ff144b3b5e4e1f82b36578282517d17090cb377a298c875a77d5640824ef5f", "idleleo-recover": "36b04c24cba7b101091fc14521d6932bce379fec8590b759710abceb4e54b6b6", "parity-adapter": "425fb15dd6bb216315066956426380a281510f5955c2928ba4b168849d17e5e1", "pebble": "6556c7756e8222eade4ec83db7e28c85f780ad5556b068b5182643125ea4060c"}
+go_version: go version go1.27.4 linux/amd64
+probe_script_version: measured-rework-20261226
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-25T18:40:18Z
+result: PASS
+
+assertions:
+  [PASS] xray relay rc=0 -- rc=0 out={
+  "conf": "# Managed by Xray_bash_onekey (Go). Standalone relay, no Xray/UUID/cert.\nstream {\n    server {\n        listen 127.0.0.1:28443;\n        proxy_pass 192.0.2.50:443;\n        proxy_connect_timeout 10s;\n        proxy_timeout 720m;\n        proxy_socket_keepalive on;\n    }\n}\n",
+  "lis err=
+  [PASS] relay config has stream/proxy_pass -- # Managed by Xray_bash_onekey (Go). Standalone relay, no Xray/UUID/cert.
+stream {
+    server {
+        listen 127.0.0.1:28443;
+        proxy_pass 192.0.2.50:443;
+        proxy_connect_timeout 10s;
+        proxy_timeout 720m;
+        proxy_socket_keepalive on;
+    }
+}
+
+  [PASS] relay is a single stream front profile
+
+=== command 1
+$ <WORK>/bin/idleleo --root <WORK>/cases/C-029<HOME> --lang en xray relay --target 192.0.2.50:443 --listen-port 28443 --listen-address 127.0.0.1 --out <WORK>/cases/C-029/relay.conf --json
+exit_code: 0
+--- stdout ---
+{
+  "conf": "# Managed by Xray_bash_onekey (Go). Standalone relay, no Xray/UUID/cert.\nstream {\n    server {\n        listen 127.0.0.1:28443;\n        proxy_pass 192.0.2.50:443;\n        proxy_connect_timeout 10s;\n        proxy_timeout 720m;\n        proxy_socket_keepalive on;\n    }\n}\n",
+  "listenAddress": "127.0.0.1",
+  "listenPort": 28443,
+  "target": "192.0.2.50:443"
+}
+--- stderr ---
+

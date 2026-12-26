@@ -1,0 +1,76 @@
+matrix_id: C-238
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:06:48Z
+result: PASS
+
+assertions:
+  [PASS] xray install rc=0 -- rc=0 err=
+  [PASS] xray.service written by install -- [PosixPath('<WORK>/cases/C-238<HOME>/etc/systemd/system/xray.service'), PosixPath('<WORK>/cases/C-238<HOME>/lib/systemd/system/xray.service')]
+  [PASS] unit ExecStart points at installed xray and managed config -- [Unit]
+Description=Xray Service
+After=network-online.target nss-lookup.target
+Wants=network-online.target
+
+[Service]
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=<WORK>/cases/C-238<HOME>/usr/local/bin/xray run -config <WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json
+Restart=on-failure
+RestartPreventExitStatus=23
+LimitNPROC=10000
+LimitNOFILE=1000000
+
+[Install]
+Wa
+  [PASS] unit has hardening/isolation fields -- [Unit]
+Description=Xray Service
+After=network-online.target nss-lookup.target
+Wants=network-online.target
+
+[Service]
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=<WORK>/cases/C-238<HOME>/usr/local/bin/xray run -config <WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json
+Restart=on-failure
+RestartPreventExitStatus=23
+LimitNPROC=10000
+LimitNOFILE=1000000
+
+[Install]
+Wa
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-238/root --lang en xray install --mode reality --binary /tmp/xa-measured-work/cases/C-238/root/usr/local/bin/xray --no-service --container --json --port 24443 --server-names www.example.test --short-id 0123456789abcdef --uuid 11111111-1111-4111-8111-111111111111
+exit_code: 0
+--- stdout ---
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "<WORK>/cases/C-238<HOME>/usr/local/bin/xray",
+  "configPath": "<WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json",
+  "unitPath": "<WORK>/cases/C-238<HOME>/etc/systemd/system/xray.service",
+  "metadataPath": "<WORK>/cases/C-238<HOME>/etc/idleleo/v1/metadata.json",
+  "configSha256": "513c4217e22228b11ffbf4f5563e44b144b98884f1b9badb021cf7638548b506",
+  "uuid": "11111111-1111-4111-8111-111111111111",
+  "shortId": "0123456789abcdef",
+  "preservedConfig": true,
+  "freedomAllowRule": "added",
+  "backupDir": "<WORK>/cases/C-238<HOME>/etc/idleleo/backup/migrate-20261224T130648",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "existing runtime config <WORK>/cases/C-238<HOME>/etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in <WORK>/cases/C-238<HOME>/etc/idleleo/backup/migrate-20261224T130648; added missing Reality minClientVer 1.0.0 (existing values were preserved); --no-freedom-allow-rule opts out"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}
+--- stderr ---
+

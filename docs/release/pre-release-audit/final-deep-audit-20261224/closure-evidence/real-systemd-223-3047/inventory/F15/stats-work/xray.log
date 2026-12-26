@@ -1,0 +1,21 @@
+Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/25 21:37:19.336437 [Info] infra/conf/serial: Reading config: &{Name:/tmp/evidence-final-223-3047/inventory/F15/stats-work/sandbox/etc/idleleo/conf/xray/config.json Format:json}
+2026/12/25 21:37:19.338815 [Warning] core: Xray 26.10.31 started
+2026/12/25 21:37:19.418523 from 127.0.0.1:43644 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:19.418908 from 127.0.0.1:43654 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:19.419186 from 127.0.0.1:57376 accepted http://127.0.0.1:36605/payload [http-in >> direct]
+2026/12/25 21:37:19.498161 from 127.0.0.1:43688 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.043198 from 127.0.0.1:43710 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.043638 from 127.0.0.1:43722 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.043889 from 127.0.0.1:43736 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.645349 from 127.0.0.1:43756 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.674716 from 127.0.0.1:43786 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.675117 from 127.0.0.1:43788 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:20.675454 from 127.0.0.1:43794 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:21.043180 from 127.0.0.1:43840 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:21.341424 from 127.0.0.1:43872 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:21.453134 from 127.0.0.1:43892 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:21.477200 from 127.0.0.1:43918 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:21.477732 from 127.0.0.1:43926 accepted tcp:127.0.0.1:58099 [api-in >> direct]
+2026/12/25 21:37:21.509016 from 127.0.0.1:43948 accepted tcp:127.0.0.1:58099 [api-in >> direct]

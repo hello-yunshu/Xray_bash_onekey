@@ -1,0 +1,9 @@
+verify-live
+runtime-forward diagnose
+runtime-forward timeline
+auto-status
+apply-mode observe-only
+route-stage assist
+auto-confirm
+auto-revoke
+fuse-ack

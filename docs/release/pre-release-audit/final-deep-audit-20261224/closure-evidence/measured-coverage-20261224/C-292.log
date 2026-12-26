@@ -1,0 +1,36 @@
+matrix_id: C-292
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:07:29Z
+result: PASS
+
+assertions:
+  [PASS] public IP probe reaches HTTPS echo fixture -- rc=0 out={
+  "schemaVersion": 1,
+  "networkMode": "dual",
+  "ipv4Address": "203.0.113.10",
+  "ipv6Address": "2001:db8::10"
+}
+ err=
+  [PASS] public IPv4 address is parsed and classified -- {"schemaVersion": 1, "networkMode": "dual", "ipv4Address": "203.0.113.10", "ipv6Address": "2001:db8::10"}
+
+=== command 1 (net public against local HTTPS echo fixture in isolated netns)
+$ unshare -Urnm /bin/sh -c 'mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /etc
+printf '"'"'127.0.0.1 localhost ip.me ip.im\n::1 localhost ip.me ip.im\n'"'"' > /etc/hosts
+ip link set lo up
+python3 /tmp/xa-measured-work/cases/C-292/public_fixture.py /tmp/xa-measured-work/cases/C-292/public-ip.me.crt /tmp/xa-measured-work/cases/C-292/public-ip.me.key & srvpid=$!
+sleep 1
+SSL_CERT_FILE=/tmp/xa-measured-work/cases/C-292/public-ip.me.crt SSL_CERT_DIR=/nonexistent /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/C-292/root --lang en net public --json || true
+kill $srvpid 2>/dev/null || true
+'
+exit_code: 0
+--- stdout ---
+{
+  "schemaVersion": 1,
+  "networkMode": "dual",
+  "ipv4Address": "203.0.113.10",
+  "ipv6Address": "2001:db8::10"
+}
+--- stderr ---
+

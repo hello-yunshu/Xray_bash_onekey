@@ -1,0 +1,30 @@
+matrix_id: G-09
+product_commit: eb23164f517fd66fce5608b12921635e68c9b76a
+environment: linux/amd64, isolated temp root / private user+mount namespace where noted
+generated_at: 2026-12-24T13:09:07Z
+result: PASS
+
+assertions:
+  [PASS] xray recover handles stale transaction -- rc=0 out={
+  "journalState": "clean",
+  "action": "none",
+  "converged": true,
+  "restoredFiles": 0,
+  "warnings": []
+}
+ err=
+  [PASS] recover reports structured result or clear status
+
+=== command 1
+$ /tmp/xa-measured-work/bin/idleleo --root /tmp/xa-measured-work/cases/G-09/root --lang en xray recover --container --json
+exit_code: 0
+--- stdout ---
+{
+  "journalState": "clean",
+  "action": "none",
+  "converged": true,
+  "restoredFiles": 0,
+  "warnings": []
+}
+--- stderr ---
+
