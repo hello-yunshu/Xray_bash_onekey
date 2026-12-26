@@ -1,3 +1,0 @@
-$ python3 i18n/tools/translate_go.py --check
-Go catalog validated: 1722 messages
-rc=0
