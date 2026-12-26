@@ -69,6 +69,10 @@ func ResolveRuntimePath(paths host.Paths, override string) (string, error) {
 }
 
 // LoadConfig reads and parses one Xray JSON file without modifying it.
+//
+// The custom flags describe operator-owned overlay dimensions, not the
+// generator's own dns/routing/outbounds sections: a managed config without an
+// overlay must never report itself as custom.
 func LoadConfig(path string) (ConfigView, error) {
 	b, _, err := ReadRegular(path, "runtime config")
 	if err != nil {
@@ -86,11 +90,7 @@ func LoadConfig(path string) (ConfigView, error) {
 	view := ConfigView{Path: path, SHA256: digest(b), Bytes: len(b)}
 	view.TopLevelKeys = keysOf(root)
 	view.Inbounds = inboundViews(root["inbounds"])
-	view.Custom = CustomView{
-		DNS:       presentNonEmpty(root["dns"]),
-		Routing:   presentNonEmpty(root["routing"]),
-		Outbounds: presentNonEmpty(root["outbounds"]),
-	}
+	view.Custom = CustomFromOverlay(SiblingOverlayKeys(path))
 	for _, k := range view.TopLevelKeys {
 		if !knownTopLevel[k] {
 			view.Custom.OtherTopLevelKeys = append(view.Custom.OtherTopLevelKeys, k)
@@ -105,6 +105,35 @@ func keysOf(m map[string]any) []string {
 		out = append(out, k)
 	}
 	sort.Strings(out)
+	return out
+}
+
+// CustomFromOverlay builds the custom view from the top-level keys an overlay
+// defines. The overlay document is the only source of user-owned dns/routing/
+// outbounds dimensions.
+func CustomFromOverlay(overlayKeys map[string]bool) CustomView {
+	return CustomView{
+		DNS:       overlayKeys["dns"],
+		Routing:   overlayKeys["routing"],
+		Outbounds: overlayKeys["outbounds"],
+	}
+}
+
+// SiblingOverlayKeys returns the top-level keys of the overlay.json stored
+// next to a runtime config. A missing or unreadable overlay yields no keys.
+func SiblingOverlayKeys(configPath string) map[string]bool {
+	out := map[string]bool{}
+	raw, err := os.ReadFile(filepath.Join(filepath.Dir(configPath), "overlay.json"))
+	if err != nil {
+		return out
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return out
+	}
+	for k := range doc {
+		out[k] = true
+	}
 	return out
 }
 

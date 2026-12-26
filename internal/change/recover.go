@@ -39,6 +39,13 @@ func Recover(ctx context.Context, j Journal, lockPath string) (RecoverReport, er
 			&IOError{Msg: "acquire lock: " + err.Error()}
 	}
 	defer lock.Release()
+	return RecoverLocked(ctx, j)
+}
+
+// RecoverLocked converges a pending transaction while the caller already holds
+// the update lock. Apply uses it to converge a PREPARED journal inside its own
+// critical section without re-acquiring the lock in the same process.
+func RecoverLocked(ctx context.Context, j Journal) (RecoverReport, error) {
 	return recoverLocked(ctx, j)
 }
 

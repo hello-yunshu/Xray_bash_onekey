@@ -655,6 +655,12 @@ func TestStatusReportsDriftWithoutWriting(t *testing.T) {
 func TestInspectDoesNotModifyConfig(t *testing.T) {
 	root := fixture(t)
 	cfgPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	// Custom dns is an overlay dimension: the generator's own dns section is
+	// not operator-owned, so the fixture marks it with a sibling overlay.json.
+	overlayPath := filepath.Join(root, "etc/idleleo/conf/xray/overlay.json")
+	if err := os.WriteFile(overlayPath, []byte(`{"dns":{"servers":["1.1.1.1"]}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	before, _ := os.ReadFile(cfgPath)
 	code, out, errOut := run(t, "--root", root, "config", "inspect", "--json")
 	if code != 0 {

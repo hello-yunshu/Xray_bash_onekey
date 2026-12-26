@@ -93,6 +93,8 @@ func (p Paths) ManagerMetadata() string { return "etc/idleleo/v1/metadata.json" 
 func (p Paths) LegacyConfig() string    { return "etc/idleleo/conf/install_config.json" }
 func (p Paths) RuntimeConfig() string   { return "etc/idleleo/conf/xray/config.json" }
 func (p Paths) StatusConfig() string    { return "etc/idleleo/conf/status_config.json" }
+func (p Paths) RuntimeOverlay() string  { return "etc/idleleo/conf/xray/overlay.json" }
+func (p Paths) RuntimeManifest() string { return "etc/idleleo/conf/xray/manifest.json" }
 func (p Paths) RelayConfig() string     { return "etc/idleleo/conf/nginx/relay-stream.conf" }
 func (p Paths) InfoFile() string        { return "etc/idleleo/info/xray_info.inf" }
 func (p Paths) InfoClashFile() string   { return "etc/idleleo/info/xray_info_clash.yaml" }

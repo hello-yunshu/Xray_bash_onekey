@@ -37,6 +37,9 @@ func xrayCommand(ctx context.Context, opts Options, cfg config, a *app.App, args
 	if (sub == "user" || sub == "cert" || sub == "config" || sub == "logs" || sub == "balance" || sub == "guard" || sub == "api") && len(rest) > 0 {
 		flagArgs, flagKey = rest[1:], flagKey+" "+rest[0]
 	}
+	if sub == "config" && len(rest) > 1 && rest[0] == "overlay" {
+		flagArgs, flagKey = rest[2:], flagKey+" overlay "+rest[1]
+	}
 	if rc, ok := checkFlags(opts, cfg, flagArgs, flagKey); ok && rc != 0 {
 		return rc
 	}
