@@ -1,1 +1,0 @@
-SIGNATURE OK against internal/release embedded anchor

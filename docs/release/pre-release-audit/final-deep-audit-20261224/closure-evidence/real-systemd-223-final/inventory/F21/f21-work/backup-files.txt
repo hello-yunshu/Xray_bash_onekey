@@ -1,3 +1,0 @@
-config.json
-meta
-traffic_blocker.json

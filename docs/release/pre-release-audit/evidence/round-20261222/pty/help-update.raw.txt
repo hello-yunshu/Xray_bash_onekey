@@ -1,4 +1,0 @@
-用法：idleleo update [子命令] [选项]
-只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。
-configure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。
-写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。

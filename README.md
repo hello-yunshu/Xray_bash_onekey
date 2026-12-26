@@ -189,8 +189,7 @@ idleleo --update --yes --allow-major  # 跨发布序列，需显式解除限制
 资产含 `idleleo{,-recover}-linux-{amd64,arm64}`、`manifest.json`、`SHA256SUMS`、`SHA256SUMS.sig` 与
 `bridge-asset-linux-*.json`；rc.3 收口本轮深度审计、清理与 CI 修复，当前口径与证据见
 `docs/release/pre-release-audit/final-deep-audit-20261222/`，历史 rc.2 证据见
-`docs/release/pre-release-audit/17-RC2-FIX-ROUND-20261222.md`，rc.1 证据见
-`docs/release/pre-release-audit/evidence/round-20261222/`），
+`docs/release/pre-release-audit/17-RC2-FIX-ROUND-20261222.md`），
 但**稳定默认渠道仍不提供 Go 二进制，也不启用自动迁移**：
 
 - 新装、`-u`、全量重装、菜单、`auto_update` 与 cron 都不会探测、提示或下载任何 Go 相关资产，也不会向 bridge 清单发起请求。

@@ -1,3 +1,0 @@
-用法：idleleo backup <subcommand> [options]
-可用参数：create recover restore verify
-此帮助不会做任何更改。
