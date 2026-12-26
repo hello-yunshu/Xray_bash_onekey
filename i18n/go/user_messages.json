@@ -3293,12 +3293,6 @@
     },
     {
       "path": "internal/cli/traffic.go",
-      "literal": "iftop is not installed; install it first (Debian/Ubuntu: apt-get install -y iftop) then re-run `idleleo xray traffic`",
-      "kind": "machine",
-      "reason": "Stable key=value or diagnostic token output consumed by scripts/operators; no natural-language sentence requiring translation."
-    },
-    {
-      "path": "internal/cli/traffic.go",
       "literal": "iftop is not installed; installing system package iftop...",
       "kind": "raw-diagnostic",
       "reason": "Stable diagnostic line emitted only on the isolated iftop installation boundary; kept verbatim so shell/operator diagnostics and tests stay comparable while the localized CLI boundary handles normal output."
