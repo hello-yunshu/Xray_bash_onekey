@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"syscall"
@@ -290,11 +291,12 @@ func restoreApply(ctx context.Context, root, stage string, manifest Manifest, re
 	if err := saveRestoreRecord(root, &rec); err != nil {
 		return rep, err
 	}
+	configOwner := resolveRestoreXrayConfigOwner(root, stage, manifest)
 	for i := range rec.Files {
 		if err := ctx.Err(); err != nil {
 			return restoreFailed(root, &rec, rep, err)
 		}
-		if err := applyRestoreFile(root, stage, &rec.Files[i]); err != nil {
+		if err := applyRestoreFile(root, stage, &rec.Files[i], configOwner); err != nil {
 			return restoreFailed(root, &rec, rep, err)
 		}
 		if !rec.Files[i].Delete {
@@ -331,7 +333,9 @@ var (
 	chmodRestoreFile  = os.Chmod
 )
 
-func applyRestoreFile(root, stage string, f *restoreFile) error {
+// applyRestoreFile applies one prepared file or symlink from the stage and
+// gives the restored Xray config the owner needed by its service account.
+func applyRestoreFile(root, stage string, f *restoreFile, configOwner restoreFileOwner) error {
 	if _, err := secureMkdirAll(root, filepath.Dir(f.Path), 0o750); err != nil {
 		return err
 	}
@@ -373,9 +377,15 @@ func applyRestoreFile(root, stage string, f *restoreFile) error {
 		return err
 	}
 	// Ownership comes from the target host, never from source metadata. The
-	// service account group keeps the file readable after a cold restore.
+	// Xray config follows the restored unit's service account so a Bash host
+	// running User=nobody and a Go host running User=xray both stay readable.
+	// Other managed files keep the service group.
 	if os.Geteuid() == 0 {
-		if gid, ok := restoreGroupID(f.Path); ok {
+		if f.Path == xrayConfigRel && configOwner.set {
+			if err := os.Chown(dst, configOwner.uid, configOwner.gid); err != nil {
+				return err
+			}
+		} else if gid, ok := restoreGroupID(f.Path); ok {
 			if err := os.Chown(dst, -1, gid); err != nil {
 				return err
 			}
@@ -611,10 +621,177 @@ func permissionFloor(rel string, mode os.FileMode) os.FileMode {
 	return mode
 }
 
+const (
+	xrayConfigRel     = "etc/idleleo/conf/xray/config.json"
+	xrayUnitRel       = "etc/systemd/system/xray.service"
+	xrayUnitDropinRel = "etc/systemd/system/xray.service.d"
+)
+
+var (
+	restoreLookupUser    = user.Lookup
+	restoreLookupUserID  = user.LookupId
+	restoreLookupGroup   = user.LookupGroup
+	restoreLookupGroupID = user.LookupGroupId
+)
+
+type restoreFileOwner struct {
+	uid int
+	gid int
+	set bool
+}
+
+type systemdUnitIdentity struct {
+	user     string
+	group    string
+	hasUser  bool
+	hasGroup bool
+}
+
+// applySystemdUnitIdentity records the last User=/Group= assignment in a
+// systemd unit or drop-in. Empty assignments reset the value, matching
+// systemd's drop-in semantics.
+func applySystemdUnitIdentity(text string, id *systemdUnitIdentity) {
+	for _, raw := range strings.Split(text, "\n") {
+		line := strings.TrimSpace(raw)
+		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
+			continue
+		}
+		key, value, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
+		value = strings.TrimSpace(value)
+		if len(value) >= 2 && ((value[0] == '"' && value[len(value)-1] == '"') || (value[0] == '\'' && value[len(value)-1] == '\'')) {
+			value = value[1 : len(value)-1]
+		}
+		switch strings.TrimSpace(key) {
+		case "User":
+			id.user, id.hasUser = value, true
+		case "Group":
+			id.group, id.hasGroup = value, true
+		}
+	}
+}
+
+// effectiveXrayUnitIdentity reads the xray.service and drop-ins as they will
+// exist after restore. The restore stage is authoritative for files carried by
+// the archive; the live unit is only a fallback when the archive omits it,
+// because stale drop-ins are pruned by the same restore transaction.
+func effectiveXrayUnitIdentity(root, stage string) systemdUnitIdentity {
+	var id systemdUnitIdentity
+	unitPath := filepath.FromSlash(xrayUnitRel)
+	if body, err := os.ReadFile(filepath.Join(stage, unitPath)); err == nil {
+		applySystemdUnitIdentity(string(body), &id)
+	} else if body, err := os.ReadFile(filepath.Join(root, unitPath)); err == nil {
+		applySystemdUnitIdentity(string(body), &id)
+	}
+	dropinDir := filepath.Join(stage, filepath.FromSlash(xrayUnitDropinRel))
+	entries, err := os.ReadDir(dropinDir)
+	if err != nil {
+		return id
+	}
+	names := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".conf") {
+			names = append(names, entry.Name())
+		}
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		body, err := os.ReadFile(filepath.Join(dropinDir, name))
+		if err != nil {
+			continue
+		}
+		applySystemdUnitIdentity(string(body), &id)
+	}
+	return id
+}
+
+func lookupRestoreUser(name string) (uid, gid int, ok bool) {
+	var u *user.User
+	var err error
+	if _, convErr := strconv.Atoi(name); convErr == nil {
+		u, err = restoreLookupUserID(name)
+	} else {
+		u, err = restoreLookupUser(name)
+	}
+	if err != nil {
+		return 0, 0, false
+	}
+	uid, err = strconv.Atoi(u.Uid)
+	if err != nil {
+		return 0, 0, false
+	}
+	gid, err = strconv.Atoi(u.Gid)
+	if err != nil {
+		return 0, 0, false
+	}
+	return uid, gid, true
+}
+
+func lookupRestoreGroup(name string) (int, bool) {
+	var g *user.Group
+	var err error
+	if _, convErr := strconv.Atoi(name); convErr == nil {
+		g, err = restoreLookupGroupID(name)
+	} else {
+		g, err = restoreLookupGroup(name)
+	}
+	if err != nil {
+		return 0, false
+	}
+	gid, err := strconv.Atoi(g.Gid)
+	if err != nil {
+		return 0, false
+	}
+	return gid, true
+}
+
+// resolveRestoreXrayConfigOwner decides whether the restored runtime config
+// needs its owner changed to the account in xray.service. Go installs keep
+// their existing root:xray 0640 policy because the group-read bit already
+// grants the service access; Bash installs that run User=nobody with a 0600
+// config get owner nobody:nogroup instead of an unreadable root:root file.
+func resolveRestoreXrayConfigOwner(root, stage string, manifest Manifest) restoreFileOwner {
+	var mode os.FileMode
+	found := false
+	for _, entry := range manifest.Entries {
+		if entry.Path == xrayConfigRel && entry.Type != "symlink" {
+			mode = permissionFloor(entry.Path, os.FileMode(entry.Mode))
+			found = true
+			break
+		}
+	}
+	if !found {
+		return restoreFileOwner{}
+	}
+	id := effectiveXrayUnitIdentity(root, stage)
+	if !id.hasUser || id.user == "" || id.user == "root" {
+		return restoreFileOwner{}
+	}
+	uid, gid, ok := lookupRestoreUser(id.user)
+	if !ok || uid == 0 {
+		return restoreFileOwner{}
+	}
+	if id.hasGroup && id.group != "" {
+		groupGID, ok := lookupRestoreGroup(id.group)
+		if !ok {
+			return restoreFileOwner{}
+		}
+		gid = groupGID
+	}
+	if mode&0o040 != 0 {
+		if xrayGID, ok := restoreGroupID(xrayConfigRel); ok && xrayGID == gid {
+			return restoreFileOwner{}
+		}
+	}
+	return restoreFileOwner{uid: uid, gid: gid, set: true}
+}
+
 func restoreGroupID(rel string) (int, bool) {
 	rel = filepath.ToSlash(rel)
 	if rel == "etc/idleleo/cert" || strings.HasPrefix(rel, "etc/idleleo/cert/") {
-		if g, err := user.LookupGroup("idleleo-nginx"); err == nil {
+		if g, err := restoreLookupGroup("idleleo-nginx"); err == nil {
 			if gid, err := strconv.Atoi(g.Gid); err == nil {
 				return gid, true
 			}
@@ -626,7 +803,7 @@ func restoreGroupID(rel string) (int, bool) {
 // serviceGroupID resolves the target host's service group. A missing group is
 // not an error: sandbox roots and fresh hosts simply keep the process group.
 func serviceGroupID() (int, bool) {
-	g, err := user.LookupGroup("xray")
+	g, err := restoreLookupGroup("xray")
 	if err != nil {
 		return 0, false
 	}

@@ -475,6 +475,9 @@ func writeSnapshot(root string, audit Audit) error {
 	if err := writeAtomic(filepath.Join(dir, "permissions.json"), append(permJSON, '\n'), 0o640); err != nil {
 		return err
 	}
+	if err := captureRuntimeConfigOwnership(root, dir); err != nil {
+		return err
+	}
 	// Only project cron lines are recorded; the user's crontab is never copied.
 	lines, err := projectCronLines(root)
 	if err != nil {
@@ -1018,6 +1021,87 @@ func restorePermissions(root string) (int, error) {
 	return n, nil
 }
 
+// runtimeConfigOwnership is the pre-takeover owner and mode of the Xray
+// runtime config. Rollback restores it because backup restore (or an earlier
+// buggy restore) may have replaced the file as root:root, leaving User=nobody
+// unable to read it after handing the root back to Bash.
+type runtimeConfigOwnership struct {
+	Path string `json:"path"`
+	UID  int    `json:"uid"`
+	GID  int    `json:"gid"`
+	Mode string `json:"mode"`
+}
+
+func captureRuntimeConfigOwnership(root, snapshotDir string) error {
+	p := mustResolve(root, runtimeConfigRel)
+	fi, err := os.Lstat(p)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	if !fi.Mode().IsRegular() {
+		return nil
+	}
+	st, ok := fi.Sys().(*syscall.Stat_t)
+	if !ok {
+		return nil
+	}
+	rec := runtimeConfigOwnership{
+		Path: runtimeConfigRel,
+		UID:  int(st.Uid),
+		GID:  int(st.Gid),
+		Mode: fmt.Sprintf("%04o", fi.Mode().Perm()),
+	}
+	raw, err := json.MarshalIndent(rec, "", "  ")
+	if err != nil {
+		return err
+	}
+	return writeAtomic(filepath.Join(snapshotDir, "runtime-config-owner.json"), append(raw, '\n'), 0o640)
+}
+
+func restoreRuntimeConfigOwnership(root string) (bool, error) {
+	b, err := os.ReadFile(filepath.Join(mustResolve(root, snapshotRel), "runtime-config-owner.json"))
+	if err != nil {
+		if os.IsNotExist(err) {
+			return false, nil
+		}
+		return false, err
+	}
+	var rec runtimeConfigOwnership
+	if err := json.Unmarshal(b, &rec); err != nil {
+		return false, err
+	}
+	if rec.Path != runtimeConfigRel {
+		return false, errors.New("runtime config ownership snapshot has unexpected path")
+	}
+	mode, err := parseMode(rec.Mode)
+	if err != nil {
+		return false, err
+	}
+	p := mustResolve(root, rec.Path)
+	fi, err := os.Lstat(p)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return false, nil
+		}
+		return false, err
+	}
+	if !fi.Mode().IsRegular() {
+		return false, nil
+	}
+	if os.Geteuid() == 0 {
+		if err := os.Chown(p, rec.UID, rec.GID); err != nil {
+			return false, err
+		}
+	}
+	if err := os.Chmod(p, mode); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
 // ActivateOptions describes the entry switch.
 type ActivateOptions struct {
 	Root                 string
@@ -1534,6 +1618,14 @@ func rollbackWithActions(root string, j *Journal, cleanup bool) (string, []strin
 		return StateRecoveryRequired, actions, err
 	} else if n > 0 {
 		actions = append(actions, fmt.Sprintf("restored %d file mode(s)", n))
+	}
+	if restored, err := restoreRuntimeConfigOwnership(root); err != nil {
+		j.LastError = err.Error()
+		j.setState(StateRecoveryRequired, "runtime config ownership restore failed")
+		_ = writeJournal(root, j)
+		return StateRecoveryRequired, actions, err
+	} else if restored {
+		actions = append(actions, "restored xray config ownership")
 	}
 	if err := restoreEntry(root); err != nil {
 		j.LastError = err.Error()
