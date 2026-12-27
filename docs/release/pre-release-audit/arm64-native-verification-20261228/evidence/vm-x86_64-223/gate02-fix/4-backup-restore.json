@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "archive": "/opt/audit-223/gate02-fix/gate02-backup.tar.gz",
+  "archiveSha256": "2b264badc32f32a4b4ec9bd1961fa459a94a72d81d76d1eacfdbdfb8229d021c",
+  "bytes": 0,
+  "files": 17,
+  "createdAt": "",
+  "restored": [
+    "etc/idleleo/conf/install_config.json",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/info/xray_info.inf",
+    "etc/idleleo/info/xray_info_clash.yaml",
+    "etc/idleleo/schedule/jobs.json",
+    "etc/idleleo/scripts/xray_stats.sh",
+    "etc/idleleo/v1/identity.json",
+    "etc/idleleo/v1/metadata.json",
+    "etc/systemd/system/idleleo-alert.service",
+    "etc/systemd/system/idleleo-schedule.service",
+    "etc/systemd/system/idleleo-schedule.timer",
+    "etc/systemd/system/xray.service",
+    "etc/systemd/system/xray.service.d/10-donot_touch_single_conf.conf",
+    "opt/idleleo/bin/idleleo",
+    "usr/local/bin/xray",
+    "usr/local/share/xray",
+    "var/spool/cron/crontabs/root"
+  ],
+  "sensitive": true
+}

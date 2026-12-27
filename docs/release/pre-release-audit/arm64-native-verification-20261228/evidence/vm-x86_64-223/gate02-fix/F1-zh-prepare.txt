@@ -1,0 +1,4 @@
+== F1: default zh prepare without language.conf
+version_default=idleleo 0.3.0-rc.3+arm64-fix.20261228（Go）
+STEP F1-zh-prepare rc=0
+prepare={'state': 'PREPARED', 'verdict': 'convertible', 'candidateVersion': '0.3.0-rc.3+arm64-fix.20261228', 'candidatePinned': True}

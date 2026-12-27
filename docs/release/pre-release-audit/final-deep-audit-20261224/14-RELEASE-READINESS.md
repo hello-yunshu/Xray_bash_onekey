@@ -23,3 +23,4 @@
 
 未执行任何发布动作：**无 tag（含预发布）、无 Release、无 PR 合并、无默认安装渠道切换、未替换 Bash v3.3.7 默认入口**。未改写 Git 历史、未触碰旧审计目录 `01..19` 与 `final-deep-audit-20261222/`、未创建 `.bak/.orig` 备份文件。
 - **arm64 原生补验（2026-12-28，`main` `0d3bb445a`）**：旧 QEMU TCG PARTIAL 的阻断已排除（`daemon-reload` 46–48 ms；F01–F28 28/28、L0 83/83、real-root 8/8、防火墙/fail2ban、真实 Xray 安装+客户端探测通过）；但 GATE-02 在原生 arm64 上发现 F1（中文默认 locale `bridge prepare` rc=2）与 F2（Bash 存量主机 restore 后 xray failed、回滚未修复），发布前需修复，详见 `../arm64-native-verification-20261228/00-SUMMARY.md`、`05-GATE-02.md`。
+- **F1/F2 后续修复（2026-12-28，PR #258，合并 `790851ac451a1e7abc32aaac1c8ea4d937fe9596`）**：两个迁移缺陷已修复；arm64 干净 VM 与 `.223` x86_64 实机 GATE-02 复验均 `FAILS=0`、`GATE02_FIX_ALL_PASS`，原始失败记录保留，新增证据见 `../arm64-native-verification-20261228/evidence/vm-x86_64-223/`。已复验拓扑上的迁移阻塞已解除；仍未创建 tag/Release、未执行正式版发布动作。

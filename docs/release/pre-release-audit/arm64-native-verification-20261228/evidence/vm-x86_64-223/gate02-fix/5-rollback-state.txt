@@ -1,0 +1,18 @@
+== step5 simulate ownership damage, then deactivate
+simulated_damage config=root:root 600
+CHECK 5a-metadata-export rc OK (0)
+CHECK 5-deactivate rc OK (0)
+deactivate_actions=['removed native schedule units', 'restored xray config ownership', 'restored entry', 'restored project cron lines', 'archived manager metadata to /var/lib/idleleo/bridge/snapshot/metadata.deactivated.json', 'archived identity sidecar to /var/lib/idleleo/bridge/snapshot/identity.deactivated.json', 'kept the installed Go binary for a later re-activation']
+entry=/etc/idleleo/install.sh
+shell_version=3.3.7 port=14431
+config_sha256=3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94
+config_owner_mode=nobody:nogroup 600
+services=xray=active nginx=active
+journal_tail:
+  Dec 28 03:24:58 ubuntu-lts xray[3246559]: A unified platform for anti-censorship.
+  Dec 28 03:24:58 ubuntu-lts xray[3246559]: 2026/12/28 03:24:58.549813 [Info] infra/conf/serial: Reading config: &{Name:/usr/local/etc/xray/config.json Format:json}
+  Dec 28 03:24:58 ubuntu-lts xray[3246559]: 2026/12/28 03:24:58.552575 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
+  Dec 28 03:24:58 ubuntu-lts xray[3246559]: 2026/12/28 03:24:58.552670 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+CHECK deactivate entry OK (/etc/idleleo/install.sh)
+CHECK deactivate config OK (nobody:nogroup 600 3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94)
+CHECK deactivate+restart xray OK (active)

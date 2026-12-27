@@ -34,3 +34,13 @@
 ## 3. 发布动作声明
 
 本轮只做验收、取证与文档归档：**未改产品代码/测试断言，未创建 tag 或 Release，未合并 PR，未切换 Bash v3.3.7 默认入口，未触碰生产服务器或生产凭据**。分支 `audit/arm64-native-20261228` 仅提交本目录、`13`/`14` 末尾的指向行及证据清单。
+
+## 4. 后续修复与复验（2026-12-28，PR #258）
+
+F1/F2 已由 PR #258 修复并合并到 `main`（修复提交 `fc22536fadb778fccdbad3f3418af5c37a79be7b`，合并提交 `790851ac451a1e7abc32aaac1c8ea4d937fe9596`）。修复内容与原始失败记录见 `05-GATE-02.md` 第 5 节；原始 F1/F2 失败证据保留在 `evidence/vm-b/gate02/`，不改写历史结论。
+
+- 修复后 **arm64 干净 VM**：GATE-02 复验 `FAILS=0`、`GATE02_FIX_ALL_PASS`（细节见 PR #258）。
+- 修复后 **x86_64 `.223`**（Ubuntu 26.04.1 LTS，systemd 259）：全新 Bash v3.3.7 Reality 节点上，默认 zh `bridge prepare` rc=0、takeover1、backup create/verify/restore、模拟 `root:root 0600` 后 `metadata export` + `bridge deactivate` 恢复 `nobody:nogroup 0600` 且 xray active、takeover2 全部通过；`FAILS=0`、`GATE02_FIX_ALL_PASS`。证据见 `evidence/vm-x86_64-223/`，执行脚本见 `evidence/scripts/gate02_fix_x86.sh`，清单见 `evidence/EVIDENCE-MANIFEST.json` 与 `evidence/SHA256SUMS`。
+- 复验后 `.223` 已恢复测试前 Go 管理态并清理临时文件。
+
+在本轮已复验拓扑上，F1/F2 不再构成迁移阻塞；本轮仍未创建 tag/Release，未切换默认入口或执行发布动作。
