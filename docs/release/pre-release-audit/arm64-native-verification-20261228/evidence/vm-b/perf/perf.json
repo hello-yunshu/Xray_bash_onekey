@@ -1,0 +1,185 @@
+{
+  "capturedAt": "2026-12-27T18:33:19Z",
+  "n": 20,
+  "cases": {
+    "go_version": {
+      "command": "/opt/audit-b/bin/idleleo-linux-arm64 --lang en --version",
+      "runs": 20,
+      "rc_values": [
+        0
+      ],
+      "median_ms": 7.09,
+      "min_ms": 6.642,
+      "max_ms": 11.217,
+      "mean_ms": 7.632,
+      "stdev_ms": 1.179,
+      "stdout_bytes": [
+        45
+      ],
+      "stderr_bytes": [
+        0
+      ],
+      "maxrss_kib_median_of_5": 16616,
+      "maxrss_kib_values": [
+        16372,
+        16616,
+        16580,
+        16940,
+        17108
+      ],
+      "maxrss_rc_values": [
+        0
+      ]
+    },
+    "go_help": {
+      "command": "/opt/audit-b/bin/idleleo-linux-arm64 --lang en --help",
+      "runs": 20,
+      "rc_values": [
+        0
+      ],
+      "median_ms": 6.125,
+      "min_ms": 5.907,
+      "max_ms": 7.711,
+      "mean_ms": 6.331,
+      "stdev_ms": 0.527,
+      "stdout_bytes": [
+        1115
+      ],
+      "stderr_bytes": [
+        0
+      ],
+      "maxrss_kib_median_of_5": 16728,
+      "maxrss_kib_values": [
+        16728,
+        17376,
+        16832,
+        16432,
+        16572
+      ],
+      "maxrss_rc_values": [
+        0
+      ]
+    },
+    "go_status_json": {
+      "command": "/opt/audit-b/bin/idleleo-linux-arm64 --lang en --json status",
+      "runs": 20,
+      "rc_values": [
+        3
+      ],
+      "median_ms": 6.166,
+      "min_ms": 5.848,
+      "max_ms": 7.466,
+      "mean_ms": 6.45,
+      "stdev_ms": 0.562,
+      "stdout_bytes": [
+        0
+      ],
+      "stderr_bytes": [
+        79
+      ],
+      "maxrss_kib_median_of_5": 17096,
+      "maxrss_kib_values": [
+        17096,
+        16876,
+        16736,
+        17104,
+        17132
+      ],
+      "maxrss_rc_values": [
+        3
+      ]
+    },
+    "go_stats_json": {
+      "command": "/opt/audit-b/bin/idleleo-linux-arm64 --lang en --json stats",
+      "runs": 20,
+      "rc_values": [
+        3
+      ],
+      "median_ms": 6.142,
+      "min_ms": 5.951,
+      "max_ms": 7.257,
+      "mean_ms": 6.403,
+      "stdev_ms": 0.487,
+      "stdout_bytes": [
+        0
+      ],
+      "stderr_bytes": [
+        55
+      ],
+      "maxrss_kib_median_of_5": 16948,
+      "maxrss_kib_values": [
+        16960,
+        16948,
+        16828,
+        17108,
+        16620
+      ],
+      "maxrss_rc_values": [
+        3
+      ]
+    },
+    "bash_help": {
+      "command": "/usr/bin/idleleo --help",
+      "runs": 20,
+      "rc_values": [
+        0
+      ],
+      "median_ms": 36.676,
+      "min_ms": 36.326,
+      "max_ms": 38.363,
+      "mean_ms": 36.783,
+      "stdev_ms": 0.447,
+      "stdout_bytes": [
+        2763
+      ],
+      "stderr_bytes": [
+        0
+      ],
+      "maxrss_kib_median_of_5": 13396,
+      "maxrss_kib_values": [
+        13460,
+        13336,
+        13404,
+        13320,
+        13396
+      ],
+      "maxrss_rc_values": [
+        0
+      ]
+    },
+    "bash_stats_json": {
+      "command": "/usr/bin/idleleo --stats --json",
+      "runs": 20,
+      "rc_values": [
+        2
+      ],
+      "median_ms": 23.5,
+      "min_ms": 23.135,
+      "max_ms": 23.896,
+      "mean_ms": 23.522,
+      "stdev_ms": 0.2,
+      "stdout_bytes": [
+        0
+      ],
+      "stderr_bytes": [
+        34
+      ],
+      "maxrss_kib_median_of_5": 13208,
+      "maxrss_kib_values": [
+        13128,
+        13456,
+        13140,
+        13460,
+        13208
+      ],
+      "maxrss_rc_values": [
+        2
+      ]
+    }
+  },
+  "sizes": {
+    "go_binary_bytes": 15597728,
+    "go_recover_binary_bytes": 5767328,
+    "bash_install_sh_bytes": 769337
+  }
+}

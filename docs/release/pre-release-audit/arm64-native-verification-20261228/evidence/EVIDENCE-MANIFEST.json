@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "directory": "docs/release/pre-release-audit/arm64-native-verification-20261228/evidence",
+  "generatedAt": "2026-12-28",
+  "candidate": {
+    "repository": "hello-yunshu/Xray_bash_onekey",
+    "sourceCommit": "0d3bb445af87f0230f3c0193e17982c3cb6d6572",
+    "version": "0.3.0-rc.3+arm64-audit.20261228",
+    "goVersion": "go1.27.4",
+    "buildHost": "xray-arm64-a (Ubuntu 24.04.5 LTS arm64, OrbStack, Apple M5 host)",
+    "legacyTag": "v3.3.7",
+    "legacyCommit": "380175139a0cae4bcad6f4ce4e0bd3b9006a87fc",
+    "legacyInstallSha256": "9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22"
+  },
+  "artifacts": {
+    "idleleo-linux-arm64": {
+      "sha256": "e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d",
+      "size": 15597728
+    },
+    "idleleo-recover-linux-arm64": {
+      "sha256": "872c93b38089401e1bfe0484fa1399ce97082bc6541cf56cf0ae756736badabe",
+      "size": 5767328
+    },
+    "idleleo-linux-amd64": {
+      "sha256": "703ba988c9a921552c46b484ccae489ee3f6fe41a4da2d0b773cc4abafc27a8f",
+      "size": 17191072
+    },
+    "idleleo-recover-linux-amd64": {
+      "sha256": "f97dfbc2584bfcc3e9f4e34faac7ae0393666e815a6c5e9f402d0c0c118e521e",
+      "size": 6082720
+    },
+    "xray": {
+      "version": "26.11.9",
+      "sha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a"
+    }
+  },
+  "result": {
+    "F01_F28": "28/28 PASS",
+    "L0": "83/83 MATCH; SOURCE_BUILT_NATIVE_GO_L0",
+    "realroot": "PASS (8 passed, 0 failed)",
+    "real_root_backup_restore": "create/verify/restore rc=0; 8 files restored; xray active",
+    "firewall": "FIREWALL_CHECKS_OK",
+    "fail2ban": "ALL_FAIL2BAN_CHECKS_PASSED",
+    "xray_install_and_client_probe": "validatorExit=0 serviceActive=active REAL_CLIENT_PASS healthy=true",
+    "daemon_reload_ms": {
+      "before_restore": [
+        48,
+        47,
+        47
+      ],
+      "after_restore": [
+        48,
+        46,
+        46
+      ]
+    },
+    "gate02": "six command steps rc=0; findings F1 (zh default locale prepare rc=2) and F2 (xray failed after backup restore/rollback on Bash-managed host)"
+  },
+  "sanitization": [
+    {
+      "file": "vm-b/gate02/1a-audit.json",
+      "action": "certRenewalInventory.domain public IPv4 replaced with <redacted-public-ipv4>; JSON re-serialized"
+    },
+    {
+      "file": "vm-b/gate02/6a-audit.json",
+      "action": "certRenewalInventory.domain public IPv4 replaced with <redacted-public-ipv4>; JSON re-serialized"
+    },
+    {
+      "file": "vm-a/gates/release-gate.log",
+      "action": "ANSI clear-screen escapes (ESC[2J ESC[H) and CR (0x0D) stripped for archive hygiene; no other content changes",
+      "originalSha256": "d86785493fa9260440bf3329627be9ed1dc22d37d89d2a2585e74c4013e423ac",
+      "originalSize": 291788,
+      "cleanedSha256": "f2a7eaebd79f30287e9c774b485c9fa8779e115938936f0634ea2932ea855ef1",
+      "cleanedSize": 291701
+    },
+    {
+      "file": "vm-a/gates/release-evidence-commands.log",
+      "action": "ANSI clear-screen escapes (ESC[2J ESC[H) and CR (0x0D) stripped for archive hygiene; no other content changes",
+      "originalSha256": "ddfcca5ee74a46c37a65c72bb2c128b27de6fb80462570121ba3e58a3014c980",
+      "originalSize": 1037922,
+      "cleanedSha256": "d967bed1d59cce0d2c785984f4ed8f231dc7b6c0d1da31f5c659f2b85c8207bb",
+      "cleanedSize": 1037835
+    },
+    {
+      "file": "vm-x86_64-223/gate02-fix/1a-audit.json",
+      "action": "certRenewalInventory.domain public IPv4 replaced with <redacted-public-ipv4>; JSON re-serialized"
+    },
+    {
+      "file": "vm-x86_64-223/gate02-fix/6a-audit.json",
+      "action": "certRenewalInventory.domain public IPv4 replaced with <redacted-public-ipv4>; JSON re-serialized"
+    }
+  ],
+  "excluded": [
+    {
+      "what": "VM-a /work/evidence/backup-arm64.tar.gz",
+      "bytes": 12742344,
+      "sha256": "3eac7249a7a39e5ebdb727c602da6aee58689a72f430e1089f3aa360598a8f7d",
+      "reason": "contains test private keys/certificates (sensitive=true); hash only"
+    },
+    {
+      "what": "VM-b /opt/audit-b/gate02/gate02-backup.tar.gz",
+      "bytes": 18826581,
+      "sha256": "5821bfb771312b192bc4c183438a42ead51924c95d7f39b975cb68df752dbb8e",
+      "reason": "contains test Reality keys/config (sensitive=true); hash only"
+    },
+    {
+      "what": "release-evidence/release-work binaries (2 x ~21MB idleleo copies)",
+      "reason": "binaries not committed; all 833 non-binary files under release-evidence are hashed in vm-a/gates/release-evidence-sha256.txt"
+    },
+    {
+      "what": "VM-a first attempt log under the administrator home directory (0700)",
+      "reason": "path-permission failure attempt (F15/F22/F25 non-root probes); superseded by clean /opt/audit run; contains non-archive root paths"
+    },
+    {
+      "what": "old xray-arm64-b early GATE-02 attempt logs",
+      "reason": "superseded by rebuilt clean VM-b final run; kept locally on the operator host only"
+    },
+    {
+      "what": "VM .223 /opt/audit-223/gate02-fix/gate02-backup.tar.gz",
+      "bytes": 20981176,
+      "sha256": "2b264badc32f32a4b4ec9bd1961fa459a94a72d81d76d1eacfdbdfb8229d021c",
+      "reason": "contains test Reality keys/config (sensitive=true); hash only"
+    },
+    {
+      "what": "VM .223 /opt/audit-223/gate02/INSTALL.log",
+      "bytes": 21148,
+      "sha256": "3d75d8a15f33bfe75740e61ee6bc840f839dbdf2ee67f8fa4d2a5983c9e7517d",
+      "reason": "contains generated Reality client keys and public IP; hash only"
+    }
+  ],
+  "notes": [
+    "SHA256SUMS lists every file in evidence/ except SHA256SUMS itself (including this manifest).",
+    "All committed evidence files are UTF-8 text, contain no NUL/C0 control bytes other than newline/tab, and no symlinks.",
+    "No product code or test assertions were modified in this verification branch.",
+    "2026-12-28 follow-up: PR #258 fix and .223 x86_64 revalidation evidence added under vm-x86_64-223/; original F1/F2 failure evidence remains unchanged."
+  ],
+  "files": {
+    "scripts/gate02_fix_x86.sh": {
+      "sha256": "649da68e3ef0ae7350d126e277e28afef5ec86993c95a69be8e61bdd873421de",
+      "size": 7777
+    },
+    "scripts/gate02_run_v2.sh": {
+      "sha256": "c1b30723744b6a9355476a15222116e3b7ad68393a45b9f89ef62ed9ba7e2c29",
+      "size": 8442
+    },
+    "scripts/perf_sample.py": {
+      "sha256": "3dfb63f8ac8b2dd021417e4332b17aa28aff9152e3b15a004788ebe0a28b3b94",
+      "size": 3071
+    },
+    "scripts/setup_vm_a.sh": {
+      "sha256": "233b0f6d873d1a41da181b03bab9d247443a0268ec8d83e914a03a13120f126a",
+      "size": 2587
+    },
+    "vm-a/gates/fail2ban-attempt1-residue.log": {
+      "sha256": "68cf80ebeb0515471173b8099d29468b10d046c827ee84089f5997968305675a",
+      "size": 1995
+    },
+    "vm-a/gates/fail2ban-attempt2-port80.log": {
+      "sha256": "81a9e5e0e38fbaa9aa74e37a43df2c58fd94b7e6034e7e2008515d17975e606f",
+      "size": 1777
+    },
+    "vm-a/gates/fail2ban.log": {
+      "sha256": "0e26d76903d17c9e5cf9c85aa869ab5d1a52dc2c8bc1ffe3352787595298de76",
+      "size": 4232
+    },
+    "vm-a/gates/firewall.log": {
+      "sha256": "8bbfd8e4d28717abea19e548808415c0b6e9b529c95f3096fefc853445c192d3",
+      "size": 6417
+    },
+    "vm-a/gates/release-evidence-commands.log": {
+      "sha256": "d967bed1d59cce0d2c785984f4ed8f231dc7b6c0d1da31f5c659f2b85c8207bb",
+      "size": 1037835
+    },
+    "vm-a/gates/release-evidence-count.txt": {
+      "sha256": "d63b6ff2ce011818536fa895ccfa6563284e913060c21e40481dd5e5fe7d7f1b",
+      "size": 37
+    },
+    "vm-a/gates/release-evidence-sha256.txt": {
+      "sha256": "f8676a57c0ac337d7788e248742b6701e49af8b5b41bd82a8a800b018f2577c7",
+      "size": 106023
+    },
+    "vm-a/gates/release-gate.log": {
+      "sha256": "f2a7eaebd79f30287e9c774b485c9fa8779e115938936f0634ea2932ea855ef1",
+      "size": 291701
+    },
+    "vm-a/gates/release-gate.pid": {
+      "sha256": "7a3afbdb88215fce0aa601ca097432bdd434eefaffed0a1f53b41c1b4c720191",
+      "size": 5
+    },
+    "vm-a/logs/doctor-client-probe.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-a/logs/doctor-client-probe.json": {
+      "sha256": "d3e8615814f53149c9f39510d21828edc33c13c5193f121b29eb23a18adc02c3",
+      "size": 3349
+    },
+    "vm-a/logs/origin-http.log": {
+      "sha256": "cb176904f4c92daa08df2bb17d3e0b8fccddbb2b7d59b9e94adc84eb25e1a762",
+      "size": 66
+    },
+    "vm-a/logs/user_mode_checks.log": {
+      "sha256": "f16ab78762059e736db508296e0f81c40e3d75b64f4fd84d463a33d4855ac451",
+      "size": 1159
+    },
+    "vm-a/logs/xray-install.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-a/logs/xray-install.json": {
+      "sha256": "a0469d8c2f5295fd34ac1761a08c62d4b3786f9cbcc7bab8fb091a91cf375053",
+      "size": 1002
+    },
+    "vm-a/realroot/backup-create.json": {
+      "sha256": "362fb203fab7b7d9006c94d2c88dbdd20979d8e836ba2c0ce3a18e41b6787ad6",
+      "size": 258
+    },
+    "vm-a/realroot/backup-restore-run.log": {
+      "sha256": "3eb8a03d28d5af7be92640ad2584f30d47fe4017d9f3813dbedd686f611e3b3f",
+      "size": 497
+    },
+    "vm-a/realroot/backup-restore.json": {
+      "sha256": "442e57d709f480b74ff219476d8cf4cacfd23fa6b854a193bb78c39fe229f765",
+      "size": 581
+    },
+    "vm-a/realroot/backup-verify.json": {
+      "sha256": "b9107a353d798bd3c3ed1f1da718a9f73d17d650cae8faad90ae484e1a6473ac",
+      "size": 3529
+    },
+    "vm-a/realroot/realroot-result.json": {
+      "sha256": "2f4a8598df4ae77f6f160e8b58a98d6b476de75d347c082cdd7c4c10aa775c6d",
+      "size": 2822
+    },
+    "vm-a/realroot/realroot.log": {
+      "sha256": "7a39b953342b5a2ca84c106626e33d9085f474ca5e66a30433c698b9dcc93a71",
+      "size": 1093
+    },
+    "vm-a/release/SHA256SUMS": {
+      "sha256": "c08540d88b05098e08404ce801131c6429c2cf9151649ab31f2e20681ca30f26",
+      "size": 360
+    },
+    "vm-a/release/legacy_install_sha256.txt": {
+      "sha256": "dd9ec797e952beba26fdaf05f8068dda2c643fad304b6ea90b328d8f3d447634",
+      "size": 84
+    },
+    "vm-a/release/manifest.json": {
+      "sha256": "0cc76d4cc3e4993a2182603cee95fc26c791d4de0109621974566254f77cd75d",
+      "size": 917
+    },
+    "vm-a/release/release_build.log": {
+      "sha256": "89fa6f59646bbe8967843576c5a2868bfa26bfae0597d4098766173f809d6a8e",
+      "size": 1832
+    },
+    "vm-a/release/repo_clean_after_build.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-a/release/source_commit.txt": {
+      "sha256": "8a66a4b31b99a75eb8bea0845dbd23cf9ec041dcfe221f8a9529c80f6257e946",
+      "size": 41
+    },
+    "vm-b/bash-install-result.txt": {
+      "sha256": "59c6d393763d80ab8185144aeb274b31b3fd8d7bcbedeb43cf1a51aa7f032ed6",
+      "size": 35
+    },
+    "vm-b/env-b.txt": {
+      "sha256": "e28953807ee99f3bc056c4a732ee442271c8c574a50479aad156d454f4192951",
+      "size": 2024
+    },
+    "vm-b/gate02/0-pre-owner.txt": {
+      "sha256": "fb7f596a8e7eb854d7b4b5d1154202ea767517214b0bf0f2f1dbaec6abd6a7f8",
+      "size": 47
+    },
+    "vm-b/gate02/0-pre-state.txt": {
+      "sha256": "26593e57546dc2d5a210ebd096c238954fee7265fc8c309e647a3dab1fd179f1",
+      "size": 780
+    },
+    "vm-b/gate02/0b-language-set-result.txt": {
+      "sha256": "103e3952b004bfa62dc272aee17ad9b35dc13568729c194a23f6421252ea5c74",
+      "size": 125
+    },
+    "vm-b/gate02/0b-language-set.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/0b-language-set.json": {
+      "sha256": "33f757f68831dacec9df5fa6177b02f12886a8faf966550b493879d1ea8c19be",
+      "size": 3
+    },
+    "vm-b/gate02/1-takeover1-state.txt": {
+      "sha256": "ac585d6f77a129b9cb9a2887af462e3deda62cbf88eaa53aeb8678299ce22a5c",
+      "size": 257
+    },
+    "vm-b/gate02/1a-audit.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/1a-audit.json": {
+      "sha256": "8bf978960b6e8bbcbf1d2e2276181259416b2da7e5ac77fc2e6968c88bdb2f9a",
+      "size": 2671
+    },
+    "vm-b/gate02/1b-prepare.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/1b-prepare.json": {
+      "sha256": "406d47326c50260601fdde5d4b19214b99842ad51c29aecb64a0e715558168e2",
+      "size": 1238
+    },
+    "vm-b/gate02/1c-validate.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/1c-validate.json": {
+      "sha256": "7159be9a087fae221ccb682dd4cea06c10b1e2e5dc7e2ea274b65618d1249ef7",
+      "size": 956
+    },
+    "vm-b/gate02/1d-activate.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/1d-activate.json": {
+      "sha256": "6cbe2f1a2bf2920ea0bae02d846ea5973c3bd9b53f84dc0973d85e056f057fa1",
+      "size": 916
+    },
+    "vm-b/gate02/2-backup-create.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/2-backup-create.json": {
+      "sha256": "255d64301d519dbf1f50155e5fbd8f77845374c90f72773907fd6a9e1afbdccd",
+      "size": 265
+    },
+    "vm-b/gate02/3-backup-verify.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/3-backup-verify.json": {
+      "sha256": "981deef5db84650154a7ee569f9c048e147c1fc1ca3e9c02472810e8e2fa1349",
+      "size": 4918
+    },
+    "vm-b/gate02/4-backup-restore.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/4-backup-restore.json": {
+      "sha256": "364864c901bcde2b07637a1b707604304283c4d7deaa2a8d6efaf9413b614283",
+      "size": 958
+    },
+    "vm-b/gate02/4-restore-elapsed.txt": {
+      "sha256": "c84778fd18a517004a13298d19b3c3dd06add02f7699bdbe6609410937317383",
+      "size": 23
+    },
+    "vm-b/gate02/4-restore-state.txt": {
+      "sha256": "81fdfbfa6100fe395874fcd86ea24260b3f5759738d034e1950e091b415e802e",
+      "size": 1011
+    },
+    "vm-b/gate02/5-deactivate.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/5-deactivate.json": {
+      "sha256": "f06576b1615de3a55926899033b036f8e4d7444532e12cfc1ddc42d9e3b161c7",
+      "size": 695
+    },
+    "vm-b/gate02/5-export.json": {
+      "sha256": "f6732933eb3485b5294a64cfb434c1217b969105eebe1c870fa005cbc221244c",
+      "size": 605
+    },
+    "vm-b/gate02/5-rollback-state.txt": {
+      "sha256": "96270a25186145e5dc1f66cb0d850c0d5f2cc5b1bd23ecf64156c46666ec5f71",
+      "size": 755
+    },
+    "vm-b/gate02/5a-metadata-export.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/5a-metadata-export.json": {
+      "sha256": "f6732933eb3485b5294a64cfb434c1217b969105eebe1c870fa005cbc221244c",
+      "size": 605
+    },
+    "vm-b/gate02/5b-operator-remediation.txt": {
+      "sha256": "109eaf0bafde7cc40d90374143698ed189fb04490183c3771e10605abe00f884",
+      "size": 202
+    },
+    "vm-b/gate02/6-takeover2-state.txt": {
+      "sha256": "ac585d6f77a129b9cb9a2887af462e3deda62cbf88eaa53aeb8678299ce22a5c",
+      "size": 257
+    },
+    "vm-b/gate02/6a-audit.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/6a-audit.json": {
+      "sha256": "8bf978960b6e8bbcbf1d2e2276181259416b2da7e5ac77fc2e6968c88bdb2f9a",
+      "size": 2671
+    },
+    "vm-b/gate02/6b-prepare.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/6b-prepare.json": {
+      "sha256": "406d47326c50260601fdde5d4b19214b99842ad51c29aecb64a0e715558168e2",
+      "size": 1238
+    },
+    "vm-b/gate02/6c-validate.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/6c-validate.json": {
+      "sha256": "d711ff00894f0158d6279d6886f94821e022c9b9884430f5438063e2848af8a5",
+      "size": 956
+    },
+    "vm-b/gate02/6d-activate.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/6d-activate.json": {
+      "sha256": "6cbe2f1a2bf2920ea0bae02d846ea5973c3bd9b53f84dc0973d85e056f057fa1",
+      "size": 916
+    },
+    "vm-b/gate02/F1-default-version.txt": {
+      "sha256": "c15825b5bedb4438ba03924af633e0a05f299a04c7a217f54a0538dad3f3e2d4",
+      "size": 64
+    },
+    "vm-b/gate02/F1-zh-prepare-result.txt": {
+      "sha256": "0088dfd42ba21ffaffa43fc39643e7e62ef785012f5101cd4d2886cdeb59fb07",
+      "size": 245
+    },
+    "vm-b/gate02/F1-zh-prepare.err": {
+      "sha256": "9bc67eba16b5da7f37265330225980b9f4c156bb2f71026ebb1b449c534412d9",
+      "size": 221
+    },
+    "vm-b/gate02/F1-zh-prepare.json": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-b/gate02/SUMMARY.txt": {
+      "sha256": "31a1cdc181a6771f0b604f5a29137d40682c21b00cfead81f8910afc135a86c9",
+      "size": 140
+    },
+    "vm-b/gate02/candidate-manifest.json": {
+      "sha256": "ab6373b77a3a067d6b24891718325afea38303fddfbd06ab4acc8bce8cb574c9",
+      "size": 151
+    },
+    "vm-b/gate02_run_v2.sh": {
+      "sha256": "c1b30723744b6a9355476a15222116e3b7ad68393a45b9f89ef62ed9ba7e2c29",
+      "size": 8442
+    },
+    "vm-b/perf/perf.json": {
+      "sha256": "0d08055b61171f9563f1a5525d382e985361cc846ec3d4cb43a0591e16c31996",
+      "size": 3561
+    },
+    "vm-b/perf/perf_sample.py": {
+      "sha256": "3dfb63f8ac8b2dd021417e4332b17aa28aff9152e3b15a004788ebe0a28b3b94",
+      "size": 3071
+    },
+    "vm-c/env-c.txt": {
+      "sha256": "a40af40195f40b5241fdbc71f2212bad75f20c241939c3d8a8c9e6bde2224061",
+      "size": 969
+    },
+    "vm-c/install-result.txt": {
+      "sha256": "4d299dd952b00d04ee11ec41129b526cd3f83e333667e638743416ea303b7785",
+      "size": 31
+    },
+    "vm-c/perf-go-status.json": {
+      "sha256": "019270dae5904d2eff1242bf0c956075e8491dede74c5ab6c171803f62305b3a",
+      "size": 257
+    },
+    "vm-c/perf_status.py": {
+      "sha256": "4c197f874db6f131ce1a5426d96c46abfc4604125bcab2e1361550cd3bb6197c",
+      "size": 836
+    },
+    "vm-c/status.json": {
+      "sha256": "9ce7d6620ac319ba2120005dde8685dbacd1f0cf547ec9161b1b63552c41fd42",
+      "size": 619
+    },
+    "vm-c/xray-install.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "vm-c/xray-install.json": {
+      "sha256": "0b756ab7991a2458fe12867cf5ebf6b305ecaaa8241c400859eb8c489f05c7a6",
+      "size": 1002
+    },
+    "vm-x86_64-223/gate02-fix/0-pre-state.txt": {
+      "sha256": "8707c36288ec889d37c36739d26d7fec2343500d1512d8ffd8c8ec8ff798c9bf",
+      "size": 793
+    },
+    "vm-x86_64-223/gate02-fix/1-takeover1-state.txt": {
+      "sha256": "f088f1a8e570291a464398d76eca2e15633d66b970044252eafbdfd0d6f41fdf",
+      "size": 509
+    },
+    "vm-x86_64-223/gate02-fix/1a-audit.json": {
+      "sha256": "db275ed2c50d33a7e7f1bf8921855de2a571870ab4862e7377fbd5feebad4683",
+      "size": 2591
+    },
+    "vm-x86_64-223/gate02-fix/1a-prepare.json": {
+      "sha256": "a6fc335455eaf5ac25b16419aa9295e37f52c6cbd1bd3378a2d806d73d3a4f9c",
+      "size": 1236
+    },
+    "vm-x86_64-223/gate02-fix/1c-validate.json": {
+      "sha256": "f36fdd41837625e9b4d0cc120077ed37946da970341be09a098bef553e92ec24",
+      "size": 956
+    },
+    "vm-x86_64-223/gate02-fix/1d-activate.json": {
+      "sha256": "4da2f98fad9c52a394dae72391537f38312091b1235354d6b28343c1a63d6139",
+      "size": 916
+    },
+    "vm-x86_64-223/gate02-fix/2-backup-create.json": {
+      "sha256": "8eeedef5589a86537546cb3463e9eb2c5dff02474d9691cdf1dbf07c8c26de87",
+      "size": 271
+    },
+    "vm-x86_64-223/gate02-fix/3-backup-verify.json": {
+      "sha256": "d7f8173f525e1852c7bf2747789a1edda05891d485e83b4bfce22d71e7322ae7",
+      "size": 4862
+    },
+    "vm-x86_64-223/gate02-fix/4-backup-restore.json": {
+      "sha256": "03e05567381c1435cba3d1a35116386e0613d21cc8d2488aeda43f0af0e8debc",
+      "size": 964
+    },
+    "vm-x86_64-223/gate02-fix/4-restore-state.txt": {
+      "sha256": "16245874d7202cd758e3adcaa77df9c8ac6f202e816576cdeabcff431dfe6991",
+      "size": 1419
+    },
+    "vm-x86_64-223/gate02-fix/5-deactivate.json": {
+      "sha256": "bef0572e780a91536d66f04577226f47229f128b66b09c39a9047a3e13b8dae8",
+      "size": 739
+    },
+    "vm-x86_64-223/gate02-fix/5-rollback-state.txt": {
+      "sha256": "0aad4f855f7c6d72881ac33dd59fa85d2934c49dfbdf4cff38e0e8b81e63ac46",
+      "size": 1633
+    },
+    "vm-x86_64-223/gate02-fix/5a-metadata-export.json": {
+      "sha256": "125f9a6d5a9d740f25897cabd7f3f5e6b7e1fc44efe373fa31b8a6c185230d0e",
+      "size": 611
+    },
+    "vm-x86_64-223/gate02-fix/6-takeover2-state.txt": {
+      "sha256": "4a04a922ff35ea8e3fbb9aa56178adc7e0d1f6f3f43627b042e03648986a11e7",
+      "size": 536
+    },
+    "vm-x86_64-223/gate02-fix/6a-audit.json": {
+      "sha256": "db275ed2c50d33a7e7f1bf8921855de2a571870ab4862e7377fbd5feebad4683",
+      "size": 2591
+    },
+    "vm-x86_64-223/gate02-fix/6b-prepare.json": {
+      "sha256": "a6fc335455eaf5ac25b16419aa9295e37f52c6cbd1bd3378a2d806d73d3a4f9c",
+      "size": 1236
+    },
+    "vm-x86_64-223/gate02-fix/6c-validate.json": {
+      "sha256": "4d0a758c62ea26e6e9b2b68b5f8a838b2c6dee7fa827bd2e68307ae867acef72",
+      "size": 956
+    },
+    "vm-x86_64-223/gate02-fix/6d-activate.json": {
+      "sha256": "4da2f98fad9c52a394dae72391537f38312091b1235354d6b28343c1a63d6139",
+      "size": 916
+    },
+    "vm-x86_64-223/gate02-fix/F1-zh-prepare.txt": {
+      "sha256": "b6522322361e8a9f72cf1ffceff52f7214d610d6612b4b5e9c9509011bcfc444",
+      "size": 268
+    },
+    "vm-x86_64-223/gate02-fix/SUMMARY.txt": {
+      "sha256": "99c89b44b5c57bbdbac081c9c2fbb82a880fc52bde807d263e85619e8aa090c3",
+      "size": 28
+    },
+    "vm-x86_64-223/gate02-fix/candidate-manifest.json": {
+      "sha256": "6b954f9a6e949e00ecbcf2acc59ac0addfc42a598cf99f959b7e5e02e8396fd9",
+      "size": 149
+    }
+  },
+  "followupFix": {
+    "pr": "https://github.com/hello-yunshu/Xray_bash_onekey/pull/258",
+    "fixCommit": "fc22536fadb778fccdbad3f3418af5c37a79be7b",
+    "mergeCommit": "790851ac451a1e7abc32aaac1c8ea4d937fe9596",
+    "version": "0.3.0-rc.3+arm64-fix.20261228",
+    "baseSourceCommit": "0d3bb445af87f0230f3c0193e17982c3cb6d6572",
+    "summary": "F1 (localized version suffix parsing) and F2 (xray config ownership after backup restore and deactivate rollback) fixed on top of the audited main baseline; revalidated on a clean arm64 VM and on 192.168.3.223 x86_64.",
+    "artifacts": {
+      "idleleo-linux-arm64": {
+        "sha256": "3823c8bca8197f8abcb658d9dabbdb88c08856ed39ec3bbc56b90701f55f75c6",
+        "size": 15597728
+      },
+      "idleleo-recover-linux-arm64": {
+        "sha256": "00b34fc7ed39f8f28f50cab6b0b166155275a31e5ae1f4e929bd45b048d6eab0",
+        "size": 5767328
+      },
+      "idleleo-linux-amd64": {
+        "sha256": "ae727a22980d0b2ac675034061fedcc010c9cbeb9d364f4dca453d5caa87434d",
+        "size": 17203360
+      },
+      "idleleo-recover-linux-amd64": {
+        "sha256": "52405c27a7bb49e8ce3506026d7691631d355a74718899d69e12be94c62a05f2",
+        "size": 6082720
+      }
+    },
+    "verification": {
+      "arm64_clean_vm_b": "FAILS=0; GATE02_FIX_ALL_PASS (details in PR #258 body)",
+      "x86_64_223": "FAILS=0; GATE02_FIX_ALL_PASS; host Ubuntu 26.04.1 LTS x86_64 systemd 259; evidence/vm-x86_64-223/"
+    }
+  }
+}

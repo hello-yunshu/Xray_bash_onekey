@@ -1,0 +1,15 @@
+{
+  "command": "/opt/audit-c/bin/idleleo-linux-arm64 --lang en --json status",
+  "runs": 18,
+  "rc_values": [
+    0
+  ],
+  "median_ms": 6.272,
+  "min_ms": 4.981,
+  "max_ms": 10.008,
+  "mean_ms": 6.757,
+  "stdev_ms": 1.498,
+  "stdout_bytes": [
+    619
+  ]
+}

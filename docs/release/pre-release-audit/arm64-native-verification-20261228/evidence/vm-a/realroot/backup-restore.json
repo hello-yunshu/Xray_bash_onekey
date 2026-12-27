@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "archive": "/work/evidence/backup-arm64.tar.gz",
+  "archiveSha256": "3eac7249a7a39e5ebdb727c602da6aee58689a72f430e1089f3aa360598a8f7d",
+  "bytes": 0,
+  "files": 8,
+  "createdAt": "",
+  "restored": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/info/xray_info.inf",
+    "etc/idleleo/info/xray_info_clash.yaml",
+    "etc/idleleo/v1/identity.json",
+    "etc/idleleo/v1/metadata.json",
+    "etc/systemd/system/xray.service",
+    "etc/systemd/system/xray.service.d/10-test-no-start-limit.conf",
+    "usr/local/bin/xray"
+  ],
+  "sensitive": true
+}

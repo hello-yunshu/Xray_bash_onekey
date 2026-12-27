@@ -1,0 +1,55 @@
+Synchronizing state of fail2ban.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable fail2ban
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "no active ssh/sshd unit: systemd cannot read SSH logs"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/sni_error.log"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/tls_error.log"
+    }
+  ],
+  "files": [
+    "/etc/fail2ban/filter.d/nginx-no-host.conf",
+    "/etc/fail2ban/filter.d/nginx-tls-error.conf",
+    "/etc/fail2ban/jail.d/nginx-badbots.local",
+    "/etc/fail2ban/jail.d/nginx-botsearch.local",
+    "/etc/fail2ban/jail.d/nginx-no-host.local",
+    "/etc/fail2ban/jail.d/nginx-tls-error.local",
+    "/etc/fail2ban/jail.d/zzz-idleleo-incremental.local"
+  ],
+  "warnings": [],
+  "serviceRestarted": true
+}
+PASS nginx-badbots jail file
+PASS nginx-no-host jail file
+PASS nginx-no-host custom filter
+PASS nginx-tls-error custom filter
+PASS fail2ban.service active
+PASS fail2ban.service enabled
+2026-12-28 02:15:32,222 fail2ban.configreader   [27131]: WARNING 'allowipv6' not defined in 'Definition'. Using default one: 'auto'
+OK: configuration test is successful
+PASS fail2ban config validates
+PASS incremental policy file
+604800
+PASS nginx-no-host base bantime kept
+curl: (7) Failed to connect to 198.51.100.1 port 80 after 0 ms: Couldn't connect to server

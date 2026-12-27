@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "config": {
+    "path": "/etc/idleleo/conf/xray/config.json",
+    "sha256": "8da385ee466504c405b0f5181dc5190c3996b35a564008c6713b4e1507ff0b6d",
+    "matchesMetadata": true
+  },
+  "service": {
+    "xray": "active",
+    "nginx": "inactive",
+    "enabled": "enabled",
+    "source": "systemctl",
+    "sandbox": false
+  },
+  "drift": [],
+  "warnings": [],
+  "overlay": {
+    "path": "/etc/idleleo/conf/xray/overlay.json",
+    "present": false,
+    "pending": false
+  },
+  "ownership": "managed"
+}

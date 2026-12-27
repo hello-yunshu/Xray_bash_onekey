@@ -1,0 +1,3 @@
+FAILS=0
+GATE02_ALL_COMMAND_STEPS_RC0
+NOTE: check 4-restore-state.txt / 5-rollback-state.txt service health separately (see F1/F2 findings).

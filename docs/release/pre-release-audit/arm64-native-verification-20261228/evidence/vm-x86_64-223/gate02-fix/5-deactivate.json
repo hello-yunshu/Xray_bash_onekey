@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "state": "ROLLED_BACK",
+  "entry": "/usr/bin/idleleo",
+  "actions": [
+    "removed native schedule units",
+    "restored xray config ownership",
+    "restored entry",
+    "restored project cron lines",
+    "archived manager metadata to /var/lib/idleleo/bridge/snapshot/metadata.deactivated.json",
+    "archived identity sidecar to /var/lib/idleleo/bridge/snapshot/identity.deactivated.json",
+    "kept the installed Go binary for a later re-activation"
+  ],
+  "exportPath": "/opt/audit-223/gate02-fix/5-export.json",
+  "runtimeSha256": "3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94",
+  "metadataArchive": "/var/lib/idleleo/bridge/snapshot/metadata.deactivated.json",
+  "rillUnchanged": true
+}

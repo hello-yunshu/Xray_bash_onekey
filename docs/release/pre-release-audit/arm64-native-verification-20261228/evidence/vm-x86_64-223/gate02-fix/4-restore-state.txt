@@ -1,0 +1,20 @@
+== step2-4 backup create/verify/restore
+CHECK 2-backup-create rc OK (0)
+CHECK 3-backup-verify rc OK (0)
+restore_elapsed_ms=5161
+CHECK 4-backup-restore rc OK (0)
+entry=/opt/idleleo/bin/idleleo
+shell_version=3.3.7 port=14431
+config_sha256=3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94
+config_owner_mode=nobody:nogroup 600
+xray_unit_user=nobody
+services=xray=active nginx=active
+journal_tail:
+  Dec 28 03:24:56 ubuntu-lts systemd[1]: Started xray.service - Xray Service.
+  Dec 28 03:24:56 ubuntu-lts xray[3246316]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+  Dec 28 03:24:56 ubuntu-lts xray[3246316]: A unified platform for anti-censorship.
+  Dec 28 03:24:56 ubuntu-lts xray[3246316]: 2026/12/28 03:24:56.667697 [Info] infra/conf/serial: Reading config: &{Name:/usr/local/etc/xray/config.json Format:json}
+  Dec 28 03:24:56 ubuntu-lts xray[3246316]: 2026/12/28 03:24:56.670210 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
+  Dec 28 03:24:56 ubuntu-lts xray[3246316]: 2026/12/28 03:24:56.670496 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+CHECK restore xray OK (active)
+CHECK restore config OK (nobody:nogroup 600 3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94)

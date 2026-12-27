@@ -1,0 +1,29 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "configSha256": "8da385ee466504c405b0f5181dc5190c3996b35a564008c6713b4e1507ff0b6d",
+  "uuid": "cd86f782-d8a0-5ee5-992d-f87efbfc8b37",
+  "idc": "01914e238ac1fdf0",
+  "shortId": "a7862605b97166ab",
+  "spiderX": "/static/4w8r1hcx.js",
+  "serviceActive": "active",
+  "serviceEnabled": "enabled",
+  "preservedConfig": false,
+  "freedomAllowRule": "added",
+  "validatorExit": 0,
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service"
+  ],
+  "warnings": [
+    "share links require --host <address clients dial>; Reality serverNames/Domain is the SNI/camouflage identity, not necessarily the address clients connect to"
+  ],
+  "nginxManaged": false,
+  "nginxVerified": false
+}

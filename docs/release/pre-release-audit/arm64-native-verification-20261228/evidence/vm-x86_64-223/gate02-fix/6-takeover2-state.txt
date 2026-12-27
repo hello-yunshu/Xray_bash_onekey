@@ -1,0 +1,13 @@
+== step6 takeover2
+CHECK 6a-audit rc OK (0)
+CHECK 6b-prepare rc OK (0)
+CHECK 6c-validate rc OK (0)
+CHECK 6d-activate rc OK (0)
+entry=/opt/idleleo/bin/idleleo
+shell_version=3.3.7 port=14431
+config_sha256=3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94
+config_owner_mode=nobody:nogroup 600
+services=xray=active nginx=active
+CHECK takeover2 entry OK (/opt/idleleo/bin/idleleo)
+CHECK takeover2 xray OK (active)
+CHECK takeover2 config OK (nobody:nogroup 600 3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94)

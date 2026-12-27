@@ -1,0 +1,38 @@
+dual-arch sha256 linux-amd64=703ba988c9a921552c46b484ccae489ee3f6fe41a4da2d0b773cc4abafc27a8f recover=f97dfbc2584bfcc3e9f4e34faac7ae0393666e815a6c5e9f402d0c0c118e521e
+dual-arch sha256 linux-arm64=e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d recover=872c93b38089401e1bfe0484fa1399ce97082bc6541cf56cf0ae756736badabe
+bridge-manifests: SKIPPED (set BRIDGE_BASE_URL to the immutable release asset origin)
+release-dir=/opt/audit/out/release
+version=0.3.0-rc.3+arm64-audit.20261228 commit=0d3bb445af87f0230f3c0193e17982c3cb6d6572 go=go1.27.4
+703ba988c9a921552c46b484ccae489ee3f6fe41a4da2d0b773cc4abafc27a8f  idleleo-linux-amd64
+e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d  idleleo-linux-arm64
+f97dfbc2584bfcc3e9f4e34faac7ae0393666e815a6c5e9f402d0c0c118e521e  idleleo-recover-linux-amd64
+872c93b38089401e1bfe0484fa1399ce97082bc6541cf56cf0ae756736badabe  idleleo-recover-linux-arm64
+{
+  "assets": {
+    "linux-amd64": {
+      "name": "idleleo-linux-amd64",
+      "sha256": "703ba988c9a921552c46b484ccae489ee3f6fe41a4da2d0b773cc4abafc27a8f",
+      "size": 17191072
+    },
+    "linux-amd64-recover": {
+      "name": "idleleo-recover-linux-amd64",
+      "sha256": "f97dfbc2584bfcc3e9f4e34faac7ae0393666e815a6c5e9f402d0c0c118e521e",
+      "size": 6082720
+    },
+    "linux-arm64": {
+      "name": "idleleo-linux-arm64",
+      "sha256": "e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d",
+      "size": 15597728
+    },
+    "linux-arm64-recover": {
+      "name": "idleleo-recover-linux-arm64",
+      "sha256": "872c93b38089401e1bfe0484fa1399ce97082bc6541cf56cf0ae756736badabe",
+      "size": 5767328
+    }
+  },
+  "channel": "go",
+  "goVersion": "go1.27.4",
+  "schemaVersion": 1,
+  "sourceCommit": "0d3bb445af87f0230f3c0193e17982c3cb6d6572",
+  "version": "0.3.0-rc.3+arm64-audit.20261228"
+}

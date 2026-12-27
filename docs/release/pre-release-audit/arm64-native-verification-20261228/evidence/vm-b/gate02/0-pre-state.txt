@@ -1,0 +1,15 @@
+captured_at=2026-12-27T18:38:48Z
+host=Linux xray-arm64-b 7.3.7-orbstack #1 SMP PREEMPT Sat Dec 26 14:59:22 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+kernel=7.3.7-orbstack virt=lxc systemd=systemd 255 (255.4-1ubuntu8.19)
+== step0 pre-state (bash 3.3.7 installed)
+entry=/etc/idleleo/install.sh
+shell_version=3.3.7 port=14431
+config_sha256=f1e69e14d31da6e928d6fa82b5129c1f0d2429493ff24c17ec655218ecd064ad
+config_owner_mode=nobody:nogroup 600
+xray_unit_user=nobody
+group_xray=absent
+language_conf=absent
+services=xray=active nginx=active
+go_bin_sha256=e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d
+recover_bin_sha256=872c93b38089401e1bfe0484fa1399ce97082bc6541cf56cf0ae756736badabe
+installer_sha256=9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22

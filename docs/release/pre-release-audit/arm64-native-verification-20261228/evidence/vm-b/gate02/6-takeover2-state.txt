@@ -1,0 +1,6 @@
+entry=/opt/idleleo/bin/idleleo
+idleleo 0.3.0-rc.3+arm64-audit.20261228 (Go)
+shell_version=3.3.7 port=14431
+config_sha256=f1e69e14d31da6e928d6fa82b5129c1f0d2429493ff24c17ec655218ecd064ad
+config_owner_mode=nobody:nogroup 600
+services=xray=active nginx=active

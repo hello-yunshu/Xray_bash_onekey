@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "archive": "/opt/audit-223/gate02-fix/gate02-backup.tar.gz",
+  "archiveSha256": "2b264badc32f32a4b4ec9bd1961fa459a94a72d81d76d1eacfdbdfb8229d021c",
+  "bytes": 20981176,
+  "files": 17,
+  "createdAt": "2026-12-27T19:24:48Z",
+  "sensitive": true
+}

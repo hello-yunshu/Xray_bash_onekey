@@ -1,0 +1,2 @@
+total_files=850
+non_binary_files=833

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-27T18:14:09Z",
+  "includeGeodata": false,
+  "sourceArch": "arm64",
+  "sourceVersion": "0.3.0-rc.3+arm64-audit.20261228",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts",
+    "etc/idleleo/acme",
+    "etc/idleleo/schedule",
+    "etc/idleleo/scripts",
+    "usr/local/nginx",
+    "etc/systemd/system/xray.service.d",
+    "etc/systemd/system/fail2ban.service.d",
+    "etc/systemd/system/logrotate.service.d",
+    "root/.acme.sh",
+    "usr/local/bin/xray",
+    "opt/idleleo/bin/idleleo",
+    "etc/systemd/system/xray.service",
+    "etc/systemd/system/nginx.service",
+    "etc/systemd/system/idleleo-schedule.service",
+    "etc/systemd/system/idleleo-schedule.timer",
+    "etc/systemd/system/idleleo-alert.service",
+    "var/spool/cron/crontabs/root",
+    "var/spool/cron/root",
+    "usr/local/share/xray"
+  ],
+  "restoreLimits": [
+    "only manager-owned state, Nginx, xray binary, systemd units/drop-ins, root crontab and legacy acme.sh trees",
+    "regular files and the managed share symlink only; other symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "mode": 416,
+      "size": 1816,
+      "sha256": "4c4361e046f01d15db6f19056a47b9c211b034780fd2476294ea8ca4dc33b83b"
+    },
+    {
+      "path": "etc/idleleo/info/xray_info.inf",
+      "mode": 384,
+      "size": 650,
+      "sha256": "25f76a7b474cc894a37821a3fda3bf808a1a591891ab55e2e173960a10a9d68f"
+    },
+    {
+      "path": "etc/idleleo/info/xray_info_clash.yaml",
+      "mode": 384,
+      "size": 420,
+      "sha256": "4cb0f116040d6c22c7d18fbbf623f3cd4ba12e616b63877184bdc1b20fd3b211"
+    },
+    {
+      "path": "etc/idleleo/v1/identity.json",
+      "mode": 384,
+      "size": 216,
+      "sha256": "c58d82f4fc2276b20980727f484e612ed2f67542d90bee7d5a7ec16f470e3bfe"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "mode": 384,
+      "size": 757,
+      "sha256": "fdaee65e4744c8131e1ee85281164240bc43587ddc12c7496b25f41144e9f84e"
+    },
+    {
+      "path": "etc/systemd/system/xray.service",
+      "mode": 420,
+      "size": 470,
+      "sha256": "8974a0f6b049a2a4e9b0e1c68612ca2cc9138ddfdbeda8e57dcceeacc2ee81c4"
+    },
+    {
+      "path": "etc/systemd/system/xray.service.d/10-test-no-start-limit.conf",
+      "mode": 420,
+      "size": 31,
+      "sha256": "a3c45346288728077ce69556022ea0f74af9e1b5b046d0dbd4578b86b0ccfedf"
+    },
+    {
+      "path": "usr/local/bin/xray",
+      "mode": 493,
+      "size": 32964732,
+      "sha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a"
+    }
+  ],
+  "skipped": [
+    "etc/idleleo/cert (absent)",
+    "etc/idleleo/alerts (absent)",
+    "etc/idleleo/acme (absent)",
+    "etc/idleleo/schedule (absent)",
+    "etc/idleleo/scripts (absent)",
+    "usr/local/nginx (absent)",
+    "etc/systemd/system/logrotate.service.d (absent)",
+    "root/.acme.sh (absent)",
+    "opt/idleleo/bin/idleleo (absent)",
+    "etc/systemd/system/nginx.service (absent)",
+    "etc/systemd/system/idleleo-schedule.service (absent)",
+    "etc/systemd/system/idleleo-schedule.timer (absent)",
+    "etc/systemd/system/idleleo-alert.service (absent)",
+    "var/spool/cron/crontabs/root (absent)",
+    "var/spool/cron/root (absent)",
+    "usr/local/share/xray (absent)"
+  ]
+}

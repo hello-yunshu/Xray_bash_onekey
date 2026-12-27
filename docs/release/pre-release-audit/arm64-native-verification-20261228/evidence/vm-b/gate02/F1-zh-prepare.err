@@ -1,0 +1,2 @@
+操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。
+candidate reports version "0.3.0-rc.3+arm64-audit.20261228（Go）" but the trusted manifest requires "0.3.0-rc.3+arm64-audit.20261228"

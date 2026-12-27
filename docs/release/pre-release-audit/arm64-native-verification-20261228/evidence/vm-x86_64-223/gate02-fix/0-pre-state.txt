@@ -1,0 +1,15 @@
+captured_at=2026-12-27T19:24:45Z
+host=Linux ubuntu-lts 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+kernel=7.0.0-48-generic virt=microsoft systemd=systemd 259 (259.9-0ubuntu0.1)
+entry=/etc/idleleo/install.sh
+shell_version=3.3.7 port=14431
+config_sha256=3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94
+config_owner_mode=nobody:nogroup 600
+xray_unit_user=nobody
+group_xray=present
+language_conf=absent
+services=xray=active nginx=active
+go_bin_sha256=ae727a22980d0b2ac675034061fedcc010c9cbeb9d364f4dca453d5caa87434d
+recover_bin_sha256=52405c27a7bb49e8ce3506026d7691631d355a74718899d69e12be94c62a05f2
+PRE owner=nobody:nogroup mode=600 sha=3e21cee6707e0e6b55f123aaccfb2c188f6cfc14384497001cdb8b1925fa4c94
+CHECK pre xray OK (active)

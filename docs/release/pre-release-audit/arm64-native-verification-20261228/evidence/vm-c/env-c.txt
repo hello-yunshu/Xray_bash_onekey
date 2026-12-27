@@ -1,0 +1,26 @@
+== uname
+Linux xray-arm64-c 7.3.7-orbstack #1 SMP PREEMPT Sat Dec 26 14:59:22 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+== nproc
+10
+== mem
+               total        used        free      shared  buff/cache   available
+Mem:           16097         569       14219          56        1406       15528
+Swap:          17121          19       17102
+== virt
+lxc
+== systemd
+systemd 255 (255.4-1ubuntu8.19)
+== xray
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+== xray binary sha256
+c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a  /usr/local/bin/xray
+c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a  /opt/xray/xray
+== go binary sha256
+e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d  /opt/audit-c/bin/idleleo-linux-arm64
+== install result
+go_install_rc=0 elapsed_ms=626
+== services
+active
+== config stat
+root:xray 640 /etc/idleleo/conf/xray/config.json

@@ -1,0 +1,152 @@
+Synchronizing state of fail2ban.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable fail2ban
+{
+  "jails": [
+    {
+      "name": "sshd",
+      "written": false,
+      "reason": "no active ssh/sshd unit: systemd cannot read SSH logs"
+    },
+    {
+      "name": "nginx-badbots",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-botsearch",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/access.log"
+    },
+    {
+      "name": "nginx-no-host",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/sni_error.log"
+    },
+    {
+      "name": "nginx-tls-error",
+      "written": true,
+      "logPath": "/usr/local/nginx/logs/tls_error.log"
+    }
+  ],
+  "files": [
+    "/etc/fail2ban/filter.d/nginx-no-host.conf",
+    "/etc/fail2ban/filter.d/nginx-tls-error.conf",
+    "/etc/fail2ban/jail.d/nginx-badbots.local",
+    "/etc/fail2ban/jail.d/nginx-botsearch.local",
+    "/etc/fail2ban/jail.d/nginx-no-host.local",
+    "/etc/fail2ban/jail.d/nginx-tls-error.local",
+    "/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "/etc/fail2ban/jail.local",
+    "/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "warnings": [],
+  "serviceRestarted": true
+}
+PASS nginx-badbots jail file
+PASS nginx-no-host jail file
+PASS nginx-no-host custom filter
+PASS nginx-tls-error custom filter
+PASS fail2ban.service active
+PASS fail2ban.service enabled
+2026-12-28 02:15:46,097 fail2ban.configreader   [27913]: WARNING 'allowipv6' not defined in 'Definition'. Using default one: 'auto'
+OK: configuration test is successful
+PASS fail2ban config validates
+PASS incremental policy file
+604800
+PASS nginx-no-host base bantime kept
+PASS baseline client traffic reaches host:80
+PASS fail2ban auto-banned 198.51.100.88 from sni_error.log
+PASS f2b netfilter chain exists
+PASS real packet interception for banned 198.51.100.88
+PASS non-banned sources still reach the service
+{
+  "installed": true,
+  "jails": [
+    {
+      "name": "nginx-no-host",
+      "currentlyBanned": 1,
+      "totalBanned": 1,
+      "bannedIPs": [
+        "198.51.100.88"
+      ]
+    }
+  ]
+}
+{
+  "jail": "nginx-no-host",
+  "ip": "198.51.100.88",
+  "wasBanned": true,
+  "unbanned": true,
+  "remainingIPs": [],
+  "alreadyAbsent": false
+}
+PASS unban cleared the ban and restored connectivity
+{
+  "jail": "nginx-no-host",
+  "value": "203.0.113.9",
+  "applied": true,
+  "persisted": true,
+  "file": "/etc/fail2ban/jail.d/zzz-idleleo-trust.local",
+  "warnings": []
+}
+PASS trust add persisted and is live in fail2ban
+{
+  "jail": "nginx-no-host",
+  "value": "203.0.113.9",
+  "applied": true,
+  "persisted": true,
+  "file": "/etc/fail2ban/jail.d/zzz-idleleo-trust.local",
+  "warnings": []
+}
+PASS trust del removed the address from disk and runtime
+{
+  "installed": true,
+  "jails": [
+    {
+      "name": "nginx-badbots",
+      "currentlyBanned": 0,
+      "totalBanned": 0,
+      "bannedIPs": []
+    },
+    {
+      "name": "nginx-botsearch",
+      "currentlyBanned": 0,
+      "totalBanned": 0,
+      "bannedIPs": []
+    },
+    {
+      "name": "nginx-no-host",
+      "currentlyBanned": 0,
+      "totalBanned": 1,
+      "bannedIPs": []
+    },
+    {
+      "name": "nginx-tls-error",
+      "currentlyBanned": 0,
+      "totalBanned": 0,
+      "bannedIPs": []
+    }
+  ],
+  "raw": "Status\n|- Number of jail:\t4\n`- Jail list:\tnginx-badbots, nginx-botsear
+{
+  "removed": [
+    "/etc/fail2ban/filter.d/nginx-no-host.conf",
+    "/etc/fail2ban/filter.d/nginx-tls-error.conf",
+    "/etc/fail2ban/jail.d/nginx-badbots.local",
+    "/etc/fail2ban/jail.d/nginx-botsearch.local",
+    "/etc/fail2ban/jail.d/nginx-no-host.local",
+    "/etc/fail2ban/jail.d/nginx-tls-error.local",
+    "/etc/fail2ban/jail.d/zzz-idleleo-incremental.local",
+    "/etc/fail2ban/jail.d/zzz-idleleo-trust.local",
+    "/etc/fail2ban/jail.local",
+    "/etc/systemd/system/fail2ban.service.d/restart-policy.conf"
+  ],
+  "preserved": [],
+  "needForce": false,
+  "warnings": [
+    "the fail2ban package is still installed; only the Idleleo jails were removed"
+  ],
+  "serviceRestarted": true
+}
+PASS fail2ban.service active after uninstall
+ALL_FAIL2BAN_CHECKS_PASSED
