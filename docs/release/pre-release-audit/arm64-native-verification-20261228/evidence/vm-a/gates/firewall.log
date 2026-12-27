@@ -1,0 +1,425 @@
+iptables: 
+nft: nftables v1.0.9 (Old Doc Yak #3)
+PASS nft drop rule blocked 198.51.100.88 -> 198.51.100.1:18082
+PASS nft table cleanup restored connectivity
+{
+  "old": {
+    "tcp": [],
+    "udp": []
+  },
+  "new": {
+    "tcp": [
+      18080
+    ],
+    "udp": []
+  },
+  "oldFamilies": [],
+  "newFamilies": [
+    "iptables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": true,
+  "rolledBack": false,
+  "dryRun": false
+}
+PASS managed state persisted
+PASS iptables INPUT rule present
+PASS iptables OUTPUT rule present
+{
+  "stateFile": "/etc/idleleo/managed_ports.json",
+  "installed": true,
+  "ports": {
+    "tcp": [
+      18080
+    ],
+    "udp": []
+  },
+  "families": [
+    "iptables"
+  ],
+  "checks": [
+    {
+      "family": "iptables",
+      "proto": "tcp",
+      "port": 18080,
+      "input": "present",
+      "output": "present"
+    }
+  ]
+}
+PASS reconcile added 18443
+PASS reconcile removed 18080 INPUT
+PASS reconcile removed 18080 OUTPUT
+PASS reconcile kept 18443
+{
+  "old": {
+    "tcp": [
+      18443
+    ],
+    "udp": []
+  },
+  "new": {
+    "tcp": [
+      18080,
+      18443
+    ],
+    "udp": []
+  },
+  "oldFamilies": [
+    "iptables"
+  ],
+  "newFamilies": [
+    "iptables",
+    "ip6tables"
+  ],
+  "commands": [
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "ip6tables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-I",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18443",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18443",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": true,
+  "rolledBack": false,
+  "dryRun": false
+}
+PASS ip6tables INPUT rule present
+PASS ip6tables OUTPUT rule present
+PASS family state persisted
+PASS ip6tables rules removed on ipv4 switch
+PASS ip6tables OUTPUT removed on ipv4 switch
+{
+  "old": {
+    "tcp": [
+      18080
+    ],
+    "udp": []
+  },
+  "new": {
+    "tcp": [],
+    "udp": []
+  },
+  "oldFamilies": [
+    "iptables"
+  ],
+  "newFamilies": [
+    "iptables"
+  ],
+  "commands": [
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-D",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "INPUT",
+        "-p",
+        "tcp",
+        "--dport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-D",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    },
+    {
+      "bin": "iptables",
+      "args": [
+        "-C",
+        "OUTPUT",
+        "-p",
+        "tcp",
+        "--sport",
+        "18080",
+        "-j",
+        "ACCEPT"
+      ]
+    }
+  ],
+  "persisted": true,
+  "rolledBack": false,
+  "dryRun": false
+}
+PASS managed rules removed
+PASS managed state cleared
+PASS managed firewall revert restored baseline ruleset
+FIREWALL_CHECKS_OK

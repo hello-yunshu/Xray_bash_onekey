@@ -1,0 +1,13 @@
+entry=/opt/idleleo/bin/idleleo
+shell_version=3.3.7 port=14431
+config_sha256=f1e69e14d31da6e928d6fa82b5129c1f0d2429493ff24c17ec655218ecd064ad
+config_owner_mode=root:root 600
+xray_unit_user=nobody
+services=xray=failed nginx=active
+journal_tail:
+  Dec 28 02:38:50 xray-arm64-b systemd[1]: Started xray.service - Xray Service.
+  Dec 28 02:38:50 xray-arm64-b xray[1087185]: Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/arm64)
+  Dec 28 02:38:50 xray-arm64-b xray[1087185]: A unified platform for anti-censorship.
+  Dec 28 02:38:50 xray-arm64-b xray[1087185]: Failed to start: main: failed to load config files: [/usr/local/etc/xray/config.json] > infra/conf/serial: failed to read config: &{Name:/usr/local/etc/xray/config.json Format:json} > open /usr/local/etc/xray/config.json: permission denied
+  Dec 28 02:38:50 xray-arm64-b systemd[1]: xray.service: Main process exited, code=exited, status=23/n/a
+  Dec 28 02:38:50 xray-arm64-b systemd[1]: xray.service: Failed with result 'exit-code'.

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "legacyVersion": "3.3.7",
+  "xrayVersion": "26.10.31",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "nginxRequired": false,
+  "port": 14431,
+  "userCount": 1,
+  "runtimePath": "/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "f1e69e14d31da6e928d6fa82b5129c1f0d2429493ff24c17ec655218ecd064ad",
+  "runtimeBytes": 2085,
+  "customDns": true,
+  "customRouting": true,
+  "customOutbounds": true,
+  "customItems": [
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"dns\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"routing\" section is preserved but needs a manual merge review"
+    },
+    {
+      "kind": "xray-custom-section",
+      "path": "etc/idleleo/conf/xray/config.json",
+      "detail": "custom top-level \"outbounds\" section is preserved but needs a manual merge review"
+    }
+  ],
+  "certFiles": [],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "/usr/lib/systemd/system/nginx.service",
+      "present": true,
+      "sha256": "6c759c229d4dacf65c1f98c1733646f8b979d3e75e13a98bfbcfe26f8a2f793c",
+      "execStart": "/usr/sbin/nginx -g 'daemon on; master_process on;'"
+    },
+    "xray": {
+      "path": "/etc/systemd/system/xray.service",
+      "present": true,
+      "sha256": "832c3b3230dbf3352d63fce00066b711207719ed8ec1bf79dc59d93e07cf85ee",
+      "user": "nobody",
+      "execStart": "/usr/local/bin/xray run -config /usr/local/etc/xray/config.json"
+    }
+  },
+  "entry": {
+    "path": "/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "/etc/idleleo/install.sh",
+    "sha256": "9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22",
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "/etc/idleleo/install.sh",
+    "sha256": "9341cd58e5656fe6a16f73e6ab2caafff1771c9b78d3ee43047f585c09c6cc22"
+  },
+  "geoLegacyCron": false,
+  "projectCronLines": 0,
+  "certRenewalInventory": {
+    "domain": "<redacted-public-ipv4>",
+    "scannedDomains": 0,
+    "inventoryComplete": false,
+    "otherRenewalWriters": [],
+    "blockers": [
+      "cron must provide a literal absolute HOME or IDLELEO_ACME_HOME",
+      "exactly one supported ssl_update.sh cron writer is required"
+    ]
+  },
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [],
+  "findings": [],
+  "verdict": "convertible"
+}

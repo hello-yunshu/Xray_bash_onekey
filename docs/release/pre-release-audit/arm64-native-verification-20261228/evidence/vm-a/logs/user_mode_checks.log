@@ -1,0 +1,21 @@
+== native equivalent of arm64_user_checks.sh ==
+/opt/audit/out/release/idleleo-linux-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=4O17Mikbt7uO2ff9Rg2f/61vaEMZrym4LuBsKMnwR/epXibDP5FNUQauiHm9LV/s9CR6vSkZRF2taZXZZfR, BuildID[sha1]=24584cabd2c375775dc393d77a82051e97eca998, stripped
+/opt/xray/xray: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+PASS generate reality vless+realitySettings
+mode=600
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+2026/12/28 02:16:05.353145 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+Configuration OK.
+{
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "d1ceadd6-148e-5e77-86e2-519e2f78c42f",
+  "email": "me@hey.run",
+  "flow": "xtls-rprx-vision",
+  "host": "example.com",
+  "port": 8443,
+  "shareUri": "vless://d1ceadd6-148e-5e77-86e2-519e2f78c42f@example.com:8443?encryption=none&flow=xtls-rprx-v
+PASS reality-nginx fragments
+PASS relay fragment
+bad_flag_rc=2 err=unknown flag: --bogus-flag
+NATIVE_ARM64_USER_EQUIV_OK

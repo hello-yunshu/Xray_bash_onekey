@@ -1,0 +1,18 @@
+== create
+create_rc=0
+== verify
+verify_rc=0
+verify_entries= 8 createdAt= 2026-12-27T18:14:09Z
+== daemon-reload before restore
+pre_restore_daemon_reload_1 ms=48
+pre_restore_daemon_reload_2 ms=47
+pre_restore_daemon_reload_3 ms=47
+== restore
+restore_rc=0
+== daemon-reload after restore
+post_restore_daemon_reload_1 ms=48
+post_restore_daemon_reload_2 ms=46
+post_restore_daemon_reload_3 ms=46
+xray=active
+files_restored=8
+archive_sha256=3eac7249a7a39e5ebdb727c602da6aee58689a72f430e1089f3aa360598a8f7d

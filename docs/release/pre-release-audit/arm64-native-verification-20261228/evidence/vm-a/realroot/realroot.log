@@ -1,0 +1,9 @@
+PASS install writes real metadata and a running unit: {'configSha256': 'a3200202d69181b43775decda6c67367f0f6f3cfe04636ee65347d10f19d97b1', 'pid': 22895}
+PASS port change commits, refreshes metadata and restarts the service: {'port': 18444, 'sha': '4c4361e046f01d15db6f19056a47b9c211b034780fd2476294ea8ca4dc33b83b', 'pid': 22993}
+PASS user add commits, updates metadata and restarts the service: {'email': 'realroot@example.com', 'uuid': '754019ae-5e90-5519-9a08-f3dfb6e40011'}
+PASS user remove commits, updates metadata and restarts the service: {'email': 'realroot@example.com'}
+PASS --fault is refused on the real root without any write: rc=2, sandbox-only, no writes, recover converged
+PASS xray -test failure leaves the old config and converges: {'journal': 'REJECTED', 'recover': 'none'}
+PASS service restart failure rolls back and converges: {'journal': 'ROLLED_BACK', 'recover': 'none'}
+PASS SIGKILL mid-transaction rolls back through change recover: {'killedPid': 23188, 'recover': 'rolled-back'}
+REALROOT RESULT: PASS (8 passed, 0 failed) evidence=/work/evidence/realroot-result.json

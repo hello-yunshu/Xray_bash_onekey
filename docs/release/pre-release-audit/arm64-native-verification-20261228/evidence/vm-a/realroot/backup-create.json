@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "archive": "/work/evidence/backup-arm64.tar.gz",
+  "archiveSha256": "3eac7249a7a39e5ebdb727c602da6aee58689a72f430e1089f3aa360598a8f7d",
+  "bytes": 12742344,
+  "files": 8,
+  "createdAt": "2026-12-27T18:14:09Z",
+  "sensitive": true
+}

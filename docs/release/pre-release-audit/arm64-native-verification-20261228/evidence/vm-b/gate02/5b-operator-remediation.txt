@@ -1,0 +1,3 @@
+before: services=xray=failed nginx=active config=root:root 600
+remediation=chown nobody:nogroup && chmod 600 && systemctl restart xray
+after: services=xray=active nginx=active config=nobody:nogroup 600

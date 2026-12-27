@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "state": "PREPARED",
+  "verdict": "convertible",
+  "planPath": "/var/lib/idleleo/bridge/plan.json",
+  "snapshotPath": "/var/lib/idleleo/bridge/snapshot",
+  "candidateSha256": "e6fcec62938df3a1599ac61214c4adfe196749b04cbb53cfca88447b32bdde1d",
+  "candidateVersion": "0.3.0-rc.3+arm64-audit.20261228",
+  "candidatePinned": true,
+  "recoverySha256": "872c93b38089401e1bfe0484fa1399ce97082bc6541cf56cf0ae756736badabe",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+  "projectCronLines": 0,
+  "retainedCronLines": [],
+  "customItems": 3,
+  "customAcknowledged": true,
+  "permissionFixes": 0,
+  "rillStatus": "absent",
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ],
+  "warnings": [
+    "custom-content:3 acknowledged for manual merge",
+    "degraded:auto-update: Xray/Nginx/manager update only from configured signed release channels; components without a configured channel have their installed version retained and report degraded"
+  ]
+}
