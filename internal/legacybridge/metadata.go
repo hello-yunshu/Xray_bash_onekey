@@ -264,9 +264,10 @@ type DeactivateReport struct {
 
 // Deactivate reverses a committed bridge activation. It requires the export
 // document written by "metadata export" and refuses when either the runtime
-// file or metadata changed after that export. Runtime config, certificates and
-// user data are never written; only the entry, project cron lines, permission
-// modes recorded in the snapshot, and manager metadata move.
+// file or metadata changed after that export. Runtime config contents,
+// certificates and user data are never written; only the entry, project cron
+// lines, permission modes and runtime config ownership recorded in the
+// snapshot, and manager metadata move.
 func Deactivate(opts DeactivateOptions) (DeactivateReport, error) {
 	report := DeactivateReport{SchemaVersion: 1, Actions: []string{}}
 	if opts.Export == "" {

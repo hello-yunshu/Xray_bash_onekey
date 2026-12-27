@@ -164,11 +164,31 @@ func candidateSelfVersion(ctx context.Context, path string) (string, error) {
 		return "", fmt.Errorf("candidate version self-check failed: %w", err)
 	}
 	for _, line := range strings.Split(string(out), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) < 2 || fields[0] != "idleleo" {
-			continue
+		if version, ok := parseCandidateVersionLine(line); ok {
+			return version, nil
 		}
-		return fields[1], nil
 	}
 	return "", errors.New("candidate version self-check did not print an idleleo version")
+}
+
+// parseCandidateVersionLine extracts the version token from the candidate's
+// localized `version` output. The zh catalog renders the marker as
+// "idleleo 0.2.0（Go）", with the full-width suffix attached to the version,
+// while other locales use a space before "(Go)".
+func parseCandidateVersionLine(line string) (string, bool) {
+	fields := strings.Fields(line)
+	if len(fields) < 2 || fields[0] != "idleleo" {
+		return "", false
+	}
+	version := fields[1]
+	for _, suffix := range []string{"（Go）", "(Go)"} {
+		if strings.HasSuffix(version, suffix) {
+			version = strings.TrimSuffix(version, suffix)
+			break
+		}
+	}
+	if version == "" {
+		return "", false
+	}
+	return version, true
 }
